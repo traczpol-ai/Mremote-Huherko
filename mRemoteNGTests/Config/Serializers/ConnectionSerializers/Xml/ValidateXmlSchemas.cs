@@ -84,6 +84,21 @@ public class ValidateXmlSchemas
         AssertSerializedXmlMatchesSchema(dpapiSerializer.Serialize(_connectionTreeModel));
     }
 
+    [Test]
+    public void ValidateSchemaOfFormat30()
+    {
+        using var derivedKeyProvider = new DerivedKeyCryptographyProvider(DerivedKeyCryptographyProvider.NewSalt());
+        var connectionNodeSerializer = new XmlConnectionNodeSerializer30(
+            derivedKeyProvider,
+            _connectionTreeModel.RootNodes.OfType<RootNodeInfo>().First().PasswordString.ConvertToSecureString(),
+            new SaveFilter());
+        _serializer = new XmlConnectionsSerializer(derivedKeyProvider, connectionNodeSerializer);
+
+        // The schema is picked by the version of the serializer.
+        Assert.That(_serializer.Version, Is.EqualTo(new System.Version(3, 0)));
+        AssertSerializedXmlMatchesSchema(_serializer.Serialize(_connectionTreeModel));
+    }
+
     private void AssertSerializedXmlMatchesSchema(string xml)
     {
         var sb = new StringBuilder();

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Xml.Linq;
+using mRemoteNG.Config.Serializers.ConnectionSerializers.Xml;
 using mRemoteNG.Security;
 using mRemoteNG.Security.Factories;
 using mRemoteNG.Security.SymmetricEncryption;
@@ -54,6 +55,45 @@ namespace mRemoteNGTests.Security
             var builder = new CryptoProviderFactoryFromXml(badElement);
             var cryptoProvider = builder.Build();
             Assert.That(cryptoProvider, Is.TypeOf<LegacyRijndaelCryptographyProvider>());
+        }
+
+        [Test]
+        public void BuildsTheKeyOncePerFileProviderForFormat30()
+        {
+            XElement element = BuildFormat30Element();
+
+            using DerivedKeyCryptographyProvider provider = (DerivedKeyCryptographyProvider)new CryptoProviderFactoryFromXml(element).Build();
+
+            Assert.That(provider.CipherEngine, Is.EqualTo(BlockCipherEngines.Serpent));
+            Assert.That(provider.CipherMode, Is.EqualTo(BlockCipherModes.EAX));
+            Assert.That(provider.KeyDerivationIterations, Is.EqualTo(700_000));
+            Assert.That(Convert.ToBase64String(provider.GetSalt()), Is.EqualTo(element.Attribute("KdfSalt")!.Value));
+        }
+
+        [TestCase("KdfAlgorithm", "Pbkdf2Sha1")]
+        [TestCase("KdfSalt", null)]
+        [TestCase("KdfIterations", "1234")]
+        [TestCase("EncryptionEngine", "Unknown")]
+        [TestCase("ConfVersion", null)]
+        [TestCase("ConfVersion", "2.9")]
+        public void InvalidFormat30SettingsAreNotReplacedByAnotherProvider(string attribute, string value)
+        {
+            XElement element = BuildFormat30Element();
+            element.SetAttributeValue(attribute, value);
+            CryptoProviderFactoryFromXml builder = new(element);
+
+            Assert.That(() => builder.Build(), Throws.TypeOf<ConnectionFileFormatException>());
+        }
+
+        private static XElement BuildFormat30Element()
+        {
+            return new XElement("TestElement",
+                new XAttribute("EncryptionEngine", "Serpent"),
+                new XAttribute("BlockCipherMode", "EAX"),
+                new XAttribute("KdfIterations", "700000"),
+                new XAttribute("KdfAlgorithm", "Pbkdf2Sha256"),
+                new XAttribute("KdfSalt", Convert.ToBase64String(DerivedKeyCryptographyProvider.NewSalt())),
+                new XAttribute("ConfVersion", "3.0"));
         }
 
         private static XElement BuildValidElement()

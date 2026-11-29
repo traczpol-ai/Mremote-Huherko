@@ -79,6 +79,7 @@ namespace mRemoteNG.App
                                            SaveFilter saveFilter,
                                            ConnectionInfo exportTarget)
         {
+            IDisposable? derivedKey = null;
             try
             {
                 ISerializer<ConnectionInfo, string> serializer;
@@ -87,7 +88,8 @@ namespace mRemoteNG.App
                     case SaveFormat.mRXML:
                         ICryptographyProvider cryptographyProvider = new ConnectionsFileCryptoProviderFactory().Build();
                         RootNodeInfo? rootNode = exportTarget.GetRootParent() as RootNodeInfo;
-                        XmlConnectionNodeSerializer29 connectionNodeSerializer = new(
+                        derivedKey = cryptographyProvider as IDisposable;
+                        XmlConnectionNodeSerializer29 connectionNodeSerializer = XmlConnectionSerializerFactory.BuildNodeSerializer(
                                                                                          cryptographyProvider,
                                                                                          rootNode?.PasswordString
                                                                                                  .ConvertToSecureString() ??
@@ -116,6 +118,7 @@ namespace mRemoteNG.App
             }
             finally
             {
+                derivedKey?.Dispose();
                 Runtime.ConnectionsService.RemoteConnectionsSyncronizer?.Enable();
             }
         }

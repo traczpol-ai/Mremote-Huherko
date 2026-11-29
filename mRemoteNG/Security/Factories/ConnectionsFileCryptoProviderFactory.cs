@@ -18,11 +18,17 @@ namespace mRemoteNG.Security.Factories
         {
             // DPAPI is a distinct, explicit opt-in (Options > Security > "Protect with Windows user
             // account (DPAPI)") — it bypasses the engine/mode/KDF settings entirely, since it needs
-            // none of them. Everyone who hasn't turned it on keeps today's exact behaviour.
+            // none of them.
             if (Properties.OptionsSecurityPage.Default.UseDpapiProtection)
                 return new DpapiCryptographyProvider();
 
-            return new CryptoProviderFactoryFromSettings().Build();
+            // The engine and mode come from the settings. The key is derived once for the file, with
+            // a salt of its own for every provider built here, so each saved file gets a new one. The
+            // iteration count in the settings does not apply: it is the one for stores that derive a
+            // key for every value, and has to stay low enough for that.
+            return new CryptoProviderFactory(Properties.OptionsSecurityPage.Default.EncryptionEngine,
+                                             Properties.OptionsSecurityPage.Default.EncryptionBlockCipherMode)
+                .BuildWithKeyDerivedOnce(DerivedKeyCryptographyProvider.NewSalt(), DerivedKeyCryptographyProvider.DefaultIterations);
         }
     }
 }

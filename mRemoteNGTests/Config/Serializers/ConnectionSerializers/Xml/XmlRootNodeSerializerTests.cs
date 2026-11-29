@@ -136,6 +136,45 @@ public class XmlRootNodeSerializerTests
         Assert.That(confVersion, Is.EqualTo(_version));
     }
 
+    [Test]
+    public void KeyDerivationOfFormat30Serialized()
+    {
+        byte[] salt = DerivedKeyCryptographyProvider.NewSalt();
+        using DerivedKeyCryptographyProvider provider = new(salt);
+
+        var element = _rootNodeSerializer.SerializeRootNodeInfo(_rootNodeInfo, provider, new Version(3, 0));
+
+        Assert.That(element.Attribute(XName.Get("KdfAlgorithm"))?.Value, Is.EqualTo("Pbkdf2Sha256"));
+        Assert.That(element.Attribute(XName.Get("KdfSalt"))?.Value, Is.EqualTo(Convert.ToBase64String(salt)));
+        Assert.That(element.Attribute(XName.Get("KdfIterations"))?.Value, Is.EqualTo("600000"));
+        Assert.That(element.Attribute(XName.Get("ConfVersion"))?.Value, Is.EqualTo("3.0"));
+    }
+
+    [Test]
+    public void EarlierFormatsHaveNoKeyDerivationAttributes()
+    {
+        var element = _rootNodeSerializer.SerializeRootNodeInfo(_rootNodeInfo, _cryptographyProvider, new Version(2, 9));
+
+        Assert.That(element.Attribute(XName.Get("KdfAlgorithm")), Is.Null);
+        Assert.That(element.Attribute(XName.Get("KdfSalt")), Is.Null);
+    }
+
+    [Test]
+    public void Format30IsNotWrittenWithTheProviderOfEarlierFormats()
+    {
+        Assert.That(() => _rootNodeSerializer.SerializeRootNodeInfo(_rootNodeInfo, _cryptographyProvider, new Version(3, 0)),
+                    Throws.InvalidOperationException);
+    }
+
+    [Test]
+    public void EarlierFormatsAreNotWrittenWithTheProviderOfFormat30()
+    {
+        using DerivedKeyCryptographyProvider provider = new(DerivedKeyCryptographyProvider.NewSalt());
+
+        Assert.That(() => _rootNodeSerializer.SerializeRootNodeInfo(_rootNodeInfo, provider, new Version(2, 9)),
+                    Throws.InvalidOperationException);
+    }
+
     private class TestCaseSources
     {
         public static IEnumerable AllEngineAndModeCombos
