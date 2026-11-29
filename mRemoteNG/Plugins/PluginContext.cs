@@ -1,8 +1,10 @@
+using System.Runtime.Versioning;
+using mRemoteNG.App.Info;
 using mRemoteNG.PluginContracts;
 
 namespace mRemoteNG.Plugins;
 
-internal sealed class PluginContext : IPluginContext
+internal sealed class PluginContext : IPluginContext, IPluginStorageContext
 {
     public PluginContext(IConnectionImportService connections, IMessageWriter messages, IPluginResources resources)
     {
@@ -16,4 +18,10 @@ internal sealed class PluginContext : IPluginContext
     public IMessageWriter Messages { get; }
 
     public IPluginResources Resources { get; }
+
+    public string SettingsDirectory
+    {
+        [SupportedOSPlatform("windows")]
+        get => SettingsFileInfo.SettingsPath;
+    }
 }

@@ -4,6 +4,7 @@ using System.IO;
 using System.Threading;
 using System.Windows.Forms;
 using mRemoteNG.PluginContracts;
+using mRemoteNG.Plugins.SshTransfer.HostKeys;
 using Renci.SshNet.Common;
 
 namespace mRemoteNG.Plugins.SshTransfer;
@@ -34,6 +35,7 @@ internal sealed class SshTransferControl : UserControl
     private ProgressBar _pbStatus = null!;
     private OpenFileDialog _openFileDialog = null!;
     private SecureTransferService? _transfer;
+    private CancellationTokenSource? _cancellation;
     private int _maxVal;
     private int _curVal;
 
@@ -79,6 +81,17 @@ internal sealed class SshTransferControl : UserControl
         }
 
         return $@"{connection.Domain}\{connection.Username}";
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            // A connection which is still being set up is abandoned.
+            _cancellation?.Cancel();
+        }
+
+        base.Dispose(disposing);
     }
 
     private void InitializeComponent()
@@ -169,40 +182,91 @@ internal sealed class SshTransferControl : UserControl
             return;
         }
 
+        if (!HostEndpoint.TryCreate(_txtHost.Text, port, out HostEndpoint? endpoint, out string endpointError))
+        {
+            ReportConnectFailure(endpointError);
+            return;
+        }
+
         try
         {
-            _transfer = new SecureTransferService(_txtHost.Text, _txtUser.Text, _txtPassword.Text, port, protocol, _txtLocalFile.Text, _txtRemoteFile.Text);
-            _transfer.Connect();
+            SecureTransferService transfer = new(endpoint, _txtUser.Text, _txtPassword.Text, protocol, _txtLocalFile.Text, _txtRemoteFile.Text, CreateHostKeyConnector());
+            _transfer = transfer;
+            _cancellation?.Dispose();
+            _cancellation = new CancellationTokenSource();
+            CancellationToken cancellationToken = _cancellation.Token;
 
-            if (protocol == SshTransferProtocol.Scp && _transfer.ScpClient is not null)
-            {
-                _transfer.ScpClient.Uploading += ScpClientOnUploading;
-            }
-            else
-            {
-                _transfer.AsyncCallback = _ => _pluginContext.Messages.Info("SFTP AsyncCallback completed.");
-            }
-
-            Thread thread = new(StartTransferBackground)
+            Thread thread = new(() => ConnectAndTransfer(transfer, cancellationToken))
             {
                 IsBackground = true,
             };
             thread.SetApartmentState(ApartmentState.STA);
+            DisableButtons();
             thread.Start();
         }
         catch (Exception ex)
         {
-            _pluginContext.Messages.Error(_resources.GetString("SshTransferFailed", "SSH transfer failed.") + Environment.NewLine + ex.Message);
-            _transfer?.Disconnect();
+            ReportConnectFailure(ex.Message);
             _transfer?.Dispose();
+            EnableButtons();
         }
+    }
+
+    private HostKeyConnector CreateHostKeyConnector()
+    {
+        if (_pluginContext is not IPluginStorageContext storage ||
+            storage.SettingsDirectory is not { Length: > 0 } directory ||
+            !Path.IsPathFullyQualified(directory))
+        {
+            throw new InvalidOperationException(_resources.GetString("SshHostKeyStoreLocationUnknown", "The location of the SSH known-hosts file is not available. The transfer was not started."));
+        }
+
+        KnownHostsFileStore store = new(Path.Combine(directory, KnownHostsFileStore.DefaultFileName));
+        WinFormsHostKeyPrompt prompt = new(this, _resources.GetString);
+        return new HostKeyConnector(store, prompt, message => _pluginContext.Messages.Info(message));
+    }
+
+    private void ReportConnectFailure(string reason)
+    {
+        _pluginContext.Messages.Error(_resources.GetString("SshTransferFailed", "SSH transfer failed.") + Environment.NewLine + reason);
+    }
+
+    // Runs on the transfer thread, so that the UI thread is free to ask about a host key.
+    private void ConnectAndTransfer(SecureTransferService transfer, CancellationToken cancellationToken)
+    {
+        try
+        {
+            transfer.Connect(cancellationToken);
+            cancellationToken.ThrowIfCancellationRequested();
+        }
+        catch (Exception ex)
+        {
+            if (ex is not OperationCanceledException)
+            {
+                ReportConnectFailure(ex.Message);
+            }
+
+            transfer.Dispose();
+            EnableButtons();
+            return;
+        }
+
+        if (transfer.Protocol == SshTransferProtocol.Scp && transfer.ScpClient is not null)
+        {
+            transfer.ScpClient.Uploading += ScpClientOnUploading;
+        }
+        else
+        {
+            transfer.AsyncCallback = _ => _pluginContext.Messages.Info("SFTP AsyncCallback completed.");
+        }
+
+        StartTransferBackground();
     }
 
     private void StartTransferBackground()
     {
         try
         {
-            DisableButtons();
             _pluginContext.Messages.Info($"Transfer of {Path.GetFileName(_transfer!.SourceFile)} started.");
             _transfer.Upload();
 
@@ -283,13 +347,25 @@ internal sealed class SshTransferControl : UserControl
 
     private void EnableButtons()
     {
-        if (_btnTransfer.InvokeRequired)
+        if (IsDisposed || Disposing)
         {
-            _btnTransfer.Invoke(new Action(EnableButtons));
             return;
         }
 
-        _btnTransfer.Enabled = true;
+        try
+        {
+            if (_btnTransfer.InvokeRequired)
+            {
+                _btnTransfer.Invoke(new Action(EnableButtons));
+                return;
+            }
+
+            _btnTransfer.Enabled = true;
+        }
+        catch (InvalidOperationException)
+        {
+            // The control was closed while the transfer thread was ending.
+        }
     }
 
     private void DisableButtons()

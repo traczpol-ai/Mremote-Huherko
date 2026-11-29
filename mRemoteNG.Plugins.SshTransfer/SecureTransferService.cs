@@ -1,5 +1,7 @@
 ﻿using System;
 using System.IO;
+using System.Threading;
+using mRemoteNG.Plugins.SshTransfer.HostKeys;
 using Renci.SshNet;
 using Renci.SshNet.Sftp;
 using static System.IO.FileMode;
@@ -8,17 +10,17 @@ namespace mRemoteNG.Plugins.SshTransfer;
 
 internal sealed class SecureTransferService : IDisposable
 {
-    private readonly string _host;
+    private readonly HostEndpoint _endpoint;
     private readonly string _user;
     private readonly string _password;
-    private readonly int _port;
+    private readonly HostKeyConnector _connector;
 
-    public SecureTransferService(string host, string user, string password, int port, SshTransferProtocol protocol, string sourceFile, string destinationFile)
+    public SecureTransferService(HostEndpoint endpoint, string user, string password, SshTransferProtocol protocol, string sourceFile, string destinationFile, HostKeyConnector connector)
     {
-        _host = host;
+        _endpoint = endpoint ?? throw new ArgumentNullException(nameof(endpoint));
         _user = user;
         _password = password;
-        _port = port;
+        _connector = connector ?? throw new ArgumentNullException(nameof(connector));
         Protocol = protocol;
         SourceFile = sourceFile;
         DestinationFile = destinationFile;
@@ -38,17 +40,16 @@ internal sealed class SecureTransferService : IDisposable
 
     public AsyncCallback? AsyncCallback { get; set; }
 
-    public void Connect()
+    /// <summary>Connects only to a server whose host key is trusted. Do not call on the UI thread.</summary>
+    public void Connect(CancellationToken cancellationToken = default)
     {
         if (Protocol == SshTransferProtocol.Scp)
         {
-            ScpClient = new ScpClient(_host, _port, _user, _password);
-            ScpClient.Connect();
+            ScpClient = _connector.Connect(_endpoint, () => new ScpClient(_endpoint.ConnectHost, _endpoint.Port, _user, _password), cancellationToken);
             return;
         }
 
-        SftpClient = new SftpClient(_host, _port, _user, _password);
-        SftpClient.Connect();
+        SftpClient = _connector.Connect(_endpoint, () => new SftpClient(_endpoint.ConnectHost, _endpoint.Port, _user, _password), cancellationToken);
     }
 
     public void Disconnect()

@@ -15,6 +15,9 @@
     <PackageReference Include="SSH.NET" />
   </ItemGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="mRemoteNG.Plugins.SshTransfer.Tests" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\mRemoteNG.PluginContracts\mRemoteNG.PluginContracts.csproj" PrivateAssets="all" />
   </ItemGroup>
 </Project>
