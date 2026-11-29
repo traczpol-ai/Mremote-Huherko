@@ -2154,6 +2154,9 @@ mRemoteNG will now quit and begin with the installation.</value>
   <data name="ServerNotAccessible" xml:space="preserve">
     <value>Server '{0}' was not accessible.</value>
   </data>
+  <data name="ServerCertificateNotTrusted" xml:space="preserve">
+    <value>The server certificate is not trusted. Use a trusted certificate, or select Trust server certificate on the Security tab (Advanced).</value>
+  </data>
   <data name="ConnectionSuccessful" xml:space="preserve">
     <value>Connection successful</value>
   </data>
@@ -2862,6 +2865,12 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
   </data>
   <data name="TrustServerCertificate" xml:space="preserve">
     <value>Trust server certificate:</value>
+  </data>
+  <data name="SqlTrustServerCertificateOption" xml:space="preserve">
+    <value>Accept without checking the certificate chain or server name</value>
+  </data>
+  <data name="SqlTrustServerCertificateKept" xml:space="preserve">
+    <value>SQL Server certificate verification is off for the SQL Server login already set up, as in earlier versions: any server certificate is accepted. To verify it, clear "Trust server certificate" on the Security tab of the SQL Server options (under Advanced), and test the connection.</value>
   </data>
   <data name="HostNameInCertificate" xml:space="preserve">
     <value>Host name in certificate:</value>
