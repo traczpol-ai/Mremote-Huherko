@@ -17,10 +17,12 @@ namespace mRemoteNGTests.UI.Forms
     public class PasswordFormTests
     {
         FrmPassword _passwordForm;
+        UiThreadSynchronizationContextScope _synchronizationContext;
 
         [SetUp]
         public void Setup()
         {
+            _synchronizationContext = new UiThreadSynchronizationContextScope();
             _passwordForm = CreateWatchedForm();
             _passwordForm.Show();
         }
@@ -30,11 +32,19 @@ namespace mRemoteNGTests.UI.Forms
         {
             FrmPassword form = _passwordForm;
             _passwordForm = null;
-            if (form == null)
-                return; // SetUp failed before there was a form
+            try
+            {
+                if (form == null)
+                    return; // SetUp failed before there was a form
 
-            form.Dispose();
-            AssertReleased(form);
+                form.Dispose();
+                AssertReleased(form);
+            }
+            finally
+            {
+                _synchronizationContext?.Dispose();
+                _synchronizationContext = null;
+            }
         }
 
         // A UI thread exception report then includes the state of this form.
@@ -310,6 +320,25 @@ namespace mRemoteNGTests.UI.Forms
             Assert.That(guard.GetExceptions(), Is.Empty);
         }
 
+        [Test]
+        public void StrengthEvaluationCompletesOnTheUiThread()
+        {
+            BackgroundWorker worker = GetPrivateField<BackgroundWorker>(_passwordForm, "_strengthWorker");
+            // The handler of the form is detached: on another thread it would create windows there, and
+            // disposing the form could then hang the test run instead of failing this test.
+            worker.RunWorkerCompleted -= typeof(FrmPassword)
+                .GetMethod("StrengthWorker_RunWorkerCompleted", BindingFlags.Instance | BindingFlags.NonPublic)
+                .CreateDelegate<RunWorkerCompletedEventHandler>(_passwordForm);
+            int? completionThread = null;
+            worker.RunWorkerCompleted += (_, _) => completionThread = Environment.CurrentManagedThreadId;
+
+            _passwordForm.FindControl<TextBox>("txtPassword").Text = "password";
+            PumpMessagesUntil(() => completionThread.HasValue, TimeSpan.FromSeconds(5));
+
+            Assert.That(completionThread, Is.EqualTo(Environment.CurrentManagedThreadId),
+                "The evaluation did not complete on the UI thread, so updating the form can overlap with disposing it");
+        }
+
         private static IEnumerable<Control> Descendants(Control parent) =>
             parent.Controls.Cast<Control>().SelectMany(child => Descendants(child).Prepend(child));
 
@@ -375,6 +404,28 @@ namespace mRemoteNGTests.UI.Forms
             _ = passwordForm.GetKey(ownerForm);
 
             Assert.That(capturedOwner, Is.SameAs(ownerForm));
+        }
+
+        // NUnit's synchronization context runs posted callbacks on the thread pool. An application has the
+        // Windows Forms context instead: BackgroundWorker completions then run on the UI thread and cannot
+        // overlap with disposing the form. A message loop that ends removes an automatically installed
+        // context, therefore automatic installation is off while this one is in place.
+        private sealed class UiThreadSynchronizationContextScope : IDisposable
+        {
+            private readonly SynchronizationContext _previous = SynchronizationContext.Current;
+            private readonly bool _previousAutoInstall = WindowsFormsSynchronizationContext.AutoInstall;
+
+            public UiThreadSynchronizationContextScope()
+            {
+                WindowsFormsSynchronizationContext.AutoInstall = false;
+                SynchronizationContext.SetSynchronizationContext(new WindowsFormsSynchronizationContext());
+            }
+
+            public void Dispose()
+            {
+                SynchronizationContext.SetSynchronizationContext(_previous);
+                WindowsFormsSynchronizationContext.AutoInstall = _previousAutoInstall;
+            }
         }
     }
 }
