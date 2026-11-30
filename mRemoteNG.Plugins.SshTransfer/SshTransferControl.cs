@@ -4,7 +4,6 @@ using System.IO;
 using System.Threading;
 using System.Windows.Forms;
 using mRemoteNG.PluginContracts;
-using Renci.SshNet.Common;
 
 namespace mRemoteNG.Plugins.SshTransfer;
 
@@ -34,6 +33,7 @@ internal sealed class SshTransferControl : UserControl
     private ProgressBar _pbStatus = null!;
     private OpenFileDialog _openFileDialog = null!;
     private SecureTransferService? _transfer;
+    private TransferSession? _scpSession;
     private int _maxVal;
     private int _curVal;
 
@@ -169,19 +169,18 @@ internal sealed class SshTransferControl : UserControl
             return;
         }
 
+        if (protocol == SshTransferProtocol.Scp)
+        {
+            StartScp(new SecureTransferService(_txtHost.Text, _txtUser.Text, _txtPassword.Text, port, protocol, _txtLocalFile.Text, _txtRemoteFile.Text));
+            return;
+        }
+
         try
         {
             _transfer = new SecureTransferService(_txtHost.Text, _txtUser.Text, _txtPassword.Text, port, protocol, _txtLocalFile.Text, _txtRemoteFile.Text);
             _transfer.Connect();
 
-            if (protocol == SshTransferProtocol.Scp && _transfer.ScpClient is not null)
-            {
-                _transfer.ScpClient.Uploading += ScpClientOnUploading;
-            }
-            else
-            {
-                _transfer.AsyncCallback = _ => _pluginContext.Messages.Info("SFTP AsyncCallback completed.");
-            }
+            _transfer.AsyncCallback = _ => _pluginContext.Messages.Info("SFTP AsyncCallback completed.");
 
             Thread thread = new(StartTransferBackground)
             {
@@ -232,11 +231,49 @@ internal sealed class SshTransferControl : UserControl
         }
     }
 
-    private void ScpClientOnUploading(object? sender, ScpUploadEventArgs e)
+    /// <summary>
+    /// Connects on the calling UI thread and uploads on a thread of its own. Returns null, and leaves
+    /// <paramref name="transfer"/> unused, while another SCP transfer is running.
+    /// </summary>
+    internal TransferSession? StartScp(ITransferService transfer)
     {
-        int max = e.Size > int.MaxValue ? Convert.ToInt32(e.Size / 1024) : Convert.ToInt32(e.Size);
-        int cur = e.Size > int.MaxValue ? Convert.ToInt32(e.Uploaded / 1024) : Convert.ToInt32(e.Uploaded);
-        UpdateProgress(cur, max);
+        if (_scpSession is { IsFinished: false })
+        {
+            return null;
+        }
+
+        SynchronizationContext uiContext = SynchronizationContext.Current ?? new WindowsFormsSynchronizationContext();
+        TransferSession session = new(
+            transfer,
+            _pluginContext.Messages,
+            new ControlTransferView(this, _pbStatus, _btnTransfer, uiContext),
+            _resources.GetString("SshTransferFailed", "SSH transfer failed."),
+            _resources.GetString("SshBackgroundTransferFailed", "SSH background transfer failed."));
+        _scpSession = session;
+
+        if (!session.Connect())
+        {
+            return session;
+        }
+
+        Thread thread = new(session.Run)
+        {
+            IsBackground = true,
+        };
+        thread.SetApartmentState(ApartmentState.STA);
+        thread.Start();
+        return session;
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            // Closing the tab stops a running SCP upload. This does not wait for it.
+            _scpSession?.Cancel();
+        }
+
+        base.Dispose(disposing);
     }
 
     private bool AllFieldsSet()

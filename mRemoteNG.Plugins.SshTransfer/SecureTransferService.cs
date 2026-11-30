@@ -1,17 +1,19 @@
 ﻿using System;
 using System.IO;
+using System.Threading;
 using Renci.SshNet;
 using Renci.SshNet.Sftp;
 using static System.IO.FileMode;
 
 namespace mRemoteNG.Plugins.SshTransfer;
 
-internal sealed class SecureTransferService : IDisposable
+internal sealed class SecureTransferService : ITransferService
 {
     private readonly string _host;
     private readonly string _user;
     private readonly string _password;
     private readonly int _port;
+    private volatile bool _scpClosed;
 
     public SecureTransferService(string host, string user, string password, int port, SshTransferProtocol protocol, string sourceFile, string destinationFile)
     {
@@ -42,7 +44,7 @@ internal sealed class SecureTransferService : IDisposable
     {
         if (Protocol == SshTransferProtocol.Scp)
         {
-            ScpClient = new ScpClient(_host, _port, _user, _password);
+            ScpClient = new ScpClient(_host, _port, _user, _password) { KeepAliveInterval = TransferLimits.KeepAliveInterval };
             ScpClient.Connect();
             return;
         }
@@ -55,26 +57,34 @@ internal sealed class SecureTransferService : IDisposable
     {
         if (Protocol == SshTransferProtocol.Scp)
         {
-            ScpClient?.Disconnect();
+            // A client closed to stop its upload is being disposed by CloseScp already.
+            if (!_scpClosed)
+            {
+                ScpClient?.Disconnect();
+            }
+
             return;
         }
 
         SftpClient?.Disconnect();
     }
 
-    public void Upload()
+    /// <summary>Uploads with SCP. See <see cref="ScpUpload"/>.</summary>
+    public void Upload(Action<ulong, ulong> progress, Action<string> log, CancellationToken cancellationToken)
     {
-        if (Protocol == SshTransferProtocol.Scp)
+        cancellationToken.ThrowIfCancellationRequested();
+        if (Protocol != SshTransferProtocol.Scp || ScpClient?.IsConnected != true)
         {
-            if (ScpClient?.IsConnected != true)
-            {
-                throw new InvalidOperationException("SCP Not Connected!");
-            }
-
-            ScpClient.Upload(new FileInfo(SourceFile), DestinationFile);
-            return;
+            throw new InvalidOperationException("SCP Not Connected!");
         }
 
+        SshNetScpUploadClient client = new(ScpClient, CloseScp);
+        ScpUpload.Run(client, SourceFile, DestinationFile, progress, log, cancellationToken);
+    }
+
+    /// <summary>Starts an SFTP upload.</summary>
+    public void Upload()
+    {
         if (SftpClient?.IsConnected != true)
         {
             throw new InvalidOperationException("SFTP Not Connected!");
@@ -85,8 +95,18 @@ internal sealed class SecureTransferService : IDisposable
 
     public void Dispose()
     {
-        ScpClient?.Dispose();
+        if (!_scpClosed)
+        {
+            ScpClient?.Dispose();
+        }
+
         SftpClient?.Dispose();
         GC.SuppressFinalize(this);
+    }
+
+    private void CloseScp()
+    {
+        _scpClosed = true;
+        ScpClient?.Dispose();
     }
 }
