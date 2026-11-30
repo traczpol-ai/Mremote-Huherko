@@ -37,6 +37,8 @@ namespace mRemoteNG.Connection.Protocol
         private string? _temporaryPrivateKeyPath;
         // Read from 1Password by ReadExternalCredentialsAsync, and used once by Connect
         private ExternalConnectors.OP.OnePasswordRead _onePasswordRead;
+        // Cancelled when the connection ends, so that the one-time password is not offered any longer
+        private CancellationTokenSource? _sshOtpCancellation;
 
         #region Public Properties
 
@@ -80,6 +82,7 @@ namespace mRemoteNG.Connection.Protocol
 
         private void ProcessExited(object sender, EventArgs e)
         {
+            StopServingSshOtp();
             CleanupTemporaryPrivateKey();
             CleanupEmbeddedPutty();
             Event_Closed(this);
@@ -571,21 +574,11 @@ namespace mRemoteNG.Connection.Protocol
                                 Runtime.MessageCollector.AddMessage(MessageClass.ErrorMsg, "Cannot connect to VaultOpenbao ssh otp: " + ex.Message);
                                 return false;
                             }
-                            System.Threading.Tasks.Task.Run(async () => {
-                                using NamedPipeServerStream server = CreatePipeServer(pipename);
-                                var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10)).Token;
-                                await server.WaitForConnectionAsync(cts);
-                                using var reader = new StreamReader(server, Utf8NoBom, detectEncodingFromByteOrderMarks: false, bufferSize: 1024, leaveOpen: true);
-                                using var writer = new StreamWriter(server, Utf8NoBom, bufferSize: 1024, leaveOpen: true) { AutoFlush = true };
-                                string? pingMessage = await reader.ReadLineAsync(cts);
-                                if (pingMessage != "ping") throw new FormatException("Invalid ping from VaultOpenbao SSH OTP plugin");
-                                await writer.WriteLineAsync("pong");
-                                string dataRequest = await reader.ReadLineAsync(cts) ?? throw new FormatException("Invalid data request from VaultOpenbao SSH OTP plugin");
-                                var data = DeserializeData(dataRequest);
-                                if (data.Username != username || data.Hostname != InterfaceControl.Info.Hostname || data.Port != InterfaceControl.Info.Port)
-                                    throw new FormatException("Mismatched data request from VaultOpenbao SSH OTP plugin");
-                                await writer.WriteLineAsync(password);
-                            }).ConfigureAwait(false);
+                            StopServingSshOtp();
+                            _sshOtpCancellation = new CancellationTokenSource();
+                            // The pipe exists when this call returns, before PuTTY and its plugin start.
+                            _ = ServeSshOtpAsync(pipename, password, username, InterfaceControl.Info.Hostname,
+                                                 InterfaceControl.Info.Port, SshOtpPipeTimeout, _sshOtpCancellation.Token);
                         }
 
                         // use private key if specified
@@ -792,6 +785,7 @@ namespace mRemoteNG.Connection.Protocol
 
         public override void Close()
         {
+            StopServingSshOtp();
             CleanupTemporaryPrivateKey();
             CleanupEmbeddedPutty();
 
@@ -967,6 +961,58 @@ namespace mRemoteNG.Connection.Protocol
                 outBufferSize: 0,
                 pipeSecurity);
         }
+
+        // How long the one-time password waits for PuTTY's authentication plugin. PuTTY starts the plugin only after
+        // the host key is accepted, and the plugin asks for the password only when the server does, so the wait has to
+        // cover the user answering PuTTY and a slow server. It ends sooner when the connection ends.
+        internal static readonly TimeSpan SshOtpPipeTimeout = TimeSpan.FromMinutes(5);
+
+        /// <summary>
+        /// Serves the one-time password to the authentication plugin: answers its ping, then writes the password in
+        /// reply to a request which names the expected user, host and port.
+        /// </summary>
+        /// <param name="connectionEnded">Ends the wait without a warning.</param>
+        internal static async Task ServeSshOtpAsync(string pipeName, string password, string username, string hostname,
+                                                    int port, TimeSpan timeout, CancellationToken connectionEnded) {
+            try {
+                using CancellationTokenSource cts = CancellationTokenSource.CreateLinkedTokenSource(connectionEnded);
+                cts.CancelAfter(timeout);
+                using NamedPipeServerStream server = CreatePipeServer(pipeName);
+                await server.WaitForConnectionAsync(cts.Token).ConfigureAwait(false);
+                using var reader = new StreamReader(server, Utf8NoBom, detectEncodingFromByteOrderMarks: false, bufferSize: 1024, leaveOpen: true);
+                using var writer = new StreamWriter(server, Utf8NoBom, bufferSize: 1024, leaveOpen: true) { AutoFlush = true };
+                string? pingMessage = await reader.ReadLineAsync(cts.Token).ConfigureAwait(false);
+                if (pingMessage != "ping") throw new FormatException("Invalid ping from VaultOpenbao SSH OTP plugin");
+                await writer.WriteLineAsync("pong".AsMemory(), cts.Token).ConfigureAwait(false);
+                string? dataRequest = await reader.ReadLineAsync(cts.Token).ConfigureAwait(false);
+                if (dataRequest == null) {
+                    // The plugin has ended, for example because the server accepted another way to log in.
+                    Runtime.MessageCollector.AddMessage(MessageClass.InformationMsg,
+                        "SSH OTP: the authentication plugin ended without asking for the one-time password.", true);
+                    return;
+                }
+                var data = DeserializeData(dataRequest);
+                if (data.Username != username || data.Hostname != hostname || data.Port != port)
+                    throw new FormatException("Mismatched data request from VaultOpenbao SSH OTP plugin");
+                await writer.WriteLineAsync(password.AsMemory(), cts.Token).ConfigureAwait(false);
+            } catch (Exception) when (connectionEnded.IsCancellationRequested) {
+                // The connection has ended, so nobody waits for the password.
+            } catch (OperationCanceledException) {
+                Runtime.MessageCollector.AddMessage(MessageClass.WarningMsg,
+                    $"SSH OTP: PuTTY's authentication plugin did not fetch the one-time password within {timeout:g}. Connect again.");
+            } catch (Exception ex) {
+                Runtime.MessageCollector.AddMessage(MessageClass.WarningMsg,
+                    $"SSH OTP: the exchange with PuTTY's authentication plugin failed. {ex.GetType().Name}: {ex.Message}");
+            }
+        }
+
+        private void StopServingSshOtp() {
+            CancellationTokenSource? cancellation = Interlocked.Exchange(ref _sshOtpCancellation, null);
+            if (cancellation == null) return;
+            cancellation.Cancel();
+            cancellation.Dispose();
+        }
+
         private static (string Username, string Hostname, uint Port) DeserializeData(string data) {
             var strings = data.Split(':');
             if (strings.Length != 3) {
