@@ -1,19 +1,25 @@
 ﻿using System;
-using System.IO;
 using System.Threading;
 using mRemoteNG.Plugins.SshTransfer.HostKeys;
 using Renci.SshNet;
-using Renci.SshNet.Sftp;
-using static System.IO.FileMode;
 
 namespace mRemoteNG.Plugins.SshTransfer;
 
-internal sealed class SecureTransferService : IDisposable
+internal sealed class SecureTransferService : ITransferService
 {
+    /// <summary>
+    /// How long SSH.NET waits for an answer of the server while an SFTP connection is being opened.
+    /// The default of the library is no limit. An upload sets its own limit, see
+    /// <see cref="TransferLimits.Confirmation"/>.
+    /// </summary>
+    private static readonly TimeSpan SftpConnectTimeout = TimeSpan.FromSeconds(60);
+
     private readonly HostEndpoint _endpoint;
     private readonly string _user;
     private readonly string _password;
     private readonly HostKeyConnector _connector;
+    private volatile bool _sftpAborted;
+    private volatile bool _scpClosed;
 
     public SecureTransferService(HostEndpoint endpoint, string user, string password, SshTransferProtocol protocol, string sourceFile, string destinationFile, HostKeyConnector connector)
     {
@@ -36,35 +42,51 @@ internal sealed class SecureTransferService : IDisposable
 
     public SftpClient? SftpClient { get; private set; }
 
-    public SftpUploadAsyncResult? AsyncResult { get; private set; }
-
-    public AsyncCallback? AsyncCallback { get; set; }
-
     /// <summary>Connects only to a server whose host key is trusted. Do not call on the UI thread.</summary>
     public void Connect(CancellationToken cancellationToken = default)
     {
         if (Protocol == SshTransferProtocol.Scp)
         {
-            ScpClient = _connector.Connect(_endpoint, () => new ScpClient(_endpoint.ConnectHost, _endpoint.Port, _user, _password), cancellationToken);
+            ScpClient = _connector.Connect(
+                _endpoint,
+                () => new ScpClient(_endpoint.ConnectHost, _endpoint.Port, _user, _password) { KeepAliveInterval = TransferLimits.KeepAliveInterval },
+                cancellationToken);
             return;
         }
 
-        SftpClient = _connector.Connect(_endpoint, () => new SftpClient(_endpoint.ConnectHost, _endpoint.Port, _user, _password), cancellationToken);
+        SftpClient = _connector.Connect(
+            _endpoint,
+            () => new SftpClient(_endpoint.ConnectHost, _endpoint.Port, _user, _password)
+            {
+                OperationTimeout = SftpConnectTimeout,
+                KeepAliveInterval = TransferLimits.KeepAliveInterval,
+            },
+            cancellationToken);
     }
 
     public void Disconnect()
     {
         if (Protocol == SshTransferProtocol.Scp)
         {
-            ScpClient?.Disconnect();
+            // A client closed to stop its upload is being disposed by CloseScp already.
+            if (!_scpClosed)
+            {
+                ScpClient?.Disconnect();
+            }
+
             return;
         }
 
-        SftpClient?.Disconnect();
+        // An aborted client is being closed by AbortSftp already.
+        if (!_sftpAborted)
+        {
+            SftpClient?.Disconnect();
+        }
     }
 
-    public void Upload()
+    public void Upload(Action<ulong, ulong> progress, Action<string> log, CancellationToken cancellationToken)
     {
+        cancellationToken.ThrowIfCancellationRequested();
         if (Protocol == SshTransferProtocol.Scp)
         {
             if (ScpClient?.IsConnected != true)
@@ -72,7 +94,7 @@ internal sealed class SecureTransferService : IDisposable
                 throw new InvalidOperationException("SCP Not Connected!");
             }
 
-            ScpClient.Upload(new FileInfo(SourceFile), DestinationFile);
+            ScpUpload.Run(new SshNetScpUploadClient(ScpClient, CloseScp), SourceFile, DestinationFile, progress, log, cancellationToken);
             return;
         }
 
@@ -81,13 +103,43 @@ internal sealed class SecureTransferService : IDisposable
             throw new InvalidOperationException("SFTP Not Connected!");
         }
 
-        AsyncResult = (SftpUploadAsyncResult)SftpClient.BeginUploadFile(new FileStream(SourceFile, Open), DestinationFile, AsyncCallback);
+        SftpUpload.Run(new SshNetSftpUploadClient(SftpClient, () => AbortSftp(log)), SourceFile, DestinationFile, progress, log, cancellationToken);
     }
 
     public void Dispose()
     {
-        ScpClient?.Dispose();
-        SftpClient?.Dispose();
+        if (!_scpClosed)
+        {
+            ScpClient?.Dispose();
+        }
+
+        if (!_sftpAborted)
+        {
+            SftpClient?.Dispose();
+        }
+
         GC.SuppressFinalize(this);
+    }
+
+    private void CloseScp()
+    {
+        _scpClosed = true;
+        ScpClient?.Dispose();
+    }
+
+    /// <summary>
+    /// Closes the socket, which never blocks and ends a pending send as well as the waits for the
+    /// server. The client is then disconnected and disposed as usual. If the socket cannot be reached,
+    /// only disposing the client is left, and that may block.
+    /// </summary>
+    private void AbortSftp(Action<string> log)
+    {
+        if (SftpClient is not null && SshNetSocket.TryClose(SftpClient, log))
+        {
+            return;
+        }
+
+        _sftpAborted = true;
+        SftpClient?.Dispose();
     }
 }

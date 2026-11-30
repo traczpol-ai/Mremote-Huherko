@@ -20,6 +20,7 @@ namespace mRemoteNG.Plugins.SshTransfer.Tests.Support;
 /// The part of an SSH server which is needed to observe a client up to user authentication:
 /// version exchange, diffie-hellman-group14-sha256, aes128-ctr, hmac-sha2-256 and password
 /// authentication. It records what each connection sent. It listens on the loopback interface only.
+/// With <see cref="Sftp"/> set it also takes SFTP uploads from an authenticated client.
 /// </summary>
 internal sealed class FakeSshServer : IDisposable
 {
@@ -47,6 +48,9 @@ internal sealed class FakeSshServer : IDisposable
     }
 
     public bool AcceptPassword { get; set; }
+
+    /// <summary>How connections accepted from now on answer an SFTP upload; null means no SFTP.</summary>
+    public FakeSftpBehaviour? Sftp { get; set; }
 
     /// <summary>True if any connection has sent an authentication request so far.</summary>
     public bool SawAuthentication
@@ -101,7 +105,7 @@ internal sealed class FakeSshServer : IDisposable
                 return;
             }
 
-            FakeSshConnection connection = new(_hostKey, AcceptPassword);
+            FakeSshConnection connection = new(_hostKey, AcceptPassword, Sftp);
             lock (_sync)
             {
                 _connections.Add(connection);
@@ -137,13 +141,21 @@ internal sealed class FakeSshConnection
     private uint _receiveSequence;
     private uint _sendSequence;
     private volatile bool _sentNewKeys;
+    private bool _authenticated;
     private volatile int _authenticationRequests;
 
-    public FakeSshConnection(FakeHostKey hostKey, bool acceptPassword)
+    public FakeSshConnection(FakeHostKey hostKey, bool acceptPassword, FakeSftpBehaviour? sftpBehaviour)
     {
         _hostKey = hostKey;
         _acceptPassword = acceptPassword;
+        if (sftpBehaviour is FakeSftpBehaviour behaviour)
+        {
+            Sftp = new FakeSftpSession(behaviour, SendPacket);
+        }
     }
+
+    /// <summary>The SFTP part of the connection, if the server offers SFTP.</summary>
+    public FakeSftpSession Sftp { get; }
 
     public ManualResetEventSlim Finished { get; } = new(false);
 
@@ -271,6 +283,11 @@ internal sealed class FakeSshConnection
             message = ReadPacket();
             if (message[0] != UserAuthRequest)
             {
+                if (Sftp is not null && _authenticated)
+                {
+                    Sftp.Handle(message);
+                }
+
                 continue;
             }
 
@@ -290,7 +307,8 @@ internal sealed class FakeSshConnection
             }
 
             _authenticationRequests++;
-            SendPacket(password && _acceptPassword
+            _authenticated = password && _acceptPassword;
+            SendPacket(_authenticated
                 ? [UserAuthSuccess]
                 : Wire.Concat([UserAuthFailure], Wire.Field("password"), [0]));
         }
@@ -532,6 +550,20 @@ internal sealed class WireReader
     }
 
     public byte Byte() => _data[_offset++];
+
+    public uint UInt32()
+    {
+        uint value = BinaryPrimitives.ReadUInt32BigEndian(_data.AsSpan(_offset, 4));
+        _offset += 4;
+        return value;
+    }
+
+    public ulong UInt64()
+    {
+        ulong value = BinaryPrimitives.ReadUInt64BigEndian(_data.AsSpan(_offset, 8));
+        _offset += 8;
+        return value;
+    }
 
     public byte[] Field()
     {

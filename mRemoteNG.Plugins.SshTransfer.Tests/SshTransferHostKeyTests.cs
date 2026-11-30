@@ -89,7 +89,7 @@ public class SshTransferHostKeyTests
             Assert.That(_store.Find(_endpoint), Is.Null);
             Assert.That(service.ScpClient, Is.Null);
             Assert.That(service.SftpClient, Is.Null);
-            Assert.Throws<InvalidOperationException>(() => service.Upload());
+            Assert.Throws<InvalidOperationException>(() => service.Upload((_, _) => { }, _ => { }, CancellationToken.None));
         });
         AssertNothingWasSent(1);
     }
@@ -179,7 +179,7 @@ public class SshTransferHostKeyTests
             Assert.That(prompt.Requests.Single().PresentedKey, Is.EqualTo(presented));
             Assert.That(error.Message, Does.Contain(saved.Fingerprint).And.Contain(presented.Fingerprint).And.Contain("CHANGED"));
             Assert.That(_store.Find(_endpoint), Is.EqualTo(saved));
-            Assert.Throws<InvalidOperationException>(() => service.Upload());
+            Assert.Throws<InvalidOperationException>(() => service.Upload((_, _) => { }, _ => { }, CancellationToken.None));
         });
         AssertNothingWasSent(1);
     }
