@@ -1,5 +1,8 @@
+using System;
+using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
+using mRemoteNG.App;
 
 namespace mRemoteNG.Connection.Protocol
 {
@@ -28,6 +31,64 @@ namespace mRemoteNG.Connection.Protocol
                 e.SuppressKeyPress = true;
                 console.WriteOutput("\n", console.ForeColor);
             };
+        }
+
+        /// <summary>
+        /// Pastes the text of the clipboard with the right mouse button. A right click on selected text copies
+        /// it instead, as in the Windows console. The parameters replace the clipboard in tests.
+        /// </summary>
+        internal static void AddRightClickCopyAndPaste(this ConsoleControl.ConsoleControl console,
+                                                       Func<string> readClipboard = null,
+                                                       Action<string> writeClipboard = null)
+        {
+            readClipboard ??= Clipboard.GetText;
+            writeClipboard ??= Clipboard.SetText;
+            RichTextBox textBox = console.InternalRichTextBox;
+
+            textBox.MouseUp += (_, e) =>
+            {
+                if (e.Button != MouseButtons.Right) return;
+
+                if (textBox.SelectionLength == 0)
+                {
+                    Paste(console, readClipboard);
+                    return;
+                }
+
+                string selected = textBox.SelectedText.ReplaceLineEndings();
+                UseClipboard(() => writeClipboard(selected));
+                textBox.Select(textBox.TextLength, 0);
+            };
+        }
+
+        private static void Paste(ConsoleControl.ConsoleControl console, Func<string> readClipboard)
+        {
+            RichTextBox textBox = console.InternalRichTextBox;
+            if (textBox.ReadOnly) return;
+
+            string text = null;
+            UseClipboard(() => text = readClipboard());
+            // Without line breaks at the end, so that a pasted command waits on its line for Enter.
+            text = text?.TrimEnd('\r', '\n');
+            if (string.IsNullOrEmpty(text)) return;
+
+            // The input is at the end, wherever the caret is. Plain text gets the color of the console.
+            textBox.Select(textBox.TextLength, 0);
+            textBox.SelectionColor = console.ForeColor;
+            textBox.SelectedText = text;
+            textBox.ScrollToCaret();
+        }
+
+        private static void UseClipboard(Action action)
+        {
+            try
+            {
+                action();
+            }
+            catch (ExternalException ex) // for example while another program holds the clipboard
+            {
+                Runtime.MessageCollector?.AddExceptionStackTrace("Couldn't use the clipboard", ex);
+            }
         }
 
         /// <summary>

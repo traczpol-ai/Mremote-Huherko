@@ -32,6 +32,7 @@ namespace mRemoteNG.Connection.Protocol
                     IsInputEnabled = true
                 };
                 console.PrepareInput();
+                console.AddRightClickCopyAndPaste();
                 // The control goes away with its tab, however that is closed. By then it has no window, so the
                 // library does not call into it when it learns that the process has ended.
                 console.Disposed += (_, _) => StopProcess(console, StopsChildProcesses);

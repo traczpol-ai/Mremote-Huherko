@@ -24,12 +24,14 @@ public class ConsoleControlInputTests
     private ConsoleControl.ConsoleControl _console;
     private RichTextBox _textBox;
     private List<string> _sent;
+    private List<string> _copied;
 
     [SetUp]
     public void SetUp()
     {
         _console = new ConsoleControl.ConsoleControl();
         _sent = [];
+        _copied = [];
         _console.OnConsoleInput += (_, args) => _sent.Add(args.Content);
         _textBox = _console.InternalRichTextBox;
     }
@@ -177,6 +179,59 @@ public class ConsoleControlInputTests
         }
     }
 
+    [Test]
+    public void ARightClickPastesAtTheEndOfTheInput()
+    {
+        _console.ForeColor = Color.Lime;
+        PrepareWithClipboard("whoami\r\n");
+        Show();
+        _console.WriteOutput("$ ", Color.White);
+        _textBox.Select(0, 0);
+
+        Click(MouseButtons.Right);
+
+        Assert.That(_textBox.Text, Is.EqualTo("$ whoami"));
+        Assert.That(_sent, Is.Empty);
+        _textBox.Select(2, 1);
+        Assert.That(_textBox.SelectionColor.ToArgb(), Is.EqualTo(Color.Lime.ToArgb()));
+        _textBox.Select(_textBox.TextLength, 0);
+        PressEnter();
+        Assert.That(_sent, Is.EqualTo(new[] { "whoami" }));
+    }
+
+    [Test]
+    public void ARightClickOnSelectedTextCopiesIt()
+    {
+        PrepareWithClipboard("not to be pasted");
+        Show();
+        _console.WriteOutput("first\nsecond\n", Color.White);
+        _textBox.Select(0, "first\nsecond".Length);
+
+        Click(MouseButtons.Right);
+
+        Assert.That(_copied, Is.EqualTo(new[] { "first" + Environment.NewLine + "second" }));
+        Assert.That(_textBox.Text, Is.EqualTo("first\nsecond\n"));
+        Assert.That(_textBox.SelectionLength, Is.Zero);
+        Assert.That(_textBox.SelectionStart, Is.EqualTo(_textBox.TextLength));
+    }
+
+    [Test]
+    public void ARightClickPastesNothingBeforeTheProcessStarts()
+    {
+        PrepareWithClipboard("whoami");
+
+        Click(MouseButtons.Right);
+
+        Assert.That(_textBox.Text, Is.Empty);
+    }
+
+    // Prepares the console as the protocols do, with a clipboard which holds the given text.
+    private void PrepareWithClipboard(string text)
+    {
+        _console.PrepareInput();
+        _console.AddRightClickCopyAndPaste(() => text, _copied.Add);
+    }
+
     // Creates the window handles and allows typing, as a started process does.
     private void Show()
     {
@@ -187,6 +242,10 @@ public class ConsoleControlInputTests
     }
 
     private void TypeText(string text) => _textBox.SelectedText = text;
+
+    private void Click(MouseButtons button) =>
+        typeof(Control).GetMethod("OnMouseUp", BindingFlags.Instance | BindingFlags.NonPublic)
+                       .Invoke(_textBox, [new MouseEventArgs(button, 1, 0, 0, 0)]);
 
     // Raises KeyDown of the text box, which runs the handlers in the order in which they were added.
     private KeyEventArgs PressEnter()
