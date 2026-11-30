@@ -1,5 +1,6 @@
 using System;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Drawing;
 using System.Runtime.Versioning;
 using mRemoteNG.App;
@@ -49,11 +50,14 @@ namespace mRemoteNG.Connection.Protocol
             }
         }
 
-        protected void StartConsoleProcess(string fileName, string arguments)
+        protected void StartConsoleProcess(string fileName, string arguments) =>
+            StartConsoleProcess(new ProcessStartInfo(fileName, arguments));
+
+        protected void StartConsoleProcess(ProcessStartInfo startInfo)
         {
             // The control drops output which arrives before it has a window.
             _ = ConsoleView.Handle;
-            ConsoleView.StartProcess(fileName, arguments);
+            ConsoleView.StartProcess(startInfo);
         }
 
         public override void Focus()

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 using System.Drawing;
 using System.Runtime.Versioning;
 using mRemoteNG.App;
@@ -11,6 +12,14 @@ namespace mRemoteNG.Connection.Protocol.PowerShell
     public class ProtocolPowerShell(ConnectionInfo connectionInfo) : ConsoleProtocolBase
     {
         #region Private Fields
+
+        // The environment variables which hand the connection values to the PowerShell process.
+        internal const string HostnameVariable = "MREMOTENG_PS_HOSTNAME";
+        internal const string UsernameVariable = "MREMOTENG_PS_USERNAME";
+        internal const string PasswordVariable = "MREMOTENG_PS_PASSWORD";
+
+        // Maximum number of login attempts; can be configured through options.
+        private const int MaxLoginAttempts = 3;
 
         private readonly ConnectionInfo _connectionInfo = connectionInfo;
 
@@ -30,16 +39,10 @@ namespace mRemoteNG.Connection.Protocol.PowerShell
             {
                 Runtime.MessageCollector?.AddMessage(MessageClass.InformationMsg, "Attempting to start remote PowerShell session.", true);
 
-                /*
-                 * Prepair powershell script parameter and create script
-                 */
                 // Path to the Windows PowerShell executable; can be configured through options.
                 //string psExe = @"C:\Windows\system32\WindowsPowerShell\v1.0\PowerShell.exe"; //old ps
                 string psExe = @"C:\Program Files\PowerShell\7\pwsh.exe"; //new ps
                 //string psExe = @"%LocalAppData%\Microsoft\WindowsApps\wt.exe"; //test for terminal
-
-                // Maximum number of login attempts; can be configured through options.
-                int psLoginAttempts = 3;
 
                 string psUsername;
                 if (string.IsNullOrEmpty(_connectionInfo.Domain))
@@ -49,12 +52,70 @@ namespace mRemoteNG.Connection.Protocol.PowerShell
                     // Set the username to Domain\Username if Domain is not empty
                     psUsername = $"{_connectionInfo.Domain}\\{_connectionInfo.Username}";
 
-                /* 
-                 * The PowerShell script is designed to facilitate multiple login attempts to a remote host using user-provided credentials,
-                 * with an option to specify the maximum number of attempts.
-                 * It handles username and password entry, attempts to establish a PSSession, and reports on login outcomes, ensuring a graceful exit in case of repeated failures.
-                 */
-                string psScriptBlock = $@"
+                StartConsoleProcess(BuildStartInfo(psExe, _connectionInfo.Hostname, psUsername, _connectionInfo.Password));
+
+                base.Connect();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Runtime.MessageCollector?.AddExceptionMessage(Language.ConnectionFailed, ex);
+                return false;
+            }
+        }
+
+        #endregion
+
+        #region Internal Methods
+
+        /// <summary>
+        /// Describes the PowerShell process of the connection. The hostname, username and password come from the
+        /// connections file, and PowerShell runs what follows -Command as code, so they are not part of the command
+        /// line. The process gets them in environment variables, which the command passes to the script as values.
+        /// This also keeps the password out of the command line which other programs and logs can read.
+        /// </summary>
+        internal static ProcessStartInfo BuildStartInfo(string psExe, string hostname, string username, string password)
+        {
+            hostname ??= string.Empty;
+            username ??= string.Empty;
+            password ??= string.Empty;
+
+            ProcessStartInfo startInfo = new(psExe);
+            //* The -NoProfile parameter would be a valuable addition but should be able to be deactivated.
+            startInfo.ArgumentList.Add("-NoExit");
+
+            // Without a remote host the connection is only a local shell.
+            string target = hostname.Trim();
+            if (target.Length == 0 || target.Equals("localhost", StringComparison.OrdinalIgnoreCase))
+                return startInfo;
+
+            // An environment variable ends at a NUL character; the rest could define further variables.
+            if (hostname.Contains('\0') || username.Contains('\0') || password.Contains('\0'))
+                throw new ArgumentException("The hostname, username and password must not contain a NUL character.");
+
+            startInfo.Environment[HostnameVariable] = hostname;
+            startInfo.Environment[UsernameVariable] = username;
+            startInfo.Environment[PasswordVariable] = password;
+
+            startInfo.ArgumentList.Add("-Command");
+            startInfo.ArgumentList.Add($"& {{ {BuildLoginScript()} }} -Hostname $env:{HostnameVariable} " +
+                                       $"-Username $env:{UsernameVariable} -Password $env:{PasswordVariable} " +
+                                       $"-LoginAttempts {MaxLoginAttempts}");
+            return startInfo;
+        }
+
+        #endregion
+
+        #region Private Methods
+
+        /*
+         * The PowerShell script is designed to facilitate multiple login attempts to a remote host using user-provided credentials,
+         * with an option to specify the maximum number of attempts.
+         * It handles username and password entry, attempts to establish a PSSession, and reports on login outcomes, ensuring a graceful exit in case of repeated failures.
+         */
+        private static string BuildLoginScript()
+        {
+            return $@"
                     [CmdletBinding()]
                     param (
                         [Parameter(Mandatory=$true)]
@@ -90,6 +151,9 @@ namespace mRemoteNG.Connection.Protocol.PowerShell
                     }}
 
                     process {{
+                        # The values have arrived as parameters. Programs started from this session must not inherit them.
+                        Remove-Item -Path Env:{HostnameVariable}, Env:{UsernameVariable}, Env:{PasswordVariable} -ErrorAction SilentlyContinue;
+
                         # Initialize the $cred variable
                         $cred = $null;
 
@@ -179,26 +243,6 @@ namespace mRemoteNG.Connection.Protocol.PowerShell
                         }}
                     }}
                 ";
-
-                // Setup process for script with arguments
-                //* The -NoProfile parameter would be a valuable addition but should be able to be deactivated.
-                string arguments = $@"-NoExit -Command ""& {{ {psScriptBlock} }}"" -Hostname ""'{_connectionInfo.Hostname}'"" -Username ""'{psUsername}'"" -Password ""'{_connectionInfo.Password}'"" -LoginAttempts {psLoginAttempts}";
-                string hostname = _connectionInfo.Hostname.Trim().ToLower();
-                bool useLocalHost = hostname == "" || hostname.Equals("localhost");
-                if (useLocalHost)
-                {
-                    arguments = $@"-NoExit";
-                }
-                StartConsoleProcess(psExe, arguments);
-
-                base.Connect();
-                return true;
-            }
-            catch (Exception ex)
-            {
-                Runtime.MessageCollector?.AddExceptionMessage(Language.ConnectionFailed, ex);
-                return false;
-            }
         }
 
         #endregion
