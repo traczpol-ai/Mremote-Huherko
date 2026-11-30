@@ -54,6 +54,7 @@ namespace mRemoteNG.Connection.Protocol.WSL
                 string arguments = BuildWslArguments();
 
                 _consoleControl.StartProcess(wslExe, arguments);
+                _consoleControl.UseUnixLineEndings();
 
                 while (!_consoleControl.IsHandleCreated) break;
                 _handle = _consoleControl.Handle;

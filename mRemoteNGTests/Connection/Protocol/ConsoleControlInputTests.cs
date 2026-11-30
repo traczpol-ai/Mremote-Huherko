@@ -1,8 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Drawing;
+using System.IO;
 using System.Reflection;
 using System.Runtime.Versioning;
+using System.Text;
 using System.Threading;
 using System.Windows.Forms;
 using mRemoteNG.Connection.Protocol;
@@ -10,8 +13,9 @@ using NUnit.Framework;
 
 namespace mRemoteNGTests.Connection.Protocol;
 
-// The WSL, PowerShell and Terminal protocols show their process in a ConsoleControl. No process is started
-// here: the tests press Enter in the control and record what it would send.
+// The WSL, PowerShell and Terminal protocols show their process in a ConsoleControl. The tests of Enter start
+// no process: they press Enter in the control and record what it would send. The tests of line endings start
+// Windows PowerShell, which only saves the input it receives.
 [TestFixture]
 [Apartment(ApartmentState.STA)]
 [SupportedOSPlatform("windows")]
@@ -109,6 +113,68 @@ public class ConsoleControlInputTests
         Assert.That(key.SuppressKeyPress, Is.True);
         Assert.That(_sent, Is.Empty);
         Assert.That(_textBox.Text, Is.EqualTo("output"));
+    }
+
+    [Test]
+    public void ByDefaultTheLinesSentToAProcessEndWithCarriageReturnAndLineFeed()
+    {
+        // The reason for UseUnixLineEndings.
+        Assert.That(ReceivedByAProcess(unixLineEndings: false), Does.EndWith("whoami\r\npwd\r\n"));
+    }
+
+    [Test]
+    public void WithUnixLineEndingsAProcessReceivesNoCarriageReturn()
+    {
+        string received = ReceivedByAProcess(unixLineEndings: true);
+
+        Assert.That(received, Does.EndWith("whoami\npwd\n"));
+        Assert.That(received, Does.Not.Contain("\r"));
+    }
+
+    [Test]
+    public void UnixLineEndingsWithoutAProcessDoNothing()
+    {
+        Assert.DoesNotThrow(() => _console.UseUnixLineEndings());
+    }
+
+    [Test]
+    public void UnixLineEndingsAfterAProcessWhichDidNotStartDoNothing()
+    {
+        _console.StartProcess(Path.Combine(Path.GetTempPath(), $"missing-{Guid.NewGuid():N}.exe"), "");
+
+        Assert.DoesNotThrow(() => _console.UseUnixLineEndings());
+    }
+
+    // Starts a process which saves the bytes of its input to a file, sends two lines the way the console does
+    // and returns what arrived.
+    private string ReceivedByAProcess(bool unixLineEndings)
+    {
+        string file = Path.Combine(Path.GetTempPath(), $"console-input-{Guid.NewGuid():N}.bin");
+        string script = "$copy = New-Object System.IO.MemoryStream; " +
+                        "[Console]::OpenStandardInput().CopyTo($copy); " +
+                        $"[System.IO.File]::WriteAllBytes('{file.Replace("'", "''")}', $copy.ToArray())";
+        string powershell = Path.Combine(Environment.SystemDirectory, "WindowsPowerShell", "v1.0", "powershell.exe");
+        Process process = null;
+        try
+        {
+            // The script holds no double quotes.
+            _console.StartProcess(powershell, $"-NoProfile -NonInteractive -Command \"{script}\"");
+            process = _console.ProcessInterface.Process;
+            Assert.That(process, Is.Not.Null);
+
+            if (unixLineEndings) _console.UseUnixLineEndings();
+            _console.ProcessInterface.WriteInput("whoami");
+            _console.ProcessInterface.WriteInput("pwd");
+            process.StandardInput.Close();
+
+            Assert.That(process.WaitForExit(60000), Is.True, "the process did not end");
+            return Encoding.ASCII.GetString(File.ReadAllBytes(file));
+        }
+        finally
+        {
+            if (process is { HasExited: false }) process.Kill();
+            File.Delete(file);
+        }
     }
 
     // Creates the window handles and allows typing, as a started process does.

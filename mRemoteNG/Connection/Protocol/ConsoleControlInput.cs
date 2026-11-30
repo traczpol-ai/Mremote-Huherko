@@ -29,5 +29,17 @@ namespace mRemoteNG.Connection.Protocol
                 console.WriteOutput("\n", console.ForeColor);
             };
         }
+
+        /// <summary>
+        /// Ends each line sent to the process with a line feed only. Call it after the process has started.
+        /// ConsoleControl sends lines with StreamWriter.WriteLine, which on Windows ends them with CR LF. A
+        /// Linux shell keeps the CR as a part of the command: "$'whoami\r': command not found".
+        /// </summary>
+        internal static void UseUnixLineEndings(this ConsoleControl.ConsoleControl console)
+        {
+            // The library writes to this same writer. There is none if the process did not start or has ended.
+            if (console.ProcessInterface.Process is { } process && console.IsProcessRunning)
+                process.StandardInput.NewLine = "\n";
+        }
     }
 }
