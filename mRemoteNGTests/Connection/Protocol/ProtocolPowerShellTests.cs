@@ -125,6 +125,61 @@ function Enter-PSSession {
         Assert.That(reported, Is.EqualTo(new[] { Reported("PROMPT", "server") }));
     }
 
+    private const string ProgramFiles = @"C:\Program Files";
+    private const string LocalData = @"C:\Users\someone\AppData\Local";
+    private const string System32 = @"C:\Windows\System32";
+    private const string InstalledForAll = ProgramFiles + @"\PowerShell\7\pwsh.exe";
+    private const string InstalledForUser = LocalData + @"\Microsoft\WindowsApps\pwsh.exe";
+    private const string ComesWithWindows = System32 + @"\WindowsPowerShell\v1.0\powershell.exe";
+
+    [Test]
+    public void PowerShell7ForAllUsersComesFirst()
+    {
+        Assert.That(Find(InstalledForAll, InstalledForUser, ComesWithWindows), Is.EqualTo(InstalledForAll));
+    }
+
+    [Test]
+    public void PowerShell7OfTheCurrentUserIsUsedNext()
+    {
+        Assert.That(Find(InstalledForUser, ComesWithWindows), Is.EqualTo(InstalledForUser));
+    }
+
+    [Test]
+    public void WithoutPowerShell7WindowsPowerShellIsUsed()
+    {
+        Assert.That(Find(ComesWithWindows), Is.EqualTo(ComesWithWindows));
+    }
+
+    [Test]
+    public void NothingIsFoundWithoutAnyPowerShell()
+    {
+        Assert.That(Find(), Is.Null);
+    }
+
+    [Test]
+    public void AnUnknownFolderIsNotSearched()
+    {
+        string found = ProtocolPowerShell.FindPowerShell("", null, System32, _ => true);
+
+        Assert.That(found, Is.EqualTo(ComesWithWindows));
+    }
+
+    [Test]
+    public void APowerShellIsFoundOnThisComputer()
+    {
+        string found = ProtocolPowerShell.FindPowerShell(
+            Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            Environment.SystemDirectory,
+            File.Exists);
+
+        Assert.That(found, Is.Not.Null);
+        Assert.That(File.Exists(found), Is.True);
+    }
+
+    private static string Find(params string[] files) =>
+        ProtocolPowerShell.FindPowerShell(ProgramFiles, LocalData, System32, path => files.Contains(path));
+
     private static string Reported(string name, string value) =>
         $"MRNG:{name}:{Convert.ToBase64String(Encoding.UTF8.GetBytes(value))}";
 

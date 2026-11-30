@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Diagnostics;
 using System.Drawing;
+using System.IO;
 using System.Runtime.Versioning;
 using mRemoteNG.App;
 using mRemoteNG.Messages;
@@ -17,6 +18,8 @@ namespace mRemoteNG.Connection.Protocol.PowerShell
         internal const string HostnameVariable = "MREMOTENG_PS_HOSTNAME";
         internal const string UsernameVariable = "MREMOTENG_PS_USERNAME";
         internal const string PasswordVariable = "MREMOTENG_PS_PASSWORD";
+
+        private const string WindowsPowerShellFile = "powershell.exe";
 
         // Maximum number of login attempts; can be configured through options.
         private const int MaxLoginAttempts = 3;
@@ -39,10 +42,23 @@ namespace mRemoteNG.Connection.Protocol.PowerShell
             {
                 Runtime.MessageCollector?.AddMessage(MessageClass.InformationMsg, "Attempting to start remote PowerShell session.", true);
 
-                // Path to the Windows PowerShell executable; can be configured through options.
-                //string psExe = @"C:\Windows\system32\WindowsPowerShell\v1.0\PowerShell.exe"; //old ps
-                string psExe = @"C:\Program Files\PowerShell\7\pwsh.exe"; //new ps
-                //string psExe = @"%LocalAppData%\Microsoft\WindowsApps\wt.exe"; //test for terminal
+                // Path to the PowerShell executable; can be configured through options.
+                string psExe = FindPowerShell(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
+                                              Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                                              Environment.SystemDirectory,
+                                              File.Exists);
+                if (psExe == null)
+                {
+                    Runtime.MessageCollector?.AddMessage(MessageClass.ErrorMsg,
+                        "Cannot start the PowerShell session: neither PowerShell 7 nor Windows PowerShell was found.");
+                    return false;
+                }
+
+                if (Path.GetFileName(psExe).Equals(WindowsPowerShellFile, StringComparison.OrdinalIgnoreCase))
+                {
+                    Runtime.MessageCollector?.AddMessage(MessageClass.WarningMsg,
+                        "PowerShell 7 was not found, so the connection uses Windows PowerShell.");
+                }
 
                 string psUsername;
                 if (string.IsNullOrEmpty(_connectionInfo.Domain))
@@ -67,6 +83,35 @@ namespace mRemoteNG.Connection.Protocol.PowerShell
         #endregion
 
         #region Internal Methods
+
+        /// <summary>
+        /// Returns the PowerShell which a connection starts: PowerShell 7 as installed for all users, else as
+        /// installed from the Microsoft Store or an MSIX package for the current user, else Windows PowerShell.
+        /// Returns null when there is none. PATH is not searched, so only these folders can provide the program.
+        /// </summary>
+        internal static string FindPowerShell(string programFiles, string localApplicationData, string systemDirectory,
+                                              Func<string, bool> fileExists)
+        {
+            (string Folder, string File)[] places =
+            [
+                (programFiles, @"PowerShell\7\pwsh.exe"),
+                (localApplicationData, @"Microsoft\WindowsApps\pwsh.exe"),
+                (systemDirectory, @"WindowsPowerShell\v1.0\" + WindowsPowerShellFile)
+            ];
+
+            foreach ((string folder, string file) in places)
+            {
+                // An unknown folder is empty; the path would then depend on the current directory.
+                if (string.IsNullOrEmpty(folder))
+                    continue;
+
+                string path = Path.Combine(folder, file);
+                if (fileExists(path))
+                    return path;
+            }
+
+            return null;
+        }
 
         /// <summary>
         /// Describes the PowerShell process of the connection. The hostname, username and password come from the
