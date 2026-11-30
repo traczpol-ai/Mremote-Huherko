@@ -35,6 +35,7 @@ namespace mRemoteNG.Connection.Protocol.PowerShell
                     IsInputEnabled = true,
                     Padding = new Padding(0, 20, 0, 0)
                 };
+                _consoleControl.PrepareInput();
 
                 /*
                  * Prepair powershell script parameter and create script

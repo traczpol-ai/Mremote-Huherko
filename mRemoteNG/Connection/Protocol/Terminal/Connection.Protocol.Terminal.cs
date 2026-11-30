@@ -37,6 +37,7 @@ namespace mRemoteNG.Connection.Protocol.Terminal
                     IsInputEnabled = true,
                     Padding = new Padding(0, 20, 0, 0)
                 };
+                _consoleControl.PrepareInput();
 
                 string hostname = _connectionInfo.Hostname.Trim();
                 bool useLocalHost = !_forceSsh && (hostname.Length == 0 || hostname.Equals("localhost", StringComparison.OrdinalIgnoreCase));

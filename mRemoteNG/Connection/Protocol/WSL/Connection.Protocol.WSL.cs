@@ -45,6 +45,7 @@ namespace mRemoteNG.Connection.Protocol.WSL
                     IsInputEnabled = true,
                     Padding = new Padding(0, 20, 0, 0)
                 };
+                _consoleControl.PrepareInput();
 
                 // Path to wsl.exe
                 string wslExe = @"C:\Windows\System32\wsl.exe";
