@@ -7,7 +7,11 @@ namespace mRemoteNG.Plugins.SshTransfer;
 internal interface ISftpUploadClient
 {
     /// <summary>Starts an upload. Most failures are reported only by <see cref="EndUploadFile"/>.</summary>
-    IAsyncResult BeginUploadFile(Stream input, string path);
+    /// <param name="answerTimeout">
+    /// How long the library may wait for an answer of the server, the confirmation of the last writes
+    /// included.
+    /// </param>
+    IAsyncResult BeginUploadFile(Stream input, string path, TimeSpan answerTimeout);
 
     /// <summary>The number of bytes the server has confirmed so far.</summary>
     ulong GetUploadedBytes(IAsyncResult upload);

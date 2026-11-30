@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Net.Sockets;
 using System.Threading;
 using mRemoteNG.Plugins.SshTransfer.Tests.Support;
 using NUnit.Framework;
@@ -38,6 +40,27 @@ public class SshNetSemanticsTests
             SftpUpload.Run(adapter, file.Path, "synthetic", (_, _) => { }, _ => { }, CancellationToken.None));
 
         file.AssertReleased();
+    }
+
+    [Test]
+    public void TheSocketOfAClientCanStillBeReached()
+    {
+        Type session = typeof(BaseClient).Assembly.GetType("Renci.SshNet.Session", throwOnError: true);
+
+        Assert.That(SshNetSocket.SessionProperty, Is.Not.Null);
+        Assert.That(SshNetSocket.SessionProperty.PropertyType.IsAssignableFrom(session), Is.True);
+        Assert.That(SshNetSocket.SocketField(session)?.FieldType, Is.EqualTo(typeof(Socket)));
+    }
+
+    [Test]
+    public void AClientWithoutAConnectionHasNoSocketToClose()
+    {
+        using SftpClient client = new("127.0.0.1", 22, "synthetic", "synthetic");
+        List<string> log = [];
+
+        Assert.That(SshNetSocket.TryClose(client, log.Add), Is.False);
+
+        Assert.That(log, Has.Count.EqualTo(1));
     }
 
     [TestCase(false)]

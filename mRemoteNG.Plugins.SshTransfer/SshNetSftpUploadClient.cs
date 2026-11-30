@@ -19,7 +19,11 @@ internal sealed class SshNetSftpUploadClient : ISftpUploadClient
         _abort = abort;
     }
 
-    public IAsyncResult BeginUploadFile(Stream input, string path) => _client.BeginUploadFile(input, path);
+    public IAsyncResult BeginUploadFile(Stream input, string path, TimeSpan answerTimeout)
+    {
+        _client.OperationTimeout = answerTimeout;
+        return _client.BeginUploadFile(input, path);
+    }
 
     public ulong GetUploadedBytes(IAsyncResult upload) => ((SftpUploadAsyncResult)upload).UploadedBytes;
 

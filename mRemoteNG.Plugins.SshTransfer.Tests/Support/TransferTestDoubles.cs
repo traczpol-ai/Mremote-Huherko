@@ -237,8 +237,12 @@ internal sealed class FakeSftpUploadClient : ISftpUploadClient
     private int _endCalls;
     private int _abortCalls;
     private int _cancelCalls;
+    private ulong _uploadedBytes;
 
-    /// <summary>The byte counts reported one by one. After the last one the upload completes.</summary>
+    /// <summary>
+    /// The byte counts reported one by one. After the last one the upload completes, and the count
+    /// stays if it is held.
+    /// </summary>
     public Queue<ulong> Steps { get; } = new();
 
     /// <summary>The upload does not complete until the test, a cancel or an abort completes it.</summary>
@@ -268,9 +272,13 @@ internal sealed class FakeSftpUploadClient : ISftpUploadClient
 
     public int CancelCalls => Volatile.Read(ref _cancelCalls);
 
-    public IAsyncResult BeginUploadFile(Stream input, string path)
+    /// <summary>The limit for the answers of the server given to the last upload.</summary>
+    public TimeSpan AnswerTimeout { get; private set; }
+
+    public IAsyncResult BeginUploadFile(Stream input, string path, TimeSpan answerTimeout)
     {
         Interlocked.Increment(ref _beginCalls);
+        AnswerTimeout = answerTimeout;
         if (BeginError is not null)
         {
             throw BeginError;
@@ -291,16 +299,16 @@ internal sealed class FakeSftpUploadClient : ISftpUploadClient
     {
         if (Steps.Count == 0)
         {
-            return 0;
+            return _uploadedBytes;
         }
 
-        ulong bytes = Steps.Dequeue();
+        _uploadedBytes = Steps.Dequeue();
         if (Steps.Count == 0 && !Hold)
         {
             ((FakeUpload)upload).Complete(Result);
         }
 
-        return bytes;
+        return _uploadedBytes;
     }
 
     public void CancelUpload(IAsyncResult upload)
@@ -352,8 +360,13 @@ internal sealed class FakeTransferService(
     SshTransferProtocol protocol = SshTransferProtocol.Sftp,
     EventLog log = null) : ITransferService
 {
-    public static SftpUploadTimings Timings { get; } =
-        new(TimeSpan.FromMilliseconds(1), TimeSpan.FromMilliseconds(200), TimeSpan.FromMilliseconds(200));
+    // The limits of a silent upload are long here, so that only the tests which shorten them meet them.
+    public static SftpUploadTimings Timings { get; } = new(
+        TimeSpan.FromMilliseconds(1),
+        TimeSpan.FromMilliseconds(200),
+        TimeSpan.FromMilliseconds(200),
+        TimeSpan.FromSeconds(30),
+        _ => TimeSpan.FromSeconds(30));
 
     private readonly EventLog _log = log ?? new EventLog();
 

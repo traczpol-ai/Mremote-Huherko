@@ -209,12 +209,49 @@ public class SftpRealServerTests
         file.AssertReleased();
     }
 
+    // The connection falls silent while data is still being sent.
     [Test]
-    public void ASilentConnectionCanBeCancelled()
+    public void ASilentConnectionCanBeCancelled() => CancelOnASilentConnection(LargeFileBytes, LargeFileBytes / 4, "stalled");
+
+    // Nearly the whole file fits into the socket buffers: everything is sent and the upload waits for
+    // the server to confirm the last writes.
+    [Test]
+    public void ASilentConnectionAtTheEndOfAFileCanBeCancelled() =>
+        CancelOnASilentConnection(256 * 1024, 224 * 1024, "stalled-end");
+
+    [Test]
+    public void ASilentConnectionAtTheEndOfAFileFailsWithoutBeingCancelled()
     {
-        using TemporaryFile file = new(LargeFileBytes);
-        using InterruptingProxy proxy = new(_host, _port, LargeFileBytes / 4, stall: true);
-        string remote = RemoteName("stalled");
+        using TemporaryFile file = new(256 * 1024);
+        using InterruptingProxy proxy = new(_host, _port, 224 * 1024, stall: true);
+        string remote = RemoteName("silent-end");
+        TransferSession session = Session(file, remote, host: "127.0.0.1", port: proxy.Port);
+        Assert.That(session.Connect(), Is.True);
+        Thread thread = new(session.Run) { IsBackground = true };
+
+        thread.Start();
+
+        Assert.That(
+            thread.Join(TransferLimits.SendingIdle + TimeSpan.FromSeconds(60)),
+            Is.True,
+            "The upload did not end.");
+        Assert.That(proxy.Interrupted.IsSet, Is.True);
+        Assert.That(session.State, Is.EqualTo(TransferState.Failed), string.Join(Environment.NewLine, _messages.All));
+        Assert.That(_messages.Completed, Is.Zero);
+        Assert.That(_view.Progress, Has.No.Member(100));
+        string error = _messages.Errors.Single().Text;
+        TestContext.Progress.WriteLine(error);
+        Assert.That(error, Does.Contain("No data was transferred"));
+        Assert.That(_messages.All.Where(message => message.Text.Contains("did not stop in time")), Is.Empty);
+        ReportPartialFile(file, remote);
+        file.AssertReleased();
+    }
+
+    private void CancelOnASilentConnection(int length, int forwarded, string label)
+    {
+        using TemporaryFile file = new(length);
+        using InterruptingProxy proxy = new(_host, _port, forwarded, stall: true);
+        string remote = RemoteName(label);
         TransferSession session = Session(file, remote, host: "127.0.0.1", port: proxy.Port);
         Assert.That(session.Connect(), Is.True);
         Thread thread = new(session.Run) { IsBackground = true };
@@ -227,6 +264,10 @@ public class SftpRealServerTests
         Assert.That(session.State, Is.EqualTo(TransferState.Cancelled), string.Join(Environment.NewLine, _messages.All));
         Assert.That(_messages.Completed, Is.Zero);
         TestContext.Progress.WriteLine(string.Join(Environment.NewLine, _messages.All));
+        // The connection is still silent here, so the library must have been made to give up.
+        string[] texts = _messages.All.Select(message => message.Text).ToArray();
+        Assert.That(texts.Where(text => text.Contains("did not stop in time")), Is.Empty);
+        Assert.That(texts.Where(text => text.Contains("SSH socket")), Is.Empty);
         ReportPartialFile(file, remote);
         file.AssertReleased();
     }

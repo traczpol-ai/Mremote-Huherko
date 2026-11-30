@@ -163,6 +163,73 @@ public class SftpUploadTests
         Assert.That(SpinWait.SpinUntil(() => client.EndCalls == 1, TimeSpan.FromSeconds(20)), Is.True);
     }
 
+    private static void Run(FakeSftpUploadClient client, string sourceFile, SftpUploadTimings timings) =>
+        SftpUpload.Run(client, sourceFile, "/synthetic/file", (_, _) => { }, _ => { }, CancellationToken.None, timings);
+
+    private static SftpUploadTimings ShortSendingIdle =>
+        FakeTransferService.Timings with { SendingIdle = TimeSpan.FromMilliseconds(200) };
+
+    [Test]
+    public void TheDefaultTimingsUseTheAgreedLimits()
+    {
+        Assert.That(SftpUploadTimings.Default.SendingIdle, Is.EqualTo(TransferLimits.SendingIdle));
+        Assert.That(SftpUploadTimings.Default.Confirmation(1L << 30), Is.EqualTo(TimeSpan.FromMinutes(7)));
+    }
+
+    [Test]
+    public void TheLibraryIsGivenTheConfirmationLimitOfTheFile()
+    {
+        using TemporaryFile file = new(3 * 1024 * 1024);
+        FakeSftpUploadClient client = new();
+
+        Run(client, file.Path, SftpUploadTimings.Default);
+
+        Assert.That(client.AnswerTimeout, Is.EqualTo(TransferLimits.Confirmation(file.Length)));
+    }
+
+    [Test]
+    public void AnUploadWithoutProgressIsStoppedAndFails()
+    {
+        using TemporaryFile file = new();
+        FakeSftpUploadClient client = new() { Hold = true };
+
+        TimeoutException failure = Assert.Throws<TimeoutException>(() => Run(client, file.Path, ShortSendingIdle));
+
+        Assert.That(failure.Message, Does.StartWith("No data was transferred"));
+        Assert.That(client.CancelCalls, Is.EqualTo(1));
+        Assert.That(client.AbortCalls, Is.Zero);
+        Assert.That(client.EndCalls, Is.EqualTo(1));
+        file.AssertReleased();
+    }
+
+    [Test]
+    public void AMissingConfirmationStopsTheUploadAndFails()
+    {
+        using TemporaryFile file = new();
+        FakeSftpUploadClient client = new() { Hold = true };
+        client.Steps.Enqueue((ulong)file.Length);
+        SftpUploadTimings timings = FakeTransferService.Timings with { Confirmation = _ => TimeSpan.FromMilliseconds(200) };
+
+        TimeoutException failure = Assert.Throws<TimeoutException>(() => Run(client, file.Path, timings));
+
+        Assert.That(failure.Message, Does.StartWith("The server did not confirm the upload"));
+        Assert.That(client.EndCalls, Is.EqualTo(1));
+        file.AssertReleased();
+    }
+
+    [Test]
+    public void AStalledUploadWhichIgnoresTheCancelIsStoppedByClosingTheConnection()
+    {
+        using TemporaryFile file = new();
+        FakeSftpUploadClient client = new() { Hold = true, StopsWhenCancelled = false };
+
+        Assert.Throws<TimeoutException>(() => Run(client, file.Path, ShortSendingIdle));
+
+        Assert.That(client.AbortCalls, Is.EqualTo(1));
+        Assert.That(client.EndCalls, Is.EqualTo(1));
+        file.AssertReleased();
+    }
+
     [Test]
     public void AFailingProgressReportStillStopsAndEndsTheUpload()
     {

@@ -8,6 +8,13 @@ namespace mRemoteNG.Plugins.SshTransfer;
 
 internal sealed class SecureTransferService : ITransferService
 {
+    /// <summary>
+    /// How long SSH.NET waits for an answer of the server while an SFTP connection is being opened.
+    /// The default of the library is no limit. An upload sets its own limit, see
+    /// <see cref="TransferLimits.Confirmation"/>.
+    /// </summary>
+    private static readonly TimeSpan SftpConnectTimeout = TimeSpan.FromSeconds(60);
+
     private readonly string _host;
     private readonly string _user;
     private readonly string _password;
@@ -44,7 +51,11 @@ internal sealed class SecureTransferService : ITransferService
             return;
         }
 
-        SftpClient = new SftpClient(_host, _port, _user, _password);
+        SftpClient = new SftpClient(_host, _port, _user, _password)
+        {
+            OperationTimeout = SftpConnectTimeout,
+            KeepAliveInterval = TransferLimits.KeepAliveInterval,
+        };
         SftpClient.Connect();
     }
 
@@ -82,7 +93,7 @@ internal sealed class SecureTransferService : ITransferService
             throw new InvalidOperationException("SFTP Not Connected!");
         }
 
-        SftpUpload.Run(new SshNetSftpUploadClient(SftpClient, AbortSftp), SourceFile, DestinationFile, progress, log, cancellationToken);
+        SftpUpload.Run(new SshNetSftpUploadClient(SftpClient, () => AbortSftp(log)), SourceFile, DestinationFile, progress, log, cancellationToken);
     }
 
     public void Dispose()
@@ -112,8 +123,18 @@ internal sealed class SecureTransferService : ITransferService
         }
     }
 
-    private void AbortSftp()
+    /// <summary>
+    /// Closes the socket, which never blocks and ends a pending send as well as the waits for the
+    /// server. The client is then disconnected and disposed as usual. If the socket cannot be reached,
+    /// only disposing the client is left, and that may block.
+    /// </summary>
+    private void AbortSftp(Action<string> log)
     {
+        if (SftpClient is not null && SshNetSocket.TryClose(SftpClient, log))
+        {
+            return;
+        }
+
         _sftpAborted = true;
         SftpClient?.Dispose();
     }
