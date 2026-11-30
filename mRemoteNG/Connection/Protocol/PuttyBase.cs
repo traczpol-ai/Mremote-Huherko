@@ -6,12 +6,14 @@ using mRemoteNG.Tools;
 using mRemoteNG.Tools.Cmdline;
 using mRemoteNG.Tree.Root;
 using mRemoteNG.UI;
+using Microsoft.Win32;
 using System;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.IO.Pipes;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Security.AccessControl;
 using System.Security.Principal;
@@ -557,14 +559,18 @@ namespace mRemoteNG.Connection.Protocol
                             }
                         }
 
-                        if (InterfaceControl.Info?.ExternalCredentialProvider == ExternalCredentialProvider.VaultOpenbao && InterfaceControl.Info?.VaultOpenbaoSecretEngine == VaultOpenbaoSecretEngine.SSHOTP) {
+                        if (UsesSshOtpAuthPlugin(InterfaceControl.Info)) {
                             if (!_isPuttyNg) {
                                 Runtime.MessageCollector.AddMessage(MessageClass.ErrorMsg, "Cannot connect to VaultOpenbao ssh otp without using puttyng to inject authenticator plugin");
                                 return false;
                             }
-                            arguments.Add("-auth-plugin");
                             string pipename = CreateSecretPipeName();
-                            AddArgumentString(arguments, $"\"{App.Info.GeneralAppInfo.HomePath}\\vault-ssh-helper-plugin.exe\" {username} --pipeName={pipename}");
+                            try {
+                                AddAuthPluginArguments(arguments, $"{App.Info.GeneralAppInfo.HomePath}\\vault-ssh-helper-plugin.exe", username, pipename, GetSystemAnsiCodePage());
+                            } catch (ArgumentException ex) {
+                                Runtime.MessageCollector.AddMessage(MessageClass.ErrorMsg, "Cannot connect to VaultOpenbao ssh otp: " + ex.Message);
+                                return false;
+                            }
                             System.Threading.Tasks.Task.Run(async () => {
                                 using NamedPipeServerStream server = CreatePipeServer(pipename);
                                 var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10)).Token;
@@ -850,6 +856,95 @@ namespace mRemoteNG.Connection.Protocol
             ssh1 = 1,
             ssh2 = 2
         }
+
+        #endregion
+
+        #region AuthPlugin
+
+        internal static bool UsesSshOtpAuthPlugin(ConnectionInfo info) =>
+            info?.ExternalCredentialProvider == ExternalCredentialProvider.VaultOpenbao &&
+            info.VaultOpenbaoSecretEngine == VaultOpenbaoSecretEngine.SSHOTP;
+
+        /// <summary>
+        /// Adds PuTTYNG's -auth-plugin option. The option takes exactly one argument: the whole command line of the plugin.
+        /// </summary>
+        internal static void AddAuthPluginArguments(CommandLineArguments arguments, string pluginPath, string username, string pipeName, int codePage)
+        {
+            string commandLine = BuildAuthPluginCommandLine(pluginPath, username, pipeName, codePage);
+            arguments.Add("-auth-plugin");
+            arguments.Add(commandLine);
+        }
+
+        /// <summary>
+        /// Builds the command line which PuTTYNG hands unchanged to CreateProcess, so each part is quoted here for the
+        /// argv of the plugin. Quoting it for PuTTYNG's own command line is a separate step, done by
+        /// <see cref="CommandLineArguments"/>.
+        /// </summary>
+        /// <param name="codePage">The ANSI code page PuTTYNG converts its arguments to.</param>
+        /// <exception cref="ArgumentException">A value cannot reach the plugin unchanged. The message does not contain the value.</exception>
+        internal static string BuildAuthPluginCommandLine(string pluginPath, string username, string pipeName, int codePage)
+        {
+            ThrowIfPluginCannotReceive(pluginPath, "plugin path", codePage);
+            ThrowIfPluginCannotReceive(username, "user name", codePage);
+            ThrowIfPluginCannotReceive(pipeName, "pipe name", codePage);
+            if (pluginPath.Length == 0 || pluginPath.Contains('"'))
+                throw new ArgumentException("The plugin path is empty or contains a quotation mark.");
+
+            // The program name ends at the closing quote, and backslashes do not escape anything in it.
+            return $"\"{pluginPath}\" {QuotePluginArgument(username)} {QuotePluginArgument("--pipeName=" + pipeName)}";
+        }
+
+        // Microsoft C runtime rules. QuoteArgument also quotes an empty argument.
+        private static string QuotePluginArgument(string argument) =>
+            CommandLineArguments.QuoteArgument(CommandLineArguments.EscapeBackslashes(argument), argument.IndexOfAny([' ', '\t', '"']) >= 0);
+
+        private static void ThrowIfPluginCannotReceive(string value, string name, int codePage)
+        {
+            ArgumentNullException.ThrowIfNull(value, name);
+            if (value.IndexOfAny(['\0', '\r', '\n']) >= 0)
+                throw new ArgumentException($"The {name} contains a null or line break character.");
+            // Without this check the conversion could turn a look-alike character, e.g. U+FF02, into a quotation mark.
+            if (!IsRepresentable(value, codePage))
+                throw new ArgumentException($"The {name} contains characters which are not available in the system code page {codePage}.");
+        }
+
+        private static bool IsRepresentable(string value, int codePage)
+        {
+            if (value.Length == 0)
+                return true;
+
+            // UTF-8 accepts no flags. For other code pages, forbid mapping to similar characters ("best fit").
+            uint flags = codePage == Encoding.UTF8.CodePage ? 0 : WcNoBestFitChars;
+            byte[] bytes = new byte[value.Length * 4];
+            int byteCount = WideCharToMultiByte((uint)codePage, flags, value, value.Length, bytes, bytes.Length, IntPtr.Zero, IntPtr.Zero);
+            if (byteCount == 0)
+                return false;
+
+            char[] chars = new char[value.Length];
+            int charCount = MultiByteToWideChar((uint)codePage, 0, bytes, byteCount, chars, chars.Length);
+            return charCount == value.Length && value.AsSpan().SequenceEqual(chars);
+        }
+
+        /// <summary>
+        /// The ANSI code page of a process without an activeCodePage manifest, such as PuTTYNG. The manifest of
+        /// mRemoteNG selects UTF-8, so GetACP() in this process would not tell it.
+        /// </summary>
+        internal static int GetSystemAnsiCodePage()
+        {
+            using RegistryKey key = Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Control\Nls\CodePage");
+            // If unknown, accept ASCII only.
+            return int.TryParse(key?.GetValue("ACP") as string, out int codePage) ? codePage : Encoding.ASCII.CodePage;
+        }
+
+        private const uint WcNoBestFitChars = 0x400;
+
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
+        private static extern int WideCharToMultiByte(uint codePage, uint flags, string wideChars, int wideCharCount,
+            [Out] byte[] bytes, int byteCount, IntPtr defaultChar, IntPtr usedDefaultChar);
+
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
+        private static extern int MultiByteToWideChar(uint codePage, uint flags, byte[] bytes, int byteCount,
+            [Out] char[] wideChars, int wideCharCount);
 
         #endregion
 
