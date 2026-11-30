@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Drawing;
 using System.Runtime.Versioning;
-using System.Windows.Forms;
 using mRemoteNG.App;
 using mRemoteNG.Messages;
 using mRemoteNG.Resources.Language;
@@ -9,13 +8,17 @@ using mRemoteNG.Resources.Language;
 namespace mRemoteNG.Connection.Protocol.PowerShell
 {
     [SupportedOSPlatform("windows")]
-    public class ProtocolPowerShell(ConnectionInfo connectionInfo) : ProtocolBase
+    public class ProtocolPowerShell(ConnectionInfo connectionInfo) : ConsoleProtocolBase
     {
         #region Private Fields
 
-        private IntPtr _handle;
         private readonly ConnectionInfo _connectionInfo = connectionInfo;
-        private ConsoleControl.ConsoleControl _consoleControl;
+
+        #endregion
+
+        #region Protected Properties
+
+        protected override Color BackgroundColor => ColorTranslator.FromHtml("#012456");
 
         #endregion
 
@@ -26,16 +29,6 @@ namespace mRemoteNG.Connection.Protocol.PowerShell
             try
             {
                 Runtime.MessageCollector?.AddMessage(MessageClass.InformationMsg, "Attempting to start remote PowerShell session.", true);
-
-                _consoleControl = new ConsoleControl.ConsoleControl
-                {
-                    Dock = DockStyle.Fill,
-                    BackColor = ColorTranslator.FromHtml("#012456"),
-                    ForeColor = Color.White,
-                    IsInputEnabled = true,
-                    Padding = new Padding(0, 20, 0, 0)
-                };
-                _consoleControl.PrepareInput();
 
                 /*
                  * Prepair powershell script parameter and create script
@@ -196,13 +189,8 @@ namespace mRemoteNG.Connection.Protocol.PowerShell
                 {
                     arguments = $@"-NoExit";
                 }
-                _consoleControl.StartProcess(psExe, arguments);
+                StartConsoleProcess(psExe, arguments);
 
-                while (!_consoleControl.IsHandleCreated) break;
-                _handle = _consoleControl.Handle;
-                NativeMethods.SetParent(_handle, InterfaceControl.Handle);
-
-                Resize(this, new EventArgs());
                 base.Connect();
                 return true;
             }
@@ -210,38 +198,6 @@ namespace mRemoteNG.Connection.Protocol.PowerShell
             {
                 Runtime.MessageCollector?.AddExceptionMessage(Language.ConnectionFailed, ex);
                 return false;
-            }
-        }
-
-        public override void Focus()
-        {
-            try
-            {
-                NativeMethods.SetForegroundWindow(_handle);
-            }
-            catch (Exception ex)
-            {
-                Runtime.MessageCollector.AddExceptionMessage(Language.IntAppFocusFailed, ex);
-            }
-        }
-
-        protected override void Resize(object sender, EventArgs e)
-        {
-            try
-            {
-                if (InterfaceControl.Size == Size.Empty) return;
-                // Use ClientRectangle to account for padding (for connection frame color)
-                Rectangle clientRect = InterfaceControl.ClientRectangle;
-                NativeMethods.MoveWindow(_handle, 
-                                         clientRect.X - SystemInformation.FrameBorderSize.Width,
-                                         clientRect.Y - (SystemInformation.CaptionHeight + SystemInformation.FrameBorderSize.Height),
-                                         clientRect.Width + SystemInformation.FrameBorderSize.Width * 2,
-                                         clientRect.Height + SystemInformation.CaptionHeight +
-                                         SystemInformation.FrameBorderSize.Height * 2, true);
-            }
-            catch (Exception ex)
-            {
-                Runtime.MessageCollector.AddExceptionMessage(Language.IntAppResizeFailed, ex);
             }
         }
 
