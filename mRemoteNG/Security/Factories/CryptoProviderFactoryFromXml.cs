@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Runtime.Versioning;
 using System.Xml.Linq;
+using mRemoteNG.Config.Serializers.ConnectionSerializers.Xml;
 using mRemoteNG.Security.SymmetricEncryption;
 
 namespace mRemoteNG.Security.Factories
@@ -18,8 +19,16 @@ namespace mRemoteNG.Security.Factories
             _element = element;
         }
 
+        /// <exception cref="ConnectionFileFormatException">
+        /// The element is the root of a connections file in format 3.0 with invalid settings.
+        /// </exception>
         public ICryptographyProvider Build()
         {
+            // Format 3.0 is read exactly as it says, or not at all.
+            Func<string, string?> attribute = name => _element.Attribute(name)?.Value;
+            if (XmlConnectionsFileFormat30.IsClaimedBy(attribute))
+                return XmlConnectionsFileFormat30.CreateCryptographyProvider(attribute);
+
             ICryptographyProvider cryptoProvider;
             try
             {

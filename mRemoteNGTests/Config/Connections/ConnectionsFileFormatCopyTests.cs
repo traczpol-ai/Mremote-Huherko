@@ -72,6 +72,126 @@ public class ConnectionsFileFormatCopyTests
     }
 
     [Test]
+    public void DifferentExistingCopiesAreKeptAndAnotherOneIsMade()
+    {
+        File.WriteAllText(_copyPath, "first copy");
+        File.WriteAllText(_filePath + ".v2.6-2.bak", "second copy");
+        File.WriteAllText(_filePath, File26);
+
+        Save();
+
+        Assert.That(File.ReadAllText(_copyPath), Is.EqualTo("first copy"));
+        Assert.That(File.ReadAllText(_filePath + ".v2.6-2.bak"), Is.EqualTo("second copy"));
+        Assert.That(File.ReadAllText(_filePath + ".v2.6-3.bak"), Is.EqualTo(File26));
+    }
+
+    [Test]
+    public void CopyThatAlreadyHoldsTheFileIsReused()
+    {
+        File.WriteAllText(_filePath, File26);
+        File.Copy(_filePath, _copyPath);
+
+        Save();
+
+        Assert.That(FormatCopies(), Is.EqualTo(new[] { _copyPath }));
+        Assert.That(File.ReadAllText(_copyPath), Is.EqualTo(File26));
+    }
+
+    [Test]
+    public void CopyIsMadeWhenRollingBackupsAreTurnedOff()
+    {
+        int keepCount = mRemoteNG.Properties.OptionsBackupPage.Default.BackupFileKeepCount;
+        mRemoteNG.Properties.OptionsBackupPage.Default.BackupFileKeepCount = 0;
+        try
+        {
+            File.WriteAllText(_filePath, File26);
+
+            Save();
+
+            Assert.That(File.ReadAllText(_copyPath), Is.EqualTo(File26));
+            Assert.That(Directory.GetFiles(_directory), Is.EquivalentTo(new[] { _filePath, _copyPath }));
+        }
+        finally
+        {
+            mRemoteNG.Properties.OptionsBackupPage.Default.BackupFileKeepCount = keepCount;
+        }
+    }
+
+    [Test]
+    public void FileThatDoesNotSayItsFormatIsCopiedAsLegacy()
+    {
+        File.WriteAllText(_filePath, "encrypted whole by an old version");
+
+        Save();
+
+        Assert.That(File.ReadAllText(_filePath + ".vlegacy.bak"), Is.EqualTo("encrypted whole by an old version"));
+    }
+
+    [Test]
+    public void EmptyFileNeedsNoCopy()
+    {
+        File.WriteAllText(_filePath, "");
+
+        Save();
+
+        Assert.That(FormatCopies(), Is.Empty);
+        Assert.That(VersionOf(_filePath), Is.EqualTo(new Version(3, 0)));
+    }
+
+    [Test]
+    public void FileIsNotOverwrittenWhenTheCopyCannotBeMade()
+    {
+        File.WriteAllText(_filePath, File26);
+        Directory.CreateDirectory(_copyPath); // A directory holds the name of the copy.
+
+        Exception error = Assert.Catch(() => Save());
+
+        Assert.That(error, Is.InstanceOf<IOException>().Or.InstanceOf<UnauthorizedAccessException>());
+        Assert.That(File.ReadAllText(_filePath), Is.EqualTo(File26));
+        Assert.That(Directory.GetFiles(_directory), Is.EqualTo(new[] { _filePath }));
+    }
+
+    [Test]
+    public void FailedSaveLeavesTheOriginalAndTheCopy()
+    {
+        File.WriteAllText(_filePath, File26);
+
+        // Others may read the file but not replace it.
+        using (new FileStream(_filePath, FileMode.Open, FileAccess.Read, FileShare.Read))
+        {
+            Exception error = Assert.Catch(() => Save());
+            Assert.That(error, Is.InstanceOf<IOException>().Or.InstanceOf<UnauthorizedAccessException>());
+        }
+
+        Assert.That(File.ReadAllText(_filePath), Is.EqualTo(File26));
+        Assert.That(File.ReadAllText(_copyPath), Is.EqualTo(File26));
+        Assert.That(Directory.GetFiles(_directory, "*.tmp"), Is.Empty);
+    }
+
+    [TestCase("2.6", "3.0", ".v2.6.bak")]
+    [TestCase("2.9", "3.0", ".v2.9.bak")]
+    [TestCase("2.6", "2.9", ".v2.6.bak")]
+    [TestCase("3.0", "3.0", null)]
+    [TestCase("3.0", "2.9", null)]
+    [TestCase("3.1", "3.0", null)]
+    public void CopyIsMadeOnlyWhenTheFormatGoesUp(string fileVersion, string newVersion, string expectedSuffix)
+    {
+        File.WriteAllText(_filePath, File26.Replace("ConfVersion=\"2.6\"", $"ConfVersion=\"{fileVersion}\""));
+
+        string copy = ConnectionsFileFormatCopy.KeepIfUpgrading(_filePath, Version.Parse(newVersion));
+
+        Assert.That(copy, Is.EqualTo(expectedSuffix == null ? null : _filePath + expectedSuffix));
+        Assert.That(FormatCopies(), Has.Length.EqualTo(expectedSuffix == null ? 0 : 1));
+    }
+
+    [Test]
+    public void MissingFileNeedsNoCopy()
+    {
+        Assert.That(ConnectionsFileFormatCopy.KeepIfUpgrading(_filePath, new Version(3, 0)), Is.Null);
+        Assert.That(Directory.GetFiles(_directory), Is.Empty);
+    }
+
+    [Test]
     public void CopyIsKeptWhenTheRollingBackupsArePruned()
     {
         File.WriteAllText(_filePath, File26);
@@ -116,6 +236,16 @@ public class ConnectionsFileFormatCopyTests
     [TestCase("confCons.xml.v.bak", false)]
     [TestCase("other.xml.v2.6.bak", false)]
     [TestCase("confCons.xml.v2.6.backup", false)]
+    [TestCase("confCons.xml.vlegacy.bak", true)]
+    [TestCase("confCons.xml.vLEGACY-2.bak", true)]
+    [TestCase("confCons.xml.v2.6-2.bak", true)]
+    [TestCase("confCons.xml.v2.9-100.bak", true)]
+    [TestCase("confCons.xml.v2.6-1.bak", false)]
+    [TestCase("confCons.xml.v2.6-x.bak", false)]
+    [TestCase("confCons.xml.v2.6-.bak", false)]
+    [TestCase("confCons.xml.vlegacy-.bak", false)]
+    [TestCase("confCons.xml.vlegacyx.bak", false)]
+    [TestCase("confCons.xml.v-2.bak", false)]
     public void OnlyFormatCopiesOfTheFileAreRecognised(string candidate, bool expected)
     {
         Assert.That(ConnectionsFileFormatCopy.IsCopyOf(_filePath, Path.Combine(_directory, candidate)), Is.EqualTo(expected));
@@ -142,6 +272,9 @@ public class ConnectionsFileFormatCopyTests
         model.AddRootNode(root);
         new XmlConnectionsSaver(_filePath, new SaveFilter()).Save(model);
     }
+
+    private string[] FormatCopies() =>
+        Directory.GetFiles(_directory).Where(f => ConnectionsFileFormatCopy.IsCopyOf(_filePath, f)).ToArray();
 
     private static Version VersionOf(string filePath)
     {

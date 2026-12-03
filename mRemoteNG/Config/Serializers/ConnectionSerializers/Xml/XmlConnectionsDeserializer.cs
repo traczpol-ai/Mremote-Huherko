@@ -37,10 +37,12 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Xml
         private double _confVersion;
         private XmlConnectionsDecryptor _decryptor;
         private bool _isDpapiProtected;
+        // The key of a file in format 3.0, kept only while that file is being read.
+        private DerivedKeyCryptographyProvider? _fileKeyProvider;
         private readonly string ConnectionFileName = "";
         // Must match the newest version written by XmlConnectionSerializerFactory,
         // otherwise the app refuses to open files it saved itself
-        internal const double MaxSupportedConfVersion = 2.9;
+        internal const double MaxSupportedConfVersion = XmlConnectionsFileFormat30.VersionNumber;
         private readonly RootNodeInfo _rootNodeInfo = new(RootNodeType.Connection);
         // Ids handed out while reading the current file, to keep each one unique.
         private readonly HashSet<string> _connectionIds = new(StringComparer.Ordinal);
@@ -58,6 +60,7 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Xml
             try
             {
                 _connectionIds.Clear();
+                _confVersion = 0;
                 LoadXmlConnectionData(xml);
                 ValidateConnectionFileVersion();
 
@@ -100,16 +103,27 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Xml
             }
             catch (Exception ex)
             {
-                Runtime.ConnectionsService.IsConnectionsFileLoaded = false;
+                // A file in format 3.0 that cannot be imported leaves the loaded one as it was,
+                // so edits to it keep being saved.
+                if (!import || _confVersion < XmlConnectionsFileFormat30.VersionNumber)
+                    Runtime.ConnectionsService.IsConnectionsFileLoaded = false;
                 Runtime.MessageCollector.AddExceptionStackTrace(Language.LoadFromXmlFailed, ex);
                 throw;
+            }
+            finally
+            {
+                _fileKeyProvider?.Dispose();
+                _fileKeyProvider = null;
             }
         }
 
         private void LoadXmlConnectionData(string connections)
         {
             CreateDecryptor(new RootNodeInfo(RootNodeType.Connection));
-            connections = _decryptor.LegacyFullFileDecrypt(connections);
+            // Formats up to 2.5 could encrypt the whole file, which is found out by trying to
+            // decrypt content that has no XML declaration. A file of format 3.0 is never tried.
+            if (!XmlConnectionsFileFormat30.IsClaimedByDocument(connections))
+                connections = _decryptor.LegacyFullFileDecrypt(connections);
             if (connections != "")
             {
                 _xmlDocument = SecureXmlHelper.LoadXmlFromString(connections);
@@ -123,7 +137,7 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Xml
             else
                 Runtime.MessageCollector.AddMessage(MessageClass.WarningMsg, Language.OldConffile);
 
-            if (!(_confVersion > MaxSupportedConfVersion)) return;
+            if (XmlConnectionsFileFormat30.IsSupportedVersion(_confVersion)) return;
             ShowIncompatibleVersionDialogBox();
             throw new Exception($"Incompatible connection file format (file format version {_confVersion}).");
         }
@@ -142,6 +156,22 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Xml
 
         private void CreateDecryptor(RootNodeInfo rootNodeInfo, XmlElement? connectionsRootElement = null)
         {
+            _isDpapiProtected = false;
+            if (connectionsRootElement != null)
+            {
+                Func<string, string?> attribute = name => connectionsRootElement.Attributes[name]?.Value;
+                if (XmlConnectionsFileFormat30.IsClaimedBy(attribute))
+                {
+                    _fileKeyProvider = XmlConnectionsFileFormat30.CreateCryptographyProvider(attribute);
+                    XmlConnectionsFileFormat30.ValidateContent(connectionsRootElement, _fileKeyProvider.CipherMode);
+                    _decryptor = new XmlConnectionsDecryptor(_fileKeyProvider, rootNodeInfo)
+                    {
+                        AuthenticationRequestor = AuthenticationRequestor
+                    };
+                    return;
+                }
+            }
+
             _isDpapiProtected = connectionsRootElement?.GetAttributeAsString("KeyProtection") == DpapiKeyProtectionMarker;
 
             if (_isDpapiProtected)
@@ -618,6 +648,11 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Xml
                         break;
                     }
                 }
+            }
+            catch (EncryptionException) when (_confVersion >= XmlConnectionsFileFormat30.VersionNumber)
+            {
+                // A connection loaded without one of its secrets would be saved back without it.
+                throw;
             }
             catch (Exception ex)
             {

@@ -2,6 +2,7 @@
 using System.Runtime.Versioning;
 using mRemoteNG.Connection;
 using mRemoteNG.Security;
+using mRemoteNG.Security.SymmetricEncryption;
 using mRemoteNG.Tree;
 using mRemoteNG.Tree.Root;
 
@@ -21,7 +22,7 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Xml
                 .First().PasswordString
                 .ConvertToSecureString();
 
-            XmlConnectionNodeSerializer29 connectionNodeSerializer = new(
+            XmlConnectionNodeSerializer29 connectionNodeSerializer = BuildNodeSerializer(
                 cryptographyProvider,
                 encryptionKey,
                 saveFilter ?? new SaveFilter());
@@ -31,5 +32,17 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Xml
                 UseFullEncryption = useFullEncryption
             };
         }
+
+        /// <summary>
+        /// The node serializer, and with it the file format, that goes with a provider: 3.0 when the
+        /// key is derived once for the file, 2.9 otherwise, as in the user profile store.
+        /// </summary>
+        internal static XmlConnectionNodeSerializer29 BuildNodeSerializer(
+            ICryptographyProvider cryptographyProvider,
+            System.Security.SecureString encryptionKey,
+            SaveFilter saveFilter) =>
+            cryptographyProvider is DerivedKeyCryptographyProvider
+                ? new XmlConnectionNodeSerializer30(cryptographyProvider, encryptionKey, saveFilter)
+                : new XmlConnectionNodeSerializer29(cryptographyProvider, encryptionKey, saveFilter);
     }
 }
