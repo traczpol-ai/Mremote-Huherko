@@ -80,6 +80,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             mrngLabel9.Text = Language.ExecutionTimeoutSeconds;
             tabPage3.Text = Language.TabSecurity;
             mrngLabel7.Text = Language.TrustServerCertificate;
+            chkSQLTrustServerCertificate.Text = Language.SqlTrustServerCertificateOption;
             mrngLabel3.Text = Language.HostNameInCertificate;
             mrngLabel11.Text = Language.ProtocolLabel;
             mrngLabel12.Text = Language.EncryptionLabel;
@@ -113,6 +114,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             txtSQLDatabaseName.Text = Properties.OptionsDBsPage.Default.SQLDatabaseName;
             txtSQLPassword.Text = OptionPasswords.Unprotect(Properties.OptionsDBsPage.Default.SQLPass);
             chkSQLReadOnly.Checked = Properties.OptionsDBsPage.Default.SQLReadOnly;
+            chkSQLTrustServerCertificate.Checked = Properties.OptionsDBsPage.Default.SQLTrustServerCertificate;
 
             // The authentication type is not stored: an empty user name means Windows authentication
             // (see MSSqlDatabaseConnector). Select it before the user name, which it may overwrite.
@@ -145,6 +147,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             Properties.OptionsDBsPage.Default.SQLUser = UserNameToSave;
             Properties.OptionsDBsPage.Default.SQLPass = OptionPasswords.Protect(txtSQLPassword.Text);
             Properties.OptionsDBsPage.Default.SQLReadOnly = chkSQLReadOnly.Checked;
+            Properties.OptionsDBsPage.Default.SQLTrustServerCertificate = chkSQLTrustServerCertificate.Checked;
 
             if (Properties.OptionsDBsPage.Default.UseSQLServer)
                 ReinitializeSqlUpdater();
@@ -170,6 +173,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
 
             return settings.UseSQLServer != chkUseSQLServer.Checked
                 || settings.SQLReadOnly != chkSQLReadOnly.Checked
+                || settings.SQLTrustServerCertificate != chkSQLTrustServerCertificate.Checked
                 || (settings.SQLServerType ?? string.Empty) != SelectedServerType
                 || (settings.SQLHost ?? string.Empty) != txtSQLServer.Text
                 || (settings.SQLDatabaseName ?? string.Empty) != txtSQLDatabaseName.Text
@@ -227,6 +231,9 @@ namespace mRemoteNG.UI.Forms.OptionsPages
 
             if (pageRegSettingsInstance.SQLReadOnly.IsSet)
                 DisableControl(chkSQLReadOnly);
+
+            if (pageRegSettingsInstance.SQLTrustServerCertificate.IsSet)
+                DisableControl(chkSQLTrustServerCertificate);
         }
 
         private static void ReinitializeSqlUpdater()
@@ -292,16 +299,15 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             string type = SelectedServerType;
             string server = txtSQLServer.Text;
             string database = txtSQLDatabaseName.Text;
-            string username = txtSQLUsername.Text;
+            // what saving stores: with Windows authentication the box only shows who will connect
+            string username = UserNameToSave;
             string password = txtSQLPassword.Text;
 
             lblTestConnectionResults.Text = Language.TestingConnection;
             imgConnectionStatus.Image = Properties.Resources.Loading_Spinner;
             btnTestConnection.Enabled = false;
 
-            // Replace the hardcoded connection string with the actual parameters
-            string connectionString = $"Data Source={server};Initial Catalog={database};User ID={username};Password={password}";
-            ConnectionTestResult connectionTestResult = await _databaseConnectionTester.TestConnectivity(type, server, database, username, password);
+            ConnectionTestResult connectionTestResult = await _databaseConnectionTester.TestConnectivity(type, server, database, username, password, chkSQLTrustServerCertificate.Checked);
 
             btnTestConnection.Enabled = true;
 
@@ -319,12 +325,16 @@ namespace mRemoteNG.UI.Forms.OptionsPages
                 case ConnectionTestResult.CredentialsRejected:
                     UpdateConnectionImage(false);
                     lblTestConnectionResults.Text =
-                        BuildTestFailedMessage(string.Format(Language.LoginFailedForUser, username));
+                        BuildTestFailedMessage(string.Format(Language.LoginFailedForUser, txtSQLUsername.Text));
                     break;
                 case ConnectionTestResult.UnknownDatabase:
                     UpdateConnectionImage(false);
                     lblTestConnectionResults.Text =
                         BuildTestFailedMessage(string.Format(Language.DatabaseNotAvailable, database));
+                    break;
+                case ConnectionTestResult.ServerCertificateNotTrusted:
+                    UpdateConnectionImage(false);
+                    lblTestConnectionResults.Text = BuildTestFailedMessage(Language.ServerCertificateNotTrusted);
                     break;
                 case ConnectionTestResult.UnknownError:
                     UpdateConnectionImage(false);

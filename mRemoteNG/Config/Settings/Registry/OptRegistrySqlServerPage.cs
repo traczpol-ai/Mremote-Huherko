@@ -45,11 +45,21 @@ namespace mRemoteNG.Config.Settings.Registry
         /// </summary>
         public WinRegistryEntry<bool> SQLReadOnly { get; private set; }
 
-        public OptRegistrySqlServerPage()
-        {
-            RegistryHive hive = WindowsRegistryInfo.Hive;
-            string subKey = WindowsRegistryInfo.SQLServerOptions;
+        /// <summary>
+        /// Specifies whether the SQL Server certificate is accepted without verifying its chain and name.
+        /// </summary>
+        public WinRegistryEntry<bool> SQLTrustServerCertificate { get; private set; }
 
+        public OptRegistrySqlServerPage() : this(WindowsRegistryInfo.Hive, WindowsRegistryInfo.SQLServerOptions)
+        {
+        }
+
+        /// <summary>
+        /// Reads from an explicit location, so that tests can use a throwaway
+        /// <see cref="RegistryHive.CurrentUser"/> path.
+        /// </summary>
+        internal OptRegistrySqlServerPage(RegistryHive hive, string subKey)
+        {
             UseSQLServer = new WinRegistryEntry<bool>(hive, subKey, nameof(UseSQLServer)).Read();
             SQLServerType = new WinRegistryEntry<string>(hive, subKey, nameof(SQLServerType)).Read();
             SQLHost = new WinRegistryEntry<string>(hive, subKey, nameof(SQLHost)).Read();
@@ -57,6 +67,7 @@ namespace mRemoteNG.Config.Settings.Registry
             SQLUser = new WinRegistryEntry<string>(hive, subKey, nameof(SQLUser)).Read();
             SQLPassword = new WinRegistryEntry<string>(hive, subKey, nameof(SQLPassword)).Read();
             SQLReadOnly = new WinRegistryEntry<bool>(hive, subKey, nameof(SQLReadOnly)).Read();
+            SQLTrustServerCertificate = new WinRegistryEntry<bool>(hive, subKey, nameof(SQLTrustServerCertificate)).Read();
 
             SetupValidation();
             Apply();
@@ -91,6 +102,7 @@ namespace mRemoteNG.Config.Settings.Registry
             ApplySQLUser();
             ApplySQLPassword();
             ApplySQLReadOnly();
+            ApplySQLTrustServerCertificate();
         }
 
         private void ApplyUseSQLServer()
@@ -149,6 +161,12 @@ namespace mRemoteNG.Config.Settings.Registry
         {
             if (SQLReadOnly.IsSet)
                 Properties.OptionsDBsPage.Default.SQLReadOnly = SQLReadOnly.Value;
+        }
+
+        private void ApplySQLTrustServerCertificate()
+        {
+            if (SQLTrustServerCertificate.IsSet)
+                Properties.OptionsDBsPage.Default.SQLTrustServerCertificate = SQLTrustServerCertificate.Value;
         }
     }
 }

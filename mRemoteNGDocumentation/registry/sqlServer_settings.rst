@@ -87,6 +87,25 @@ Specifies whether the SQL connection is read-only.
   - Disable: ``false``
 
 
+SQL Trust Server Certificate
+----------------------------
+Specifies whether a Microsoft SQL Server certificate is accepted without verifying its chain and name.
+The connection is encrypted either way, but with this enabled mRemoteNG does not verify which server it
+is talking to. Enable it only for a server whose certificate this computer cannot verify, such as a
+self-signed one.
+
+The default is ``false``. A SQL Server login that was set up on this computer before this setting existed
+keeps it enabled. A computer that gets its SQL Server settings from the registry for the first time
+verifies the certificate unless this value is set to ``true``.
+
+- **Value Name:** ``SQLTrustServerCertificate``
+- **Value Type:** ``REG_SZ``
+- **Values:**
+
+  - Enable: ``true``
+  - Disable: ``false``
+
+
 Registry Template
 =================
 
@@ -100,6 +119,7 @@ Registry Template
     "UseSQLServer"="false"
     "SQLDatabaseName"=""
     "SQLReadOnly"="true"
+    "SQLTrustServerCertificate"="false"
     "SQLUser_"=""
     "SQLServerType_"="MSSQL"
     "SQLHost_"=""

@@ -6837,6 +6837,15 @@ namespace mRemoteNG.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The server certificate is not trusted. Use a trusted certificate, or select Trust server certificate on the Security tab (Advanced)..
+        /// </summary>
+        internal static string ServerCertificateNotTrusted {
+            get {
+                return ResourceManager.GetString("ServerCertificateNotTrusted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Server name or IP:.
         /// </summary>
         internal static string ServerNameOrIp {
@@ -7157,6 +7166,24 @@ namespace mRemoteNG.Resources.Language {
         internal static string SQLServer {
             get {
                 return ResourceManager.GetString("SQLServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to SQL Server certificate verification is off for the SQL Server login already set up, as in earlier versions: any server certificate is accepted. To verify it, clear &quot;Trust server certificate&quot; on the Security tab of the SQL Server options (under Advanced), and test the connection..
+        /// </summary>
+        internal static string SqlTrustServerCertificateKept {
+            get {
+                return ResourceManager.GetString("SqlTrustServerCertificateKept", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Accept without checking the certificate chain or server name.
+        /// </summary>
+        internal static string SqlTrustServerCertificateOption {
+            get {
+                return ResourceManager.GetString("SqlTrustServerCertificateOption", resourceCulture);
             }
         }
         

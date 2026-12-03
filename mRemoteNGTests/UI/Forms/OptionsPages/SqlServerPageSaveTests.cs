@@ -2,13 +2,17 @@ using System;
 using System.Linq;
 using System.Reflection;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using mRemoteNG.App;
 using mRemoteNG.Config.Connections.Multiuser;
+using mRemoteNG.Config.DatabaseConnectors;
 using mRemoteNG.Properties;
+using mRemoteNG.Resources.Language;
 using mRemoteNG.Security;
 using mRemoteNG.Security.SymmetricEncryption;
 using mRemoteNG.UI.Forms.OptionsPages;
+using NSubstitute;
 using NUnit.Framework;
 
 namespace mRemoteNGTests.UI.Forms.OptionsPages
@@ -28,6 +32,7 @@ namespace mRemoteNGTests.UI.Forms.OptionsPages
         private string _user;
         private string _pass;
         private bool _readOnly;
+        private bool _trustServerCertificate;
         private RemoteConnectionsSyncronizer _synchronizer;
         private SqlServerPage _page;
 
@@ -42,6 +47,7 @@ namespace mRemoteNGTests.UI.Forms.OptionsPages
             _user = settings.SQLUser;
             _pass = settings.SQLPass;
             _readOnly = settings.SQLReadOnly;
+            _trustServerCertificate = settings.SQLTrustServerCertificate;
             _synchronizer = Runtime.ConnectionsService.RemoteConnectionsSyncronizer;
         }
 
@@ -59,6 +65,7 @@ namespace mRemoteNGTests.UI.Forms.OptionsPages
             settings.SQLUser = _user;
             settings.SQLPass = _pass;
             settings.SQLReadOnly = _readOnly;
+            settings.SQLTrustServerCertificate = _trustServerCertificate;
             Runtime.ConnectionsService.RemoteConnectionsSyncronizer = _synchronizer;
         }
 
@@ -72,6 +79,7 @@ namespace mRemoteNGTests.UI.Forms.OptionsPages
             settings.SQLUser = user;
             settings.SQLPass = new LegacyRijndaelCryptographyProvider().Encrypt(password, Runtime.EncryptionKey);
             settings.SQLReadOnly = false;
+            settings.SQLTrustServerCertificate = false;
         }
 
         private SqlServerPage LoadPage()
@@ -224,6 +232,130 @@ namespace mRemoteNGTests.UI.Forms.OptionsPages
 
             Assert.That(OptionPasswords.Unprotect(OptionsDBsPage.Default.SQLPass), Is.EqualTo("secret"));
             Assert.That(Runtime.ConnectionsService.RemoteConnectionsSyncronizer, Is.Null);
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void TrustServerCertificateIsShownAndSaved(bool stored)
+        {
+            StoreSettings(false, "sql01.example.local", "mRemoteNG", "mrng_login", "secret");
+            OptionsDBsPage.Default.SQLTrustServerCertificate = stored;
+            SqlServerPage page = LoadPage();
+            CheckBox trust = (CheckBox)page.Controls.Find("chkSQLTrustServerCertificate", true).Single();
+
+            Assert.That(trust.Checked, Is.EqualTo(stored));
+            trust.Checked = !stored;
+            page.SaveSettings();
+
+            Assert.That(OptionsDBsPage.Default.SQLTrustServerCertificate, Is.EqualTo(!stored));
+        }
+
+        // an empty user name is Windows authentication
+        [TestCase("mrng_login", true)]
+        [TestCase("mrng_login", false)]
+        [TestCase("", true)]
+        [TestCase("", false)]
+        public void TestConnectionOpensTheSameConnectionAsTheSavedSettings(string user, bool trustServerCertificate)
+        {
+            StoreSettings(false, "sql01.example.local", "mRemoteNG", user, "secret");
+            OptionsDBsPage.Default.SQLTrustServerCertificate = !trustServerCertificate;
+            SqlServerPage page = LoadPage();
+            DatabaseConnectionTester tester = Substitute.For<DatabaseConnectionTester>();
+            tester.TestConnectivity(default, default, default, default, default, default)
+                  .ReturnsForAnyArgs(Task.FromResult(ConnectionTestResult.ConnectionSucceded));
+            typeof(SqlServerPage).GetField("_databaseConnectionTester", BindingFlags.NonPublic | BindingFlags.Instance)
+                                 .SetValue(page, tester);
+            ((CheckBox)page.Controls.Find("chkSQLTrustServerCertificate", true).Single()).Checked = trustServerCertificate;
+            MethodInfo click = typeof(SqlServerPage).GetMethod("btnTestConnection_Click", BindingFlags.NonPublic | BindingFlags.Instance);
+
+            click.Invoke(page, [page.Controls.Find("btnTestConnection", true).Single(), EventArgs.Empty]);
+            object[] tested = tester.ReceivedCalls().Single().GetArguments();
+            page.SaveSettings();
+
+            using IDatabaseConnector fromTest = DatabaseConnectorFactory.DatabaseConnector(
+                (string)tested[0], (string)tested[1], (string)tested[2], (string)tested[3], (string)tested[4], (bool)tested[5]);
+            using IDatabaseConnector fromSettings = DatabaseConnectorFactory.DatabaseConnectorFromSettings();
+
+            Assert.That((string)tested[3], Is.EqualTo(user));
+            Assert.That((bool)tested[5], Is.EqualTo(trustServerCertificate));
+            // compared as a flag: a failure must not print a connection string
+            Assert.That(fromTest.DbConnection().ConnectionString == fromSettings.DbConnection().ConnectionString, Is.True);
+        }
+
+        [Test]
+        public void TestConnectionRunsItsHandler()
+        {
+            SqlServerPage page = LoadPage();
+            Control testButton = page.Controls.Find("btnTestConnection", true).Single();
+
+            // A control keeps its Click handlers in its Events list, under a key private to Control
+            FieldInfo clickKey = typeof(Control).GetField("s_clickEvent", BindingFlags.NonPublic | BindingFlags.Static);
+            Assert.That(clickKey, Is.Not.Null, "Control no longer names its click key s_clickEvent");
+            PropertyInfo events = typeof(System.ComponentModel.Component).GetProperty("Events", BindingFlags.NonPublic | BindingFlags.Instance);
+            Delegate handlers = ((System.ComponentModel.EventHandlerList)events.GetValue(testButton))[clickKey.GetValue(null)];
+
+            Assert.That(handlers?.GetInvocationList().Select(handler => handler.Method.Name), Does.Contain("btnTestConnection_Click"));
+        }
+
+        [Test]
+        public void TrustServerCertificateCanBeReachedOnTheSecurityTab()
+        {
+            StoreSettings(true, "", "", "", "");
+            SqlServerPage page = LoadPage();
+            page.ApplyLanguage();
+            page.Size = new System.Drawing.Size(656, 500);
+            page.CreateControl();
+
+            Control expandButton = page.Controls.Find("btnExpandOptions", true).Single();
+            MethodInfo click = typeof(SqlServerPage).GetMethod("btnExpandOptions_Click", BindingFlags.NonPublic | BindingFlags.Instance);
+            click.Invoke(page, [expandButton, EventArgs.Empty]);
+            TabControl tabs = (TabControl)page.Controls.Find("tabCtrlSQL", true).Single();
+            Control checkBox = page.Controls.Find("chkSQLTrustServerCertificate", true).Single();
+            tabs.SelectedTab = (TabPage)page.Controls.Find("tabPage3", true).Single();
+            ScrollableControl table = (ScrollableControl)checkBox.Parent;
+            table.PerformLayout();
+
+            // In view, or within the area the table scrolls over
+            int bottomInContent = checkBox.Bottom - table.AutoScrollPosition.Y;
+            bool inView = checkBox.Bottom <= table.ClientSize.Height;
+            bool scrollsToIt = table.AutoScroll && bottomInContent <= table.DisplayRectangle.Height;
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(inView || scrollsToIt, Is.True,
+                    $"the checkbox ends at {checkBox.Bottom}, the table shows {table.ClientSize.Height} and scrolls: {table.AutoScroll}");
+                Assert.That(checkBox.Text, Is.EqualTo(Language.SqlTrustServerCertificateOption));
+                Assert.That(checkBox.Left + checkBox.PreferredSize.Width, Is.LessThanOrEqualTo(table.ClientSize.Width),
+                    "the text of the checkbox is cut off");
+            });
+        }
+
+        [Test]
+        public void UntrustedCertificateMessageFitsBelowTheAdvancedView()
+        {
+            StoreSettings(true, "", "", "", "");
+            SqlServerPage page = LoadPage();
+            page.Size = new System.Drawing.Size(656, 500);
+            page.CreateControl();
+
+            Control expandButton = page.Controls.Find("btnExpandOptions", true).Single();
+            Control testButton = page.Controls.Find("btnTestConnection", true).Single();
+            Control serverBlock = page.Controls.Find("pnlServerBlock", true).Single();
+            Control result = page.Controls.Find("lblTestConnectionResults", true).Single();
+            MethodInfo click = typeof(SqlServerPage).GetMethod("btnExpandOptions_Click", BindingFlags.NonPublic | BindingFlags.Instance);
+            click.Invoke(page, [expandButton, EventArgs.Empty]);
+
+            // the longest result Test connection shows, with the least room left below the tabs
+            string message = Language.ConnectionOpenFailed + Environment.NewLine + Language.ServerCertificateNotTrusted;
+            System.Drawing.Size needed = TextRenderer.MeasureText(message, result.Font,
+                new System.Drawing.Size(result.Width, int.MaxValue), TextFormatFlags.WordBreak | TextFormatFlags.TextBoxControl);
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(needed.Height, Is.LessThanOrEqualTo(result.Height), "the message is cut off");
+                Assert.That(result.Bottom, Is.LessThanOrEqualTo(serverBlock.ClientSize.Height), "the result runs past the server block");
+                Assert.That(result.Right, Is.LessThan(testButton.Left), "the result runs under Test connection");
+            });
         }
     }
 }
