@@ -217,7 +217,7 @@ namespace mRemoteNG.Connection.Protocol.AnyDesk
                 if (!IsValidAnydeskId(anydeskId))
                 {
                     Runtime.MessageCollector?.AddMessage(MessageClass.ErrorMsg,
-                        "Invalid AnyDesk ID format. Only alphanumeric characters, @, -, _, and . are allowed.", true);
+                        "Invalid AnyDesk ID format. Only alphanumeric characters, @, -, _, and . are allowed, and the ID must not start with -.", true);
                     return false;
                 }
                 
@@ -263,6 +263,12 @@ namespace mRemoteNG.Connection.Protocol.AnyDesk
             // - Alphanumeric with @ for aliases (e.g., alias@ad)
             // - May contain hyphens and underscores in aliases
             // Reject any characters that could be used for command injection
+
+            // A leading '-' would make AnyDesk read the value as an option, for example
+            // --set-password, which takes the connection password from stdin.
+            if (anydeskId[0] == '-')
+                return false;
+
             foreach (char c in anydeskId)
             {
                 if (!char.IsLetterOrDigit(c) && c != '@' && c != '-' && c != '_' && c != '.')
