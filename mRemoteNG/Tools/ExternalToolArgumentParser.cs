@@ -1,6 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
+using System.Text.RegularExpressions;
 using mRemoteNG.Connection;
 using mRemoteNG.Properties;
 using mRemoteNG.Security;
@@ -15,12 +19,90 @@ namespace mRemoteNG.Tools
 
         public string ParseArguments(string input)
         {
-            List<Replacement> replacements = BuildReplacementList(input);
-            string result = PerformReplacements(input, replacements);
-            return result;
+            return Parse(input, null);
         }
 
-        private List<Replacement> BuildReplacementList(string input)
+        /// <summary>
+        /// Expands <paramref name="input"/> into separate arguments. The template is split while the
+        /// connection values are still replaced by markers, so a value cannot add, remove or join
+        /// arguments. Variables written as %-NAME% or %!NAME% and environment variables are expanded
+        /// before the split, as before.
+        /// </summary>
+        internal List<string> ParseToArgumentList(string input, Func<string, List<string>> split)
+        {
+            List<string> values = [];
+            return split(Parse(input, values))
+                   .Select(argument => RestoreValues(argument, values))
+                   .Where(argument => !string.IsNullOrWhiteSpace(argument))
+                   .ToList();
+        }
+
+        /// <summary>
+        /// Expands <paramref name="input"/> into one command line, the same text as
+        /// <see cref="ParseArguments"/> returns.
+        /// </summary>
+        /// <exception cref="ArgumentException">A connection value would change how the program splits
+        /// the command line into arguments. The message does not contain the value.</exception>
+        internal string ParseCommandLine(string input)
+        {
+            List<string> values = [];
+            string marked = Parse(input, values);
+            string commandLine = RestoreValues(marked, values);
+
+            if (values.Count > 0 &&
+                !SplitAsWindows(commandLine).SequenceEqual(SplitAsWindows(marked).Select(argument => RestoreValues(argument, values))))
+            {
+                throw new ArgumentException(
+                    "A connection value contains a quotation mark, a space outside quotation marks or a trailing backslash " +
+                    "that would change the arguments of the external tool. The tool was not started. " +
+                    "If the value contains spaces, put its variable in quotation marks.");
+            }
+
+            return commandLine;
+        }
+
+        private string Parse(string input, List<string> protectedValues)
+        {
+            List<Replacement> replacements = BuildReplacementList(input, protectedValues);
+            return PerformReplacements(input, replacements);
+        }
+
+        // Private use characters: neither whitespace nor quotation marks, so splitting leaves a marker whole.
+        private static readonly Regex ValueMarker = new("\uE000([0-9]+)\uE001");
+
+        private static string RestoreValues(string text, List<string> values)
+        {
+            return ValueMarker.Replace(text, match =>
+                int.TryParse(match.Groups[1].Value, out int index) && index < values.Count ? values[index] : match.Value);
+        }
+
+        private static string[] SplitAsWindows(string commandLine)
+        {
+            // The first token follows other rules (program name), so a placeholder one is put in front.
+            IntPtr argv = CommandLineToArgvW("x " + commandLine, out int count);
+            if (argv == IntPtr.Zero)
+                throw new Win32Exception(Marshal.GetLastWin32Error());
+
+            try
+            {
+                string[] arguments = new string[count - 1];
+                for (int i = 1; i < count; i++)
+                    arguments[i - 1] = Marshal.PtrToStringUni(Marshal.ReadIntPtr(argv, i * IntPtr.Size)) ?? string.Empty;
+                return arguments;
+            }
+            finally
+            {
+                LocalFree(argv);
+            }
+        }
+
+        [DllImport("shell32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        private static extern IntPtr CommandLineToArgvW(string commandLine, out int argumentCount);
+
+        [DllImport("kernel32.dll")]
+        private static extern IntPtr LocalFree(IntPtr memory);
+
+        private List<Replacement> BuildReplacementList(string input, List<string> protectedValues)
         {
             int index = 0;
             List<Replacement> replacements = new();
@@ -99,10 +181,12 @@ namespace mRemoteNG.Tools
                 }
 
                 bool haveReplacement = false;
+                bool isConnectionValue = false;
 
                 if (replacementValue != token)
                 {
                     haveReplacement = true;
+                    isConnectionValue = true;
                 }
                 else
                 {
@@ -126,6 +210,13 @@ namespace mRemoteNG.Tools
 
                     if (escape == EscapeType.All || escape == EscapeType.ShellMetacharacters)
                         replacementValue = CommandLineArguments.EscapeShellMetacharacters(replacementValue);
+
+                    if (protectedValues != null && isConnectionValue && escape == EscapeType.All &&
+                        !string.IsNullOrEmpty(replacementValue))
+                    {
+                        protectedValues.Add(replacementValue);
+                        replacementValue = $"\uE000{protectedValues.Count - 1}\uE001";
+                    }
 
                     replacements.Add(new Replacement(tokenStart, tokenLength, replacementValue));
                     index = tokenEnd + 1;

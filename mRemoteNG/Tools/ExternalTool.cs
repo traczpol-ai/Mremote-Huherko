@@ -173,26 +173,18 @@ namespace mRemoteNG.Tools
             
             if (RunElevated)
             {
-                // With UseShellExecute = true, we must use Arguments property, not ArgumentList
-                // The argument parser already handles escaping properly
-                process.StartInfo.Arguments = argParser.ParseArguments(Arguments);
+                // With UseShellExecute = true, we must use Arguments property, not ArgumentList.
+                // Connection values that would change the argument boundaries are refused.
+                process.StartInfo.Arguments = argParser.ParseCommandLine(Arguments);
                 process.StartInfo.Verb = "runas";
             }
             else
             {
-                // With UseShellExecute = false, use ArgumentList for better security
-                // Parse arguments using CommandLineArguments for proper splitting
-                var cmdLineArgs = new Cmdline.CommandLineArguments { EscapeForShell = false };
-                string parsedArguments = argParser.ParseArguments(Arguments);
-                
-                // Split arguments respecting quotes
-                var argumentParts = SplitCommandLineArguments(parsedArguments);
-                foreach (var arg in argumentParts)
+                // With UseShellExecute = false, use ArgumentList. The template is split before
+                // the connection values are put in, so each value stays inside its argument.
+                foreach (var arg in argParser.ParseToArgumentList(Arguments, SplitCommandLineArguments))
                 {
-                    if (!string.IsNullOrWhiteSpace(arg))
-                    {
-                        process.StartInfo.ArgumentList.Add(arg);
-                    }
+                    process.StartInfo.ArgumentList.Add(arg);
                 }
             }
             

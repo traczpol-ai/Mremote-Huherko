@@ -68,7 +68,7 @@ namespace mRemoteNG.Connection.Protocol
 
                 ExternalToolArgumentParser argParser = new(_externalTool.ConnectionInfo);
                 string parsedFileName = argParser.ParseArguments(_externalTool.FileName);
-                string parsedArguments = argParser.ParseArguments(_externalTool.Arguments);
+                string parsedArguments = argParser.ParseCommandLine(_externalTool.Arguments);
 
                 // Validate the executable path to prevent command injection
                 PathValidator.ValidateExecutablePathOrThrow(parsedFileName, nameof(_externalTool.FileName));
