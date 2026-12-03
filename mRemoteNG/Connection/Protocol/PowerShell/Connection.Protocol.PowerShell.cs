@@ -1,7 +1,8 @@
 ﻿using System;
+using System.Diagnostics;
 using System.Drawing;
+using System.IO;
 using System.Runtime.Versioning;
-using System.Windows.Forms;
 using mRemoteNG.App;
 using mRemoteNG.Messages;
 using mRemoteNG.Resources.Language;
@@ -9,13 +10,27 @@ using mRemoteNG.Resources.Language;
 namespace mRemoteNG.Connection.Protocol.PowerShell
 {
     [SupportedOSPlatform("windows")]
-    public class ProtocolPowerShell(ConnectionInfo connectionInfo) : ProtocolBase
+    public class ProtocolPowerShell(ConnectionInfo connectionInfo) : ConsoleProtocolBase
     {
         #region Private Fields
 
-        private IntPtr _handle;
+        // The environment variables which hand the connection values to the PowerShell process.
+        internal const string HostnameVariable = "MREMOTENG_PS_HOSTNAME";
+        internal const string UsernameVariable = "MREMOTENG_PS_USERNAME";
+        internal const string PasswordVariable = "MREMOTENG_PS_PASSWORD";
+
+        private const string WindowsPowerShellFile = "powershell.exe";
+
+        // Maximum number of login attempts; can be configured through options.
+        private const int MaxLoginAttempts = 3;
+
         private readonly ConnectionInfo _connectionInfo = connectionInfo;
-        private ConsoleControl.ConsoleControl _consoleControl;
+
+        #endregion
+
+        #region Protected Properties
+
+        protected override Color BackgroundColor => ColorTranslator.FromHtml("#012456");
 
         #endregion
 
@@ -27,25 +42,23 @@ namespace mRemoteNG.Connection.Protocol.PowerShell
             {
                 Runtime.MessageCollector?.AddMessage(MessageClass.InformationMsg, "Attempting to start remote PowerShell session.", true);
 
-                _consoleControl = new ConsoleControl.ConsoleControl
+                // Path to the PowerShell executable; can be configured through options.
+                string psExe = FindPowerShell(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
+                                              Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                                              Environment.SystemDirectory,
+                                              File.Exists);
+                if (psExe == null)
                 {
-                    Dock = DockStyle.Fill,
-                    BackColor = ColorTranslator.FromHtml("#012456"),
-                    ForeColor = Color.White,
-                    IsInputEnabled = true,
-                    Padding = new Padding(0, 20, 0, 0)
-                };
+                    Runtime.MessageCollector?.AddMessage(MessageClass.ErrorMsg,
+                        "Cannot start the PowerShell session: neither PowerShell 7 nor Windows PowerShell was found.");
+                    return false;
+                }
 
-                /*
-                 * Prepair powershell script parameter and create script
-                 */
-                // Path to the Windows PowerShell executable; can be configured through options.
-                //string psExe = @"C:\Windows\system32\WindowsPowerShell\v1.0\PowerShell.exe"; //old ps
-                string psExe = @"C:\Program Files\PowerShell\7\pwsh.exe"; //new ps
-                //string psExe = @"%LocalAppData%\Microsoft\WindowsApps\wt.exe"; //test for terminal
-
-                // Maximum number of login attempts; can be configured through options.
-                int psLoginAttempts = 3;
+                if (Path.GetFileName(psExe).Equals(WindowsPowerShellFile, StringComparison.OrdinalIgnoreCase))
+                {
+                    Runtime.MessageCollector?.AddMessage(MessageClass.WarningMsg,
+                        "PowerShell 7 was not found, so the connection uses Windows PowerShell.");
+                }
 
                 string psUsername;
                 if (string.IsNullOrEmpty(_connectionInfo.Domain))
@@ -55,12 +68,99 @@ namespace mRemoteNG.Connection.Protocol.PowerShell
                     // Set the username to Domain\Username if Domain is not empty
                     psUsername = $"{_connectionInfo.Domain}\\{_connectionInfo.Username}";
 
-                /* 
-                 * The PowerShell script is designed to facilitate multiple login attempts to a remote host using user-provided credentials,
-                 * with an option to specify the maximum number of attempts.
-                 * It handles username and password entry, attempts to establish a PSSession, and reports on login outcomes, ensuring a graceful exit in case of repeated failures.
-                 */
-                string psScriptBlock = $@"
+                StartConsoleProcess(BuildStartInfo(psExe, _connectionInfo.Hostname, psUsername, _connectionInfo.Password));
+
+                base.Connect();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Runtime.MessageCollector?.AddExceptionMessage(Language.ConnectionFailed, ex);
+                return false;
+            }
+        }
+
+        #endregion
+
+        #region Internal Methods
+
+        /// <summary>
+        /// Returns the PowerShell which a connection starts: PowerShell 7 as installed for all users, else as
+        /// installed from the Microsoft Store or an MSIX package for the current user, else Windows PowerShell.
+        /// Returns null when there is none. PATH is not searched, so only these folders can provide the program.
+        /// </summary>
+        internal static string FindPowerShell(string programFiles, string localApplicationData, string systemDirectory,
+                                              Func<string, bool> fileExists)
+        {
+            (string Folder, string File)[] places =
+            [
+                (programFiles, @"PowerShell\7\pwsh.exe"),
+                (localApplicationData, @"Microsoft\WindowsApps\pwsh.exe"),
+                (systemDirectory, @"WindowsPowerShell\v1.0\" + WindowsPowerShellFile)
+            ];
+
+            foreach ((string folder, string file) in places)
+            {
+                // An unknown folder is empty; the path would then depend on the current directory.
+                if (string.IsNullOrEmpty(folder))
+                    continue;
+
+                string path = Path.Combine(folder, file);
+                if (fileExists(path))
+                    return path;
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// Describes the PowerShell process of the connection. The hostname, username and password come from the
+        /// connections file, and PowerShell runs what follows -Command as code, so they are not part of the command
+        /// line. The process gets them in environment variables, which the command passes to the script as values.
+        /// This also keeps the password out of the command line which other programs and logs can read.
+        /// </summary>
+        internal static ProcessStartInfo BuildStartInfo(string psExe, string hostname, string username, string password)
+        {
+            hostname ??= string.Empty;
+            username ??= string.Empty;
+            password ??= string.Empty;
+
+            ProcessStartInfo startInfo = new(psExe);
+            //* The -NoProfile parameter would be a valuable addition but should be able to be deactivated.
+            startInfo.ArgumentList.Add("-NoExit");
+
+            // Without a remote host the connection is only a local shell.
+            string target = hostname.Trim();
+            if (target.Length == 0 || target.Equals("localhost", StringComparison.OrdinalIgnoreCase))
+                return startInfo;
+
+            // An environment variable ends at a NUL character; the rest could define further variables.
+            if (hostname.Contains('\0') || username.Contains('\0') || password.Contains('\0'))
+                throw new ArgumentException("The hostname, username and password must not contain a NUL character.");
+
+            startInfo.Environment[HostnameVariable] = hostname;
+            startInfo.Environment[UsernameVariable] = username;
+            startInfo.Environment[PasswordVariable] = password;
+
+            startInfo.ArgumentList.Add("-Command");
+            startInfo.ArgumentList.Add($"& {{ {BuildLoginScript()} }} -Hostname $env:{HostnameVariable} " +
+                                       $"-Username $env:{UsernameVariable} -Password $env:{PasswordVariable} " +
+                                       $"-LoginAttempts {MaxLoginAttempts}");
+            return startInfo;
+        }
+
+        #endregion
+
+        #region Private Methods
+
+        /*
+         * The PowerShell script is designed to facilitate multiple login attempts to a remote host using user-provided credentials,
+         * with an option to specify the maximum number of attempts.
+         * It handles username and password entry, attempts to establish a PSSession, and reports on login outcomes, ensuring a graceful exit in case of repeated failures.
+         */
+        private static string BuildLoginScript()
+        {
+            return $@"
                     [CmdletBinding()]
                     param (
                         [Parameter(Mandatory=$true)]
@@ -96,6 +196,9 @@ namespace mRemoteNG.Connection.Protocol.PowerShell
                     }}
 
                     process {{
+                        # The values have arrived as parameters. Programs started from this session must not inherit them.
+                        Remove-Item -Path Env:{HostnameVariable}, Env:{UsernameVariable}, Env:{PasswordVariable} -ErrorAction SilentlyContinue;
+
                         # Initialize the $cred variable
                         $cred = $null;
 
@@ -185,63 +288,6 @@ namespace mRemoteNG.Connection.Protocol.PowerShell
                         }}
                     }}
                 ";
-
-                // Setup process for script with arguments
-                //* The -NoProfile parameter would be a valuable addition but should be able to be deactivated.
-                string arguments = $@"-NoExit -Command ""& {{ {psScriptBlock} }}"" -Hostname ""'{_connectionInfo.Hostname}'"" -Username ""'{psUsername}'"" -Password ""'{_connectionInfo.Password}'"" -LoginAttempts {psLoginAttempts}";
-                string hostname = _connectionInfo.Hostname.Trim().ToLower();
-                bool useLocalHost = hostname == "" || hostname.Equals("localhost");
-                if (useLocalHost)
-                {
-                    arguments = $@"-NoExit";
-                }
-                _consoleControl.StartProcess(psExe, arguments);
-
-                while (!_consoleControl.IsHandleCreated) break;
-                _handle = _consoleControl.Handle;
-                NativeMethods.SetParent(_handle, InterfaceControl.Handle);
-
-                Resize(this, new EventArgs());
-                base.Connect();
-                return true;
-            }
-            catch (Exception ex)
-            {
-                Runtime.MessageCollector?.AddExceptionMessage(Language.ConnectionFailed, ex);
-                return false;
-            }
-        }
-
-        public override void Focus()
-        {
-            try
-            {
-                NativeMethods.SetForegroundWindow(_handle);
-            }
-            catch (Exception ex)
-            {
-                Runtime.MessageCollector.AddExceptionMessage(Language.IntAppFocusFailed, ex);
-            }
-        }
-
-        protected override void Resize(object sender, EventArgs e)
-        {
-            try
-            {
-                if (InterfaceControl.Size == Size.Empty) return;
-                // Use ClientRectangle to account for padding (for connection frame color)
-                Rectangle clientRect = InterfaceControl.ClientRectangle;
-                NativeMethods.MoveWindow(_handle, 
-                                         clientRect.X - SystemInformation.FrameBorderSize.Width,
-                                         clientRect.Y - (SystemInformation.CaptionHeight + SystemInformation.FrameBorderSize.Height),
-                                         clientRect.Width + SystemInformation.FrameBorderSize.Width * 2,
-                                         clientRect.Height + SystemInformation.CaptionHeight +
-                                         SystemInformation.FrameBorderSize.Height * 2, true);
-            }
-            catch (Exception ex)
-            {
-                Runtime.MessageCollector.AddExceptionMessage(Language.IntAppResizeFailed, ex);
-            }
         }
 
         #endregion

@@ -1,8 +1,8 @@
 using System;
 using System.Drawing;
 using System.IO;
+using System.Linq;
 using System.Runtime.Versioning;
-using System.Windows.Forms;
 using mRemoteNG.App;
 using mRemoteNG.Messages;
 using mRemoteNG.Resources.Language;
@@ -10,13 +10,20 @@ using mRemoteNG.Resources.Language;
 namespace mRemoteNG.Connection.Protocol.WSL
 {
     [SupportedOSPlatform("windows")]
-    public class ProtocolWSL(ConnectionInfo connectionInfo) : ProtocolBase
+    public class ProtocolWSL(ConnectionInfo connectionInfo) : ConsoleProtocolBase
     {
         #region Private Fields
 
-        private IntPtr _handle;
         private readonly ConnectionInfo _connectionInfo = connectionInfo;
-        private ConsoleControl.ConsoleControl _consoleControl;
+
+        #endregion
+
+        #region Protected Properties
+
+        protected override Color BackgroundColor => ColorTranslator.FromHtml("#300A24"); // Ubuntu terminal color
+
+        // wsl.exe starts a second wsl.exe, which holds the session.
+        protected override bool StopsChildProcesses => true;
 
         #endregion
 
@@ -34,31 +41,23 @@ namespace mRemoteNG.Connection.Protocol.WSL
                     return false;
                 }
 
+                // Build arguments based on connection info
+                if (!TryBuildWslArguments(_connectionInfo.Hostname, _connectionInfo.Username,
+                                          out string arguments, out string error))
+                {
+                    Runtime.MessageCollector?.AddMessage(MessageClass.ErrorMsg, error);
+                    return false;
+                }
+
                 Runtime.MessageCollector?.AddMessage(MessageClass.InformationMsg, 
                     "Attempting to start WSL session.", true);
 
-                _consoleControl = new ConsoleControl.ConsoleControl
-                {
-                    Dock = DockStyle.Fill,
-                    BackColor = ColorTranslator.FromHtml("#300A24"), // Ubuntu terminal color
-                    ForeColor = Color.White,
-                    IsInputEnabled = true,
-                    Padding = new Padding(0, 20, 0, 0)
-                };
-
                 // Path to wsl.exe
                 string wslExe = @"C:\Windows\System32\wsl.exe";
-                
-                // Build arguments based on connection info
-                string arguments = BuildWslArguments();
 
-                _consoleControl.StartProcess(wslExe, arguments);
+                StartConsoleProcess(wslExe, arguments);
+                ConsoleView.UseUnixLineEndings();
 
-                while (!_consoleControl.IsHandleCreated) break;
-                _handle = _consoleControl.Handle;
-                NativeMethods.SetParent(_handle, InterfaceControl.Handle);
-
-                Resize(this, new EventArgs());
                 base.Connect();
                 return true;
             }
@@ -90,61 +89,53 @@ namespace mRemoteNG.Connection.Protocol.WSL
             }
         }
 
-        private string BuildWslArguments()
+        #endregion
+
+        #region Internal Methods
+
+        /// <summary>
+        /// Builds the wsl.exe command line from the distribution name (the Hostname field) and the user name.
+        /// wsl.exe splits its command line at spaces and tabs and reads the quotes around -d and -u values as
+        /// part of the value, so a value cannot be quoted. A value with whitespace would add options or a
+        /// command of its own (for example "root -e id"), so it is rejected.
+        /// </summary>
+        internal static bool TryBuildWslArguments(string rawHostname, string rawUsername,
+                                                  out string arguments, out string error)
         {
-            string arguments = "";
+            arguments = string.Empty;
+            error = string.Empty;
 
-            // If a hostname is specified, treat it as a distribution name
-            if (!string.IsNullOrEmpty(_connectionInfo.Hostname))
+            string hostname = (rawHostname ?? string.Empty).Trim();
+            string username = (rawUsername ?? string.Empty).Trim();
+
+            // "localhost" is not a distribution name: it selects the default distribution.
+            if (hostname.Equals("localhost", StringComparison.OrdinalIgnoreCase))
+                hostname = string.Empty;
+
+            // The messages do not repeat the value: it may hold line breaks which would end up in the log.
+            if (hostname.Any(IsNotAllowedInWslArgument))
             {
-                string hostname = _connectionInfo.Hostname.Trim();
-                // Check if it's not localhost (WSL doesn't use localhost as a distribution name)
-                if (!hostname.Equals("localhost", StringComparison.OrdinalIgnoreCase))
-                {
-                    arguments = $"-d {hostname}";
-                }
+                error = "Cannot start the WSL session: the hostname (distribution name) must not contain " +
+                        "spaces, tabs or control characters.";
+                return false;
             }
 
-            // If username is specified, we can try to use it
-            if (!string.IsNullOrEmpty(_connectionInfo.Username))
+            if (username.Any(IsNotAllowedInWslArgument))
             {
-                arguments += $" -u {_connectionInfo.Username}";
+                error = "Cannot start the WSL session: the username must not contain spaces, tabs or control characters.";
+                return false;
             }
 
-            return arguments.Trim();
+            if (hostname.Length > 0)
+                arguments = $"-d {hostname}";
+
+            if (username.Length > 0)
+                arguments = $"{arguments} -u {username}".TrimStart();
+
+            return true;
         }
 
-        public override void Focus()
-        {
-            try
-            {
-                NativeMethods.SetForegroundWindow(_handle);
-            }
-            catch (Exception ex)
-            {
-                Runtime.MessageCollector.AddExceptionMessage(Language.IntAppFocusFailed, ex);
-            }
-        }
-
-        protected override void Resize(object sender, EventArgs e)
-        {
-            try
-            {
-                if (InterfaceControl.Size == Size.Empty) return;
-                // Use ClientRectangle to account for padding (for connection frame color)
-                Rectangle clientRect = InterfaceControl.ClientRectangle;
-                NativeMethods.MoveWindow(_handle, 
-                                         clientRect.X - SystemInformation.FrameBorderSize.Width,
-                                         clientRect.Y - (SystemInformation.CaptionHeight + SystemInformation.FrameBorderSize.Height),
-                                         clientRect.Width + SystemInformation.FrameBorderSize.Width * 2,
-                                         clientRect.Height + SystemInformation.CaptionHeight +
-                                         SystemInformation.FrameBorderSize.Height * 2, true);
-            }
-            catch (Exception ex)
-            {
-                Runtime.MessageCollector.AddExceptionMessage(Language.IntAppResizeFailed, ex);
-            }
-        }
+        private static bool IsNotAllowedInWslArgument(char c) => char.IsWhiteSpace(c) || char.IsControl(c);
 
         #endregion
 
