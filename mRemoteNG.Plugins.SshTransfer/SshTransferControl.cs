@@ -4,7 +4,7 @@ using System.IO;
 using System.Threading;
 using System.Windows.Forms;
 using mRemoteNG.PluginContracts;
-using Renci.SshNet.Common;
+using mRemoteNG.Plugins.SshTransfer.HostKeys;
 
 namespace mRemoteNG.Plugins.SshTransfer;
 
@@ -33,9 +33,7 @@ internal sealed class SshTransferControl : UserControl
     private Button _btnTransfer = null!;
     private ProgressBar _pbStatus = null!;
     private OpenFileDialog _openFileDialog = null!;
-    private SecureTransferService? _transfer;
-    private int _maxVal;
-    private int _curVal;
+    private TransferSession? _session;
 
     public SshTransferControl(IPluginContext pluginContext)
     {
@@ -149,8 +147,15 @@ internal sealed class SshTransferControl : UserControl
         StartTransfer(_radProtScp.Checked ? SshTransferProtocol.Scp : SshTransferProtocol.Sftp);
     }
 
+    private bool IsTransferRunning => _session is { IsFinished: false };
+
     private void StartTransfer(SshTransferProtocol protocol)
     {
+        if (IsTransferRunning)
+        {
+            return;
+        }
+
         if (!AllFieldsSet())
         {
             _pluginContext.Messages.Error(_resources.GetString("PleaseFillAllFields", "Please fill all fields."));
@@ -169,74 +174,95 @@ internal sealed class SshTransferControl : UserControl
             return;
         }
 
+        if (!HostEndpoint.TryCreate(_txtHost.Text, port, out HostEndpoint? endpoint, out string endpointError))
+        {
+            ReportConnectFailure(endpointError);
+            return;
+        }
+
+        HostKeyConnector connector;
         try
         {
-            _transfer = new SecureTransferService(_txtHost.Text, _txtUser.Text, _txtPassword.Text, port, protocol, _txtLocalFile.Text, _txtRemoteFile.Text);
-            _transfer.Connect();
-
-            if (protocol == SshTransferProtocol.Scp && _transfer.ScpClient is not null)
-            {
-                _transfer.ScpClient.Uploading += ScpClientOnUploading;
-            }
-            else
-            {
-                _transfer.AsyncCallback = _ => _pluginContext.Messages.Info("SFTP AsyncCallback completed.");
-            }
-
-            Thread thread = new(StartTransferBackground)
-            {
-                IsBackground = true,
-            };
-            thread.SetApartmentState(ApartmentState.STA);
-            thread.Start();
+            connector = CreateHostKeyConnector();
         }
         catch (Exception ex)
         {
-            _pluginContext.Messages.Error(_resources.GetString("SshTransferFailed", "SSH transfer failed.") + Environment.NewLine + ex.Message);
-            _transfer?.Disconnect();
-            _transfer?.Dispose();
+            ReportConnectFailure(ex.Message);
+            return;
         }
+
+        Start(new SecureTransferService(endpoint, _txtUser.Text, _txtPassword.Text, protocol, _txtLocalFile.Text, _txtRemoteFile.Text, connector));
     }
 
-    private void StartTransferBackground()
+    private HostKeyConnector CreateHostKeyConnector()
     {
-        try
+        if (_pluginContext is not IPluginStorageContext storage ||
+            storage.SettingsDirectory is not { Length: > 0 } directory ||
+            !Path.IsPathFullyQualified(directory))
         {
-            DisableButtons();
-            _pluginContext.Messages.Info($"Transfer of {Path.GetFileName(_transfer!.SourceFile)} started.");
-            _transfer.Upload();
+            throw new InvalidOperationException(_resources.GetString("SshHostKeyStoreLocationUnknown", "The location of the SSH known-hosts file is not available. The transfer was not started."));
+        }
 
-            if (_transfer.Protocol == SshTransferProtocol.Sftp && _transfer.AsyncResult is not null)
+        KnownHostsFileStore store = new(Path.Combine(directory, KnownHostsFileStore.DefaultFileName));
+        WinFormsHostKeyPrompt prompt = new(this, _resources.GetString);
+        return new HostKeyConnector(store, prompt, message => _pluginContext.Messages.Info(message));
+    }
+
+    private void ReportConnectFailure(string reason)
+    {
+        _pluginContext.Messages.Error(_resources.GetString("SshTransferFailed", "SSH transfer failed.") + Environment.NewLine + reason);
+    }
+
+    /// <summary>
+    /// Connects and uploads on a thread of its own, so that the UI thread is free to ask about a host
+    /// key. Returns null, and leaves <paramref name="transfer"/> unused, while another transfer is running.
+    /// </summary>
+    internal TransferSession? Start(ITransferService transfer)
+    {
+        if (IsTransferRunning)
+        {
+            return null;
+        }
+
+        SynchronizationContext uiContext = SynchronizationContext.Current ?? new WindowsFormsSynchronizationContext();
+        ControlTransferView view = new(this, _pbStatus, _btnTransfer, uiContext);
+        TransferSession session = new(
+            transfer,
+            _pluginContext.Messages,
+            view,
+            _resources.GetString("SshTransferFailed", "SSH transfer failed."),
+            _resources.GetString("SshBackgroundTransferFailed", "SSH background transfer failed."));
+        _session = session;
+
+        // At once, not only when the transfer thread asks for it.
+        view.SetTransferRunning(true);
+        view.ShowProgress(0);
+
+        Thread thread = new(() =>
+        {
+            if (session.Connect())
             {
-                FileInfo fileInfo = new(_transfer.SourceFile);
-                while (!_transfer.AsyncResult.IsCompleted)
-                {
-                    int max = fileInfo.Length > int.MaxValue ? Convert.ToInt32(fileInfo.Length / 1024) : Convert.ToInt32(fileInfo.Length);
-                    int cur = fileInfo.Length > int.MaxValue ? Convert.ToInt32(_transfer.AsyncResult.UploadedBytes / 1024) : Convert.ToInt32(_transfer.AsyncResult.UploadedBytes);
-                    UpdateProgress(cur, max);
-                    Thread.Sleep(50);
-                }
+                session.Run();
             }
-
-            _pluginContext.Messages.Info($"Transfer of {Path.GetFileName(_transfer.SourceFile)} completed.");
-            _transfer.Disconnect();
-            _transfer.Dispose();
-            EnableButtons();
-        }
-        catch (Exception ex)
+        })
         {
-            _pluginContext.Messages.Error(_resources.GetString("SshBackgroundTransferFailed", "SSH background transfer failed.") + Environment.NewLine + ex.Message);
-            _transfer?.Disconnect();
-            _transfer?.Dispose();
-            EnableButtons();
-        }
+            IsBackground = true,
+        };
+        thread.SetApartmentState(ApartmentState.STA);
+        thread.Start();
+        return session;
     }
 
-    private void ScpClientOnUploading(object? sender, ScpUploadEventArgs e)
+    protected override void Dispose(bool disposing)
     {
-        int max = e.Size > int.MaxValue ? Convert.ToInt32(e.Size / 1024) : Convert.ToInt32(e.Size);
-        int cur = e.Size > int.MaxValue ? Convert.ToInt32(e.Uploaded / 1024) : Convert.ToInt32(e.Uploaded);
-        UpdateProgress(cur, max);
+        if (disposing)
+        {
+            // Closing the tab abandons a connection which is being set up and stops a running upload.
+            // This does not wait for either.
+            _session?.Cancel();
+        }
+
+        base.Dispose(disposing);
     }
 
     private bool AllFieldsSet()
@@ -260,46 +286,5 @@ internal sealed class SshTransferControl : UserControl
         }
 
         return true;
-    }
-
-    private void UpdateProgress(int transferredBytes, int totalBytes)
-    {
-        _maxVal = totalBytes;
-        _curVal = transferredBytes;
-        if (_pbStatus.InvokeRequired)
-        {
-            _pbStatus.Invoke(new Action(UpdateStatus));
-            return;
-        }
-
-        UpdateStatus();
-    }
-
-    private void UpdateStatus()
-    {
-        _pbStatus.Maximum = Math.Max(1, _maxVal);
-        _pbStatus.Value = Math.Min(_pbStatus.Maximum, Math.Max(0, _curVal));
-    }
-
-    private void EnableButtons()
-    {
-        if (_btnTransfer.InvokeRequired)
-        {
-            _btnTransfer.Invoke(new Action(EnableButtons));
-            return;
-        }
-
-        _btnTransfer.Enabled = true;
-    }
-
-    private void DisableButtons()
-    {
-        if (_btnTransfer.InvokeRequired)
-        {
-            _btnTransfer.Invoke(new Action(DisableButtons));
-            return;
-        }
-
-        _btnTransfer.Enabled = false;
     }
 }
