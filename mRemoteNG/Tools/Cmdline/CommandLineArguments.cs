@@ -81,7 +81,7 @@ namespace mRemoteNG.Tools.Cmdline
 
         public static string QuoteArgument(string argument, bool forceQuotes = false)
         {
-            if (!forceQuotes && !string.IsNullOrEmpty(argument) && !argument.Contains(" "))
+            if (!forceQuotes && !string.IsNullOrEmpty(argument) && argument.IndexOfAny([' ', '\t']) < 0)
             {
                 return argument;
             }
