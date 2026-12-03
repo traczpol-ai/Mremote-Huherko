@@ -1,6 +1,8 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Linq;
 using System.Reflection;
 using System.Threading;
 using System.Windows.Forms;
@@ -15,22 +17,49 @@ namespace mRemoteNGTests.UI.Forms
     public class PasswordFormTests
     {
         FrmPassword _passwordForm;
+        UiThreadSynchronizationContextScope _synchronizationContext;
 
         [SetUp]
         public void Setup()
         {
-            _passwordForm = new FrmPassword();
+            _synchronizationContext = new UiThreadSynchronizationContextScope();
+            _passwordForm = CreateWatchedForm();
             _passwordForm.Show();
         }
 
         [TearDown]
         public void Teardown()
         {
-            _passwordForm.Dispose();
-            while (_passwordForm.Disposing)
-            {
-            }
+            FrmPassword form = _passwordForm;
             _passwordForm = null;
+            try
+            {
+                if (form == null)
+                    return; // SetUp failed before there was a form
+
+                form.Dispose();
+                AssertReleased(form);
+            }
+            finally
+            {
+                _synchronizationContext?.Dispose();
+                _synchronizationContext = null;
+            }
+        }
+
+        // A UI thread exception report then includes the state of this form.
+        private static FrmPassword CreateWatchedForm(bool newPasswordMode = true)
+        {
+            FrmPassword form = new(newPasswordMode: newPasswordMode);
+            UiThreadExceptionGuard.Current?.Watch(form);
+            return form;
+        }
+
+        private static void AssertReleased(Form form)
+        {
+            Assert.That(form.IsDisposed, Is.True, "The form was not disposed");
+            Assert.That(form.IsHandleCreated, Is.False, "The form still has a window");
+            Assert.That(Application.OpenForms.Cast<Form>(), Has.None.SameAs(form), "The form is still open");
         }
 
         [Test]
@@ -80,7 +109,7 @@ namespace mRemoteNGTests.UI.Forms
         [Test]
         public void ExistingPasswordDoesNotRequireConfirmationOrNewPasswordLength()
         {
-            using FrmPassword existingPasswordForm = new(newPasswordMode: false);
+            using FrmPassword existingPasswordForm = CreateWatchedForm(newPasswordMode: false);
             existingPasswordForm.Show();
             existingPasswordForm.FindControl<TextBox>("txtPassword").Text = "a";
 
@@ -154,7 +183,7 @@ namespace mRemoteNGTests.UI.Forms
         [TestCase(false)]
         public void ButtonsAreFullyVisibleBeforeAndAfterAStatusMessage(bool newPasswordMode)
         {
-            using FrmPassword form = new(newPasswordMode: newPasswordMode);
+            using FrmPassword form = CreateWatchedForm(newPasswordMode);
             form.Show();
             AssertButtonsVisible(form);
 
@@ -228,6 +257,104 @@ namespace mRemoteNGTests.UI.Forms
             Assert.That(_passwordForm.FindControl<Label>("lblStrength").Text, Is.EqualTo("Strength: Unable to estimate"));
         }
 
+        [Test]
+        [SetUICulture("en-US")]
+        public void VeryLongPasswordDialogClosesWithoutUiExceptionsAndReleasesItsWindows()
+        {
+            Assert.That(Thread.CurrentThread.GetApartmentState(), Is.EqualTo(ApartmentState.STA));
+            UiThreadExceptionGuard guard = UiThreadExceptionGuard.Current;
+            Assert.That(guard, Is.Not.Null, "The assembly wide UI exception guard is missing");
+
+            using FrmPassword form = CreateWatchedForm();
+            form.Show();
+            Control[] controls = Descendants(form).ToArray();
+            TextBox passwordTextBox = form.FindControl<TextBox>("txtPassword");
+            Label strengthLabel = form.FindControl<Label>("lblStrength");
+            var debounceTimer = GetPrivateField<System.Windows.Forms.Timer>(form, "_strengthDebounceTimer");
+            Assert.That(ControlDiagnostics.Describe(form), Does.Contain("ToolTip.TopLevelCreated"));
+
+            passwordTextBox.Text = "password";
+            Assert.That(debounceTimer.Enabled, Is.True);
+            passwordTextBox.Text = new string('a', 10000);
+
+            Assert.That(debounceTimer.Enabled, Is.False);
+            PumpMessagesUntil(() => false, TimeSpan.FromMilliseconds(600)); // twice the debounce interval
+            Assert.That(GetPrivateField<BackgroundWorker>(form, "_strengthWorker").IsBusy, Is.False);
+            Assert.That(strengthLabel.Text, Does.Contain("Not estimated"));
+
+            form.Close();
+            form.Dispose();
+            Application.DoEvents();
+
+            AssertReleased(form);
+            Assert.That(controls, Is.Not.Empty);
+            Assert.That(controls, Has.All.Matches<Control>(c => c.IsDisposed && !c.IsHandleCreated));
+            Assert.That(ControlDiagnostics.Describe(form), Does.Not.Contain("ToolTip.TopLevelCreated"));
+            Assert.That(guard.GetExceptions(), Is.Empty);
+        }
+
+        [Test]
+        [SetUICulture("en-US")]
+        public void ClosingWhileStrengthIsEvaluatedIgnoresTheLateResult()
+        {
+            UiThreadExceptionGuard guard = UiThreadExceptionGuard.Current;
+            Assert.That(guard, Is.Not.Null, "The assembly wide UI exception guard is missing");
+
+            using FrmPassword form = CreateWatchedForm();
+            form.Show();
+            Label strengthLabel = form.FindControl<Label>("lblStrength");
+            BackgroundWorker worker = GetPrivateField<BackgroundWorker>(form, "_strengthWorker");
+            form.FindControl<TextBox>("txtPassword").Text = "password";
+
+            // Start the evaluation without waiting for the debounce timer. Its completion is posted to
+            // this thread, so it cannot run before messages are pumped, which is after the form closed.
+            typeof(FrmPassword).GetMethod("QueueStrengthEvaluation", BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(form, null);
+            Assert.That(worker.IsBusy, Is.True);
+            form.Close();
+            PumpMessagesUntil(() => !worker.IsBusy, TimeSpan.FromSeconds(5));
+
+            Assert.That(worker.IsBusy, Is.False, "The evaluation did not complete");
+            Assert.That(strengthLabel.Text, Is.Empty);
+            AssertReleased(form);
+            Assert.That(guard.GetExceptions(), Is.Empty);
+        }
+
+        [Test]
+        public void StrengthEvaluationCompletesOnTheUiThread()
+        {
+            BackgroundWorker worker = GetPrivateField<BackgroundWorker>(_passwordForm, "_strengthWorker");
+            // The handler of the form is detached: on another thread it would create windows there, and
+            // disposing the form could then hang the test run instead of failing this test.
+            worker.RunWorkerCompleted -= typeof(FrmPassword)
+                .GetMethod("StrengthWorker_RunWorkerCompleted", BindingFlags.Instance | BindingFlags.NonPublic)
+                .CreateDelegate<RunWorkerCompletedEventHandler>(_passwordForm);
+            int? completionThread = null;
+            worker.RunWorkerCompleted += (_, _) => completionThread = Environment.CurrentManagedThreadId;
+
+            _passwordForm.FindControl<TextBox>("txtPassword").Text = "password";
+            PumpMessagesUntil(() => completionThread.HasValue, TimeSpan.FromSeconds(5));
+
+            Assert.That(completionThread, Is.EqualTo(Environment.CurrentManagedThreadId),
+                "The evaluation did not complete on the UI thread, so updating the form can overlap with disposing it");
+        }
+
+        private static IEnumerable<Control> Descendants(Control parent) =>
+            parent.Controls.Cast<Control>().SelectMany(child => Descendants(child).Prepend(child));
+
+        private static T GetPrivateField<T>(FrmPassword form, string name) =>
+            (T)typeof(FrmPassword).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(form);
+
+        private static void PumpMessagesUntil(Func<bool> done, TimeSpan limit)
+        {
+            Stopwatch stopwatch = Stopwatch.StartNew();
+            while (!done() && stopwatch.Elapsed < limit)
+            {
+                Application.DoEvents();
+                Thread.Sleep(10);
+            }
+        }
+
         private static void WaitForStrengthLabel(Label strengthLabel)
         {
             Stopwatch stopwatch = Stopwatch.StartNew();
@@ -241,7 +368,7 @@ namespace mRemoteNGTests.UI.Forms
         [Test]
         public void ExistingPasswordDoesNotShowStrength()
         {
-            using FrmPassword existingPasswordForm = new(newPasswordMode: false);
+            using FrmPassword existingPasswordForm = CreateWatchedForm(newPasswordMode: false);
             existingPasswordForm.Show();
 
             existingPasswordForm.FindControl<TextBox>("txtPassword").Text = "password";
@@ -265,7 +392,7 @@ namespace mRemoteNGTests.UI.Forms
             using Form ownerForm = new();
             ownerForm.Show();
 
-            using FrmPassword passwordForm = new();
+            using FrmPassword passwordForm = CreateWatchedForm();
             Form capturedOwner = null;
             passwordForm.Shown += (_, _) =>
             {
@@ -277,6 +404,28 @@ namespace mRemoteNGTests.UI.Forms
             _ = passwordForm.GetKey(ownerForm);
 
             Assert.That(capturedOwner, Is.SameAs(ownerForm));
+        }
+
+        // NUnit's synchronization context runs posted callbacks on the thread pool. An application has the
+        // Windows Forms context instead: BackgroundWorker completions then run on the UI thread and cannot
+        // overlap with disposing the form. A message loop that ends removes an automatically installed
+        // context, therefore automatic installation is off while this one is in place.
+        private sealed class UiThreadSynchronizationContextScope : IDisposable
+        {
+            private readonly SynchronizationContext _previous = SynchronizationContext.Current;
+            private readonly bool _previousAutoInstall = WindowsFormsSynchronizationContext.AutoInstall;
+
+            public UiThreadSynchronizationContextScope()
+            {
+                WindowsFormsSynchronizationContext.AutoInstall = false;
+                SynchronizationContext.SetSynchronizationContext(new WindowsFormsSynchronizationContext());
+            }
+
+            public void Dispose()
+            {
+                SynchronizationContext.SetSynchronizationContext(_previous);
+                WindowsFormsSynchronizationContext.AutoInstall = _previousAutoInstall;
+            }
         }
     }
 }
