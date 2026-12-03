@@ -1,0 +1,262 @@
+# Build and test validation for pull requests and for pushes to the development
+# branch. Windows x64 only. The workflow needs no write permission and no
+# secrets, so it also works for pull requests opened from forks.
+name: Validate mRemoteNG
+
+on:
+  pull_request:
+    branches:
+      - v1.78.2-dev
+  push:
+    branches:
+      - v1.78.2-dev
+
+permissions:
+  contents: read
+
+# One active run per ref. Each pull request has its own ref
+# (refs/pull/<number>/merge), so separate pull requests never cancel each other.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: pwsh
+
+jobs:
+  build-and-test:
+    name: Build and test (x64)
+    # "windows-2025" provides Visual Studio 18.12+ and the .NET 11 SDK. The
+    # "windows-2025-vs2026" alias is scheduled for deprecation.
+    runs-on: windows-2025
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Set up MSBuild
+        uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3.0.0
+        with:
+          msbuild-architecture: x64
+
+      # Same environment as the release workflow (Build_mR-NB.yml). The app has a
+      # COM reference (MSTSCLib), so it is built with MSBuild.exe.
+      - name: Resolve MSBuild environment
+        id: msbuild_env
+        run: |
+          $msbuild = (Get-Command msbuild -ErrorAction Stop).Source
+          $dotnetRoot = Split-Path (Get-Command dotnet -ErrorAction Stop).Source -Parent
+
+          $dotnetInfo = & dotnet --info
+          if ($LASTEXITCODE -ne 0) { throw "dotnet --info failed with exit code $LASTEXITCODE" }
+          $basePathLine = $dotnetInfo | Select-String -Pattern '^\s*Base Path:\s*(.+)$' | Select-Object -First 1
+          if ($null -eq $basePathLine) { throw "Unable to determine the active .NET SDK base path" }
+
+          $msbuildSdksPath = Join-Path $basePathLine.Matches[0].Groups[1].Value.Trim() 'Sdks'
+          if (!(Test-Path $msbuildSdksPath)) { throw "MSBuild SDKs path was not found at $msbuildSdksPath" }
+
+          "MSBUILD_EXE=$msbuild" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "MSBuildSDKsPath=$msbuildSdksPath" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "DOTNET_MSBUILD_SDK_RESOLVER_CLI_DIR=$dotnetRoot" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "DOTNET_ROOT=$dotnetRoot" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+          dotnet --version
+          if ($LASTEXITCODE -ne 0) { throw "dotnet --version failed with exit code $LASTEXITCODE" }
+          & $msbuild -version
+          if ($LASTEXITCODE -ne 0) { throw "msbuild -version failed with exit code $LASTEXITCODE" }
+
+      - name: Cache NuGet packages
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.nuget/packages
+          key: ${{ runner.os }}-x64-validate-nuget-${{ hashFiles('**/*.csproj', 'Directory.Packages.props') }}
+          restore-keys: |
+            ${{ runner.os }}-x64-validate-nuget-
+
+      - name: Install dotnet-t4
+        run: |
+          dotnet tool install dotnet-t4 --version 3.0.0 --tool-path (Join-Path $env:RUNNER_TEMP 't4')
+          if ($LASTEXITCODE -ne 0) { throw "dotnet-t4 installation failed with exit code $LASTEXITCODE" }
+
+      # PLATFORM is required: without it the template falls back to "Any CPU".
+      - name: Transform AssemblyInfo.tt
+        env:
+          PLATFORM: x64
+        run: |
+          $ttFile = Join-Path $env:GITHUB_WORKSPACE 'mRemoteNG\Properties\AssemblyInfo.tt'
+          $generatedFile = Join-Path $env:GITHUB_WORKSPACE 'mRemoteNG\Properties\AssemblyInfo.cs'
+          $interopDll = Join-Path $env:GITHUB_WORKSPACE 'mRemoteNG\libs\Microsoft.VisualStudio.Interop.dll'
+          if (!(Test-Path $interopDll)) { throw "Microsoft.VisualStudio.Interop.dll was not found at $interopDll" }
+
+          & (Join-Path $env:RUNNER_TEMP 't4\t4.exe') $ttFile -P platformType=x64 -r:"$interopDll"
+          if ($LASTEXITCODE -ne 0) { throw "T4 transformation failed with exit code $LASTEXITCODE" }
+
+          if (!(Select-String -Path $generatedFile -SimpleMatch 'AssemblyConfiguration("x64")' -Quiet)) {
+            throw "AssemblyInfo.cs does not declare the x64 configuration"
+          }
+
+      - name: Restore application and tests
+        run: |
+          dotnet restore mRemoteNGTests\mRemoteNGTests.csproj -p:Configuration=Release -p:Platform=x64
+          if ($LASTEXITCODE -ne 0) { throw "Restore failed with exit code $LASTEXITCODE" }
+
+      # The application is built first: the test project references the
+      # Interop.MSTSCLib.dll generated in the application's output folder.
+      - name: Build application
+        run: |
+          & $env:MSBUILD_EXE mRemoteNG\mRemoteNG.csproj /p:Configuration=Release /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
+          if ($LASTEXITCODE -ne 0) { throw "Application build failed with exit code $LASTEXITCODE" }
+
+      - name: Build tests
+        run: |
+          & $env:MSBUILD_EXE mRemoteNGTests\mRemoteNGTests.csproj /p:Configuration=Release /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
+          if ($LASTEXITCODE -ne 0) { throw "Test project build failed with exit code $LASTEXITCODE" }
+
+      - name: Run tests
+        run: |
+          dotnet test mRemoteNGTests\mRemoteNGTests.csproj -c Release -p:Platform=x64 --no-build `
+            --results-directory (Join-Path $env:RUNNER_TEMP 'test-results') `
+            --logger 'trx;LogFileName=mRemoteNGTests.trx' `
+            --blame-hang-timeout 15m --blame-hang-dump-type none `
+            '--' RunConfiguration.TreatNoTestsAsError=true
+          if ($LASTEXITCODE -ne 0) { throw "Tests failed with exit code $LASTEXITCODE" }
+
+      # Plugins do not depend on the application build, so they are validated even
+      # when an earlier build or test step has failed. The job still fails.
+      - name: Build plugins solution
+        id: build_plugins
+        if: ${{ !cancelled() && steps.msbuild_env.outcome == 'success' }}
+        run: |
+          dotnet restore mRemoteNG.Plugins.sln -p:Configuration=Release -p:Platform=x64
+          if ($LASTEXITCODE -ne 0) { throw "Plugin restore failed with exit code $LASTEXITCODE" }
+          & $env:MSBUILD_EXE mRemoteNG.Plugins.sln /p:Configuration=Release /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
+          if ($LASTEXITCODE -ne 0) { throw "Plugin build failed with exit code $LASTEXITCODE" }
+
+      - name: Run plugin tests
+        if: ${{ !cancelled() && steps.build_plugins.outcome == 'success' }}
+        run: |
+          $solutionProjects = & dotnet sln mRemoteNG.Plugins.sln list
+          if ($LASTEXITCODE -ne 0) { throw "Listing plugin projects failed with exit code $LASTEXITCODE" }
+          $testProjects = @($solutionProjects | Where-Object { $_ -like '*.Tests.csproj' })
+          if ($testProjects.Count -eq 0) { throw "No test projects found in mRemoteNG.Plugins.sln" }
+
+          $failed = @()
+          foreach ($project in $testProjects) {
+            $name = [System.IO.Path]::GetFileNameWithoutExtension($project)
+            Write-Host "Testing $name"
+            dotnet test $project -c Release -p:Platform=x64 --no-build `
+              --results-directory (Join-Path $env:RUNNER_TEMP 'test-results') `
+              --logger "trx;LogFileName=$name.trx" `
+              --blame-hang-timeout 5m --blame-hang-dump-type none `
+              '--' RunConfiguration.TreatNoTestsAsError=true
+            if ($LASTEXITCODE -ne 0) { $failed += "$name (exit code $LASTEXITCODE)" }
+          }
+
+          if ($failed.Count -gt 0) { throw "Plugin tests failed: $($failed -join ', ')" }
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-results-x64
+          path: ${{ runner.temp }}/test-results/**/*.trx
+          if-no-files-found: warn
+          retention-days: 14
+
+  installer:
+    name: Installer (x64, non-blocking)
+    runs-on: windows-2025
+    timeout-minutes: 30
+    # Non-blocking until the installer build has proven reliable on hosted
+    # runners. Do not add this job to the required status checks meanwhile.
+    continue-on-error: true
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Set up MSBuild
+        uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3.0.0
+        with:
+          msbuild-architecture: x64
+
+      - name: Resolve MSBuild environment
+        run: |
+          $msbuild = (Get-Command msbuild -ErrorAction Stop).Source
+          $dotnetRoot = Split-Path (Get-Command dotnet -ErrorAction Stop).Source -Parent
+
+          $dotnetInfo = & dotnet --info
+          if ($LASTEXITCODE -ne 0) { throw "dotnet --info failed with exit code $LASTEXITCODE" }
+          $basePathLine = $dotnetInfo | Select-String -Pattern '^\s*Base Path:\s*(.+)$' | Select-Object -First 1
+          if ($null -eq $basePathLine) { throw "Unable to determine the active .NET SDK base path" }
+
+          $msbuildSdksPath = Join-Path $basePathLine.Matches[0].Groups[1].Value.Trim() 'Sdks'
+          if (!(Test-Path $msbuildSdksPath)) { throw "MSBuild SDKs path was not found at $msbuildSdksPath" }
+
+          "MSBUILD_EXE=$msbuild" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "MSBuildSDKsPath=$msbuildSdksPath" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "DOTNET_MSBUILD_SDK_RESOLVER_CLI_DIR=$dotnetRoot" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "DOTNET_ROOT=$dotnetRoot" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Cache NuGet packages
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.nuget/packages
+          key: ${{ runner.os }}-x64-validate-installer-nuget-${{ hashFiles('**/*.csproj', '**/*.wixproj', 'Directory.Packages.props') }}
+          restore-keys: |
+            ${{ runner.os }}-x64-validate-installer-nuget-
+            ${{ runner.os }}-x64-validate-nuget-
+
+      - name: Install dotnet-t4
+        run: |
+          dotnet tool install dotnet-t4 --version 3.0.0 --tool-path (Join-Path $env:RUNNER_TEMP 't4')
+          if ($LASTEXITCODE -ne 0) { throw "dotnet-t4 installation failed with exit code $LASTEXITCODE" }
+
+      - name: Transform AssemblyInfo.tt
+        env:
+          PLATFORM: x64
+        run: |
+          $ttFile = Join-Path $env:GITHUB_WORKSPACE 'mRemoteNG\Properties\AssemblyInfo.tt'
+          $generatedFile = Join-Path $env:GITHUB_WORKSPACE 'mRemoteNG\Properties\AssemblyInfo.cs'
+          $interopDll = Join-Path $env:GITHUB_WORKSPACE 'mRemoteNG\libs\Microsoft.VisualStudio.Interop.dll'
+          if (!(Test-Path $interopDll)) { throw "Microsoft.VisualStudio.Interop.dll was not found at $interopDll" }
+
+          & (Join-Path $env:RUNNER_TEMP 't4\t4.exe') $ttFile -P platformType=x64 -r:"$interopDll"
+          if ($LASTEXITCODE -ne 0) { throw "T4 transformation failed with exit code $LASTEXITCODE" }
+
+          if (!(Select-String -Path $generatedFile -SimpleMatch 'AssemblyConfiguration("x64")' -Quiet)) {
+            throw "AssemblyInfo.cs does not declare the x64 configuration"
+          }
+
+      # The installer harvests the files from mRemoteNG\bin\x64\Release.
+      - name: Build application
+        run: |
+          dotnet restore mRemoteNG\mRemoteNG.csproj -p:Configuration=Release -p:Platform=x64
+          if ($LASTEXITCODE -ne 0) { throw "Restore failed with exit code $LASTEXITCODE" }
+          & $env:MSBUILD_EXE mRemoteNG\mRemoteNG.csproj /p:Configuration=Release /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
+          if ($LASTEXITCODE -ne 0) { throw "Application build failed with exit code $LASTEXITCODE" }
+
+      - name: Build installer
+        run: |
+          & $env:MSBUILD_EXE mRemoteNGInstaller\Installer\Installer.wixproj /restore /p:Configuration=Release /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
+          if ($LASTEXITCODE -ne 0) { throw "Installer build failed with exit code $LASTEXITCODE" }
+
+          $msi = @(Get-ChildItem -Path mRemoteNGInstaller\Installer\bin\x64\Release -Filter *.msi -File -Recurse)
+          if ($msi.Count -eq 0) { throw "The installer build produced no MSI file" }
+          $msi | ForEach-Object { Write-Host "Built $($_.Name) ($($_.Length) bytes)" }
