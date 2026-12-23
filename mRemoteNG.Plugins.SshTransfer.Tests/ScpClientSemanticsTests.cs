@@ -45,6 +45,30 @@ public class ScpClientSemanticsTests
         file.AssertReleased();
     }
 
+    // The server's shell reads the remote path, so nothing in it may be run or expanded there.
+    [TestCase("/tmp/file name", "'/tmp/file name'")]
+    [TestCase("/tmp/$(id)", "'/tmp/$(id)'")]
+    [TestCase("/tmp/`id`", "'/tmp/`id`'")]
+    [TestCase("/tmp/$HOME", "'/tmp/$HOME'")]
+    [TestCase("/tmp/a;id|id&", "'/tmp/a;id|id&'")]
+    [TestCase("/tmp/a\";id;\"", "'/tmp/a\";id;\"'")]
+    [TestCase("/tmp/a\\", "'/tmp/a\\'")]
+    [TestCase("/tmp/a\nid", "'/tmp/a\nid'")]
+    public void TheRemotePathIsQuotedForTheShellOfTheServer(string path, string quoted)
+    {
+        using ScpClient client = SecureTransferService.CreateScpClient("127.0.0.1", 22, "synthetic", "synthetic");
+
+        Assert.That(client.RemotePathTransformation.Transform(path), Is.EqualTo(quoted));
+    }
+
+    [Test]
+    public void ASingleQuoteDoesNotEndTheQuotedRemotePath()
+    {
+        using ScpClient client = SecureTransferService.CreateScpClient("127.0.0.1", 22, "synthetic", "synthetic");
+
+        Assert.That(client.RemotePathTransformation.Transform("/tmp/a';id;'"), Is.EqualTo("'/tmp/a'\"'\"';id;'\"'\""));
+    }
+
     [Test]
     public void ARefusedConnectionIsAFailureWithoutThePassword()
     {
