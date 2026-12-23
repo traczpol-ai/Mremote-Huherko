@@ -1,6 +1,9 @@
-﻿using System.IO;
+﻿using System;
+using System.IO;
 using System.Linq;
+using mRemoteNG.App;
 using mRemoteNG.Config.Connections;
+using mRemoteNG.Messages;
 using mRemoteNG.Tools;
 
 namespace mRemoteNG.Config.DataProviders
@@ -32,7 +35,16 @@ namespace mRemoteNG.Config.DataProviders
 
             foreach (string file in filesToDelete)
             {
-                File.Delete(file);
+                try
+                {
+                    File.Delete(file);
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    // The connections are already saved. An old copy that cannot be deleted now, for example
+                    // because another program has it open, is tried again after the next save.
+                    Runtime.MessageCollector.AddExceptionMessage($"Could not delete the old backup {file}", ex, MessageClass.WarningMsg);
+                }
             }
         }
     }
