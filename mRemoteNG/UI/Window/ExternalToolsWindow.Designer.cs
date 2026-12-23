@@ -7,38 +7,6 @@ namespace mRemoteNG.UI.Window
 	public partial class ExternalToolsWindow : BaseWindow
 	{
         #region  Windows Form Designer generated code
-		internal BrightIdeasSoftware.OLVColumn FilenameColumnHeader;
-        internal BrightIdeasSoftware.OLVColumn DisplayNameColumnHeader;
-        internal BrightIdeasSoftware.OLVColumn CategoryColumnHeader;
-        internal BrightIdeasSoftware.OLVColumn ArgumentsColumnHeader;
-        internal BrightIdeasSoftware.OLVColumn WaitForExitColumnHeader;
-        internal BrightIdeasSoftware.OLVColumn TryToIntegrateColumnHeader;
-	    internal BrightIdeasSoftware.OLVColumn WorkingDirColumnHeader;
-	    internal BrightIdeasSoftware.OLVColumn RunElevateHeader;
-		internal Controls.MrngTextBox DisplayNameTextBox;
-        internal Controls.MrngTextBox CategoryTextBox;
-        internal BrightIdeasSoftware.OLVColumn ShowOnToolbarColumnHeader;
-		internal Controls.MrngLabel DisplayNameLabel;
-        internal Controls.MrngLabel CategoryLabel;
-		internal Controls.MrngTextBox ArgumentsCheckBox;
-		internal Controls.MrngTextBox FilenameTextBox;
-		internal Controls.MrngLabel ArgumentsLabel;
-		internal Controls.MrngLabel FilenameLabel;
-		internal MrngButton BrowseButton; 
-		internal System.Windows.Forms.ContextMenuStrip ToolsContextMenuStrip;
-		internal System.Windows.Forms.ToolStripMenuItem NewToolMenuItem;
-		internal System.Windows.Forms.ToolStripMenuItem DeleteToolMenuItem;
-		internal System.Windows.Forms.ToolStripSeparator ToolStripSeparator1;
-		internal System.Windows.Forms.ToolStripMenuItem LaunchToolMenuItem; 
-		internal MrngCheckBox WaitForExitCheckBox;
-		internal Controls.MrngLabel OptionsLabel;
-		internal MrngCheckBox TryToIntegrateCheckBox;
-        internal MrngCheckBox ShowOnToolbarCheckBox;
-        internal Controls.MrngListView ToolsListObjView;
-	    internal Controls.MrngLabel WorkingDirLabel;
-	    internal Controls.MrngTextBox WorkingDirTextBox;
-	    internal MrngButton BrowseWorkingDir;
-	    internal MrngCheckBox RunElevatedCheckBox;
 
         private void InitializeComponent()
 		{
@@ -634,5 +602,37 @@ namespace mRemoteNG.UI.Window
         private System.ComponentModel.IContainer components;
         internal MrngGroupBox PropertiesGroupBox;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
+		internal BrightIdeasSoftware.OLVColumn FilenameColumnHeader;
+        internal BrightIdeasSoftware.OLVColumn DisplayNameColumnHeader;
+        internal BrightIdeasSoftware.OLVColumn CategoryColumnHeader;
+        internal BrightIdeasSoftware.OLVColumn ArgumentsColumnHeader;
+        internal BrightIdeasSoftware.OLVColumn WaitForExitColumnHeader;
+        internal BrightIdeasSoftware.OLVColumn TryToIntegrateColumnHeader;
+	    internal BrightIdeasSoftware.OLVColumn WorkingDirColumnHeader;
+	    internal BrightIdeasSoftware.OLVColumn RunElevateHeader;
+		internal Controls.MrngTextBox DisplayNameTextBox;
+        internal Controls.MrngTextBox CategoryTextBox;
+        internal BrightIdeasSoftware.OLVColumn ShowOnToolbarColumnHeader;
+		internal Controls.MrngLabel DisplayNameLabel;
+        internal Controls.MrngLabel CategoryLabel;
+		internal Controls.MrngTextBox ArgumentsCheckBox;
+		internal Controls.MrngTextBox FilenameTextBox;
+		internal Controls.MrngLabel ArgumentsLabel;
+		internal Controls.MrngLabel FilenameLabel;
+		internal MrngButton BrowseButton;
+		internal System.Windows.Forms.ContextMenuStrip ToolsContextMenuStrip;
+		internal System.Windows.Forms.ToolStripMenuItem NewToolMenuItem;
+		internal System.Windows.Forms.ToolStripMenuItem DeleteToolMenuItem;
+		internal System.Windows.Forms.ToolStripSeparator ToolStripSeparator1;
+		internal System.Windows.Forms.ToolStripMenuItem LaunchToolMenuItem;
+		internal MrngCheckBox WaitForExitCheckBox;
+		internal Controls.MrngLabel OptionsLabel;
+		internal MrngCheckBox TryToIntegrateCheckBox;
+        internal MrngCheckBox ShowOnToolbarCheckBox;
+        internal Controls.MrngListView ToolsListObjView;
+	    internal Controls.MrngLabel WorkingDirLabel;
+	    internal Controls.MrngTextBox WorkingDirTextBox;
+	    internal MrngButton BrowseWorkingDir;
+	    internal MrngCheckBox RunElevatedCheckBox;
     }
 }

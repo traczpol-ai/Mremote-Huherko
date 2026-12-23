@@ -453,8 +453,12 @@ namespace BrightIdeasSoftware
         [Browsable(false)]
         public Brush BackgroundBrush {
             get {
-                return new SolidBrush(Color.FromArgb(this.workingTransparency, this.BackColor));
+                return this.CreateBackgroundBrush();
             }
+        }
+
+        private Brush CreateBackgroundBrush() {
+            return new SolidBrush(Color.FromArgb(this.workingTransparency, this.BackColor));
         }
 
         /// <summary>
@@ -476,8 +480,12 @@ namespace BrightIdeasSoftware
         [Browsable(false)]
         public Pen BorderPen {
             get {
-                return new Pen(Color.FromArgb(this.workingTransparency, this.BorderColor), this.BorderWidth);
+                return this.CreateBorderPen();
             }
+        }
+
+        private Pen CreateBorderPen() {
+            return new Pen(Color.FromArgb(this.workingTransparency, this.BorderColor), this.BorderWidth);
         }
 
         /// <summary>
@@ -603,8 +611,12 @@ namespace BrightIdeasSoftware
         [Browsable(false)]
         public Brush TextBrush {
             get {
-                return new SolidBrush(Color.FromArgb(this.workingTransparency, this.TextColor));
+                return this.CreateTextBrush();
             }
+        }
+
+        private Brush CreateTextBrush() {
+            return new SolidBrush(Color.FromArgb(this.workingTransparency, this.TextColor));
         }
 
         /// <summary>

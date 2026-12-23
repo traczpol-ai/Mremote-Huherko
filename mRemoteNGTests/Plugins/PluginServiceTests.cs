@@ -255,9 +255,9 @@ public class PluginServiceTests
 
         public string Id => PluginId;
         public string DisplayName => "Compatible";
-        public Version Version => new(1, 0, 0);
-        public Version MinimumHostVersion => new(1, 0, 0);
-        public ToolWindowRegistration ToolWindow => new() { MenuText = "Compatible", WindowTitle = "Compatible" };
+        public Version Version { get; } = new(1, 0, 0);
+        public Version MinimumHostVersion { get; } = new(1, 0, 0);
+        public ToolWindowRegistration ToolWindow { get; } = new() { MenuText = "Compatible", WindowTitle = "Compatible" };
 
         public void Initialize(IPluginContext context)
         {
@@ -281,9 +281,9 @@ public class PluginServiceTests
 
         public string Id => PluginId;
         public string DisplayName => "Incompatible";
-        public Version Version => new(1, 0, 0);
-        public Version MinimumHostVersion => new(99, 0, 0);
-        public ToolWindowRegistration ToolWindow => new() { MenuText = "Incompatible", WindowTitle = "Incompatible" };
+        public Version Version { get; } = new(1, 0, 0);
+        public Version MinimumHostVersion { get; } = new(99, 0, 0);
+        public ToolWindowRegistration ToolWindow { get; } = new() { MenuText = "Incompatible", WindowTitle = "Incompatible" };
 
         public void Initialize(IPluginContext context)
         {
@@ -307,8 +307,8 @@ public class PluginServiceTests
 
         public string Id => PluginId;
         public string DisplayName => "Connection";
-        public Version Version => new(1, 0, 0);
-        public Version MinimumHostVersion => new(1, 0, 0);
+        public Version Version { get; } = new(1, 0, 0);
+        public Version MinimumHostVersion { get; } = new(1, 0, 0);
         public IReadOnlyCollection<ConnectionPropertyDefinition> ConnectionProperties => [new ConnectionPropertyDefinition
         {
             Key = "Tests.Connection.Enabled",
@@ -317,7 +317,7 @@ public class PluginServiceTests
             PropertyType = PluginPropertyType.Boolean,
         }];
 
-        public TreeContextMenuAction TreeContextMenuAction => new()
+        public TreeContextMenuAction TreeContextMenuAction { get; } = new()
         {
             MenuText = "Run test action",
             SortOrder = 100,

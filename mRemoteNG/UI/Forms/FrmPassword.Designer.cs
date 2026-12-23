@@ -28,9 +28,6 @@ namespace mRemoteNG.UI.Forms
 			}
 		}
 			
-		//Required by the Windows Form Designer
-		private System.ComponentModel.Container components = null;
-			
 		//NOTE: The following procedure is required by the Windows Form Designer
 		//It can be modified using the Windows Form Designer.
 		//Do not modify it using the code editor.
@@ -226,5 +223,7 @@ namespace mRemoteNG.UI.Forms
 		private System.Windows.Forms.PictureBox pbLock;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
         private System.Windows.Forms.TableLayoutPanel tlpPasswordHeader;
+		//Required by the Windows Form Designer
+		private System.ComponentModel.Container components = null;
     }
 }

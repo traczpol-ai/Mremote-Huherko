@@ -12,13 +12,15 @@ public sealed class PortScanPlugin : IToolWindowPlugin
 
     public string DisplayName => Resources.GetString("PortScan", "Port Scan");
 
-    public Version Version => new(1, 0, 0);
+    public Version Version { get; } = new(1, 0, 0);
 
-    public Version MinimumHostVersion => new(1, 0, 0);
+    public Version MinimumHostVersion { get; } = new(1, 0, 0);
 
     private IPluginResources Resources => _context?.Resources ?? throw new InvalidOperationException("Plugin has not been initialized.");
 
-    public ToolWindowRegistration ToolWindow => new()
+    public ToolWindowRegistration ToolWindow => CreateToolWindow();
+
+    private ToolWindowRegistration CreateToolWindow() => new()
     {
         ContextMenuGroup = PluginContextMenuGroup.Import,
         ContextMenuText = Resources.GetString("ImportPortScan", "Import from Port Scan..."),
