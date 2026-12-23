@@ -435,6 +435,15 @@
   <data name="ConnectionsFileBackupFailed" xml:space="preserve">
     <value>Couldn't create backup of connections file!</value>
   </data>
+  <data name="ConnectionsFileFormatCopyKept" xml:space="preserve">
+    <value>The connections file is now saved in a newer format. Older versions of mRemoteNG cannot open it, so a copy in the earlier format was kept:
+
+{0}
+
+The copy keeps the earlier, weaker encryption and the password the connections file had until now. Changing that password later does not change the copy, and mRemoteNG never deletes it.
+
+Once your connections open correctly in this version and you no longer need an older one, delete the copy yourself.</value>
+  </data>
   <data name="ConnectionsFileCouldNotBeLoaded" xml:space="preserve">
     <value>Connections file "{0}" could not be loaded!</value>
   </data>

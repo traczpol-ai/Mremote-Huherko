@@ -399,6 +399,15 @@
   <data name="ConnectionsFileBackupFailed" xml:space="preserve">
     <value>Nie można utworzyć kopii zapasowej pliku połączeń!</value>
   </data>
+  <data name="ConnectionsFileFormatCopyKept" xml:space="preserve">
+    <value>Plik połączeń jest teraz zapisywany w nowszym formacie. Starsze wersje mRemoteNG go nie otworzą, dlatego zachowano kopię w poprzednim formacie:
+
+{0}
+
+Kopia zachowuje poprzednie, słabsze szyfrowanie i hasło, które plik połączeń miał dotychczas. Późniejsza zmiana tego hasła nie zmienia kopii, a mRemoteNG nigdy jej nie usuwa.
+
+Gdy połączenia otwierają się poprawnie w tej wersji, a starsza nie jest już potrzebna, usuń kopię samodzielnie.</value>
+  </data>
   <data name="ConnectionsFileCouldNotBeLoaded" xml:space="preserve">
     <value>Nie można załadować pliku połączeń "{0}"!</value>
   </data>
