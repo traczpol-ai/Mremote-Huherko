@@ -1,0 +1,34 @@
+name: Dependency audit
+on: pull_request
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: pwsh
+jobs:
+  audit:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - name: Audit
+        run: |
+          foreach ($p in 'mRemoteNG\mRemoteNG.csproj','mRemoteNGTests\mRemoteNGTests.csproj','mRemoteNG.Plugins.sln') {
+            Write-Host "@@ $p"
+            dotnet restore $p -p:Platform=x64 | Select-Object -Last 3
+            foreach ($k in '--vulnerable','--deprecated','--outdated') {
+              Write-Host "@@@ $p $k"
+              if ($k -eq '--outdated') { dotnet list $p package $k } else { dotnet list $p package $k --include-transitive }
+            }
+          }
+          Write-Host '@@ bundled'
+          Get-ChildItem -Recurse -Include *.exe,*.dll -File | Where-Object FullName -notmatch '\\(bin|obj)\\' | ForEach-Object {
+            $v = $_.VersionInfo; $s = Get-AuthenticodeSignature $_.FullName
+            Write-Host ("{0} | {1} | {2} | {3} | {4}" -f $_.FullName.Substring($PWD.Path.Length), $v.ProductName, $v.FileVersion, $v.ProductVersion, $s.Status)
+          }
+          exit 0
