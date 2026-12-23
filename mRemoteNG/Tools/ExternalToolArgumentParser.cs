@@ -76,7 +76,7 @@ namespace mRemoteNG.Tools
                 int.TryParse(match.Groups[1].Value, out int index) && index < values.Count ? values[index] : match.Value);
         }
 
-        private static string[] SplitAsWindows(string commandLine)
+        internal static string[] SplitAsWindows(string commandLine)
         {
             // The first token follows other rules (program name), so a placeholder one is put in front.
             IntPtr argv = CommandLineToArgvW("x " + commandLine, out int count);

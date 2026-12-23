@@ -5701,6 +5701,33 @@ namespace mRemoteNG.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string for PuttyHostnameIsOption.
+        /// </summary>
+        internal static string PuttyHostnameIsOption {
+            get {
+                return ResourceManager.GetString("PuttyHostnameIsOption", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string for PuttyLocalOptionsQuestion.
+        /// </summary>
+        internal static string PuttyLocalOptionsQuestion {
+            get {
+                return ResourceManager.GetString("PuttyLocalOptionsQuestion", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string for PuttyLocalOptionsRefused.
+        /// </summary>
+        internal static string PuttyLocalOptionsRefused {
+            get {
+                return ResourceManager.GetString("PuttyLocalOptionsRefused", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Error serving the password pipe to PuTTY.
         /// </summary>
         internal static string PuttyPasswordPipeFailed {

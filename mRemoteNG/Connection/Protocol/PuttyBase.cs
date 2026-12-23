@@ -130,7 +130,7 @@ namespace mRemoteNG.Connection.Protocol
             }
         }
 
-        private static void AddArgumentString(CommandLineArguments arguments, string rawArguments)
+        internal static void AddArgumentString(CommandLineArguments arguments, string rawArguments)
         {
             if (string.IsNullOrWhiteSpace(rawArguments))
                 return;
@@ -417,6 +417,10 @@ namespace mRemoteNG.Connection.Protocol
 
                 // Validate PuttyPath to prevent command injection
                 PathValidator.ValidateExecutablePathOrThrow(PuttyPath, nameof(PuttyPath));
+
+                // Before any credential is read or served: options that act on this computer need consent
+                if (!PuttyLocalOptions.Allow(InterfaceControl.Info))
+                    return false;
 
                 PuttyProcess = new Process
                 {
