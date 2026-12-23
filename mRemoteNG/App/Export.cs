@@ -74,7 +74,7 @@ namespace mRemoteNG.App
             }
         }
 
-        private static void SaveExportFile(string fileName,
+        internal static void SaveExportFile(string fileName,
                                            SaveFormat saveFormat,
                                            SaveFilter saveFilter,
                                            ConnectionInfo exportTarget)

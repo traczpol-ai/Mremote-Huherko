@@ -49,7 +49,7 @@ internal sealed class SecureTransferService : ITransferService
         {
             ScpClient = _connector.Connect(
                 _endpoint,
-                () => new ScpClient(_endpoint.ConnectHost, _endpoint.Port, _user, _password) { KeepAliveInterval = TransferLimits.KeepAliveInterval },
+                () => CreateScpClient(_endpoint.ConnectHost, _endpoint.Port, _user, _password),
                 cancellationToken);
             return;
         }
@@ -63,6 +63,9 @@ internal sealed class SecureTransferService : ITransferService
             },
             cancellationToken);
     }
+
+    internal static ScpClient CreateScpClient(string host, int port, string user, string password) =>
+        new(host, port, user, password) { KeepAliveInterval = TransferLimits.KeepAliveInterval };
 
     public void Disconnect()
     {
