@@ -40,7 +40,25 @@ The app looks for plugin DLLs in:
 <app output folder>\Plugins
 ```
 
-If the app is configured with a custom plugin folder in settings, that folder is used instead.
+If other folders are set in Options > Plugins, they are used instead; separate several folders with `;`. DLLs in the app output folder itself are always scanned too. Subfolders are not.
+
+Close mRemoteNG before you replace a plugin DLL. Plugins are loaded at startup, and again when the Plugins page is saved or refreshed, but the Tools menu shows a newly added plugin only after a restart.
+
+A plugin is not loaded if its ID is in the list of disabled plugins, if it needs a newer version of mRemoteNG, or if another plugin with the same ID was loaded before it. The last two, and every error while loading, are written to the log.
+
+## SSH file transfer (`mRp.SshTransfer.dll`)
+
+Uploads one file at a time over SCP or SFTP. The user documentation is in [ssh_file_transfer.rst](mRemoteNGDocumentation/user_interface/ssh_file_transfer.rst).
+
+- **Dependencies:** SSH.NET is a dependency of the app too and is in its `Assemblies` folder, so only the plugin DLL has to be copied. Build both from the same sources, so that the versions match.
+- **Authentication:** user name and password only. There is no support for private keys, SSH agents or keyboard-interactive authentication.
+- **Host keys:** checked before the credentials are sent. A new or changed key is trusted only after the user confirms its SHA-256 fingerprint; without a user to ask, the connection is refused. Ed25519, ECDSA and RSA keys are supported, host certificates are not.
+- **Known hosts:** `ssh-transfer-known-hosts` in the settings directory of the app, which is `%AppData%\mRemoteNG Connection Manager`, or the app folder in the portable edition. The host passes that directory to plugins through `IPluginStorageContext`; without it the plugin does not connect. The format is its own, and the keys of PuTTY and OpenSSH are not read. A damaged file blocks all transfers until it is repaired or deleted.
+- **Limits:** 60 seconds for each answer while an SFTP connection is opened, 2 minutes without progress during an upload, and 5 minutes plus 2 per GiB for the final confirmation. They are constants in `TransferLimits.cs` and `SecureTransferService.cs`, not settings.
+
+### Tests against a real server
+
+`mRemoteNG.Plugins.SshTransfer.Tests` runs without a server. The tests in the categories `RealScp` and `RealSftp` are ignored unless the environment variables `MRNG_SCP_HOST`, `MRNG_SCP_USER`, `MRNG_SCP_PASSWORD` and `MRNG_SCP_DIR` (`MRNG_SFTP_...` for SFTP) are set; `..._PORT` (default 22), `..._LARGE_MB` (default 100) and `..._DENIED_DIR` (a folder the account cannot write to) are optional. Use a test account: the uploaded files are not deleted from the server.
 
 ## Important notes
 
