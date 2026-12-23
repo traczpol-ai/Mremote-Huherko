@@ -141,7 +141,21 @@ namespace mRemoteNG.Connection
             else
                 connectionLoader = new XmlConnectionsLoader(connectionFileName);
 
-            ConnectionTreeModel newConnectionTreeModel = connectionLoader.Load();
+            bool wasLoaded = IsConnectionsFileLoaded;
+            ConnectionTreeModel newConnectionTreeModel;
+            try
+            {
+                newConnectionTreeModel = connectionLoader.Load();
+            }
+            catch
+            {
+                // The tree that is open stays open, so edits to it have to keep being saved. Only the
+                // file that has just turned out to be unreadable must not be overwritten.
+                bool isTheOpenFile = !useDatabase && !UsingDatabase && ProfileDataProvider is null &&
+                                     string.Equals(connectionFileName, ConnectionFileName, StringComparison.OrdinalIgnoreCase);
+                IsConnectionsFileLoaded = wasLoaded && !isTheOpenFile;
+                throw;
+            }
 
             if (useDatabase)
                 LastSqlUpdate = DateTime.Now.ToUniversalTime();
