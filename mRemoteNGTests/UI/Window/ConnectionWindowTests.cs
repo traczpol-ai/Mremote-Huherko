@@ -6,6 +6,8 @@ using System.Windows.Forms;
 using mRemoteNG.App;
 using mRemoteNG.Connection;
 using mRemoteNG.Connection.Protocol;
+using mRemoteNG.PluginContracts;
+using mRemoteNG.Plugins;
 using mRemoteNG.UI;
 using mRemoteNG.UI.Tabs;
 using mRemoteNG.UI.Window;
@@ -20,6 +22,21 @@ namespace mRemoteNGTests.UI.Window
     [Apartment(ApartmentState.STA)]
     public class ConnectionWindowTests
     {
+        [TestCase(ProtocolType.SSH1, true, true)]
+        [TestCase(ProtocolType.SSH2, true, true)]
+        [TestCase(ProtocolType.SSH1, false, false)]
+        [TestCase(ProtocolType.SSH2, false, false)]
+        [TestCase(ProtocolType.VNC, true, false)]
+        [TestCase(ProtocolType.RDP, true, false)]
+        public void CanTransferFile_NeedsAnSshConnectionAndTheTransferPlugin(ProtocolType protocol, bool pluginLoaded, bool expected)
+        {
+            IToolWindowPlugin plugin = Substitute.For<IToolWindowPlugin>();
+            plugin.Id.Returns(ConnectionWindow.SshTransferPluginId);
+            PluginService pluginService = pluginLoaded ? new PluginService([plugin]) : new PluginService();
+
+            Assert.That(ConnectionWindow.CanTransferFile(protocol, pluginService), Is.EqualTo(expected));
+        }
+
         [Test]
         public void ReconnectAll_WithATabWhoseProtocolHasNotAttached_ReconnectsOnlyTheAttachedTabs()
         {
