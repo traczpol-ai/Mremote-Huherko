@@ -620,11 +620,15 @@ namespace BrightIdeasSoftware {
         public Brush TextBrush {
             get {
                 if (textBrush == null)
-                    return new SolidBrush(this.GetForegroundColor());
+                    return this.CreateTextBrush();
                 else
                     return this.textBrush;
             }
             set { textBrush = value; }
+        }
+
+        private Brush CreateTextBrush() {
+            return new SolidBrush(this.GetForegroundColor());
         }
 
         private Brush textBrush;
@@ -2979,11 +2983,15 @@ namespace BrightIdeasSoftware {
         public Pen Pen {
             get {
                 if (this.pen == null && !this.FrameColor.IsEmpty)
-                    return new Pen(this.FrameColor, this.FrameWidth);
+                    return this.CreatePen();
                 else
                     return this.pen;
             }
             set { this.pen = value; }
+        }
+
+        private Pen CreatePen() {
+            return new Pen(this.FrameColor, this.FrameWidth);
         }
 
         private Pen pen;
@@ -2996,11 +3004,15 @@ namespace BrightIdeasSoftware {
         public Brush Brush {
             get {
                 if (this.brush == null && !this.FillColor.IsEmpty)
-                    return new SolidBrush(this.FillColor);
+                    return this.CreateBrush();
                 else
                     return this.brush;
             }
             set { this.brush = value; }
+        }
+
+        private Brush CreateBrush() {
+            return new SolidBrush(this.FillColor);
         }
 
         private Brush brush;
@@ -3013,11 +3025,15 @@ namespace BrightIdeasSoftware {
         public Brush BackgroundBrush {
             get {
                 if (this.backgroundBrush == null && !this.BackgroundColor.IsEmpty)
-                    return new SolidBrush(this.BackgroundColor);
+                    return this.CreateBackgroundBrush();
                 else
                     return this.backgroundBrush;
             }
             set { this.backgroundBrush = value; }
+        }
+
+        private Brush CreateBackgroundBrush() {
+            return new SolidBrush(this.BackgroundColor);
         }
 
         private Brush backgroundBrush;

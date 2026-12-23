@@ -1880,25 +1880,29 @@ namespace BrightIdeasSoftware
             /// </summary>
             public List<Branch> FilteredChildBranches {
                 get {
-                    if (!this.IsExpanded)
-                        return new List<Branch>();
-
-                    if (!this.Tree.IsFiltering)
-                        return this.ChildBranches;
-
-                    List<Branch> filtered = new List<Branch>();
-                    foreach (Branch b in this.ChildBranches) {
-                        if (this.Tree.IncludeModel(b.Model))
-                            filtered.Add(b);
-                        else {
-                            // Also include this branch if it has any filtered branches (yes, its recursive)
-                            if (b.FilteredChildBranches.Count > 0)
-                                filtered.Add(b);
-                        }
+                    return this.CollectFilteredChildBranches();
+                }
                     }
                     return filtered;
                 }
             }
+
+            private List<Branch> CollectFilteredChildBranches() {
+                if (!this.IsExpanded)
+                    return new List<Branch>();
+
+                if (!this.Tree.IsFiltering)
+                    return this.ChildBranches;
+
+                List<Branch> filtered = new List<Branch>();
+                foreach (Branch b in this.ChildBranches) {
+                    if (this.Tree.IncludeModel(b.Model))
+                        filtered.Add(b);
+                    else {
+                        // Also include this branch if it has any filtered branches (yes, its recursive)
+                        if (b.FilteredChildBranches.Count > 0)
+                            filtered.Add(b);
+                }
 
             /// <summary>
             /// Gets or set whether this branch is expanded

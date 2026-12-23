@@ -44,10 +44,10 @@ public sealed class MultiAddressPlugin : IConnectionPropertyProviderPlugin, ICon
     public string DisplayName => GetString("MultiAddress", "Multi-address");
 
     /// <inheritdoc />
-    public Version Version => new(1, 0, 0);
+    public Version Version { get; } = new(1, 0, 0);
 
     /// <inheritdoc />
-    public Version MinimumHostVersion => new(1, 0, 0);
+    public Version MinimumHostVersion { get; } = new(1, 0, 0);
 
     /// <inheritdoc />
     public IReadOnlyCollection<ConnectionPropertyDefinition> ConnectionProperties =>

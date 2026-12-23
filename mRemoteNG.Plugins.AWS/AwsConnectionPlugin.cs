@@ -16,9 +16,9 @@ public sealed class AwsConnectionPlugin : IConnectionPropertyProviderPlugin, ICo
 
     public string DisplayName => "AWS";
 
-    public Version Version => new(1, 0, 0);
+    public Version Version { get; } = new(1, 0, 0);
 
-    public Version MinimumHostVersion => new(1, 0, 0);
+    public Version MinimumHostVersion { get; } = new(1, 0, 0);
 
     public IReadOnlyCollection<ConnectionPropertyDefinition> ConnectionProperties => _connectionProperties;
 

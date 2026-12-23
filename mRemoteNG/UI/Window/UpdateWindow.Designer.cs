@@ -7,14 +7,6 @@ namespace mRemoteNG.UI.Window
     public partial class UpdateWindow
     {
         #region  Windows Form Designer generated code
-        internal Controls.MrngLabel lblStatus;
-        internal Controls.MrngTextBox txtChangeLog;
-        internal Controls.MrngLabel lblChangeLogLabel;
-        internal Controls.MrngLabel lblLatestVersionLabel;
-        internal Controls.MrngLabel lblInstalledVersionLabel;
-        internal Controls.MrngLabel lblLatestVersion;
-        internal Controls.MrngLabel lblInstalledVersion;
-        internal MrngButton btnCheckForUpdate;
 
         private void InitializeComponent()
         {
@@ -219,5 +211,13 @@ namespace mRemoteNG.UI.Window
         internal MrngButton btnDownload;
         internal Controls.MrngProgressBar prgbDownload;
         internal System.Windows.Forms.PictureBox pbUpdateImage;
+        internal Controls.MrngLabel lblStatus;
+        internal Controls.MrngTextBox txtChangeLog;
+        internal Controls.MrngLabel lblChangeLogLabel;
+        internal Controls.MrngLabel lblLatestVersionLabel;
+        internal Controls.MrngLabel lblInstalledVersionLabel;
+        internal Controls.MrngLabel lblLatestVersion;
+        internal Controls.MrngLabel lblInstalledVersion;
+        internal MrngButton btnCheckForUpdate;
     }
 }

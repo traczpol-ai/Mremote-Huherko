@@ -1444,15 +1444,17 @@ namespace BrightIdeasSoftware
         [Browsable(false)]
         public virtual List<OLVColumn> ColumnsInDisplayOrder
         {
-            get
+            get { return this.CollectColumnsInDisplayOrder(); }
+        }
+
+        private List<OLVColumn> CollectColumnsInDisplayOrder()
+        {
+            OLVColumn[] columnsInDisplayOrder = new OLVColumn[this.Columns.Count];
+            foreach (OLVColumn col in this.Columns)
             {
-                OLVColumn[] columnsInDisplayOrder = new OLVColumn[this.Columns.Count];
-                foreach (OLVColumn col in this.Columns)
-                {
-                    columnsInDisplayOrder[col.DisplayIndex] = col;
-                }
-                return new List<OLVColumn>(columnsInDisplayOrder);
+                columnsInDisplayOrder[col.DisplayIndex] = col;
             }
+            return new List<OLVColumn>(columnsInDisplayOrder);
         }
 
 
