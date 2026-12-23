@@ -1,6 +1,7 @@
 using System.Runtime.Versioning;
 using mRemoteNG.Config.Serializers.ConnectionSerializers.Xml;
 using mRemoteNG.Config.UserProfiles;
+using mRemoteNG.Security;
 using mRemoteNG.Tree;
 using mRemoteNG.Tree.Root;
 
@@ -18,7 +19,9 @@ namespace mRemoteNG.Config.Connections
                 model.AddRootNode(new RootNodeInfo(RootNodeType.Connection));
                 return model;
             }
-            return new XmlConnectionsDeserializer().Deserialize(serializedConnections);
+            // Not null: the caller would offer to create new connections, over the ones in the profile.
+            return new XmlConnectionsDeserializer().Deserialize(serializedConnections)
+                ?? throw new EncryptionException("The connections in the profile are protected with a password.");
         }
     }
 }
