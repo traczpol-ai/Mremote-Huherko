@@ -323,3 +323,26 @@ jobs:
             exit 1
           }
           Write-Host 'The MSI contains every required application file.'
+
+      # The second MSI stands for an older build of the same version: one library has
+      # other content under the same file version, and there is one file more.
+      - name: Test installation, upgrade and removal
+        run: |
+          $output = 'mRemoteNGInstaller\Installer\bin\x64\Release'
+          $buildDir = (Resolve-Path 'mRemoteNG\bin\x64\Release').Path
+          $newMsi = Join-Path $env:RUNNER_TEMP 'new.msi'
+          $oldMsi = Join-Path $env:RUNNER_TEMP 'old.msi'
+          Move-Item @(Get-ChildItem $output -Filter *.msi -File -Recurse)[0].FullName $newMsi
+
+          $library = Join-Path $buildDir 'log4net.dll'
+          $original = [System.IO.File]::ReadAllBytes($library)
+          $obsolete = Join-Path $buildDir 'obsolete-in-test.txt'
+          [System.IO.File]::WriteAllBytes($library, $original + [byte[]]::new(16))
+          Set-Content $obsolete 'older build'
+          & $env:MSBUILD_EXE mRemoteNGInstaller\Installer\Installer.wixproj /t:Rebuild /p:BuildProjectReferences=false /p:Configuration=Release /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
+          if ($LASTEXITCODE -ne 0) { throw "Building the older MSI failed with exit code $LASTEXITCODE" }
+          Move-Item @(Get-ChildItem $output -Filter *.msi -File -Recurse)[0].FullName $oldMsi
+          [System.IO.File]::WriteAllBytes($library, $original)
+          Remove-Item $obsolete
+
+          .\Tools\Test-Installer.ps1 -OldMsi $oldMsi -NewMsi $newMsi -BuildDir $buildDir -ChangedFile 'log4net.dll' -ObsoleteFile 'obsolete-in-test.txt'
