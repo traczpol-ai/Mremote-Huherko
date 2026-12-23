@@ -174,7 +174,10 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Xml
                 ? new XAttribute("Domain", connectionInfo.Domain)
                 : new XAttribute("Domain", ""));
 
-            element.Add(_saveFilter.SavePassword && !connectionInfo.Inheritance.Password
+            // Directly below the root nothing is inherited: the password is the connection's own, even
+            // when it is marked as inherited, and leaving it out would lose it.
+            bool passwordIsInherited = connectionInfo.Inheritance.InheritanceActive && connectionInfo.Inheritance.Password;
+            element.Add(_saveFilter.SavePassword && !passwordIsInherited
                 ? new XAttribute("Password", _cryptographyProvider.Encrypt(connectionInfo.Password, _encryptionKey))
                 : new XAttribute("Password", ""));
         }
