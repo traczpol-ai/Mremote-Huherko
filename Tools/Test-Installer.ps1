@@ -23,7 +23,8 @@ function Invoke-Msi([string] $Action, [string] $Target) {
     $log = Join-Path ([System.IO.Path]::GetTempPath()) "msi-$([guid]::NewGuid()).log"
     $process = Start-Process msiexec.exe -ArgumentList "$Action `"$Target`" /qn /norestart /l*v `"$log`"" -Wait -PassThru
     if ($process.ExitCode -notin 0, 3010) {
-        Get-Content $log -Tail 80 | Write-Host
+        # What a failed action logs stands right above its 'Return value 3'.
+        Get-Content $log | Select-String -Pattern 'Return value 3' -Context 40, 0 | Select-Object -First 1 | Out-String -Width 400 | Write-Host
         throw "msiexec $Action failed with exit code $($process.ExitCode)"
     }
 }
