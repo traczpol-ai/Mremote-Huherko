@@ -3076,4 +3076,7 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
   <data name="LogOffFailed" xml:space="preserve">
     <value>Could not log off {0}</value>
   </data>
+  <data name="PluginNotAvailable" xml:space="preserve">
+    <value>The plugin '{0}' is not available. Check in Options &gt; Plugins that it is installed and enabled.</value>
+  </data>
 </root>

@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using System.Runtime.Loader;
 using mRemoteNG.App;
 using mRemoteNG.PluginContracts;
+using mRemoteNG.Resources.Language;
 using mRemoteNG.UI.Forms;
 using mRemoteNG.UI.Panels;
 using mRemoteNG.UI.Window;
@@ -20,6 +21,16 @@ public sealed class PluginService
     private readonly Dictionary<string, PluginToolWindow> _openWindows = new(StringComparer.OrdinalIgnoreCase);
     private readonly List<IPlugin> _plugins = [];
     private PluginContext? _pluginContext;
+
+    public PluginService()
+    {
+    }
+
+    /// <summary>Starts with these plugins loaded, for tests.</summary>
+    internal PluginService(IEnumerable<IPlugin> plugins)
+    {
+        _plugins.AddRange(plugins);
+    }
 
     public IReadOnlyCollection<IPlugin> Plugins => _plugins.AsReadOnly();
 
@@ -305,14 +316,28 @@ public sealed class PluginService
         }
     }
 
+    /// <summary>
+    /// Whether <see cref="ShowToolWindow"/> can open the plugin: it is installed, enabled and was loaded.
+    /// </summary>
+    public bool IsToolWindowAvailable(string pluginId)
+    {
+        return FindToolWindowPlugin(pluginId) is not null;
+    }
+
+    private IToolWindowPlugin? FindToolWindowPlugin(string pluginId)
+    {
+        return _plugins.OfType<IToolWindowPlugin>().FirstOrDefault(candidate =>
+            string.Equals(candidate.Id, pluginId, StringComparison.OrdinalIgnoreCase));
+    }
+
     public void ShowToolWindow(string pluginId, Connection.ConnectionInfo? connectionInfo = null)
     {
-        IToolWindowPlugin? plugin = _plugins.OfType<IToolWindowPlugin>().FirstOrDefault(candidate =>
-            string.Equals(candidate.Id, pluginId, StringComparison.OrdinalIgnoreCase));
+        IToolWindowPlugin? plugin = FindToolWindowPlugin(pluginId);
 
         if (plugin == null)
         {
-            App.Runtime.MessageCollector.AddMessage(Messages.MessageClass.WarningMsg, $"Could not find plugin '{pluginId}'.", true);
+            // Every caller is a menu item, which may be older than the last reload of the plugins.
+            App.Runtime.MessageCollector.AddMessage(Messages.MessageClass.WarningMsg, string.Format(Language.PluginNotAvailable, pluginId));
             return;
         }
 

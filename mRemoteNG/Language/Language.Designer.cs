@@ -8474,5 +8474,14 @@ namespace mRemoteNG.Resources.Language {
                 return ResourceManager.GetString("LogOffFailed", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The plugin &apos;{0}&apos; is not available. Check in Options &gt; Plugins that it is installed and enabled..
+        /// </summary>
+        internal static string PluginNotAvailable {
+            get {
+                return ResourceManager.GetString("PluginNotAvailable", resourceCulture);
+            }
+        }
     }
 }

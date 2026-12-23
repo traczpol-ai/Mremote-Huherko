@@ -7,6 +7,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Configuration;
+using mRemoteNG.App;
+using mRemoteNG.Messages;
 using mRemoteNG.PluginContracts;
 using mRemoteNG.Plugins;
 using mRemoteNG.Properties;
@@ -218,6 +220,32 @@ public class PluginServiceTests
         string pluginDirectory = service.GetPluginDirectory();
 
         Assert.That(pluginDirectory, Is.EqualTo(defaultPluginDirectory));
+    }
+
+    [TestCase(CompatibleToolWindowPlugin.PluginId, true)]
+    [TestCase("tests.COMPATIBLE", true)]
+    [TestCase("Tests.Missing", false)]
+    // Loaded, but it has no window to show.
+    [TestCase(CompatibleConnectionPlugin.PluginId, false)]
+    public void IsToolWindowAvailable_IsTrueOnlyForALoadedPluginWithAToolWindow(string pluginId, bool expected)
+    {
+        PluginService service = new([new CompatibleToolWindowPlugin(), new CompatibleConnectionPlugin()]);
+
+        Assert.That(service.IsToolWindowAvailable(pluginId), Is.EqualTo(expected));
+    }
+
+    [Test]
+    public void ShowToolWindow_TellsTheUserThatThePluginIsNotAvailable()
+    {
+        PluginService service = new();
+        int before = Runtime.MessageCollector.Messages.Count();
+
+        service.ShowToolWindow("Tests.Missing");
+
+        IMessage message = Runtime.MessageCollector.Messages.Skip(before).Single();
+        Assert.That(message.Class, Is.EqualTo(MessageClass.WarningMsg));
+        Assert.That(message.Text, Does.Contain("Tests.Missing"));
+        Assert.That(message.OnlyLog, Is.False);
     }
 
     public sealed class CompatibleToolWindowPlugin : IToolWindowPlugin
