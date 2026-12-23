@@ -1,6 +1,8 @@
 ﻿using System;
+using System.IO;
 using System.Runtime.Versioning;
 using System.Security;
+using System.Xml;
 using mRemoteNG.Security;
 using mRemoteNG.Security.Authentication;
 using mRemoteNG.Security.Factories;
@@ -13,6 +15,9 @@ namespace mRemoteNG.Config.Serializers
     [SupportedOSPlatform("windows")]
     public class XmlConnectionsDecryptor
     {
+        private const string ProtectedMarker = "ThisIsProtected";
+        private const string NotProtectedMarker = "ThisIsNotProtected";
+
         private readonly ICryptographyProvider _cryptographyProvider;
         private readonly RootNodeInfo _rootNodeInfo;
 
@@ -66,7 +71,7 @@ namespace mRemoteNG.Config.Serializers
             try
             {
                 decryptedContent = _cryptographyProvider.Decrypt(xml, _rootNodeInfo.PasswordString.ConvertToSecureString());
-                notDecr = decryptedContent == xml;
+                notDecr = decryptedContent == xml || !IsXmlDocument(decryptedContent);
             }
             catch (Exception)
             {
@@ -75,7 +80,7 @@ namespace mRemoteNG.Config.Serializers
 
             if (notDecr)
             {
-                if (Authenticate(xml, _rootNodeInfo.PasswordString.ConvertToSecureString()))
+                if (Authenticate(xml, _rootNodeInfo.PasswordString.ConvertToSecureString(), IsXmlDocument))
                 {
                     decryptedContent =
                         _cryptographyProvider.Decrypt(xml, _rootNodeInfo.PasswordString.ConvertToSecureString());
@@ -98,13 +103,45 @@ namespace mRemoteNG.Config.Serializers
             bool connectionsFileIsNotEncrypted = false;
             try
             {
-                connectionsFileIsNotEncrypted = _cryptographyProvider.Decrypt(protectedString, _rootNodeInfo.PasswordString.ConvertToSecureString()) == "ThisIsNotProtected";
+                connectionsFileIsNotEncrypted = _cryptographyProvider.Decrypt(protectedString, _rootNodeInfo.PasswordString.ConvertToSecureString()) == NotProtectedMarker;
             }
             catch (EncryptionException)
             {
             }
 
-            return connectionsFileIsNotEncrypted || Authenticate(protectedString, _rootNodeInfo.PasswordString.ConvertToSecureString());
+            // The other providers authenticate what they decrypt, so there a password that decrypts is right.
+            Predicate<string>? isExpectedContent = null;
+            if (_cryptographyProvider is LegacyRijndaelCryptographyProvider)
+                isExpectedContent = IsProtectionMarker;
+
+            return connectionsFileIsNotEncrypted
+                   || Authenticate(protectedString, _rootNodeInfo.PasswordString.ConvertToSecureString(), isExpectedContent);
+        }
+
+        /// <summary>
+        /// Whether this is one of the two texts every version has encrypted into the <c>Protected</c>
+        /// value of a connections file and of the SQL root table.
+        /// </summary>
+        internal static bool IsProtectionMarker(string content) =>
+            content is ProtectedMarker or NotProtectedMarker;
+
+        /// <summary>
+        /// Whether the text starts as an XML document does, up to its root element. The rest is not
+        /// checked: nonsense from a wrong password does not get this far, and a damaged document is
+        /// reported better by the parser than by asking for the password again.
+        /// </summary>
+        private static bool IsXmlDocument(string content)
+        {
+            XmlReaderSettings settings = new() { DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null };
+            try
+            {
+                using XmlReader reader = XmlReader.Create(new StringReader(content), settings);
+                return reader.MoveToContent() == XmlNodeType.Element;
+            }
+            catch (XmlException)
+            {
+                return false;
+            }
         }
 
         /// <summary>
@@ -125,13 +162,13 @@ namespace mRemoteNG.Config.Serializers
                 throw new EncryptionException("The DPAPI-protected connections file is missing its root protection marker.");
 
             string decryptedMarker = _cryptographyProvider.Decrypt(protectedString, null);
-            if (decryptedMarker != "ThisIsNotProtected")
+            if (decryptedMarker != NotProtectedMarker)
                 throw new EncryptionException("The DPAPI-protected connections file has an invalid root protection marker.");
         }
 
-        private bool Authenticate(string cipherText, SecureString password)
+        private bool Authenticate(string cipherText, SecureString password, Predicate<string>? isExpectedContent)
         {
-            PasswordAuthenticator authenticator = new(_cryptographyProvider, cipherText, AuthenticationRequestor);
+            PasswordAuthenticator authenticator = new(_cryptographyProvider, cipherText, AuthenticationRequestor, isExpectedContent);
             bool authenticated = authenticator.Authenticate(password);
 
             if (!authenticated)

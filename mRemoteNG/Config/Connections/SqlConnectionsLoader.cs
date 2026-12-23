@@ -42,7 +42,7 @@ namespace mRemoteNG.Config.Connections
             if (metaData == null)
                 throw new InvalidOperationException("Could not read the connection list metadata from the database");
 
-            Optional<SecureString> decryptionKey = GetDecryptionKey(metaData);
+            Optional<SecureString> decryptionKey = GetDecryptionKey(metaData, AuthenticationRequestor);
 
             if (!decryptionKey.Any())
                 throw new Exception("Could not load SQL connections");
@@ -55,11 +55,12 @@ namespace mRemoteNG.Config.Connections
             return connectionTree;
         }
 
-        private Optional<SecureString> GetDecryptionKey(SqlConnectionListMetaData metaData)
+        internal static Optional<SecureString> GetDecryptionKey(SqlConnectionListMetaData metaData,
+                                                                Func<Optional<SecureString>> authenticationRequestor)
         {
             LegacyRijndaelCryptographyProvider cryptographyProvider = new();
             string cipherText = metaData.Protected;
-            PasswordAuthenticator authenticator = new(cryptographyProvider, cipherText, AuthenticationRequestor);
+            PasswordAuthenticator authenticator = new(cryptographyProvider, cipherText, authenticationRequestor, XmlConnectionsDecryptor.IsProtectionMarker);
             bool authenticated = authenticator.Authenticate(new RootNodeInfo(RootNodeType.Connection).DefaultPassword.ConvertToSecureString());
 
             return authenticated ? authenticator.LastAuthenticatedPassword : Optional<SecureString>.Empty;
