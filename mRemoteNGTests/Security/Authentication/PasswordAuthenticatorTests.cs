@@ -85,6 +85,37 @@ namespace mRemoteNGTests.Security.Authentication
             Assert.That(!authenticated);
         }
 
+        [TestCase(1)]
+        [TestCase(3)]
+        public void TheAnswerToTheLastRequestIsTried(int maxAttempts)
+        {
+            var timesAsked = 0;
+            Optional<SecureString> AuthenticationRequestor()
+            {
+                timesAsked++;
+                return timesAsked == maxAttempts ? _correctPassword : _wrongPassword;
+            }
+
+            var authenticator =
+                new PasswordAuthenticator(_cryptographyProvider, _cipherText, AuthenticationRequestor)
+                {
+                    MaxAttempts = maxAttempts
+                };
+
+            Assert.That(authenticator.Authenticate(_wrongPassword), Is.True);
+            Assert.That(timesAsked, Is.EqualTo(maxAttempts));
+            Assert.That(authenticator.LastAuthenticatedPassword, Is.SameAs(_correctPassword));
+        }
+
+        [Test]
+        public void WrongAnswersToEveryRequestAreRefused()
+        {
+            var authenticator = new PasswordAuthenticator(_cryptographyProvider, _cipherText, () => _wrongPassword);
+
+            Assert.That(authenticator.Authenticate(_wrongPassword), Is.False);
+            Assert.That(authenticator.LastAuthenticatedPassword, Is.Null);
+        }
+
         [Test]
         public void AuthenticatorRespectsMaxAttempts()
         {
