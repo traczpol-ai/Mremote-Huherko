@@ -259,3 +259,68 @@ jobs:
           $msi = @(Get-ChildItem -Path mRemoteNGInstaller\Installer\bin\x64\Release -Filter *.msi -File -Recurse)
           if ($msi.Count -eq 0) { throw "The installer build produced no MSI file" }
           $msi | ForEach-Object { Write-Host "Built $($_.Name) ($($_.Length) bytes)" }
+
+      # WiX does not notice a file that the authoring leaves out, so a successful
+      # build does not prove that the installed application is complete. An
+      # administrative installation only extracts the files: it runs neither the
+      # launch conditions nor the custom actions of the package.
+      - name: Verify installer payload
+        run: |
+          $buildDir = (Resolve-Path 'mRemoteNG\bin\x64\Release').Path
+
+          # Build output that the installer omits on purpose (relative paths).
+          # Everything else has to be in the MSI.
+          $allowedMissing = [ordered]@{
+            'symbols other than mRemoteNG.pdb and ObjectListView.pdb' = '^(?!(mRemoteNG|ObjectListView)\.pdb$).*\.pdb$'
+            'native assets of other operating systems'                = '^runtimes\\(?!win)[^\\]+\\'
+            'native assets of other Windows architectures'            = '^runtimes\\win[^\\]*-(x86|arm|arm64)\\'
+            'plugins, which are installed separately'                 = '^Plugins\\'
+          }
+
+          $msi = @(Get-ChildItem -Path mRemoteNGInstaller\Installer\bin\x64\Release -Filter *.msi -File -Recurse)
+          if ($msi.Count -ne 1) { throw "Expected exactly one MSI file, found $($msi.Count)" }
+
+          $extractDir = Join-Path $env:RUNNER_TEMP 'msi-payload'
+          $logFile = Join-Path $env:RUNNER_TEMP 'msi-payload.log'
+          if (Test-Path $extractDir) { Remove-Item $extractDir -Recurse -Force }
+          $arguments = "/a `"$($msi[0].FullName)`" /qn /l*v `"$logFile`" TARGETDIR=`"$extractDir`""
+          $process = Start-Process -FilePath msiexec.exe -ArgumentList $arguments -Wait -PassThru
+          if ($process.ExitCode -ne 0) {
+            if (Test-Path $logFile) { Get-Content $logFile -Tail 60 | Write-Host }
+            throw "msiexec /a failed with exit code $($process.ExitCode)"
+          }
+
+          # INSTALLDIR is the extracted folder that holds the main executable.
+          $mainExe = @(Get-ChildItem -Path $extractDir -Filter mRemoteNG.exe -File -Recurse)
+          if ($mainExe.Count -ne 1) { throw "Expected exactly one mRemoteNG.exe in the MSI, found $($mainExe.Count)" }
+          $installDir = $mainExe[0].DirectoryName
+
+          function Get-RelativeFiles([string] $Root) {
+            Get-ChildItem -Path $Root -File -Recurse -Force |
+              ForEach-Object { [System.IO.Path]::GetRelativePath($Root, $_.FullName) } |
+              Sort-Object
+          }
+          $built = @(Get-RelativeFiles $buildDir)
+          $packaged = @(Get-RelativeFiles $installDir)
+          if ($built -notcontains 'mRemoteNG.dll') { throw "No application build found in $buildDir" }
+
+          $missing = @($built | Where-Object { $packaged -notcontains $_ })
+          foreach ($reason in $allowedMissing.Keys) {
+            $skipped = @($missing | Where-Object { $_ -match $allowedMissing[$reason] })
+            $missing = @($missing | Where-Object { $_ -notmatch $allowedMissing[$reason] })
+            Write-Host "Omitted on purpose, $($reason): $($skipped.Count)"
+            $skipped | ForEach-Object { Write-Host "  $_" }
+          }
+
+          $extra = @($packaged | Where-Object { $built -notcontains $_ })
+          Write-Host "Only in the MSI: $($extra.Count)"
+          $extra | ForEach-Object { Write-Host "  $_" }
+          Write-Host "Build output: $($built.Count) files, MSI: $($packaged.Count) files"
+
+          if ($missing.Count -gt 0) {
+            Write-Host "Missing from the MSI: $($missing.Count)"
+            $missing | ForEach-Object { Write-Host "  $_" }
+            Write-Host "::error title=Incomplete installer::$($missing.Count) application files are missing from the MSI. The step log lists them."
+            exit 1
+          }
+          Write-Host 'The MSI contains every required application file.'
