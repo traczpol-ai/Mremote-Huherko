@@ -67,6 +67,8 @@ namespace mRemoteNG.Connection.Protocol.VNC
             }
             catch (Exception ex)
             {
+                // The connection can also fail after ConnectComplete.
+                StopFollowingClipboard();
                 Runtime.MessageCollector.AddMessage(Messages.MessageClass.ErrorMsg,
                                                     Language.ConnectionOpenFailed + Environment.NewLine +
                                                     ex.Message);
@@ -88,6 +90,13 @@ namespace mRemoteNG.Connection.Protocol.VNC
                                                     Language.VncConnectionDisconnectFailed + Environment.NewLine +
                                                     ex.Message, true);
             }
+        }
+
+        // Closing the tab ends here without ConnectionLost.
+        public override void Close()
+        {
+            StopFollowingClipboard();
+            base.Close();
         }
 
         public void SendSpecialKeys(SpecialKeys Keys)
@@ -147,7 +156,6 @@ namespace mRemoteNG.Connection.Protocol.VNC
             {
                 _vnc.ConnectComplete += VNCEvent_Connected;
                 _vnc.ConnectionLost += VNCEvent_Disconnected;
-                FrmMain.ClipboardChanged += VNCEvent_ClipboardChanged;
                 if (!Force.HasFlag(ConnectionInfo.Force.NoCredentials) && _info?.Password?.Length > 0)
                 {
                     _vnc.GetPassword = VNCEvent_Authenticate;
@@ -221,15 +229,29 @@ namespace mRemoteNG.Connection.Protocol.VNC
 
         private void VNCEvent_Connected(object sender, EventArgs e)
         {
+            FollowClipboard();
             Event_Connected(this);
             _vnc.AutoScroll = _info.VNCSmartSizeMode == SmartSizeMode.SmartSNo;
         }
 
         private void VNCEvent_Disconnected(object sender, EventArgs e)
         {
-            FrmMain.ClipboardChanged -= VNCEvent_ClipboardChanged;
+            StopFollowingClipboard();
             Event_Disconnected(this, @"VncSharp Disconnected.", null);
             Close();
+        }
+
+        // Only while connected: without a connection FillServerClipboard throws, which also keeps the
+        // clipboard change from the handlers after this one.
+        private void FollowClipboard()
+        {
+            StopFollowingClipboard();
+            FrmMain.ClipboardChanged += VNCEvent_ClipboardChanged;
+        }
+
+        private void StopFollowingClipboard()
+        {
+            FrmMain.ClipboardChanged -= VNCEvent_ClipboardChanged;
         }
 
         private void VNCEvent_ClipboardChanged()
