@@ -69,6 +69,27 @@ public class VncConnectionTests
     }
 
     [Test]
+    public void AnAttemptThatTimedOutDoesNotAffectTheNextOne()
+    {
+        int closedPort = GetClosedPort();
+
+        for (int i = 0; i < 20; i++)
+        {
+            Assert.That(() => ProtocolVNC.TestConnect("127.0.0.1", closedPort, 10),
+                        Throws.InstanceOf<TimeoutException>().Or.InstanceOf<SocketException>());
+            Assert.That(() => ProtocolVNC.TestConnect("127.0.0.1", _server.Port, 10_000), Throws.Nothing);
+        }
+    }
+
+    [Test]
+    public void AClosedPortIsReportedAsAnError()
+    {
+        int closedPort = GetClosedPort();
+
+        Assert.That(() => ProtocolVNC.TestConnect("127.0.0.1", closedPort, 30_000), Throws.InstanceOf<SocketException>());
+    }
+
+    [Test]
     public void AConnectionReportsTheRemoteDesktop()
     {
         using RemoteDesktop desktop = CreateDesktop();
@@ -121,6 +142,15 @@ public class VncConnectionTests
         }
 
         Assert.That(_server.WaitForEndOfSession(Patience), Is.True, "the connection is still open");
+    }
+
+    private static int GetClosedPort()
+    {
+        TcpListener listener = new(IPAddress.Loopback, 0);
+        listener.Start();
+        int port = ((IPEndPoint)listener.LocalEndpoint).Port;
+        listener.Stop();
+        return port;
     }
 
     private RemoteDesktop CreateDesktop()

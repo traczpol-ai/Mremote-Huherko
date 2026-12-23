@@ -49,4 +49,29 @@ public class FileBackupPrunerTests
         
         Assert.DoesNotThrow(() => _fileBackupPruner.PruneBackupFiles(_testFilePath, 5));
     }
+
+    [Test]
+    public void ABackupInUseDoesNotStopThePruning()
+    {
+        string newest = CreateBackup(3);
+        string inUse = CreateBackup(2);
+        string oldest = CreateBackup(1);
+
+        using (new FileStream(inUse, FileMode.Open, FileAccess.Read, FileShare.None))
+            Assert.DoesNotThrow(() => _fileBackupPruner.PruneBackupFiles(_testFilePath, 1));
+
+        Assert.That(File.Exists(newest), Is.True);
+        Assert.That(File.Exists(inUse), Is.True);
+        Assert.That(File.Exists(oldest), Is.False);
+
+        _fileBackupPruner.PruneBackupFiles(_testFilePath, 1);
+        Assert.That(File.Exists(inUse), Is.False);
+    }
+
+    private string CreateBackup(int day)
+    {
+        string path = string.Format(mRemoteNG.Properties.OptionsBackupPage.Default.BackupFileNameFormat, _testFilePath, new DateTime(2026, 1, day));
+        File.WriteAllText(path, "backup");
+        return path;
+    }
 }
