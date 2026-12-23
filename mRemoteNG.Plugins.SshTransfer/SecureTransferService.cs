@@ -49,7 +49,7 @@ internal sealed class SecureTransferService : ITransferService
         {
             ScpClient = _connector.Connect(
                 _endpoint,
-                () => new ScpClient(_endpoint.ConnectHost, _endpoint.Port, _user, _password) { KeepAliveInterval = TransferLimits.KeepAliveInterval },
+                () => CreateScpClient(_endpoint.ConnectHost, _endpoint.Port, _user, _password),
                 cancellationToken);
             return;
         }
@@ -63,6 +63,11 @@ internal sealed class SecureTransferService : ITransferService
             },
             cancellationToken);
     }
+
+    // SCP hands the remote path to a shell on the server. The default of SSH.NET puts it in double
+    // quotes, in which $(command) and `command` still run.
+    internal static ScpClient CreateScpClient(string host, int port, string user, string password) =>
+        new(host, port, user, password, RemotePathTransformation.ShellQuote) { KeepAliveInterval = TransferLimits.KeepAliveInterval };
 
     public void Disconnect()
     {
