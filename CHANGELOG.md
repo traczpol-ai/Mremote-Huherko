@@ -18,6 +18,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - #3361: SQL Server connections signed in with a SQL Server login no longer always accept any server certificate; it is verified unless "Trust server certificate" (Security tab of the SQL Server options, under Advanced) or the SQLTrustServerCertificate registry setting is on. A SQL Server login that is already set up keeps that option on after the update, with a warning, so verification has to be turned on there; set it up anew or clear the option to verify the certificate
 - fixed Test connection in the SQL Server options doing nothing when clicked, and testing a SQL Server login instead of Windows authentication when that is selected
 - fixed "Transfer File (SSH)" in the tab menu being offered, and doing nothing visible, when the SSH transfer plugin is not installed or is turned off; opening the window of a plugin that is not available now shows a message instead of only logging it
+### Security
+- PuTTY options in "SSH Options" that start a program or write a file on this computer (-proxycmd, -preconnectcommand, -auth-plugin and the log options) are now used only after a question, with No as the default, because a connections file from someone else could use them to run code; the answer counts for that command until mRemoteNG is closed. A host name that starts with a dash is refused
+- connection values can no longer add arguments or commands to external tools, PowerShell, WSL and AnyDesk
+- the SSH file transfer now verifies the host key of the server
+- the remote path of an SCP upload is no longer interpreted by the shell of the server, so variables such as $HOME are not expanded in it any more
+- a wrong password for a file in a format up to 2.5 or for a SQL database is no longer taken as correct in about 1 of 256 cases
+- updated the .NET packages to 11.0.1 (GHSA-jhxf-6qff-p2jg)
+### Fixed
+- fixed the password of a connection or folder directly below the root being lost on save when it was set to inherit its password
+- a connections file in a format up to 2.9 with a damaged value is no longer opened in part, which lost the rest at the next save; the log names the damaged connection, and a backup has to be restored
+- fixed changes not being saved, without a message, after an import or the opening of another file had failed
+- fixed an export that could not be written being reported nowhere
+- fixed the import of a password-protected connections file, which did not ask for the password, and an import of a missing file creating that file
+- fixed the last of the three password prompts being ignored, and an error instead of a message after a wrong password for a fully encrypted file in a format up to 2.5
+- fixed a user profile whose connections have a password of their own being saved but not opened again
+- fixed a failed save being reported when only an old backup could not be deleted; the other old backups are now deleted too
+- #3385: fixed VNC connections failing with "Value cannot be null. (Parameter 'stream')"
+- fixed VNC connections breaking the clipboard after they had failed or been closed, and a late answer from one VNC server being taken for that of the next
+- fixed SFTP and SCP uploads being reported as finished before they were, or never finishing
+- fixed the PowerShell protocol showing an empty console when PowerShell 7 is not in Program Files: it is also looked for in the Microsoft Store folder, and Windows PowerShell is used without it
+- fixed commands failing in WSL sessions with "$'...\r': command not found", and an unhandled exception when Enter was pressed before the first output of a console
+- the right mouse button now copies the selection or pastes in WSL, PowerShell and Terminal consoles
+- fixed the MSI installer leaving out files that the application needs
 ### Added
 - Network Connection Type setting for RDP connections (Appearance). It defaults to Modem, the type every RDP connection has used since 1.77 so that the server applies the connection's colors, wallpaper, font smoothing and other visual options (#323). "Detect connection quality automatically" lets the server measure the network and choose those itself, as 1.76 did. Saved in connection files and CSV exports, read from "connection type" in imported .rdp files; not stored in SQL databases yet
 - Log off for connection tabs: click the tab's icon, or choose Log off in the tab's right-click menu, to end the remote session instead of only disconnecting. RDP types Win+R, `shutdown /l /f`, Enter into the Windows session, a forced log off that closes open programs (so not while it is locked; keys follow the client's keyboard layout); SSH, Telnet and rlogin type `exit`. It asks first, with No as the default; Options > Advanced > "Ask before logging off a session" turns the question back on after "Do not show this message again"
