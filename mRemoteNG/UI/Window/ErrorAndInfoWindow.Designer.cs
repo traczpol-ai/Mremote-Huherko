@@ -6,15 +6,6 @@ namespace mRemoteNG.UI.Window
 {
 	public partial class ErrorAndInfoWindow
 	{
-		internal MrngPictureBox pbError;
-		internal System.Windows.Forms.ListView lvErrorCollector;
-		internal System.Windows.Forms.ColumnHeader clmMessage;
-		internal Controls.MrngTextBox txtMsgText;
-		internal System.Windows.Forms.ImageList imgListMC;
-		internal System.Windows.Forms.ContextMenuStrip cMenMC;
-		internal System.Windows.Forms.ToolStripMenuItem cMenMCCopy;
-		internal System.Windows.Forms.ToolStripMenuItem cMenMCDelete;
-
         private void InitializeComponent()
 		{
             this.components = new System.ComponentModel.Container();
@@ -168,5 +159,13 @@ namespace mRemoteNG.UI.Window
         private System.ComponentModel.IContainer components;
         internal Controls.MrngLabel lblMsgDate;
         internal System.Windows.Forms.Panel pnlErrorMsg;
+		internal MrngPictureBox pbError;
+		internal System.Windows.Forms.ListView lvErrorCollector;
+		internal System.Windows.Forms.ColumnHeader clmMessage;
+		internal Controls.MrngTextBox txtMsgText;
+		internal System.Windows.Forms.ImageList imgListMC;
+		internal System.Windows.Forms.ContextMenuStrip cMenMC;
+		internal System.Windows.Forms.ToolStripMenuItem cMenMCCopy;
+		internal System.Windows.Forms.ToolStripMenuItem cMenMCDelete;
     }
 }

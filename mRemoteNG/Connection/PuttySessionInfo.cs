@@ -94,9 +94,11 @@ namespace mRemoteNG.Connection
         [Browsable(false)]
         public ISite? Site
         {
-            get => new PropertyGridCommandSite(this);
+            get => CreateSite();
             set => throw (new NotImplementedException());
         }
+
+        private PropertyGridCommandSite CreateSite() => new(this);
 
         public void Dispose()
         {

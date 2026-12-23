@@ -7,30 +7,6 @@ namespace mRemoteNG.UI.Window
 {
     public partial class ConnectionWindow
     {
-        internal ContextMenuStrip cmenTab;
-        private ToolStripMenuItem cmenTabFullscreen;
-        private ToolStripMenuItem cmenTabTransferFile;
-        private ToolStripMenuItem cmenTabSendSpecialKeys;
-        private ToolStripSeparator cmenTabSep1;
-        private ToolStripSeparator cmenTabSep2;
-        private ToolStripMenuItem cmenTabRenameTab;
-        private ToolStripMenuItem cmenTabDuplicateTab;
-        private ToolStripMenuItem cmenTabMinimize;
-        private ToolStripMenuItem cmenTabDisconnect;
-        private ToolStripMenuItem cmenTabLogOff;
-        private ToolStripMenuItem cmenTabDisconnectOthers;
-        private ToolStripMenuItem cmenTabDisconnectOthersRight;
-        private ToolStripMenuItem cmenTabSmartSize;
-        private ToolStripMenuItem cmenTabSendSpecialKeysCtrlAltDel;
-        private ToolStripMenuItem cmenTabSendSpecialKeysCtrlEsc;
-        private ToolStripMenuItem cmenTabViewOnly;
-        internal ToolStripMenuItem cmenTabReconnect;
-        internal ToolStripMenuItem cmenTabExternalApps;
-        private ToolStripMenuItem cmenTabStartChat;
-        private ToolStripMenuItem cmenTabRefreshScreen;
-        private ToolStripMenuItem cmenTabPuttySettings;
-
-
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
@@ -258,5 +234,27 @@ namespace mRemoteNG.UI.Window
 
          internal WeifenLuo.WinFormsUI.Docking.DockPanel connDock;
          private System.ComponentModel.IContainer components;
+        internal ContextMenuStrip cmenTab;
+        private ToolStripMenuItem cmenTabFullscreen;
+        private ToolStripMenuItem cmenTabTransferFile;
+        private ToolStripMenuItem cmenTabSendSpecialKeys;
+        private ToolStripSeparator cmenTabSep1;
+        private ToolStripSeparator cmenTabSep2;
+        private ToolStripMenuItem cmenTabRenameTab;
+        private ToolStripMenuItem cmenTabDuplicateTab;
+        private ToolStripMenuItem cmenTabMinimize;
+        private ToolStripMenuItem cmenTabDisconnect;
+        private ToolStripMenuItem cmenTabLogOff;
+        private ToolStripMenuItem cmenTabDisconnectOthers;
+        private ToolStripMenuItem cmenTabDisconnectOthersRight;
+        private ToolStripMenuItem cmenTabSmartSize;
+        private ToolStripMenuItem cmenTabSendSpecialKeysCtrlAltDel;
+        private ToolStripMenuItem cmenTabSendSpecialKeysCtrlEsc;
+        private ToolStripMenuItem cmenTabViewOnly;
+        internal ToolStripMenuItem cmenTabReconnect;
+        internal ToolStripMenuItem cmenTabExternalApps;
+        private ToolStripMenuItem cmenTabStartChat;
+        private ToolStripMenuItem cmenTabRefreshScreen;
+        private ToolStripMenuItem cmenTabPuttySettings;
     }
 }

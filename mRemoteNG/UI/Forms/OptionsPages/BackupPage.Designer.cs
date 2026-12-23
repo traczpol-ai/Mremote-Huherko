@@ -23,9 +23,6 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             }
         }
 
-        //Required by the Windows Form Designer
-        private System.ComponentModel.Container components = null;
-
         //NOTE: The following procedure is required by the Windows Form Designer
         //It can be modified using the Windows Form Designer.
         //Do not modify it using the code editor.
@@ -608,5 +605,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         private System.Windows.Forms.CheckBox cbMakeBackupOnEdit;
         private System.Windows.Forms.CheckBox cbMakeBackupOnExit;
         private System.Windows.Forms.Panel panel1;
+        //Required by the Windows Form Designer
+        private System.ComponentModel.Container components = null;
     }
 }

@@ -177,14 +177,11 @@ public class XmlRootNodeSerializerTests
 
     private class TestCaseSources
     {
-        public static IEnumerable AllEngineAndModeCombos
+        public static IEnumerable AllEngineAndModeCombos()
         {
-            get
-            {
-                foreach (var engine in Enum.GetValues(typeof(BlockCipherEngines)))
-                foreach (var mode in Enum.GetValues(typeof(BlockCipherModes)))
-                    yield return new TestCaseData(engine, mode);
-            }
+            foreach (var engine in Enum.GetValues(typeof(BlockCipherEngines)))
+            foreach (var mode in Enum.GetValues(typeof(BlockCipherModes)))
+                yield return new TestCaseData(engine, mode);
         }
     }
 }

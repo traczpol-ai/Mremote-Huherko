@@ -7,14 +7,6 @@ namespace mRemoteNG.UI.Window
     public partial class ConnectionTreeWindow : BaseWindow
 	{
         #region  Windows Form Designer generated code
-		internal System.Windows.Forms.MenuStrip msMain;
-		internal System.Windows.Forms.ToolStripMenuItem mMenViewExpandAllFolders;
-		internal System.Windows.Forms.ToolStripMenuItem mMenViewCollapseAllFolders;
-		internal System.Windows.Forms.ToolStripMenuItem mMenSort;
-		internal System.Windows.Forms.ToolStripMenuItem mMenAddConnection;
-		internal System.Windows.Forms.ToolStripMenuItem mMenAddFolder;
-		internal System.Windows.Forms.ToolStripMenuItem mMenAddRoot;
-		public System.Windows.Forms.TreeView tvConnections;
 		private void InitializeComponent()
 		{
             this.components = new System.ComponentModel.Container();
@@ -230,5 +222,13 @@ namespace mRemoteNG.UI.Window
         internal Controls.MrngSearchBox txtSearch;
         public System.Windows.Forms.TableLayoutPanel searchBoxLayoutPanel;
         internal System.Windows.Forms.ToolStripMenuItem mMenFavorites;
+		internal System.Windows.Forms.MenuStrip msMain;
+		internal System.Windows.Forms.ToolStripMenuItem mMenViewExpandAllFolders;
+		internal System.Windows.Forms.ToolStripMenuItem mMenViewCollapseAllFolders;
+		internal System.Windows.Forms.ToolStripMenuItem mMenSort;
+		internal System.Windows.Forms.ToolStripMenuItem mMenAddConnection;
+		internal System.Windows.Forms.ToolStripMenuItem mMenAddFolder;
+		internal System.Windows.Forms.ToolStripMenuItem mMenAddRoot;
+		public System.Windows.Forms.TreeView tvConnections;
     }
 }

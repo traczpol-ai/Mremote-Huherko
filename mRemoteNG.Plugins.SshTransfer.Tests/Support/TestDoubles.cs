@@ -31,7 +31,7 @@ internal sealed class RecordingPrompt : IHostKeyPrompt
         {
             lock (_sync)
             {
-                return new List<HostKeyPromptRequest>(_requests);
+                return _requests.ToArray();
             }
         }
     }
