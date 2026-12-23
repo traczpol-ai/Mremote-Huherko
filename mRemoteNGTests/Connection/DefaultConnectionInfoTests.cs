@@ -17,11 +17,22 @@ namespace mRemoteNGTests.Connection
 	public class DefaultConnectionInfoTests
 	{
 		private ConnectionInfo _randomizedConnectionInfo;
+		private Dictionary<PropertyInfo, object> _originalDefaults;
 
         [SetUp]
         public void Setup()
         {
 	        _randomizedConnectionInfo = ConnectionInfoHelpers.GetRandomizedConnectionInfo();
+	        // The defaults are process-wide, so later tests would get the random values.
+	        _originalDefaults = GetConnectionInfoProperties()
+		        .ToDictionary(property => property, property => property.GetValue(DefaultConnectionInfo.Instance));
+        }
+
+        [TearDown]
+        public void RestoreDefaults()
+        {
+	        foreach (var (property, value) in _originalDefaults)
+		        property.SetValue(DefaultConnectionInfo.Instance, value);
         }
 
         [TestCaseSource(nameof(GetConnectionInfoProperties))]
