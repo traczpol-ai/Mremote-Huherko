@@ -12,6 +12,7 @@ using mRemoteNG.Connection.Protocol;
 using mRemoteNG.Connection.Protocol.RDP;
 using mRemoteNG.Connection.Protocol.VNC;
 using mRemoteNG.Messages;
+using mRemoteNG.Plugins;
 using mRemoteNG.Properties;
 using mRemoteNG.Themes;
 using mRemoteNG.Tools;
@@ -30,6 +31,8 @@ namespace mRemoteNG.UI.Window
     [SupportedOSPlatform("windows")]
     public partial class ConnectionWindow : BaseWindow
     {
+        internal const string SshTransferPluginId = "mRp.SshTransfer";
+
         private VisualStudioToolStripExtender _vsToolStripExtender;
         private readonly ToolStripRenderer _toolStripProfessionalRenderer = new ToolStripProfessionalRenderer();
         private static readonly Font GeneralPanelHeaderFont = new(SystemFonts.MessageBoxFont.FontFamily, SystemFonts.MessageBoxFont.Size + 2f, FontStyle.Bold);
@@ -558,21 +561,15 @@ namespace mRemoteNG.UI.Window
                     cmenTabSmartSize.Visible = true;
                     cmenTabStartChat.Visible = true;
                     cmenTabRefreshScreen.Visible = true;
-                    cmenTabTransferFile.Visible = false;
                 }
                 else
                 {
                     cmenTabSendSpecialKeys.Visible = false;
                     cmenTabStartChat.Visible = false;
                     cmenTabRefreshScreen.Visible = false;
-                    cmenTabTransferFile.Visible = false;
                 }
 
-                if (interfaceControl.Info.Protocol == ProtocolType.SSH1 |
-                    interfaceControl.Info.Protocol == ProtocolType.SSH2)
-                {
-                    cmenTabTransferFile.Visible = true;
-                }
+                cmenTabTransferFile.Visible = CanTransferFile(interfaceControl.Info.Protocol, Runtime.PluginService);
 
                 cmenTabPuttySettings.Visible = interfaceControl.Protocol is PuttyBase;
 
@@ -613,6 +610,13 @@ namespace mRemoteNG.UI.Window
             }
         }
 
+        /// <summary>SSH transfers are made by a plugin, which may be missing or turned off.</summary>
+        internal static bool CanTransferFile(ProtocolType protocol, PluginService pluginService)
+        {
+            return protocol is ProtocolType.SSH1 or ProtocolType.SSH2 &&
+                   pluginService.IsToolWindowAvailable(SshTransferPluginId);
+        }
+
         private void TransferFile()
         {
             try
@@ -640,7 +644,7 @@ namespace mRemoteNG.UI.Window
                 if (interfaceControl == null) return;
 
                 ConnectionInfo connectionInfo = interfaceControl.Info;
-                Runtime.PluginService.ShowToolWindow("mRp.SshTransfer", connectionInfo);
+                Runtime.PluginService.ShowToolWindow(SshTransferPluginId, connectionInfo);
             }
             catch (Exception ex)
             {
