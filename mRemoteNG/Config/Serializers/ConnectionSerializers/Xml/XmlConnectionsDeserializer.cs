@@ -61,7 +61,9 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Xml
             {
                 _connectionIds.Clear();
                 _confVersion = 0;
-                LoadXmlConnectionData(xml);
+                // Without the password there is nothing to read, as in later formats.
+                if (!LoadXmlConnectionData(xml))
+                    return null;
                 ValidateConnectionFileVersion();
 
                 XmlElement rootXmlElement = _xmlDocument.DocumentElement;
@@ -117,17 +119,19 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Xml
             }
         }
 
-        private void LoadXmlConnectionData(string connections)
+        /// <summary>False when the whole file is encrypted and was not decrypted.</summary>
+        private bool LoadXmlConnectionData(string connections)
         {
             CreateDecryptor(new RootNodeInfo(RootNodeType.Connection));
             // Formats up to 2.5 could encrypt the whole file, which is found out by trying to
             // decrypt content that has no XML declaration. A file of format 3.0 is never tried.
             if (!XmlConnectionsFileFormat30.IsClaimedByDocument(connections))
                 connections = _decryptor.LegacyFullFileDecrypt(connections);
-            if (connections != "")
-            {
-                _xmlDocument = SecureXmlHelper.LoadXmlFromString(connections);
-            }
+            if (connections == "")
+                return false;
+
+            _xmlDocument = SecureXmlHelper.LoadXmlFromString(connections);
+            return true;
         }
 
         private void ValidateConnectionFileVersion()
