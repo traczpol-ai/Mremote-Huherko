@@ -11,6 +11,7 @@ using mRemoteNG.Connection;
 using mRemoteNG.Container;
 using mRemoteNG.Security;
 using mRemoteNG.Security.Factories;
+using mRemoteNG.Tools;
 using mRemoteNG.Tree;
 using mRemoteNG.Tree.Root;
 using mRemoteNG.UI.Forms;
@@ -74,7 +75,7 @@ namespace mRemoteNG.App
             }
         }
 
-        private static void SaveExportFile(string fileName,
+        internal static void SaveExportFile(string fileName,
                                            SaveFormat saveFormat,
                                            SaveFilter saveFilter,
                                            ConnectionInfo exportTarget)
@@ -109,12 +110,13 @@ namespace mRemoteNG.App
                 }
 
                 string serializedData = serializer.Serialize(exportTarget);
-                FileDataProvider fileDataProvider = new(fileName);
-                fileDataProvider.Save(serializedData);
+                // Not through FileDataProvider.Save, which only logs an error.
+                PathValidator.ValidatePathOrThrow(fileName, nameof(fileName));
+                AtomicFile.WriteAllText(fileName, serializedData);
             }
             catch (Exception ex)
             {
-                Runtime.MessageCollector.AddExceptionStackTrace($"Export.SaveExportFile(\"{fileName}\") failed.", ex);
+                Runtime.MessageCollector.AddExceptionMessage($"Export to \"{fileName}\" failed.", ex, logOnly: false);
             }
             finally
             {
