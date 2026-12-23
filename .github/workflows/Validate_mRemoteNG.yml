@@ -86,20 +86,20 @@ jobs:
           dotnet tool install dotnet-t4 --version 3.0.0 --tool-path (Join-Path $env:RUNNER_TEMP 't4')
           if ($LASTEXITCODE -ne 0) { throw "dotnet-t4 installation failed with exit code $LASTEXITCODE" }
 
-      # PLATFORM is required: without it the template falls back to "Any CPU".
+      # "-p" sets a template parameter; "-P" is another option, an assembly search path.
+      # The committed AssemblyInfo.cs is deleted so that the check only sees what t4 wrote.
       - name: Transform AssemblyInfo.tt
-        env:
-          PLATFORM: x64
         run: |
           $ttFile = Join-Path $env:GITHUB_WORKSPACE 'mRemoteNG\Properties\AssemblyInfo.tt'
           $generatedFile = Join-Path $env:GITHUB_WORKSPACE 'mRemoteNG\Properties\AssemblyInfo.cs'
           $interopDll = Join-Path $env:GITHUB_WORKSPACE 'mRemoteNG\libs\Microsoft.VisualStudio.Interop.dll'
           if (!(Test-Path $interopDll)) { throw "Microsoft.VisualStudio.Interop.dll was not found at $interopDll" }
 
-          & (Join-Path $env:RUNNER_TEMP 't4\t4.exe') $ttFile -P platformType=x64 -r:"$interopDll"
+          Remove-Item $generatedFile -ErrorAction Ignore
+          & (Join-Path $env:RUNNER_TEMP 't4\t4.exe') $ttFile "-p:platformType=x64" -r:"$interopDll"
           if ($LASTEXITCODE -ne 0) { throw "T4 transformation failed with exit code $LASTEXITCODE" }
 
-          if (!(Select-String -Path $generatedFile -SimpleMatch 'AssemblyConfiguration("x64")' -Quiet)) {
+          if (!(Test-Path $generatedFile) -or !(Select-String -Path $generatedFile -SimpleMatch 'AssemblyConfiguration("x64")' -Quiet)) {
             throw "AssemblyInfo.cs does not declare the x64 configuration"
           }
 
@@ -228,18 +228,17 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "dotnet-t4 installation failed with exit code $LASTEXITCODE" }
 
       - name: Transform AssemblyInfo.tt
-        env:
-          PLATFORM: x64
         run: |
           $ttFile = Join-Path $env:GITHUB_WORKSPACE 'mRemoteNG\Properties\AssemblyInfo.tt'
           $generatedFile = Join-Path $env:GITHUB_WORKSPACE 'mRemoteNG\Properties\AssemblyInfo.cs'
           $interopDll = Join-Path $env:GITHUB_WORKSPACE 'mRemoteNG\libs\Microsoft.VisualStudio.Interop.dll'
           if (!(Test-Path $interopDll)) { throw "Microsoft.VisualStudio.Interop.dll was not found at $interopDll" }
 
-          & (Join-Path $env:RUNNER_TEMP 't4\t4.exe') $ttFile -P platformType=x64 -r:"$interopDll"
+          Remove-Item $generatedFile -ErrorAction Ignore
+          & (Join-Path $env:RUNNER_TEMP 't4\t4.exe') $ttFile "-p:platformType=x64" -r:"$interopDll"
           if ($LASTEXITCODE -ne 0) { throw "T4 transformation failed with exit code $LASTEXITCODE" }
 
-          if (!(Select-String -Path $generatedFile -SimpleMatch 'AssemblyConfiguration("x64")' -Quiet)) {
+          if (!(Test-Path $generatedFile) -or !(Select-String -Path $generatedFile -SimpleMatch 'AssemblyConfiguration("x64")' -Quiet)) {
             throw "AssemblyInfo.cs does not declare the x64 configuration"
           }
 
