@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using mRemoteNG.Connection;
 using mRemoteNG.Properties;
@@ -9,6 +10,24 @@ namespace mRemoteNGTests.Connection
 {
 	public class DefaultConnectionInheritanceTests
     {
+		private Dictionary<PropertyInfo, object> _originalDefaults;
+
+		// The defaults are process-wide and every new ConnectionInfo takes its inheritance from them.
+		// They are saved without LoadFrom and SaveTo, which are what these tests check.
+		[SetUp]
+		public void SaveDefaults()
+		{
+			_originalDefaults = DefaultConnectionInheritance.Instance.GetProperties()
+				.ToDictionary(property => property, property => property.GetValue(DefaultConnectionInheritance.Instance));
+		}
+
+		[TearDown]
+		public void RestoreDefaults()
+		{
+			foreach (var (property, value) in _originalDefaults)
+				property.SetValue(DefaultConnectionInheritance.Instance, value);
+		}
+
 	    [TestCaseSource(nameof(GetInheritanceProperties))]
 		public void LoadingDefaultInheritanceUpdatesAllProperties(PropertyInfo property)
         {
