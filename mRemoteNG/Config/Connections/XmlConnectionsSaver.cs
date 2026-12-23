@@ -39,9 +39,6 @@ namespace mRemoteNG.Config.Connections
             // Comes first: a file is not moved to a newer format, and not overwritten at all, unless
             // the copy in its earlier format is there. Throws when it cannot be made.
             string formatCopy = ConnectionsFileFormatCopy.KeepIfUpgrading(_connectionFileName, xmlConnectionsSerializer.Version);
-            if (formatCopy != null)
-                Runtime.MessageCollector.AddMessage(MessageClass.InformationMsg,
-                    $"Kept a copy of {_connectionFileName} in its earlier format as {formatCopy}, because older versions of mRemoteNG cannot open the format it is saved in now");
 
             RootNodeInfo rootNode = connectionTreeModel.RootNodes.OfType<RootNodeInfo>().First();
             string xml = xmlConnectionsSerializer.Serialize(rootNode);
@@ -54,6 +51,14 @@ namespace mRemoteNG.Config.Connections
 
             FileDataProviderWithRollingBackup fileDataProvider = new(_connectionFileName);
             fileDataProvider.Save(xml);
+
+            // Only now: while saving fails, every autosave gets here with the same copy.
+            if (formatCopy != null)
+            {
+                Runtime.MessageCollector.AddMessage(MessageClass.InformationMsg,
+                    $"Kept a copy of {_connectionFileName} in its earlier format as {formatCopy}, because older versions of mRemoteNG cannot open the format it is saved in now", true);
+                FormatCopyNotice.Add(formatCopy);
+            }
         }
     }
 }

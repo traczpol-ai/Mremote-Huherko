@@ -71,6 +71,10 @@ There are 2 different backup naming schemes:
 - `confCons.xml.backup` is the most recent backup that was taken.
 - `confCons.xml.YYYYMMDD-HHmmssxxxx.backup` is a rolling backup that was moved to a rolling backup file on the date specified in the file name.
 
+Before a connections file is first saved in a newer format, a copy named after its earlier format is also
+kept, such as `confCons.xml.v2.6.bak`. It keeps the earlier encryption and password; see
+:doc:`registry/security_settings` for when to delete it.
+
 Recovering corrupted connections file
 -------------------------------------
 

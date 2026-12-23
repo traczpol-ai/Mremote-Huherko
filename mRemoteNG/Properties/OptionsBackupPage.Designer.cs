@@ -250,5 +250,17 @@ namespace mRemoteNG.Properties {
                 this["BackupConnectionsOnSave"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string PendingFormatCopyNotice {
+            get {
+                return ((string)(this["PendingFormatCopyNotice"]));
+            }
+            set {
+                this["PendingFormatCopyNotice"] = value;
+            }
+        }
     }
 }
