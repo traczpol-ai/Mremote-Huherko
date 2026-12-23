@@ -103,9 +103,9 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Xml
             }
             catch (Exception ex)
             {
-                // A file in format 3.0 that cannot be imported leaves the loaded one as it was,
-                // so edits to it keep being saved.
-                if (!import || _confVersion < XmlConnectionsFileFormat30.VersionNumber)
+                // A file that cannot be imported leaves the loaded one as it was, so edits to it
+                // keep being saved.
+                if (!import)
                     Runtime.ConnectionsService.IsConnectionsFileLoaded = false;
                 Runtime.MessageCollector.AddExceptionStackTrace(Language.LoadFromXmlFailed, ex);
                 throw;
