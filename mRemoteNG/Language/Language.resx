@@ -1508,6 +1508,15 @@ If you run into such an error, please create a new connection file!</value>
   <data name="PuttyKillFailed" xml:space="preserve">
     <value>Killing Putty Process failed!</value>
   </data>
+  <data name="PuttyHostnameIsOption" xml:space="preserve">
+    <value>Connection cancelled: the host name must not start with "-", because PuTTY would read it as an option.</value>
+  </data>
+  <data name="PuttyLocalOptionsQuestion" xml:space="preserve">
+    <value>The connection "{0}" has PuTTY options that run a program or write a file on this computer:{1}{1}{2}{1}{1}A connections file from someone else can use them to run code. Allow them until mRemoteNG is closed?</value>
+  </data>
+  <data name="PuttyLocalOptionsRefused" xml:space="preserve">
+    <value>Connection cancelled: PuTTY options that run a program or write a file were not allowed ({0}).</value>
+  </data>
   <data name="PuttyPasswordPipeFailed" xml:space="preserve">
     <value>Error serving the password pipe to PuTTY</value>
   </data>
