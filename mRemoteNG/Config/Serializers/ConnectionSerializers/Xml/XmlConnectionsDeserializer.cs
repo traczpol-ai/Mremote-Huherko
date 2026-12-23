@@ -649,14 +649,12 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Xml
                     }
                 }
             }
-            catch (EncryptionException) when (_confVersion >= XmlConnectionsFileFormat30.VersionNumber)
-            {
-                // A connection loaded without one of its secrets would be saved back without it.
-                throw;
-            }
             catch (Exception ex)
             {
+                // A connection loaded without some of its settings would be saved back without them,
+                // so one that cannot be read fails the whole load and the file stays as it is.
                 Runtime.MessageCollector.AddMessage(MessageClass.ErrorMsg, string.Format(Language.GetConnectionInfoFromXmlFailed, connectionInfo.Name, ConnectionFileName, ex.Message));
+                throw;
             }
 
             return connectionInfo;

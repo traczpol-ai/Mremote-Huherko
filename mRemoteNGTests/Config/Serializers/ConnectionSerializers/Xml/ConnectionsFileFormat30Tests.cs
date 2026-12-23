@@ -502,20 +502,18 @@ public class ConnectionsFileFormat30Tests
     }
 
     /// <summary>
-    /// How files up to 2.9 load is left as it was: a value that cannot be decrypted costs that
-    /// connection the rest of its settings, not the load.
+    /// A connection that is loaded without its damaged value, and without every setting after it,
+    /// would be written back like that by the next save.
     /// </summary>
     [Test]
-    public void EarlierFormatStillLoadsAroundADamagedValue()
+    public void EarlierFormatWithADamagedValueDoesNotLoadInPart()
     {
         ConnectionTreeModel model = SyntheticConnections.BuildModel(MasterPassword);
         string xml = new XmlConnectionSerializerFactory().Build(new AeadCryptographyProvider(), model)
             .Serialize(model.RootNodes.OfType<RootNodeInfo>().First());
         xml = WithNodeAttribute(xml, SyntheticConnections.NestedName, "Password", value => Flip(value, FlipTarget.Tag), keepDeclaration: true);
 
-        ConnectionTreeModel loaded = Deserializer(MasterPassword).Deserialize(xml);
-
-        Assert.That(loaded.GetRecursiveChildList(), Has.Count.EqualTo(3));
+        AssertWholeLoadFails(xml);
     }
 
     [TestCase(0.2, true)]
