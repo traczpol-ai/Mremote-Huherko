@@ -1483,6 +1483,15 @@ namespace mRemoteNG.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The connections file is now saved in a newer format. Older versions of mRemoteNG cannot open it, so a copy in the earlier format was kept:.
+        /// </summary>
+        internal static string ConnectionsFileFormatCopyKept {
+            get {
+                return ResourceManager.GetString("ConnectionsFileFormatCopyKept", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Connections file &quot;{0}&quot; could not be loaded!.
         /// </summary>
         internal static string ConnectionsFileCouldNotBeLoaded {

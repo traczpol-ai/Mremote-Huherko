@@ -402,7 +402,21 @@ namespace mRemoteNG.UI.Forms
             if (connectionsSavedEventArgs.UsingDatabase)
                 return;
 
+            // Posted, so the save, which can be on another thread, does not wait for the answer.
+            if (!IsClosing && IsHandleCreated)
+                BeginInvoke((MethodInvoker)ShowFormatCopyNotice);
+
             _backupPruner.PruneBackupFiles(connectionsSavedEventArgs.ConnectionFileName, Properties.OptionsBackupPage.Default.BackupFileKeepCount);
+        }
+
+        private void ShowFormatCopyNotice()
+        {
+            // At exit it stays in the settings for the next start.
+            if (IsClosing) return;
+
+            string notice = FormatCopyNotice.Take();
+            if (notice != null)
+                MessageBox.Show(this, notice, GeneralAppInfo.ProductName, MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void SetMenuDependencies()
@@ -478,6 +492,7 @@ namespace mRemoteNG.UI.Forms
             // prompt for the profile password before the connection set is loaded.
             ProgramRoot.CloseSplash();
             new CredsAndConsSetup().LoadCredsAndCons();
+            ShowFormatCopyNotice();
 
             PromptForUpdatesPreference();
             await CheckForUpdates();
