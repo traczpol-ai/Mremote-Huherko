@@ -178,8 +178,6 @@ namespace BrightIdeasSoftware
             get {
                 return this.CollectCheckedObjects();
             }
-                return objects;
-            }
             set {
                 if (!this.GetCheckBoxes())
                     return;
@@ -242,6 +240,8 @@ namespace BrightIdeasSoftware
                     (!this.CheckedObjectsMustStillExistInList ||
                      this.VirtualListDataSource.GetObjectIndex(kvp.Key) >= 0))
                     objects.Add(kvp.Key);
+            }
+            return objects;
         }
 
         /// <summary>

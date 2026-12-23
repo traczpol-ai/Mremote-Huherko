@@ -1882,9 +1882,6 @@ namespace BrightIdeasSoftware
                 get {
                     return this.CollectFilteredChildBranches();
                 }
-                    }
-                    return filtered;
-                }
             }
 
             private List<Branch> CollectFilteredChildBranches() {
@@ -1902,7 +1899,10 @@ namespace BrightIdeasSoftware
                         // Also include this branch if it has any filtered branches (yes, its recursive)
                         if (b.FilteredChildBranches.Count > 0)
                             filtered.Add(b);
+                    }
                 }
+                return filtered;
+            }
 
             /// <summary>
             /// Gets or set whether this branch is expanded
