@@ -150,8 +150,13 @@ internal static class ScpUpload
         WaitHandle completed = ((IAsyncResult)upload).AsyncWaitHandle;
         if (!completed.WaitOne(timings.CancelGrace))
         {
-            // Closing the connection may block on a dead network, so it runs on its own thread.
-            _ = Task.Run(() => Close(client, log));
+            // Closing the connection may block on a dead network, so it runs on its own thread. A
+            // thread of the pool could start too late when the pool is busy.
+            _ = Task.Factory.StartNew(
+                () => Close(client, log),
+                CancellationToken.None,
+                TaskCreationOptions.LongRunning,
+                TaskScheduler.Default);
             if (!completed.WaitOne(timings.CloseWait))
             {
                 // Nothing public in SSH.NET ends such an upload. Its thread stays blocked until the

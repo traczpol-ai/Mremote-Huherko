@@ -1,14 +1,13 @@
-# Build and test validation for pull requests and for pushes to the development
-# branch. Windows x64 only. The workflow needs no write permission and no
+# Build and test validation for every pull request, stacked ones included, and
+# for pushes to the main branches. Windows x64 only. The workflow needs no write permission and no
 # secrets, so it also works for pull requests opened from forks.
 name: Validate mRemoteNG
 
 on:
   pull_request:
-    branches:
-      - v1.78.2-dev
   push:
     branches:
+      - master
       - v1.78.2-dev
 
 permissions:
