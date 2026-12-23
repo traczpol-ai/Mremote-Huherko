@@ -334,7 +334,7 @@ jobs:
           $oldMsi = Join-Path $env:RUNNER_TEMP 'old.msi'
           Move-Item @(Get-ChildItem $output -Filter *.msi -File -Recurse)[0].FullName $newMsi
 
-          $library = Join-Path $buildDir 'log4net.dll'
+          $library = @(Get-ChildItem $buildDir -Filter log4net.dll -File -Recurse)[0].FullName
           $original = [System.IO.File]::ReadAllBytes($library)
           $obsolete = Join-Path $buildDir 'obsolete-in-test.txt'
           [System.IO.File]::WriteAllBytes($library, $original + [byte[]]::new(16))
@@ -345,4 +345,4 @@ jobs:
           [System.IO.File]::WriteAllBytes($library, $original)
           Remove-Item $obsolete
 
-          .\Tools\Test-Installer.ps1 -OldMsi $oldMsi -NewMsi $newMsi -BuildDir $buildDir -ChangedFile 'log4net.dll' -ObsoleteFile 'obsolete-in-test.txt'
+          .\Tools\Test-Installer.ps1 -OldMsi $oldMsi -NewMsi $newMsi -BuildDir $buildDir -ChangedFile ([System.IO.Path]::GetRelativePath($buildDir, $library)) -ObsoleteFile 'obsolete-in-test.txt'

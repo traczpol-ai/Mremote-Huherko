@@ -51,7 +51,8 @@ $products = @(Get-InstalledProduct)
 if ($products.Count -ne 1) { $problems.Add("$($products.Count) products are registered after the upgrade instead of 1") }
 if (Test-Path (Join-Path $installDir $ObsoleteFile)) { $problems.Add("$ObsoleteFile of the older build is still installed") }
 if (!(Test-Path $userFile)) { $problems.Add('The upgrade deleted a file from the Plugins folder of the user') }
-if ((Get-Hash (Join-Path $installDir $ChangedFile)) -ne (Get-Hash (Join-Path $BuildDir $ChangedFile))) {
+$changed = Join-Path $installDir $ChangedFile
+if ((Test-Path $changed) -and (Get-Hash $changed) -ne (Get-Hash (Join-Path $BuildDir $ChangedFile))) {
     $problems.Add("$ChangedFile is still the one of the older build")
 }
 
@@ -64,7 +65,7 @@ foreach ($file in Get-ChildItem $installDir -File -Recurse) {
     if ((Get-Hash $file.FullName) -ne (Get-Hash $built)) { $problems.Add("$relative differs from the build") }
 }
 Write-Host "Compared $compared installed files with the build"
-foreach ($required in 'mRemoteNG.exe', 'mRemoteNG.dll', 'log4net.dll', 'PuTTYNG.exe') {
+foreach ($required in 'mRemoteNG.exe', 'mRemoteNG.dll', $ChangedFile, 'PuTTYNG.exe') {
     if (!(Test-Path (Join-Path $installDir $required))) { $problems.Add("$required is missing after the upgrade") }
 }
 
