@@ -749,6 +749,21 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
             }
 
             AutoResizeNameColumn();
+            SelectFirstMatchIfNothingIsSelected();
+        }
+
+        // Enter in the search box opens the selected connection, and the filter can have hidden the one selected before.
+        private void SelectFirstMatchIfNothingIsSelected()
+        {
+            if (SelectedObjects.Count > 0)
+                return;
+
+            ConnectionInfo match = FilteredObjects.OfType<ConnectionInfo>()
+                                                  .FirstOrDefault(node => !node.IsContainer && _connectionTreeSearchTextFilter.Filter(node));
+            if (match == null)
+                return;
+            SelectObject(match, true);
+            EnsureModelVisible(match);
         }
 
         /// <summary>

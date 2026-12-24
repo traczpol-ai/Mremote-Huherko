@@ -529,6 +529,8 @@ namespace HuherkoRemote.UI.Controls.ModelList
         protected override Rectangle GetEditorBounds(ModelListItem item, int columnIndex, int height)
         {
             Rectangle bounds = base.GetEditorBounds(item, columnIndex, height);
+            // The text box has less space before its text than a row has.
+            bounds.X += 2;
             bounds.Width = Math.Max(50, ClientSize.Width - bounds.X);
             return bounds;
         }
@@ -606,9 +608,7 @@ namespace HuherkoRemote.UI.Controls.ModelList
 
         private void DrawDropTarget(Graphics graphics)
         {
-            Rectangle text = GetContentBounds(_dropRow, 0, GetCellBounds(_dropRow, 0));
-            text.X += SmallImageList?.ImageSize.Width ?? 0;
-            text.Width = GetTextWidth(((ModelListColumn)Columns[0]).GetText(_rows[_dropRow].Model));
+            Rectangle row = GetContentBounds(_dropRow, 0, GetCellBounds(_dropRow, 0));
             Color color = _dropTarget.FeedbackColor;
             graphics.SmoothingMode = SmoothingMode.AntiAlias;
 
@@ -617,27 +617,28 @@ namespace HuherkoRemote.UI.Controls.ModelList
             {
                 Size corner = new(5, 5);
                 using SolidBrush brush = new(Color.FromArgb(48, color));
-                graphics.FillRoundedRectangle(brush, text, corner);
-                graphics.DrawRoundedRectangle(pen, text, corner);
+                graphics.FillRoundedRectangle(brush, row, corner);
+                graphics.DrawRoundedRectangle(pen, row, corner);
                 return;
             }
 
             // A line with a mark at each end shows the place between two rows.
-            int y = _dropTarget.DropTargetLocation == DropTargetLocation.AboveItem ? text.Top : text.Bottom;
+            int y = _dropTarget.DropTargetLocation == DropTargetLocation.AboveItem ? row.Top : row.Bottom;
             using SolidBrush mark = new(color);
-            graphics.DrawLine(pen, text.Left, y, text.Right, y);
-            graphics.FillPolygon(mark, new Point[] { new(text.Left, y - 6), new(text.Left + 9, y), new(text.Left, y + 6) });
-            graphics.FillPolygon(mark, new Point[] { new(text.Right, y - 6), new(text.Right - 9, y), new(text.Right, y + 6) });
+            graphics.DrawLine(pen, row.Left, y, row.Right, y);
+            graphics.FillPolygon(mark, new Point[] { new(row.Left, y - 6), new(row.Left + 9, y), new(row.Left, y + 6) });
+            graphics.FillPolygon(mark, new Point[] { new(row.Right, y - 6), new(row.Right - 9, y), new(row.Right, y + 6) });
         }
 
         private void DrawDropMessage(Graphics graphics, string message)
         {
             using Font font = new("Tahoma", 10);
-            Size size = TextRenderer.MeasureText(graphics, message, font) + new Size(6, 6);
+            Size size = TextRenderer.MeasureText(graphics, message, font) + new Size(4, 2);
             int x = Math.Max(0, Math.Min(_dropPoint.X + 5, ClientSize.Width - size.Width));
             int y = Math.Max(0, Math.Min(_dropPoint.Y + 5, ClientSize.Height - size.Height));
             Rectangle bounds = new(new Point(x, y), size);
-            graphics.FillRectangle(Brushes.PeachPuff, bounds);
+            graphics.SmoothingMode = SmoothingMode.AntiAlias;
+            graphics.FillRoundedRectangle(Brushes.PeachPuff, bounds, new Size(8, 8));
             TextRenderer.DrawText(graphics, message, font, bounds, Color.Black,
                 TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
         }
@@ -695,8 +696,19 @@ namespace HuherkoRemote.UI.Controls.ModelList
             base.OnDragDrop(e);
             ModelDropEventArgs target = _dropTarget;
             SetDropTarget(null, -1);
-            if (target != null && target.Effect != DragDropEffects.None)
+            if (target == null || target.Effect == DragDropEffects.None)
+                return;
+
+            // An object leaves its old place before it comes to the new one. It stays selected if the rows change only once.
+            SuspendRowUpdates();
+            try
+            {
                 ModelDropped?.Invoke(this, target);
+            }
+            finally
+            {
+                ResumeRowUpdates();
+            }
         }
 
         private void SetDropTarget(ModelDropEventArgs target, int row)

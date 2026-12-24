@@ -29,7 +29,11 @@ namespace HuherkoRemote.UI.Controls.ModelList
         private const int TypingPauseMilliseconds = 1000;
         private const int MinimumEditorWidth = 50;
 
+        private const int ToolTipDuration = 5000;
+
         private readonly ToolTip _toolTip = new();
+        private readonly Timer _toolTipTimer = new();
+        private bool _toolTipIsShown;
         private (int Row, int Column) _toolTipCell = (-1, -1);
 
         private readonly List<Rectangle> _drawnCells = [];
@@ -50,6 +54,7 @@ namespace HuherkoRemote.UI.Controls.ModelList
             OwnerDraw = true;
             // Without it, rows flicker when the mouse moves over them.
             DoubleBuffered = true;
+            _toolTipTimer.Tick += ToolTipTimer_Tick;
         }
 
         #region Appearance and behavior
@@ -573,13 +578,45 @@ namespace HuherkoRemote.UI.Controls.ModelList
             if (CellToolTipShowing == null || cell == _toolTipCell)
                 return;
 
+            // From one cell to the next, the tooltip follows sooner.
+            _toolTipTimer.Interval = _toolTipIsShown ? SystemInformation.DoubleClickTime / 5 : SystemInformation.DoubleClickTime;
+            HideToolTip();
             _toolTipCell = cell;
-            string text = cell.Row < 0 ? null : GetCellToolTip(GetModelObject(cell.Row), (ModelListColumn)Columns[cell.Column]);
-            // Removing it first starts the delay for the next cell from the beginning.
-            _toolTip.SetToolTip(this, null);
+            string text = GetToolTipOfCell();
             if (!string.IsNullOrEmpty(text))
-                _toolTip.SetToolTip(this, text);
+                _toolTipTimer.Start();
             ListViewNative.ActivateOwnToolTip(this, string.IsNullOrEmpty(text));
+        }
+
+        private string GetToolTipOfCell() =>
+            _toolTipCell.Row >= 0 && _toolTipCell.Row < GetItemCount() && _toolTipCell.Column < Columns.Count
+                ? GetCellToolTip(GetModelObject(_toolTipCell.Row), (ModelListColumn)Columns[_toolTipCell.Column])
+                : null;
+
+        private void ToolTipTimer_Tick(object sender, EventArgs e)
+        {
+            _toolTipTimer.Stop();
+            string text = GetToolTipOfCell();
+            Point mouse = PointToClient(MousePosition);
+            // The list can have scrolled, or another window can lie over it.
+            if (string.IsNullOrEmpty(text) || CellAt(mouse) != _toolTipCell || IsCellEditing)
+                return;
+            _toolTip.Show(text, this, mouse.X, mouse.Y + 20, ToolTipDuration);
+            _toolTipIsShown = true;
+        }
+
+        private void HideToolTip()
+        {
+            _toolTipTimer.Stop();
+            if (_toolTipIsShown)
+                _toolTip.Hide(this);
+            _toolTipIsShown = false;
+        }
+
+        protected override void OnMouseDown(MouseEventArgs e)
+        {
+            HideToolTip();
+            base.OnMouseDown(e);
         }
 
         internal string GetCellToolTip(object modelObject, ModelListColumn column)
@@ -744,8 +781,9 @@ namespace HuherkoRemote.UI.Controls.ModelList
         {
             Rectangle content = GetContentBounds(item.Index, columnIndex, GetCellBounds(item.Index, columnIndex));
             int imageWidth = columnIndex == 0 ? GetImageSize(item.Image).Width : 0;
-            return new Rectangle(content.X + imageWidth, content.Y + (content.Height - height) / 2,
-                Math.Max(MinimumEditorWidth, content.Width - imageWidth), height);
+            int margin = columnIndex == 0 ? 0 : 2;
+            return new Rectangle(content.X + imageWidth + margin, content.Y + (content.Height - height) / 2,
+                Math.Max(MinimumEditorWidth, content.Width - imageWidth - margin), height);
         }
 
         private void Editor_Leave(object sender, EventArgs e) => FinishCellEdit();
@@ -851,6 +889,7 @@ namespace HuherkoRemote.UI.Controls.ModelList
             if (disposing)
             {
                 Application.Idle -= RaiseSelectionChanged;
+                _toolTipTimer.Dispose();
                 _toolTip.Dispose();
             }
 

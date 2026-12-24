@@ -394,6 +394,7 @@ namespace HuherkoRemote.UI.Controls.ModelList
                 e.Graphics.FillRectangle(background, e.Bounds);
 
             Rectangle text = Rectangle.Inflate(e.Bounds, -3, 0);
+            text.Offset(0, -2);
             if (e.Header == SortColumn && SortDirection != SortOrder.None)
             {
                 text.Width -= SortArrowWidth;
