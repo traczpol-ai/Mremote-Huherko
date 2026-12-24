@@ -69,7 +69,8 @@ $rows = foreach ($name in $packages.Keys | Sort-Object) {
         elseif ($metadata.licenseUrl) { $metadata.licenseUrl }
         else { 'none' }
     if ($declared.StartsWith('file: ')) {
-        $licenseTexts.AddRange([string[]] @('', "## License of $id $version", '', '```text') + @(Get-Content (Join-Path $packages[$name] $license.InnerText)) + '```')
+        $text = Get-Content (Join-Path $packages[$name] $license.InnerText)
+        '', "## License of $id $version", '', '```text', $text, '```' | ForEach-Object { $_ } | ForEach-Object { $licenseTexts.Add($_) }
     }
     $reviewed = $policy.reviewed[$id]
     $result = if ($policy.known -contains $declared) { $declared }
