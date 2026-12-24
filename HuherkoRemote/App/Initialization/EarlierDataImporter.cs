@@ -43,7 +43,7 @@ namespace HuherkoRemote.App.Initialization
                 owned = Wait(mutex);
                 int copied = Runtime.IsPortableEdition
                     ? ImportPortable(SettingsFileInfo.SettingsPath)
-                    : Import(EarlierPaths.OfThisUser);
+                    : Import(EarlierPaths.OfThisUser());
                 if (copied > 0)
                     messageCollector.AddMessage(MessageClass.InformationMsg,
                         $"Copied {copied} files of mRemoteNG to {SettingsFileInfo.SettingsPath}", true);

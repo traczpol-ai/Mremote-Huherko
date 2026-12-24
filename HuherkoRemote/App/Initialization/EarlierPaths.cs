@@ -22,7 +22,7 @@ namespace HuherkoRemote.App.Initialization
             @"^mremoteng\.(?=(settings\.db|options\.db|profiles\.db|keystore\.json|dpapi\.bin)(-wal|-journal)?$)",
             RegexOptions.IgnoreCase, TimeSpan.FromSeconds(1));
 
-        public static EarlierPaths OfThisUser => new(
+        public static EarlierPaths OfThisUser() => new(
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), DataFolderName),
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), DataFolderName),
             SettingsFileInfo.SettingsPath);

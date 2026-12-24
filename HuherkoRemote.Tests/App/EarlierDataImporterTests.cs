@@ -130,7 +130,7 @@ public class EarlierDataImporterTests
         {
             EarlierDataImporter.Import(_paths);
 
-            Assert.That(File.GetAttributes(Path.Combine(Current, "confCons.xml")) & FileAttributes.ReadOnly, Is.Zero);
+            Assert.That(File.GetAttributes(Path.Combine(Current, "confCons.xml")) & FileAttributes.ReadOnly, Is.EqualTo(FileAttributes.None));
         }
         finally
         {

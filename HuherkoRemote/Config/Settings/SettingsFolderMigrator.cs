@@ -90,7 +90,7 @@ namespace HuherkoRemote.Config.Settings
             string unfinished = target + ".tmp";
             newest.File.CopyTo(unfinished, true);
             File.SetAttributes(unfinished, FileAttributes.Normal);
-            EarlierOptionsConverter.Convert(unfinished, paths ?? EarlierPaths.OfThisUser);
+            EarlierOptionsConverter.Convert(unfinished, paths ?? EarlierPaths.OfThisUser());
             File.Move(unfinished, target);
             return newest.File.FullName;
         }
