@@ -1,5 +1,5 @@
 ﻿using System.Windows.Forms;
-using BrightIdeasSoftware;
+using HuherkoRemote.UI.Controls.ModelList;
 using HuherkoRemote.Connection;
 using HuherkoRemote.Container;
 using HuherkoRemote.Tree;

@@ -478,7 +478,7 @@ jobs:
           # Build output that the installer omits on purpose (relative paths).
           # Everything else has to be in the MSI.
           $allowedMissing = [ordered]@{
-            'symbols other than HuherkoRemote.pdb and ObjectListView.pdb' = '^(?!(HuherkoRemote|ObjectListView)\.pdb$).*\.pdb$'
+            'symbols other than HuherkoRemote.pdb'                    = '^(?!HuherkoRemote\.pdb$).*\.pdb$'
             'native assets of other operating systems'                = '^runtimes\\(?!win)[^\\]+\\'
             'native assets of other Windows architectures'            = '^runtimes\\win[^\\]*-(x86|arm|arm64)\\'
           }

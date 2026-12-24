@@ -57,7 +57,6 @@ also contains the .NET runtime (MIT, .NET Foundation and contributors), whose no
 | Component | License | Copyright |
 |-|-|-|
 | mRemoteNG and mRemote | GPL, see `COPYING.txt` | mRemoteNG Dev Team; 2010-2013 Riley McArdle; 2007-2009 Felix Deimel; contributors in `CREDITS.md` |
-| ObjectListView (folder `ObjectListView`) | GPL-3.0-or-later | 2006-2016 Phillip Piper |
 | PuTTYNG.exe, PuTTY 0.85 changed by the mRemoteNG project | MIT | 1997-2026 Simon Tatham and others |
 | PortableSettingsProvider | MIT | crdx |
 | Command Line Arguments Parser | MIT | 2002 Richard Lopes |

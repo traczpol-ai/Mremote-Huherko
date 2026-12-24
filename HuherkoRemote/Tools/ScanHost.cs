@@ -69,7 +69,6 @@ namespace HuherkoRemote.Tools
             }
         }
 
-        //Adpating to objectlistview instaed of listview
         public string HostIPorName
         {
             get

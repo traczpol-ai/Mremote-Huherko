@@ -7,7 +7,7 @@ ABSOLUTELY NO WARRANTY, not even the implied warranty of MERCHANTABILITY or FITN
 License of this copy
 --------------------
 The program is a combined work of mRemoteNG, which is under the GNU General Public License without a stated version, and
-of components under the GPL 2, the GPL 3 and other licenses. This copy as a whole is distributed under the terms of the
+of components under the GPL 2 and other licenses. This copy as a whole is distributed under the terms of the
 GNU General Public License, version 3 (GPL-3.0.txt). Section 9 of version 2 (COPYING.txt) lets the recipient choose any
 version when a program does not specify one. The reasons, and what is still open about them, are in LICENSE_COMPLIANCE.md
 in the source code. Every part also stays under its own license:
@@ -19,7 +19,7 @@ in the source code. Every part also stays under its own license:
 
 Source code of this copy
 ------------------------
-Huherko Remote, with ObjectListView in the folder of the same name:
+Huherko Remote:
   https://github.com/traczpol-ai/Mremote-Huherko/tree/{commit}
 
 VncSharpCore 2.0.0 (GPL):

@@ -45,7 +45,6 @@ dotnet test HuherkoRemote.Tests/HuherkoRemote.Tests.csproj
 - **HuherkoRemote**: Main application project
 - **HuherkoRemote.Tests**: Unit and integration tests
 - **HuherkoRemote.Specs**: Specification tests
-- **ObjectListView.NetCore**: Custom list view control
 - **ExternalConnectors**: External protocol connector implementations
 - **HuherkoRemote.Documentation**: reStructuredText documentation
 

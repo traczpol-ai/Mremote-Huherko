@@ -11,6 +11,7 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - on the first start, Huherko Remote copies the connections, passwords and options of mRemoteNG, also in the portable version. The files of mRemoteNG are not changed, and nothing is copied if Huherko Remote has data already
 - settings of an administrator are read from `SOFTWARE\HuherkoRemote` first; those under `SOFTWARE\mRemoteNG` go on applying where the new key has none
 - the MSI installer installs Huherko Remote beside mRemoteNG in a folder of its own. Neither installer replaces the other program
+- the connection tree and the lists in Options and External Tools are controls of this project now, instead of ObjectListView, whose GPL 3 does not fit version 2. They look and work as before
 - plugins have new file names and need `HuherkoRemote.PluginContracts.dll`; plugins made for mRemoteNG have to be built anew
 - SQL Server, syslog and Passwordstate servers see the new name of the program
 - Help > Website and Report an Issue lead to the project page of Huherko Remote; the entries that lead to the mRemoteNG project say so

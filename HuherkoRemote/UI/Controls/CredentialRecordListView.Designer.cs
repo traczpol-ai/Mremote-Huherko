@@ -28,81 +28,81 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.objectListView1 = new HuherkoRemote.UI.Controls.HuherkoListView();
-            this.olvColumnTitle = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
-            this.olvColumnUsername = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
-            this.olvColumnDomain = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
-            this.olvColumnCredentialId = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
-            this.olvColumnRepositoryTitle = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
-            this.olvColumnRepositorySource = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
+            this.listView = new HuherkoRemote.UI.Controls.HuherkoListView();
+            this.columnTitle = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
+            this.columnUsername = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
+            this.columnDomain = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
+            this.columnCredentialId = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
+            this.columnRepositoryTitle = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
+            this.columnRepositorySource = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
             this.SuspendLayout();
             // 
-            // objectListView1
+            // listView
             // 
-            this.objectListView1.AllColumns.Add(this.olvColumnTitle);
-            this.objectListView1.AllColumns.Add(this.olvColumnUsername);
-            this.objectListView1.AllColumns.Add(this.olvColumnDomain);
-            this.objectListView1.AllColumns.Add(this.olvColumnCredentialId);
-            this.objectListView1.AllColumns.Add(this.olvColumnRepositoryTitle);
-            this.objectListView1.AllColumns.Add(this.olvColumnRepositorySource);
-            this.objectListView1.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
-            this.olvColumnTitle,
-            this.olvColumnUsername,
-            this.olvColumnDomain,
-            this.olvColumnRepositoryTitle});
-            this.objectListView1.CopySelectionOnControlC = false;
-            this.objectListView1.Cursor = System.Windows.Forms.Cursors.Default;
-            this.objectListView1.DecorateLines = true;
-            this.objectListView1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.objectListView1.FullRowSelect = true;
-            this.objectListView1.HideSelection = false;
-            this.objectListView1.Location = new System.Drawing.Point(0, 0);
-            this.objectListView1.Name = "objectListView1";
-            this.objectListView1.SelectAllOnControlA = false;
-            this.objectListView1.ShowGroups = false;
-            this.objectListView1.Size = new System.Drawing.Size(367, 204);
-            this.objectListView1.TabIndex = 2;
-            this.objectListView1.UseCompatibleStateImageBehavior = false;
-            this.objectListView1.UseNotifyPropertyChanged = true;
-            this.objectListView1.View = System.Windows.Forms.View.Details;
+            this.listView.AllColumns.Add(this.columnTitle);
+            this.listView.AllColumns.Add(this.columnUsername);
+            this.listView.AllColumns.Add(this.columnDomain);
+            this.listView.AllColumns.Add(this.columnCredentialId);
+            this.listView.AllColumns.Add(this.columnRepositoryTitle);
+            this.listView.AllColumns.Add(this.columnRepositorySource);
+            this.listView.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.columnTitle,
+            this.columnUsername,
+            this.columnDomain,
+            this.columnRepositoryTitle});
+            this.listView.CopySelectionOnControlC = false;
+            this.listView.Cursor = System.Windows.Forms.Cursors.Default;
+            this.listView.DecorateLines = true;
+            this.listView.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.listView.FullRowSelect = true;
+            this.listView.HideSelection = false;
+            this.listView.Location = new System.Drawing.Point(0, 0);
+            this.listView.Name = "listView";
+            this.listView.SelectAllOnControlA = false;
+            this.listView.ShowGroups = false;
+            this.listView.Size = new System.Drawing.Size(367, 204);
+            this.listView.TabIndex = 2;
+            this.listView.UseCompatibleStateImageBehavior = false;
+            this.listView.UseNotifyPropertyChanged = true;
+            this.listView.View = System.Windows.Forms.View.Details;
             // 
-            // olvColumnTitle
+            // columnTitle
             // 
-            this.olvColumnTitle.AspectName = "";
-            this.olvColumnTitle.Groupable = false;
-            this.olvColumnTitle.Text = "Title";
+            this.columnTitle.AspectName = "";
+            this.columnTitle.Groupable = false;
+            this.columnTitle.Text = "Title";
             // 
-            // olvColumnUsername
+            // columnUsername
             // 
-            this.olvColumnUsername.AspectName = "";
-            this.olvColumnUsername.Text = "Username";
+            this.columnUsername.AspectName = "";
+            this.columnUsername.Text = "Username";
             // 
-            // olvColumnDomain
+            // columnDomain
             // 
-            this.olvColumnDomain.AspectName = "";
-            this.olvColumnDomain.Text = "Domain";
+            this.columnDomain.AspectName = "";
+            this.columnDomain.Text = "Domain";
             // 
-            // olvColumnCredentialId
+            // columnCredentialId
             // 
-            this.olvColumnCredentialId.AspectName = "";
-            this.olvColumnCredentialId.IsEditable = false;
-            this.olvColumnCredentialId.IsVisible = false;
-            this.olvColumnCredentialId.Text = "Credential ID";
+            this.columnCredentialId.AspectName = "";
+            this.columnCredentialId.IsEditable = false;
+            this.columnCredentialId.IsVisible = false;
+            this.columnCredentialId.Text = "Credential ID";
             // 
-            // olvColumnRepositoryTitle
+            // columnRepositoryTitle
             // 
-            this.olvColumnRepositoryTitle.Text = "Repository Title";
+            this.columnRepositoryTitle.Text = "Repository Title";
             // 
-            // olvColumnRepositorySource
+            // columnRepositorySource
             // 
-            this.olvColumnRepositorySource.IsVisible = false;
-            this.olvColumnRepositorySource.Text = "Source";
+            this.columnRepositorySource.IsVisible = false;
+            this.columnRepositorySource.Text = "Source";
             // 
             // CredentialRecordListView
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.Controls.Add(this.objectListView1);
+            this.Controls.Add(this.listView);
             this.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Name = "CredentialRecordListView";
             this.Size = new System.Drawing.Size(367, 204);
@@ -112,12 +112,12 @@
 
         #endregion
 
-        private HuherkoListView objectListView1;
-        private HuherkoRemote.UI.Controls.ModelList.ModelListColumn olvColumnCredentialId;
-        private HuherkoRemote.UI.Controls.ModelList.ModelListColumn olvColumnTitle;
-        private HuherkoRemote.UI.Controls.ModelList.ModelListColumn olvColumnUsername;
-        private HuherkoRemote.UI.Controls.ModelList.ModelListColumn olvColumnDomain;
-        private HuherkoRemote.UI.Controls.ModelList.ModelListColumn olvColumnRepositorySource;
-        private HuherkoRemote.UI.Controls.ModelList.ModelListColumn olvColumnRepositoryTitle;
+        private HuherkoListView listView;
+        private HuherkoRemote.UI.Controls.ModelList.ModelListColumn columnCredentialId;
+        private HuherkoRemote.UI.Controls.ModelList.ModelListColumn columnTitle;
+        private HuherkoRemote.UI.Controls.ModelList.ModelListColumn columnUsername;
+        private HuherkoRemote.UI.Controls.ModelList.ModelListColumn columnDomain;
+        private HuherkoRemote.UI.Controls.ModelList.ModelListColumn columnRepositorySource;
+        private HuherkoRemote.UI.Controls.ModelList.ModelListColumn columnRepositoryTitle;
     }
 }

@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Huherko Remote contributors
+// SPDX-License-Identifier: GPL-2.0-or-later
+
 using System.Runtime.Versioning;
 using System.Windows.Forms;
 

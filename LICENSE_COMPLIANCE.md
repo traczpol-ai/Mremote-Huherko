@@ -34,10 +34,10 @@ notices and `CREDITS.md` are those of mRemoteNG.
 
 ## The terms of the binaries
 
-The MSI and ZIP files contain a combined work: the application, ObjectListView (GPL 3 or later) and components under the Apache
-License 2.0. That combination is only possible under version 3 of the GPL. So this project distributes the binaries as a whole **on
-the terms of the GPL 3**, based on the first reading above. Each copy says so in `Licenses\README.txt` and contains both texts,
-`COPYING.txt` (GPL 2) and `GPL-3.0.txt`. The source code keeps its licenses.
+The MSI and ZIP files contain a combined work: the application and components under the Apache License 2.0. That combination is
+only possible under version 3 of the GPL. So this project distributes the binaries as a whole **on the terms of the GPL 3**, based
+on the first reading above. Each copy says so in `Licenses\README.txt` and contains both texts, `COPYING.txt` (GPL 2) and
+`GPL-3.0.txt`. The source code keeps its licenses.
 
 This is a choice of this project, not a confirmed fact. If the second reading is right, nobody but the authors of mRemote and
 mRemoteNG could allow the combination. The answer of the mRemoteNG project or a lawyer is still open (R1).
@@ -72,17 +72,17 @@ version and claims nothing about the code of others.
 | Apache-2.0 | AWSSDK, log4net, SQLitePCLRaw |
 | GPL-2.0-only as declared | VncSharpCore |
 | GPL-2.0-only with the Universal FOSS Exception | MySql.Data |
-| GPL-3.0-or-later | ObjectListView |
 | Microsoft Reciprocal License | WiX Toolset, only in the installer |
 
-CREDITS.md also names CefSharp, which the application no longer contains. The entry was left as it is.
+CREDITS.md also names CefSharp and ObjectListView, which the application no longer contains. The entries were left as they are.
 
 ## Open questions
 
 They were in mRemoteNG before the name change and could not be settled from the repository.
 
 ### R1. GPL 3 and GPL 2 in one program (critical)
-ObjectListView is under GPL 3 or later and is compiled into the application. The Free Software Foundation
+ObjectListView, which was under GPL 3 or later, is no longer part of the application: its lists and the connection tree are controls
+of this project based on Windows Forms. The binaries are still distributed under GPL 3 because of R2. The Free Software Foundation
 [treats GPL 2 alone as incompatible with GPL 3](https://www.gnu.org/l/license-list.html). The combination can only work under
 GPL 3, which needs:
 
@@ -150,6 +150,8 @@ files of WiX. It now uses the standard ones unchanged.
 
 - FilteredPropertyGrid (Code Project, no license) and ADTree (license not documented) were written anew, from what their callers, tests
   and the documentation of .NET require and without taking over code. A few lines of both showed up in search results during the work.
+- ObjectListView (GPL 3 or later) was replaced by controls written for this project, from what their callers, tests, screenshots and the
+  documentation of Windows Forms require. Its source code was read to find out how it behaves, but no code was taken over.
 - The dialog with commands and check boxes was written anew. The old one resembled the PSTaskDialog library from Code Project and had
   no notice.
 - The IP address box from Code Project was only used by a test and was removed, as was an unused helper for screen scaling.

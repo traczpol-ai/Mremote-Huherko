@@ -116,7 +116,6 @@ msbuild HuherkoRemote.Installer\Installer\Installer.wixproj /restore /p:Configur
 | `HuherkoRemote` | The application |
 | `HuherkoRemote.PluginContracts`, `HuherkoRemote.Plugins.*` | The interface for plugins and the plugins that come with the program |
 | `ExternalConnectors` | Access to password vaults |
-| `ObjectListView` | List and tree control of Phillip Piper, changed |
 | `HuherkoRemote.Tests`, `HuherkoRemote.Specs`, `HuherkoRemote.Plugins.*.Tests` | Tests |
 | `HuherkoRemote.Installer` | MSI package and the build of WiX |
 | `HuherkoRemote.Documentation` | Documentation for users |

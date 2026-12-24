@@ -21,7 +21,7 @@ namespace HuherkoRemote.UI.Controls
                 _credentialRepositoryList.RepositoriesUpdated -= OnRepositoriesUpdated;
                 _credentialRepositoryList = value;
                 SetListObjects(CredentialRepositoryList.CredentialProviders);
-                objectListView1.AutoResizeColumns();
+                listView.AutoResizeColumns();
                 _credentialRepositoryList.RepositoriesUpdated += OnRepositoriesUpdated;
             }
         }
@@ -33,25 +33,25 @@ namespace HuherkoRemote.UI.Controls
         public CredentialRepositoryListView()
         {
             InitializeComponent();
-            SetupObjectListView();
+            SetupListView();
         }
 
         public void RefreshObjects()
         {
             List<ICredentialRepository> repos = CredentialRepositoryList.CredentialProviders.ToList();
-            objectListView1.RefreshObjects(repos);
+            listView.RefreshObjects(repos);
         }
 
-        private void SetupObjectListView()
+        private void SetupListView()
         {
-            olvColumnTitle.AspectGetter = rowObject => ((ICredentialRepository)rowObject).Config.Title;
-            olvColumnProvider.AspectGetter = rowObject => ((ICredentialRepository)rowObject).Config.TypeName;
-            olvColumnSource.AspectGetter = rowObject => ((ICredentialRepository)rowObject).Config.Source;
-            olvColumnId.AspectGetter = rowObject => ((ICredentialRepository)rowObject).Config.Id;
-            olvColumnIsLoaded.AspectGetter = rowObject => ((ICredentialRepository)rowObject).IsLoaded;
+            columnTitle.AspectGetter = rowObject => ((ICredentialRepository)rowObject).Config.Title;
+            columnProvider.AspectGetter = rowObject => ((ICredentialRepository)rowObject).Config.TypeName;
+            columnSource.AspectGetter = rowObject => ((ICredentialRepository)rowObject).Config.Source;
+            columnId.AspectGetter = rowObject => ((ICredentialRepository)rowObject).Config.Id;
+            columnIsLoaded.AspectGetter = rowObject => ((ICredentialRepository)rowObject).IsLoaded;
             SetListObjects(CredentialRepositoryList.CredentialProviders);
-            objectListView1.SelectionChanged += (sender, args) => RaiseSelectionChangedEvent();
-            objectListView1.MouseDoubleClick += ObjectListView1OnMouseDoubleClick;
+            listView.SelectionChanged += (sender, args) => RaiseSelectionChangedEvent();
+            listView.MouseDoubleClick += ListView_MouseDoubleClick;
         }
 
         private void OnRepositoriesUpdated(object sender, CollectionUpdatedEventArgs<ICredentialRepository> args)
@@ -62,19 +62,19 @@ namespace HuherkoRemote.UI.Controls
         private void SetListObjects(IEnumerable<ICredentialRepository> repositories)
         {
             IEnumerable<ICredentialRepository> filteredRepositories = RepositoryFilter == null ? repositories : repositories.Where(RepositoryFilter);
-            objectListView1.SetObjects(filteredRepositories);
+            listView.SetObjects(filteredRepositories);
         }
 
-        private void ObjectListView1OnMouseDoubleClick(object sender, MouseEventArgs mouseEventArgs)
+        private void ListView_MouseDoubleClick(object sender, MouseEventArgs mouseEventArgs)
         {
             if (mouseEventArgs.Clicks < 2) return;
-            if (objectListView1.GetModelObjectAt(mouseEventArgs.X, mouseEventArgs.Y) is not ICredentialRepository clickedNode) return;
+            if (listView.GetModelObjectAt(mouseEventArgs.X, mouseEventArgs.Y) is not ICredentialRepository clickedNode) return;
             DoubleClickHandler?.Invoke(clickedNode);
         }
 
         private ICredentialRepository GetSelectedRepository()
         {
-            return objectListView1.SelectedObject as ICredentialRepository;
+            return listView.SelectedObject as ICredentialRepository;
         }
 
         public event EventHandler SelectionChanged;
