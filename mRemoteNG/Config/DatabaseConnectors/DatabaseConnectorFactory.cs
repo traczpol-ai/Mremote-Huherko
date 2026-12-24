@@ -17,17 +17,19 @@ namespace mRemoteNG.Config.DatabaseConnectors
             string sqlPassword = OptionPasswords.Unprotect(Properties.OptionsDBsPage.Default.SQLPass);
             bool trustServerCertificate = Properties.OptionsDBsPage.Default.SQLTrustServerCertificate;
 
-            return DatabaseConnector(sqlType, sqlHost, sqlCatalog, sqlUsername, sqlPassword, trustServerCertificate);
+            bool readOnly = Properties.OptionsDBsPage.Default.SQLReadOnly;
+
+            return DatabaseConnector(sqlType, sqlHost, sqlCatalog, sqlUsername, sqlPassword, trustServerCertificate, readOnly);
         }
 
-        public static IDatabaseConnector DatabaseConnector(string type, string server, string database, string username, string password, bool trustServerCertificate)
+        public static IDatabaseConnector DatabaseConnector(string type, string server, string database, string username, string password, bool trustServerCertificate, bool readOnly = false)
         {
             return type switch
             {
                 "mysql" => new MySqlDatabaseConnector(server, database, username, password),
                 "odbc" => throw new NotSupportedException("ODBC database connections are not supported for schema initialization. Please use a supported database backend."),
-                "mssql" => new MSSqlDatabaseConnector(server, database, username, password, trustServerCertificate),
-                _ => new MSSqlDatabaseConnector(server, database, username, password, trustServerCertificate)
+                "mssql" => new MSSqlDatabaseConnector(server, database, username, password, trustServerCertificate, readOnly),
+                _ => new MSSqlDatabaseConnector(server, database, username, password, trustServerCertificate, readOnly)
             };
         }
     }

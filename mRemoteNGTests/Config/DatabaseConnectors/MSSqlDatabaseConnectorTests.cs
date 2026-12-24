@@ -51,6 +51,48 @@ public class MSSqlDatabaseConnectorTests
         });
     }
 
+    [TestCase("sql01", "sql01,1433")]
+    [TestCase(" sql01 ", "sql01,1433")]
+    [TestCase("sql01:1500", "sql01,1500")]
+    [TestCase("sql01,1500", "sql01,1500")]
+    [TestCase(@"sql01\PROD", @"sql01\PROD")]
+    [TestCase(@"sql01\PROD:1500", @"sql01\PROD,1500")]
+    [TestCase("tcp:sql01,1500", "tcp:sql01,1500")]
+    [TestCase("fe80::1", "fe80::1")]
+    public void SqlServerLoginUsesTheServerAsTyped(string server, string dataSource)
+    {
+        SqlConnectionStringBuilder connectionString = ConnectionStringOf(
+            new MSSqlDatabaseConnector(server, "mRemoteNG", "mrng_login", Password));
+
+        Assert.That(connectionString.DataSource, Is.EqualTo(dataSource));
+    }
+
+    [TestCase("sql01", "sql01")]
+    [TestCase("sql01:1500", "sql01,1500")]
+    [TestCase("sql01,1500", "sql01,1500")]
+    [TestCase(@"sql01\PROD", @"sql01\PROD")]
+    [TestCase(@"(localdb)\MSSQLLocalDB", @"(localdb)\MSSQLLocalDB")]
+    public void WindowsAuthenticationUsesTheServerAsTyped(string server, string dataSource)
+    {
+        SqlConnectionStringBuilder connectionString = ConnectionStringOf(
+            new MSSqlDatabaseConnector(server, "mRemoteNG", "", ""));
+
+        Assert.That(connectionString.DataSource, Is.EqualTo(dataSource));
+    }
+
+    // The tree is written over the same connection, which a read-only replica refuses.
+    [TestCase("mrng_login", true, ApplicationIntent.ReadOnly)]
+    [TestCase("mrng_login", false, ApplicationIntent.ReadWrite)]
+    [TestCase("", true, ApplicationIntent.ReadOnly)]
+    [TestCase("", false, ApplicationIntent.ReadWrite)]
+    public void OnlyTheReadOnlyOptionAsksForAReadOnlyConnection(string username, bool readOnly, ApplicationIntent intent)
+    {
+        SqlConnectionStringBuilder connectionString = ConnectionStringOf(DatabaseConnectorFactory.DatabaseConnector(
+            "mssql", "sql01", "mRemoteNG", username, Password, false, readOnly));
+
+        Assert.That(connectionString.ApplicationIntent, Is.EqualTo(intent));
+    }
+
     [Test]
     public void SqlServerLoginSignsInWithTheUserNameAndPassword()
     {
