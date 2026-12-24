@@ -30,7 +30,6 @@ also contains the .NET runtime (MIT, .NET Foundation and contributors), whose no
 | log4net | Apache-2.0 | Copyright © 2004 - 2026 The Apache Software Foundation | https://logging.apache.org/log4net/ |
 | Microsoft.Bcl.AsyncInterfaces | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | Microsoft.Bcl.Cryptography | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Data.Sqlite.Core | MIT | © Microsoft Corporation. All rights reserved. | https://docs.microsoft.com/dotnet/standard/data/sqlite/ |
 | Microsoft.IdentityModel.Abstractions | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet |
 | Microsoft.IdentityModel.JsonWebTokens | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet |
 | Microsoft.IdentityModel.Logging | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet |
@@ -39,10 +38,6 @@ also contains the .NET runtime (MIT, .NET Foundation and contributors), whose no
 | MySql.Data | GPL-2.0-only WITH Universal-FOSS-exception-1.0 | Copyright © 2004, 2026, Oracle and/or its affiliates. | https://dev.mysql.com/downloads/ |
 | Newtonsoft.Json | MIT | Copyright © James Newton-King 2008 | https://www.newtonsoft.com/json |
 | SQLite | Public domain | Copyright 2014-2026 SourceGear, LLC | https://sqlite.org/ |
-| SQLitePCLRaw.config.e_sqlite3 | Apache-2.0 | Copyright 2014-2026 SourceGear, LLC | - |
-| SQLitePCLRaw.core | Apache-2.0 | Copyright 2014-2025 SourceGear, LLC | - |
-| SQLitePCLRaw.lib.e_sqlite3 | Public domain | Copyright 2014-2026 SourceGear, LLC | https://sqlite.org/ |
-| SQLitePCLRaw.provider.e_sqlite3 | Apache-2.0 | Copyright 2014-2025 SourceGear, LLC | - |
 | SSH.NET | MIT | Copyright © Renci 2010-2026 | - |
 | System.Data.Odbc | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | System.IdentityModel.Tokens.Jwt | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet |

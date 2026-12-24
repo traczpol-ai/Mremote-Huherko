@@ -10,7 +10,7 @@ using HuherkoRemote.App.Info;
 using HuherkoRemote.Config.Settings;
 using HuherkoRemote.Config.UserProfiles;
 using HuherkoRemote.Messages;
-using Microsoft.Data.Sqlite;
+using HuherkoRemote.Config.Sqlite;
 
 namespace HuherkoRemote.App.Initialization
 {
@@ -241,8 +241,7 @@ namespace HuherkoRemote.App.Initialization
 
         private static void UpdateProfileDatabase(string file, Func<string, string?> findCopy)
         {
-            SqliteConnectionStringBuilder builder = new() { DataSource = file, Mode = SqliteOpenMode.ReadWrite, Pooling = false };
-            using SqliteConnection connection = new(builder.ToString());
+            using SqliteConnection connection = new(file, SqliteOpenMode.ReadWrite);
             connection.Open();
 
             List<(string Id, string Path)> profiles = [];

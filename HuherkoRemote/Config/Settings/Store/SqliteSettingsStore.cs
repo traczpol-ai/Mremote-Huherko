@@ -4,7 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Runtime.Versioning;
 using System.Threading.Tasks;
-using Microsoft.Data.Sqlite;
+using HuherkoRemote.Config.Sqlite;
 
 namespace HuherkoRemote.Config.Settings.Store
 {
@@ -16,7 +16,7 @@ namespace HuherkoRemote.Config.Settings.Store
     public sealed class SqliteSettingsStore : ISettingsStore
     {
         private readonly string _dbPath;
-        private readonly string _connectionString;
+        private readonly string? _dekHex;
         private SqliteConnection? _connection;
         private bool _disposed;
 
@@ -36,19 +36,7 @@ namespace HuherkoRemote.Config.Settings.Store
         {
             _dbPath = dbPath ?? throw new ArgumentNullException(nameof(dbPath));
 
-            SqliteConnectionStringBuilder builder = new()
-            {
-                DataSource = _dbPath,
-                Mode = SqliteOpenMode.ReadWriteCreate,
-                Cache = SqliteCacheMode.Shared
-            };
-
-            if (!string.IsNullOrEmpty(dekHex))
-            {
-                builder.Password = dekHex;
-            }
-
-            _connectionString = builder.ToString();
+            _dekHex = dekHex;
         }
 
         /// <summary>
@@ -59,7 +47,7 @@ namespace HuherkoRemote.Config.Settings.Store
         {
             EnsureNotDisposed();
 
-            _connection = new SqliteConnection(_connectionString);
+            _connection = new SqliteConnection(_dbPath, sharedCache: true, password: _dekHex);
             _connection.Open();
 
             // Enable WAL mode for better concurrent performance
@@ -643,16 +631,7 @@ namespace HuherkoRemote.Config.Settings.Store
             if (_disposed) return;
             _disposed = true;
 
-            if (_connection is { State: System.Data.ConnectionState.Open })
-            {
-                _connection.Close();
-            }
-
             _connection?.Dispose();
-
-            // Clear the connection pool so SQLite releases the file lock,
-            // allowing callers to delete or move the database file.
-            SqliteConnection.ClearAllPools();
         }
 
         #region Schema

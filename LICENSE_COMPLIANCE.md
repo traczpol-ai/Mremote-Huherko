@@ -69,7 +69,7 @@ version and claims nothing about the code of others.
 | License | Components |
 |-|-|
 | MIT, BSD-3-Clause, public domain | Most packages, PuTTY |
-| Apache-2.0 | AWSSDK, log4net, SQLitePCLRaw |
+| Apache-2.0 | AWSSDK, log4net |
 | GPL-2.0-only as declared | VncSharpCore |
 | GPL-2.0-only with the Universal FOSS Exception | MySql.Data |
 | GPL-3.0-or-later | ObjectListView |
@@ -124,8 +124,14 @@ Nobody built the file again to compare it.
 GPL 2 asks for them in the changed files. mRemoteNG never had them, and Git shows the author and date of every change. GPL 3 only asks
 for a notice in the work, which `README.md` and `Licenses\README.txt` have.
 
+### SQLite (settled in 1.78.3)
+Microsoft.Data.Sqlite (MIT) needs SQLitePCLRaw (Apache 2.0). Both were replaced by code of this project in
+`HuherkoRemote/Config/Sqlite`, which calls the C interface of SQLite directly. The native library `e_sqlite3.dll` comes from the package
+`SQLite` on nuget.org, which was part of the application before, has no dependencies and declares SQLite as public domain. SourceGear
+builds it from the source code of SQLite; it is not the file that sqlite.org offers, so the checksums there do not apply to it.
+
 ### R7. Settled: NOTICE files of Apache packages
-The packages of log4net, the AWS SDK and SQLitePCLRaw contain neither their license nor their NOTICE. Both now come from their source
+The packages of log4net and the AWS SDK contain neither their license nor their NOTICE. Both now come from their source
 repositories (`licenses/package-texts`).
 
 ### R8. WiX Toolset 7 (settled)
