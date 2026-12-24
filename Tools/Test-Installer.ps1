@@ -4,14 +4,14 @@ Installs, upgrades, starts and uninstalls the MSI on this computer.
 
 .DESCRIPTION
 For a disposable test machine only, such as a CI runner: it changes the installed programs.
-OldMsi and NewMsi are two builds of the same version. In OldMsi, ChangedFile has other content
-under the same file version, and ObsoleteFile is a file that NewMsi does not have.
+OldMsi and NewMsi are two builds of the same version. In OldMsi, the ChangedFiles have other content
+under the same or a higher file version, and ObsoleteFile is a file that NewMsi does not have.
 #>
 param(
     [Parameter(Mandatory)] [string] $OldMsi,
     [Parameter(Mandatory)] [string] $NewMsi,
     [Parameter(Mandatory)] [string] $BuildDir,
-    [Parameter(Mandatory)] [string] $ChangedFile,
+    [Parameter(Mandatory)] [string[]] $ChangedFiles,
     [Parameter(Mandatory)] [string] $ObsoleteFile
 )
 
@@ -52,21 +52,16 @@ $products = @(Get-InstalledProduct)
 if ($products.Count -ne 1) { $problems.Add("$($products.Count) products are registered after the upgrade instead of 1") }
 if (Test-Path (Join-Path $installDir $ObsoleteFile)) { $problems.Add("$ObsoleteFile of the older build is still installed") }
 if (!(Test-Path $userFile)) { $problems.Add('The upgrade deleted a file from the Plugins folder of the user') }
-$changed = Join-Path $installDir $ChangedFile
-if ((Test-Path $changed) -and (Get-Hash $changed) -ne (Get-Hash (Join-Path $BuildDir $ChangedFile))) {
-    $problems.Add("$ChangedFile is still the one of the older build")
-}
-
 $compared = 0
 foreach ($file in Get-ChildItem $installDir -File -Recurse) {
     $relative = [System.IO.Path]::GetRelativePath($installDir, $file.FullName)
     $built = Join-Path $BuildDir $relative
-    if ($relative -eq $ChangedFile -or !(Test-Path $built)) { continue }
+    if (!(Test-Path $built)) { continue }
     $compared++
     if ((Get-Hash $file.FullName) -ne (Get-Hash $built)) { $problems.Add("$relative differs from the build") }
 }
 Write-Host "Compared $compared installed files with the build"
-foreach ($required in 'mRemoteNG.exe', 'mRemoteNG.dll', $ChangedFile, 'PuTTYNG.exe') {
+foreach ($required in @('mRemoteNG.exe', 'mRemoteNG.dll', 'PuTTYNG.exe') + $ChangedFiles) {
     if (!(Test-Path (Join-Path $installDir $required))) { $problems.Add("$required is missing after the upgrade") }
 }
 

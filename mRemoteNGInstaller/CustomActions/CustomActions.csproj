@@ -42,6 +42,15 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!--
+      Only Content items get into CustomActions.CA.dll. Without this file the custom actions run on
+      .NET Framework 2.0 where .NET Framework 3.5 is installed, cannot be loaded, and end the installation.
+    -->
+    <None Remove="CustomAction.config" />
+    <Content Include="CustomAction.config" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Reference Include="System.Management" />
   </ItemGroup>
 
