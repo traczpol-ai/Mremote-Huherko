@@ -1,27 +1,43 @@
 <#
 .SYNOPSIS
-Upgrades mRemoteNG to Huherko Remote on this computer, starts both and uninstalls.
+Installs Huherko Remote beside mRemoteNG on this computer, upgrades it, starts both programs and uninstalls them.
 
 .DESCRIPTION
-For a disposable test machine only, such as a CI runner: it changes the installed programs.
-OldMsi is the last build under the name mRemoteNG, NewMsi the build to test. In OldMsi, the
-ChangedFiles have other content under the same or a higher file version, and ObsoleteFile is a file
-that NewMsi does not have. ConnectionsFile is a connections file without a password.
+For a disposable test machine only, such as a CI runner: it changes the installed programs and the data of the user.
+OriginalMsi is a build of mRemoteNG. NewMsi is the build to test, EarlierMsi the same with a lower version, in which the
+ChangedFiles have other content and ObsoleteFile is a file that NewMsi does not have. ConnectionsFile is a connections
+file with encrypted passwords and without a master password; TestProject has the test that decrypts the copy.
 #>
 param(
-    [Parameter(Mandatory)] [string] $OldMsi,
+    [Parameter(Mandatory)] [string] $OriginalMsi,
+    [Parameter(Mandatory)] [string] $EarlierMsi,
     [Parameter(Mandatory)] [string] $NewMsi,
     [Parameter(Mandatory)] [string] $BuildDir,
     [Parameter(Mandatory)] [string[]] $ChangedFiles,
     [Parameter(Mandatory)] [string] $ObsoleteFile,
-    [Parameter(Mandatory)] [string] $ConnectionsFile
+    [Parameter(Mandatory)] [string] $ConnectionsFile,
+    [Parameter(Mandatory)] [string] $TestProject
 )
 
 $ErrorActionPreference = 'Stop'
-$installDir = Join-Path $env:ProgramFiles 'mRemoteNG'
-$newInstallDir = Join-Path $env:ProgramFiles 'Huherko Remote'
-$plugins = 'mRp.ARD', 'mRp.AWS', 'mRp.MultiAddress', 'mRp.PortScan', 'mRp.SshTransfer'
+$plugins = 'ARD', 'AWS', 'MultiAddress', 'PortScan', 'SshTransfer'
 $problems = [System.Collections.Generic.List[string]]::new()
+
+# What each program has on this computer. Neither may touch anything of the other one.
+$original = @{
+    Name = 'mRemoteNG'; Title = 'mRemoteNG Connection Manager'; Exe = 'mRemoteNG.exe'
+    Dir  = Join-Path $env:ProgramFiles 'mRemoteNG'
+    Data = Join-Path $env:APPDATA 'mRemoteNG Connection Manager'
+    Log  = Join-Path $env:LOCALAPPDATA 'mRemoteNG Connection Manager\mRemoteNG Connection Manager.log'
+    Key  = 'HKLM:\SOFTWARE\mRemoteNG'
+}
+$huherko = @{
+    Name = 'Huherko Remote'; Title = 'Huherko Remote'; Exe = 'HuherkoRemote.exe'
+    Dir  = Join-Path $env:ProgramFiles 'Huherko Remote'
+    Data = Join-Path $env:APPDATA 'Huherko Remote'
+    Log  = Join-Path $env:LOCALAPPDATA 'Huherko Remote\Huherko Remote.log'
+    Key  = 'HKLM:\SOFTWARE\HuherkoRemote'
+}
 
 function Invoke-Msi([string] $Action, [string] $Target) {
     $log = Join-Path ([System.IO.Path]::GetTempPath()) "msi-$([guid]::NewGuid()).log"
@@ -30,7 +46,6 @@ function Invoke-Msi([string] $Action, [string] $Target) {
     $process.Handle | Out-Null # Without it the exit code gets lost.
     if (!$process.WaitForExit(300000)) {
         Get-Content $log -Tail 60 | Write-Host
-        Get-Process | Where-Object { $_.Path -like '*mRemoteNG*' -or $_.Name -eq 'msiexec' } | Out-String | Write-Host
         throw "msiexec $Action has not finished after 5 minutes"
     }
     if ($process.ExitCode -notin 0, 3010) {
@@ -40,35 +55,72 @@ function Invoke-Msi([string] $Action, [string] $Target) {
     }
 }
 
-function Get-InstalledProduct {
+function Get-InstalledProduct([hashtable] $Program) {
     Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*' |
-        Where-Object { $_.PSObject.Properties['DisplayName'] -and ($_.DisplayName -like 'mRemoteNG*' -or $_.DisplayName -like 'Huherko Remote*') }
+        Where-Object { $_.PSObject.Properties['DisplayName'] -and $_.DisplayName -like "$($Program.Name)*" }
+}
+
+# Compares the registered products with the expected ones: a version, or $null for a program that is not installed.
+function Test-Registered([string] $Step, [bool] $OriginalInstalled, [string] $HuherkoVersion) {
+    $found = @(Get-InstalledProduct $original) + @(Get-InstalledProduct $huherko)
+    $found | ForEach-Object { Write-Host "Registered: $($_.DisplayName) $($_.DisplayVersion), $($_.Publisher)" }
+    if (@(Get-InstalledProduct $original).Count -ne [int] $OriginalInstalled) { $problems.Add("$($Step): mRemoteNG is registered $(@(Get-InstalledProduct $original).Count) times") }
+    $versions = @(Get-InstalledProduct $huherko | ForEach-Object DisplayVersion) -join ', '
+    if ($versions -ne $HuherkoVersion) { $problems.Add("$($Step): Huherko Remote is registered with version '$versions' instead of '$HuherkoVersion'") }
 }
 
 function Get-Hash([string] $Path) { (Get-FileHash $Path -Algorithm SHA256).Hash }
 
-# Starts the application, stops it after a while and returns the lines it logged.
-function Test-Start([string] $Folder, [string] $Name) {
+# The names and contents of all files in the folder, logs aside.
+function Get-Files([string] $Folder) {
+    $files = @{}
+    Get-ChildItem $Folder -File -Recurse -Force -ErrorAction Ignore | Where-Object Name -notmatch '\.log(\.\d+)?$' |
+        ForEach-Object { $files[$_.FullName] = Get-Hash $_.FullName }
+    return $files
+}
+
+function Compare-Files([string] $Step, [hashtable] $Before, [hashtable] $After) {
+    if ($Before.Count -eq 0) { throw "$($Step): there is nothing to compare" }
+    foreach ($file in $Before.Keys) {
+        if (!$After.ContainsKey($file)) { $problems.Add("$($Step): $file was deleted") }
+        elseif ($After[$file] -ne $Before[$file]) { $problems.Add("$($Step): $file was changed") }
+    }
+    foreach ($file in $After.Keys) { if (!$Before.ContainsKey($file)) { $problems.Add("$($Step): $file is new") } }
+    Write-Host "$($Step): compared $($Before.Count) files"
+}
+
+# Everything of mRemoteNG that Huherko Remote must leave alone.
+function Get-OriginalState {
+    $state = Get-Files $original.Dir
+    foreach ($folder in $original.Data, (Join-Path $env:LOCALAPPDATA 'Profi-KOM_Ltd'), (Join-Path $env:APPDATA 'Profi-KOM_Ltd')) {
+        (Get-Files $folder).GetEnumerator() | ForEach-Object { $state[$_.Key] = $_.Value }
+    }
+    $state['InstallDir'] = "$((Get-ItemProperty $original.Key -ErrorAction Ignore).InstallDir)"
+    foreach ($link in Get-Shortcut 'mRemoteNG') { $state[$link.FullName] = Get-Hash $link.FullName }
+    return $state
+}
+
+# Starts the program, stops it after a while and returns the lines it logged.
+function Test-Start([hashtable] $Program) {
     $started = Get-Date
-    $app = Start-Process (Join-Path $Folder 'mRemoteNG.exe') -PassThru
+    $app = Start-Process (Join-Path $Program.Dir $Program.Exe) -PassThru
     Start-Sleep -Seconds 25
     $app.Refresh()
-    if ($app.HasExited) { $problems.Add("$Name ended by itself with exit code $($app.ExitCode)") }
+    if ($app.HasExited) { $problems.Add("$($Program.Name) ended by itself with exit code $($app.ExitCode)") }
     else {
         $title = $app.MainWindowTitle
         Write-Host "Running, window title: '$title'"
-        if ($title -notlike "$Name - confCons.xml*") { $problems.Add("The window of $Name has the title '$title'") }
+        if ($title -notlike "$($Program.Title) - confCons.xml*") { $problems.Add("The window of $($Program.Name) has the title '$title'") }
         $app.Kill($true)
-        if (!$app.WaitForExit(60000)) { throw "$Name could not be stopped" }
+        if (!$app.WaitForExit(60000)) { throw "$($Program.Name) could not be stopped" }
     }
     $crashes = @(Get-WinEvent -FilterHashtable @{ LogName = 'Application'; ProviderName = '.NET Runtime', 'Application Error'; StartTime = $started } -ErrorAction Ignore |
-        Where-Object { $_.Message -like '*mRemoteNG*' })
+        Where-Object { $_.Message -like "*$($Program.Exe)*" })
     Write-Host "Crashes: $($crashes.Count)"
-    if ($crashes.Count -gt 0) { $problems.Add("$Name crashed: $($crashes[0].Message)") }
+    if ($crashes.Count -gt 0) { $problems.Add("$($Program.Name) crashed: $($crashes[0].Message)") }
 
-    $log = Join-Path $env:LOCALAPPDATA 'mRemoteNG Connection Manager\mRemoteNG Connection Manager.log'
-    if (!(Test-Path $log)) { $problems.Add("$Name did not write $log"); return @() }
-    Get-Content $log | Where-Object { $_ -match '^(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d),' -and [datetime] $Matches[1] -ge $started.AddSeconds(-1) }
+    if (!(Test-Path $Program.Log)) { $problems.Add("$($Program.Name) did not write $($Program.Log)"); return @() }
+    Get-Content $Program.Log | Where-Object { $_ -match '^(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d),' -and [datetime] $Matches[1] -ge $started.AddSeconds(-1) }
 }
 
 function Get-Shortcut([string] $Name) {
@@ -77,131 +129,185 @@ function Get-Shortcut([string] $Name) {
     }
 }
 
-if (Get-InstalledProduct) { throw 'mRemoteNG or Huherko Remote is already installed on this computer' }
+# The installed files are those of the build, and everything a user needs is there.
+function Test-Files([string] $Step) {
+    $compared = 0
+    foreach ($file in Get-ChildItem $huherko.Dir -File -Recurse) {
+        $relative = [System.IO.Path]::GetRelativePath($huherko.Dir, $file.FullName)
+        $built = Join-Path $BuildDir $relative
+        if (!(Test-Path $built)) { continue }
+        $compared++
+        if ((Get-Hash $file.FullName) -ne (Get-Hash $built)) { $problems.Add("$($Step): $relative differs from the build") }
+    }
+    Write-Host "Compared $compared installed files with the build"
+    if ($compared -lt 100) { throw "$($Step): only $compared files of the application are installed" }
+    $notices = 'License.txt', 'Credits.txt', 'Licenses\COPYING.txt', 'Licenses\CREDITS.md', 'Licenses\THIRD_PARTY_NOTICES.md'
+    foreach ($required in @($huherko.Exe, 'HuherkoRemote.dll', 'PuTTYNG.exe') + $notices + $ChangedFiles + $plugins.ForEach({ "Plugins\HuherkoRemote.Plugins.$_.dll" })) {
+        if (!(Test-Path (Join-Path $huherko.Dir $required))) { $problems.Add("$($Step): $required is missing") }
+    }
+    foreach ($shortcut in 'Huherko Remote', 'License', 'Credits', 'Readme') {
+        # mRemoteNG has some with the same names in a folder of its own.
+        $targets = @(Get-Shortcut $shortcut | ForEach-Object { (New-Object -ComObject WScript.Shell).CreateShortcut($_.FullName).TargetPath } |
+            Where-Object { $_ -like "$($huherko.Dir)\*" })
+        if ($targets.Count -eq 0) { $problems.Add("$($Step): the shortcut $shortcut is missing") }
+        foreach ($target in $targets) {
+            if (!(Test-Path $target)) { $problems.Add("$($Step): the shortcut $shortcut leads to '$target', which does not exist") }
+        }
+    }
+    if ("$((Get-ItemProperty $huherko.Key -ErrorAction Ignore).InstallDir)".TrimEnd('\') -ne $huherko.Dir) { $problems.Add("$($Step): the installation folder is not in the registry") }
+}
 
-# Stands for a version that came with the NSIS installer: it only records how it was called.
-$legacyDir = Join-Path ${env:ProgramFiles(x86)} 'mRemoteNG'
-$legacyKey = 'HKLM:\SOFTWARE\WOW6432Node\mRemoteNG'
-$legacyCall = Join-Path $env:windir 'Temp\mRemoteNG-legacy-uninstall.txt'
-New-Item $legacyDir -ItemType Directory -Force | Out-Null
-$source = "class P { static void Main() { System.IO.File.WriteAllText(@`"$legacyCall`", System.Environment.UserName + `"|`" + System.Environment.CommandLine); } }"
-powershell.exe -NoProfile -Command "Add-Type -TypeDefinition '$source' -OutputAssembly '$legacyDir\Uninstall.exe' -OutputType ConsoleApplication"
-if (!(Test-Path "$legacyDir\Uninstall.exe")) { throw 'The stand-in for the legacy uninstaller was not built' }
-New-Item $legacyKey -Force | Out-Null
-Set-ItemProperty $legacyKey -Name InstallPath -Value $legacyDir
+function Get-HuherkoOption([string] $Name) {
+    $version = (Get-Item (Join-Path $huherko.Dir $huherko.Exe)).VersionInfo.FileVersion
+    $file = @(Get-ChildItem (Join-Path $env:LOCALAPPDATA "Huherko\HuherkoRemote_*\$version\user.config") -ErrorAction Ignore)
+    if ($file.Count -ne 1) { $problems.Add("There are $($file.Count) option files of version $version"); return }
+    ([xml](Get-Content $file[0].FullName -Raw)).SelectSingleNode("//setting[@name='$Name']/value").InnerText
+}
+
+if ((Get-InstalledProduct $original) -or (Get-InstalledProduct $huherko)) { throw 'mRemoteNG or Huherko Remote is already installed on this computer' }
 
 Write-Host '1. Install and start mRemoteNG'
-Invoke-Msi '/i' $OldMsi
-$call = if (Test-Path $legacyCall) { (Get-Content $legacyCall -Raw).Trim() } else { '' }
-Write-Host "Legacy uninstaller: $call"
-if (!$call.EndsWith("/S _?=$legacyDir")) { $problems.Add("The uninstaller of a legacy version was not run as expected: '$call'") }
-Remove-Item $legacyDir -Recurse -Force
-Remove-Item $legacyKey -Recurse -Force
-Remove-Item $legacyCall -ErrorAction Ignore
-if (!(Test-Path (Join-Path $installDir $ObsoleteFile))) { throw "The older build did not install $ObsoleteFile" }
-$pluginDir = Join-Path $installDir 'Plugins'
-New-Item $pluginDir -ItemType Directory -Force | Out-Null
-$userFile = Join-Path $pluginDir 'installed-by-the-user.txt'
-Set-Content $userFile 'keep'
-
-$connections = Join-Path $env:APPDATA 'mRemoteNG Connection Manager\confCons.xml'
-New-Item (Split-Path $connections) -ItemType Directory -Force | Out-Null
+Invoke-Msi '/i' $OriginalMsi
+New-Item $original.Data -ItemType Directory -Force | Out-Null
+$connections = Join-Path $original.Data 'confCons.xml'
 Copy-Item $ConnectionsFile $connections
-$connectionsHash = Get-Hash $connections
-Test-Start $installDir 'mRemoteNG Connection Manager' | Out-Null
-$oldConfig = @(Get-ChildItem (Join-Path $env:LOCALAPPDATA 'Profi-KOM_Ltd\mRemoteNG_*\*\user.config') -ErrorAction Ignore)
-if ($oldConfig.Count -ne 1) { throw "mRemoteNG left $($oldConfig.Count) user.config files instead of 1" }
-Write-Host "Options of mRemoteNG: $($oldConfig[0].FullName)"
-# An option with another value than the default, which the new version has to take over.
-$xml = [xml](Get-Content $oldConfig[0].FullName -Raw)
-$options = $xml.configuration.userSettings.'mRemoteNG.Properties.App'
-$option = $options.SelectSingleNode("setting[@name='DoUpgrade']").CloneNode($true)
-$option.SetAttribute('name', 'StartOnScreen')
-$option.SelectSingleNode('value').InnerText = '3'
-$options.AppendChild($option) | Out-Null
-$xml.Save($oldConfig[0].FullName)
-$oldConfigHash = Get-Hash $oldConfig[0].FullName
+$knownHosts = Join-Path $original.Data 'ssh-transfer-known-hosts'
+Set-Content $knownHosts '# mRemoteNG SshTransfer known hosts, format 1'
+Test-Start $original | Out-Null
 
-Write-Host '2. Install Huherko Remote over it'
-Invoke-Msi '/i' $NewMsi
-if (Test-Path $legacyCall) { $problems.Add('The uninstaller of a legacy version was run without one being installed') }
-$products = @(Get-InstalledProduct)
-if ($products.Count -ne 1) { $problems.Add("$($products.Count) products are registered after the upgrade instead of 1") }
-$products | ForEach-Object { Write-Host "Registered: $($_.DisplayName) $($_.DisplayVersion), $($_.Publisher)" }
-if ($products.DisplayName -notlike 'Huherko Remote*') { $problems.Add('Huherko Remote is not registered after the upgrade') }
-foreach ($file in $ObsoleteFile, 'License', 'Readme', 'Changelog') {
-    if (Test-Path (Join-Path $installDir $file)) { $problems.Add("$file of the older build is still installed") }
-}
-if (!(Test-Path $userFile)) { $problems.Add('The upgrade deleted a file from the Plugins folder of the user') }
-if (Get-Shortcut 'mRemoteNG') { $problems.Add('A shortcut with the name mRemoteNG is left after the upgrade') }
-foreach ($shortcut in 'Huherko Remote', 'License', 'Credits', 'Readme') {
-    $links = @(Get-Shortcut $shortcut)
-    if ($links.Count -eq 0) { $problems.Add("The shortcut $shortcut is missing") }
-    foreach ($link in $links) {
-        $target = (New-Object -ComObject WScript.Shell).CreateShortcut($link.FullName).TargetPath
-        if (!(Test-Path $target)) { $problems.Add("The shortcut $shortcut leads to '$target', which does not exist") }
+$config = @(Get-ChildItem (Join-Path $env:LOCALAPPDATA 'Profi-KOM_Ltd\mRemoteNG_*\*\user.config') -ErrorAction Ignore)
+if ($config.Count -ne 1) { throw "mRemoteNG left $($config.Count) user.config files instead of 1" }
+Write-Host "Options of mRemoteNG: $($config[0].FullName)"
+# Options with other values than the default. The password is encrypted as mRemoteNG does it, for this user.
+Add-Type -AssemblyName System.Security.Cryptography.ProtectedData
+$encrypted = [System.Security.Cryptography.ProtectedData]::Protect([System.Text.Encoding]::UTF8.GetBytes('stored by the original'),
+    [System.Text.Encoding]::UTF8.GetBytes('mRemoteNG option password'), [System.Security.Cryptography.DataProtectionScope]::CurrentUser)
+$xml = [xml](Get-Content $config[0].FullName -Raw)
+function Add-Option([string] $Class, [string] $Name, [string] $Value) {
+    $group = $xml.SelectSingleNode("/configuration/configSections/sectionGroup[@name='userSettings']")
+    if (!$group.SelectSingleNode("section[@name='$Class']")) {
+        $section = $group.SelectSingleNode('section').CloneNode($true)
+        $section.SetAttribute('name', $Class)
+        $group.AppendChild($section) | Out-Null
     }
+    $options = $xml.SelectSingleNode("/configuration/userSettings/*[name()='$Class']")
+    if (!$options) { $options = $xml.SelectSingleNode('/configuration/userSettings').AppendChild($xml.CreateElement($Class)) }
+    $options.SelectSingleNode("setting[@name='$Name']") | Where-Object { $_ } | ForEach-Object { $options.RemoveChild($_) | Out-Null }
+    $option = $options.AppendChild($xml.CreateElement('setting'))
+    $option.SetAttribute('name', $Name)
+    $option.SetAttribute('serializeAs', 'String')
+    $option.AppendChild($xml.CreateElement('value')).InnerText = $Value
 }
-$compared = 0
-foreach ($file in Get-ChildItem $installDir -File -Recurse) {
-    $relative = [System.IO.Path]::GetRelativePath($installDir, $file.FullName)
-    $built = Join-Path $BuildDir $relative
-    if (!(Test-Path $built)) { continue }
-    $compared++
-    if ((Get-Hash $file.FullName) -ne (Get-Hash $built)) { $problems.Add("$relative differs from the build") }
+Add-Option 'mRemoteNG.Properties.App' 'StartOnScreen' '3'
+Add-Option 'mRemoteNG.Properties.OptionsDBsPage' 'SQLPass' "dpapi:$([Convert]::ToBase64String($encrypted))"
+$xml.Save($config[0].FullName)
+$path = $xml.SelectSingleNode("//setting[@name='ConnectionFilePath']/value")
+Write-Host "mRemoteNG saved the path of the connections file: $($path.InnerText)"
+$state = Get-OriginalState
+
+Write-Host '2. Install an earlier version of Huherko Remote beside it'
+Invoke-Msi '/i' $EarlierMsi
+Test-Registered 'Installation beside mRemoteNG' $true '1.78.2.0'
+Compare-Files 'mRemoteNG after the installation of Huherko Remote' $state (Get-OriginalState)
+if (!(Test-Path (Join-Path $huherko.Dir $ObsoleteFile))) { throw "The earlier build did not install $ObsoleteFile" }
+
+Write-Host '3. Start Huherko Remote for the first time'
+$logLines = @(Test-Start $huherko)
+$logLines | Where-Object { $_ -match "Loaded plugin '|Copied|Connections loaded| ERROR " } | Write-Host
+foreach ($plugin in $plugins) {
+    if (!($logLines -match "Loaded plugin 'mRp\.$plugin'")) { $problems.Add("The application did not load the plugin $plugin") }
 }
-Write-Host "Compared $compared installed files with the build"
-# The build output has native files of other platforms and symbols, which are not installed.
-if ($compared -lt 100) { throw "Only $compared files are left of the application after the upgrade" }
-$notices = 'License.txt', 'Credits.txt', 'Licenses\COPYING.txt', 'Licenses\CREDITS.md', 'Licenses\THIRD_PARTY_NOTICES.md'
-foreach ($required in @('mRemoteNG.exe', 'mRemoteNG.dll', 'PuTTYNG.exe') + $notices + $ChangedFiles + $plugins.ForEach({ "Plugins\$_.dll" })) {
-    if (!(Test-Path (Join-Path $installDir $required))) { $problems.Add("$required is missing after the upgrade") }
+if (!($logLines -match 'Copied \d+ files of mRemoteNG')) { $problems.Add('The data of mRemoteNG was not copied') }
+if (!($logLines -match 'Copied the options of mRemoteNG')) { $problems.Add('The options of mRemoteNG were not copied') }
+foreach ($file in $connections, $knownHosts) {
+    $copy = Join-Path $huherko.Data (Split-Path $file -Leaf)
+    if (!(Test-Path $copy) -or (Get-Hash $copy) -ne (Get-Hash $file)) { $problems.Add("$copy is not a copy of the file of mRemoteNG") }
 }
-$version = (Get-Item (Join-Path $installDir 'mRemoteNG.exe')).VersionInfo
-Write-Host "mRemoteNG.exe: $($version.FileDescription), $($version.ProductName), $($version.CompanyName), $($version.LegalCopyright), $($version.FileVersion)"
+if ((Get-HuherkoOption 'StartOnScreen') -ne '3') { $problems.Add('An option changed in mRemoteNG has another value') }
+$path = Get-HuherkoOption 'ConnectionFilePath'
+if ($path -ne (Join-Path $huherko.Data 'confCons.xml')) { $problems.Add("Huherko Remote opens the connections file '$path'") }
+Compare-Files 'mRemoteNG after the first start of Huherko Remote' $state (Get-OriginalState)
+
+Write-Host '4. Decrypt the copied passwords'
+$results = Join-Path ([System.IO.Path]::GetTempPath()) "imported-$([guid]::NewGuid())"
+$env:HUHERKO_TEST_IMPORTED_DATA = '1'
+dotnet test $TestProject -c Release -p:Platform=x64 --no-build --filter 'FullyQualifiedName~ImportedDataTests' --results-directory $results --logger 'trx;LogFileName=imported.trx' | Write-Host
+$exitCode = $LASTEXITCODE
+$env:HUHERKO_TEST_IMPORTED_DATA = $null
+$counters = ([xml](Get-Content (Join-Path $results 'imported.trx') -Raw)).TestRun.ResultSummary.Counters
+Write-Host "Tests of the copied data: $($counters.total), passed: $($counters.passed)"
+if ($exitCode -ne 0 -or [int] $counters.total -lt 2 -or $counters.passed -ne $counters.total) { $problems.Add('The copied passwords could not be decrypted') }
+
+Write-Host '5. Upgrade Huherko Remote to a higher version'
+$userFile = Join-Path $huherko.Dir 'Plugins\installed-by-the-user.txt'
+Set-Content $userFile 'keep'
+# Huherko Remote has data of its own now. Whatever changes in mRemoteNG must not get into it.
+$data = Get-Files $huherko.Data
+Copy-Item $connections "$connections.changed-later"
+$state = Get-OriginalState
+Invoke-Msi '/i' $NewMsi
+Test-Registered 'Upgrade' $true '1.78.3.0'
+Compare-Files 'mRemoteNG after the upgrade of Huherko Remote' $state (Get-OriginalState)
+if (Test-Path (Join-Path $huherko.Dir $ObsoleteFile)) { $problems.Add("$ObsoleteFile of the earlier build is still installed") }
+if (!(Test-Path $userFile)) { $problems.Add('The upgrade deleted a file from the Plugins folder of the user') }
+Test-Files 'Upgrade'
+$version = (Get-Item (Join-Path $huherko.Dir $huherko.Exe)).VersionInfo
+Write-Host "$($huherko.Exe): $($version.FileDescription), $($version.ProductName), $($version.CompanyName), $($version.LegalCopyright), $($version.FileVersion)"
 if ($version.FileDescription -ne 'Huherko Remote' -or $version.ProductName -ne 'Huherko Remote') { $problems.Add('The executable does not name Huherko Remote') }
 if ($version.LegalCopyright -notlike '*Riley McArdle*Felix Deimel*') { $problems.Add('The executable does not name the original authors') }
-
-Write-Host '3. Start Huherko Remote with the data of mRemoteNG'
-$logLines = @(Test-Start $installDir 'Huherko Remote')
-foreach ($plugin in $plugins) {
-    if (!($logLines -match "Loaded plugin '$([regex]::Escape($plugin))'")) { $problems.Add("The application did not load the plugin $plugin") }
+$logLines = @(Test-Start $huherko)
+if ($logLines -match 'Copied \d+ files of mRemoteNG|Copied the options') { $problems.Add('Data was copied a second time') }
+foreach ($file in $data.Keys | Where-Object { $_ -match '(confCons\.xml|known-hosts)$' }) {
+    if (!(Test-Path $file) -or (Get-Hash $file) -ne $data[$file]) { $problems.Add("$file was changed by the upgrade") }
 }
-if (!($logLines -match 'Copied the options of mRemoteNG')) { $problems.Add('The options of mRemoteNG were not copied') }
-$logLines | Where-Object { $_ -match "Loaded plugin '|Copied|Connections loaded| ERROR " } | Write-Host
-$newConfig = @(Get-ChildItem (Join-Path $env:LOCALAPPDATA 'Huherko\mRemoteNG_*\*\user.config') -ErrorAction Ignore | Sort-Object { [version] $_.Directory.Name })
-$newConfig | ForEach-Object { Write-Host "Options of Huherko Remote: $($_.FullName)" }
-$current = $newConfig | Where-Object { $_.Directory.Name -eq $version.FileVersion }
-if (!$current) { $problems.Add("There are no saved options of version $($version.FileVersion)") }
-else {
-    $xml = [xml](Get-Content $current.FullName -Raw)
-    if ($xml.SelectSingleNode("//setting[@name='StartOnScreen']/value").InnerText -ne '3') { $problems.Add('An option changed in mRemoteNG has another value') }
-}
-if ((Get-Hash $oldConfig[0].FullName) -ne $oldConfigHash) { $problems.Add('The options of mRemoteNG were changed, so going back would not find them') }
-if ((Get-Hash $connections) -ne $connectionsHash) { $problems.Add('The connections file was changed by starting the application') }
+if ((Get-HuherkoOption 'StartOnScreen') -ne '3') { $problems.Add('An option has another value after the upgrade') }
 
-function Test-Uninstall([string] $Folder) {
-    foreach ($product in Get-InstalledProduct) { Invoke-Msi '/x' $product.PSChildName }
-    if (@(Get-InstalledProduct).Count -ne 0) { $problems.Add('A product is still registered after the uninstallation') }
-    $left = @(Get-ChildItem $Folder -File -Recurse -ErrorAction Ignore | Where-Object { $_.FullName -ne $userFile })
+Write-Host '6. Start mRemoteNG, uninstall it and start Huherko Remote'
+Test-Start $original | Out-Null
+$files = Get-Files $huherko.Dir
+foreach ($product in Get-InstalledProduct $original) { Invoke-Msi '/x' $product.PSChildName }
+Test-Registered 'Removal of mRemoteNG' $false '1.78.3.0'
+Compare-Files 'Huherko Remote after the removal of mRemoteNG' $files (Get-Files $huherko.Dir)
+Test-Files 'Removal of mRemoteNG'
+Test-Start $huherko | Out-Null
+
+Write-Host '7. Install mRemoteNG again and uninstall Huherko Remote'
+Invoke-Msi '/i' $OriginalMsi
+Test-Registered 'Installation of mRemoteNG beside Huherko Remote' $true '1.78.3.0'
+Compare-Files 'Huherko Remote after the installation of mRemoteNG' $files (Get-Files $huherko.Dir)
+$state = Get-OriginalState
+$data = Get-Files $huherko.Data
+
+function Test-Uninstall([string] $Step, [bool] $OriginalInstalled) {
+    foreach ($product in Get-InstalledProduct $huherko) { Invoke-Msi '/x' $product.PSChildName }
+    Test-Registered $Step $OriginalInstalled ''
+    $left = @(Get-ChildItem $huherko.Dir -File -Recurse -ErrorAction Ignore | Where-Object { $_.FullName -ne $userFile })
     Write-Host "Files left in the installation folder: $($left.Count)"
-    $left | ForEach-Object { Write-Host "  $($_.FullName)" }
-    $leftFromBuild = @($left | Where-Object { Test-Path (Join-Path $BuildDir ([System.IO.Path]::GetRelativePath($Folder, $_.FullName))) })
-    if ($leftFromBuild.Count -gt 0) { $problems.Add("$($leftFromBuild.Count) application files are left after the uninstallation") }
-    if (Get-Shortcut 'Huherko Remote') { $problems.Add('A shortcut is left after the uninstallation') }
-    if ((Get-Hash $connections) -ne $connectionsHash) { $problems.Add('The connections file was changed or deleted by the uninstallation') }
+    if ($left.Count -gt 0) { $problems.Add("$($Step): $($left.Count) files are left, such as $($left[0].FullName)") }
+    if (Get-Shortcut 'Huherko Remote') { $problems.Add("$($Step): a shortcut is left") }
+    if ((Get-ItemProperty $huherko.Key -ErrorAction Ignore).InstallDir) { $problems.Add("$($Step): the installation folder is still in the registry") }
 }
 
-Write-Host '4. Uninstall'
-Test-Uninstall $installDir
+Test-Uninstall 'Removal of Huherko Remote' $true
+Compare-Files 'mRemoteNG after the removal of Huherko Remote' $state (Get-OriginalState)
+Compare-Files 'Data after the removal of Huherko Remote' $data (Get-Files $huherko.Data)
+Test-Start $original | Out-Null
+foreach ($product in Get-InstalledProduct $original) { Invoke-Msi '/x' $product.PSChildName }
 
-Write-Host '5. Install Huherko Remote on its own'
+Write-Host '8. Install Huherko Remote on a computer without mRemoteNG'
+foreach ($folder in $original.Data, $huherko.Data, (Split-Path $original.Log), (Split-Path $huherko.Log), (Join-Path $env:LOCALAPPDATA 'Profi-KOM_Ltd'),
+    (Join-Path $env:LOCALAPPDATA 'Huherko'), (Join-Path $env:APPDATA 'Profi-KOM_Ltd'), (Join-Path $env:APPDATA 'Huherko'), $huherko.Dir) {
+    if (Test-Path $folder) { Remove-Item $folder -Recurse -Force }
+}
 Invoke-Msi '/i' $NewMsi
-if (Test-Path (Join-Path $newInstallDir 'mRemoteNG.exe')) {
-    Test-Start $newInstallDir 'Huherko Remote' | Out-Null
+Test-Registered 'Clean installation' $false '1.78.3.0'
+Test-Files 'Clean installation'
+$logLines = @(Test-Start $huherko)
+if ($logLines -match 'Copied') { $problems.Add('Something was copied on a computer without mRemoteNG') }
+foreach ($folder in $original.Data, (Split-Path $original.Log), (Join-Path $env:APPDATA 'mRemoteNG')) {
+    if (Test-Path $folder) { $problems.Add("Huherko Remote created $folder") }
 }
-else { $problems.Add("The application was not installed in $newInstallDir") }
-Test-Uninstall $newInstallDir
+Test-Uninstall 'Removal after a clean installation' $false
 
 if ($problems.Count -gt 0) {
     Write-Host "Installer problems: $($problems.Count)"

@@ -1,8 +1,8 @@
 ﻿<Include xmlns="http://wixtoolset.org/schemas/v4/wxs">
   <?define ProductName = "Huherko Remote" ?>
   <?define Company = "Huherko" ?>
-  <!-- The code of the mRemoteNG installer. It has to stay: with it, an installation of mRemoteNG is upgraded instead of duplicated. -->
-  <?define UpgradeCode = "dd678a54-ca75-4791-8dfe-d818095684f8" ?>
+  <!-- Every version of Huherko Remote has this code. It is not the one of mRemoteNG: neither installer replaces the other program. -->
+  <?define UpgradeCode = "352cdbad-256c-42d7-a70e-72953ae8ad2f" ?>
   <?define ProductCode = "*" ?>
   <!-- Installer.wixproj can set another version for the upgrade test. -->
   <?ifndef ProductVersion?>

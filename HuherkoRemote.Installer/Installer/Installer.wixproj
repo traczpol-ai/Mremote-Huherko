@@ -11,7 +11,9 @@
     <OutputType>Package</OutputType>
     <Cultures>en-US</Cultures>
     <SuppressPdbOutput>true</SuppressPdbOutput>
-    <DefineConstants>InstallerSolutionDir=$(MSBuildProjectDirectory)\..\..\;HarvestPath=$(MSBuildProjectDirectory)\..\..\HuherkoRemote\bin\x64\$(Configuration)</DefineConstants>
+    <!-- The build output to install. The installer test sets another folder and version for an earlier package. -->
+    <HarvestPath Condition="'$(HarvestPath)' == ''">$(MSBuildProjectDirectory)\..\..\HuherkoRemote\bin\x64\$(Configuration)</HarvestPath>
+    <DefineConstants>InstallerSolutionDir=$(MSBuildProjectDirectory)\..\..\;HarvestPath=$(HarvestPath)</DefineConstants>
     <DefineConstants Condition="'$(TestProductVersion)' != ''">$(DefineConstants);ProductVersion=$(TestProductVersion)</DefineConstants>
     <OutputPath>bin\$(Platform)\$(Configuration)\</OutputPath>
     <IntermediateOutputPath>obj\$(Platform)\$(Configuration)\</IntermediateOutputPath>
@@ -35,7 +37,7 @@
     <BundledPlugin Include="HuherkoRemote.Plugins.ARD;HuherkoRemote.Plugins.AWS;HuherkoRemote.Plugins.MultiAddress;HuherkoRemote.Plugins.PortScan;HuherkoRemote.Plugins.SshTransfer" />
   </ItemGroup>
   <Target Name="CheckBundledPlugins" BeforeTargets="BeforeBuild">
-    <Error Condition="!Exists('$(MSBuildProjectDirectory)\..\..\HuherkoRemote\bin\x64\$(Configuration)\Plugins\%(BundledPlugin.Identity).dll')" Text="The plugin %(BundledPlugin.Identity) is not in the application output. Build HuherkoRemote.Plugins.proj after HuherkoRemote.csproj." />
+    <Error Condition="!Exists('$(HarvestPath)\Plugins\%(BundledPlugin.Identity).dll')" Text="The plugin %(BundledPlugin.Identity) is not in the application output. Build HuherkoRemote.Plugins.proj after HuherkoRemote.csproj." />
   </Target>
 
   <Target Name="RunInstallerPostBuild" AfterTargets="Build" Condition="'$(APPVEYOR_BUILD_FOLDER)' != ''">

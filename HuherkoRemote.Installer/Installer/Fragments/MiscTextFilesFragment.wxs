@@ -2,16 +2,16 @@
   <Fragment>
     <!-- The shortcuts open these files, so they need an extension. The build output has the notices in Licenses. -->
     <ComponentGroup Id="CG.ProjectInfoFiles" Directory="INSTALLDIR">
-      <Component Id="C.Changelog" Guid="0c8e5b7a-43d2-4f19-a6b1-9d27e8c3f510">
+      <Component Id="C.Changelog" Guid="9ce7a204-accf-4578-bbb9-542e4574b806">
         <File Id="ChangelogFile" Name="Changelog.txt" Source="$(var.InstallerSolutionDir)CHANGELOG.md" KeyPath="yes" />
       </Component>
-      <Component Id="C.License" Guid="5a41d9f3-7c68-4e2b-b0d5-13f6a98c7e22">
+      <Component Id="C.License" Guid="c4d85102-ae32-4ab2-99b0-32402a74f063">
         <File Id="LicenseFile" Name="License.txt" Source="$(var.InstallerSolutionDir)COPYING.TXT" KeyPath="yes" />
       </Component>
-      <Component Id="C.Readme" Guid="e2b6f7d8-91a4-4c35-8e07-6c5d30b9a144">
+      <Component Id="C.Readme" Guid="487f0742-4004-4dc5-9f18-67eb0e745bb8">
         <File Id="ReadmeFile" Name="Readme.txt" Source="$(var.InstallerSolutionDir)README.md" KeyPath="yes" />
       </Component>
-      <Component Id="C.Credits" Guid="b94c2e60-5f1d-4a87-93ce-08d7a1b6f375">
+      <Component Id="C.Credits" Guid="8b8c041b-e76e-45c6-bc60-0255580bc8c1">
         <File Id="CreditsFile" Name="Credits.txt" Source="$(var.InstallerSolutionDir)CREDITS.md" KeyPath="yes" />
       </Component>
     </ComponentGroup>

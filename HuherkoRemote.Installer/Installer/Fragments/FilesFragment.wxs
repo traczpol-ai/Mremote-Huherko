@@ -24,7 +24,7 @@
                 This DLL has a version but no language, which Windows Installer cannot compare (ICE60).
                 As a companion file it is replaced whenever HuherkoRemote.exe is.
             -->
-            <Component Id="SqliteNativeLibrary" Subdirectory="runtimes\win-x64\native" Guid="516f0b31-6998-4b11-9d59-05c2b091fc09" KeyPath="yes">
+            <Component Id="SqliteNativeLibrary" Subdirectory="runtimes\win-x64\native" Guid="7a997537-3798-45f7-8108-5232d62b988a" KeyPath="yes">
                 <CreateFolder />
                 <File Id="SqliteNativeLibraryFile" Source="$(var.HarvestPath)\runtimes\win-x64\native\e_sqlite3.dll" CompanionFile="MainExeFile" />
             </Component>

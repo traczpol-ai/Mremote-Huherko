@@ -314,6 +314,39 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Plugin build failed with exit code $LASTEXITCODE" }
           if (!(Test-Path "$output\coreclr.dll")) { throw 'The .NET runtime is not in the output' }
 
+      # The portable edition keeps its options beside the program. Here it finds those of a portable mRemoteNG.
+      - name: Test takeover of a portable mRemoteNG
+        run: |
+          $folder = Join-Path $env:RUNNER_TEMP 'portable'
+          Copy-Item HuherkoRemote\bin\x64\x64\Release $folder -Recurse
+          Copy-Item HuherkoRemote.Tests\Resources\ConnectionsFile29\confCons_v2_9.xml "$folder\confCons.xml"
+          $options = '<?xml version="1.0" encoding="utf-8"?><settings><globalSettings /><localSettings>' +
+            '<setting name="DoUpgrade">False</setting><setting name="StartOnScreen">3</setting>' +
+            "<setting name=`"LogFilePath`">$folder\mRemoteNG Connection Manager.log</setting></localSettings></settings>"
+          Set-Content "$folder\mRemoteNG.settings" $options
+          Set-Content "$folder\mremoteng.keystore.json" '{}'
+          $hashes = 'confCons.xml', 'mRemoteNG.settings', 'mremoteng.keystore.json' | ForEach-Object { Get-FileHash "$folder\$_" }
+
+          $app = Start-Process "$folder\HuherkoRemote.exe" -PassThru
+          Start-Sleep -Seconds 30
+          $app.Refresh()
+          if ($app.HasExited) { throw "The application ended by itself with exit code $($app.ExitCode)" }
+          Write-Host "Window title: '$($app.MainWindowTitle)'"
+          $title = $app.MainWindowTitle
+          $app.Kill($true)
+          $app.WaitForExit(60000) | Out-Null
+          if ($title -notlike 'Huherko Remote - confCons.xml*') { throw 'The application did not open the connections' }
+
+          foreach ($file in $hashes) { if ((Get-FileHash $file.Path).Hash -ne $file.Hash) { throw "$($file.Path) was changed" } }
+          if (!(Test-Path "$folder\HuherkoRemote.keystore.json")) { throw 'The keystore was not copied' }
+          $value = ([xml](Get-Content "$folder\HuherkoRemote.settings" -Raw)).SelectSingleNode("//setting[@name='StartOnScreen']").InnerText
+          if ($value -ne '3') { throw "The option has the value '$value'" }
+          if (!(Test-Path "$folder\Huherko Remote.log")) { throw 'There is no log beside the program' }
+          Select-String -Path "$folder\Huherko Remote.log" -Pattern 'Copied|Loaded plugin|Connections loaded' | ForEach-Object Line
+          foreach ($data in "$env:APPDATA\Huherko Remote", "$env:APPDATA\mRemoteNG Connection Manager", "$env:APPDATA\mRemoteNG") {
+            if (Test-Path $data) { throw "The portable edition created $data" }
+          }
+
       - name: Check license compliance
         run: .\Tools\Test-LicenseCompliance.ps1 -BuildDir HuherkoRemote\bin\x64\x64\Release -ReportPath (Join-Path $env:RUNNER_TEMP 'license-report.md')
 
@@ -325,7 +358,7 @@ jobs:
     name: Installer (x64, non-blocking)
     needs: wix
     runs-on: windows-2025
-    timeout-minutes: 45
+    timeout-minutes: 75
     # Non-blocking until the installer build has proven reliable on hosted
     # runners. Do not add this job to the required status checks meanwhile.
     continue-on-error: true
@@ -489,37 +522,12 @@ jobs:
           }
           Write-Host 'The MSI contains every required application file.'
 
-      # Builds the last version that was called mRemoteNG from its own source, for a real upgrade. In it one
-      # library has other content under the same file version, one has a higher file version, and there is one file more.
-      - name: Build the mRemoteNG version to upgrade from
+      # An earlier version of Huherko Remote: the same build, in which one library has other content under the same file
+      # version, one has a higher file version, and there is one file more.
+      - name: Build an earlier version to upgrade from
         run: |
-          $commit = '642e72bc57c551d1ad31cce99d3fef6820b1c7d5'
-          $source = Join-Path $env:RUNNER_TEMP 'mremoteng'
-          git fetch --quiet --depth=1 origin $commit
-          if ($LASTEXITCODE -ne 0) { throw "Fetching $commit failed with exit code $LASTEXITCODE" }
-          git worktree add --quiet --detach $source $commit
-          if ($LASTEXITCODE -ne 0) { throw "Checking out $commit failed with exit code $LASTEXITCODE" }
-
-          # That version used the released WiX packages. Here it gets the ones built from source as well.
-          $wixVersion = (Get-Content HuherkoRemote.Installer\WiX\source.json -Raw | ConvertFrom-Json).version
-          Copy-Item NuGet.Config $source
-          Copy-Item HuherkoRemote.Installer\WiX "$source\HuherkoRemote.Installer" -Recurse
-          foreach ($file in "$source\HuherkoRemote.Installer\Installer\Installer.wixproj", "$source\Directory.Packages.props") {
-            $text = Get-Content $file -Raw
-            $changed = $text -replace '(WixToolset\.[\w.]+(?:/|" Version="))[\w.-]+', "`${1}$wixVersion"
-            if ($changed -eq $text) { throw "Found no WiX version in $file" }
-            Set-Content $file $changed -NoNewline
-          }
-
-          $options = '/p:Configuration=Release', '/p:Platform=x64', '/p:MSBuildEnableWorkloadResolver=false', '/verbosity:minimal'
-          dotnet restore "$source\HuherkoRemote\HuherkoRemote.csproj" -p:Configuration=Release -p:Platform=x64
-          if ($LASTEXITCODE -ne 0) { throw "Restore failed with exit code $LASTEXITCODE" }
-          & $env:MSBUILD_EXE "$source\HuherkoRemote\HuherkoRemote.csproj" @options
-          if ($LASTEXITCODE -ne 0) { throw "Application build failed with exit code $LASTEXITCODE" }
-          & $env:MSBUILD_EXE "$source\HuherkoRemote.Plugins.proj" /restore @options
-          if ($LASTEXITCODE -ne 0) { throw "Plugin build failed with exit code $LASTEXITCODE" }
-
-          $buildDir = "$source\HuherkoRemote\bin\x64\Release"
+          $buildDir = Join-Path $env:RUNNER_TEMP 'earlier'
+          Copy-Item HuherkoRemote\bin\x64\Release $buildDir -Recurse
           $sameVersion = @(Get-ChildItem $buildDir -Filter log4net.dll -File -Recurse)[0].FullName
           $higherVersion = @(Get-ChildItem $buildDir -Filter Google.Protobuf.dll -File -Recurse)[0].FullName
           [System.IO.File]::WriteAllBytes($sameVersion, [System.IO.File]::ReadAllBytes($sameVersion) + [byte[]]::new(16))
@@ -529,20 +537,65 @@ jobs:
           if ($signature -lt 0 -or $signature % 2) { throw "No version resource found in $higherVersion" }
           $bytes[$signature / 2 + 10] = 99
           [System.IO.File]::WriteAllBytes($higherVersion, $bytes)
-          Set-Content (Join-Path $buildDir 'obsolete-in-test.txt') 'older build'
+          Set-Content (Join-Path $buildDir 'obsolete-in-test.txt') 'earlier build'
 
-          & $env:MSBUILD_EXE "$source\HuherkoRemote.Installer\Installer\Installer.wixproj" /restore @options
+          & $env:MSBUILD_EXE HuherkoRemote.Installer\Installer\Installer.wixproj /restore /p:Configuration=Release /p:Platform=x64 `
+            /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal "/p:HarvestPath=$buildDir" /p:TestProductVersion=1.78.2.0 `
+            /p:OutputPath=bin\earlier\ /p:IntermediateOutputPath=obj\earlier\
           if ($LASTEXITCODE -ne 0) { throw "Installer build failed with exit code $LASTEXITCODE" }
-          Move-Item @(Get-ChildItem "$source\HuherkoRemote.Installer\Installer\bin" -Filter *.msi -File -Recurse)[0].FullName (Join-Path $env:RUNNER_TEMP 'old.msi')
+          Move-Item @(Get-ChildItem HuherkoRemote.Installer\Installer\bin\earlier -Filter *.msi -File -Recurse)[0].FullName (Join-Path $env:RUNNER_TEMP 'earlier.msi')
           $changed = $sameVersion, $higherVersion | ForEach-Object { [System.IO.Path]::GetRelativePath($buildDir, $_) }
           "CHANGED_FILES=$($changed -join ';')" | Out-File -FilePath $env:GITHUB_ENV -Append
 
-      - name: Test upgrade from mRemoteNG, installation and removal
+      # Builds the last version that was called mRemoteNG from its own source, to install it beside Huherko Remote.
+      - name: Build mRemoteNG
+        run: |
+          $commit = '642e72bc57c551d1ad31cce99d3fef6820b1c7d5'
+          $source = Join-Path $env:RUNNER_TEMP 'mremoteng'
+          git fetch --quiet --depth=1 origin $commit
+          if ($LASTEXITCODE -ne 0) { throw "Fetching $commit failed with exit code $LASTEXITCODE" }
+          git worktree add --quiet --detach $source $commit
+          if ($LASTEXITCODE -ne 0) { throw "Checking out $commit failed with exit code $LASTEXITCODE" }
+
+          # That version used the released WiX packages. Here it gets the ones built from source as well,
+          # in the folder that NuGet.Config names.
+          $wixVersion = (Get-Content HuherkoRemote.Installer\WiX\source.json -Raw | ConvertFrom-Json).version
+          Copy-Item NuGet.Config $source
+          New-Item "$source\HuherkoRemote.Installer" -ItemType Directory | Out-Null
+          Copy-Item HuherkoRemote.Installer\WiX "$source\HuherkoRemote.Installer" -Recurse
+          foreach ($file in "$source\mRemoteNGInstaller\Installer\Installer.wixproj", "$source\Directory.Packages.props") {
+            $text = Get-Content $file -Raw
+            $changed = $text -replace '(WixToolset\.[\w.]+(?:/|" Version="))[\w.-]+', "`${1}$wixVersion"
+            if ($changed -eq $text) { throw "Found no WiX version in $file" }
+            Set-Content $file $changed -NoNewline
+          }
+
+          $options = '/p:Configuration=Release', '/p:Platform=x64', '/p:MSBuildEnableWorkloadResolver=false', '/verbosity:minimal'
+          dotnet restore "$source\mRemoteNG\mRemoteNG.csproj" -p:Configuration=Release -p:Platform=x64
+          if ($LASTEXITCODE -ne 0) { throw "Restore failed with exit code $LASTEXITCODE" }
+          & $env:MSBUILD_EXE "$source\mRemoteNG\mRemoteNG.csproj" @options
+          if ($LASTEXITCODE -ne 0) { throw "Application build failed with exit code $LASTEXITCODE" }
+          & $env:MSBUILD_EXE "$source\mRemoteNG.Plugins.proj" /restore @options
+          if ($LASTEXITCODE -ne 0) { throw "Plugin build failed with exit code $LASTEXITCODE" }
+          & $env:MSBUILD_EXE "$source\mRemoteNGInstaller\Installer\Installer.wixproj" /restore @options
+          if ($LASTEXITCODE -ne 0) { throw "Installer build failed with exit code $LASTEXITCODE" }
+          Move-Item @(Get-ChildItem "$source\mRemoteNGInstaller\Installer\bin" -Filter *.msi -File -Recurse)[0].FullName (Join-Path $env:RUNNER_TEMP 'original.msi')
+
+      # One of them decrypts what the installed program copied from mRemoteNG.
+      - name: Build tests
+        run: |
+          dotnet restore HuherkoRemote.Tests\HuherkoRemote.Tests.csproj -p:Configuration=Release -p:Platform=x64
+          if ($LASTEXITCODE -ne 0) { throw "Restore failed with exit code $LASTEXITCODE" }
+          & $env:MSBUILD_EXE HuherkoRemote.Tests\HuherkoRemote.Tests.csproj /p:Configuration=Release /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /p:BuildProjectReferences=false /verbosity:minimal
+          if ($LASTEXITCODE -ne 0) { throw "Test project build failed with exit code $LASTEXITCODE" }
+
+      - name: Test installation beside mRemoteNG, takeover of its data, upgrade and removal
         run: |
           $msi = @(Get-ChildItem 'HuherkoRemote.Installer\Installer\bin\x64\Release' -Filter *.msi -File -Recurse)[0].FullName
-          .\Tools\Test-Installer.ps1 -OldMsi (Join-Path $env:RUNNER_TEMP 'old.msi') -NewMsi $msi `
+          .\Tools\Test-Installer.ps1 -OriginalMsi (Join-Path $env:RUNNER_TEMP 'original.msi') -EarlierMsi (Join-Path $env:RUNNER_TEMP 'earlier.msi') -NewMsi $msi `
             -BuildDir (Resolve-Path 'HuherkoRemote\bin\x64\Release').Path -ChangedFiles $env:CHANGED_FILES.Split(';') `
-            -ObsoleteFile 'obsolete-in-test.txt' -ConnectionsFile 'HuherkoRemote.Tests\Resources\ConnectionsFile29\confCons_v2_9.xml'
+            -ObsoleteFile 'obsolete-in-test.txt' -ConnectionsFile 'HuherkoRemote.Tests\Resources\ConnectionsFile29\confCons_v2_9.xml' `
+            -TestProject 'HuherkoRemote.Tests\HuherkoRemote.Tests.csproj'
 
       - name: Check that only WiX built from source was used
         run: .\HuherkoRemote.Installer\WiX\Test-WixPackages.ps1

@@ -12,13 +12,10 @@
     <SetProperty Id="ARPINSTALLLOCATION" Value="[INSTALLDIR]" After="CostFinalize" />
     <Property Id="MAINEXE" Value="$(var.ExeProcessName)" />
     <Property Id="INSTALLDIR">
-      <RegistrySearch Id="mRemoteNGRegistry" Type="raw" Root="HKLM" Key="Software\mRemoteNG" Name="InstallDir" />
+      <RegistrySearch Id="EarlierInstallDir" Type="raw" Root="HKLM" Key="Software\HuherkoRemote" Name="InstallDir" />
     </Property>
     <Icon Id="AppIcon.ico" SourceFile="Resources\AppIcon.ico" />
     <CustomActionRef Id="SaveCmdlineINSTALLDIR" />
-
-    <CustomActionRef Id="UninstallLegacyVersion" />
-
     <Launch Condition="Privileged" Message="!(loc.Install_NeedToBeAdminToInstall)" />
     <!-- The oldest Windows in README.md. Windows Installer reports every later one as version 6.3 too. -->
     <Launch Condition="Installed OR (IGNOREPREREQUISITES = 1) OR (VersionNT64 &gt;= 603)" Message="!(loc.Install_OSVersionRequirement)" />

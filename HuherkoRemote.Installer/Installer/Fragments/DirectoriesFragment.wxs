@@ -2,16 +2,9 @@
   <?include $(sys.CURRENTDIR)Includes\Config.wxi?>
 	<Fragment>
       <StandardDirectory Id="ProgramFiles64Folder">
-        <!--
-          This name is only the default for DefaultInstallDir below, but it has to stay: WiX derives the component
-          GUIDs of the application files from it. With other GUIDs, an upgrade would first install the new files
-          and then delete them as files of the old product.
-        -->
-        <Directory Id="INSTALLDIR" Name="mRemoteNG" />
+        <!-- WiX derives the component GUIDs of the application files from this path, so they are not those of mRemoteNG. -->
+        <Directory Id="INSTALLDIR" Name="$(var.ProductName)" />
       </StandardDirectory>
-
-      <!-- Used if neither the command line nor an earlier installation names a folder. -->
-      <SetProperty Action="DefaultInstallDir" Id="INSTALLDIR" Value="[ProgramFiles64Folder]$(var.ProductName)\" Before="CostFinalize" Sequence="both" Condition="NOT INSTALLDIR" />
 
       <StandardDirectory Id="DesktopFolder" />
 
