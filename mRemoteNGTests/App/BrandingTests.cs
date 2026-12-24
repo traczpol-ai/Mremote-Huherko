@@ -1,5 +1,5 @@
+using System.Drawing;
 using System.IO;
-using System.Linq;
 using System.Reflection;
 using mRemoteNG.App.Info;
 using mRemoteNG.Resources.Language;
@@ -49,10 +49,23 @@ public class BrandingTests
     public void AdministratorPoliciesStayWhereTheyAre() =>
         Assert.That(WindowsRegistryInfo.RootKey, Is.EqualTo(@"SOFTWARE\mRemoteNG"));
 
-    [Test]
-    public void TheIconThatConnectionFilesNameIsStillThere()
+    // Connections files name them. "mRemoteNG" is the default.
+    private static readonly string[] ConnectionIcons =
+    [
+        "Admin", "Anti Virus", "Apple", "Backup", "Build Server", "Console", "Database", "Domain Controller", "ESX", "Fax",
+        "File Server", "Finance", "Firewall", "Infrastructure", "Linux", "Log", "Mail Server", "mRemote", "mRemoteNG",
+        "PowerShell", "Production", "PuTTY", "RaspberryPi", "Remote Desktop", "Router", "SharePoint", "SSH", "Staging",
+        "Switch", "Tel", "Telnet", "Terminal Server", "Test Server", "Virtual Machine", "Web Server", "WiFi", "Windows",
+        "Workstation", "WSL"
+    ];
+
+    [TestCaseSource(nameof(ConnectionIcons))]
+    public void AnIconThatConnectionsFilesNameIsStillThere(string name)
     {
-        string icons = Path.Combine(Path.GetDirectoryName(Application.Location)!, "Icons");
-        Assert.That(Directory.EnumerateFiles(icons, "*.ico").Select(Path.GetFileNameWithoutExtension), Does.Contain("mRemoteNG"));
+        string file = Path.Combine(Path.GetDirectoryName(Application.Location)!, "Icons", name + ".ico");
+
+        using Icon icon = new(file, new Size(16, 16));
+
+        Assert.That(icon.Size, Is.EqualTo(new Size(16, 16)));
     }
 }
