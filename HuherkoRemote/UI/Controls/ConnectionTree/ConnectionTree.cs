@@ -451,9 +451,6 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
             ResizeColumnToRows(padding);
         }
 
-            column.Width = longestIndentationAndTextWidth + SmallImageSize.Width + horizontalScrollOffset + padding;
-        }
-
         private void PopulateTreeView(ConnectionTreeModel newModel)
         {
             SetObjects(GetTreeRoots(newModel));
