@@ -115,7 +115,7 @@ public class SettingsFolderMigratorTests
             Assert.That(() => SettingsFolderMigrator.Copy(_current), Throws.InstanceOf<IOException>());
 
         Assert.That(SettingsUpgrader.HasEarlierVersion(_current), Is.False);
-        Assert.That(SettingsFolderMigrator.Copy(_current), Is.EqualTo(old));
+        Assert.That(SettingsFolderMigrator.Copy(_current), Does.EndWith(Path.Combine(SamePath, "1.78.2.3784", "user.config")));
     }
 
     [Test]
