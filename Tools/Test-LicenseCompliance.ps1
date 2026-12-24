@@ -58,6 +58,7 @@ foreach ($project in $projects) {
     }
 }
 
+$licenseTexts = [System.Collections.Generic.List[string]]::new()
 $rows = foreach ($name in $packages.Keys | Sort-Object) {
     $id, $version = $name -split '/'
     $nuspec = [xml](Get-Content (Get-ChildItem $packages[$name] -Filter *.nuspec -File)[0].FullName -Raw)
@@ -67,6 +68,9 @@ $rows = foreach ($name in $packages.Keys | Sort-Object) {
         elseif ($license) { "file: $($license.InnerText)" }
         elseif ($metadata.licenseUrl) { $metadata.licenseUrl }
         else { 'none' }
+    if ($declared.StartsWith('file: ')) {
+        $licenseTexts.AddRange([string[]] @('', "## License of $id $version", '', '```text') + @(Get-Content (Join-Path $packages[$name] $license.InnerText)) + '```')
+    }
     $reviewed = $policy.reviewed[$id]
     $result = if ($policy.known -contains $declared) { $declared }
         elseif ($reviewed -and $reviewed.declared -eq $declared) { $reviewed.license }
@@ -79,8 +83,8 @@ $report = @("# Packages distributed with Huherko Remote", '', '| Package | Versi
 $report += $rows | ForEach-Object { "| $($_.Id) | $($_.Version) | $($_.License) | $($_.Declared) | $($_.Copyright -replace '\|', '/') | $($_.Authors -replace '\|', '/') | $($_.Url) |" }
 $report += '', "Problems: $($problems.Count)"
 $report += $problems | ForEach-Object { "- $_" }
-Set-Content $ReportPath $report -Encoding utf8
-$report | Write-Host
+Set-Content $ReportPath ($report + $licenseTexts) -Encoding utf8
+$report + $licenseTexts | Write-Host
 if ($problems.Count -gt 0) {
     $problems | ForEach-Object { Write-Host "::error title=License compliance::$_" }
     exit 1

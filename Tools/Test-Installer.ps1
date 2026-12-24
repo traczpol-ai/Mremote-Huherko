@@ -25,7 +25,14 @@ $problems = [System.Collections.Generic.List[string]]::new()
 
 function Invoke-Msi([string] $Action, [string] $Target) {
     $log = Join-Path ([System.IO.Path]::GetTempPath()) "msi-$([guid]::NewGuid()).log"
-    $process = Start-Process msiexec.exe -ArgumentList "$Action `"$Target`" /qn /norestart /l*v `"$log`"" -Wait -PassThru
+    Write-Host "msiexec $Action $Target"
+    $process = Start-Process msiexec.exe -ArgumentList "$Action `"$Target`" /qn /norestart /l*v `"$log`"" -PassThru
+    $process.Handle | Out-Null # Without it the exit code gets lost.
+    if (!$process.WaitForExit(300000)) {
+        Get-Content $log -Tail 60 | Write-Host
+        Get-Process | Where-Object { $_.Path -like '*mRemoteNG*' -or $_.Name -eq 'msiexec' } | Out-String | Write-Host
+        throw "msiexec $Action has not finished after 5 minutes"
+    }
     if ($process.ExitCode -notin 0, 3010) {
         # What a failed action logs stands right above its 'Return value 3'.
         Get-Content $log | Select-String -Pattern 'Return value 3' -Context 40, 0 | Select-Object -First 1 | Out-String -Width 400 | Write-Host
@@ -52,10 +59,11 @@ function Test-Start([string] $Folder, [string] $Name) {
         Write-Host "Running, window title: '$title'"
         if ($title -notlike "$Name - confCons.xml*") { $problems.Add("The window of $Name has the title '$title'") }
         $app.Kill($true)
-        $app.WaitForExit()
+        if (!$app.WaitForExit(60000)) { throw "$Name could not be stopped" }
     }
     $crashes = @(Get-WinEvent -FilterHashtable @{ LogName = 'Application'; ProviderName = '.NET Runtime', 'Application Error'; StartTime = $started } -ErrorAction Ignore |
         Where-Object { $_.Message -like '*mRemoteNG*' })
+    Write-Host "Crashes: $($crashes.Count)"
     if ($crashes.Count -gt 0) { $problems.Add("$Name crashed: $($crashes[0].Message)") }
 
     $log = Join-Path $env:LOCALAPPDATA 'mRemoteNG Connection Manager\mRemoteNG Connection Manager.log'
@@ -143,6 +151,8 @@ foreach ($file in Get-ChildItem $installDir -File -Recurse) {
     if ((Get-Hash $file.FullName) -ne (Get-Hash $built)) { $problems.Add("$relative differs from the build") }
 }
 Write-Host "Compared $compared installed files with the build"
+# The build output has native files of other platforms and symbols, which are not installed.
+if ($compared -lt 100) { throw "Only $compared files are left of the application after the upgrade" }
 $notices = 'License.txt', 'Credits.txt', 'Licenses\COPYING.txt', 'Licenses\CREDITS.md', 'Licenses\THIRD_PARTY_NOTICES.md'
 foreach ($required in @('mRemoteNG.exe', 'mRemoteNG.dll', 'PuTTYNG.exe') + $notices + $ChangedFiles + $plugins.ForEach({ "Plugins\$_.dll" })) {
     if (!(Test-Path (Join-Path $installDir $required))) { $problems.Add("$required is missing after the upgrade") }
