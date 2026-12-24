@@ -10,6 +10,7 @@ using mRemoteNG.App;
 using mRemoteNG.Plugins;
 using mRemoteNG.Properties;
 using mRemoteNG.Resources.Language;
+using mRemoteNG.Themes;
 using mRemoteNG.UI;
 using mRemoteNG.UI.Controls;
 
@@ -58,6 +59,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             _txtFolder = new MrngTextBox
             {
                 Anchor = AnchorStyles.Left | AnchorStyles.Right,
+                BorderStyle = BorderStyle.FixedSingle,
                 Width = 320,
                 ReadOnly = false
             };
@@ -103,6 +105,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             _txtPluginPanel = new MrngTextBox
             {
                 Anchor = AnchorStyles.Left | AnchorStyles.Right,
+                BorderStyle = BorderStyle.FixedSingle,
                 Width = 220,
                 Text = string.Empty
             };
@@ -189,6 +192,13 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             Controls.Add(headerPanel);
 
             ApplyTheme();
+        }
+
+        protected override void ApplyTheme()
+        {
+            base.ApplyTheme();
+            // Windows draws the lines of the list in white on the dark background.
+            _lvPlugins.GridLines = !ThemeManager.getInstance().IsActiveThemeDark;
         }
 
         public override string PageName

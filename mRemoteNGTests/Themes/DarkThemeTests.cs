@@ -58,6 +58,7 @@ public class DarkThemeTests
     // Windows draws these controls black on black when they are disabled, or with a white frame.
     [TestCase(typeof(SecurityPage))]
     [TestCase(typeof(BackupPage))]
+    [TestCase(typeof(PluginsPage))]
     public void TheControlsOfThePageFollowTheTheme(Type pageType)
     {
         using OptionsPage page = (OptionsPage)Activator.CreateInstance(pageType);
@@ -85,6 +86,14 @@ public class DarkThemeTests
 
         Assert.That(backgrounds, Does.Not.Contain(Color.Salmon));
         Assert.That(backgrounds, Does.Contain(manager.ActiveTheme.ExtendedPalette.getColor("List_Header_Background")));
+    }
+
+    [Test]
+    public void ThePluginListHasNoWhiteLines()
+    {
+        using PluginsPage page = new();
+
+        Assert.That(page.Controls.OfType<ListView>().Single().GridLines, Is.False);
     }
 
     private static IEnumerable<Control> Descendants(Control parent) =>
