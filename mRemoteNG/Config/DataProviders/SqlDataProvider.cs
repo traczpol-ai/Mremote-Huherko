@@ -16,6 +16,9 @@ namespace mRemoteNG.Config.DataProviders
 
         public DataTable Load()
         {
+            if (DatabaseConnector is MSSqlDatabaseConnector)
+                return LoadFromSqlServer();
+
             DataTable dataTable = new();
             System.Data.Common.DbCommand dbQuery = DatabaseConnector.DbCommand("SELECT * FROM tblCons ORDER BY PositionID ASC");
             DatabaseConnector.AssociateItemToThisConnector(dbQuery);
@@ -27,6 +30,27 @@ namespace mRemoteNG.Config.DataProviders
                 dataTable.Load(dbDataReader);
             dbDataReader.Close();
             return dataTable;
+        }
+
+        private DataTable LoadFromSqlServer()
+        {
+            if (!DatabaseConnector.IsConnected)
+                OpenConnection();
+
+            DataTable dataTable = new();
+            using OdbcCommand selectCommand = (OdbcCommand)DatabaseConnector.DbCommand("SELECT * FROM tblCons ORDER BY PositionID ASC");
+            using OdbcDataAdapter dataAdapter = new(selectCommand);
+            dataAdapter.FillSchema(dataTable, SchemaType.Source);
+
+            // The driver reports varchar(max) with the length 0, which would allow no text at all in it.
+            foreach (DataColumn column in dataTable.Columns)
+                if (column.DataType == typeof(string) && column.MaxLength == 0)
+                    column.MaxLength = -1;
+
+            dataAdapter.Fill(dataTable);
+
+            // Without a row the serializer makes the columns itself, as for a table that does not exist.
+            return dataTable.Rows.Count > 0 ? dataTable : new DataTable();
         }
 
         public void Save(DataTable dataTable)

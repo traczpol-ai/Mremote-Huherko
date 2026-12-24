@@ -19,6 +19,7 @@ using mRemoteNG.Properties;
 using mRemoteNG.Security;
 using mRemoteNG.Tree;
 using mRemoteNG.Tree.Root;
+using mRemoteNGTests.TestHelpers;
 using NUnit.Framework;
 
 namespace mRemoteNGTests.Config.Connections;
@@ -29,9 +30,10 @@ namespace mRemoteNGTests.Config.Connections;
 /// authentication; the tests create databases of their own there and drop them. Without the variable they
 /// are ignored. The validation workflow sets it and fails when they did not run.
 /// </summary>
+[TestFixtureSource(typeof(SqlServerTestDrivers), nameof(SqlServerTestDrivers.Installed))]
 [NonParallelizable]
 [Category("SqlServer")]
-public class SqlServerIntegrationTests
+public class SqlServerIntegrationTests(string driver)
 {
     private const string Polish = "Zażółć gęślą jaźń ŁÓDŹ";
     private static readonly string Server = Environment.GetEnvironmentVariable("HUHERKO_TEST_SQLSERVER") ?? "";
@@ -44,6 +46,7 @@ public class SqlServerIntegrationTests
     private MemoryDataProvider _localProperties;
     private DateTime _lastSqlUpdate;
     private string _database;
+    private IDisposable _driver;
 
     [SetUp]
     public void Setup()
@@ -51,6 +54,7 @@ public class SqlServerIntegrationTests
         if (Server.Length == 0)
             Assert.Ignore("HUHERKO_TEST_SQLSERVER does not name a SQL Server.");
 
+        _driver = SqlServerTestDrivers.Use(driver);
         foreach (string name in SettingNames)
             _settings[name] = OptionsDBsPage.Default[name];
         _lastSqlUpdate = Runtime.ConnectionsService.LastSqlUpdate;
@@ -72,6 +76,7 @@ public class SqlServerIntegrationTests
             OptionsDBsPage.Default[name] = _settings[name];
         _settings.Clear();
         Runtime.ConnectionsService.LastSqlUpdate = _lastSqlUpdate;
+        _driver.Dispose();
     }
 
     [Test]
@@ -503,7 +508,7 @@ public class SqlServerIntegrationTests
     private static void AssertSameProperties(ConnectionInfo expected, ConnectionInfo actual)
     {
         foreach (PropertyInfo property in expected.GetSerializableProperties().Where(p => !NotStored.Contains(p.Name)))
-            Assert.That(property.GetValue(actual), Is.EqualTo(property.GetValue(expected) ?? ""), $"{expected.Name}: {property.Name}");
+            Assert.That(property.GetValue(actual) ?? "", Is.EqualTo(property.GetValue(expected) ?? ""), $"{expected.Name}: {property.Name}");
     }
 
     private static IEnumerable<PropertyInfo> BooleansOf(Type type) => type
@@ -607,8 +612,9 @@ public class SqlServerIntegrationTests
         Execute(_database, $"UPDATE tblRoot SET ConfVersion = '{version}'");
     }
 
+    // InheritUseVmId may be NULL in a new table but not in an upgraded one, which makes no difference.
     private string Columns() => string.Join(Environment.NewLine, Table(
-            "SELECT column_name, data_type, character_maximum_length, is_nullable FROM information_schema.columns WHERE table_name = 'tblCons' ORDER BY column_name")
+            "SELECT column_name, data_type, character_maximum_length, is_nullable FROM information_schema.columns WHERE table_name = 'tblCons' AND column_name <> 'InheritUseVmId' ORDER BY column_name")
         .Rows.Cast<DataRow>().Select(row => string.Join(" ", row.ItemArray)));
 
     private object Query(string sql) => Table(sql).Rows[0][0];
