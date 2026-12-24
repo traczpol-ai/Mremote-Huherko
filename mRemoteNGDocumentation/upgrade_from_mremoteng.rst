@@ -21,8 +21,18 @@ stay.
 
 Portable version
 ================
-Unpack Huherko Remote into a new folder and copy ``confCons.xml``, ``mRemoteNG.settings``, ``extApps.xml``,
-``pnlLayout.xml`` and the ``Themes`` folder of the old one into it.
+Close mRemoteNG and unpack Huherko Remote into a new folder. Copy these files and folders of the old one into it,
+as far as they exist:
+
+- ``confCons.xml`` and its backups (``confCons.xml.*``), and any other connection files you keep there
+- ``mRemoteNG.settings``, ``extApps.xml``, ``pnlLayout.xml``, ``LocalConnectionProperties.xml`` and
+  ``credentialRepositories.xml``, with the credential files that it names
+- ``mremoteng.profiles.db``. Without it, the connections of user profiles are missing
+- ``mremoteng.settings.db``, ``mremoteng.keystore.json`` and ``mremoteng.dpapi.bin``. They belong together
+- ``ssh-transfer-known-hosts``
+- the ``Themes`` folder, and plugins of your own from ``Plugins``
+
+Keep the old folder until you have checked your connections and options in Huherko Remote.
 
 What keeps the name mRemoteNG
 =============================

@@ -118,7 +118,7 @@ When to delete them
 Delete a ``.bak`` copy yourself when both are true:
 
 - the connections, with their passwords, open correctly in this version, also after a restart;
-- you no longer need a version of Huherko Remote that cannot open the new format.
+- you no longer need a version of mRemoteNG or Huherko Remote that cannot open the new format.
 
 Until then, keep it: it is the only way back to an older version. If you changed the password because
 someone else may know it, also delete the backups made before the change, once the current file opens

@@ -58,7 +58,7 @@ Log4Net is an external library on which mRepoteNG application relies on. While t
 
 1. Download latest version of log4net from `apache.org <http://archive.apache.org/dist/logging/log4net/binaries/>`_ - currently is v2.0.15
 
-2. Copy log4net.dll from net40 folder into Huherko Remote install folder (default *C:\\Program Files (x86)\\mRemoteNG\\* )
+2. Copy log4net.dll from net40 folder into mRemoteNG install folder (default *C:\\Program Files (x86)\\mRemoteNG\\* )
    
 3. Edit *mRemoteNG.exe.config* and add the following section under the assembly binding for ``WeifenLuo.WinFormsUI.Docking``
 
