@@ -77,6 +77,8 @@ public class MySqlIntegrationTests
         Assert.That(Load(), Is.EquivalentTo(new[] { "second 0", "second 1" }));
         Assert.That(Count("tblRoot"), Is.EqualTo(1));
         Assert.That(Count("tblUpdate"), Is.EqualTo(1));
+        // The server numbers the rows, also those that were added to a list that was there.
+        Assert.That(Execute(_database, "SELECT COUNT(*) FROM tblCons WHERE ID < 1"), Is.EqualTo(0));
     }
 
     [Test]
@@ -109,7 +111,8 @@ public class MySqlIntegrationTests
         {
             Assert.That(task.IsFaulted, Is.False, () => task.Exception!.ToString());
             Assert.That(watch.Elapsed, Is.LessThan(TimeSpan.FromSeconds(20)), "The save does not wait for the other client.");
-            Thread.Sleep(50);
+            // The server renews this table only if nobody has read it for a tenth of a second.
+            Thread.Sleep(300);
         }
 
         Execute(other, transaction, $"UPDATE tblCons SET ConstantID = CONCAT('!', ConstantID) WHERE ConstantID > '{held}'");

@@ -35,6 +35,15 @@ namespace HuherkoRemote.Config.DataProviders
             if (dbDataReader.HasRows)
                 dataTable.Load(dbDataReader);
             dbDataReader.Close();
+
+            // A new row needs a value here before the server gives it the real one. Negative ones are never in the database.
+            if (dataTable.Columns["ID"] is { } id)
+            {
+                id.AutoIncrementSeed = -1;
+                id.AutoIncrementStep = -1;
+                id.AutoIncrement = true;
+            }
+
             return dataTable;
         }
 
