@@ -1,0 +1,26 @@
+name: probe
+on:
+  push:
+    branches: [tmp/odbc-probe]
+permissions: { contents: read }
+jobs:
+  p:
+    runs-on: windows-2025
+    steps:
+      - shell: pwsh
+        run: |
+          Get-OdbcDriver -Platform 64-bit | ft Name,Version | Out-String | Write-Host
+          Get-ItemProperty 'HKLM:\SOFTWARE\ODBC\ODBCINST.INI\ODBC Drivers' | Out-String | Write-Host
+          sqllocaldb info; sqllocaldb versions
+          sqllocaldb start MSSQLLocalDB; sqllocaldb info MSSQLLocalDB
+          Get-Service *sql* | ft -auto | Out-String | Write-Host
+          (Get-ChildItem Env:) | ? Name -match sql | Out-String | Write-Host
+          Get-Command sqlcmd -all -ea 0 | Out-String | Write-Host
+          Get-Module -ListAvailable SqlServer | Out-String | Write-Host
+          (Get-Culture).Name; [System.Text.Encoding]::GetEncoding([int](Get-ItemProperty HKLM:\SYSTEM\CurrentControlSet\Control\Nls\CodePage).ACP).EncodingName
+          sqlcmd -S '(localdb)\MSSQLLocalDB' -Q "select @@version, serverproperty('IsIntegratedSecurityOnly'), serverproperty('collation')"
+          $c = [System.Data.Odbc.OdbcConnection]::new
+          foreach ($d in 'ODBC Driver 18 for SQL Server','ODBC Driver 17 for SQL Server') { foreach ($t in 'yes','no') {
+            try { $c = [System.Data.Odbc.OdbcConnection]::new("Driver={$d};Server=(localdb)\MSSQLLocalDB;Trusted_Connection=yes;Encrypt=yes;TrustServerCertificate=$t"); $c.Open(); "$d $t ok $($c.Database)"; $c.Close() } catch { "$d $t $($_.Exception.InnerException.Message)"; $_.Exception.InnerException.Errors | % { "  $($_.SQLState) $($_.NativeError)" } } } }
+          choco search sql-server-express --exact; choco search sql-server-2022 --exact
+          exit 0
