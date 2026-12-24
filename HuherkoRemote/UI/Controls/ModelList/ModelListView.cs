@@ -340,7 +340,7 @@ namespace HuherkoRemote.UI.Controls.ModelList
 
         private void FillFreeSpace()
         {
-            if (Columns.Cast<ModelListColumn>().FirstOrDefault(column => column.FillsFreeSpace) is not { } filling)
+            if (AllColumns.FirstOrDefault(column => column.FillsFreeSpace && column.Index >= 0) is not { } filling)
                 return;
             int width = ClientSize.Width - Columns.Cast<ColumnHeader>().Where(column => column != filling).Sum(column => column.Width);
             if (width > 0 && filling.Width != width)
