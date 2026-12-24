@@ -184,7 +184,7 @@ function Stop-App([string] $QuestionName = 'at-end') {
         $question = [Native]::Windows() | Where-Object { $_.Pid -eq $app.Id -and $_.Class -eq '#32770' } | Select-Object -First 1
         if ($question) {
             Write-Host "Question at the end: $question"
-            Save-Window "question-$QuestionName" $question
+            Save-Window "question-$(Get-Date -Format HHmmss)" $question
             $no = [Native]::Children($question.Handle) | Where-Object Title -eq 'No' | Select-Object -First 1
             if ($no) { [Native]::Click($no.X + $no.W / 2, $no.Y + $no.H / 2) }
         }
@@ -385,7 +385,7 @@ else { Write-Host 'No saved layout' }
 
 # ---- Light theme
 Step 'main window' {
-    Start-App ''
+    Start-App 'splash2'
     Set-MainWindow; Move-MouseAway
     Click-Element $app.Id 'Domain controller' 'ListItem', 'DataItem', 'TreeItem', 'Text', 'Edit' 60
     Start-Sleep -Seconds 1; Move-MouseAway
@@ -413,7 +413,7 @@ Step 'dark theme' {
     Set-Option 'OptionsThemePage' 'ThemeName' 'vs2015darkNG'
     Set-Option 'OptionsThemePage' 'IsActiveThemeDark' 'True'
     Set-Option 'OptionsThemePage' 'ThemingActive' 'True'
-    Start-App ''
+    Start-App 'splash3'
     Set-MainWindow
     Click-Element $app.Id 'Domain controller' 'ListItem', 'DataItem', 'TreeItem', 'Text', 'Edit' 60
     Start-Sleep -Seconds 1; Move-MouseAway
@@ -429,7 +429,7 @@ Step 'Polish' {
     Set-Option 'OptionsThemePage' 'ThemeName' 'vs2015lightNG'
     Set-Option 'OptionsThemePage' 'IsActiveThemeDark' 'False'
     Set-Option 'Settings' 'OverrideUICulture' 'pl'
-    Start-App ''
+    Start-App 'splash4'
     Set-MainWindow
     Click-Element $app.Id 'Domain controller' 'ListItem', 'DataItem', 'TreeItem', 'Text', 'Edit' 60
     Start-Sleep -Seconds 1; Move-MouseAway
