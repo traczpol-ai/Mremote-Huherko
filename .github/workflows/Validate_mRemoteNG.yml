@@ -328,7 +328,7 @@ jobs:
           }
           Write-Host 'The MSI contains every required application file.'
 
-      # The second MSI stands for an older version: one library has other content under
+      # The second MSI stands for an older build of the same version: one library has other content under
       # the same file version, one has a higher file
       # version, and there is one file more.
       - name: Test installation, upgrade and removal
@@ -352,7 +352,7 @@ jobs:
           [System.IO.File]::WriteAllBytes($higherVersion, $bytes)
           $obsolete = Join-Path $buildDir 'obsolete-in-test.txt'
           Set-Content $obsolete 'older build'
-          & $env:MSBUILD_EXE mRemoteNGInstaller\Installer\Installer.wixproj /t:Rebuild /p:TestProductVersion=1.78.1.0 /p:Configuration=Release /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
+          & $env:MSBUILD_EXE mRemoteNGInstaller\Installer\Installer.wixproj /t:Rebuild /p:Configuration=Release /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
           if ($LASTEXITCODE -ne 0) { throw "Building the older MSI failed with exit code $LASTEXITCODE" }
           Move-Item @(Get-ChildItem $output -Filter *.msi -File -Recurse)[0].FullName $oldMsi
           foreach ($file in $originals.Keys) { [System.IO.File]::WriteAllBytes($file, $originals[$file]) }
