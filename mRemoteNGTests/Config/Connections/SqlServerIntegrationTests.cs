@@ -1,0 +1,613 @@
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Common;
+using System.Diagnostics;
+using System.Linq;
+using System.Reflection;
+using System.Threading.Tasks;
+using mRemoteNG.App;
+using mRemoteNG.Config.Connections;
+using mRemoteNG.Config.Connections.Multiuser;
+using mRemoteNG.Config.DatabaseConnectors;
+using mRemoteNG.Config.DataProviders;
+using mRemoteNG.Config.Serializers.ConnectionSerializers.Sql;
+using mRemoteNG.Config.Serializers.Versioning;
+using mRemoteNG.Connection;
+using mRemoteNG.Container;
+using mRemoteNG.Properties;
+using mRemoteNG.Security;
+using mRemoteNG.Tree;
+using mRemoteNG.Tree.Root;
+using NUnit.Framework;
+
+namespace mRemoteNGTests.Config.Connections;
+
+/// <summary>
+/// Saves and loads connections on a real Microsoft SQL Server, through the same settings, loader and
+/// saver as the application. The server is the one in HUHERKO_TEST_SQLSERVER, signed in to with Windows
+/// authentication; the tests create databases of their own there and drop them. Without the variable they
+/// are ignored. The validation workflow sets it and fails when they did not run.
+/// </summary>
+[NonParallelizable]
+[Category("SqlServer")]
+public class SqlServerIntegrationTests
+{
+    private const string Polish = "Zażółć gęślą jaźń ŁÓDŹ";
+    private static readonly string Server = Environment.GetEnvironmentVariable("HUHERKO_TEST_SQLSERVER") ?? "";
+
+    private static readonly string[] SettingNames =
+        ["SQLServerType", "SQLHost", "SQLDatabaseName", "SQLUser", "SQLPass", "SQLReadOnly", "SQLTrustServerCertificate"];
+
+    private readonly Dictionary<string, object> _settings = [];
+    private readonly List<string> _logins = [];
+    private MemoryDataProvider _localProperties;
+    private DateTime _lastSqlUpdate;
+    private string _database;
+
+    [SetUp]
+    public void Setup()
+    {
+        if (Server.Length == 0)
+            Assert.Ignore("HUHERKO_TEST_SQLSERVER does not name a SQL Server.");
+
+        foreach (string name in SettingNames)
+            _settings[name] = OptionsDBsPage.Default[name];
+        _lastSqlUpdate = Runtime.ConnectionsService.LastSqlUpdate;
+        _localProperties = new MemoryDataProvider();
+        CreateDatabase("Polish_CI_AS");
+    }
+
+    [TearDown]
+    public void Teardown()
+    {
+        if (_settings.Count == 0)
+            return;
+
+        DropDatabase();
+        foreach (string login in _logins)
+            Execute("master", $"DROP LOGIN [{login}]");
+        _logins.Clear();
+        foreach (string name in SettingNames)
+            OptionsDBsPage.Default[name] = _settings[name];
+        _settings.Clear();
+        Runtime.ConnectionsService.LastSqlUpdate = _lastSqlUpdate;
+    }
+
+    [Test]
+    public void AnEmptyDatabaseGetsTheSchemaOnTheFirstLoad()
+    {
+        ConnectionTreeModel tree = Load();
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(ConnectionsOf(tree), Is.Empty);
+            Assert.That(Query("SELECT ConfVersion FROM tblRoot"), Is.EqualTo("3.3"));
+            Assert.That(Query("SELECT COUNT(*) FROM sys.tables WHERE name IN ('tblCons', 'tblRoot', 'tblUpdate')"), Is.EqualTo(3));
+        });
+    }
+
+    [Test]
+    public void EverySavedPropertyIsLoadedAgain()
+    {
+        ConnectionInfo saved = PolishConnection();
+        ConnectionInfo inverted = Connection("inverted");
+        foreach (PropertyInfo property in BooleansOf(typeof(ConnectionInfo)))
+            property.SetValue(inverted, !(bool)property.GetValue(inverted));
+        ConnectionInfo inheriting = Connection("inheriting");
+        foreach (PropertyInfo property in BooleansOf(typeof(ConnectionInfoInheritance)).Where(p => p.Name != "EverythingInherited"))
+            property.SetValue(inheriting.Inheritance, true);
+
+        Save(Tree(saved, inverted, inheriting));
+        Dictionary<string, ConnectionInfo> loaded = ConnectionsOf(Load()).ToDictionary(c => c.ConstantID);
+
+        Assert.Multiple(() =>
+        {
+            AssertSameProperties(saved, loaded[saved.ConstantID]);
+            AssertSameProperties(inverted, loaded[inverted.ConstantID]);
+            foreach (PropertyInfo property in BooleansOf(typeof(ConnectionInfoInheritance)).Where(p => !NotStored.Contains(p.Name)))
+            {
+                Assert.That(property.GetValue(loaded[inheriting.ConstantID].Inheritance), Is.True, $"Inherit {property.Name}");
+                Assert.That(property.GetValue(loaded[saved.ConstantID].Inheritance), Is.False, $"Inherit {property.Name}");
+            }
+        });
+    }
+
+    [Test]
+    public void FoldersOrderAndChangesAreKept()
+    {
+        ContainerInfo folder = new() { Name = "Folder ąę" };
+        ConnectionInfo first = Connection("first");
+        ConnectionInfo second = Connection("second");
+        folder.AddChild(first);
+        folder.AddChild(second);
+        Save(Tree(folder, Connection("third")));
+
+        ConnectionTreeModel tree = Load();
+        ContainerInfo loadedFolder = ConnectionsOf(tree).OfType<ContainerInfo>().Single();
+        Assert.That(ConnectionsOf(tree).Select(c => c.Name), Is.EqualTo(new[] { "Folder ąę", "first", "second", "third" }));
+
+        // change one, remove one, add one
+        loadedFolder.Children[0].Hostname = "changed.example";
+        loadedFolder.RemoveChild(loadedFolder.Children[1]);
+        loadedFolder.AddChild(Connection("fourth"));
+        Save(tree);
+
+        ConnectionTreeModel again = Load();
+        Assert.Multiple(() =>
+        {
+            Assert.That(ConnectionsOf(again).Select(c => c.Name), Is.EqualTo(new[] { "Folder ąę", "first", "fourth", "third" }));
+            Assert.That(ConnectionsOf(again).Single(c => c.Name == "first").Hostname, Is.EqualTo("changed.example"));
+            Assert.That(ConnectionsOf(again).Single(c => c.Name == "fourth").Parent.Name, Is.EqualTo("Folder ąę"));
+        });
+    }
+
+    [TestCase(1)]
+    [TestCase(4000)]
+    [TestCase(4001)]
+    [TestCase(8001)]
+    [TestCase(100_000)]
+    public void PluginDataOfAnyLengthIsKept(int length)
+    {
+        ConnectionInfo connection = Connection("plugin");
+        connection.ReplacePluginProperties([new("key", new string('ż', length))]);
+        Save(Tree(connection));
+
+        // as a new row and as a change of an existing one
+        ConnectionTreeModel tree = Load();
+        ConnectionInfo loaded = ConnectionsOf(tree).Single();
+        Assert.That(loaded.PluginProperties["key"] == new string('ż', length), Is.True);
+        loaded.ReplacePluginProperties([new("key", new string('ą', length + 1))]);
+        Save(tree);
+
+        Assert.That(ConnectionsOf(Load()).Single().PluginProperties["key"] == new string('ą', length + 1), Is.True);
+    }
+
+    [Test]
+    public void NullsInTheTableAreKeptUntilTheConnectionIsSaved()
+    {
+        Save(Tree(Connection("nulls")));
+        Execute(_database, "UPDATE tblCons SET RdpVersion = NULL, TerminalBackend = NULL, PluginData = NULL, EC2Region = NULL, InheritUseVmId = 0");
+
+        ConnectionTreeModel tree = Load();
+        Assert.That(ConnectionsOf(tree).Single().Name, Is.EqualTo("nulls"));
+        ConnectionsOf(tree).Single().Description = "changed";
+        Save(tree);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(Query("SELECT Description FROM tblCons"), Is.EqualTo("changed"));
+            Assert.That(Query("SELECT PluginData FROM tblCons"), Is.EqualTo(""));
+            Assert.That(Query("SELECT RdpVersion FROM tblCons"), Is.Not.EqualTo(DBNull.Value));
+        });
+    }
+
+    [Test]
+    public void AValueThatIsTooLongIsRefusedAndNothingIsLost()
+    {
+        Save(Tree(Connection("kept")));
+        ConnectionTreeModel tree = Load();
+        ConnectionsOf(tree).Single().Name = new string('x', 129);
+        ConnectionTreeModel fresh = Tree(Connection("other"), Connection(new string('x', 129)));
+
+        Exception changed = Assert.Catch(() => Save(tree));
+        Exception inserted = Assert.Catch(() => Save(fresh));
+        TestContext.Out.WriteLine($"changed: {changed.GetType()}: {changed.Message}");
+        TestContext.Out.WriteLine($"inserted: {inserted.GetType()}: {inserted.Message}");
+
+        Assert.That(ConnectionsOf(Load()).Single().Name, Is.EqualTo("kept"));
+    }
+
+    // The columns are varchar, so a character outside the code page of the database was never kept.
+    [Test]
+    public void ACharacterTheDatabaseCannotStoreIsReplacedAsBefore()
+    {
+        DropDatabase();
+        CreateDatabase("SQL_Latin1_General_CP1_CI_AS");
+        ConnectionInfo connection = Connection(Polish);
+        connection.Description = "é ü € 日本";
+        Save(Tree(connection));
+
+        ConnectionInfo loaded = ConnectionsOf(Load()).Single();
+        Assert.Multiple(() =>
+        {
+            Assert.That(loaded.Name, Is.EqualTo("Zazólc gesla jazn LÓDZ"));
+            Assert.That(loaded.Description, Is.EqualTo("é ü € ??"));
+        });
+    }
+
+    [Test]
+    public void APasswordProtectedDatabaseIsMarkedAndKeepsItsPasswords()
+    {
+        ConnectionInfo connection = Connection("protected");
+        connection.Password = "hasło;{}='\"";
+        ConnectionTreeModel tree = Tree(connection);
+        tree.RootNodes.OfType<RootNodeInfo>().Single().PasswordString = "Główne hasło";
+        tree.RootNodes.OfType<RootNodeInfo>().Single().Password = true;
+        Save(tree);
+
+        SqlConnectionListMetaData metaData;
+        DataTable table;
+        using (IDatabaseConnector connector = DatabaseConnectorFactory.DatabaseConnectorFromSettings())
+        {
+            metaData = new SqlDatabaseMetaDataRetriever().GetDatabaseMetaData(connector);
+            table = new SqlDataProvider(connector).Load();
+        }
+
+        using System.Security.SecureString key = SqlConnectionsLoader
+            .GetDecryptionKey(metaData, () => "Główne hasło".ConvertToSecureString()).Single();
+        ConnectionTreeModel loaded = new DataTableDeserializer(new mRemoteNG.Security.SymmetricEncryption.LegacyRijndaelCryptographyProvider(), key).Deserialize(table);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(ConnectionsOf(loaded).Single().Password == "hasło;{}='\"", Is.True);
+            Assert.That((string)table.Rows[0]["Password"], Does.Not.Contain("hasło"));
+        });
+    }
+
+    [Test]
+    public void AReadOnlyConnectionLoadsAndNeverWrites()
+    {
+        Save(Tree(Connection("original")));
+        OptionsDBsPage.Default.SQLReadOnly = true;
+
+        ConnectionTreeModel tree = Load();
+        Assert.That(ConnectionsOf(tree).Single().Name, Is.EqualTo("original"));
+        ConnectionsOf(tree).Single().Name = "changed";
+        Save(tree);
+
+        Assert.That(Query("SELECT Name FROM tblCons"), Is.EqualTo("original"));
+    }
+
+    // Each step only knows the columns of its own version, so a row has to survive all of them.
+    [TestCase("3.2")]
+    [TestCase("3.1")]
+    [TestCase("3.0")]
+    [TestCase("2.9")]
+    [TestCase("2.8")]
+    public void AnOlderSchemaIsUpgradedWithItsConnections(string version)
+    {
+        ConnectionInfo connection = PolishConnection();
+        Save(Tree(connection));
+        string current = Columns();
+        Downgrade(version);
+        Assert.That(Columns(), Is.Not.EqualTo(current));
+
+        using (IDatabaseConnector connector = DatabaseConnectorFactory.DatabaseConnectorFromSettings())
+        {
+            SqlConnectionListMetaData metaData = new SqlDatabaseMetaDataRetriever().GetDatabaseMetaData(connector);
+            Assert.That(metaData.ConfVersion, Is.EqualTo(new Version(version)));
+            int before = Runtime.MessageCollector.Messages.Count();
+            bool upgraded = new SqlDatabaseVersionVerifier(connector).VerifyDatabaseVersion(metaData.ConfVersion);
+            foreach (mRemoteNG.Messages.IMessage message in Runtime.MessageCollector.Messages.Skip(before))
+                TestContext.Out.WriteLine($"{message.Class}: {message.Text}");
+            Assert.That(upgraded, Is.True);
+        }
+
+        Assert.That(Query("SELECT ConfVersion FROM tblRoot"), Is.EqualTo("3.3"));
+        Assert.That(Columns(), Is.EqualTo(current));
+        ConnectionTreeModel tree = Load();
+        Assert.That(ConnectionsOf(tree).Single().Name, Is.EqualTo(connection.Name));
+        Assert.That(ConnectionsOf(tree).Single().Password == connection.Password, Is.True);
+        ConnectionsOf(tree).Single().Description = "after the upgrade";
+        Save(tree);
+        Assert.That(ConnectionsOf(Load()).Single().Description, Is.EqualTo("after the upgrade"));
+    }
+
+    // The first statement succeeds: an error behind it must neither be missed nor leave half an upgrade.
+    [Test]
+    public void AFailingUpgradeIsReportedAndRolledBack()
+    {
+        Save(Tree(Connection("kept")));
+        string columns = Columns();
+        using IDatabaseConnector connector = DatabaseConnectorFactory.DatabaseConnectorFromSettings();
+        connector.Connect();
+
+        DbException ex = Assert.Catch<DbException>(() => SqlVersionUpgradeExecutor.Upgrade(connector, new Version(9, 9),
+            "ALTER TABLE tblCons ADD NewColumn int NULL; UPDATE tblRoot SET Name = 'x'; ALTER TABLE tblNoSuchTable ADD Other int NULL;", ""));
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(ex.Message, Does.Contain("tblNoSuchTable"));
+            Assert.That(Columns(), Is.EqualTo(columns));
+            Assert.That(Query("SELECT ConfVersion FROM tblRoot"), Is.EqualTo("3.3"));
+        });
+    }
+
+    [Test]
+    public void AChangeOfAnotherUserIsNoticedOnce()
+    {
+        Save(Tree(Connection("original")));
+        Runtime.ConnectionsService.LastSqlUpdate = DateTime.Now.ToUniversalTime();
+        using SqlConnectionsUpdateChecker checker = new();
+
+        Assert.That(checker.IsUpdateAvailable(), Is.False);
+        System.Threading.Thread.Sleep(1100);
+        Save(Tree(Connection("other user")));
+        Assert.That(checker.IsUpdateAvailable(), Is.True);
+        Runtime.ConnectionsService.LastSqlUpdate = DateTime.Now.ToUniversalTime();
+        Assert.That(checker.IsUpdateAvailable(), Is.False);
+    }
+
+    // Both loaded the same state; each has changed another connection.
+    [Test]
+    public void ChangesOfTwoUsersInDifferentConnectionsAreBothKept()
+    {
+        Save(Tree(Connection("a"), Connection("b")));
+        using IDatabaseConnector one = DatabaseConnectorFactory.DatabaseConnectorFromSettings();
+        using IDatabaseConnector two = DatabaseConnectorFactory.DatabaseConnectorFromSettings();
+        SqlDataProvider first = new(one);
+        SqlDataProvider second = new(two);
+        DataTable tableOne = first.Load();
+        DataTable tableTwo = second.Load();
+        tableOne.Rows[0]["Description"] = "from one";
+        tableTwo.Rows[1]["Description"] = "from two";
+        // the same connection, but another property of it
+        tableTwo.Rows[0]["Hostname"] = "from-two";
+
+        foreach (DataTable table in new[] { tableOne, tableTwo })
+            table.PrimaryKey = [table.Columns["ConstantID"]];
+        first.Save(tableOne);
+        second.Save(tableTwo);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(Query("SELECT Description FROM tblCons WHERE Name = 'a'"), Is.EqualTo("from one"));
+            Assert.That(Query("SELECT Hostname FROM tblCons WHERE Name = 'a'"), Is.EqualTo("from-two"));
+            Assert.That(Query("SELECT Description FROM tblCons WHERE Name = 'b'"), Is.EqualTo("from two"));
+        });
+    }
+
+    [Test]
+    public void AConnectionDeletedByAnotherUserIsReportedAndNothingElseOfTheSaveIsWritten()
+    {
+        Save(Tree(Connection("a"), Connection("b")));
+        using IDatabaseConnector connector = DatabaseConnectorFactory.DatabaseConnectorFromSettings();
+        SqlDataProvider provider = new(connector);
+        DataTable table = provider.Load();
+        Execute(_database, "DELETE FROM tblCons WHERE Name = 'b'");
+        table.Rows[0]["Description"] = "changed";
+        table.Rows[1]["Description"] = "changed";
+
+        Assert.Catch<DBConcurrencyException>(() => provider.Save(table));
+        connector.Disconnect();
+
+        Assert.That(Query("SELECT Description FROM tblCons WHERE Name = 'a'"), Is.Not.EqualTo("changed"));
+    }
+
+    [Test]
+    public void SavesAtTheSameTimeLeaveOneCompleteList()
+    {
+        Save(Tree(Enumerable.Range(0, 20).Select(i => Connection($"start {i}")).ToArray()));
+        List<string> failures = [];
+
+        Task.WaitAll(Enumerable.Range(0, 4).Select(user => Task.Run(() =>
+        {
+            try
+            {
+                Save(Tree(Enumerable.Range(0, 20).Select(i => Connection($"user {user} {i}")).ToArray()), new MemoryDataProvider());
+            }
+            catch (Exception ex)
+            {
+                lock (failures) failures.Add($"{ex.GetType().Name}: {ex.Message}");
+            }
+        })).ToArray());
+
+        foreach (string failure in failures)
+            TestContext.Out.WriteLine(failure);
+        Assert.That(failures, Has.Count.LessThan(4));
+        // no save is written in part: every list that got through has all of its connections
+        DataTable names = Table("SELECT Name FROM tblCons");
+        Assert.That(names.Rows.Cast<DataRow>().GroupBy(row => ((string)row[0]).Split(' ')[1]).Select(group => group.Count()), Is.All.EqualTo(20));
+    }
+
+    [Test]
+    public void ALargeListIsSavedInReasonableTime()
+    {
+        ConnectionTreeModel tree = Tree(Enumerable.Range(0, 1500).Select(i => Connection($"connection {i}")).ToArray());
+        Stopwatch watch = Stopwatch.StartNew();
+        Save(tree);
+        TestContext.Out.WriteLine($"insert of 1500: {watch.ElapsedMilliseconds} ms");
+
+        ConnectionTreeModel loaded = Load();
+        foreach (ConnectionInfo connection in ConnectionsOf(loaded))
+            connection.Description = "changed";
+        watch.Restart();
+        Save(loaded);
+        TestContext.Out.WriteLine($"update of 1500: {watch.ElapsedMilliseconds} ms");
+        Assert.That(watch.Elapsed, Is.LessThan(TimeSpan.FromSeconds(60)));
+        watch.Restart();
+        Assert.That(ConnectionsOf(Load()).Count(c => c.Description == "changed"), Is.EqualTo(1500));
+        TestContext.Out.WriteLine($"load of 1500: {watch.ElapsedMilliseconds} ms");
+    }
+
+    // A value that broke out of its place could turn encryption or the certificate check off.
+    [TestCase("simple", "Simple-Passw0rd")]
+    [TestCase("semi;colon", "a;b=c;TrustServerCertificate=yes;Encrypt=no")]
+    [TestCase("br{ac}e", "{abc}")]
+    [TestCase("curly", "}{;}}Trusted_Connection=yes;x={")]
+    [TestCase("quotes", "\"'= x")]
+    [TestCase("użytkownik", "Zażółć;gęślą=jaźń}")]
+    public async Task ASqlServerLoginWithSpecialCharactersWorks(string user, string password)
+    {
+        CreateLogin(user, password);
+
+        Assert.That(await Test(_database, user, password), Is.EqualTo(ConnectionTestResult.ConnectionSucceded));
+        Assert.That(await Test(_database, user, password + "x"), Is.EqualTo(ConnectionTestResult.CredentialsRejected));
+
+        OptionsDBsPage.Default.SQLUser = user;
+        OptionsDBsPage.Default.SQLPass = OptionPasswords.Protect(password);
+        Save(Tree(Connection("by login")));
+        Assert.That(ConnectionsOf(Load()).Single().Name, Is.EqualTo("by login"));
+        Assert.That(Runtime.MessageCollector.Messages.Any(message => message.Text.Contains(password)), Is.False);
+    }
+
+    [Test]
+    public async Task TestConnectionNamesTheReason()
+    {
+        Assert.Multiple(async () =>
+        {
+            Assert.That(await Test(_database, "", ""), Is.EqualTo(ConnectionTestResult.ConnectionSucceded));
+            Assert.That(await Test("no such database", "", ""), Is.EqualTo(ConnectionTestResult.UnknownDatabase));
+            Assert.That(await Test(_database, "no_such_login", "x"), Is.EqualTo(ConnectionTestResult.CredentialsRejected));
+        });
+        Assert.That(await new DatabaseConnectionTester().TestConnectivity("mssql", "tcp:127.0.0.1,1", _database, "", "", true),
+            Is.EqualTo(ConnectionTestResult.ServerNotAccessible));
+    }
+
+    private static Task<ConnectionTestResult> Test(string database, string user, string password) =>
+        new DatabaseConnectionTester().TestConnectivity("mssql", Server, database, user, password, true);
+
+    // Not in the table, or left out by DataTableDeserializer.
+    private static readonly string[] NotStored =
+    [
+        "EC2InstanceId", "EC2Region", "ExternalAddressProvider", "ExternalCredentialProvider", "UserViaAPI", "EnvironmentTags",
+        "RDGatewayExternalCredentialProvider", "RDGatewayUserViaAPI", "RDGatewayAccessToken", "EverythingInherited", "Favorite",
+        "PluginProperties", "ICAEncryptionStrength", "Parent", "OpenConnections", "IsContainer", "IsDefault", "IsQuickConnect", "PleaseConnect",
+        "Color", "TabColor", "ConnectionFrameColor", "UseRedirectionServerName", "NetworkConnectionType",
+    ];
+
+    private static void AssertSameProperties(ConnectionInfo expected, ConnectionInfo actual)
+    {
+        foreach (PropertyInfo property in expected.GetSerializableProperties().Where(p => !NotStored.Contains(p.Name)))
+            Assert.That(property.GetValue(actual), Is.EqualTo(property.GetValue(expected) ?? ""), $"{expected.Name}: {property.Name}");
+    }
+
+    private static IEnumerable<PropertyInfo> BooleansOf(Type type) => type
+        .GetProperties(BindingFlags.Public | BindingFlags.Instance)
+        .Where(p => p.PropertyType == typeof(bool) && p.CanWrite && p.GetSetMethod() != null && !NotStored.Contains(p.Name));
+
+    private static ConnectionInfo Connection(string name)
+    {
+        ConnectionInfo connection = new() { Name = name, Hostname = "host.example" };
+        // A new connection takes the default inheritance, which other tests may leave turned on.
+        connection.Inheritance.TurnOffInheritanceCompletely();
+        return connection;
+    }
+
+    private static ConnectionInfo PolishConnection()
+    {
+        ConnectionInfo connection = Connection(Polish);
+        connection.Description = string.Concat(Enumerable.Repeat("ąćęłńóśźż'\"", 100))[..1024];
+        connection.Username = "użytkownik";
+        connection.Domain = "domena; {x} ?";
+        connection.Password = "Hasło ąę €";
+        connection.RDGatewayPassword = "brama ś";
+        connection.VNCProxyPassword = "ż";
+        connection.UserField = " odstępy z przodu";
+        connection.MacAddress = "";
+        connection.SSHOptions = new string('ś', 1024);
+        connection.Port = 65535;
+        return connection;
+    }
+
+    private static ConnectionTreeModel Tree(params ConnectionInfo[] children)
+    {
+        RootNodeInfo root = new(RootNodeType.Connection);
+        foreach (ConnectionInfo child in children)
+            root.AddChild(child);
+        ConnectionTreeModel tree = new();
+        tree.AddRootNode(root);
+        return tree;
+    }
+
+    private static List<ConnectionInfo> ConnectionsOf(ConnectionTreeModel tree) =>
+        tree.RootNodes.OfType<RootNodeInfo>().First().GetRecursiveChildList().ToList();
+
+    private void Save(ConnectionTreeModel tree) => Save(tree, _localProperties);
+
+    private static void Save(ConnectionTreeModel tree, MemoryDataProvider localProperties) =>
+        new SqlConnectionsSaver(new SaveFilter(), new LocalConnectionPropertiesXmlSerializer(), localProperties).Save(tree);
+
+    private ConnectionTreeModel Load() =>
+        new SqlConnectionsLoader(new LocalConnectionPropertiesXmlSerializer(), _localProperties).Load();
+
+    private void CreateDatabase(string collation)
+    {
+        _database = "HuherkoTest_" + Guid.NewGuid().ToString("N");
+        OptionsDBsPage settings = OptionsDBsPage.Default;
+        settings.SQLServerType = "mssql";
+        settings.SQLHost = Server;
+        settings.SQLDatabaseName = _database;
+        settings.SQLUser = "";
+        settings.SQLPass = "";
+        settings.SQLReadOnly = false;
+        settings.SQLTrustServerCertificate = true;
+        Execute("master", $"CREATE DATABASE [{_database}] COLLATE {collation}");
+    }
+
+    private void DropDatabase() =>
+        Execute("master", $"ALTER DATABASE [{_database}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [{_database}]");
+
+    private void CreateLogin(string user, string password)
+    {
+        string login = user.Replace("]", "]]");
+        Execute("master", $"CREATE LOGIN [{login}] WITH PASSWORD = N'{password.Replace("'", "''")}', CHECK_POLICY = OFF");
+        _logins.Add(login);
+        Execute(_database, $"CREATE USER [{login}] FOR LOGIN [{login}]; ALTER ROLE db_owner ADD MEMBER [{login}]");
+    }
+
+    /// <summary>Takes away what the upgrades after the version add.</summary>
+    private void Downgrade(string version)
+    {
+        (string Version, string[] Added)[] steps =
+        [
+            ("3.2", ["RedirectWebAuthn", "InheritRedirectWebAuthn"]),
+            ("3.1", ["TerminalBackend", "InheritTerminalBackend"]),
+            ("3.0", ["PluginData"]),
+            ("2.9", ["RedirectDiskDrivesCustom", "InheritRedirectDiskDrivesCustom", "UserViaAPI"]),
+            ("2.8", ["InheritUseRestrictedAdmin", "UseRCG", "UseRestrictedAdmin", "InheritUseRCG", "InheritRDGatewayExternalCredentialProvider",
+                "InheritRDGatewayUserViaAPI", "InheritExternalCredentialProvider", "InheritUserViaAPI", "EC2Region", "EC2InstanceId",
+                "ExternalCredentialProvider", "ExternalAddressProvider"]),
+        ];
+        foreach ((string Version, string[] Added) step in steps.TakeWhile(s => string.CompareOrdinal(s.Version, version) >= 0))
+        {
+            foreach (string column in step.Added)
+            {
+                object constraint = Query($"SELECT MAX(d.name) FROM sys.default_constraints d JOIN sys.columns c ON c.default_object_id = d.object_id WHERE c.object_id = OBJECT_ID('tblCons') AND c.name = '{column}'");
+                if (constraint is string name)
+                    Execute(_database, $"ALTER TABLE tblCons DROP CONSTRAINT [{name}]");
+                Execute(_database, $"ALTER TABLE tblCons DROP COLUMN [{column}]");
+            }
+        }
+
+        Execute(_database, $"UPDATE tblRoot SET ConfVersion = '{version}'");
+    }
+
+    private string Columns() => string.Join(Environment.NewLine, Table(
+            "SELECT column_name, data_type, character_maximum_length, is_nullable FROM information_schema.columns WHERE table_name = 'tblCons' ORDER BY column_name")
+        .Rows.Cast<DataRow>().Select(row => string.Join(" ", row.ItemArray)));
+
+    private object Query(string sql) => Table(sql).Rows[0][0];
+
+    private DataTable Table(string sql)
+    {
+        using IDatabaseConnector connector = Admin(_database);
+        using DbCommand command = connector.DbCommand(sql);
+        using DbDataReader reader = command.ExecuteReader();
+        DataTable table = new();
+        table.Load(reader);
+        return table;
+    }
+
+    private static void Execute(string database, string sql)
+    {
+        using IDatabaseConnector connector = Admin(database);
+        using DbCommand command = connector.DbCommand(sql);
+        command.ExecuteNonQuery();
+    }
+
+    private static IDatabaseConnector Admin(string database)
+    {
+        MSSqlDatabaseConnector connector = new(Server, database, "", "", true);
+        connector.Connect();
+        return connector;
+    }
+
+    private sealed class MemoryDataProvider : IDataProvider<string>
+    {
+        private string _contents = "";
+        public string Load() => _contents;
+        public void Save(string contents) => _contents = contents;
+    }
+}
