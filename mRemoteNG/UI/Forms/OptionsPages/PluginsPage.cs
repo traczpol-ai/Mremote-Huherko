@@ -34,6 +34,8 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         private readonly MrngButton _btnBrowse;
         private readonly MrngButton _btnResetToDefault;
         private readonly MrngButton _btnRefresh;
+        private readonly HashSet<string> _enabledWhenLoaded = new(StringComparer.OrdinalIgnoreCase);
+        private bool _showingSelectedPlugin;
 
         public PluginsPage()
         {
@@ -107,7 +109,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             _txtPluginPanel.TextChanged += (_, _) =>
             {
                 string selectedPluginId = GetSelectedPluginId();
-                if (string.IsNullOrWhiteSpace(selectedPluginId))
+                if (_showingSelectedPlugin || string.IsNullOrWhiteSpace(selectedPluginId))
                 {
                     return;
                 }
@@ -134,7 +136,6 @@ namespace mRemoteNG.UI.Forms.OptionsPages
                 HeaderStyle = ColumnHeaderStyle.Nonclickable
             };
             _lvPlugins.Columns.AddRange([_colEnabled, _colName, _colId, _colPanel, _colVersion]);
-            _lvPlugins.ItemChecked += (_, _) => HasChanges = true;
             _lvPlugins.SelectedIndexChanged += (_, _) => UpdateSelectedPluginPanelText();
 
             TableLayoutPanel folderLayout = new()
@@ -194,6 +195,23 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         {
             get => GetLanguageString("Plugins", "Plugins");
             set { }
+        }
+
+        /// <summary>
+        /// The check boxes are compared with the loaded state instead of following ItemChecked: the list
+        /// raises that event for every plugin when the page is shown for the first time.
+        /// Showing the panel of the selected plugin is not a change either.
+        /// </summary>
+        public override bool HasChanges
+        {
+            get => base.HasChanges || _lvPlugins.Items.Cast<ListViewItem>()
+                                                .Any(item => item.Checked != _enabledWhenLoaded.Contains((string)item.Tag));
+            set
+            {
+                if (value && _showingSelectedPlugin)
+                    return;
+                base.HasChanges = value;
+            }
         }
 
         public override void ApplyLanguage()
@@ -261,12 +279,16 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             try
             {
                 _lvPlugins.Items.Clear();
+                _enabledWhenLoaded.Clear();
                 foreach (PluginCatalogEntry entry in entries)
                 {
                     string pluginPanel = Runtime.PluginService.GetPluginTargetPanel(entry.PluginId, string.Empty);
                     string displayPanel = string.IsNullOrWhiteSpace(pluginPanel) || string.Equals(pluginPanel, "General", StringComparison.OrdinalIgnoreCase)
                         ? GetLanguageString("PluginsPagePanelDefault", "Default (General)")
                         : pluginPanel;
+
+                    if (entry.IsEnabled)
+                        _enabledWhenLoaded.Add(entry.PluginId);
 
                     ListViewItem item = new(entry.IsEnabled ? Language.Yes : Language.No)
                     {
@@ -328,6 +350,19 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         }
 
         private void UpdateSelectedPluginPanelText()
+        {
+            _showingSelectedPlugin = true;
+            try
+            {
+                ShowPanelOfSelectedPlugin();
+            }
+            finally
+            {
+                _showingSelectedPlugin = false;
+            }
+        }
+
+        private void ShowPanelOfSelectedPlugin()
         {
             string pluginId = GetSelectedPluginId();
             if (string.IsNullOrWhiteSpace(pluginId))

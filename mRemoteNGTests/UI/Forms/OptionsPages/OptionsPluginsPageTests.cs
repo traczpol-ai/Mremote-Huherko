@@ -1,7 +1,9 @@
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Windows.Forms;
 using mRemoteNG.Plugins;
+using mRemoteNG.Properties;
 using mRemoteNG.UI.Forms.OptionsPages;
 using NUnit.Framework;
 
@@ -46,6 +48,53 @@ public class OptionsPluginsPageTests
         Assert.That(List.Top, Is.GreaterThanOrEqualTo(header.Bottom));
         Assert.That(List.Bottom, Is.EqualTo(_page.ClientSize.Height));
     }
+
+    [Test]
+    public void ShowingThePageIsNotAChange()
+    {
+        ShowPage();
+
+        Assert.That(List.Items.Cast<ListViewItem>().Select(item => item.Checked), Is.EqualTo(new[] { true, false }));
+        Assert.That(_page.HasChanges, Is.False);
+    }
+
+    [Test]
+    public void SelectingAPluginThatHasItsOwnPanelIsNotAChange()
+    {
+        string originalAssignments = Settings.Default.PluginPanelAssignments;
+        try
+        {
+            Settings.Default.PluginPanelAssignments = "sample.disabled=Tools";
+            ShowPage();
+
+            List.Items[1].Selected = true;
+
+            Assert.That(PanelBox.Text, Is.EqualTo("Tools"));
+            Assert.That(_page.HasChanges, Is.False);
+            Assert.That(Settings.Default.PluginPanelAssignments, Is.EqualTo("sample.disabled=Tools"));
+        }
+        finally
+        {
+            Settings.Default.PluginPanelAssignments = originalAssignments;
+        }
+    }
+
+    [Test]
+    public void TurningAPluginOffAndOnAgainIsAChangeOnlyWhileItIsOff()
+    {
+        ShowPage();
+
+        List.Items[0].Checked = false;
+        Assert.That(_page.HasChanges, Is.True);
+
+        List.Items[0].Checked = true;
+        Assert.That(_page.HasChanges, Is.False);
+    }
+
+    private TextBox PanelBox => Descendants(_page).OfType<TextBox>().Single(box => !box.Text.Contains('\\'));
+
+    private static IEnumerable<Control> Descendants(Control parent) =>
+        parent.Controls.Cast<Control>().SelectMany(control => Descendants(control).Prepend(control));
 
     private ListView List => _page.Controls.OfType<ListView>().Single();
 
