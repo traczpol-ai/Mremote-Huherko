@@ -356,6 +356,11 @@ public static class Mouse {
 $rowTypes = 'ListItem', 'DataItem', 'TreeItem', 'Text', 'Edit'
 function Get-Row([string] $Name) { (Find-Element $app.Id $Name $rowTypes 20).Current.BoundingRectangle }
 function Send-Keys([string] $Keys) { [System.Windows.Forms.SendKeys]::SendWait($Keys); Start-Sleep -Milliseconds 700 }
+# The first save tells about the new file format.
+function Close-Message {
+    $message = [Native]::Windows() | Where-Object { $_.Pid -eq $app.Id -and $_.Handle -ne $main.Handle -and $_.W -lt 700 } | Select-Object -First 1
+    if ($message) { Write-Host "Message: $message"; [Native]::SetForegroundWindow($message.Handle) | Out-Null; Send-Keys '{ENTER}'; Start-Sleep 1 }
+}
 function Shoot([string] $Name) { Save-Window $Name $main }
 
 foreach ($theme in 'light', 'dark') {
@@ -377,7 +382,7 @@ foreach ($theme in 'light', 'dark') {
     if ($theme -eq 'light') {
         Step 'keys' {
             Send-Keys '{LEFT}'; Shoot 'tree-key-left'
-            Send-Keys '{LEFT}'; Start-Sleep 1; Shoot 'tree-key-left-left'
+            Send-Keys '{LEFT}'; Start-Sleep 2; Close-Message; Shoot 'tree-key-left-left'
             Send-Keys '{RIGHT}'; Start-Sleep 1; Send-Keys '{RIGHT}'; Shoot 'tree-key-right-right'
             Send-Keys '+{DOWN}'; Send-Keys '+{DOWN}'; Shoot 'tree-multiselect'
         }
