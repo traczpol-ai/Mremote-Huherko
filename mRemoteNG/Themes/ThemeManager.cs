@@ -310,6 +310,17 @@ namespace mRemoteNG.Themes
             remove => ThemeChangedEvent = (ThemeChangedEventHandler?)Delegate.Remove(ThemeChangedEvent, value);
         }
 
+        /// <summary>
+        /// Calls <paramref name="handler"/> on every theme change until <paramref name="control"/> is disposed.
+        /// The manager lives as long as the program, so a handler that is not removed keeps its control in
+        /// memory and is still called for it.
+        /// </summary>
+        public void SubscribeUntilDisposed(Control control, ThemeChangedEventHandler handler)
+        {
+            ThemeChanged += handler;
+            control.Disposed += (_, _) => ThemeChanged -= handler;
+        }
+
         // ReSharper disable once UnusedParameter.Local
         private void NotifyThemeChanged(object sender, PropertyChangedEventArgs e)
         {

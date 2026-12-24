@@ -24,6 +24,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - the SSH file transfer now verifies the host key of the server
 - the remote path of an SCP upload is no longer interpreted by the shell of the server, so variables such as $HOME are not expanded in it any more
 - a wrong password for a file in a format up to 2.5 or for a SQL database is no longer taken as correct in about 1 of 256 cases
+- damaged encryption settings in a credentials file are no longer taken for the old, weaker encryption, and a connections file up to format 2.9 with more than 1,000,000 key derivation iterations is refused instead of keeping the program busy
 - updated the .NET packages to 11.0.1 (GHSA-jhxf-6qff-p2jg)
 ### Fixed
 - fixed the password of a connection or folder directly below the root being lost on save when it was set to inherit its password
@@ -40,6 +41,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - fixed the PowerShell protocol showing an empty console when PowerShell 7 is not in Program Files: it is also looked for in the Microsoft Store folder, and Windows PowerShell is used without it
 - fixed commands failing in WSL sessions with "$'...\r': command not found", and an unhandled exception when Enter was pressed before the first output of a console
 - the right mouse button now copies the selection or pastes in WSL, PowerShell and Terminal consoles
+- fixed SQL Server logins adding port 1433 to a named instance, which could reach another instance, and breaking "server,port"; "server:port" now also works with Windows authentication. Where "server\instance" only worked because of port 1433, the SQL Server Browser service or "server,1433" is needed now
+- fixed SQL Server logins asking for a read-only connection, although the connections are saved over it; the "read only" option decides now
+- fixed the connections being saved after every import or drag and drop, even without a change, once one of them had saved
+- fixed closed windows staying in memory and still following theme changes
 - fixed the MSI installer leaving out files that the application needs
 ### Added
 - Network Connection Type setting for RDP connections (Appearance). It defaults to Modem, the type every RDP connection has used since 1.77 so that the server applies the connection's colors, wallpaper, font smoothing and other visual options (#323). "Detect connection quality automatically" lets the server measure the network and choose those itself, as 1.76 did. Saved in connection files and CSV exports, read from "connection type" in imported .rdp files; not stored in SQL databases yet

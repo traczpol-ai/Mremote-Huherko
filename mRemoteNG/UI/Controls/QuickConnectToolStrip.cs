@@ -36,7 +36,7 @@ namespace mRemoteNG.UI.Controls
             _display = new DisplayProperties();
             Initialize();
             _themeManager = ThemeManager.getInstance();
-            _themeManager.ThemeChanged += ApplyTheme;
+            _themeManager.SubscribeUntilDisposed(this, ApplyTheme);
             PopulateQuickConnectProtocolMenu();
             ApplyTheme();
             ApplyLanguage();

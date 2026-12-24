@@ -81,6 +81,34 @@ public class ConnectionsServiceFailedLoadTests
     }
 
     [Test]
+    public void ABatchSavesOnlyWhenASaveWasRequestedInIt()
+    {
+        int saves = 0;
+        void CountSave(object sender, ConnectionsSavedEventArgs args) => saves++;
+        Service.ConnectionsSaved += CountSave;
+        try
+        {
+            using (Service.BatchedSavingContext())
+            {
+                Service.SaveConnections();
+                Service.SaveConnections();
+            }
+
+            Assert.That(saves, Is.EqualTo(1));
+
+            using (Service.BatchedSavingContext())
+            {
+            }
+
+            Assert.That(saves, Is.EqualTo(1));
+        }
+        finally
+        {
+            Service.ConnectionsSaved -= CountSave;
+        }
+    }
+
+    [Test]
     public void AFileThatIsDamagedWhenOpenedAgainIsNotOverwritten()
     {
         File.WriteAllText(_openFile, Damaged);

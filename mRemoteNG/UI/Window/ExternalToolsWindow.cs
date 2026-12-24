@@ -28,7 +28,7 @@ namespace mRemoteNG.UI.Window
             WindowType = WindowType.ExternalApps;
             DockPnl = new DockContent();
             _themeManager = ThemeManager.getInstance();
-            _themeManager.ThemeChanged += ApplyTheme;
+            _themeManager.SubscribeUntilDisposed(this, ApplyTheme);
             _externalAppsSaver = new ExternalAppsSaver();
             _currentlySelectedExternalTools = [];
             _currentlySelectedExternalTools.CollectionUpdated += CurrentlySelectedExternalToolsOnCollectionUpdated;

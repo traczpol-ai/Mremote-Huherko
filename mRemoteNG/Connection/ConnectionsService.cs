@@ -205,9 +205,15 @@ namespace mRemoteNG.Connection
         {
             _batchingSaves = false;
 
-            if (_saveAsyncRequested)
+            // Taken back, or every later batch would save without a request.
+            bool saveAsyncRequested = _saveAsyncRequested;
+            bool saveRequested = _saveRequested;
+            _saveAsyncRequested = false;
+            _saveRequested = false;
+
+            if (saveAsyncRequested)
                 SaveConnectionsAsync();
-            else if (_saveRequested)
+            else if (saveRequested)
                 SaveConnections();
         }
 

@@ -57,6 +57,48 @@ namespace mRemoteNGTests.Security
             Assert.That(cryptoProvider, Is.TypeOf<LegacyRijndaelCryptographyProvider>());
         }
 
+        [TestCase("EncryptionEngine", "Unknown")]
+        [TestCase("EncryptionEngine", "99")]
+        [TestCase("EncryptionEngine", null)]
+        [TestCase("BlockCipherMode", "Unknown")]
+        [TestCase("BlockCipherMode", null)]
+        [TestCase("KdfIterations", "many")]
+        [TestCase("KdfIterations", "-1")]
+        [TestCase("KdfIterations", "0")]
+        [TestCase("KdfIterations", "1000001")]
+        [TestCase("KdfIterations", "2147483647")]
+        [TestCase("KdfIterations", null)]
+        public void DamagedSettingsAreNotTakenForTheOldEncryption(string attribute, string value)
+        {
+            XElement element = BuildValidElement();
+            element.SetAttributeValue(attribute, value);
+            CryptoProviderFactoryFromXml builder = new(element);
+
+            Assert.That(() => builder.Build(), Throws.TypeOf<EncryptionException>());
+        }
+
+        [Test]
+        public void TheHighestIterationCountIsAccepted()
+        {
+            XElement element = BuildValidElement();
+            element.SetAttributeValue("KdfIterations", CryptoProviderFactoryFromXml.MaximumKeyDerivationIterations);
+
+            ICryptographyProvider provider = new CryptoProviderFactoryFromXml(element).Build();
+
+            Assert.That(provider.KeyDerivationIterations, Is.EqualTo(1_000_000));
+        }
+
+        // Without the limit this would not end within hours.
+        [Test]
+        public void AConnectionsFileWithAnEndlessKeyDerivationIsRefused()
+        {
+            string xml = mRemoteNGTests.Properties.Resources.confCons_v2_6.Replace("KdfIterations=\"1000\"", "KdfIterations=\"2147483647\"");
+            Assume.That(xml, Does.Contain("2147483647"));
+            XmlConnectionsDeserializer deserializer = new();
+
+            Assert.That(() => deserializer.Deserialize(xml, true), Throws.TypeOf<ConnectionFileFormatException>());
+        }
+
         [Test]
         public void BuildsTheKeyOncePerFileProviderForFormat30()
         {
