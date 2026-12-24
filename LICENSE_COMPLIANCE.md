@@ -108,9 +108,14 @@ enough was not settled.
 The license check reads the license that a package declares. It does not collect NOTICE files from packages. log4net and the AWS SDK are
 the ones to look at.
 
-### R8. WiX Toolset 7
-The build accepts its maintenance fee agreement (`AcceptEula` in `Installer.wixproj`). Organizations that earn money with the
-result may have to pay the fee.
+### R8. WiX Toolset 7 (settled)
+The installer is built with WiX packages that the build makes from the source code of WiX, unchanged and under the Microsoft
+Reciprocal License. The maintenance fee agreement names only the released binaries, which are no longer used: section 4 allows
+compiling the source code without it. `mRemoteNGInstaller/WiX/README.md` has the details, also why `AcceptEula` is still set.
+Every build of the installer in GitHub Actions checks that no other WiX package was used.
+
+The MSI contains code of WiX: dialogs, texts and pictures, and the custom action library of the extension Util. Therefore
+`THIRD_PARTY_NOTICES.md` names it with its source code, and the installed application contains `Licenses\MS-RL.txt`.
 
 ## Settled with this change
 
