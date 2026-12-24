@@ -1,10 +1,15 @@
 ﻿using System;
+using System.ComponentModel;
+using System.Drawing;
 using System.Linq;
+using System.Threading;
+using System.Windows.Forms;
 using mRemoteNG.UI.Controls.FilteredPropertyGrid;
 using NUnit.Framework;
 
 namespace mRemoteNGTests.UI.Controls
 {
+	[Apartment(ApartmentState.STA)]
 	public class FilteredPropertyGridTests
 	{
 		[Test]
@@ -128,6 +133,92 @@ namespace mRemoteNGTests.UI.Controls
 
 			Assert.That(nextGridItem?.PropertyDescriptor?.Name,
 				Is.EqualTo(nameof(obj.Prop2)));
+		}
+
+		[Test]
+		public void WalkingPastTheLastOrFirstPropertyStartsAtTheOtherEnd()
+		{
+			var grid = new FilteredPropertyGrid();
+			var obj = new { Prop1 = "hello", Prop2 = "world" };
+			grid.SelectedObject = obj;
+			grid.SelectGridItem(nameof(obj.Prop2));
+
+			grid.SelectNextGridItem();
+			Assert.That(grid.SelectedGridItem.PropertyDescriptor?.Name, Is.EqualTo(nameof(obj.Prop1)));
+
+			grid.SelectPreviousGridItem();
+			Assert.That(grid.SelectedGridItem.PropertyDescriptor?.Name, Is.EqualTo(nameof(obj.Prop2)));
+		}
+
+		[Test]
+		public void WalkingAnEmptyGridDoesNothing()
+		{
+			var grid = new FilteredPropertyGrid();
+
+			Assert.DoesNotThrow(() => grid.SelectNextGridItem());
+			Assert.DoesNotThrow(() => grid.SelectPreviousGridItem());
+			Assert.That(grid.VisibleProperties, Is.Empty);
+		}
+
+		[Test]
+		public void ThePartsOfAnExpandedPropertyAreWalkedThrough()
+		{
+			var grid = new FilteredPropertyGrid { PropertySort = PropertySort.NoSort };
+			grid.SelectedObject = new Sample();
+			grid.SelectGridItem(nameof(Sample.Size));
+			grid.SelectedGridItem.Expanded = true;
+
+			Assert.That(grid.GetVisibleGridItems().Select(i => i.Label),
+				Is.EqualTo(new[] { nameof(Sample.Name), nameof(Sample.Size), "Width", "Height" }));
+		}
+
+		[Test]
+		public void TheRowsFollowTheFiltersAfterARefresh()
+		{
+			var grid = new FilteredPropertyGrid();
+			grid.SelectedObject = new Sample();
+
+			grid.HiddenProperties = new[] { nameof(Sample.Name) };
+			grid.Refresh();
+
+			Assert.That(grid.GetVisibleGridItems().Select(i => i.Label), Is.EqualTo(new[] { nameof(Sample.Size) }));
+		}
+
+		[Test]
+		public void PropertiesThatAreNotBrowsableAreNotShown()
+		{
+			var grid = new FilteredPropertyGrid();
+			grid.SelectedObject = new Sample();
+
+			Assert.That(grid.VisibleProperties, Is.EquivalentTo(new[] { nameof(Sample.Name), nameof(Sample.Size) }));
+			Assert.That(grid.GetVisibleGridItems().Select(i => i.Label), Is.EquivalentTo(grid.VisibleProperties));
+		}
+
+		[Test]
+		public void ValuesAreReadFromAndWrittenToTheObjectItself()
+		{
+			var grid = new FilteredPropertyGrid();
+			var sample = new Sample { Name = "before" };
+			grid.SelectedObject = sample;
+			grid.SelectGridItem(nameof(Sample.Name));
+
+			Assert.That(grid.SelectedObject, Is.SameAs(sample));
+			Assert.That(grid.SelectedGridItem.Value, Is.EqualTo("before"));
+
+			sample.Name = "changed";
+			grid.ResetSelectedProperty();
+			Assert.That(sample.Name, Is.EqualTo("default"));
+		}
+
+		private sealed class Sample
+		{
+			[DefaultValue("default")]
+			public string Name { get; set; } = "default";
+
+			public Size Size { get; set; } = new(1, 2);
+
+			[Browsable(false)]
+			public int Internal { get; set; }
 		}
 	}
 }

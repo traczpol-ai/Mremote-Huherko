@@ -91,7 +91,6 @@ namespace mRemoteNG.UI.Window
             _pGrid.BrowsableProperties = null;
             _pGrid.ContextMenuStrip = PropertyGridContextMenu;
             _pGrid.Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, Convert.ToByte(0));
-            _pGrid.HiddenAttributes = null;
             _pGrid.HiddenProperties = null;
             _pGrid.Name = "_pGrid";
             _pGrid.PropertySort = PropertySort.Categorized;
@@ -267,23 +266,17 @@ namespace mRemoteNG.UI.Window
 
         protected override bool ProcessCmdKey(ref System.Windows.Forms.Message msg, Keys keyData)
         {
-            // Main form handle command key events
-            // Adapted from http://kiwigis.blogspot.com/2009/05/adding-tab-key-support-to-propertygrid.html
+            // Tab walks through the properties instead of leaving the grid, with any modifier key.
             if ((keyData & Keys.KeyCode) != Keys.Tab)
                 return base.ProcessCmdKey(ref msg, keyData);
 
-            // ReSharper disable once SwitchStatementMissingSomeCases
-            switch (keyData)
-            {
-                case (Keys.Tab | Keys.Shift):
-                    _pGrid.SelectPreviousGridItem();
-                    break;
-                case Keys.Tab:
-                    _pGrid.SelectNextGridItem();
-                    break;
-            }
+            Keys modifiers = keyData & Keys.Modifiers;
+            if (modifiers == Keys.None)
+                _pGrid.SelectNextGridItem();
+            else if (modifiers == Keys.Shift)
+                _pGrid.SelectPreviousGridItem();
 
-            return true; // Handled
+            return true;
         }
         #endregion
 
