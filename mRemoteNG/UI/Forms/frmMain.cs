@@ -265,7 +265,7 @@ namespace mRemoteNG.UI.Forms
             LockToolbarPositions(Properties.Settings.Default.LockToolbars);
             Properties.Settings.Default.PropertyChanged += OnApplicationSettingChanged;
 
-            _themeManager.ThemeChanged += ApplyTheme;
+            _themeManager.SubscribeUntilDisposed(this, ApplyTheme);
             ProgramRoot.UiCultureChanged += OnUiCultureChanged;
 
             _fpChainedWindowHandle = NativeMethods.SetClipboardViewer(Handle);

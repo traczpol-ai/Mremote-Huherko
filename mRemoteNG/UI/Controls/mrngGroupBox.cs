@@ -14,7 +14,7 @@ namespace mRemoteNG.UI.Controls
 
         public MrngGroupBox()
         {
-            ThemeManager.getInstance().ThemeChanged += OnCreateControl;
+            ThemeManager.getInstance().SubscribeUntilDisposed(this, OnCreateControl);
         }
 
 

@@ -14,7 +14,7 @@ namespace mRemoteNG.UI.Controls
 
         public MrngProgressBar()
         {
-            ThemeManager.getInstance().ThemeChanged += OnCreateControl;
+            ThemeManager.getInstance().SubscribeUntilDisposed(this, OnCreateControl);
         }
 
         protected override void OnCreateControl()

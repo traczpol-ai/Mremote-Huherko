@@ -27,7 +27,7 @@ namespace mRemoteNG.UI.Controls
 
         public MrngButton()
         {
-            ThemeManager.getInstance().ThemeChanged += OnCreateControl;
+            ThemeManager.getInstance().SubscribeUntilDisposed(this, OnCreateControl);
         }
 
         public MouseState _mice { get; set; }

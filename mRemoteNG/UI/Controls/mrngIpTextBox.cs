@@ -106,7 +106,7 @@ namespace mRemoteNG.UI.Controls
         {
             base.OnLoad(e);
             ApplyTheme();
-            ThemeManager.getInstance().ThemeChanged += ApplyTheme;
+            ThemeManager.getInstance().SubscribeUntilDisposed(this, ApplyTheme);
         }
 
         private void ApplyTheme()

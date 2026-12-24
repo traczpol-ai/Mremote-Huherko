@@ -12,7 +12,7 @@ namespace mRemoteNG.UI.Controls
 
         public MrngPictureBox()
         {
-            ThemeManager.getInstance().ThemeChanged += OnCreateControl;
+            ThemeManager.getInstance().SubscribeUntilDisposed(this, OnCreateControl);
         }
 
         public MrngPictureBox(IContainer container)

@@ -23,7 +23,7 @@ namespace mRemoteNG.UI.Controls
         public MrngCheckBox()
         {
             InitializeComponent();
-            ThemeManager.getInstance().ThemeChanged += OnCreateControl;
+            ThemeManager.getInstance().SubscribeUntilDisposed(this, OnCreateControl);
             DisplayProperties display = new();
             _checkboxSize = new Size(display.ScaleWidth(11), display.ScaleHeight(11));
             _checkboxYCoord = (display.ScaleHeight(Height) - _checkboxSize.Height) / 2 - display.ScaleHeight(5);

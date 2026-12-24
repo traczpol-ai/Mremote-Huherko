@@ -245,7 +245,7 @@ namespace mRemoteNG.UI.Window
         private void Connection_Load(object sender, EventArgs e)
         {
             ApplyTheme();
-            ThemeManager.getInstance().ThemeChanged += ApplyTheme;
+            ThemeManager.getInstance().SubscribeUntilDisposed(this, ApplyTheme);
             ApplyLanguage();
             UpdateHeaderStyling();
         }
