@@ -199,6 +199,8 @@ function Add-Option([string] $Class, [string] $Name, [string] $Value) {
     $option.AppendChild($xml.CreateElement('value')).InnerText = $Value
 }
 Add-Option 'mRemoteNG.Properties.App' 'StartOnScreen' '3'
+# mRemoteNG leaves it empty for the default file. The path must lead to the copy afterwards.
+Add-Option 'mRemoteNG.Properties.OptionsConnectionsPage' 'ConnectionFilePath' $connections
 Add-Option 'mRemoteNG.Properties.OptionsDBsPage' 'SQLPass' "dpapi:$([Convert]::ToBase64String($encrypted))"
 $xml.Save($config[0].FullName)
 $path = $xml.SelectSingleNode("//setting[@name='ConnectionFilePath']/value")
@@ -238,7 +240,7 @@ $counters = ([xml](Get-Content (Join-Path $results 'imported.trx') -Raw)).TestRu
 Write-Host "Tests of the copied data: $($counters.total), passed: $($counters.passed)"
 if ($exitCode -ne 0 -or [int] $counters.total -lt 2 -or $counters.passed -ne $counters.total) { $problems.Add('The copied passwords could not be decrypted') }
 
-Write-Host '5. Upgrade Huherko Remote to a higher version'
+Write-Host '5. Replace it with a newer build of the same version'
 $userFile = Join-Path $huherko.Dir 'Plugins\installed-by-the-user.txt'
 Set-Content $userFile 'keep'
 # Huherko Remote has data of its own now. Whatever changes in mRemoteNG must not get into it.
@@ -295,7 +297,8 @@ Test-Start $original | Out-Null
 foreach ($product in Get-InstalledProduct $original) { Invoke-Msi '/x' $product.PSChildName }
 
 Write-Host '8. Install Huherko Remote on a computer without mRemoteNG'
-foreach ($folder in $original.Data, $huherko.Data, (Split-Path $original.Log), (Split-Path $huherko.Log), (Join-Path $env:LOCALAPPDATA 'Profi-KOM_Ltd'),
+# mRemoteNG itself creates %APPDATA%\mRemoteNG, because its log configuration names it.
+foreach ($folder in $original.Data, $huherko.Data, (Join-Path $env:APPDATA 'mRemoteNG'), (Split-Path $original.Log), (Split-Path $huherko.Log), (Join-Path $env:LOCALAPPDATA 'Profi-KOM_Ltd'),
     (Join-Path $env:LOCALAPPDATA 'Huherko'), (Join-Path $env:APPDATA 'Profi-KOM_Ltd'), (Join-Path $env:APPDATA 'Huherko'), $huherko.Dir) {
     if (Test-Path $folder) { Remove-Item $folder -Recurse -Force }
 }
