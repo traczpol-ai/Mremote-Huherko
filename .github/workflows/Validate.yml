@@ -537,7 +537,7 @@ jobs:
 
       # An earlier build of the same version of Huherko Remote: this build, in which one library has other content under the same file
       # version, one has a higher file version, and there is one file more.
-      - name: Build an earlier package to upgrade from
+      - name: Build an earlier and a later package
         run: |
           $buildDir = Join-Path $env:RUNNER_TEMP 'earlier'
           Copy-Item HuherkoRemote\bin\x64\Release $buildDir -Recurse
@@ -559,6 +559,13 @@ jobs:
           Move-Item @(Get-ChildItem HuherkoRemote.Installer\Installer\bin\earlier -Filter *.msi -File -Recurse)[0].FullName (Join-Path $env:RUNNER_TEMP 'earlier.msi')
           $changed = $sameVersion, $higherVersion | ForEach-Object { [System.IO.Path]::GetRelativePath($buildDir, $_) }
           "CHANGED_FILES=$($changed -join ';')" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+          # And this build with a higher version.
+          & $env:MSBUILD_EXE HuherkoRemote.Installer\Installer\Installer.wixproj /restore /p:Configuration=Release /p:Platform=x64 `
+            /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal /p:TestProductVersion=1.78.4.0 `
+            /p:OutputPath=bin\later\ /p:IntermediateOutputPath=obj\later\
+          if ($LASTEXITCODE -ne 0) { throw "Installer build failed with exit code $LASTEXITCODE" }
+          Move-Item @(Get-ChildItem HuherkoRemote.Installer\Installer\bin\later -Filter *.msi -File -Recurse)[0].FullName (Join-Path $env:RUNNER_TEMP 'later.msi')
 
       # Builds the last version that was called mRemoteNG from its own source, to install it beside Huherko Remote.
       - name: Build mRemoteNG
@@ -605,7 +612,7 @@ jobs:
       - name: Test installation beside mRemoteNG, takeover of its data, upgrade and removal
         run: |
           $msi = @(Get-ChildItem 'HuherkoRemote.Installer\Installer\bin\x64\Release' -Filter *.msi -File -Recurse)[0].FullName
-          .\Tools\Test-Installer.ps1 -OriginalMsi (Join-Path $env:RUNNER_TEMP 'original.msi') -EarlierMsi (Join-Path $env:RUNNER_TEMP 'earlier.msi') -NewMsi $msi `
+          .\Tools\Test-Installer.ps1 -OriginalMsi (Join-Path $env:RUNNER_TEMP 'original.msi') -EarlierMsi (Join-Path $env:RUNNER_TEMP 'earlier.msi') -NewMsi $msi -LaterMsi (Join-Path $env:RUNNER_TEMP 'later.msi') `
             -BuildDir (Resolve-Path 'HuherkoRemote\bin\x64\Release').Path -ChangedFiles $env:CHANGED_FILES.Split(';') `
             -ObsoleteFile 'obsolete-in-test.txt' -ConnectionsFile 'HuherkoRemote.Tests\Resources\ConnectionsFile29\confCons_v2_9.xml' `
             -TestProject 'HuherkoRemote.Tests\HuherkoRemote.Tests.csproj'

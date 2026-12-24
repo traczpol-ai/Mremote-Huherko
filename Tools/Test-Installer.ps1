@@ -6,12 +6,13 @@ Installs Huherko Remote beside mRemoteNG on this computer, upgrades it, starts b
 For a disposable test machine only, such as a CI runner: it changes the installed programs and the data of the user.
 OriginalMsi is a build of mRemoteNG. NewMsi is the build to test, EarlierMsi an earlier one of the same version, in which the
 ChangedFiles have other content and ObsoleteFile is a file that NewMsi does not have. ConnectionsFile is a connections
-file with encrypted passwords and without a master password; TestProject has the test that decrypts the copy.
+file with encrypted passwords and without a master password. LaterMsi is NewMsi with a higher version. TestProject has the test that decrypts the copy.
 #>
 param(
     [Parameter(Mandatory)] [string] $OriginalMsi,
     [Parameter(Mandatory)] [string] $EarlierMsi,
     [Parameter(Mandatory)] [string] $NewMsi,
+    [Parameter(Mandatory)] [string] $LaterMsi,
     [Parameter(Mandatory)] [string] $BuildDir,
     [Parameter(Mandatory)] [string[]] $ChangedFiles,
     [Parameter(Mandatory)] [string] $ObsoleteFile,
@@ -264,18 +265,29 @@ foreach ($file in $data.Keys | Where-Object { $_ -match '(confCons\.xml|known-ho
 }
 if ((Get-HuherkoOption 'StartOnScreen') -ne '3') { $problems.Add('An option has another value after the upgrade') }
 
-Write-Host '6. Start mRemoteNG, uninstall it and start Huherko Remote'
+Write-Host '6. Upgrade it to a higher version'
+$state = Get-OriginalState
+$data = Get-Files $huherko.Data
+Invoke-Msi '/i' $LaterMsi
+Test-Registered 'Higher version' $true '1.78.4.0'
+Compare-Files 'mRemoteNG after the upgrade to a higher version' $state (Get-OriginalState)
+Compare-Files 'Data after the upgrade to a higher version' $data (Get-Files $huherko.Data)
+if (!(Test-Path $userFile)) { $problems.Add('The upgrade to a higher version deleted a file from the Plugins folder of the user') }
+Test-Files 'Higher version'
+Test-Start $huherko | Out-Null
+
+Write-Host '7. Start mRemoteNG, uninstall it and start Huherko Remote'
 Test-Start $original | Out-Null
 $files = Get-Files $huherko.Dir
 foreach ($product in Get-InstalledProduct $original) { Invoke-Msi '/x' $product.PSChildName }
-Test-Registered 'Removal of mRemoteNG' $false '1.78.3.0'
+Test-Registered 'Removal of mRemoteNG' $false '1.78.4.0'
 Compare-Files 'Huherko Remote after the removal of mRemoteNG' $files (Get-Files $huherko.Dir)
 Test-Files 'Removal of mRemoteNG'
 Test-Start $huherko | Out-Null
 
-Write-Host '7. Install mRemoteNG again and uninstall Huherko Remote'
+Write-Host '8. Install mRemoteNG again and uninstall Huherko Remote'
 Invoke-Msi '/i' $OriginalMsi
-Test-Registered 'Installation of mRemoteNG beside Huherko Remote' $true '1.78.3.0'
+Test-Registered 'Installation of mRemoteNG beside Huherko Remote' $true '1.78.4.0'
 Compare-Files 'Huherko Remote after the installation of mRemoteNG' $files (Get-Files $huherko.Dir)
 $state = Get-OriginalState
 $data = Get-Files $huherko.Data
@@ -296,7 +308,7 @@ Compare-Files 'Data after the removal of Huherko Remote' $data (Get-Files $huher
 Test-Start $original | Out-Null
 foreach ($product in Get-InstalledProduct $original) { Invoke-Msi '/x' $product.PSChildName }
 
-Write-Host '8. Install Huherko Remote on a computer without mRemoteNG'
+Write-Host '9. Install Huherko Remote on a computer without mRemoteNG'
 # mRemoteNG itself creates %APPDATA%\mRemoteNG, because its log configuration names it.
 foreach ($folder in $original.Data, $huherko.Data, (Join-Path $env:APPDATA 'mRemoteNG'), (Split-Path $original.Log), (Split-Path $huherko.Log), (Join-Path $env:LOCALAPPDATA 'Profi-KOM_Ltd'),
     (Join-Path $env:LOCALAPPDATA 'Huherko'), (Join-Path $env:APPDATA 'Profi-KOM_Ltd'), (Join-Path $env:APPDATA 'Huherko'), $huherko.Dir) {
