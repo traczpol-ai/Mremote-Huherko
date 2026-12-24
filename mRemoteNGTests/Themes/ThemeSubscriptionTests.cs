@@ -26,6 +26,17 @@ public class ThemeSubscriptionTests
         Assert.That(Subscribers(), Does.Not.Contain(control));
     }
 
+    [Test]
+    public void TheIpAddressBoxReadsTheFieldsItShows()
+    {
+        using MrngIpTextBox box = new();
+
+        box.Text = "10.20.30.40";
+
+        Assert.That(box.Octet1.Parent, Is.Not.Null);
+        Assert.That(box.Text, Is.EqualTo("10.20.30.40"));
+    }
+
     private static IEnumerable<Type> ThemedControls() =>
     [
         typeof(MrngButton), typeof(MrngCheckBox), typeof(MrngComboBox), typeof(MrngGroupBox), typeof(MrngIpTextBox),
