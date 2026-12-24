@@ -24,7 +24,7 @@ This document explains the two deployment options for Huherko Remote and how to 
 
 ### Framework-Dependent Build
 
-For x64 the solution also builds the installer, which needs WiX: see [HuherkoRemote.Installer/WiX/README.md](HuherkoRemote.Installer/WiX/README.md).
+For x64 the solution also builds the installer, which needs WiX: see [HuherkoRemote.Installer/WiX/README.md](../HuherkoRemote.Installer/WiX/README.md).
 
 ```powershell
 # x64
