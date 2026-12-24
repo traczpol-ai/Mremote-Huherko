@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Data;
+using System.Data.Common;
 using System.Data.Odbc;
 using HuherkoRemote.Config.DatabaseConnectors;
 using HuherkoRemote.Messages;
@@ -14,17 +15,22 @@ namespace HuherkoRemote.Config.DataProviders
     {
         public IDatabaseConnector DatabaseConnector { get; } = databaseConnector;
 
-        public DataTable Load()
+        public DataTable Load() => Load(null);
+
+        /// <param name="transaction">The transaction of a <see cref="ConnectionListLock"/>, or null to only read.</param>
+        internal DataTable Load(DbTransaction transaction)
         {
             if (DatabaseConnector is MSSqlDatabaseConnector)
-                return LoadFromSqlServer();
+                return LoadFromSqlServer(transaction);
 
             DataTable dataTable = new();
-            System.Data.Common.DbCommand dbQuery = DatabaseConnector.DbCommand("SELECT * FROM tblCons ORDER BY PositionID ASC");
+            // For a save, not the rows as they were when the transaction began, but as they are now.
+            DbCommand dbQuery = DatabaseConnector.DbCommand("SELECT * FROM tblCons ORDER BY PositionID ASC" + (transaction == null ? "" : " FOR UPDATE"));
             DatabaseConnector.AssociateItemToThisConnector(dbQuery);
+            dbQuery.Transaction = transaction;
             if (!DatabaseConnector.IsConnected)
                 OpenConnection();
-            System.Data.Common.DbDataReader dbDataReader = dbQuery.ExecuteReader(CommandBehavior.CloseConnection);
+            DbDataReader dbDataReader = dbQuery.ExecuteReader(transaction == null ? CommandBehavior.CloseConnection : CommandBehavior.Default);
 
             if (dbDataReader.HasRows)
                 dataTable.Load(dbDataReader);
@@ -32,13 +38,15 @@ namespace HuherkoRemote.Config.DataProviders
             return dataTable;
         }
 
-        private DataTable LoadFromSqlServer()
+        private DataTable LoadFromSqlServer(DbTransaction transaction)
         {
             if (!DatabaseConnector.IsConnected)
                 OpenConnection();
 
             DataTable dataTable = new();
-            using OdbcCommand selectCommand = (OdbcCommand)DatabaseConnector.DbCommand("SELECT * FROM tblCons ORDER BY PositionID ASC");
+            // Without the lock of the table, rows are missing if another client saves while they are read.
+            using OdbcCommand selectCommand = (OdbcCommand)DatabaseConnector.DbCommand("SELECT * FROM tblCons WITH (TABLOCK) ORDER BY PositionID ASC");
+            selectCommand.Transaction = (OdbcTransaction)transaction;
             using OdbcDataAdapter dataAdapter = new(selectCommand);
             dataAdapter.FillSchema(dataTable, SchemaType.Source);
 
@@ -53,7 +61,10 @@ namespace HuherkoRemote.Config.DataProviders
             return dataTable.Rows.Count > 0 ? dataTable : new DataTable();
         }
 
-        public void Save(DataTable dataTable)
+        public void Save(DataTable dataTable) => Save(dataTable, null);
+
+        /// <param name="transaction">The transaction of a <see cref="ConnectionListLock"/>, which commits it, or null for one of its own.</param>
+        internal void Save(DataTable dataTable, DbTransaction transaction)
         {
             if (DbUserIsReadOnly())
             {
@@ -66,8 +77,8 @@ namespace HuherkoRemote.Config.DataProviders
             if (DatabaseConnector.GetType() == typeof(MSSqlDatabaseConnector))
             {
                 OdbcConnection connection = (OdbcConnection)DatabaseConnector.DbConnection();
-                using OdbcTransaction transaction = connection.BeginTransaction(System.Data.IsolationLevel.Serializable);
-                using OdbcCommand selectCommand = new("SELECT * FROM tblCons", connection, transaction);
+                using OdbcTransaction ownTransaction = transaction == null ? connection.BeginTransaction(System.Data.IsolationLevel.Serializable) : null;
+                using OdbcCommand selectCommand = new("SELECT * FROM tblCons", connection, (OdbcTransaction)transaction ?? ownTransaction);
                 using OdbcDataAdapter dataAdapter = new(selectCommand);
 
                 using OdbcCommandBuilder builder = new(dataAdapter)
@@ -81,21 +92,21 @@ namespace HuherkoRemote.Config.DataProviders
                 // Added after the builder, which makes the command for each row in the same event.
                 dataAdapter.RowUpdating += (_, e) => SendTextAsUnicode(e.Command);
                 dataAdapter.Update(dataTable);
-                transaction.Commit();
+                ownTransaction?.Commit();
             }
             else if (DatabaseConnector.GetType() == typeof(MySqlDatabaseConnector))
             {
                 MySqlConnection dbConnection = (MySqlConnection) DatabaseConnector.DbConnection();
-                using MySqlTransaction transaction = dbConnection.BeginTransaction(System.Data.IsolationLevel.Serializable);
+                using MySqlTransaction ownTransaction = transaction == null ? dbConnection.BeginTransaction(System.Data.IsolationLevel.Serializable) : null;
                 using MySqlCommand sqlCommand = new();
                 sqlCommand.Connection = dbConnection;
-                sqlCommand.Transaction = transaction;
+                sqlCommand.Transaction = (MySqlTransaction)transaction ?? ownTransaction;
                 sqlCommand.CommandText = "SELECT * FROM tblCons";
                 using MySqlDataAdapter dataAdapter = new(sqlCommand);
                 dataAdapter.UpdateBatchSize = 1000;
                 using MySqlCommandBuilder cb = new(dataAdapter);
                 dataAdapter.Update(dataTable);
-                transaction.Commit();
+                ownTransaction?.Commit();
             }
         }
 

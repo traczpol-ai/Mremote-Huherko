@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.Common;
 using System.Linq;
 using HuherkoRemote.App;
 using HuherkoRemote.App.Info;
@@ -74,10 +75,12 @@ namespace HuherkoRemote.Config.Connections
                     return;
                 }
 
-                metaDataRetriever.WriteDatabaseMetaData(rootTreeNode, dbConnector);
-                UpdateConnectionsTable(rootTreeNode, dbConnector);
-                UpdateUpdatesTable(dbConnector);
-
+                using ConnectionListLock listLock = ConnectionListLock.Acquire(dbConnector);
+                UpdateConnectionsTable(rootTreeNode, dbConnector, listLock.Transaction);
+                // Last, because other clients cannot even look for a table that is being truncated until the commit.
+                metaDataRetriever.WriteDatabaseMetaData(rootTreeNode, dbConnector, listLock.Transaction);
+                UpdateUpdatesTable(dbConnector, listLock.Transaction);
+                listLock.Commit();
             }
 
             Runtime.MessageCollector.AddMessage(MessageClass.DebugMsg, "Saved connections to database");
@@ -114,10 +117,10 @@ namespace HuherkoRemote.Config.Connections
             Runtime.MessageCollector.AddMessage(MessageClass.DebugMsg, "Saved local connection properties");
         }
 
-        private void UpdateConnectionsTable(RootNodeInfo rootTreeNode, IDatabaseConnector databaseConnector)
+        private void UpdateConnectionsTable(RootNodeInfo rootTreeNode, IDatabaseConnector databaseConnector, DbTransaction transaction)
         {
             SqlDataProvider dataProvider = new(databaseConnector);
-            DataTable currentDataTable = dataProvider.Load();
+            DataTable currentDataTable = dataProvider.Load(transaction);
 
             LegacyRijndaelCryptographyProvider cryptoProvider = new();
             DataTableSerializer serializer = new(_saveFilter, cryptoProvider, rootTreeNode.PasswordString.ConvertToSecureString());
@@ -125,17 +128,16 @@ namespace HuherkoRemote.Config.Connections
 
             DataTable dataTable = serializer.Serialize(rootTreeNode);
             
-            dataProvider.Save(dataTable);
+            dataProvider.Save(dataTable, transaction);
         }
 
-        private void UpdateUpdatesTable(IDatabaseConnector databaseConnector)
+        private void UpdateUpdatesTable(IDatabaseConnector databaseConnector, DbTransaction transaction)
         {
-            // TODO: use transaction
-            System.Data.Common.DbCommand dbQuery = databaseConnector.DbCommand("TRUNCATE TABLE tblUpdate");
-            dbQuery.ExecuteNonQuery();
+            databaseConnector.ClearTable("tblUpdate", transaction);
             // DBTimeStampNow() returns the database-specific .NET type: DateTime for MSSQL, MySqlDateTime for MySQL
-            dbQuery = databaseConnector.ParameterizedCommand("INSERT INTO tblUpdate (LastUpdate) VALUES(@LastUpdate)",
+            using DbCommand dbQuery = databaseConnector.ParameterizedCommand("INSERT INTO tblUpdate (LastUpdate) VALUES(@LastUpdate)",
                 ("@LastUpdate", MiscTools.DBTimeStampNow()));
+            dbQuery.Transaction = transaction;
             dbQuery.ExecuteNonQuery();
         }
 

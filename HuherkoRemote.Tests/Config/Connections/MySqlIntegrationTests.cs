@@ -1,0 +1,200 @@
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Common;
+using System.Diagnostics;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using HuherkoRemote.App;
+using HuherkoRemote.Config.Connections;
+using HuherkoRemote.Config.DatabaseConnectors;
+using HuherkoRemote.Config.DataProviders;
+using HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
+using NUnit.Framework;
+
+namespace HuherkoRemote.Tests.Config.Connections;
+
+/// <summary>
+/// Saves at the same time on a real MySQL server: the one in HUHERKO_TEST_MYSQL (host:port), signed in to as root without a
+/// password. The tests create a database of their own there and drop it. Without the variable they are ignored. The
+/// validation workflow sets it and fails when they did not run.
+/// </summary>
+[NonParallelizable]
+[Category("MySql")]
+public class MySqlIntegrationTests
+{
+    private static readonly string Server = Environment.GetEnvironmentVariable("HUHERKO_TEST_MYSQL") ?? "";
+    private static readonly string[] SettingNames = ["SQLServerType", "SQLHost", "SQLDatabaseName", "SQLUser", "SQLPass", "SQLReadOnly"];
+
+    private readonly Dictionary<string, object> _settings = [];
+    private string _database;
+
+    [SetUp]
+    public void SetUp()
+    {
+        if (Server.Length == 0)
+            Assert.Ignore("HUHERKO_TEST_MYSQL does not name a MySQL server.");
+
+        OptionsDBsPage settings = OptionsDBsPage.Default;
+        foreach (string name in SettingNames)
+            _settings[name] = settings[name];
+        _database = "huherko_test_" + Guid.NewGuid().ToString("N");
+        settings.SQLServerType = "mysql";
+        settings.SQLHost = Server;
+        settings.SQLDatabaseName = _database;
+        settings.SQLUser = "root";
+        settings.SQLPass = "";
+        settings.SQLReadOnly = false;
+        Execute("mysql", $"CREATE DATABASE {_database}");
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        if (_settings.Count == 0)
+            return;
+
+        Execute("mysql", $"DROP DATABASE {_database}");
+        foreach (string name in SettingNames)
+            OptionsDBsPage.Default[name] = _settings[name];
+        _settings.Clear();
+    }
+
+    [Test]
+    public void ASavedListIsLoadedAgainAndReplaced()
+    {
+        Save("first", 3);
+        Assert.That(Load(), Is.EquivalentTo(new[] { "first 0", "first 1", "first 2" }));
+
+        Save("second", 2);
+
+        Assert.That(Load(), Is.EquivalentTo(new[] { "second 0", "second 1" }));
+        Assert.That(Count("tblRoot"), Is.EqualTo(1));
+        Assert.That(Count("tblUpdate"), Is.EqualTo(1));
+    }
+
+    [Test]
+    public void SavesAtTheSameTimeLeaveTheListOfOneOfThem()
+    {
+        Save("start", 20);
+        for (int round = 0; round < 10; round++)
+        {
+            Task.WaitAll(Enumerable.Range(0, 4).Select(user => Task.Run(() => Save($"user{user}", 20))).ToArray());
+
+            Assert.That(Owners(), Has.Count.EqualTo(1), $"round {round}");
+            Assert.That(Count("tblCons"), Is.EqualTo(20), $"round {round}");
+            Assert.That(Count("tblRoot"), Is.EqualTo(1), $"round {round}");
+        }
+    }
+
+    // As in the SQL Server tests: the client holds the first row and then puts all others before it.
+    [Test]
+    public void ASaveReplacesAllRowsOfAnEarlierVersionThatIsStillSaving()
+    {
+        Save("earlier", 20);
+        using IDatabaseConnector other = Connect(_database);
+        using DbTransaction transaction = other.DbConnection().BeginTransaction();
+        string first = (string)Execute(other, transaction, "SELECT MIN(ConstantID) FROM tblCons");
+        Execute(other, transaction, $"UPDATE tblCons SET Description = 'held' WHERE ConstantID = '{first}'");
+
+        Task task = Task.Run(() => Save("ours", 2));
+        Stopwatch watch = Stopwatch.StartNew();
+        while (Convert.ToInt64(Execute("mysql", "SELECT COUNT(*) FROM information_schema.innodb_trx WHERE trx_state = 'LOCK WAIT'")) == 0)
+        {
+            Assert.That(task.IsFaulted, Is.False, () => task.Exception!.ToString());
+            Assert.That(watch.Elapsed, Is.LessThan(TimeSpan.FromSeconds(20)), "The save does not wait for the other client.");
+            Thread.Sleep(50);
+        }
+
+        Execute(other, transaction, $"UPDATE tblCons SET ConstantID = CONCAT('!', ConstantID) WHERE ConstantID > '{first}'");
+        transaction.Commit();
+
+        Assert.That(task.Wait(TimeSpan.FromSeconds(40)), Is.True);
+        Assert.That(Owners(), Is.EqualTo(new[] { "ours" }));
+    }
+
+    [Test]
+    public void ASaveThatGetsNoLockSaysSoAndChangesNothing()
+    {
+        Save("kept", 2);
+        TimeSpan timeout = ConnectionListLock.Timeout;
+        ConnectionListLock.Timeout = TimeSpan.FromSeconds(1);
+        try
+        {
+            using IDatabaseConnector other = Connect(_database);
+            using (DbTransaction transaction = other.DbConnection().BeginTransaction())
+            {
+                Execute(other, transaction, "UPDATE tblCons SET Description = 'other'");
+                Assert.Throws<TimeoutException>(() => Save("lost", 2));
+            }
+
+            using (ConnectionListLock.Acquire(other))
+                Assert.Throws<TimeoutException>(() => Save("lost", 2));
+
+            Assert.That(Owners(), Is.EqualTo(new[] { "kept" }));
+            Save("later", 2);
+            Assert.That(Owners(), Is.EqualTo(new[] { "later" }));
+        }
+        finally
+        {
+            ConnectionListLock.Timeout = timeout;
+        }
+    }
+
+    private static void Save(string owner, int count)
+    {
+        RootNodeInfo root = new(RootNodeType.Connection);
+        for (int i = 0; i < count; i++)
+        {
+            ConnectionInfo connection = new() { Name = $"{owner} {i}", Hostname = "host.example" };
+            connection.Inheritance.TurnOffInheritanceCompletely();
+            root.AddChild(connection);
+        }
+
+        ConnectionTreeModel tree = new();
+        tree.AddRootNode(root);
+        new SqlConnectionsSaver(new SaveFilter(), new LocalConnectionPropertiesXmlSerializer(), new InMemoryStringDataProvider("")).Save(tree);
+    }
+
+    private static List<string> Load() =>
+        new SqlConnectionsLoader(new LocalConnectionPropertiesXmlSerializer(), new InMemoryStringDataProvider("")).Load()
+            .RootNodes.OfType<RootNodeInfo>().First().GetRecursiveChildList().Select(connection => connection.Name).ToList();
+
+    private List<string> Owners()
+    {
+        using IDatabaseConnector connector = Connect(_database);
+        using DbCommand command = connector.DbCommand("SELECT Name FROM tblCons");
+        using DbDataReader reader = command.ExecuteReader();
+        DataTable table = new();
+        table.Load(reader);
+        return table.Rows.Cast<DataRow>().Select(row => ((string)row[0]).Split(' ')[0]).Distinct().ToList();
+    }
+
+    private long Count(string table) => Convert.ToInt64(Execute(_database, $"SELECT COUNT(*) FROM {table}"));
+
+    private static object Execute(string database, string sql)
+    {
+        using IDatabaseConnector connector = Connect(database);
+        return Execute(connector, null, sql);
+    }
+
+    private static object Execute(IDatabaseConnector connector, DbTransaction transaction, string sql)
+    {
+        using DbCommand command = connector.DbCommand(sql);
+        command.Transaction = transaction;
+        return command.ExecuteScalar();
+    }
+
+    private static IDatabaseConnector Connect(string database)
+    {
+        MySqlDatabaseConnector connector = new(Server, database, "root", "");
+        connector.Connect();
+        return connector;
+    }
+}

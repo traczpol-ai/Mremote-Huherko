@@ -33,6 +33,7 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - fixed the upgrade of a SQL Server database with connections from version 2.8 to 3.1 of its tables, which always failed, so that changes were not saved
 - fixed the options on other pages not being saved when the SQL Server set in Options could not be reached
 - Test connection now names the reason of a failed SQL Server connection also when Windows is not in English
+- fixed connections of an earlier list staying in the database, and an incomplete list being loaded, when several users saved to the same SQL Server or MySQL database at the same time. A save now locks the list, is written completely or not at all, and says so if another user keeps the list locked for more than 30 seconds
 ### Security
 - Huherko Remote does not check for updates, because it has no update server of its own yet. It never uses the one of mRemoteNG and never offers a mRemoteNG build. An administrator can set an HTTPS server as `UpdateAddress` in `HuherkoRemote.dll.config`
 - the nightly build workflow no longer publishes anything by itself: it is started by hand and creates a draft

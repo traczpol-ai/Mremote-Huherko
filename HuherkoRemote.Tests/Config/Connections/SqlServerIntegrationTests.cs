@@ -407,6 +407,118 @@ public class SqlServerIntegrationTests(string driver)
     }
 
     [Test]
+    public void SavesAtTheSameTimeLeaveTheListOfOneOfThem()
+    {
+        for (int round = 0; round < 10; round++)
+        {
+            Task.WaitAll(Enumerable.Range(0, 4).Select(user => Task.Run(() =>
+                Save(Tree(Enumerable.Range(0, 20).Select(i => Connection($"user {user} {i}")).ToArray()), new MemoryDataProvider()))).ToArray());
+
+            Assert.That(OwnersOfTheConnections(), Has.Count.EqualTo(1), $"round {round}");
+            Assert.That(Query("SELECT COUNT(*) FROM tblCons"), Is.EqualTo(20), $"round {round}");
+            Assert.That(Query("SELECT COUNT(*) FROM tblRoot"), Is.EqualTo(1), $"round {round}");
+            Assert.That(Query("SELECT COUNT(*) FROM tblUpdate"), Is.EqualTo(1), $"round {round}");
+        }
+    }
+
+    // An earlier version moves rows to a place that a reader has already passed, which used to leave them in the table.
+    [Test]
+    public void ASaveReplacesAllRowsOfAnEarlierVersionThatIsStillSaving()
+    {
+        WhileAnEarlierVersionSaves(() => Save(Tree(Connection("ours 1"), Connection("ours 2"))));
+
+        Assert.That(OwnersOfTheConnections(), Is.EqualTo(new[] { "ours" }));
+    }
+
+    [Test]
+    public void ALoadGetsAllRowsOfAnEarlierVersionThatIsStillSaving()
+    {
+        ConnectionTreeModel loaded = null;
+
+        WhileAnEarlierVersionSaves(() => loaded = Load());
+
+        Assert.That(ConnectionsOf(loaded), Has.Count.EqualTo(20));
+    }
+
+    // Shows that the two tests above really stage the race: this is how the list was read before.
+    [Test]
+    public void AReadWithoutTheLockMissesRowsOfAnEarlierVersionThatIsStillSaving()
+    {
+        int rows = 0;
+
+        WhileAnEarlierVersionSaves(() => rows = Table("SELECT * FROM tblCons ORDER BY PositionID").Rows.Count);
+
+        Assert.That(rows, Is.LessThan(20));
+    }
+
+    [Test]
+    public void ASaveThatGetsNoLockSaysSoAndChangesNothing()
+    {
+        Save(Tree(Connection("kept 1")));
+        object root = Query("SELECT Protected FROM tblRoot");
+        TimeSpan timeout = ConnectionListLock.Timeout;
+        ConnectionListLock.Timeout = TimeSpan.FromSeconds(1);
+        try
+        {
+            using IDatabaseConnector other = Admin(_database);
+            using (DbTransaction transaction = other.DbConnection().BeginTransaction())
+            {
+                Execute(other, transaction, "UPDATE tblCons SET Description = 'other'");
+
+                TimeoutException error = Assert.Throws<TimeoutException>(() => Save(Tree(Connection("lost 1"))));
+                Assert.That(error.Message, Is.EqualTo(HuherkoRemote.Resources.Language.Language.ErrorConnectionListLocked));
+            }
+
+            Assert.That(OwnersOfTheConnections(), Is.EqualTo(new[] { "kept" }));
+            Assert.That(Query("SELECT Protected FROM tblRoot"), Is.EqualTo(root));
+
+            // The lock is free again, also on the connection that failed.
+            Save(Tree(Connection("later 1")));
+            Assert.That(OwnersOfTheConnections(), Is.EqualTo(new[] { "later" }));
+        }
+        finally
+        {
+            ConnectionListLock.Timeout = timeout;
+        }
+    }
+
+    /// <summary>
+    /// Runs the action while another client is in the middle of its transaction. The client does not know about our lock. It
+    /// holds the first row, so that a reader that goes from row to row stops there, and then puts all others before it.
+    /// </summary>
+    private void WhileAnEarlierVersionSaves(Action action)
+    {
+        Save(Tree(Enumerable.Range(0, 20).Select(i => Connection($"earlier {i}")).ToArray()));
+        using IDatabaseConnector other = Admin(_database);
+        using DbTransaction transaction = other.DbConnection().BeginTransaction();
+        Execute(other, transaction, "UPDATE tblCons SET Description = 'held' WHERE ConstantID = (SELECT MIN(ConstantID) FROM tblCons)");
+
+        Task task = Task.Run(action);
+        Stopwatch watch = Stopwatch.StartNew();
+        while ((int)Query($"SELECT COUNT(*) FROM sys.dm_tran_locks WHERE resource_database_id = DB_ID('{_database}') AND request_status = 'WAIT'") == 0)
+        {
+            Assert.That(task.IsFaulted, Is.False, () => task.Exception!.ToString());
+            Assert.That(watch.Elapsed, Is.LessThan(TimeSpan.FromSeconds(20)), "The action does not wait for the other client.");
+            System.Threading.Thread.Sleep(50);
+        }
+
+        Execute(other, transaction, "UPDATE tblCons SET ConstantID = '!' + ConstantID WHERE Description IS NULL OR Description <> 'held'");
+        transaction.Commit();
+        Assert.That(task.Wait(TimeSpan.FromSeconds(40)), Is.True);
+    }
+
+    private static void Execute(IDatabaseConnector connector, DbTransaction transaction, string sql)
+    {
+        using DbCommand command = connector.DbCommand(sql);
+        command.Transaction = transaction;
+        command.ExecuteNonQuery();
+    }
+
+    /// <summary>The names of the connections without the number at the end.</summary>
+    private List<string> OwnersOfTheConnections() => Table("SELECT Name FROM tblCons").Rows.Cast<DataRow>()
+        .Select(row => ((string)row[0])[..((string)row[0]).LastIndexOf(' ')]).Distinct().ToList();
+
+    [Test]
     public void ALargeListIsSavedInReasonableTime()
     {
         ConnectionTreeModel tree = Tree(Enumerable.Range(0, 1500).Select(i => Connection($"connection {i}")).ToArray());
