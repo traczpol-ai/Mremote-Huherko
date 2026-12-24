@@ -43,7 +43,6 @@ also contains the .NET runtime (MIT, .NET Foundation and contributors), whose no
 | SSH.NET | MIT | Copyright © Renci 2010-2026 | - |
 | System.Data.Odbc | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | System.IdentityModel.Tokens.Jwt | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet |
-| System.IO.Hashing | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | System.Management | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | VncSharpCore | GPL-2.0-only | The mRemoteNG Team, David Humphrey | https://github.com/mRemoteNG/VncSharpCore |
 | ZstdSharp.Port | MIT | Copyright Oleg Stepanischev 2026 | https://github.com/oleg-st/ZstdSharp |

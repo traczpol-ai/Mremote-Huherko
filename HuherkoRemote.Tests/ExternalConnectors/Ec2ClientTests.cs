@@ -118,12 +118,12 @@ public class Ec2ClientTests
         Assert.That(() => new Ec2Client(keyId, key, "eu-central-1", _server), Throws.ArgumentException);
 
     [Test]
-    public void AnErrorOfAwsKeepsItsMessageAndIsNotRepeated()
+    public async Task AnErrorOfAwsKeepsItsMessageAndIsNotRepeated()
     {
         _server.Answer(Error("UnauthorizedOperation", "You are not authorized to perform this operation."), HttpStatusCode.Forbidden);
         using Ec2Client client = Client();
 
-        Ec2Exception error = Assert.ThrowsAsync<Ec2Exception>(client.DescribeInstancesAsync);
+        Ec2Exception error = await Assert.ThrowsAsync<Ec2Exception>(client.DescribeInstancesAsync);
 
         Assert.That((error!.Message, error.ErrorCode, error.RequestId, error.StatusCode),
             Is.EqualTo(("You are not authorized to perform this operation.", "UnauthorizedOperation", "request-1", HttpStatusCode.Forbidden)));
