@@ -7,7 +7,7 @@ using mRemoteNG.App.Info;
 using mRemoteNG.Connection;
 using mRemoteNG.Connection.Protocol;
 using mRemoteNG.Resources.Language;
-using mRemoteNG.UI.TaskDialog;
+using mRemoteNG.UI.Dialogs;
 
 namespace mRemoteNG.UI.Tabs
 {
@@ -66,10 +66,15 @@ namespace mRemoteNG.UI.Tabs
                 return true;
 
             // No is the default: Enter or a stray click must not throw away work in the session.
-            DialogResult answer = CTaskDialog.YesNoDefaultNo(owner, GeneralAppInfo.ProductName,
-                string.Format(Language.ConfirmLogOffInstruction, name), Language.ConfirmLogOffContent,
-                Language.CheckboxDoNotShowThisMessageAgain, ESysIcons.Question);
-            bool proceed = ApplyConfirmation(settings, answer, CTaskDialog.VerificationChecked);
+            TaskAnswer answer = new TaskPrompt(string.Format(Language.ConfirmLogOffInstruction, name))
+            {
+                Content = Language.ConfirmLogOffContent,
+                CheckBox = Language.CheckboxDoNotShowThisMessageAgain,
+                Buttons = MessageBoxButtons.YesNo,
+                IsNoDefault = true,
+                Icon = MessageBoxIcon.Question
+            }.Show(owner);
+            bool proceed = ApplyConfirmation(settings, answer.Button, answer.IsChecked);
             if (!settings.ConfirmSessionLogOff)
                 settings.Save();
 

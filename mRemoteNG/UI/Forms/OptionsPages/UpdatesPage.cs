@@ -5,7 +5,7 @@ using mRemoteNG.App.Info;
 using mRemoteNG.App.Update;
 using mRemoteNG.Properties;
 using mRemoteNG.Tools;
-using mRemoteNG.UI.TaskDialog;
+using mRemoteNG.UI.Dialogs;
 using mRemoteNG.Resources.Language;
 using System.Runtime.Versioning;
 using mRemoteNG.Config.Settings.Registry;
@@ -272,16 +272,15 @@ namespace mRemoteNG.UI.Forms.OptionsPages
 
                 btnTestProxy.Enabled = true;
                 btnTestProxy.Text = Language.TestProxy;
-                CTaskDialog.ShowCommandBox(this, Application.ProductName, Language.ProxyTestSucceeded, "",
-                    Language._Ok, false);
+                new TaskPrompt(Language.ProxyTestSucceeded).Show(this);
             }
             catch (Exception ex)
             {
-                CTaskDialog.ShowCommandBox(this, Application.ProductName, Language.ProxyTestFailed,
-                    MiscTools.GetExceptionMessageRecursive(ex), "", "", "", Language._Ok,
-                    false,
-                    ESysIcons.Error,
-                    0);
+                new TaskPrompt(Language.ProxyTestFailed)
+                {
+                    Content = MiscTools.GetExceptionMessageRecursive(ex),
+                    Icon = MessageBoxIcon.Error
+                }.Show(this);
             }
 
         }

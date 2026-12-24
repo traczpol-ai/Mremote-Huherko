@@ -19,7 +19,7 @@ using System.Runtime.Versioning;
 using System.Collections.Generic;
 using mRemoteNG.PluginContracts;
 using mRemoteNG.Security;
-using mRemoteNG.UI.TaskDialog;
+using mRemoteNG.UI.Dialogs;
 
 // ReSharper disable UnusedParameter.Local
 
@@ -865,18 +865,19 @@ namespace mRemoteNG.UI.Controls
                 if (Settings.Default.ConfirmCloseConnection == (int)ConfirmCloseEnum.All)
                 {
                     string confirmMessage = string.Format(Language.ConfirmDisconnectConnection, connectionInfo.Name);
-                    DialogResult result = CTaskDialog.MessageBox(this, GeneralAppInfo.ProductName,
-                                                        confirmMessage, "", "", "",
-                                                        Language.CheckboxDoNotShowThisMessageAgain,
-                                                        ETaskDialogButtons.YesNo, ESysIcons.Question,
-                                                        ESysIcons.Question);
-                    if (CTaskDialog.VerificationChecked)
+                    TaskAnswer answer = new TaskPrompt(confirmMessage)
+                    {
+                        CheckBox = Language.CheckboxDoNotShowThisMessageAgain,
+                        Buttons = MessageBoxButtons.YesNo,
+                        Icon = MessageBoxIcon.Question
+                    }.Show(this);
+                    if (answer.IsChecked)
                     {
                         Settings.Default.ConfirmCloseConnection = (int)ConfirmCloseEnum.Never;
                         Settings.Default.Save();
                     }
 
-                    if (result == DialogResult.No)
+                    if (answer.Button == DialogResult.No)
                     {
                         return; // User cancelled the disconnect
                     }
@@ -938,26 +939,16 @@ namespace mRemoteNG.UI.Controls
             string macAddress = selected.MacAddress;
             if (string.IsNullOrWhiteSpace(macAddress))
             {
-                CTaskDialog.MessageBox(
-                    this,
-                    Language.WakeOnLan,
-                    Language.WakeOnLanNoMacAddress,
-                    "", "", "", "",
-                    ETaskDialogButtons.Ok, ESysIcons.Warning, ESysIcons.Warning);
+                new TaskPrompt(Language.WakeOnLanNoMacAddress) { Title = Language.WakeOnLan, Icon = MessageBoxIcon.Warning }.Show(this);
                 return;
             }
 
             bool sent = WakeOnLan.TrySend(macAddress);
-            CTaskDialog.MessageBox(
-                this,
-                Language.WakeOnLan,
-                sent
-                    ? string.Format(Language.WakeOnLanSent, macAddress)
-                    : string.Format(Language.WakeOnLanFailed, macAddress),
-                "", "", "", "",
-                ETaskDialogButtons.Ok,
-                sent ? ESysIcons.Information : ESysIcons.Warning,
-                sent ? ESysIcons.Information : ESysIcons.Warning);
+            new TaskPrompt(string.Format(sent ? Language.WakeOnLanSent : Language.WakeOnLanFailed, macAddress))
+            {
+                Title = Language.WakeOnLan,
+                Icon = sent ? MessageBoxIcon.Information : MessageBoxIcon.Warning
+            }.Show(this);
         }
 
         private void OnClearCachedRdpCredentialsClicked(object sender, EventArgs e)
@@ -970,47 +961,27 @@ namespace mRemoteNG.UI.Controls
             string target = "TERMSRV/" + hostname;
 
             // Single-dialog confirmation showing both the explanation and the target.
-            string mainInstruction = string.Format(Language.ConfirmDeleteCachedRdpCredential, target);
-            DialogResult confirm = CTaskDialog.MessageBox(
-                this,
-                Language.ClearCachedRdpCredentials,
-                mainInstruction,
-                Language.PropertyDescriptionClearCachedRdpCredentials,
-                "",
-                "",
-                "",
-                ETaskDialogButtons.YesNo,
-                ESysIcons.Question,
-                ESysIcons.Question);
+            TaskAnswer confirmation = new TaskPrompt(string.Format(Language.ConfirmDeleteCachedRdpCredential, target))
+            {
+                Title = Language.ClearCachedRdpCredentials,
+                Content = Language.PropertyDescriptionClearCachedRdpCredentials,
+                Buttons = MessageBoxButtons.YesNo,
+                Icon = MessageBoxIcon.Question
+            }.Show(this);
 
-            if (confirm != DialogResult.Yes) return;
+            if (confirmation.Button != DialogResult.Yes) return;
 
             ClearCachedCredentialsResult outcome = RdpCredentialCacheCleaner.ClearCachedCredentials(hostname);
             switch (outcome)
             {
                 case ClearCachedCredentialsResult.Deleted:
-                    CTaskDialog.MessageBox(
-                        this,
-                        Language.ClearCachedRdpCredentials,
-                        string.Format(Language.ClearedCachedRdpCredentials, target),
-                        "", "", "", "",
-                        ETaskDialogButtons.Ok, ESysIcons.Information, ESysIcons.Information);
+                    new TaskPrompt(string.Format(Language.ClearedCachedRdpCredentials, target)) { Title = Language.ClearCachedRdpCredentials, Icon = MessageBoxIcon.Information }.Show(this);
                     break;
                 case ClearCachedCredentialsResult.NotFound:
-                    CTaskDialog.MessageBox(
-                        this,
-                        Language.ClearCachedRdpCredentials,
-                        string.Format(Language.NoCachedRdpCredentialFound, target),
-                        "", "", "", "",
-                        ETaskDialogButtons.Ok, ESysIcons.Information, ESysIcons.Information);
+                    new TaskPrompt(string.Format(Language.NoCachedRdpCredentialFound, target)) { Title = Language.ClearCachedRdpCredentials, Icon = MessageBoxIcon.Information }.Show(this);
                     break;
                 case ClearCachedCredentialsResult.Failed:
-                    CTaskDialog.MessageBox(
-                        this,
-                        Language.ClearCachedRdpCredentials,
-                        string.Format(Language.FailedToClearCachedRdpCredential, target),
-                        "", "", "", "",
-                        ETaskDialogButtons.Ok, ESysIcons.Warning, ESysIcons.Warning);
+                    new TaskPrompt(string.Format(Language.FailedToClearCachedRdpCredential, target)) { Title = Language.ClearCachedRdpCredentials, Icon = MessageBoxIcon.Warning }.Show(this);
                     break;
             }
         }

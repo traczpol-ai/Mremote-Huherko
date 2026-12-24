@@ -15,7 +15,7 @@ using mRemoteNG.Tree.ClickHandlers;
 using mRemoteNG.Tree.Root;
 using mRemoteNG.UI.Controls;
 using mRemoteNG.UI.Controls.ConnectionTree;
-using mRemoteNG.UI.TaskDialog;
+using mRemoteNG.UI.Dialogs;
 using WeifenLuo.WinFormsUI.Docking;
 using mRemoteNG.Resources.Language;
 using System.Runtime.Versioning;
@@ -145,8 +145,8 @@ namespace mRemoteNG.UI.Window
         private void SetConnectionTreeEventHandlers()
         {
             ConnectionTree.NodeDeletionConfirmer =
-                new SelectedConnectionDeletionConfirmer(prompt => CTaskDialog.MessageBox(
-                    Application.ProductName, prompt, "", ETaskDialogButtons.YesNo, ESysIcons.Question));
+                new SelectedConnectionDeletionConfirmer(prompt =>
+                    new TaskPrompt(prompt) { Buttons = MessageBoxButtons.YesNo, Icon = MessageBoxIcon.Question }.Show().Button);
             ConnectionTree.KeyDown += TvConnections_KeyDown;
             ConnectionTree.KeyPress += TvConnections_KeyPress;
             SetTreePostSetupActions();

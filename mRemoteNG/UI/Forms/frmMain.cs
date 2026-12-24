@@ -16,7 +16,7 @@ using mRemoteNG.Themes;
 using mRemoteNG.Tools;
 using mRemoteNG.UI.Menu;
 using mRemoteNG.UI.Tabs;
-using mRemoteNG.UI.TaskDialog;
+using mRemoteNG.UI.Dialogs;
 using mRemoteNG.UI.Window;
 using System;
 using System.Collections.Generic;
@@ -522,9 +522,14 @@ namespace mRemoteNG.UI.Forms
                 Language.AskUpdatesCommandAskLater
             ];
 
-            CTaskDialog.ShowTaskDialogBox(this, GeneralAppInfo.ProductName, Language.AskUpdatesMainInstruction, string.Format(Language.AskUpdatesContent, GeneralAppInfo.ProductName), "", "", "", "", string.Join(" | ", commandButtons), ETaskDialogButtons.None, ESysIcons.Question, ESysIcons.Question);
+            TaskAnswer answer = new TaskPrompt(Language.AskUpdatesMainInstruction)
+            {
+                Content = string.Format(Language.AskUpdatesContent, GeneralAppInfo.ProductName),
+                Commands = commandButtons,
+                Icon = MessageBoxIcon.Question
+            }.Show(this);
 
-            if (CTaskDialog.CommandButtonResult == 0)
+            if (answer.Command == 0)
             {
                 // Use Recommended Settings: enable automatic updates with the default frequency
                 Properties.OptionsUpdatesPage.Default.CheckForUpdatesOnStartup = true;
@@ -533,7 +538,7 @@ namespace mRemoteNG.UI.Forms
                 Properties.OptionsUpdatesPage.Default.CheckForUpdatesAsked = true;
                 Properties.OptionsUpdatesPage.Default.Save();
             }
-            else if (CTaskDialog.CommandButtonResult == 1)
+            else if (answer.Command == 1)
             {
                 // Customize: let the user configure update settings manually, then open Options
                 Properties.OptionsUpdatesPage.Default.CheckForUpdatesAsked = true;
@@ -589,13 +594,18 @@ namespace mRemoteNG.UI.Forms
 
                 if (ShouldConfirmExit(Properties.Settings.Default.ConfirmCloseConnection, openConnections))
                 {
-                    DialogResult result = CTaskDialog.MessageBox(this, Application.ProductName, Language.ConfirmExitMainInstruction, "", "", "", Language.CheckboxDoNotShowThisMessageAgain, ETaskDialogButtons.YesNo, ESysIcons.Question, ESysIcons.Question);
-                    if (CTaskDialog.VerificationChecked)
+                    TaskAnswer answer = new TaskPrompt(Language.ConfirmExitMainInstruction)
+                    {
+                        CheckBox = Language.CheckboxDoNotShowThisMessageAgain,
+                        Buttons = MessageBoxButtons.YesNo,
+                        Icon = MessageBoxIcon.Question
+                    }.Show(this);
+                    if (answer.IsChecked)
                     {
                         Properties.Settings.Default.ConfirmCloseConnection = (int)ConfirmCloseEnum.Never;
                     }
 
-                    if (result == DialogResult.No)
+                    if (answer.Button == DialogResult.No)
                     {
                         e.Cancel = true;
                         return;

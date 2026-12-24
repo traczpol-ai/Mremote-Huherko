@@ -6,7 +6,7 @@ using mRemoteNG.App.Info;
 using mRemoteNG.Messages;
 using mRemoteNG.Properties;
 using mRemoteNG.UI.Forms;
-using mRemoteNG.UI.TaskDialog;
+using mRemoteNG.UI.Dialogs;
 using mRemoteNG.Resources.Language;
 using System.Runtime.Versioning;
 
@@ -41,8 +41,14 @@ namespace mRemoteNG.App
             //About to pop up a message, let's not block it...
             ProgramRoot.CloseSplash();
 
-            DialogResult ShouldIStayOrShouldIGo = CTaskDialog.MessageBox(Application.ProductName ?? string.Empty, Language.CompatibilityProblemDetected, errorText, "", "", Language.CheckboxDoNotShowThisMessageAgain, ETaskDialogButtons.OkCancel, ESysIcons.Warning, ESysIcons.Warning);
-            if (CTaskDialog.VerificationChecked && ShouldIStayOrShouldIGo == DialogResult.OK)
+            TaskAnswer answer = new TaskPrompt(Language.CompatibilityProblemDetected)
+            {
+                Content = errorText,
+                CheckBox = Language.CheckboxDoNotShowThisMessageAgain,
+                Buttons = MessageBoxButtons.OKCancel,
+                Icon = MessageBoxIcon.Warning
+            }.Show();
+            if (answer.IsChecked && answer.Button == DialogResult.OK)
             {
                 messageCollector.AddMessage(MessageClass.ErrorMsg, "User requests that FIPS check be overridden", true);
                 Settings.Default.OverrideFIPSCheck = true;
@@ -50,7 +56,7 @@ namespace mRemoteNG.App
                 return;
             }
 
-            if (ShouldIStayOrShouldIGo == DialogResult.Cancel)
+            if (answer.Button == DialogResult.Cancel)
                 Environment.Exit(1);
         }
 
@@ -95,13 +101,13 @@ namespace mRemoteNG.App
 
             messageCollector.AddMessage(MessageClass.WarningMsg, "Lenovo AutoScroll Utility found", true);
 
-            CTaskDialog.MessageBox(Application.ProductName ?? string.Empty, Language.CompatibilityProblemDetected,
-                                   string.Format(Language.CompatibilityLenovoAutoScrollUtilityDetected,
-                                                 Application.ProductName), "",
-                                   "", Language.CheckboxDoNotShowThisMessageAgain, ETaskDialogButtons.Ok,
-                                   ESysIcons.Warning,
-                                   ESysIcons.Warning);
-            if (CTaskDialog.VerificationChecked)
+            TaskAnswer answer = new TaskPrompt(Language.CompatibilityProblemDetected)
+            {
+                Content = string.Format(Language.CompatibilityLenovoAutoScrollUtilityDetected, Application.ProductName),
+                CheckBox = Language.CheckboxDoNotShowThisMessageAgain,
+                Icon = MessageBoxIcon.Warning
+            }.Show();
+            if (answer.IsChecked)
                 Settings.Default.CompatibilityWarnLenovoAutoScrollUtility = false;
         }
     }
