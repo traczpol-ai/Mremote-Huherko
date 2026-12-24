@@ -439,20 +439,20 @@ namespace mRemoteNG.UI.Forms
                     return;
                 }
 
-                // Ensure the page has a valid window handle
-                if (!page.IsHandleCreated)
-                {
-                    Logger.Instance.Log?.Debug($"[LstOptionPages_SelectedIndexChanged] Page '{page.PageName}' has no handle - creating handle");
-                    var handle = page.Handle; // This creates the handle
-                    Logger.Instance.Log?.Debug($"[LstOptionPages_SelectedIndexChanged] Handle created: {handle}");
-                }
-
-                Logger.Instance.Log?.Debug($"[LstOptionPages_SelectedIndexChanged] Adding page '{page.PageName}' to pnlMain");
                 // A page can fill its lists when it is shown for the first time. That is not a change by the user.
                 bool wasLoading = _isLoading;
                 _isLoading = true;
                 try
                 {
+                    // Ensure the page has a valid window handle
+                    if (!page.IsHandleCreated)
+                    {
+                        Logger.Instance.Log?.Debug($"[LstOptionPages_SelectedIndexChanged] Page '{page.PageName}' has no handle - creating handle");
+                        var handle = page.Handle; // This creates the handle
+                        Logger.Instance.Log?.Debug($"[LstOptionPages_SelectedIndexChanged] Handle created: {handle}");
+                    }
+
+                    Logger.Instance.Log?.Debug($"[LstOptionPages_SelectedIndexChanged] Adding page '{page.PageName}' to pnlMain");
                     pnlMain.Controls.Add(page);
                     pnlMain.ResumeLayout(true);
                 }
