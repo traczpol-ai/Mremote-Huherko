@@ -69,7 +69,7 @@ version and claims nothing about the code of others.
 | License | Components |
 |-|-|
 | MIT, BSD-3-Clause, public domain | Most packages, PuTTY |
-| Apache-2.0 | AWSSDK, log4net, SQLitePCLRaw, VaultSharp |
+| Apache-2.0 | AWSSDK, SQLitePCLRaw, VaultSharp |
 | GPL-2.0-only as declared | VncSharpCore |
 | GPL-2.0-only with the Universal FOSS Exception | MySql.Data |
 | GPL-3.0-or-later | ObjectListView |
@@ -125,7 +125,7 @@ GPL 2 asks for them in the changed files. mRemoteNG never had them, and Git show
 for a notice in the work, which `README.md` and `Licenses\README.txt` have.
 
 ### R7. Settled: NOTICE files of Apache packages
-The packages of log4net, the AWS SDK and SQLitePCLRaw contain neither their license nor their NOTICE. Both now come from their source
+The packages of the AWS SDK and SQLitePCLRaw contain neither their license nor their NOTICE. Both now come from their source
 repositories (`licenses/package-texts`). VaultSharp has no NOTICE file in its repository.
 
 ### R8. WiX Toolset 7 (settled)
