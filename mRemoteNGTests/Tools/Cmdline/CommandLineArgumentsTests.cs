@@ -66,6 +66,31 @@ namespace mRemoteNGTests.Tools.Cmdline
             Assert.That(arguments.ToString(), Is.EqualTo("^\"a\t^&b^\""));
         }
 
+        [TestCase("a\"b", "a\\\"b")]
+        [TestCase("a\\\"", "a\\\\\\\"")]
+        [TestCase("a\\b\\", "a\\b\\")]
+        [TestCase("\"\"", "\\\"\\\"")]
+        [TestCase(null, null)]
+        public void QuotesInAnArgumentAreEscaped(string argument, string expected)
+        {
+            Assert.That(CommandLineArguments.EscapeBackslashes(argument), Is.EqualTo(expected));
+        }
+
+        [TestCase("a\\", "a\\\\")]
+        [TestCase("\\a", "\\a")]
+        [TestCase("", "")]
+        public void BackslashesAtTheEndAreDoubled(string argument, string expected)
+        {
+            Assert.That(CommandLineArguments.EscapeBackslashesForTrailingQuote(argument), Is.EqualTo(expected));
+        }
+
+        [Test]
+        public void EveryCharacterThatMeansSomethingToTheShellIsEscaped()
+        {
+            Assert.That(CommandLineArguments.EscapeShellMetacharacters("a ()%!^\"<>&|-b"),
+                Is.EqualTo("a ^(^)^%^!^^^\"^<^>^&^|-b"));
+        }
+
         private static string[] Split(string commandLine)
         {
             // The program name is split by different rules, so a fixed one is put first and dropped again.

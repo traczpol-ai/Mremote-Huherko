@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
-using System.Drawing.Imaging;
 using System.Runtime.Versioning;
 using mRemoteNG.Tools;
 using mRemoteNG.UI.GraphicsUtilities;
@@ -63,37 +62,20 @@ namespace mRemoteNG.UI
         /// </summary>
         /// <param name="image">The image to resize.</param>
         /// <returns>The resized image.</returns>
-        /// <remarks>
-        /// Code from https://stackoverflow.com/questions/1922040/how-to-resize-an-image-c-sharp
-        /// </remarks>
         public Bitmap ScaleImage(Image image)
         {
             if (image == null)
                 throw new ArgumentNullException(nameof(image));
 
-            int width = ScaleWidth(image.Width);
-            int height = ScaleHeight(image.Height);
-            Rectangle destRect = new(0, 0, width, height);
-            Bitmap destImage = new(width, height);
+            Bitmap scaled = new(ScaleWidth(image.Width), ScaleHeight(image.Height));
+            scaled.SetResolution(image.HorizontalResolution, image.VerticalResolution);
 
-            destImage.SetResolution(image.HorizontalResolution, image.VerticalResolution);
-
-            using (Graphics graphics = Graphics.FromImage(destImage))
-            {
-                graphics.CompositingMode = CompositingMode.SourceCopy;
-                graphics.CompositingQuality = CompositingQuality.HighQuality;
-                graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
-                graphics.SmoothingMode = SmoothingMode.HighQuality;
-                graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
-
-                using (ImageAttributes wrapMode = new())
-                {
-                    wrapMode.SetWrapMode(WrapMode.TileFlipXY);
-                    graphics.DrawImage(image, destRect, 0, 0, image.Width, image.Height, GraphicsUnit.Pixel, wrapMode);
-                }
-            }
-
-            return destImage;
+            // Half a pixel of offset keeps the edges of the image from being mixed with the empty space around it.
+            using Graphics canvas = Graphics.FromImage(scaled);
+            canvas.PixelOffsetMode = PixelOffsetMode.Half;
+            canvas.InterpolationMode = InterpolationMode.HighQualityBicubic;
+            canvas.DrawImage(image, new Rectangle(Point.Empty, scaled.Size));
+            return scaled;
         }
 
         public Bitmap ScaleImage(Icon icon)

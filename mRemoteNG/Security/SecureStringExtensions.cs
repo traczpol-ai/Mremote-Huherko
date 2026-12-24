@@ -8,27 +8,22 @@ namespace mRemoteNG.Security
     public static class SecureStringExtensions
     {
         /// <summary>
-        /// Method to marshall a SecureString out of protected memory into a standard String object that is required by most other functions.
-        /// Code initially taken from Fabio Pintos
-        /// Source: https://blogs.msdn.microsoft.com/fpintos/2009/06/12/how-to-properly-convert-securestring-to-string/
+        /// Reads the protected text into an ordinary string, for functions that take nothing else.
+        /// The unmanaged copy that this needs is overwritten before it is freed.
         /// </summary>
-        /// <param name="securePassword"></param>
-        /// <returns></returns>
         public static string ConvertToUnsecureString(this SecureString securePassword)
         {
-            if (securePassword == null)
-                throw new ArgumentNullException(nameof(securePassword));
+            ArgumentNullException.ThrowIfNull(securePassword);
 
-            IntPtr unmanagedString = IntPtr.Zero;
+            IntPtr characters = Marshal.SecureStringToBSTR(securePassword);
             try
             {
-                unmanagedString = Marshal.SecureStringToGlobalAllocUnicode(securePassword);
-                // A non-null SecureString always marshals to a valid, non-null string.
-                return Marshal.PtrToStringUni(unmanagedString)!;
+                // With the length, because a BSTR may contain null characters.
+                return Marshal.PtrToStringUni(characters, securePassword.Length);
             }
             finally
             {
-                Marshal.ZeroFreeGlobalAllocUnicode(unmanagedString);
+                Marshal.ZeroFreeBSTR(characters);
             }
         }
 
