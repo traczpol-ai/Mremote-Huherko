@@ -1,0 +1,19 @@
+name: Suggest a change
+description: An idea for Huherko Remote
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you want to do?
+      description: The task and what makes it hard today
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could Huherko Remote help?
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What do you do instead now?

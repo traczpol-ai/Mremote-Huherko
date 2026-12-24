@@ -1,139 +1,141 @@
 <p align="center">
-  <img width="450" alt="Huherko Remote" src="mRemoteNG/Resources/Header_dark.png">
+  <img width="450" alt="Huherko Remote" src="HuherkoRemote/Resources/Header_dark.png">
 </p>
 
 <p align="center">
-  An open source, multi-protocol, tabbed remote connections manager for Windows
+  A free, open source manager for remote connections on Windows: many protocols, one window, tabs and panels
 </p>
 
-**Huherko Remote is based on [mRemoteNG](https://github.com/mRemoteNG/mRemoteNG)**, which itself continues mRemote by
-Felix Deimel. Most of the code was written by the authors of these projects. Original copyright notices, authorship
-information and licenses are preserved: see [CREDITS.md](CREDITS.md), [COPYING.txt](COPYING.txt) and
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Huherko Remote is a modified version, first changed in November 2026.
-It is not an official release of mRemoteNG, and the mRemoteNG team does not support it.
-[CHANGELOG.md](CHANGELOG.md) and the Git history show what was changed.
+Huherko Remote keeps the connections to your servers and devices in one tree and opens them side by side in tabs. It runs on
+64-bit Windows, stores connections in a file or a shared database, and costs nothing.
+
+- [Features](#features)
+- [Origin](#origin)
+- [Installation](#installation)
+- [Coming from mRemoteNG](#coming-from-mremoteng)
+- [Building](#building)
+- [Contributing and reporting problems](#contributing-and-reporting-problems)
+- [License](#license)
 
 ## Features
 
-The following protocols are supported:
+- **Protocols:** RDP, VNC, Apple Remote Desktop (ARD), SSH, Telnet, HTTP/HTTPS, rlogin, raw sockets, PowerShell remoting and AnyDesk
+- **Organization:** folders with inheritance, search, tabs, panels that can be docked, themes, quick connect
+- **Storage:** an encrypted connections file, or a shared database in Microsoft SQL Server or MySQL
+- **Credentials:** 1Password, Delinea Secret Server, Passwordstate, HashiCorp Vault and OpenBao
+- **Tools:** external tools with variables of the connection, file transfer over SCP and SFTP, a port scan
+- **Import:** connections of mRemoteNG and of other connection managers
+- **Administration:** options can be set for all users in the Windows registry
+- **Plugins:** see [docs/PLUGINS.md](docs/PLUGINS.md)
 
-* RDP (Remote Desktop Protocol)
-* VNC (Virtual Network Computing)
-* ARD (Apple Remote Desktop)
-* SSH (Secure Shell)
-* Telnet (TELecommunication NETwork)
-* HTTP/HTTPS (Hypertext Transfer Protocol)
-* rlogin (Remote Login)
-* Raw Socket Connections
-* Powershell remoting
-* AnyDesk
+The [documentation](HuherkoRemote.Documentation/index.rst) describes all of them.
 
-For a detailed feature list and general usage support, refer to the [documentation](mRemoteNGDocumentation/index.rst).
+## Origin
 
-## Upgrade from mRemoteNG
+**Huherko Remote is based on [mRemoteNG](https://github.com/mRemoteNG/mRemoteNG)**, which continues mRemote by Felix Deimel. Most
+of the code was written by the authors of these projects. They are named in [CREDITS.md](CREDITS.md) and in the Git history,
+and their copyright notices and licenses are preserved.
 
-Huherko Remote opens the connections of mRemoteNG and takes over its options. The MSI package replaces an mRemoteNG
-installed with an MSI package. Files, folders and registry keys keep the name mRemoteNG so that data, scripts and policies
-go on working: the program is still called `mRemoteNG.exe`. See the
-[upgrade guide](mRemoteNGDocumentation/upgrade_from_mremoteng.rst) for users and [MIGRATION.md](MIGRATION.md) for the details.
-
-Huherko Remote does not check for updates. The update server of mRemoteNG offers mRemoteNG, which would replace it.
+Huherko Remote is a modified version. It was first changed on 29 November 2026 and got its new name on 24 December 2026;
+[CHANGELOG.md](CHANGELOG.md) and the Git history show every change. **It is not an official release of mRemoteNG.** The mRemoteNG project
+does not maintain, support or endorse it, so please do not report problems with Huherko Remote there.
 
 ## Installation
 
-### Supported Operating Systems
+### There is no release yet
 
-- [Windows 11](https://en.wikipedia.org/wiki/Windows_11)
-- [Windows 10](https://en.wikipedia.org/wiki/Windows_10)
-- [Windows 8.1](https://en.wikipedia.org/wiki/Windows_8.1)
-- [Windows Server 2022](https://en.wikipedia.org/wiki/Windows_Server_2022)
-- [Windows Server 2019](https://en.wikipedia.org/wiki/Windows_Server_2019)
-- [Windows Server 2016](https://en.wikipedia.org/wiki/Windows_Server_2016)
-- [Windows Server 2012 R2](https://en.wikipedia.org/wiki/Windows_Server_2012_R2)
+Until there is one, build the program from source as described [below](#building). Read [LICENSE_COMPLIANCE.md](LICENSE_COMPLIANCE.md) before you
+distribute what you built.
 
-### Minimum Requirements
+### Requirements
 
-Make sure you have the latest version installed:
+- Windows 10 or 11, or Windows Server 2016, 2019 or 2022, 64-bit. The installer also accepts Windows 8.1 and Windows Server 2012 R2
+- [.NET Desktop Runtime 11.0](https://dotnet.microsoft.com/download/dotnet/11.0). The self-contained version has it included
+- [Microsoft Visual C++ Redistributable 2015-2026](https://aka.ms/vs/18/release/vc_redist.x64.exe), x64
+- For connections stored in Microsoft SQL Server only: [Microsoft ODBC Driver 18 for SQL Server](https://learn.microsoft.com/sql/connect/odbc/download-odbc-driver-for-sql-server), x64
 
-* [Microsoft .NET Desktop Runtime 11.0](https://dotnet.microsoft.com/download/dotnet/11.0)
-* For connections stored in Microsoft SQL Server only: [Microsoft ODBC Driver 18 for SQL Server](https://learn.microsoft.com/sql/connect/odbc/download-odbc-driver-for-sql-server), x64
-* Microsoft Visual C++ Redistributable 2015–2026: [x64](https://aka.ms/vs/18/release/vc_redist.x64.exe)
-* Microsoft Terminal Service Client 6.0 or later (needed if you use RDP with mstscax.dll and/or msrdp.ocx to be registered)
+### Installer
 
-### Download
+The MSI package installs the program for all users and needs administrator rights. It can run without questions:
 
-There is no release of Huherko Remote yet. Build it from source as described below.
-
-### Command line install
-
-The MSI package can be installed using the command line:
-
-`msiexec /i C:\Path\To\HuherkoRemote-Installer.msi [/qn] [INSTALLDIR=value] [IGNOREPREREQUISITES=value] [/lv* <log path>]`
-
-**Note on privileges**: The MSI installer supports dual-mode installation. By default, it will prompt for an installation scope in the UI. When running silently (`/qn`), it skips the UI and installs **per-machine** by default (which requires Administrator privileges). If you want to silently install it for the current user without requiring Administrator privileges, you must set the `MSIINSTALLPERUSER=1 ALLUSERS=2` properties from the command line.
-
-| Argument/Property | Value | Description |
-|-|-|-|
-| /qn | | Runs the installer silently in the background |
-| /lv* | file path | Writes a log to this file. Enclose a path with spaces in double quotes |
-| INSTALLDIR | folder path | The installation folder. Enclose a path with spaces in double quotes. The default is `%PROGRAMFILES%\Huherko Remote`, or the folder of an installed mRemoteNG |
-| IGNOREPREREQUISITES | `0` or `1` | When set to `1`, the installer does not stop if a prerequisite is not met |
-| ALLUSERS | `2` | Enables single-package authoring so `MSIINSTALLPERUSER` can select the installation scope. |
-| MSIINSTALLPERUSER | `1` | With `ALLUSERS=2`, installs for the current user; omit this property for a per-machine installation. |
-
-## Uninstall
-
-Remove Huherko Remote in the Windows settings, or delete the folder of the portable version. This user data stays and can be
-deleted by hand:
-
-* `%APPDATA%\mRemoteNG Connection Manager` has your connections. mRemoteNG uses this folder too
-* `%LOCALAPPDATA%\Huherko` has the options, `%LOCALAPPDATA%\mRemoteNG Connection Manager` the log
-
-## Build environment
-
-This project must be built on Windows using Visual Studio 2026 tooling and the .NET 11 SDK. Use the MSBuild.exe from the Visual Studio 2026 installation instead of the .NET Core `dotnet build` fallback; the Windows desktop project requires the Visual Studio build environment and COM/desktop targets.
-
-The application, libraries, plugins, and tests target .NET 11. The installer runs no .NET code of its own.
-
-For local builds, prefer:
-
-```powershell
-& "$env:ProgramFiles(x86)\Microsoft Visual Studio\2026\Enterprise\MSBuild\Current\Bin\MSBuild.exe" mRemoteNG.sln /p:Configuration=Debug /p:Platform=x64
+```
+msiexec /i HuherkoRemote-Installer.msi /qn /lv* install.log
 ```
 
-If your installation path differs, locate the VS2026 MSBuild from `vswhere.exe` first and then call that `MSBuild.exe` explicitly.
+| Property | Description |
+|-|-|
+| `INSTALLDIR="<folder>"` | The installation folder. The default is `%PROGRAMFILES%\Huherko Remote`, or the folder of the installed version |
+| `IGNOREPREREQUISITES=1` | Installs on a version of Windows that is not supported |
 
-The solution contains the installer, which is built with WiX. WiX is built from its source code once before that, see
-[mRemoteNGInstaller/WiX/README.md](mRemoteNGInstaller/WiX/README.md). For the application alone, build `mRemoteNG\mRemoteNG.csproj` instead of the solution.
+### Portable version
+
+The self-contained version needs no installation: unpack it and start `HuherkoRemote.exe`. It keeps connections and options beside the program.
+
+### Uninstall
+
+Remove Huherko Remote in the Windows settings, or delete the folder of the portable version. Your data stays and can be deleted by hand:
+
+- `%APPDATA%\Huherko Remote`: connections, credentials, external tools, layout
+- `%LOCALAPPDATA%\Huherko` and `%APPDATA%\Huherko`: options
+- `%LOCALAPPDATA%\Huherko Remote`: log
+- `HKEY_CURRENT_USER\SOFTWARE\HuherkoRemote`: last input for password vaults
+
+## Coming from mRemoteNG
+
+Install Huherko Remote beside mRemoteNG and start it. It **copies** your connections, passwords and options on the first start. mRemoteNG and
+its data stay as they are, so you can go back at any time. Nothing is copied over data that Huherko Remote already has.
+
+Both programs read the same connections files and databases. The [upgrade guide](HuherkoRemote.Documentation/upgrade_from_mremoteng.rst) has the
+steps, also for the portable version. [MIGRATION.md](MIGRATION.md) has the details for administrators: new names, policies and limits.
+
+Huherko Remote does not check for updates, because it has no update server yet.
+
+## Building
+
+You need Windows, Visual Studio 2026 with MSBuild, and the .NET 11 SDK named in [global.json](global.json). `dotnet build` is not enough: the
+application uses COM components.
 
 ```powershell
-.\mRemoteNGInstaller\WiX\Build-Wix.ps1
+# The application
+msbuild HuherkoRemote\HuherkoRemote.csproj /restore /p:Configuration=Release /p:Platform=x64
+
+# The plugins, into the Plugins folder of the application
+msbuild HuherkoRemote.Plugins.proj /restore /p:Configuration=Release /p:Platform=x64
+
+# The tests
+msbuild HuherkoRemote.Tests\HuherkoRemote.Tests.csproj /restore /p:Configuration=Release /p:Platform=x64
+dotnet test HuherkoRemote.Tests\HuherkoRemote.Tests.csproj -c Release -p:Platform=x64 --no-build
+
+# The installer. WiX is built from its source code once before that
+.\HuherkoRemote.Installer\WiX\Build-Wix.ps1
+msbuild HuherkoRemote.Installer\Installer\Installer.wixproj /restore /p:Configuration=Release /p:Platform=x64
 ```
 
-The plugins are built from a separate solution. After building the application, build them into its `Plugins` folder, then the installer, which stops if a plugin is missing there:
+| Folder | Content |
+|-|-|
+| `HuherkoRemote` | The application |
+| `HuherkoRemote.PluginContracts`, `HuherkoRemote.Plugins.*` | The interface for plugins and the plugins that come with the program |
+| `ExternalConnectors` | Access to password vaults |
+| `ObjectListView` | List and tree control of Phillip Piper, changed |
+| `HuherkoRemote.Tests`, `HuherkoRemote.Specs`, `HuherkoRemote.Plugins.*.Tests` | Tests |
+| `HuherkoRemote.Installer` | MSI package and the build of WiX |
+| `HuherkoRemote.Documentation` | Documentation for users |
+| `docs` | Notes for developers: [plugins](docs/PLUGINS.md), [ZIP files](docs/DEPLOYMENT_OPTIONS.md), options, frame colors, panels |
+| `branding`, `licenses`, `Tools` | Graphics, license texts of the components, scripts |
 
-```powershell
-msbuild mRemoteNG.Plugins.proj /restore /p:Configuration=Release /p:Platform=x64
-msbuild mRemoteNGInstaller\Installer\Installer.wixproj /restore /p:Configuration=Release /p:Platform=x64
-```
+GitHub Actions builds and tests every pull request: the application, the plugins, the self-contained version and the installer, with an
+installation beside mRemoteNG and the takeover of its data. It also checks licenses, known vulnerabilities and the use of the old name.
 
-See [README.plugins.md](README.plugins.md) for the full plugin workflow, [DEPLOYMENT_OPTIONS.md](DEPLOYMENT_OPTIONS.md) for the ZIP files and [branding/README.md](branding/README.md) for the graphics.
+## Contributing and reporting problems
 
-GitHub Actions builds and tests every pull request: the application, the plugins, the installer with an upgrade from mRemoteNG, known vulnerabilities of the packages, the licenses and a static security analysis.
+- Problems and ideas: [open an issue](https://github.com/traczpol-ai/Mremote-Huherko/issues/new/choose). Never attach passwords or a connections file
+- Security vulnerabilities: not in a public issue, see [SECURITY.md](SECURITY.md)
+- Code, translations and documentation: see [CONTRIBUTING.md](CONTRIBUTING.md)
+
+To support the project that this one is based on, see [mremoteng.org](https://mremoteng.org).
 
 ## License
 
-Huherko Remote comes under the same license as mRemoteNG, the [GNU General Public License](COPYING.txt), and without any
-warranty. Components of other projects have licenses of their own. Whether all of them can be distributed together is not
-settled: read [LICENSE_COMPLIANCE.md](LICENSE_COMPLIANCE.md) before you distribute binaries.
-
-## Contribute
-
-Report problems and suggest changes in the [issues](https://github.com/traczpol-ai/Mremote-Huherko/issues) of this
-repository. To support the project that this one is based on, see [mremoteng.org](https://mremoteng.org).
-
-These projects were made for mRemoteNG and use its connections file:
-
-* [PSmRemoteNG](https://github.com/realslacker/PSmRemoteNG) A module to create mRemoteNG connection files from PowerShell.
-* [mRemoteNGOpenVPN](https://github.com/T3los/mRemoteNGOpenVPN) A script that can be embedded as an external tool to control OpenVPN.
-* [mRemoteNG-Icons](https://github.com/bearlikelion/mRemoteNG-Icons) A collection of fancy icons to customize the connections
+Huherko Remote is free software under the license of mRemoteNG, the [GNU General Public License](COPYING.txt), and comes without any warranty.
+Components of other projects have licenses of their own: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Whether all of them can be distributed
+together is not settled. [LICENSE_COMPLIANCE.md](LICENSE_COMPLIANCE.md) has the state and the open questions.

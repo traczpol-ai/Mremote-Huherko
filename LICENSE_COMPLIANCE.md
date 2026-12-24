@@ -9,7 +9,7 @@ answered by a lawyer or the owners of the rights before binaries are distributed
 | | |
 |-|-|
 | Original projects | mRemote by Felix Deimel (up to 2009), continued as mRemoteNG since 2010 |
-| New name | Huherko Remote, since version 1.78.3 |
+| New name | Huherko Remote, since version 1.78.3. On 24 December 2026 the program files, folders and registry keys got it too |
 | Source of the code | https://github.com/mRemoteNG/mRemoteNG, branch `clean` in this repository at e1fcb6a1 |
 | Changes since then | From 29 November 2026, listed in `CHANGELOG.md` and in the Git history |
 
@@ -56,6 +56,7 @@ New files that were written for this project from the ground up are marked `GPL-
 | License with every copy | GPL 2 section 1, GPL 3 section 4 | Done: folder `Licenses` in the MSI and ZIP files, checked by the build |
 | Source code for every binary | GPL 2 section 3, GPL 3 section 6 | `Licenses\README.txt` and the About window link the exact commit of this repository. The first also links the versions of VncSharpCore, MySql.Data, PuTTYNG and WiX. The build checks the commit and the versions of the GPL packages |
 | Notices of the components | MIT, BSD, Apache section 4 | Done: `THIRD_PARTY_NOTICES.md` and the folder `Licenses\Packages` with the license and notice files of every package, checked by the build |
+| No impression of an official version | GPL 3 section 5 a, trademark law | The program, its files, folders, installer and plugins have names of their own. The old name is left only where it says where the program or its data comes from, or where a file format needs it. `Tools/Test-OriginalName.ps1` checks that in every build |
 | No use of names of others | Trademark law, Apache section 6, BSD | The name and logo of mRemoteNG are used only to say where the program comes from. The trademark entry of Profi-KOM Ltd. was removed from the file properties, because that company did not make this version |
 
 The company in the file properties and the installer is "Huherko", the name of the project. It names who publishes this
@@ -130,7 +131,7 @@ repositories (`licenses/package-texts`). VaultSharp has no NOTICE file in its re
 ### R8. WiX Toolset 7 (settled)
 The installer is built with WiX packages that the build makes from the source code of WiX, unchanged and under the Microsoft
 Reciprocal License. The maintenance fee agreement names only the released binaries, which are no longer used: section 4 allows
-compiling the source code without it. `mRemoteNGInstaller/WiX/README.md` has the details, also why `AcceptEula` is still set.
+compiling the source code without it. `HuherkoRemote.Installer/WiX/README.md` has the details, also why `AcceptEula` is still set.
 Every build of the installer in GitHub Actions checks that no other WiX package was used.
 
 The MSI contains code of WiX: dialogs, texts and pictures, and the custom action library of the extension Util. Therefore
@@ -160,7 +161,7 @@ files of WiX. It now uses the standard ones unchanged.
   logo and the logos of two password managers were replaced. The new ones are made from Fluent UI System Icons (MIT) and own drawings.
 - The programs of Visual Studio and Sysinternals (`Tools/exes`) and `Microsoft.VisualStudio.Interop.dll` were removed.
 - Packages that nothing used were removed: OpenTelemetry, Microsoft.Xaml.Behaviors.Wpf and UserSecrets with their dependencies.
-- Files lifted from DockPanel Suite (`DockPaneStripNG.cs`, `MremoteNGAutoHideStrip.cs`) are now named in `THIRD_PARTY_NOTICES.md`.
+- Files lifted from DockPanel Suite (`DockPaneStripNG.cs`, `HuherkoAutoHideStrip.cs`) are now named in `THIRD_PARTY_NOTICES.md`.
 
 - The Windows API Code Pack was removed. Its license forbids distributing it so that it becomes subject to a license that requires
   source code or allows everyone to change it, which the GPL does. The two folder dialogs that used it are now those of Windows Forms.
@@ -174,7 +175,7 @@ files of WiX. It now uses the standard ones unchanged.
 
 | Requirement | Result |
 |-|-|
-| License files, copyright and authors kept | Met, checked by `Tools/Test-LicenseCompliance.ps1` in every build |
+| License files, copyright and authors kept | Met, checked by `Tools/Test-LicenseCompliance.ps1` in every build. The change of names was made in commits of their own, so `git log --follow` and `git blame` still show the authors |
 | Every distributed package has a known license, and its text and notices are delivered | Met, checked in every build, also for the .NET runtime |
 | Source code available | Met for this repository and the GPL components; PuTTYNG linked, not rebuilt (R5) |
 | All licenses fit together in one distributed program | **Not confirmed**: R1, R2 |

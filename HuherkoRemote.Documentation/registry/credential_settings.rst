@@ -13,7 +13,7 @@ Common
 ======
 
 - Registry Hive: ``HKEY_LOCAL_MACHINE``
-- Registry Path: ``SOFTWARE\mRemoteNG\Credentials``
+- Registry Path: ``SOFTWARE\HuherkoRemote\Credentials``
 
 
 Allow Export Usernames
@@ -91,7 +91,7 @@ Options
 Configure the options page to modify functionalities as described.
 
 - **Registry Hive:** ``HKEY_LOCAL_MACHINE``
-- **Registry Path:** ``SOFTWARE\mRemoteNG\Credentials\Options``
+- **Registry Path:** ``SOFTWARE\HuherkoRemote\Credentials\Options``
 
 Use Credentials
 ---------------
@@ -207,13 +207,13 @@ Registry Template
 
   Windows Registry Editor Version 5.00
 
-  [HKEY_LOCAL_MACHINE\SOFTWARE\mRemoteNG\Credentials]
+  [HKEY_LOCAL_MACHINE\SOFTWARE\HuherkoRemote\Credentials]
   "AllowExportPasswords"="false"
   "AllowExportUsernames"="false"
   "AllowSavePasswords"="false"
   "AllowSaveUsernames"="false"
 
-  [HKEY_LOCAL_MACHINE\SOFTWARE\mRemoteNG\Credentials\Options]
+  [HKEY_LOCAL_MACHINE\SOFTWARE\HuherkoRemote\Credentials\Options]
   "UseCredentials"="custom"
   "UserViaAPIDefault"=""
   "DefaultUsername"=""

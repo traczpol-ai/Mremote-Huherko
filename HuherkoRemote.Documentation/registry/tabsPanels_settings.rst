@@ -14,7 +14,7 @@ Options
 Configure the options page to modify functionalities as described.
 
 - **Registry Hive:** ``HKEY_LOCAL_MACHINE``
-- **Registry Path:** ``SOFTWARE\mRemoteNG\TabsAndPanels\Options``
+- **Registry Path:** ``SOFTWARE\HuherkoRemote\TabsAndPanels\Options``
 
 Always Show Panel Tabs
 ----------------------
@@ -122,9 +122,9 @@ Registry Template
 
   Windows Registry Editor Version 5.00
 
-  [HKEY_LOCAL_MACHINE\SOFTWARE\mRemoteNG\TabsAndPanels]
+  [HKEY_LOCAL_MACHINE\SOFTWARE\HuherkoRemote\TabsAndPanels]
 
-  [HKEY_LOCAL_MACHINE\SOFTWARE\mRemoteNG\TabsAndPanels\Options]
+  [HKEY_LOCAL_MACHINE\SOFTWARE\HuherkoRemote\TabsAndPanels\Options]
   "AlwaysShowPanelTabs"="true"
   "ShowLogonInfoOnTabs"="true"
   "ShowProtocolOnTabs"="true"

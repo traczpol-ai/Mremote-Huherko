@@ -62,6 +62,6 @@ This feature allows users to bind the Connections and Config panels together whe
 ## Registry Support
 
 Administrators can configure this setting via registry for enterprise deployment:
-- Key: `HKEY_LOCAL_MACHINE\SOFTWARE\mRemoteNG\TabsAndPanels` or `HKEY_CURRENT_USER\SOFTWARE\mRemoteNG\TabsAndPanels`
+- Key: `HKEY_LOCAL_MACHINE\SOFTWARE\HuherkoRemote\TabsAndPanels` or `HKEY_CURRENT_USER\SOFTWARE\HuherkoRemote\TabsAndPanels`
 - Value: `BindConnectionsAndConfigPanels` (DWORD)
 - 0 = Disabled, 1 = Enabled

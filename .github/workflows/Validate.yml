@@ -24,6 +24,19 @@ defaults:
     shell: pwsh
 
 jobs:
+  names:
+    name: Name of the original project
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check that the old name is only in the places that need it
+        run: ./Tools/Test-OriginalName.ps1
+
   build-and-test:
     name: Build and test (x64)
     # "windows-2025" provides Visual Studio 18.12+ and the .NET 11 SDK. The

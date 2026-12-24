@@ -5,7 +5,7 @@ using NUnit.Framework;
 
 namespace HuherkoRemote.Tests.App;
 
-/// <summary>A build of mRemoteNG would replace Huherko Remote, so none may be offered as an update.</summary>
+/// <summary>mRemoteNG is another program, so none of its builds may be offered as an update.</summary>
 public class UpdateSourceTests
 {
     [TestCase("https://mremoteng.org/")]
@@ -42,6 +42,6 @@ public class UpdateSourceTests
     }
 
     [Test]
-    public void ADownloadOfMRemoteNGIsRecognized() =>
+    public void ADownloadOfTheOriginalProjectIsRecognized() =>
         Assert.That(UpdateChannelInfo.IsOriginalProject(UpdateInfo.FromString(Properties.Resources.update).DownloadAddress!), Is.True);
 }

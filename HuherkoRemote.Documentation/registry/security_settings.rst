@@ -14,7 +14,7 @@ Options
 Configure the options page to modify functionalities as described.
 
 - **Registry Hive:** ``HKEY_LOCAL_MACHINE``
-- **Registry Path:** ``SOFTWARE\mRemoteNG\Security\Options``
+- **Registry Path:** ``SOFTWARE\HuherkoRemote\Security\Options``
 
 Encrypt Complete Connections File
 ---------------------------------
@@ -109,8 +109,8 @@ its own is protected only by the default key of Huherko Remote, which is publicl
        10 by default (**Maximum number of backups** in the options). After a password change, the
        backups with the old password are gone only after that many further saves. Backups named with
        another backup file name format, set earlier, are not deleted.
-   * - ``%AppData%\mRemoteNG``
-     - The folder of version 1.76. If its files were copied to the folder of this version, the
+   * - ``%AppData%\mRemoteNG Connection Manager``, ``%AppData%\mRemoteNG``
+     - The folders of mRemoteNG since 1.77 and before. Huherko Remote copied their files on its first start. The
        originals, with the connections file and its backups, stay there.
 
 When to delete them
@@ -133,9 +133,9 @@ Registry Template
   
   Windows Registry Editor Version 5.00
 
-  [HKEY_LOCAL_MACHINE\SOFTWARE\mRemoteNG\Security]
+  [HKEY_LOCAL_MACHINE\SOFTWARE\HuherkoRemote\Security]
 
-  [HKEY_LOCAL_MACHINE\SOFTWARE\mRemoteNG\Security\Options]
+  [HKEY_LOCAL_MACHINE\SOFTWARE\HuherkoRemote\Security\Options]
   "EncryptionEngine"="AES"
   "EncryptionBlockCipherMode"="GCM"
   "EncryptCompleteConnectionsFile"="false"

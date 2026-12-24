@@ -4,8 +4,8 @@ Welcome to Huherko Remote's documentation!
 
 Huherko Remote is a multi-protocol remote connections manager for Windows, based on
 `mRemoteNG <https://mremoteng.org>`_. Most of this documentation was written by the mRemoteNG team, and its
-pictures still show mRemoteNG. The files, folders and registry keys keep the name mRemoteNG on purpose:
-see :doc:`upgrade_from_mremoteng`.
+pictures still show mRemoteNG. How your connections and options get
+from mRemoteNG to Huherko Remote is described in :doc:`upgrade_from_mremoteng`.
 
 .. toctree::
    :maxdepth: 2

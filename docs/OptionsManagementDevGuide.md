@@ -122,8 +122,8 @@ var categoryOptions = await repository.GetOptionsByCategoryAsync("Development");
 
 ## Data Location
 
-The options database file (`mremoteng.options.db`) is stored in the same directory as other Huherko Remote settings, typically:
-- Windows: `%AppData%\mRemoteNG Connection Manager\`
+The options database file (`HuherkoRemote.settings.db`) is stored in the same directory as other Huherko Remote settings, typically:
+- Windows: `%AppData%\Huherko Remote\`
 
 ## Conditional Compilation
 

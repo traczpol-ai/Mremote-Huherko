@@ -90,7 +90,7 @@ namespace HuherkoRemote.Config.Settings
         /// The path of a file that was copied to <paramref name="folder"/> together with the options, if it still leads
         /// to the folder of the portable mRemoteNG.
         /// </summary>
-        private static string BesideTheProgram(string path, string folder)
+        internal static string BesideTheProgram(string path, string folder)
         {
             if (!Path.IsPathFullyQualified(path)) return path;
             string copy = Path.Combine(folder, Path.GetFileName(path));

@@ -14,7 +14,7 @@ Options
 Configure the options page to modify functionalities as described.
 
 - **Registry Hive:** ``HKEY_LOCAL_MACHINE``
-- **Registry Path:** ``SOFTWARE\mRemoteNG\StartupExit\Options``
+- **Registry Path:** ``SOFTWARE\HuherkoRemote\StartupExit\Options``
 
 
 Startup Behavior
@@ -66,9 +66,9 @@ Registry Template
 
     Windows Registry Editor Version 5.00
 
-    [HKEY_LOCAL_MACHINE\SOFTWARE\mRemoteNG\StartupExit]
+    [HKEY_LOCAL_MACHINE\SOFTWARE\HuherkoRemote\StartupExit]
 
-    [HKEY_LOCAL_MACHINE\SOFTWARE\mRemoteNG\StartupExit\Options]
+    [HKEY_LOCAL_MACHINE\SOFTWARE\HuherkoRemote\StartupExit\Options]
     "EnforceSingleApplicationInstance"="true"
     "OpenConnectionsFromLastSession"="true"
     "StartupBehavior"="FullScreen"

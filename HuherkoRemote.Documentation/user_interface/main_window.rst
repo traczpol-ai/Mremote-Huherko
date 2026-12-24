@@ -4,7 +4,7 @@ Main Window
 After launching Huherko Remote for the first time you will be see
 the main interface window looking similar to what is being shown below.
 
-.. figure:: /images/mremoteng_main_ui.png
+.. figure:: /images/main_ui.png
 
    mRemoteNG 1.77 first launch
 
@@ -20,7 +20,7 @@ The default screen of Huherko Remote
 - Work area - Remote Connections
 - Footer - Notifications
 
-.. figure:: /images/mremoteng_main_ui_connect_win_server.png
+.. figure:: /images/main_ui_connect_win_server.png
 
    Huherko Remote default Screen, RDP to a Windows 2012 R2 host
 

@@ -105,8 +105,8 @@ namespace HuherkoRemote.App.Initialization
                         throw new IOException("mRemoteNG changed its files while they were being copied.");
                     }
 
-                    UpdateCredentialRepositories(paths, unfinished);
-                    UpdateProfiles(paths, unfinished);
+                    UpdateCredentialRepositories(unfinished, path => paths.FindCopy(path, unfinished));
+                    UpdateProfiles(unfinished, path => paths.FindCopy(path, unfinished));
                     File.WriteAllText(Path.Combine(unfinished, NoteFileName),
                         $"Huherko Remote copied {roaming.Count + local.Count} files of mRemoteNG to this folder on {DateTime.UtcNow:yyyy-MM-dd HH:mm} UTC, from:\r\n"
                         + $"{paths.EarlierRoaming}\r\n{paths.EarlierLocal}\r\n"
@@ -148,6 +148,10 @@ namespace HuherkoRemote.App.Initialization
             }
 
             if (!File.Exists(earlierOptions)) return copied;
+
+            // The files may come from another folder, to which these lists still lead.
+            UpdateCredentialRepositories(folder, path => EarlierOptionsConverter.BesideTheProgram(path, folder));
+            UpdateProfiles(folder, path => EarlierOptionsConverter.BesideTheProgram(path, folder));
 
             string unfinished = options + UnfinishedSuffix;
             File.Copy(earlierOptions, unfinished, true);
@@ -193,7 +197,7 @@ namespace HuherkoRemote.App.Initialization
         }
 
         /// <summary>The list of credential repositories has the full path of each file.</summary>
-        private static void UpdateCredentialRepositories(EarlierPaths paths, string copies)
+        private static void UpdateCredentialRepositories(string copies, Func<string, string?> findCopy)
         {
             string file = Path.Combine(copies, CredentialRepositoriesFileName);
             if (!File.Exists(file)) return;
@@ -211,7 +215,7 @@ namespace HuherkoRemote.App.Initialization
             bool changed = false;
             foreach (XAttribute source in document.Descendants().Attributes("Source"))
             {
-                if (paths.FindCopy(source.Value, copies) is not { } copy) continue;
+                if (findCopy(source.Value) is not { } copy || copy == source.Value) continue;
                 source.Value = copy;
                 changed = true;
             }
@@ -220,7 +224,7 @@ namespace HuherkoRemote.App.Initialization
         }
 
         /// <summary>The list of profiles has the full path of each database with connections.</summary>
-        private static void UpdateProfiles(EarlierPaths paths, string copies)
+        private static void UpdateProfiles(string copies, Func<string, string?> findCopy)
         {
             string file = Path.Combine(copies, SqliteUserProfileStore.DatabaseFileName);
             if (!File.Exists(file)) return;
@@ -242,7 +246,7 @@ namespace HuherkoRemote.App.Initialization
             using SqliteTransaction transaction = connection.BeginTransaction();
             foreach ((string id, string path) in profiles)
             {
-                if (paths.FindCopy(path, copies) is not { } copy) continue;
+                if (findCopy(path) is not { } copy || copy == path) continue;
                 using SqliteCommand command = connection.CreateCommand();
                 command.Transaction = transaction;
                 command.CommandText = "UPDATE connection_profiles SET database_path = @path WHERE id = @id;";

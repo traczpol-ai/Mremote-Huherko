@@ -1,0 +1,104 @@
+# Places where the name of the original project, mRemoteNG, or its short forms may stand. Tools/Test-OriginalName.ps1 reads this list.
+#
+#   path | allowed text | reason
+#
+# The path may contain * (any characters, also over folders). The allowed text is a regular expression: whatever it matches in a line is fine,
+# and anything else with the old name is an error. An entry that matches nothing is an error too, so that the list stays short.
+
+# Everywhere
+* | traczpol-ai/Mremote-Huherko | The address of this repository
+* | https?://[\w.]*(github\.com|mremoteng\.(org|atlassian\.net|github\.io)|githubusercontent\.com|reddit\.com|app\.element\.io)[^\s"'<>)`]* | Links to the original project
+* | [Bb]ased on \*{0,2}\[?mRemoteNG\]? | Origin
+
+# License, authors, history
+CHANGELOG.md | .* | History of the program, most of it under the old name
+CREDITS.md | .* | Authors of the original project, unchanged
+Add-ons/* | .* | Add-ons that others made for mRemoteNG
+LICENSE_COMPLIANCE.md | .* | Origin and license of the code
+THIRD_PARTY_NOTICES.md | .* | Copyright notices
+licenses/README.template.txt | mRemoteNG | Origin of the code and of components
+HuherkoRemote.Installer/Installer/Resources/License.rtf | mRemoteNG | Origin of the license text
+HuherkoRemote/HuherkoRemote.csproj | mRemoteNG Dev Team | Copyright
+HuherkoRemote/Properties/AssemblyInfo.* | mRemoteNG Dev Team | Copyright
+HuherkoRemote.Documentation/conf.py | The mRemoteNG Team | Copyright of the documentation
+Tools/Test-LicenseCompliance.ps1 | 'mRemoteNG'|mRemoteNG Dev Team|/Mremote-Huherko/ | Checks that the origin is named
+
+# Guides for people who come from mRemoteNG
+README.md | mRemoteNG|mremoteng | Origin and takeover of the data
+MIGRATION.md | .* | Old and new names
+CONTRIBUTING.md | mRemoteNG | Difference between the projects
+SECURITY.md | mRemoteNG | Difference between the projects
+.github/ISSUE_TEMPLATE/bug_report.yml | mRemoteNG | Difference between the projects
+.github/copilot-instructions.md | a fork of mRemote|Names of mRemoteNG | Origin
+.github/workflows/filter-links.yml | \|?mRemoteNG(\||\)) | Links to the original project are allowed in issues
+branding/* | mRemoteNG logo|Based on mRemoteNG | Origin
+HuherkoRemote.Documentation/upgrade_from_mremoteng.rst | .* | Takeover of the data
+HuherkoRemote.Documentation/migrate.rst | mRemote(NG)? | Takeover of the data of mRemote
+HuherkoRemote.Documentation/* | :doc:`/?upgrade_from_mremoteng`|upgrade_from_mremoteng\.rst | Link to the guide
+HuherkoRemote.Documentation/index.rst | mRemoteNG( team)? | Origin of the documentation and its pictures
+HuherkoRemote.Documentation/contact_mail.rst | mRemoteNG | Difference between the projects
+HuherkoRemote.Documentation/troubleshooting.rst | not in those of mRemoteNG | Takeover of the data
+HuherkoRemote.Documentation/known_issues.rst | .* | Problems of old versions of mRemoteNG
+HuherkoRemote.Documentation/howtos/bulk_connections.rst | mRemoteNG v1\.75 | Version for which the script was written
+HuherkoRemote.Documentation/protocols/rdp.rst | mRemoteNG v1\.7\d | Versions of mRemoteNG
+HuherkoRemote.Documentation/user_interface/main_window.rst | mRemoteNG 1\.77 first launch | Title of an old picture
+HuherkoRemote.Documentation/user_interface/menu_container.rst | (page|forum) of mRemoteNG | Menu entries that lead to the original project
+HuherkoRemote.Documentation/user_interface/options.rst | the one of mRemoteNG | No updates from the original project
+HuherkoRemote.Documentation/registry_settings_guide.rst | mRemoteNG | Policies made for mRemoteNG
+HuherkoRemote.Documentation/registry/* | of mRemoteNG|made for mRemoteNG|and mRemoteNG (shall|do)|%AppData%\\mRemoteNG( Connection Manager)?|SOFTWARE\\mRemoteNG``, so|\\mRemoteNG`` | Policies, liability and data of the original project
+
+# Formats that both programs read. Do not change them: see MIGRATION.md
+* | mRemoteNG (option|registry) password | Entropy of DPAPI. Stored passwords depend on it
+*known* | # mRemoteNG SshTransfer known hosts, format \d | First line of the file with SSH host keys
+HuherkoRemote.Documentation/user_interface/ssh_file_transfer.rst | # mRemoteNG SshTransfer known hosts, format \d | First line of the file with SSH host keys
+HuherkoRemote.Plugins.*.cs | mRp\.\w+ | IDs of plugins and keys of their data in connections files
+HuherkoRemote/Plugins/LegacyPluginDataMigrator.cs | mRp\.AWS\.\w+ | Keys of plugin data in connections files
+HuherkoRemote/UI/Window/ConnectionWindow.cs | mRp\.SshTransfer | ID of a plugin
+HuherkoRemote/Schemas/* | mrng: | Prefix of the XML namespace
+HuherkoRemote/Schemas/* | xmlns:mrng | Prefix of the XML namespace
+HuherkoRemote/Config/Serializers/*/XmlRootNodeSerializer.cs | "mrng" | Prefix of the XML namespace
+HuherkoRemote/Config/Serializers/*/SemicolonSeparatedValues.cs | mRemoteNG connection export | Name of the format
+HuherkoRemote/Config/Serializers/*/CsvConnectionsDeserializerRdmFormat.cs | "mRemoteNG" | Default icon in connections files
+HuherkoRemote/App.config | <value>mRemoteNG</value> | Default icon in connections files
+HuherkoRemote/Properties/Settings.* | >mRemoteNG<|"mRemoteNG" | Default icon in connections files
+HuherkoRemote/Icons/mRemote* | mRemote(NG)?\.ico | Connections files name these icons
+HuherkoRemote/HuherkoRemote.csproj | Icons\\mRemote(NG)?\.ico | Connections files name these icons
+branding/* | mRemoteNG\.ico|Icon="mRemoteNG"|"mRemote" | Connections files name these icons
+
+# Takeover of the data of mRemoteNG
+HuherkoRemote/App/Initialization/* | .* | Finds and copies the data
+HuherkoRemote/Config/Settings/Settings*.cs | .* | Finds and copies the options
+HuherkoRemote/Config/Settings/EarlierOptionsConverter.cs | .* | Converts the options
+HuherkoRemote/Config/Settings/DockPanelLayoutLoader.cs | mRemote(NG)? and mRemoteNG|"mRemote(NG)?\." | Class names in saved layouts
+HuherkoRemote/App/Info/SettingsFileInfo.cs | data of mRemoteNG | Takeover of the data
+HuherkoRemote.Installer/Installer/* | those of mRemoteNG|the one of mRemoteNG | Both programs can be installed
+HuherkoRemote/App/Info/WindowsRegistryInfo.cs | mRemoteNG | Policies made for mRemoteNG
+HuherkoRemote/Tools/WindowsRegistry/WinRegistry.cs | of mRemoteNG | Policies made for mRemoteNG
+ExternalConnectors/* | SOFTWARE\\mRemote\w+|mRemoteNG saved|key of mRemoteNG | Last input for password vaults
+HuherkoRemote/Config/*/ConnectionsFileFormatCopy.cs | mRemoteNG that wrote it | Older versions cannot open a new format
+HuherkoRemote/Config/*/XmlConnectionsSaver.cs | older versions of mRemoteNG | Older versions cannot open a new format
+HuherkoRemote/Config/*/XmlConnectionsDeserializer.cs | mRemoteNG 1\.76 | Difference of an old format
+HuherkoRemote/Security/SymmetricEncryption/DpapiCryptographyProvider.cs | mRemoteNG's | Encryption of the original project
+
+# What the program shows
+HuherkoRemote/Language/* | (Based on|Na podstawie) mRemoteNG|official mRemoteNG release|oficjalne wydanie mRemoteNG | Origin in the About window
+HuherkoRemote/Language/* | [mM]Remote(/mRemoteNG|NG)?(?!\w*\.) | Messages about files and data of the original project
+HuherkoRemote/App/Info/GeneralAppInfo.cs | Of mRemoteNG | Links to the original project
+HuherkoRemote/UI/Menu/msMain/HelpMenu.cs | \(mRemoteNG\) | Marks links to the original project
+HuherkoRemote/App/Info/UpdateChannelInfo.cs | mRemoteNG|"[\w./]*mremoteng[\w./]*" | No updates from the original project
+HuherkoRemote/UI/Forms/FrmPassword.cs | "mRemoteNG" | Counts as a part of weak passwords
+
+# Tests
+HuherkoRemote.Tests/Resources/* | .* | Files made by mRemoteNG
+HuherkoRemote.Tests/Properties/Resources.Designer.cs | .* | Comments that repeat the files made by mRemoteNG
+HuherkoRemote.Tests/App/*Tests.cs | .* | Takeover, origin and formats
+HuherkoRemote.Tests/Config/Settings/*Tests.cs | mRemoteNG|mremoteng\.log|Mremote | Takeover of the options
+HuherkoRemote.Tests/Config/* | (xmlns:|</?)?mrng(:Connections)?\b|http://mremoteng\.org | Connections files in the tests
+HuherkoRemote.Tests/Config/* | mRemoteNG 1\.7[\d.x]*|mRemoteNG's password | Versions and encryption of the original project
+HuherkoRemote.Tests/IntegrationTests/XmlSerializationLifeCycleTests.cs | older version of mRemoteNG | Files of older versions
+HuherkoRemote.Tests/Tools/Registry/EarlierPolicyTests.cs | mRemoteNG | Policies made for mRemoteNG
+HuherkoRemote.Tests/ExternalConnectors/ConnectorRegistryKeyTests.cs | OfMRemote | Last input for password vaults
+Tools/Test-Installer.ps1 | .* | Installs both programs
+.github/workflows/Validate.yml | .* | Builds mRemoteNG to install it beside Huherko Remote
+Tools/original-name-allowlist.txt | .* | This list
+Tools/Test-OriginalName.ps1 | .* | The check itself

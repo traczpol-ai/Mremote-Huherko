@@ -5,7 +5,7 @@ Known Issues
 mRemoteNG bundles a legacy PuTTY version (below 1.77.2)
 =======================================================
 
-mRemoteNG bundles puttyNG, a customized fork to improve the interoperability between Putty and mRemoteNG. As this bundling process happens with the building process, puttyNG can not be updated in the installer. 
+Huherko Remote bundles puttyNG, a customized fork to improve the interoperability between Putty and Huherko Remote. As this bundling process happens with the building process, puttyNG can not be updated in the installer. 
 
 .. note::
 
@@ -19,7 +19,7 @@ PuttyNG can be updated manually with the following steps:
 Problems connecting to servers using SSH with mRemoteNG version below 1.77.2
 ============================================================================
 
-mRemoteNG bundles puttyNG, a customized fork to improve the interoperability between Putty and mRemoteNG. Older Putty versions might cause connection issues, especially for Ubuntu 22 or other servers that expect PubkeyAcceptedAlgorithms. To fix this issue, either a mRemoteNG update to 1.77.2 or newer is required or the PuTTYNG.exe has to be replaced manually as follows:
+Huherko Remote bundles puttyNG, a customized fork to improve the interoperability between Putty and Huherko Remote. Older Putty versions might cause connection issues, especially for Ubuntu 22 or other servers that expect PubkeyAcceptedAlgorithms. To fix this issue, either a mRemoteNG update to 1.77.2 or newer is required or the PuTTYNG.exe has to be replaced manually as follows:
 
     1. Retrieve the newest PuttyNG version from `github.com/mRemoteNG/PuTTYNG/releases <https://github.com/mRemoteNG/PuTTYNG/releases>`_
     2. Replace the local PuTTYNG.exe in the Huherko Remote installation directory

@@ -5,7 +5,7 @@ Troubleshooting
 Logfile
 =======
 
-The log and the folders with settings still have the name of mRemoteNG, on which Huherko Remote is based.
+Huherko Remote keeps the log and the settings in folders of its own, not in those of mRemoteNG.
 The log is located in the following location:
 
 MSI/Installed version
@@ -13,14 +13,14 @@ MSI/Installed version
 
 ::
 
-   %LOCALAPPDATA%\mRemoteNG Connection Manager\mRemoteNG Connection Manager.log
+   %LOCALAPPDATA%\Huherko Remote\Huherko Remote.log
 
 Portable version
 ----------------
 
 ::
 
-   [location of mRemoteNG.exe]\mRemoteNG Connection Manager.log
+   [location of HuherkoRemote.exe]\Huherko Remote.log
 
 Crash at Startup
 ================
@@ -32,21 +32,21 @@ Installed Version
 
 ::
 
-   %LOCALAPPDATA%\Huherko\mRemoteNG_Url_<identifier>\<Huherko Remote version>\user.config
+   %LOCALAPPDATA%\Huherko\HuherkoRemote_Url_<identifier>\<Huherko Remote version>\user.config
 
 Portable Version
 ----------------
 
 ::
 
-   [location of mRemoteNG.exe]\mRemoteNG.settings
+   [location of HuherkoRemote.exe]\HuherkoRemote.settings
 
 Crash Information
 =================
 
 - Provide the Stack Trace from the crash prompt or from the Windows Application Event Log `example <https://blogs.msdn.microsoft.com/cobold/2010/03/01/collecting-crash-dumps/>`_)
 - Check `C:\Users\All Users\Microsoft\Windows\WER\Report*` folders for any reports related to Huherko Remote
-- Check `%LOCALAPPDATA%\CrashDumps <https://msdn.microsoft.com/en-us/library/windows/desktop/bb787181(v=vs.85).aspx>`_ for any mRemoteNG.exe.*.dmp files
+- Check `%LOCALAPPDATA%\CrashDumps <https://msdn.microsoft.com/en-us/library/windows/desktop/bb787181(v=vs.85).aspx>`_ for any HuherkoRemote.exe.*.dmp files
 - Attach the Error Reports, Dumps and the log to a new `Issue <https://github.com/traczpol-ai/Mremote-Huherko/issues>`_
 
 Backup and Recovery
@@ -62,8 +62,8 @@ Files and Locations
 Your backup files are located in the same place as your normal connections file.
 This could be one of three places:
 
-- Normal version: `%AppData%\\mRemoteNG Connection Manager`
-- Portable version: In the same location as mRemoteNG.exe
+- Normal version: `%AppData%\\Huherko Remote`
+- Portable version: In the same location as HuherkoRemote.exe
 - If you have saved your confCons.xml to a custom location, go there.
 
 There are 2 different backup naming schemes:

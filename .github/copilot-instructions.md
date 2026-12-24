@@ -195,7 +195,7 @@ Mirror the main project structure in `HuherkoRemote.Tests/`:
 ### Code Documentation
 - Use XML documentation comments for public APIs
 - Document complex algorithms and business logic
-- Keep implementation notes in `IMPLEMENTATION_NOTES.md` for significant features
+- Keep implementation notes in `docs/IMPLEMENTATION_NOTES.md` for significant features
 
 ## Common Tasks
 
@@ -227,7 +227,7 @@ Mirror the main project structure in `HuherkoRemote.Tests/`:
 
 - Repository: https://github.com/traczpol-ai/Mremote-Huherko
 - Documentation: `HuherkoRemote.Documentation/`
-- Names that have to stay mRemoteNG: `MIGRATION.md`
+- Names of mRemoteNG that have to stay: `MIGRATION.md`; the list for the check is `Tools/original-name-allowlist.txt`
 - GitHub Issues: Report bugs and feature requests
 
 ## Summary

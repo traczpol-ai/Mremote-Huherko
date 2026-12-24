@@ -24,7 +24,7 @@ namespace HuherkoRemote.App.Info
 
         /// <summary>
         /// False unless UpdateAddress in HuherkoRemote.dll.config names a server of its own. Huherko Remote has
-        /// none, and the one of mRemoteNG offers mRemoteNG builds, which would replace this application.
+        /// none, and the one of mRemoteNG offers builds of mRemoteNG, which is another program.
         /// </summary>
         public static bool IsUpdateSourceConfigured => IsAllowedSource(Properties.OptionsUpdatesPage.Default.UpdateAddress);
 

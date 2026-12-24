@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 
-<xs:schema id="mremoteng_confcons_v2_6"
+<xs:schema id="confcons_v2_6"
            targetNamespace="http://mremoteng.org"
            xmlns="http://mremoteng.org"
            xmlns:mrng="http://mremoteng.org"

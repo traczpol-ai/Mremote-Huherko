@@ -14,7 +14,7 @@ Options
 Configure the options page to modify functionalities as described.
 
 - **Registry Hive:** ``HKEY_LOCAL_MACHINE``
-- **Registry Path:** ``SOFTWARE\mRemoteNG\Appearance\Options``
+- **Registry Path:** ``SOFTWARE\HuherkoRemote\Appearance\Options``
 
 
 Show Description Tooltips In Connection Tree
@@ -85,9 +85,9 @@ Registry Template
   
     Windows Registry Editor Version 5.00
 
-    [HKEY_LOCAL_MACHINE\SOFTWARE\mRemoteNG\Appearance]
+    [HKEY_LOCAL_MACHINE\SOFTWARE\HuherkoRemote\Appearance]
 
-    [HKEY_LOCAL_MACHINE\SOFTWARE\mRemoteNG\Appearance\Options]
+    [HKEY_LOCAL_MACHINE\SOFTWARE\HuherkoRemote\Appearance\Options]
     "AlwaysShowSystemTrayIcon"="false"
     "CloseToTray"="false"
     "MinimizeToTray"="true"

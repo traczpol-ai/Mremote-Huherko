@@ -13,7 +13,7 @@ Common
 ======
 
 - **Registry Hive:** ``HKEY_LOCAL_MACHINE``
-- **Registry Path:** ``SOFTWARE\mRemoteNG\Notifications``
+- **Registry Path:** ``SOFTWARE\HuherkoRemote\Notifications``
 
 Allow Logging
 -------------
@@ -56,7 +56,7 @@ Options: Notification Panel
 Configure the options page to modify functionalities as described. These settings are scoped under the "Notification Panel".
 
 - **Registry Hive:** ``HKEY_LOCAL_MACHINE``
-- **Registry Path:** ``SOFTWARE\mRemoteNG\Notifications\Options``
+- **Registry Path:** ``SOFTWARE\HuherkoRemote\Notifications\Options``
 
 .. note::
    In some configurations, an initial application restart may be required after the initial launch.
@@ -158,7 +158,7 @@ Options: Logging Panel
 Configure the options page to modify functionalities as described. These settings are scoped under the "Logging Panel".
 
 - **Registry Hive:** ``HKEY_LOCAL_MACHINE``
-- **Registry Path:** ``SOFTWARE\mRemoteNG\Notifications\Options``
+- **Registry Path:** ``SOFTWARE\HuherkoRemote\Notifications\Options``
 
 .. note::
    In some configurations, an initial application restart may be required after the initial launch.
@@ -249,7 +249,7 @@ Options: Popup Panel
 Configure the options page to modify functionalities as described. These settings are scoped under the "Popup Panel".
 
 - **Registry Hive:** ``HKEY_LOCAL_MACHINE``
-- **Registry Path:** ``SOFTWARE\mRemoteNG\Notifications\Options``
+- **Registry Path:** ``SOFTWARE\HuherkoRemote\Notifications\Options``
 
 .. warning::
   Settings could affect the user experience.
@@ -316,12 +316,12 @@ Registry Template
 
     Windows Registry Editor Version 5.00
 
-    [HKEY_LOCAL_MACHINE\SOFTWARE\mRemoteNG\Notifications]
+    [HKEY_LOCAL_MACHINE\SOFTWARE\HuherkoRemote\Notifications]
     "AllowLogging"="false"
     "AllowNotifications"="false"
     "AllowPopups"="false"
 
-    [HKEY_LOCAL_MACHINE\SOFTWARE\mRemoteNG\Notifications\Options]
+    [HKEY_LOCAL_MACHINE\SOFTWARE\HuherkoRemote\Notifications\Options]
     "NfpWriteDebugMsgs"="true"
     "NfpWriteInfoMsgs"="true"
     "NfpWriteWarningMsgs"="true"

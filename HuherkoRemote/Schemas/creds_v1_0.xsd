@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 
-<xs:schema id="mremoteng_creds_v1_0"
+<xs:schema id="creds_v1_0"
            targetNamespace="http://mremoteng.org"
            elementFormDefault="qualified"
            xmlns="http://mremoteng.org"

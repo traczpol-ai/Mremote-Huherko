@@ -144,7 +144,7 @@ It’s could be very useful for database and application servers to know all win
 Mounted drives are tricky to find and interrogate by other means.
 
 You must run mR as a user with appropriate permission on the remote server:
-shortcut = C:\Windows\System32\runas.exe /user:domain\ntuser  "C:\Program Files\mRemoteNG\mRemoteNG.exe"
+shortcut = C:\Windows\System32\runas.exe /user:domain\ntuser  "C:\Program Files\Huherko Remote\HuherkoRemote.exe"
 
 - Filename: %SystemRoot%\system32\WindowsPowerShell\v1.0\powershell.exe
 - Arguments: -NoExit Get-WmiObject Win32_Volume -ComputerName %hostname% | Format-Table Name, @{Name=”Size(MB)”;Expression={“{0:0,0.00}” -f($_.Capacity/1mb)}}, @{Name=”Free Space(MB)”;Expression={“{0:0,0.00}” -f($_.FreeSpace/1mb)}}, @{Name=”Free (%)”;Expression={“{0,6:P0}” -f(($_.FreeSpace/1mb) / ($_.Capacity/1mb))}}

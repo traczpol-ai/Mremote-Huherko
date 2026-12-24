@@ -1,71 +1,75 @@
-**********************
-Upgrade from mRemoteNG
-**********************
+********************************
+From mRemoteNG to Huherko Remote
+********************************
 
-Huherko Remote takes over the data of mRemoteNG on its first start. There is nothing to export or import.
-
-Before the upgrade
-==================
-Close mRemoteNG and make a copy of these folders:
-
-::
-
-   %APPDATA%\mRemoteNG Connection Manager
-   %LOCALAPPDATA%\Profi-KOM_Ltd
+Huherko Remote is installed beside mRemoteNG and has folders of its own. On its first start it copies your connections,
+passwords and options from mRemoteNG. There is nothing to export or import, and mRemoteNG keeps all of its data.
 
 Installed version
 =================
-Run the MSI package of Huherko Remote. It replaces an mRemoteNG that was installed with an MSI package, in the
-same folder, so only one of the two is installed afterwards. The connections, external tools, panel layout, themes and options
-stay.
+1. Close mRemoteNG.
+2. Run the MSI package of Huherko Remote. It does not change or remove mRemoteNG.
+3. Start Huherko Remote and check your connections and options.
+4. Uninstall mRemoteNG in the Windows settings if you do not need it any more. Its data stays.
+
+If a file cannot be copied, a message says so. Close mRemoteNG and choose to try again.
 
 Portable version
 ================
 Close mRemoteNG and unpack Huherko Remote into a new folder. Copy these files and folders of the old one into it,
-as far as they exist:
+as far as they exist, before you start it:
 
 - ``confCons.xml`` and its backups (``confCons.xml.*``), and any other connection files you keep there
 - ``mRemoteNG.settings``, ``extApps.xml``, ``pnlLayout.xml``, ``LocalConnectionProperties.xml`` and
   ``credentialRepositories.xml``, with the credential files that it names
-- ``mremoteng.profiles.db``. Without it, the connections of user profiles are missing
+- ``mremoteng.profiles.db`` and the profile files ``*.profile.db``. Without them, the connections of user profiles are missing
 - ``mremoteng.settings.db``, ``mremoteng.keystore.json`` and ``mremoteng.dpapi.bin``. They belong together
 - ``ssh-transfer-known-hosts``
-- the ``Themes`` folder, and plugins of your own from ``Plugins``
+- the ``Themes`` folder
 
-Keep the old folder until you have checked your connections and options in Huherko Remote.
+On the first start Huherko Remote makes copies of the files that have the name of mRemoteNG, such as
+``HuherkoRemote.settings``. Keep the old folder until you have checked your connections and options.
 
-What keeps the name mRemoteNG
-=============================
+Where the data is
+=================
 
 .. list-table::
-   :widths: 50 50
+   :widths: 40 30 30
    :header-rows: 1
 
-   * - Name
-     - Reason
-   * - ``mRemoteNG.exe`` and the other program files
-     - Scripts, shortcuts and plugins use them
-   * - ``%APPDATA%\mRemoteNG Connection Manager``
-     - It has your connections. Both programs find them there
-   * - ``HKEY_LOCAL_MACHINE\SOFTWARE\mRemoteNG``
-     - Settings of your administrator
-   * - The format of ``confCons.xml`` and of the SQL database
-     - Both programs read them
+   * - Data
+     - mRemoteNG
+     - Huherko Remote
+   * - Connections, external tools, layout, themes
+     - ``%APPDATA%\mRemoteNG Connection Manager``
+     - ``%APPDATA%\Huherko Remote``
+   * - Options
+     - ``%LOCALAPPDATA%\Profi-KOM_Ltd``
+     - ``%LOCALAPPDATA%\Huherko``
+   * - Log
+     - ``%LOCALAPPDATA%\mRemoteNG Connection Manager``
+     - ``%LOCALAPPDATA%\Huherko Remote``
+   * - Settings of your administrator
+     - ``HKEY_LOCAL_MACHINE\SOFTWARE\mRemoteNG``
+     - ``HKEY_LOCAL_MACHINE\SOFTWARE\HuherkoRemote``, then the key of mRemoteNG
 
-What changes
-============
-The options in ``user.config`` move from ``%LOCALAPPDATA%\Profi-KOM_Ltd`` to ``%LOCALAPPDATA%\Huherko``, because
-their folder has the name of the publisher. Huherko Remote copies the newest file on its first start and leaves the
-old one as it is.
+Nothing is copied if Huherko Remote has data already. A connections file that you keep in another folder, for example
+on a network drive, is not copied either: both programs open the same file.
 
-Huherko Remote does not check for updates. The update server of mRemoteNG offers mRemoteNG, which would replace it.
+After the first start, changes in one program do not get into the other.
+
+What stays the same
+===================
+The formats of ``confCons.xml`` and of the SQL database are those of mRemoteNG, so both programs can read them. New
+connections have the icon ``mRemoteNG`` for this reason.
+
+Huherko Remote does not check for updates. The update server of mRemoteNG offers mRemoteNG.
 
 Going back
 ==========
-Uninstall Huherko Remote and install mRemoteNG. It finds the connections, and its own options as they were before
-the upgrade. mRemoteNG versions that cannot open the newer format of the connections file need the copy ``confCons.xml.v<format>.bak``, which is
+Start mRemoteNG again. It has its connections and options as they were. To take over changes, import ``confCons.xml`` of
+Huherko Remote. mRemoteNG versions that cannot open the newer format need the copy ``confCons.xml.v<format>.bak``, which is
 kept beside ``confCons.xml`` when the file is first saved in that format.
 
-.. warning::
-    A newer MSI package of mRemoteNG replaces Huherko Remote if you install it yourself, because both belong to the
-    same product for Windows. Your connections stay.
+.. note::
+    The old files keep your connections and passwords too. When you no longer need mRemoteNG, delete its folders.

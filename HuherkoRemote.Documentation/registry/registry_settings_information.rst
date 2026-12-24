@@ -102,7 +102,7 @@ With Windows PowerShell 5.1 a script makes it this way, and creates the key on a
     $entropy = [Text.Encoding]::UTF8.GetBytes('mRemoteNG registry password')
     $protected = [Security.Cryptography.ProtectedData]::Protect($bytes, $entropy, 'LocalMachine')
     $value = 'dpapi-machine:' + [Convert]::ToBase64String($protected)
-    $key = 'HKLM:\SOFTWARE\mRemoteNG\SQLServer\Options'
+    $key = 'HKLM:\SOFTWARE\HuherkoRemote\SQLServer\Options'
     if (-not (Test-Path $key)) { New-Item -Path $key -Force | Out-Null }
     Set-ItemProperty -Path $key -Name 'SQLPassword' -Value $value
 

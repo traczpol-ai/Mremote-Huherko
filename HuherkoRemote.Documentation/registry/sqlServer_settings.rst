@@ -13,7 +13,7 @@ Options
 Configure the options page to modify functionalities as described.
 
 - **Registry Hive:** ``HKEY_LOCAL_MACHINE``
-- **Registry Path:** ``SOFTWARE\mRemoteNG\SQLServer\Options``
+- **Registry Path:** ``SOFTWARE\HuherkoRemote\SQLServer\Options``
 
 Use SQL Server
 --------------
@@ -114,9 +114,9 @@ Registry Template
 
     Windows Registry Editor Version 5.00
 
-    [HKEY_LOCAL_MACHINE\SOFTWARE\mRemoteNG\SQLServer]
+    [HKEY_LOCAL_MACHINE\SOFTWARE\HuherkoRemote\SQLServer]
 
-    [HKEY_LOCAL_MACHINE\SOFTWARE\mRemoteNG\SQLServer\Options]
+    [HKEY_LOCAL_MACHINE\SOFTWARE\HuherkoRemote\SQLServer\Options]
     "UseSQLServer"="false"
     "SQLDatabaseName"=""
     "SQLReadOnly"="true"

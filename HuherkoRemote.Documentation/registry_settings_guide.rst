@@ -14,6 +14,11 @@ The following registry settings are used by Huherko Remote to configure various 
 Please note that incorrect modifications to these settings can impact the functionality of Huherko Remote. 
 Make changes with caution and ensure that you have backups before making any adjustments.
 
+.. note::
+    The settings are under ``HKEY_LOCAL_MACHINE\SOFTWARE\HuherkoRemote``. A setting that is missing or empty there is read from the
+    same place under ``HKEY_LOCAL_MACHINE\SOFTWARE\mRemoteNG``, so policies made for mRemoteNG go on applying. To remove such a
+    setting, delete it in both keys.
+
 .. toctree::
    :maxdepth: 2
 

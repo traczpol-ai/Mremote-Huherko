@@ -11,13 +11,13 @@ Updates Settings
 
 .. note::
     Huherko Remote has no update server and does not use the one of mRemoteNG, so it does not check for updates.
-    These settings take effect only if ``UpdateAddress`` in ``mRemoteNG.dll.config`` names an HTTPS server of your own.
+    These settings take effect only if ``UpdateAddress`` in ``HuherkoRemote.dll.config`` names an HTTPS server of your own.
 
 Common
 ======
 
 - Registry Hive: ``HKEY_LOCAL_MACHINE``
-- Registry Path: ``SOFTWARE\mRemoteNG\Updates``
+- Registry Path: ``SOFTWARE\HuherkoRemote\Updates``
 
 
 Allow Check For Updates 
@@ -69,7 +69,7 @@ Options
 Configure the options page to modify functionalities as described.
 
 - **Registry Hive:** ``HKEY_LOCAL_MACHINE``
-- **Registry Path:** ``SOFTWARE\mRemoteNG\Updates\Options``
+- **Registry Path:** ``SOFTWARE\HuherkoRemote\Updates\Options``
 
 
 Disallow Prompt For Updates Preference
@@ -192,13 +192,13 @@ Registry Template
 
     Windows Registry Editor Version 5.00
 
-    [HKEY_LOCAL_MACHINE\SOFTWARE\mRemoteNG\Updates]
+    [HKEY_LOCAL_MACHINE\SOFTWARE\HuherkoRemote\Updates]
     "AllowCheckForUpdates"="false"
     "AllowCheckForUpdatesAutomatical"="false"
     "AllowCheckForUpdatesManual"="false"
     
 
-    [HKEY_LOCAL_MACHINE\SOFTWARE\mRemoteNG\Updates\Options]
+    [HKEY_LOCAL_MACHINE\SOFTWARE\HuherkoRemote\Updates\Options]
     "DisallowPromptForUpdatesPreference"="true"
     "CheckForUpdatesFrequencyDays"=dword:00000014
     "UpdateChannel"="Stable"

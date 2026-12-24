@@ -253,10 +253,13 @@ public class EarlierDataImporterTests
         Write(folder, "confCons.xml", "connections");
         Write(folder, "mRemoteNG.settings", Settings(("ConnectionFilePath", Path.Combine(old, "confCons.xml"))));
 
+        Write(folder, "credentialRepositories.xml", "<Repositories><Repository Source=\"" + Path.Combine(old, "confCons.xml") + "\" /></Repositories>");
+
         EarlierDataImporter.ImportPortable(folder);
 
         Assert.That(Value(XDocument.Load(Path.Combine(folder, "HuherkoRemote.settings")), "ConnectionFilePath"),
                     Is.EqualTo(Path.Combine(folder, "confCons.xml")));
+        Assert.That(File.ReadAllText(Path.Combine(folder, "credentialRepositories.xml")), Does.Not.Contain(old));
     }
 
     private static string Settings(params (string Name, string Value)[] values) =>

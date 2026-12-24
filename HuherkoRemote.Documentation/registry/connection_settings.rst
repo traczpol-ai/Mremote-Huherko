@@ -14,7 +14,7 @@ Options
 Configure the options page to modify functionalities as described.
 
 - **Registry Hive:** ``HKEY_LOCAL_MACHINE``
-- **Registry Path:** ``SOFTWARE\mRemoteNG\Connections\Options``
+- **Registry Path:** ``SOFTWARE\HuherkoRemote\Connections\Options``
 
 Single Click On Connection To Open
 ----------------------------------
@@ -151,9 +151,9 @@ Registry Template
   
     Windows Registry Editor Version 5.00
 
-    [HKEY_LOCAL_MACHINE\SOFTWARE\mRemoteNG\Connections]
+    [HKEY_LOCAL_MACHINE\SOFTWARE\HuherkoRemote\Connections]
 
-    [HKEY_LOCAL_MACHINE\SOFTWARE\mRemoteNG\Connections\Options]
+    [HKEY_LOCAL_MACHINE\SOFTWARE\HuherkoRemote\Connections\Options]
     "SingleClickOnConnectionOpensIt"="true"
     "SingleClickSwitchesToOpenConnection"="true"
     "TrackActiveConnectionInConnectionTree"="false"

@@ -57,7 +57,7 @@ Server name or IP              Meaning
 
 Steps to configure your SQL Server
 ==================================
-- Create a new Database called "mRemoteNG" on your SQL Server.
+- Create a new Database, for example "HuherkoRemote", on your SQL Server.
 - Give the users that you want to grant access to the Huherko Remote Connections Database Read/Write permissions on the Database.
 
 Steps to configure Huherko Remote for SQL

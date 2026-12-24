@@ -80,7 +80,7 @@ Saved host keys
 ---------------
 Trusted keys are saved in the file ``ssh-transfer-known-hosts``:
 
-- Normal version: :code:`%AppData%\mRemoteNG Connection Manager`
+- Normal version: :code:`%AppData%\Huherko Remote`
 - Portable version: the folder of Huherko Remote
 
 The file is used by this plugin only. Keys that PuTTY or OpenSSH have saved are not used, and the
