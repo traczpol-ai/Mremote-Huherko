@@ -24,7 +24,6 @@ also contains the .NET runtime (MIT, .NET Foundation and contributors), whose no
 | K4os.Compression.LZ4 | MIT | Milosz Krajewski | https://github.com/MiloszKrajewski/K4os.Compression.LZ4 |
 | K4os.Compression.LZ4.Streams | MIT | Milosz Krajewski | https://github.com/MiloszKrajewski/K4os.Compression.LZ4 |
 | K4os.Hash.xxHash | MIT | Milosz Krajewski | https://github.com/MiloszKrajewski/K4os.Hash.xxHash |
-| log4net | Apache-2.0 | Copyright © 2004 - 2026 The Apache Software Foundation | https://logging.apache.org/log4net/ |
 | Microsoft.Bcl.AsyncInterfaces | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | Microsoft.Bcl.Cryptography | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | Microsoft.IdentityModel.Abstractions | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet |
@@ -34,6 +33,7 @@ also contains the .NET runtime (MIT, .NET Foundation and contributors), whose no
 | Microsoft.Web.WebView2 | BSD-3-Clause | © Microsoft Corporation. All rights reserved. | https://aka.ms/webview |
 | MySql.Data | GPL-2.0-only WITH Universal-FOSS-exception-1.0 | Copyright © 2004, 2026, Oracle and/or its affiliates. | https://dev.mysql.com/downloads/ |
 | Newtonsoft.Json | MIT | Copyright © James Newton-King 2008 | https://www.newtonsoft.com/json |
+| NLog | BSD-3-Clause | Copyright (c) 2004-2026 NLog Project - https://nlog-project.org/ | https://nlog-project.org/ |
 | SQLite | Public domain | Copyright 2014-2026 SourceGear, LLC | https://sqlite.org/ |
 | SSH.NET | MIT | Copyright © Renci 2010-2026 | - |
 | System.Data.Odbc | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
