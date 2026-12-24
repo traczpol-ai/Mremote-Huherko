@@ -49,6 +49,9 @@ namespace mRemoteNG.Config.Settings
         {
             if (!Properties.App.Default.DoUpgrade) return;
 
+            if (!Runtime.IsPortableEdition)
+                SettingsFolderMigrator.CopyIfNeeded(messageCollector);
+
             bool earlierVersionFound = HasSettingsFromEarlierVersion();
 
             foreach (ApplicationSettingsBase settings in AllSettings)
