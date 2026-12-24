@@ -178,26 +178,14 @@ jobs:
             if (-not (Test-Path "$appOutput\Plugins\mRp.$plugin.dll")) { throw "The plugin mRp.$plugin is not in '$appOutput\Plugins'." }
           }
 
-      - name: (09) Validate SQL Client native asset layout
-        if: matrix.deployment == 'framework-dependent'
+      # SQL Server is reached through an ODBC driver that the user installs. The closed libraries of Microsoft
+      # do not fit the GPL and must not be part of a build.
+      - name: (09) Validate that no closed SQL Server library is included
         shell: pwsh
         run: |
-          $outputDir = "$Env:GITHUB_WORKSPACE\mRemoteNG\bin\${{ matrix.platform }}\Release"
-          $managedSqlClientPath = Join-Path $outputDir "Assemblies\Microsoft.Data.SqlClient.dll"
-          $nativeSqlClientPath = Join-Path $outputDir "runtimes\win-${{ matrix.arch }}\native\Microsoft.Data.SqlClient.SNI.dll"
-          $flattenedNativeSqlClientPath = Join-Path $outputDir "Assemblies\Microsoft.Data.SqlClient.SNI.dll"
-
-          if (-not (Test-Path $managedSqlClientPath)) {
-            throw "Expected managed SQL client assembly at '$managedSqlClientPath'."
-          }
-
-          if (-not (Test-Path $nativeSqlClientPath)) {
-            throw "Expected RID-specific SQL client native assembly at '$nativeSqlClientPath'."
-          }
-
-          if (Test-Path $flattenedNativeSqlClientPath) {
-            throw "SQL client native assembly should not be flattened into '$flattenedNativeSqlClientPath'."
-          }
+          $outputDir = "$Env:GITHUB_WORKSPACE\mRemoteNG\bin\${{ matrix.platform }}"
+          $closed = @(Get-ChildItem $outputDir -File -Recurse | Where-Object Name -match '^(Microsoft\.Data\.SqlClient|msodbcsql|sni\.dll)')
+          if ($closed.Count -gt 0) { throw "The build contains a closed library for SQL Server: $($closed.FullName -join ', ')" }
 
       - name: (09b) Validate Self-Contained publish layout
         if: matrix.deployment == 'self-contained'
@@ -206,15 +194,15 @@ jobs:
           $publishDir = "$Env:GITHUB_WORKSPACE\mRemoteNG\bin\${{ matrix.platform }}\${{ matrix.arch }}\Release"
 
           # Third-party NuGet DLLs must be routed into Assemblies\, matching framework-dependent layout.
-          $managedSqlClientPath = Join-Path $publishDir "Assemblies\Microsoft.Data.SqlClient.dll"
-          if (-not (Test-Path $managedSqlClientPath)) {
-            throw "Expected managed SQL client assembly at '$managedSqlClientPath' in self-contained publish."
+          $odbcPath = Join-Path $publishDir "Assemblies\System.Data.Odbc.dll"
+          if (-not (Test-Path $odbcPath)) {
+            throw "Expected the ODBC assembly at '$odbcPath' in self-contained publish."
           }
 
           # Flattened third-party DLLs in the publish root indicate the relocation target did not run.
-          $flattenedSqlClientPath = Join-Path $publishDir "Microsoft.Data.SqlClient.dll"
-          if (Test-Path $flattenedSqlClientPath) {
-            throw "Third-party assembly '$flattenedSqlClientPath' should live under Assemblies\ in self-contained publish."
+          $flattenedOdbcPath = Join-Path $publishDir "System.Data.Odbc.dll"
+          if (Test-Path $flattenedOdbcPath) {
+            throw "Third-party assembly '$flattenedOdbcPath' should live under Assemblies\ in self-contained publish."
           }
 
           # The .NET shared framework / apphost files MUST remain at the publish root so the
@@ -224,16 +212,6 @@ jobs:
             if (-not (Test-Path $runtimePath)) {
               throw "Expected .NET runtime file at '$runtimePath' in self-contained publish."
             }
-          }
-
-          # Self-contained publish places native runtime assets at the publish root.
-          $nativeSqlClientPath = Join-Path $publishDir "Microsoft.Data.SqlClient.SNI.dll"
-          if (-not (Test-Path $nativeSqlClientPath)) {
-            throw "Expected SQL client native assembly at '$nativeSqlClientPath' in self-contained publish."
-          }
-          $misplacedSqlClientPath = Join-Path $publishDir "Assemblies\Microsoft.Data.SqlClient.SNI.dll"
-          if (Test-Path $misplacedSqlClientPath) {
-            throw "SQL client native assembly should not be relocated to '$misplacedSqlClientPath'."
           }
 
           # Satellite assemblies must be relocated under Languages\<culture>\.
