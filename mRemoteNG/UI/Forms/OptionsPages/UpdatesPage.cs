@@ -42,7 +42,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         {
             base.ApplyLanguage();
 
-            lblUpdatesExplanation.Text = Language.UpdateCheck;
+            lblUpdatesExplanation.Text = UpdateChannelInfo.IsUpdateSourceConfigured ? Language.UpdateCheck : Language.UpdateSourceNotConfigured;
 
             chkCheckForUpdatesOnStartup.Text = Language.CheckForUpdatesOnStartup;
             btnUpdateCheckNow.Text = Language.CheckNow;
@@ -162,7 +162,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
                 DisableControl(txtProxyPassword);
                 DisableControl(btnTestProxy);
 
-                lblRegistrySettingsUsedInfo.Visible = true;
+                lblRegistrySettingsUsedInfo.Visible = UpdateChannelInfo.IsUpdateSourceConfigured;
                 return; // not required to continue
             }
 
@@ -367,11 +367,12 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         }
 
         /// <summary>
-        /// Checks if updates are forbidden based on registry settings.
+        /// Checks if updates are forbidden based on registry settings, or have no source.
         /// </summary>
         private static bool UpdatesForbidden()
         {
-            return !CommonRegistrySettings.AllowCheckForUpdates
+            return !UpdateChannelInfo.IsUpdateSourceConfigured
+                || !CommonRegistrySettings.AllowCheckForUpdates
                 || (!CommonRegistrySettings.AllowCheckForUpdatesAutomatical
                 && !CommonRegistrySettings.AllowCheckForUpdatesManual);
         }

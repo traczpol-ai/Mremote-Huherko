@@ -88,7 +88,8 @@ namespace mRemoteNG.UI.Menu
             _mMenToolsUpdate.Size = new System.Drawing.Size(190, 22);
             _mMenToolsUpdate.Text = Language.MenuItem_CheckForUpdates;
             _mMenToolsUpdate.Click += mMenToolsUpdate_Click;
-            _mMenToolsUpdate.Enabled = CommonRegistrySettings.AllowCheckForUpdates
+            _mMenToolsUpdate.Enabled = UpdateChannelInfo.IsUpdateSourceConfigured
+                && CommonRegistrySettings.AllowCheckForUpdates
                 && CommonRegistrySettings.AllowCheckForUpdatesManual;
             // 
             // mMenInfoSep1
@@ -107,28 +108,28 @@ namespace mRemoteNG.UI.Menu
             // 
             _mMenInfoDonate.Name = "mMenInfoDonate";
             _mMenInfoDonate.Size = new System.Drawing.Size(190, 22);
-            _mMenInfoDonate.Text = Language.MenuItem_Donate;
+            _mMenInfoDonate.Text = ForMRemoteNG(Language.MenuItem_Donate);
             _mMenInfoDonate.Click += mMenInfoDonate_Click;
             // 
             // mMenInfoForum
             // 
             _mMenInfoForum.Name = "mMenInfoForum";
             _mMenInfoForum.Size = new System.Drawing.Size(190, 22);
-            _mMenInfoForum.Text = Language.MenuItem_SupportForum;
+            _mMenInfoForum.Text = ForMRemoteNG(Language.MenuItem_SupportForum);
             _mMenInfoForum.Click += mMenInfoForum_Click;
             // 
             // mMenInfoChat
             // 
             _mMenInfoChat.Name = "mMenInfoChat";
             _mMenInfoChat.Size = new System.Drawing.Size(190, 22);
-            _mMenInfoChat.Text = Language.MenuItem_Chat;
+            _mMenInfoChat.Text = ForMRemoteNG(Language.MenuItem_Chat);
             _mMenInfoChat.Click += mMenInfoChat_Click;
             // 
             // mMenInfoCommunity
             // 
             _mMenInfoCommunity.Name = "mMenInfoCommunity";
             _mMenInfoCommunity.Size = new System.Drawing.Size(190, 22);
-            _mMenInfoCommunity.Text = Language.MenuItem_Community;
+            _mMenInfoCommunity.Text = ForMRemoteNG(Language.MenuItem_Community);
             _mMenInfoCommunity.Click += mMenInfoCommunity_Click;
             // 
             // mMenInfoBug
@@ -162,15 +163,18 @@ namespace mRemoteNG.UI.Menu
             _mMenInfoAbout.Click += mMenInfoAbout_Click;
         }
 
+        /// <summary>These lead to the project this application is based on, not to Huherko Remote.</summary>
+        private static string ForMRemoteNG(string text) => $"{text} (mRemoteNG)";
+
         public void ApplyLanguage()
         {
             Text = Language._Help;
             _mMenInfoHelp.Text = Language.MenuItem_HelpContents;
             _mMenInfoWebsite.Text = Language.MenuItem_Website;
-            _mMenInfoDonate.Text = Language.MenuItem_Donate;
-            _mMenInfoForum.Text = Language.MenuItem_SupportForum;
-            _mMenInfoChat.Text = Language.MenuItem_Chat;
-            _mMenInfoCommunity.Text = Language.MenuItem_Community;
+            _mMenInfoDonate.Text = ForMRemoteNG(Language.MenuItem_Donate);
+            _mMenInfoForum.Text = ForMRemoteNG(Language.MenuItem_SupportForum);
+            _mMenInfoChat.Text = ForMRemoteNG(Language.MenuItem_Chat);
+            _mMenInfoCommunity.Text = ForMRemoteNG(Language.MenuItem_Community);
             _mMenInfoBug.Text = Language.MenuItem_ReportIssue;
             _mMenInfoAbout.Text = Language.MenuItem_About;
             _mMenToolsUpdate.Text = Language.MenuItem_CheckForUpdates;

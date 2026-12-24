@@ -7,6 +7,7 @@ using mRemoteNG.App.Info;
 using System.Security.Cryptography;
 using System.Threading.Tasks;
 using mRemoteNG.Properties;
+using mRemoteNG.Resources.Language;
 using System.Runtime.Versioning;
 using mRemoteNG.Security;
 #if !PORTABLE
@@ -93,8 +94,9 @@ namespace mRemoteNG.App.Update
             }
 
             Version? appVersion = GeneralAppInfo.GetApplicationVersion();
-            // CurrentUpdateInfo.IsValid (checked above) guarantees Version is non-null
-            return appVersion != null && CurrentUpdateInfo.Version! > appVersion;
+            // CurrentUpdateInfo.IsValid (checked above) guarantees Version and DownloadAddress are non-null
+            return appVersion != null && CurrentUpdateInfo.Version! > appVersion
+                   && !UpdateChannelInfo.IsMRemoteNG(CurrentUpdateInfo.DownloadAddress!);
         }
         
         public async Task DownloadUpdateAsync(IProgress<int> progress)
@@ -215,6 +217,9 @@ namespace mRemoteNG.App.Update
 
         public async Task GetUpdateInfoAsync()
         {
+            if (!UpdateChannelInfo.IsUpdateSourceConfigured)
+                throw new InvalidOperationException(Language.UpdateSourceNotConfigured);
+
             if (IsGetUpdateInfoRunning)
             {
                 _getUpdateInfoCancelToken?.Cancel();

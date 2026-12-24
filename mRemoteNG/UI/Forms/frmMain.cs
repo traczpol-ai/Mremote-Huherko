@@ -501,6 +501,7 @@ namespace mRemoteNG.UI.Forms
 
         private void PromptForUpdatesPreference()
         {
+            if (!UpdateChannelInfo.IsUpdateSourceConfigured) return;
             if (!CommonRegistrySettings.AllowCheckForUpdates) return;
             if (!CommonRegistrySettings.AllowCheckForUpdatesAutomatical) return;
 
@@ -546,6 +547,7 @@ namespace mRemoteNG.UI.Forms
 
         private async Task CheckForUpdates()
         {
+            if (!UpdateChannelInfo.IsUpdateSourceConfigured) return;
             if (!CommonRegistrySettings.AllowCheckForUpdates) return;
             if (!CommonRegistrySettings.AllowCheckForUpdatesAutomatical) return;
 

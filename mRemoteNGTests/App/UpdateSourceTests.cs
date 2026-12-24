@@ -1,0 +1,47 @@
+using System;
+using mRemoteNG.App.Info;
+using mRemoteNG.App.Update;
+using NUnit.Framework;
+
+namespace mRemoteNGTests.App;
+
+/// <summary>A build of mRemoteNG would replace Huherko Remote, so none may be offered as an update.</summary>
+public class UpdateSourceTests
+{
+    [TestCase("https://mremoteng.org/")]
+    [TestCase("https://MREMOTENG.ORG./")]
+    [TestCase("https://www.mremoteng.org/updates/")]
+    [TestCase("https://github.com/mRemoteNG/mRemoteNG/releases/")]
+    [TestCase("https://raw.githubusercontent.com/mRemoteNG/mRemoteNG/develop/")]
+    [TestCase("https://api.github.com/repos/mRemoteNG/mRemoteNG/")]
+    [TestCase("http://updates.example.com/")]
+    [TestCase("file:///C:/updates/")]
+    [TestCase("updates")]
+    [TestCase("")]
+    [TestCase(null)]
+    public void SourcesThatAreNotUsed(string address) =>
+        Assert.That(UpdateChannelInfo.IsAllowedSource(address), Is.False);
+
+    [TestCase("https://updates.example.com/")]
+    [TestCase("https://notmremoteng.org/")]
+    [TestCase("https://github.com/traczpol-ai/Mremote-Huherko/")]
+    public void SourcesThatCanBeConfigured(string address) =>
+        Assert.That(UpdateChannelInfo.IsAllowedSource(address), Is.True);
+
+    [Test]
+    public void NoSourceIsConfiguredByDefault() =>
+        Assert.That(UpdateChannelInfo.IsUpdateSourceConfigured, Is.False);
+
+    [Test]
+    public void WithoutASourceNothingIsRequested()
+    {
+        AppUpdater updater = new();
+
+        Assert.That(async () => await updater.GetUpdateInfoAsync(), Throws.InstanceOf<InvalidOperationException>());
+        Assert.That(updater.CurrentUpdateInfo, Is.Null);
+    }
+
+    [Test]
+    public void ADownloadOfMRemoteNGIsRecognized() =>
+        Assert.That(UpdateChannelInfo.IsMRemoteNG(UpdateInfo.FromString(Properties.Resources.update).DownloadAddress!), Is.True);
+}
