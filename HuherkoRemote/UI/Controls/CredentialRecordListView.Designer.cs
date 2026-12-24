@@ -29,13 +29,12 @@
         private void InitializeComponent()
         {
             this.objectListView1 = new HuherkoRemote.UI.Controls.HuherkoListView();
-            this.olvColumnTitle = ((BrightIdeasSoftware.OLVColumn)(new BrightIdeasSoftware.OLVColumn()));
-            this.olvColumnUsername = ((BrightIdeasSoftware.OLVColumn)(new BrightIdeasSoftware.OLVColumn()));
-            this.olvColumnDomain = ((BrightIdeasSoftware.OLVColumn)(new BrightIdeasSoftware.OLVColumn()));
-            this.olvColumnCredentialId = ((BrightIdeasSoftware.OLVColumn)(new BrightIdeasSoftware.OLVColumn()));
-            this.olvColumnRepositoryTitle = ((BrightIdeasSoftware.OLVColumn)(new BrightIdeasSoftware.OLVColumn()));
-            this.olvColumnRepositorySource = ((BrightIdeasSoftware.OLVColumn)(new BrightIdeasSoftware.OLVColumn()));
-            ((System.ComponentModel.ISupportInitialize)(this.objectListView1)).BeginInit();
+            this.olvColumnTitle = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
+            this.olvColumnUsername = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
+            this.olvColumnDomain = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
+            this.olvColumnCredentialId = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
+            this.olvColumnRepositoryTitle = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
+            this.olvColumnRepositorySource = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
             this.SuspendLayout();
             // 
             // objectListView1
@@ -46,14 +45,12 @@
             this.objectListView1.AllColumns.Add(this.olvColumnCredentialId);
             this.objectListView1.AllColumns.Add(this.olvColumnRepositoryTitle);
             this.objectListView1.AllColumns.Add(this.olvColumnRepositorySource);
-            this.objectListView1.CellEditUseWholeCell = false;
             this.objectListView1.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.olvColumnTitle,
             this.olvColumnUsername,
             this.olvColumnDomain,
             this.olvColumnRepositoryTitle});
             this.objectListView1.CopySelectionOnControlC = false;
-            this.objectListView1.CopySelectionOnControlCUsesDragSource = false;
             this.objectListView1.Cursor = System.Windows.Forms.Cursors.Default;
             this.objectListView1.DecorateLines = true;
             this.objectListView1.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -88,7 +85,6 @@
             // olvColumnCredentialId
             // 
             this.olvColumnCredentialId.AspectName = "";
-            this.olvColumnCredentialId.DisplayIndex = 0;
             this.olvColumnCredentialId.IsEditable = false;
             this.olvColumnCredentialId.IsVisible = false;
             this.olvColumnCredentialId.Text = "Credential ID";
@@ -99,7 +95,6 @@
             // 
             // olvColumnRepositorySource
             // 
-            this.olvColumnRepositorySource.DisplayIndex = 4;
             this.olvColumnRepositorySource.IsVisible = false;
             this.olvColumnRepositorySource.Text = "Source";
             // 
@@ -111,7 +106,6 @@
             this.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Name = "CredentialRecordListView";
             this.Size = new System.Drawing.Size(367, 204);
-            ((System.ComponentModel.ISupportInitialize)(this.objectListView1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -119,11 +113,11 @@
         #endregion
 
         private HuherkoListView objectListView1;
-        private BrightIdeasSoftware.OLVColumn olvColumnCredentialId;
-        private BrightIdeasSoftware.OLVColumn olvColumnTitle;
-        private BrightIdeasSoftware.OLVColumn olvColumnUsername;
-        private BrightIdeasSoftware.OLVColumn olvColumnDomain;
-        private BrightIdeasSoftware.OLVColumn olvColumnRepositorySource;
-        private BrightIdeasSoftware.OLVColumn olvColumnRepositoryTitle;
+        private HuherkoRemote.UI.Controls.ModelList.ModelListColumn olvColumnCredentialId;
+        private HuherkoRemote.UI.Controls.ModelList.ModelListColumn olvColumnTitle;
+        private HuherkoRemote.UI.Controls.ModelList.ModelListColumn olvColumnUsername;
+        private HuherkoRemote.UI.Controls.ModelList.ModelListColumn olvColumnDomain;
+        private HuherkoRemote.UI.Controls.ModelList.ModelListColumn olvColumnRepositorySource;
+        private HuherkoRemote.UI.Controls.ModelList.ModelListColumn olvColumnRepositoryTitle;
     }
 }

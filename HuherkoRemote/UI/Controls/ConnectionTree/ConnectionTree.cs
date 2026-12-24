@@ -4,10 +4,8 @@ using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
-using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Windows.Forms;
-using BrightIdeasSoftware;
 using HuherkoRemote.App;
 using HuherkoRemote.Config.Putty;
 using HuherkoRemote.Connection;
@@ -18,6 +16,7 @@ using HuherkoRemote.Tools.Clipboard;
 using HuherkoRemote.Tree;
 using HuherkoRemote.Tree.ClickHandlers;
 using HuherkoRemote.Tree.Root;
+using HuherkoRemote.UI.Controls.ModelList;
 using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 
@@ -26,7 +25,7 @@ using System.Runtime.Versioning;
 namespace HuherkoRemote.UI.Controls.ConnectionTree
 {
     [SupportedOSPlatform("windows")]
-    public partial class ConnectionTree : TreeListView, IConnectionTree
+    public partial class ConnectionTree : ModelTreeView, IConnectionTree
     {
         private readonly ConnectionTreeDragAndDropHandler _dragAndDropHandler = new();
         private readonly PuttySessionsManager _puttySessionsManager = PuttySessionsManager.Instance;
@@ -101,7 +100,6 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
         {
             InitializeComponent();
             SetupConnectionTreeView();
-            UseOverlays = false;
             _themeManager = ThemeManager.getInstance();
             _themeManager.ThemeChanged += ThemeManagerOnThemeChanged;
             ApplyTheme();
@@ -126,17 +124,9 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
             SelectedForeColor = themePalette.getColor("Treeview_SelectedItem_Active_Foreground");
             UnfocusedSelectedBackColor = themePalette.getColor("Treeview_SelectedItem_Inactive_Background");
             UnfocusedSelectedForeColor = themePalette.getColor("Treeview_SelectedItem_Inactive_Foreground");
-            SetLineColor(HalfWay(BackColor, ForeColor));
-        }
-
-        /// <summary>
-        /// The lines between the nodes are blue unless told otherwise, which is hard to see on a dark background.
-        /// </summary>
-        private void SetLineColor(Color color)
-        {
-            Pen previousPen = TreeColumnRenderer.LinePen;
-            TreeColumnRenderer.LinePen = new Pen(color) { DashStyle = DashStyle.Dot };
-            previousPen?.Dispose();
+            // A color of its own, because the default one is hard to see on a dark background.
+            LineColor = HalfWay(BackColor, ForeColor);
+            Invalidate();
         }
 
         private static Color HalfWay(Color a, Color b) =>
@@ -146,6 +136,8 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
         {
             if (disposing)
             {
+                // The list of PuTTY sessions lives as long as the program.
+                UnregisterModelUpdateHandlers(_connectionTreeModel);
                 components?.Dispose();
                 _statusImageList?.Dispose();
                 _slowClickRenameHandler?.Dispose();
@@ -163,12 +155,11 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
 
         private void SetupConnectionTreeView()
         {
-            SetSmallImageList(_statusImageList.ImageList);
+            SmallImageList = _statusImageList.ImageList;
             AddColumns(_statusImageList.ImageGetter);
             LinkModelToView();
             _contextMenu = new ConnectionContextMenu(this);
             ContextMenuStrip = _contextMenu;
-            SetupDropSink();
             SetEventHandlers();
             SetupSlowClickRename();
         }
@@ -184,18 +175,13 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
                 : null;
         }
 
-        private void AddColumns(ImageGetterDelegate imageGetterDelegate)
+        private void AddColumns(Func<object, object> imageGetterDelegate)
         {
             Columns.Add(new NameColumn(imageGetterDelegate));
         }
 
         private void LinkModelToView()
         {
-            CanExpandGetter = item =>
-            {
-                ContainerInfo itemAsContainer = item as ContainerInfo;
-                return GetVisibleChildren(itemAsContainer).Count > 0;
-            };
             ChildrenGetter = item => GetVisibleChildren(item as ContainerInfo);
         }
 
@@ -204,10 +190,10 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
         /// beneath it. Children flagged as <see cref="ContainerInfo.IsRootGroup"/> are
         /// excluded here because they are displayed flattened as top-level root peers instead.
         /// </summary>
-        private static List<ConnectionInfo> GetVisibleChildren(ContainerInfo container)
+        private static IReadOnlyCollection<ConnectionInfo> GetVisibleChildren(ContainerInfo container)
         {
             if (container == null)
-                return new List<ConnectionInfo>();
+                return Array.Empty<ConnectionInfo>();
 
             return container.Children
                              .Where(child => child is not ContainerInfo { IsRootGroup: true })
@@ -246,14 +232,6 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
             }
         }
 
-        private void SetupDropSink()
-        {
-            DropSink = new SimpleDropSink
-            {
-                CanDropBetween = true
-            };
-        }
-
         private void SetEventHandlers()
         {
             Expanding += ConnectionTree_Expanding;
@@ -263,14 +241,14 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
                 if (args.Model is not ContainerInfo container) return;
                 if (!_filterIsChangingExpansion)
                     container.IsExpanded = false;
-                AutoResizeColumn(Columns[0]);
+                AutoResizeNameColumn();
             };
             Expanded += (sender, args) =>
             {
                 if (args.Model is not ContainerInfo container) return;
                 if (!_filterIsChangingExpansion)
                     container.IsExpanded = true;
-                AutoResizeColumn(Columns[0]);
+                AutoResizeNameColumn();
             };
             SelectionChanged += TvConnections_AfterSelect;
             MouseDoubleClick += OnMouse_DoubleClick;
@@ -280,8 +258,6 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
             ModelDropped += _dragAndDropHandler.HandleEvent_ModelDropped;
             CellEditStarting += OnCellEditStarting;
             CellEditFinishing += OnCellEditFinishing;
-            // ObjectListView raises FormatCell only when this is on, and Color is applied there.
-            UseCellFormatEvents = true;
             FormatCell += ConnectionTree_FormatCell;
         }
 
@@ -290,7 +266,7 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
         /// start with a single child visible and grow the reveal limit on a
         /// timer so children slide into view progressively.
         /// </summary>
-        private void ConnectionTree_Expanding(object sender, TreeBranchExpandingEventArgs e)
+        private void ConnectionTree_Expanding(object sender, TreeBranchCancelEventArgs e)
         {
             if (!ExpandCollapseAnimationsAllowed)
                 return;
@@ -298,7 +274,7 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
             if (e.Model is not ContainerInfo container || container.Children.Count == 0)
                 return;
 
-            // TreeListView raises Expanding before it knows whether Expand() will no-op.
+            // The tree raises Expanding before it knows whether Expand() will no-op.
             // Skip animation state changes for already-expanded branches.
             if (IsExpanded(container))
                 return;
@@ -314,7 +290,7 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
         /// reveal limit down to zero on a timer, so children disappear
         /// progressively before the branch is actually collapsed.
         /// </summary>
-        private void ConnectionTree_Collapsing(object sender, TreeBranchCollapsingEventArgs e)
+        private void ConnectionTree_Collapsing(object sender, TreeBranchCancelEventArgs e)
         {
             if (e.Model is not ContainerInfo container)
                 return;
@@ -327,7 +303,7 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
             if (!ExpandCollapseAnimationsAllowed || container.Children.Count == 0)
                 return;
 
-            e.Canceled = true;
+            e.Cancel = true;
 
             _revealLimits[container] = _revealLimits.TryGetValue(container, out int currentLimit)
                 ? Math.Min(currentLimit, container.Children.Count)
@@ -376,7 +352,7 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
 
             if (_activeAnimations.Count == 0)
             {
-                AutoResizeColumn(Columns[0]);
+                AutoResizeNameColumn();
                 _expandCollapseAnimationTimer.Stop();
             }
         }
@@ -457,27 +433,23 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
         }
 
         /// <summary>
-        /// Resizes the given column to ensure that all content is shown
+        /// Resizes the column with the names to ensure that all content is shown
         /// </summary>
-        private void AutoResizeColumn(ColumnHeader column)
+        private void AutoResizeNameColumn()
         {
             if (InvokeRequired)
             {
-                Invoke((MethodInvoker)(() => AutoResizeColumn(column)));
+                Invoke(AutoResizeNameColumn);
                 return;
             }
 
-            int longestIndentationAndTextWidth = int.MinValue;
-            int horizontalScrollOffset = LowLevelScrollPosition.X;
-            const int padding = 10;
+            // The rows are about to change again, and the width follows then.
+            if (RowUpdatesAreSuspended)
+                return;
 
-            for (int i = 0; i < Items.Count; i++)
-            {
-                int rowIndentation = Items[i].Position.X;
-                int rowTextWidth = TextRenderer.MeasureText(Items[i].Text, Font).Width;
-
-                longestIndentationAndTextWidth = Math.Max(rowIndentation + rowTextWidth, longestIndentationAndTextWidth);
-            }
+            const int padding = 14;
+            ResizeColumnToRows(padding);
+        }
 
             column.Width = longestIndentationAndTextWidth + SmallImageSize.Width + horizontalScrollOffset + padding;
         }
@@ -488,7 +460,7 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
             RegisterModelUpdateHandlers(newModel);
             NodeSearcher = new NodeSearcher(newModel);
             ExecutePostSetupActions();
-            AutoResizeColumn(Columns[0]);
+            AutoResizeNameColumn();
         }
 
         /// <summary>
@@ -498,7 +470,7 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
         private void RefreshTreeRoots()
         {
             SetObjects(GetTreeRoots(ConnectionTreeModel));
-            AutoResizeColumn(Columns[0]);
+            AutoResizeNameColumn();
         }
 
         internal void RefreshVisibleRoots()
@@ -532,7 +504,6 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
         private void HandleCollectionPropertyChanged(object sender, PropertyChangedEventArgs propertyChangedEventArgs)
         {
             // for some reason property changed events are getting triggered twice for each changed property. should be just once. cant find source of duplication
-            // Removed "TO DO" from above comment. Per #142 it apperas that this no longer occurs with ObjectListView 2.9.1
             string property = propertyChangedEventArgs.PropertyName;
 
             if (property == nameof(ContainerInfo.IsRootGroup))
@@ -552,7 +523,7 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
                 return;
 
             RefreshObject(senderAsConnectionInfo);
-            AutoResizeColumn(Columns[0]);
+            AutoResizeNameColumn();
         }
 
         private void ExecutePostSetupActions()
@@ -700,10 +671,8 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
             BeginRename();
         }
 
-        // The native ListViewItem.BeginEdit() places its edit box at the native text position,
-        // while ObjectListView draws the text after the indent, expander and icon, so the box
-        // was shifted and the old name showed behind it (#3247). ObjectListView's own cell
-        // editor is placed by the tree renderer, over the text as drawn.
+        // The editor of the tree lies over the text as drawn. The label edit box of Windows is
+        // placed without the expander and showed the old name behind it (#3247).
         private void BeginRename()
         {
             if (SelectedItem == null) return;
@@ -757,7 +726,7 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
         public override void ExpandAll()
         {
             base.ExpandAll();
-            AutoResizeColumn(Columns[0]);
+            AutoResizeNameColumn();
         }
 
         /// <summary>
@@ -767,12 +736,19 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
         public void ApplyFilter(string filterText)
         {
             _connectionTreeSearchTextFilter.FilterText = filterText;
-            // TreeListView ignores Expand() on rows it is not showing, so expand
-            // the paths to matches before the filter hides their folders
-            ModelFilter = null;
-            ExpandAncestorsOfFilterMatches();
-            UseFiltering = true;
-            ModelFilter = _connectionTreeSearchTextFilter;
+            SuspendRowUpdates();
+            try
+            {
+                ExpandAncestorsOfFilterMatches();
+                UseFiltering = true;
+                ModelFilter = _connectionTreeSearchTextFilter;
+            }
+            finally
+            {
+                ResumeRowUpdates();
+            }
+
+            AutoResizeNameColumn();
         }
 
         /// <summary>
@@ -780,14 +756,23 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
         /// </summary>
         public void RemoveFilter()
         {
-            UseFiltering = false;
-            ResetColumnFiltering();
-            CollapseContainersExpandedByFilter();
+            SuspendRowUpdates();
+            try
+            {
+                UseFiltering = false;
+                ModelFilter = null;
+                CollapseContainersExpandedByFilter();
+            }
+            finally
+            {
+                ResumeRowUpdates();
+            }
+
+            AutoResizeNameColumn();
         }
 
         /// <summary>
-        /// TreeListView only evaluates the filter against children of expanded
-        /// branches, so matches inside collapsed folders would stay hidden.
+        /// The filter does not expand folders, so matches inside collapsed folders would stay hidden.
         /// Expand every folder on the path to a match so the user can see it
         /// and where it lives.
         /// </summary>
@@ -823,8 +808,6 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
             {
                 _filterIsChangingExpansion = false;
             }
-
-            AutoResizeColumn(Columns[0]);
         }
 
         /// <summary>
@@ -855,7 +838,6 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
             }
 
             _containersExpandedByFilter.Clear();
-            AutoResizeColumn(Columns[0]);
         }
 
         private static int GetDepth(ConnectionInfo node)
@@ -868,27 +850,25 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
 
         private void HandleCollectionChanged(object sender, NotifyCollectionChangedEventArgs args)
         {
-            // disable filtering if necessary. prevents RefreshObjects from
-            // throwing an exception
-            bool filteringEnabled = IsFiltering;
-            IModelFilter filter = ModelFilter;
-            if (filteringEnabled)
+            if (InvokeRequired)
             {
-                ResetColumnFiltering();
+                Invoke(() => HandleCollectionChanged(sender, args));
+                return;
             }
 
-            if (CollectionChangeAffectsRootGroups(args))
+            SuspendRowUpdates();
+            try
             {
-                RefreshTreeRoots();
+                if (CollectionChangeAffectsRootGroups(args))
+                    RefreshTreeRoots();
+                RefreshObject(sender);
+            }
+            finally
+            {
+                ResumeRowUpdates();
             }
 
-            RefreshObject(sender);
-            AutoResizeColumn(Columns[0]);
-
-            // turn filtering back on
-            if (!filteringEnabled) return;
-            ModelFilter = filter;
-            UpdateFiltering();
+            AutoResizeNameColumn();
         }
 
         private static bool CollectionChangeAffectsRootGroups(NotifyCollectionChangedEventArgs args)
@@ -913,7 +893,7 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
         protected override void UpdateFiltering()
         {
             base.UpdateFiltering();
-            AutoResizeColumn(Columns[0]);
+            AutoResizeNameColumn();
         }
 
         private void TvConnections_AfterSelect(object sender, EventArgs e)
@@ -932,8 +912,7 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
         private void OnMouse_DoubleClick(object sender, MouseEventArgs mouseEventArgs)
         {
             if (mouseEventArgs.Clicks < 2) return;
-            OLVListItem listItem = GetItemAt(mouseEventArgs.X, mouseEventArgs.Y, out _);
-            if (listItem?.RowObject is not ConnectionInfo clickedNode) return;
+            if (GetModelObjectAt(mouseEventArgs.X, mouseEventArgs.Y) is not ConnectionInfo clickedNode) return;
             _slowClickRenameHandler?.Cancel();
             DoubleClickHandler.Execute(clickedNode);
         }
@@ -941,13 +920,12 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
         private void OnMouse_SingleClick(object sender, MouseEventArgs mouseEventArgs)
         {
             if (mouseEventArgs.Clicks > 1) return;
-            OLVListItem listItem = GetItemAt(mouseEventArgs.X, mouseEventArgs.Y, out _);
-            if (listItem?.RowObject is not ConnectionInfo clickedNode) return;
+            if (GetModelObjectAt(mouseEventArgs.X, mouseEventArgs.Y) is not ConnectionInfo clickedNode) return;
             _slowClickRenameHandler?.Execute(clickedNode);
             SingleClickHandler.Execute(clickedNode);
         }
 
-        private void TvConnections_CellToolTipShowing(object sender, ToolTipShowingEventArgs e)
+        private void TvConnections_CellToolTipShowing(object sender, CellToolTipEventArgs e)
         {
             try
             {
@@ -983,23 +961,7 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
 
             _nodeInEditMode = true;
             _contextMenu?.DisableShortcutKeys();
-            e.Control.Bounds = CalculateRenameEditorBounds(e.Control.Bounds, e.ListViewItem.IndentCount);
         }
-
-        /// <summary>
-        /// ObjectListView indents the editor by the small image width per tree level, but the tree
-        /// renderer indents the text by TreeRenderer.PIXELS_PER_LEVEL; with display scaling the
-        /// images are wider and the editor moves right of the text, more on each level. The editor
-        /// is also only as wide as the current name. Move it over the text and let it fill the row.
-        /// </summary>
-        internal System.Drawing.Rectangle CalculateRenameEditorBounds(System.Drawing.Rectangle editorBounds, int indentCount)
-        {
-            editorBounds.X += indentCount * (TreeRenderer.PIXELS_PER_LEVEL - SmallImageSize.Width);
-            editorBounds.Width = Math.Max(MinimumRenameEditorWidth, ClientSize.Width - editorBounds.X);
-            return editorBounds;
-        }
-
-        private const int MinimumRenameEditorWidth = 50;
 
         private void ConnectionTree_FormatCell(object sender, FormatCellEventArgs e)
         {
@@ -1028,7 +990,7 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
                 return;
 
             // e.Cancel is set when the user pressed Escape. Otherwise the name is applied here,
-            // through RenameNode, instead of ObjectListView writing it into the model directly.
+            // through RenameNode, instead of the tree writing it into the model directly.
             string newName = e.Cancel ? null : e.NewValue as string;
             e.Cancel = true;
 

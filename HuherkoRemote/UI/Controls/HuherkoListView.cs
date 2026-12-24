@@ -1,88 +1,53 @@
 ﻿using System.ComponentModel;
 using System.Drawing;
 using System.Runtime.Versioning;
-using BrightIdeasSoftware;
 using HuherkoRemote.Themes;
+using HuherkoRemote.UI.Controls.ModelList;
 
 namespace HuherkoRemote.UI.Controls
 {
+    /// <summary>
+    /// A list with the colors of the theme.
+    /// </summary>
     [SupportedOSPlatform("windows")]
-    //Simple coloring of ObjectListView
-    //This is subclassed to avoid repeating the code in multiple places
-    internal class HuherkoListView : ObjectListView
+    internal class HuherkoListView : ModelListView
     {
-        private CellBorderDecoration deco;
-
-        //Control if the gridlines are styled, must be set before the OnCreateControl is fired
+        /// <summary>Whether the lines between the cells have the color of the theme. Must be set before the control is created.</summary>
+        [DefaultValue(true)]
         public bool DecorateLines { get; set; } = true;
 
         public HuherkoListView()
         {
-            InitializeComponent();
-            ThemeManager.getInstance().SubscribeUntilDisposed(this, OnCreateControl);
+            Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            ThemeManager.getInstance().SubscribeUntilDisposed(this, ApplyTheme);
         }
 
         protected override void OnCreateControl()
         {
             base.OnCreateControl();
-            ThemeManager _themeManager = ThemeManager.getInstance();
-            if (!_themeManager.ActiveAndExtended) return;
-            //List back color
-            BackColor = _themeManager.ActiveTheme.ExtendedPalette.getColor("List_Background");
-            ForeColor = _themeManager.ActiveTheme.ExtendedPalette.getColor("List_Item_Foreground");
-            //Selected item
-            SelectedBackColor = _themeManager.ActiveTheme.ExtendedPalette.getColor("List_Item_Selected_Background");
-            SelectedForeColor = _themeManager.ActiveTheme.ExtendedPalette.getColor("List_Item_Selected_Foreground");
+            ApplyTheme();
+        }
 
-            //Header style
-            HeaderUsesThemes = false;
-            HeaderFormatStyle headerStylo = new()
-            {
-                Normal =
-                {
-                    BackColor = _themeManager.ActiveTheme.ExtendedPalette.getColor("List_Header_Background"),
-                    ForeColor = _themeManager.ActiveTheme.ExtendedPalette.getColor("List_Header_Foreground")
-                }
-            };
-            HeaderFormatStyle = headerStylo;
-            //Border style
+        private void ApplyTheme()
+        {
+            ThemeManager themeManager = ThemeManager.getInstance();
+            if (!themeManager.ActiveAndExtended) return;
+
+            ExtendedColorPalette palette = themeManager.ActiveTheme.ExtendedPalette;
+            BackColor = palette.getColor("List_Background");
+            ForeColor = palette.getColor("List_Item_Foreground");
+            SelectedBackColor = palette.getColor("List_Item_Selected_Background");
+            SelectedForeColor = palette.getColor("List_Item_Selected_Foreground");
+            HeaderBackColor = palette.getColor("List_Header_Background");
+            HeaderForeColor = palette.getColor("List_Header_Foreground");
+
             if (DecorateLines)
             {
-                UseCellFormatEvents = true;
                 GridLines = false;
-                deco = new CellBorderDecoration
-                {
-                    BorderPen = new Pen(_themeManager.ActiveTheme.ExtendedPalette.getColor("List_Item_Border")),
-                    FillBrush = null,
-                    BoundsPadding = Size.Empty,
-                    CornerRounding = 0
-                };
-                FormatCell += NGListView_FormatCell;
+                CellBorderColor = palette.getColor("List_Item_Border");
             }
 
-            if (Items != null && Items.Count != 0)
-                BuildList();
-            Invalidate();
-        }
-
-        private void NGListView_FormatCell(object sender, FormatCellEventArgs e)
-        {
-            if (e.Column.IsVisible)
-            {
-                e.SubItem.Decoration = deco;
-            }
-        }
-
-        private void InitializeComponent()
-        {
-            ((ISupportInitialize)(this)).BeginInit();
-            SuspendLayout();
-            // 
-            // NGListView
-            // 
-            Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            ((ISupportInitialize)(this)).EndInit();
-            ResumeLayout(false);
+            Invalidate(true);
         }
     }
 }

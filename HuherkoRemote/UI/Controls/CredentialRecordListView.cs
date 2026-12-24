@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using BrightIdeasSoftware;
+using HuherkoRemote.UI.Controls.ModelList;
 using HuherkoRemote.Credential;
 using HuherkoRemote.Credential.Repositories;
 using HuherkoRemote.Tools.CustomCollections;

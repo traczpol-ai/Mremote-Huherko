@@ -37,14 +37,13 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             btnThemeNew = new HuherkoButton();
             cboTheme = new ComboBox();
             listPalette = new HuherkoListView();
-            keyCol = new BrightIdeasSoftware.OLVColumn();
-            ColorCol = new BrightIdeasSoftware.OLVColumn();
-            ColorNameCol = new BrightIdeasSoftware.OLVColumn();
+            keyCol = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
+            ColorCol = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
+            ColorNameCol = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
             labelRestart = new HuherkoLabel();
             tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
             tlpMain = new System.Windows.Forms.TableLayoutPanel();
-            ((System.ComponentModel.ISupportInitialize)listPalette).BeginInit();
             tableLayoutPanel1.SuspendLayout();
             tableLayoutPanel2.SuspendLayout();
             tlpMain.SuspendLayout();
@@ -91,7 +90,6 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             listPalette.AllColumns.Add(keyCol);
             listPalette.AllColumns.Add(ColorCol);
             listPalette.AllColumns.Add(ColorNameCol);
-            listPalette.CellEditUseWholeCell = false;
             listPalette.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { keyCol, ColorCol, ColorNameCol });
             listPalette.DecorateLines = true;
             listPalette.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -101,7 +99,6 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             listPalette.ShowGroups = false;
             listPalette.Size = new System.Drawing.Size(604, 416);
             listPalette.TabIndex = 3;
-            listPalette.UseCellFormatEvents = true;
             listPalette.UseCompatibleStateImageBehavior = false;
             listPalette.View = System.Windows.Forms.View.Details;
             // 
@@ -192,7 +189,6 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             Controls.Add(tlpMain);
             Name = "ThemePage";
             Size = new System.Drawing.Size(610, 490);
-            ((System.ComponentModel.ISupportInitialize)listPalette).EndInit();
             tableLayoutPanel1.ResumeLayout(false);
             tableLayoutPanel2.ResumeLayout(false);
             tableLayoutPanel2.PerformLayout();
@@ -205,9 +201,9 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
         internal ComboBox cboTheme;
         private Controls.HuherkoListView listPalette;
         private Controls.HuherkoLabel labelRestart;
-        private BrightIdeasSoftware.OLVColumn keyCol;
-        private BrightIdeasSoftware.OLVColumn ColorCol;
-        private BrightIdeasSoftware.OLVColumn ColorNameCol;
+        private HuherkoRemote.UI.Controls.ModelList.ModelListColumn keyCol;
+        private HuherkoRemote.UI.Controls.ModelList.ModelListColumn ColorCol;
+        private HuherkoRemote.UI.Controls.ModelList.ModelListColumn ColorNameCol;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel2;
         private System.Windows.Forms.TableLayoutPanel tlpMain;

@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
-using BrightIdeasSoftware;
+using HuherkoRemote.UI.Controls.ModelList;
 using HuherkoRemote.Credential;
 using HuherkoRemote.Credential.Repositories;
 using HuherkoRemote.Tools.CustomCollections;
@@ -68,10 +68,7 @@ namespace HuherkoRemote.UI.Controls
         private void ObjectListView1OnMouseDoubleClick(object sender, MouseEventArgs mouseEventArgs)
         {
             if (mouseEventArgs.Clicks < 2) return;
-            OLVColumn column;
-            OLVListItem listItem = objectListView1.GetItemAt(mouseEventArgs.X, mouseEventArgs.Y, out column);
-            ICredentialRepository clickedNode = listItem.RowObject as ICredentialRepository;
-            if (clickedNode == null) return;
+            if (objectListView1.GetModelObjectAt(mouseEventArgs.X, mouseEventArgs.Y) is not ICredentialRepository clickedNode) return;
             DoubleClickHandler?.Invoke(clickedNode);
         }
 

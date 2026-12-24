@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Runtime.Versioning;
-using BrightIdeasSoftware;
+using HuherkoRemote.UI.Controls.ModelList;
 using HuherkoRemote.Connection;
 
 namespace HuherkoRemote.UI.Controls.ConnectionTree
