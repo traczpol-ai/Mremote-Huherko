@@ -177,9 +177,18 @@ function Set-MainWindow {
     [Native]::SetForegroundWindow($main.Handle) | Out-Null
     Start-Sleep -Seconds 2
 }
-function Stop-App {
+function Stop-App([string] $QuestionName = 'at-end') {
     if (!$app -or $app.HasExited) { return }
     [Native]::PostMessage($main.Handle, 0x10, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null
+    if (!$app.WaitForExit(5000)) {
+        $question = [Native]::Windows() | Where-Object { $_.Pid -eq $app.Id -and $_.Class -eq '#32770' } | Select-Object -First 1
+        if ($question) {
+            Write-Host "Question at the end: $question"
+            Save-Window "question-$QuestionName" $question
+            $no = [Native]::Children($question.Handle) | Where-Object Title -eq 'No' | Select-Object -First 1
+            if ($no) { [Native]::Click($no.X + $no.W / 2, $no.Y + $no.H / 2) }
+        }
+    }
     if (!$app.WaitForExit(20000)) { Show-Windows $app.Id; Save-Screen 'zz-not-closed'; $problems.Add('The application did not close'); $app.Kill() }
     Start-Sleep -Seconds 1
 }
@@ -250,7 +259,17 @@ Step 'installer' {
     Click-Page 'Next'
     Save-Page 'installer-4-ready' 'Install'
     Click-Page 'Install'
-    Save-Page 'installer-5-progress' 'Cancel'
+    # The progress page has another window class and can be gone within seconds.
+    $end = (Get-Date).AddSeconds(60); $frame = 0
+    while ((Get-Date) -lt $end) {
+        $page = [Native]::Windows() | Where-Object { $_.Title -like '*Huherko Remote*' -and $_.Class -like 'Msi*' -and $_.W -gt 400 } | Select-Object -First 1
+        if ($page) {
+            $texts = [Native]::Children($page.Handle).Title
+            if ($texts -contains 'Finish') { break }
+            if ($texts -notcontains 'Install' -and $frame -lt 10) { Save-Area "installer-5-progress-$frame" $page.X $page.Y $page.W $page.H; $frame++ }
+        }
+        Start-Sleep -Milliseconds 250
+    }
     Save-Page 'installer-6-finished' 'Finish' 300
     Click-Page 'Finish'
     $setup.WaitForExit(30000) | Out-Null
@@ -380,6 +399,7 @@ foreach ($tool in 'External Tool', 'Port Scan', 'SSH File Transfer') {
         Start-Sleep -Seconds 2; Move-MouseAway; Save-Window "tool-$($tool.ToLower() -replace ' ', '-')" $main
     }
 }
+Step 'file menu' { Click-Element $app.Id 'File' 'MenuItem'; Move-MouseAway; Save-Window 'light-file-menu' $main; Click-Element $app.Id 'File' 'MenuItem' }
 Step 'options' { Open-Options 'File' 'Options'; Move-MouseAway; Save-Window 'options-light-00' $main }
 $n = 1
 foreach ($page in 'Startup/Exit', 'Appearance', 'Connections', 'Tabs & Panels', 'Notifications', 'Credentials', 'SQL Server', 'Updates', 'Theme', 'Security', 'Plugins', 'Advanced', 'Backup') {
@@ -400,7 +420,8 @@ Step 'dark theme' {
     Save-Window 'main-connections-dark' $main
 }
 Step 'dark about' { Save-About 'dark' 'Help' 'About' }
-Step 'dark options' { Open-Options 'File' 'Options'; Move-MouseAway; Save-Window 'options-dark-00' $main; Save-OptionPage 'options-dark-theme' 'Theme' }
+Step 'dark options' { Open-Options 'File' 'Options'; Move-MouseAway; Save-Window 'options-dark-00' $main }
+foreach ($page in 'Appearance', 'Connections', 'Notifications', 'Updates', 'Theme', 'Security', 'Advanced', 'Backup') { Step "dark options $page" { Save-OptionPage "options-dark-$page" $page } }
 Stop-App
 
 # ---- Polish
@@ -416,6 +437,7 @@ Step 'Polish' {
 }
 Step 'Polish about' { Save-About 'polish' 'Pomoc' 'O programie' }
 Step 'Polish options' { Open-Options 'Plik' 'Opcje'; Move-MouseAway; Save-Window 'options-polish-00' $main }
+foreach ($page in 'Kopia zapasowa', 'Aktualizacje', 'Plugins') { Step "Polish options $page" { Save-OptionPage "options-polish-$($page -replace ' ', '-')" $page } }
 Stop-App
 
 Get-ChildItem $dataDir, (Join-Path $env:LOCALAPPDATA 'mRemoteNG Connection Manager') -Filter *.log -File -ErrorAction Ignore | ForEach-Object {
