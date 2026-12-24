@@ -9,7 +9,7 @@ on:
     branches:
       - master
       - v1.78.2-dev
-      - test/license-with-wix-odbc
+      - test/license-with-wix
 
 permissions:
   contents: read
