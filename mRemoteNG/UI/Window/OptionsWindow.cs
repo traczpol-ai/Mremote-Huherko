@@ -43,7 +43,7 @@ namespace mRemoteNG.UI.Window
                 return;
 
             // First-time initialization
-            ThemeManager.getInstance().ThemeChanged += ApplyTheme;
+            ThemeManager.getInstance().SubscribeUntilDisposed(this, ApplyTheme);
 
             ApplyTheme();
             ApplyLanguage();

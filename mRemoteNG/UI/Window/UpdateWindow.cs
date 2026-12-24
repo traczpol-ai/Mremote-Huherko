@@ -53,7 +53,7 @@ namespace mRemoteNG.UI.Window
         private async void Update_Load(object sender, EventArgs e)
         {
             ApplyTheme();
-            ThemeManager.getInstance().ThemeChanged += ApplyTheme;
+            ThemeManager.getInstance().SubscribeUntilDisposed(this, ApplyTheme);
             ApplyLanguage();
         }
 

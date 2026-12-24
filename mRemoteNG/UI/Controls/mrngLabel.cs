@@ -17,7 +17,7 @@ namespace mRemoteNG.UI.Controls
 
         public MrngLabel()
         {
-            ThemeManager.getInstance().ThemeChanged += OnCreateControl;
+            ThemeManager.getInstance().SubscribeUntilDisposed(this, OnCreateControl);
         }
 
         protected override void OnCreateControl()
