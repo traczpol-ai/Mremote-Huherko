@@ -161,7 +161,7 @@ function Start-App([string] $SplashName) {
     while ((Get-Date) -lt $end -and !$main) {
         $windows = @([Native]::Windows() | Where-Object Pid -eq $app.Id)
         $splash = $windows | Where-Object { $_.Class -like 'HwndWrapper*' -and $_.W -gt 400 -and $_.H -lt 200 } | Select-Object -First 1
-        if ($splash -and $SplashName -and $frame -lt 12) { Save-Window "$SplashName-frame$('{0:d2}' -f $frame)" $splash; $frame++ }
+        if ($splash -and $SplashName -and $frame -lt 80) { Save-Window "$SplashName-frame$('{0:d2}' -f $frame)" $splash; $frame++ }
         if (!$splash) { $main = $windows | Where-Object { $_.Title -like '*Huherko Remote*' -and $_.Class -like 'WindowsForms*' -and $_.W -gt 300 } | Select-Object -First 1 }
         Start-Sleep -Milliseconds 60
         if ($app.HasExited) { throw "The application ended with code $($app.ExitCode)" }
