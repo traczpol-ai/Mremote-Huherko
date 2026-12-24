@@ -53,15 +53,11 @@ namespace mRemoteNG.UI.Window
             this.ConnectionTree.Name = "ConnectionTree";
             this.ConnectionTree.NodeDeletionConfirmer = alwaysConfirmYes2;
             this.ConnectionTree.PostSetupActions = new IConnectionTreeDelegate[0];
-            this.ConnectionTree.SelectedBackColor = System.Drawing.SystemColors.Highlight;
-            this.ConnectionTree.SelectedForeColor = System.Drawing.SystemColors.HighlightText;
             this.ConnectionTree.ShowGroups = false;
             treeNodeCompositeClickHandler4.ClickHandlers = new ITreeNodeClickHandler<mRemoteNG.Connection.ConnectionInfo>[0];
             this.ConnectionTree.SingleClickHandler = treeNodeCompositeClickHandler4;
             this.ConnectionTree.Size = new System.Drawing.Size(204, 366);
             this.ConnectionTree.TabIndex = 20;
-            this.ConnectionTree.UnfocusedSelectedBackColor = System.Drawing.SystemColors.Highlight;
-            this.ConnectionTree.UnfocusedSelectedForeColor = System.Drawing.SystemColors.HighlightText;
             this.ConnectionTree.UseCompatibleStateImageBehavior = false;
             this.ConnectionTree.UseOverlays = false;
             this.ConnectionTree.View = System.Windows.Forms.View.Details;

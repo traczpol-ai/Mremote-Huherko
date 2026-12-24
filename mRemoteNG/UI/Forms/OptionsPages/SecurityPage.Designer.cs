@@ -44,11 +44,11 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             btnTestSettings = new MrngButton();
             lblRegistrySettingsUsedInfo = new System.Windows.Forms.Label();
             pnlOptions = new System.Windows.Forms.Panel();
-            groupPasswordGenerator = new System.Windows.Forms.GroupBox();
+            groupPasswordGenerator = new MrngGroupBox();
             pnlPasswordTxtAndBtn = new System.Windows.Forms.TableLayoutPanel();
-            txtPasswdGenerator = new System.Windows.Forms.TextBox();
-            btnPasswdGenerator = new System.Windows.Forms.Button();
-            lblPasswdGenDescription = new System.Windows.Forms.Label();
+            txtPasswdGenerator = new MrngTextBox();
+            btnPasswdGenerator = new MrngButton();
+            lblPasswdGenDescription = new MrngLabel();
             groupAdvancedSecurityOptions.SuspendLayout();
             tableLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numberBoxKdfIterations).BeginInit();
@@ -271,6 +271,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // txtPasswdGenerator
             // 
             txtPasswdGenerator.Anchor = System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            txtPasswdGenerator.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             txtPasswdGenerator.Location = new System.Drawing.Point(3, 4);
             txtPasswdGenerator.Name = "txtPasswdGenerator";
             txtPasswdGenerator.PasswordChar = '*';
@@ -280,6 +281,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // btnPasswdGenerator
             // 
+            btnPasswdGenerator._mice = MrngButton.MouseState.OUT;
             btnPasswdGenerator.Anchor = System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             btnPasswdGenerator.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             btnPasswdGenerator.Enabled = false;
@@ -340,10 +342,10 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         private MrngButton btnTestSettings;
         internal System.Windows.Forms.Label lblRegistrySettingsUsedInfo;
         private System.Windows.Forms.Panel pnlOptions;
-        private System.Windows.Forms.GroupBox groupPasswordGenerator;
+        private MrngGroupBox groupPasswordGenerator;
         private System.Windows.Forms.TableLayoutPanel pnlPasswordTxtAndBtn;
-        private System.Windows.Forms.TextBox txtPasswdGenerator;
-        private System.Windows.Forms.Button btnPasswdGenerator;
-        private System.Windows.Forms.Label lblPasswdGenDescription;
+        private MrngTextBox txtPasswdGenerator;
+        private MrngButton btnPasswdGenerator;
+        private MrngLabel lblPasswdGenDescription;
     }
 }
