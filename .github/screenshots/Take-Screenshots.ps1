@@ -405,11 +405,11 @@ foreach ($theme in 'light', 'dark') {
         Step 'expander' {
             $r = Get-Row 'Lab'; [Native]::Click($r.X + 25, $r.Y + 8); Start-Sleep 1; Move-MouseAway; Shoot 'tree-collapsed-by-mouse'
         }
+        Step 'context menu' { $r = Get-Row 'Domain controller'; [Mouse]::Right($r.X + 60, $r.Y + 8); Save-Screen 'tree-menu'; Shoot 'tree-menu-window'; Send-Keys '{ESC}' }
         Step 'typing' {
             Click-Element $app.Id 'Production' $rowTypes 40
             Send-Keys 'win'; Move-MouseAway; Shoot 'tree-typing'
         }
-        Step 'context menu' { $r = Get-Row 'Database'; [Mouse]::Right($r.X + 60, $r.Y + 8); Save-Screen 'tree-menu'; Send-Keys '{ESC}' }
     }
     Step "$theme tools" {
         Click-Element $app.Id 'Tools' 'MenuItem'
@@ -420,9 +420,9 @@ foreach ($theme in 'light', 'dark') {
     }
     if ($theme -eq 'light') {
         Step 'tools header' {
-            $h = (Find-Element $app.Id 'Filename' @('HeaderItem', 'Header', 'Text') 10).Current.BoundingRectangle
+            $w = [Native]::Windows() | Where-Object Handle -eq $main.Handle; $h = @{ X = $w.X + 582; Y = $w.Y + 110 }
             [Native]::Click($h.X + 10, $h.Y + 8); Start-Sleep 1; Move-MouseAway; Shoot 'external-tools-sorted'
-            [Mouse]::Right($h.X + 10, $h.Y + 8); Save-Screen 'external-tools-header-menu'; Send-Keys '{ESC}'
+            [Mouse]::Right($h.X + 10, $h.Y + 8); Save-Screen 'external-tools-header-menu'; Send-Keys '{ESC}'; [Native]::Click($h.X + 10, $h.Y + 8); Start-Sleep 1; Move-MouseAway; Shoot 'external-tools-sorted-down'; [Mouse]::Right($h.X + 10, $h.Y + 8); Send-Keys '{DOWN}{DOWN}{DOWN}{DOWN}{DOWN}{ENTER}'; Shoot 'external-tools-header-command'
         }
         Step 'tools edit' { Click-Element $app.Id 'Ping' $rowTypes 20; Send-Keys '{F2}'; Move-MouseAway; Shoot 'external-tools-edit'; Send-Keys '{TAB}'; Shoot 'external-tools-edit-tab'; Send-Keys '{ESC}' }
     }
