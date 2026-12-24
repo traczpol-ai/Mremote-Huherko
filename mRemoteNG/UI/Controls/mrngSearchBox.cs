@@ -7,7 +7,7 @@ namespace mRemoteNG.UI.Controls
     public class MrngSearchBox : MrngTextBox
     {
         private bool _showDefaultText = true;
-        private bool _settingDefaultText = true;
+        private bool _settingDefaultText;
         private readonly PictureBox _pbClear = new();
         private readonly ToolTip _btClearToolTip = new();
 
@@ -36,13 +36,26 @@ namespace mRemoteNG.UI.Controls
             Controls.Add(_pbClear);
         }
 
-        private void FocusLost(object sender, EventArgs e)
+        private void FocusLost(object sender, EventArgs e) => ShowPrompt();
+
+        /// <summary>
+        /// Shows the prompt in the current language, unless the box holds a search text.
+        /// </summary>
+        internal void ShowPrompt()
         {
             if (!_showDefaultText)
                 return;
 
             _settingDefaultText = true;
-            Text = Language.SearchPrompt;
+            try
+            {
+                Text = Language.SearchPrompt;
+            }
+            finally
+            {
+                _settingDefaultText = false;
+            }
+
             _pbClear.Visible = false;
         }
 
@@ -62,7 +75,6 @@ namespace mRemoteNG.UI.Controls
             }
 
             _pbClear.Visible = !_showDefaultText && TextLength > 0;
-            _settingDefaultText = false;
         }
     }
 }

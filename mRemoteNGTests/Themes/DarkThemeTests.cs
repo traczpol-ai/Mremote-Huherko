@@ -40,7 +40,7 @@ public class DarkThemeTests
 
         Assert.Multiple(() =>
         {
-            // 3:1 is the least that WCAG asks of the parts of a user interface, and of large text.
+            // White on the blue of the Visual Studio themes is 2.9:1; black on the dark blue of Windows was less.
             Assert.That(Contrast(tree.SelectedForeColor, tree.SelectedBackColor), Is.GreaterThan(2.8));
             Assert.That(Contrast(tree.UnfocusedSelectedForeColor, tree.UnfocusedSelectedBackColor), Is.GreaterThan(4.5));
         });

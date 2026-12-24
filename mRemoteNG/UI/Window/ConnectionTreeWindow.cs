@@ -101,7 +101,7 @@ namespace mRemoteNG.UI.Window
             mMenSort.ToolTipText = Language.Sort;
             mMenFavorites.ToolTipText = Language.Favorites;
 
-            txtSearch.Text = Language.SearchPrompt;
+            txtSearch.ShowPrompt();
         }
 
         internal void RefreshUiLanguage()
