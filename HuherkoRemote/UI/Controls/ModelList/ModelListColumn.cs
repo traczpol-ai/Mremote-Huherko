@@ -33,6 +33,10 @@ namespace HuherkoRemote.UI.Controls.ModelList
         [DefaultValue(true)]
         public bool IsVisible { get; set; } = true;
 
+        /// <summary>Whether the column takes the width that the other columns leave.</summary>
+        [DefaultValue(false)]
+        public bool FillsFreeSpace { get; set; }
+
         [DefaultValue(true)]
         public bool Hideable { get; set; } = true;
 

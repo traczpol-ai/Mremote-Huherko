@@ -222,6 +222,16 @@ public class ModelListViewTests
     }
 
     [Test]
+    public void AColumnCanFillTheFreeSpace()
+    {
+        _active.FillsFreeSpace = true;
+
+        _form.Width += 50;
+
+        Assert.That(_active.Width, Is.EqualTo(_list.ClientSize.Width - 200));
+    }
+
+    [Test]
     public void ARowCanBeHigherThanItsText()
     {
         _list.SetObjects(new[] { new Tool("a", "") });

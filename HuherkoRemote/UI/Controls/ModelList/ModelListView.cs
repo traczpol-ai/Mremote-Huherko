@@ -338,6 +338,21 @@ namespace HuherkoRemote.UI.Controls.ModelList
                 AutoResizeColumn(i, ColumnHeaderAutoResizeStyle.HeaderSize);
         }
 
+        private void FillFreeSpace()
+        {
+            if (Columns.Cast<ModelListColumn>().FirstOrDefault(column => column.FillsFreeSpace) is not { } filling)
+                return;
+            int width = ClientSize.Width - Columns.Cast<ColumnHeader>().Where(column => column != filling).Sum(column => column.Width);
+            if (width > 0 && filling.Width != width)
+                filling.Width = width;
+        }
+
+        protected override void OnClientSizeChanged(EventArgs e)
+        {
+            base.OnClientSizeChanged(e);
+            FillFreeSpace();
+        }
+
         private void ShowColumns()
         {
             BeginUpdate();
@@ -356,6 +371,7 @@ namespace HuherkoRemote.UI.Controls.ModelList
         protected override void OnHandleCreated(EventArgs e)
         {
             base.OnHandleCreated(e);
+            FillFreeSpace();
             ShowSortArrow();
         }
 

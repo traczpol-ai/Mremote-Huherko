@@ -151,7 +151,6 @@ namespace HuherkoRemote.UI.Forms
             this.PageName.AspectName = "PageName";
             this.PageName.FillsFreeSpace = true;
             this.PageName.Groupable = false;
-            this.PageName.ImageAspectName = "IconImage";
             this.PageName.IsEditable = false;
             // 
             // FrmOptions
