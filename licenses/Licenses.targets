@@ -11,6 +11,8 @@
     <None Include="$(MSBuildThisFileDirectory)components\*.txt" LinkBase="Licenses\components" CopyToOutputDirectory="PreserveNewest" />
     <!-- Of packages that come without the text of their license -->
     <None Include="$(MSBuildThisFileDirectory)package-texts\**\*.*" LinkBase="Licenses\Packages" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Of WPF and Windows Forms 11.0.1, because the runtime package comes without them -->
+    <None Include="$(MSBuildThisFileDirectory)runtime-texts\**\*.*" LinkBase="Licenses\Packages" CopyToOutputDirectory="PreserveNewest" Condition="'$(SelfContained)' == 'true'" />
   </ItemGroup>
 
   <!-- The license and notice files of every package with files in the output, and of the .NET runtime if it is included -->
