@@ -2411,6 +2411,267 @@ Kanał nocny obejmuje wersje alfa, beta i RC (gotowe do wydania).</value>
   <data name="VaultOpenbaoSecretEngineSSHOTP" xml:space="preserve">
     <value></value>
   </data>
+  <data name="ThemeColor_Button_Background" xml:space="preserve">
+    <value>Przycisk: tło</value>
+  </data>
+  <data name="ThemeColor_Button_Border" xml:space="preserve">
+    <value>Przycisk: obramowanie</value>
+  </data>
+  <data name="ThemeColor_Button_Foreground" xml:space="preserve">
+    <value>Przycisk: tekst</value>
+  </data>
+  <data name="ThemeColor_Button_Hover_Background" xml:space="preserve">
+    <value>Przycisk (wskazanie): tło</value>
+  </data>
+  <data name="ThemeColor_Button_Hover_Border" xml:space="preserve">
+    <value>Przycisk (wskazanie): obramowanie</value>
+  </data>
+  <data name="ThemeColor_Button_Hover_Foreground" xml:space="preserve">
+    <value>Przycisk (wskazanie): tekst</value>
+  </data>
+  <data name="ThemeColor_Button_Pressed_Background" xml:space="preserve">
+    <value>Przycisk (wciśnięcie): tło</value>
+  </data>
+  <data name="ThemeColor_Button_Pressed_Border" xml:space="preserve">
+    <value>Przycisk (wciśnięcie): obramowanie</value>
+  </data>
+  <data name="ThemeColor_Button_Pressed_Foreground" xml:space="preserve">
+    <value>Przycisk (wciśnięcie): tekst</value>
+  </data>
+  <data name="ThemeColor_Button_Disabled_Background" xml:space="preserve">
+    <value>Przycisk (niedostępność): tło</value>
+  </data>
+  <data name="ThemeColor_Button_Disabled_Border" xml:space="preserve">
+    <value>Przycisk (niedostępność): obramowanie</value>
+  </data>
+  <data name="ThemeColor_Button_Disabled_Foreground" xml:space="preserve">
+    <value>Przycisk (niedostępność): tekst</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Background" xml:space="preserve">
+    <value>Pole wyboru: tło</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Border" xml:space="preserve">
+    <value>Pole wyboru: obramowanie</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Border_Hover" xml:space="preserve">
+    <value>Pole wyboru (wskazanie): obramowanie</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Border_Pressed" xml:space="preserve">
+    <value>Pole wyboru (wciśnięcie): obramowanie</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Border_Disabled" xml:space="preserve">
+    <value>Pole wyboru (niedostępność): obramowanie</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Glyph" xml:space="preserve">
+    <value>Pole wyboru: znacznik</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Glyph_Disabled" xml:space="preserve">
+    <value>Pole wyboru (niedostępność): znacznik</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Text" xml:space="preserve">
+    <value>Pole wyboru: tekst</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Text_Disabled" xml:space="preserve">
+    <value>Pole wyboru (niedostępność): tekst</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Background" xml:space="preserve">
+    <value>Lista rozwijana: tło</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Border" xml:space="preserve">
+    <value>Lista rozwijana: obramowanie</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Foreground" xml:space="preserve">
+    <value>Lista rozwijana: tekst</value>
+  </data>
+  <data name="ThemeColor_ComboBox_MouseOver_Border" xml:space="preserve">
+    <value>Lista rozwijana (wskazanie): obramowanie</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Disabled_Background" xml:space="preserve">
+    <value>Lista rozwijana (niedostępność): tło</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Disabled_Foreground" xml:space="preserve">
+    <value>Lista rozwijana (niedostępność): tekst</value>
+  </data>
+  <data name="ThemeColor_ComboBox_PopUp" xml:space="preserve">
+    <value>Lista rozwijana: okno listy</value>
+  </data>
+  <data name="ThemeColor_ComboBox_PopUp_Border" xml:space="preserve">
+    <value>Lista rozwijana: obramowanie okna listy</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Button_Background" xml:space="preserve">
+    <value>Lista rozwijana (przycisk): tło</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Button_Border" xml:space="preserve">
+    <value>Lista rozwijana (przycisk): obramowanie</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Button_Foreground" xml:space="preserve">
+    <value>Lista rozwijana (przycisk): tekst</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Button_MouseOver_Background" xml:space="preserve">
+    <value>Lista rozwijana (przycisk, wskazanie): tło</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Button_MouseOver_Border" xml:space="preserve">
+    <value>Lista rozwijana (przycisk, wskazanie): obramowanie</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Button_MouseOver_Foreground" xml:space="preserve">
+    <value>Lista rozwijana (przycisk, wskazanie): tekst</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Button_Pressed_Background" xml:space="preserve">
+    <value>Lista rozwijana (przycisk, wciśnięcie): tło</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Button_Pressed_Foreground" xml:space="preserve">
+    <value>Lista rozwijana (przycisk, wciśnięcie): tekst</value>
+  </data>
+  <data name="ThemeColor_CommandBarMenuDefault_Background" xml:space="preserve">
+    <value>Menu: tło</value>
+  </data>
+  <data name="ThemeColor_CommandBarMenuDefault_Foreground" xml:space="preserve">
+    <value>Menu: tekst</value>
+  </data>
+  <data name="ThemeColor_Dialog_Background" xml:space="preserve">
+    <value>Okno dialogowe: tło</value>
+  </data>
+  <data name="ThemeColor_Dialog_Foreground" xml:space="preserve">
+    <value>Okno dialogowe: tekst</value>
+  </data>
+  <data name="ThemeColor_ErrorText_Background" xml:space="preserve">
+    <value>Tekst błędu: tło</value>
+  </data>
+  <data name="ThemeColor_ErrorText_Foreground" xml:space="preserve">
+    <value>Tekst błędu: tekst</value>
+  </data>
+  <data name="ThemeColor_WarningText_Background" xml:space="preserve">
+    <value>Tekst ostrzeżenia: tło</value>
+  </data>
+  <data name="ThemeColor_WarningText_Foreground" xml:space="preserve">
+    <value>Tekst ostrzeżenia: tekst</value>
+  </data>
+  <data name="ThemeColor_GroupBox_Backgorund" xml:space="preserve">
+    <value>Ramka grupy: tło</value>
+  </data>
+  <data name="ThemeColor_GroupBox_Foreground" xml:space="preserve">
+    <value>Ramka grupy: tekst</value>
+  </data>
+  <data name="ThemeColor_GroupBox_Line" xml:space="preserve">
+    <value>Ramka grupy: linia</value>
+  </data>
+  <data name="ThemeColor_GroupBox_Disabled_Background" xml:space="preserve">
+    <value>Ramka grupy (niedostępność): tło</value>
+  </data>
+  <data name="ThemeColor_GroupBox_Disabled_Foreground" xml:space="preserve">
+    <value>Ramka grupy (niedostępność): tekst</value>
+  </data>
+  <data name="ThemeColor_GroupBox_Disabled_Line" xml:space="preserve">
+    <value>Ramka grupy (niedostępność): linia</value>
+  </data>
+  <data name="ThemeColor_List_Background" xml:space="preserve">
+    <value>Lista: tło</value>
+  </data>
+  <data name="ThemeColor_List_Header_Background" xml:space="preserve">
+    <value>Nagłówek listy: tło</value>
+  </data>
+  <data name="ThemeColor_List_Header_Foreground" xml:space="preserve">
+    <value>Nagłówek listy: tekst</value>
+  </data>
+  <data name="ThemeColor_List_Item_Background" xml:space="preserve">
+    <value>Element listy: tło</value>
+  </data>
+  <data name="ThemeColor_List_Item_Border" xml:space="preserve">
+    <value>Element listy: obramowanie</value>
+  </data>
+  <data name="ThemeColor_List_Item_Foreground" xml:space="preserve">
+    <value>Element listy: tekst</value>
+  </data>
+  <data name="ThemeColor_List_Item_Selected_Background" xml:space="preserve">
+    <value>Element listy (zaznaczenie): tło</value>
+  </data>
+  <data name="ThemeColor_List_Item_Selected_Border" xml:space="preserve">
+    <value>Element listy (zaznaczenie): obramowanie</value>
+  </data>
+  <data name="ThemeColor_List_Item_Selected_Foreground" xml:space="preserve">
+    <value>Element listy (zaznaczenie): tekst</value>
+  </data>
+  <data name="ThemeColor_List_Item_Disabled_Background" xml:space="preserve">
+    <value>Element listy (niedostępność): tło</value>
+  </data>
+  <data name="ThemeColor_List_Item_Disabled_Border" xml:space="preserve">
+    <value>Element listy (niedostępność): obramowanie</value>
+  </data>
+  <data name="ThemeColor_List_Item_Disabled_Foreground" xml:space="preserve">
+    <value>Element listy (niedostępność): tekst</value>
+  </data>
+  <data name="ThemeColor_ProgressBar_Background" xml:space="preserve">
+    <value>Pasek postępu: tło</value>
+  </data>
+  <data name="ThemeColor_ProgressBar_Fill" xml:space="preserve">
+    <value>Pasek postępu: wypełnienie</value>
+  </data>
+  <data name="ThemeColor_ProgressBar_Fill_Warning" xml:space="preserve">
+    <value>Pasek postępu: wypełnienie (ostrzeżenie)</value>
+  </data>
+  <data name="ThemeColor_ProgressBar_Fill_Critical" xml:space="preserve">
+    <value>Pasek postępu: wypełnienie (stan krytyczny)</value>
+  </data>
+  <data name="ThemeColor_Tab_Background" xml:space="preserve">
+    <value>Karta: tło</value>
+  </data>
+  <data name="ThemeColor_Tab_Item_Background" xml:space="preserve">
+    <value>Element karty: tło</value>
+  </data>
+  <data name="ThemeColor_Tab_Item_Foreground" xml:space="preserve">
+    <value>Element karty: tekst</value>
+  </data>
+  <data name="ThemeColor_Tab_Item_Disabled_Background" xml:space="preserve">
+    <value>Element karty (niedostępność): tło</value>
+  </data>
+  <data name="ThemeColor_Tab_Item_Disabled_Foreground" xml:space="preserve">
+    <value>Element karty (niedostępność): tekst</value>
+  </data>
+  <data name="ThemeColor_TextBox_Background" xml:space="preserve">
+    <value>Pole tekstowe: tło</value>
+  </data>
+  <data name="ThemeColor_TextBox_Border" xml:space="preserve">
+    <value>Pole tekstowe: obramowanie</value>
+  </data>
+  <data name="ThemeColor_TextBox_Foreground" xml:space="preserve">
+    <value>Pole tekstowe: tekst</value>
+  </data>
+  <data name="ThemeColor_TextBox_Border_Focused" xml:space="preserve">
+    <value>Pole tekstowe (fokus): obramowanie</value>
+  </data>
+  <data name="ThemeColor_TextBox_Focused_Background" xml:space="preserve">
+    <value>Pole tekstowe (fokus): tło</value>
+  </data>
+  <data name="ThemeColor_TextBox_Focused_Foreground" xml:space="preserve">
+    <value>Pole tekstowe (fokus): tekst</value>
+  </data>
+  <data name="ThemeColor_TextBox_Border_Disabled" xml:space="preserve">
+    <value>Pole tekstowe (niedostępność): obramowanie</value>
+  </data>
+  <data name="ThemeColor_TextBox_Disabled_Background" xml:space="preserve">
+    <value>Pole tekstowe (niedostępność): tło</value>
+  </data>
+  <data name="ThemeColor_TextBox_Disabled_Foreground" xml:space="preserve">
+    <value>Pole tekstowe (niedostępność): tekst</value>
+  </data>
+  <data name="ThemeColor_TreeView_Background" xml:space="preserve">
+    <value>Panel drzewa: tło</value>
+  </data>
+  <data name="ThemeColor_TreeView_Foreground" xml:space="preserve">
+    <value>Panel drzewa: tekst</value>
+  </data>
+  <data name="ThemeColor_Treeview_SelectedItem_Active_Background" xml:space="preserve">
+    <value>Panel drzewa, zaznaczony element (aktywny): tło</value>
+  </data>
+  <data name="ThemeColor_Treeview_SelectedItem_Active_Foreground" xml:space="preserve">
+    <value>Panel drzewa, zaznaczony element (aktywny): tekst</value>
+  </data>
+  <data name="ThemeColor_Treeview_SelectedItem_Inactive_Background" xml:space="preserve">
+    <value>Panel drzewa, zaznaczony element (nieaktywny): tło</value>
+  </data>
+  <data name="ThemeColor_Treeview_SelectedItem_Inactive_Foreground" xml:space="preserve">
+    <value>Panel drzewa, zaznaczony element (nieaktywny): tekst</value>
+  </data>
   <data name="PluginNotAvailable" xml:space="preserve">
     <value>Wtyczka „{0}” nie jest dostępna. Sprawdź w Opcje &gt; Plugins, czy jest zainstalowana i włączona.</value>
   </data>
