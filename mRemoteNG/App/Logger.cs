@@ -46,7 +46,9 @@ namespace mRemoteNG.App
         {
             ILoggerRepository repository = LogManager.GetRepository("mRemoteNG");
 
-            XmlConfigurator.Configure(repository, new FileInfo("log4net.config"));
+            // Not the current directory, which is another one when the application is started by, for example,
+            // the installer or a script. Without the configuration nothing is logged.
+            XmlConfigurator.Configure(repository, new FileInfo(Path.Combine(AppContext.BaseDirectory, "log4net.config")));
 
             IAppender[] appenders = repository.GetAppenders();
 

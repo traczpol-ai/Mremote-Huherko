@@ -45,6 +45,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - fixed SQL Server logins asking for a read-only connection, although the connections are saved over it; the "read only" option decides now
 - fixed the connections being saved after every import or drag and drop, even without a change, once one of them had saved
 - fixed closed windows staying in memory and still following theme changes
+- fixed nothing being written to the log when mRemoteNG was started from another folder than its own, for example by the installer
 - fixed the MSI installer leaving out files that the application needs
 - fixed the MSI installer ending with error 1603 on computers with .NET Framework 3.5: the installer no longer contains or needs any .NET Framework code
 - the MSI installer no longer offers to install on Windows 7 and 8, where .NET 11 does not run
