@@ -4,7 +4,7 @@ Connect to virtual machine on Hyper-V
 
 Introduction
 ============
-When set up properly, you can use mRemoteNG to connect to virtual machines running on Hyper-V.
+When set up properly, you can use Huherko Remote to connect to virtual machines running on Hyper-V.
 This how to provides you with all the information you need to get things running.
 
 To be able to connect to the virtual machine we need its' id.

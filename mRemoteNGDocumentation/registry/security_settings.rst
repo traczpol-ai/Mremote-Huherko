@@ -90,9 +90,9 @@ Earlier Copies of the Connections File
 ======================================
 The settings above, and the password of the connections file, apply to a connections file from its
 next save on. Copies made before that keep the encryption and the password they were made with.
-mRemoteNG does not encrypt them again when the password or a setting changes, so whoever knows the
+Huherko Remote does not encrypt them again when the password or a setting changes, so whoever knows the
 old password can still read the passwords stored in them. A copy of a file that had no password of
-its own is protected only by the default key of mRemoteNG, which is publicly known.
+its own is protected only by the default key of Huherko Remote, which is publicly known.
 
 .. list-table::
    :widths: 35 65
@@ -102,7 +102,7 @@ its own is protected only by the default key of mRemoteNG, which is publicly kno
      - How long it is kept
    * - ``confCons.xml.vX.Y.bak``, ``confCons.xml.vlegacy.bak``, also with a number such as ``confCons.xml.vX.Y-2.bak``
      - Made next to the connections file before its first save in a newer format, such as 3.0, whether or
-       not backups are turned on. Its earlier format has weaker encryption. mRemoteNG reports it once in a
+       not backups are turned on. Its earlier format has weaker encryption. Huherko Remote reports it once in a
        message box and never changes or deletes it.
    * - ``confCons.xml.YYYYMMDD-HHmmssxxxx.backup``
      - Made next to the connections file before each save. After a save only the most recent ones are kept,
@@ -118,7 +118,7 @@ When to delete them
 Delete a ``.bak`` copy yourself when both are true:
 
 - the connections, with their passwords, open correctly in this version, also after a restart;
-- you no longer need a version of mRemoteNG that cannot open the new format.
+- you no longer need a version of Huherko Remote that cannot open the new format.
 
 Until then, keep it: it is the only way back to an older version. If you changed the password because
 someone else may know it, also delete the backups made before the change, once the current file opens

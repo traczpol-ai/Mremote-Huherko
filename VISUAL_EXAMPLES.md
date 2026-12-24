@@ -63,7 +63,7 @@
 
 ## Property Grid Display
 
-When you select a connection in mRemoteNG, the Config panel will show:
+When you select a connection in Huherko Remote, the Config panel will show:
 
 ```
 ┌─ Display ──────────────────────────────────┐

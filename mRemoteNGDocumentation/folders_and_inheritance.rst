@@ -2,7 +2,7 @@
 Folders and Inheritance
 ***********************
 
-Folders on mRemoteNG cannot only be used to categorize connections but also to inherit
+Folders on Huherko Remote cannot only be used to categorize connections but also to inherit
 properties to underlying connections.
 
 Example
@@ -11,7 +11,7 @@ You have ten Remote Desktop enabled servers in one domain and 15 in another doma
 Normally you would spend a lot of time creating all those connections and setting
 the individual properties like username, password, etc.
 
-In mRemoteNG there is an easier way. You just create two folders
+In Huherko Remote there is an easier way. You just create two folders
 (one for domain A and one for domain B) and set all properties there.
 Then create the connections itself and let it inherit every property.
 The only properties left to set on the connection itself are the connection name and hostname.

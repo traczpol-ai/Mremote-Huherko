@@ -2,7 +2,7 @@
 Notifications
 *************
 
-The notifications panel contains any errors or informational messages that mRemoteNG triggers.
+The notifications panel contains any errors or informational messages that Huherko Remote triggers.
 Some example errors can be if there is a problem to connect, information on lost connection and so much more.
 Notification settings can be found in (Tools > Options > Notifications)
 below we will explain what can be set and how they do affect for various troubleshooting.
@@ -16,7 +16,7 @@ Notifications general settings
 
 .. figure:: /images/notifications_panel.png
 
-This will tell mRemoteNG what type of messages and the level of messages to send to the panel. It does not the level for the log that mRemoteNG has but only for panel output.
+This will tell Huherko Remote what type of messages and the level of messages to send to the panel. It does not the level for the log that Huherko Remote has but only for panel output.
 
 There is also 2 different options mentioned below:
 
@@ -27,7 +27,7 @@ Logging settings
 ================
 Here you define the logging of messages.
 That is a continues log which can be used to backtrack any error that has occurred.
-Good when for example reporting issues about mRemoteNG or to check more details about problems.
+Good when for example reporting issues about Huherko Remote or to check more details about problems.
 
 Log path - Choose where the log should recide (default: Log to application directory)
 Log these message types - Level of logging to logfile (default: Informations, Warnings, Errors)

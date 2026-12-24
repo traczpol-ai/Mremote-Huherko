@@ -1,64 +1,17 @@
-<p align="Left">
-	Developing mRemoteNG to its fullest potential is my personal priority.<br>
-While the project remains non-commercial, it does come with ongoing costs — including VPS hosting for testing, AI tools, domain fees, and more. <br> If you find value in mRemoteNG and want to support its future, even a small donation from our community can make a huge difference.<br>
-Your support helps me keep the project secure, modern, and accessible for everyone who relies on it — and brings us closer to a brighter, more collaborative future.<br><br>
-Consider donating — every contribution counts!
-	<br><br>
-	<a href="https://www.paypal.com/paypalme/mremoteng">
-    	<img height='36' alt="PayPal" style='border:0px;height:36px;' src="https://img.shields.io/badge/%24-PayPal-blue.svg?label=Donate&logo=PayPal&style=flat-square">
-	</a><br>
-	<a href='https://ko-fi.com/Q5Q41I7JS' target='_blank'><img height='36' style='border:0px;height:36px;' src='https://storage.ko-fi.com/cdn/kofi6.png?v=6' border='0' alt='Buy Me a Coffee at ko-fi.com' /></a>
-  </a>
-</p>
-
----
-
 <p align="center">
-  <img width="450" src="https://github.com/mRemoteNG/mRemoteNG/blob/mRemoteNGProjectFiles/Header_dark.png">
-</p>
-  
-<p align="center">
-  An open source, multi-protocol, tabbed remote connections manager allowing you to view all of your connections in a simple yet powerful interface
+  <img width="450" alt="Huherko Remote" src="mRemoteNG/Resources/Header_dark.png">
 </p>
 
 <p align="center">
-  <img alt="GitHub All Releases" src="https://img.shields.io/github/downloads/mremoteng/mremoteng/total?label=Overall%20Downloads&style=for-the-badge">
+  An open source, multi-protocol, tabbed remote connections manager for Windows
 </p>
 
-<p align="center">
-  <a href="https://www.reddit.com/r/mRemoteNG/">
-    <img alt="Subreddit subscribers" src="https://img.shields.io/reddit/subreddit-subscribers/mremoteng?label=Reddit&logo=Reddit&style=flat-square">
-  </a>
-  <a href="https://twitter.com/mremoteng">
-    <img alt="Twitter Follow" src="https://img.shields.io/twitter/follow/mremoteng?color=%231DA1F2&label=Twitter&logo=Twitter&style=flat-square">
-  </a>
-  <a href="https://app.element.io/#/room/#mremoteng:matrix.org">
-    <img alt="Element" src="https://img.shields.io/matrix/mremoteng:matrix.org?label=Join%20to%20chat%20about%20mRemoteNG&logo=element&style=social&link=https://app.element.io/#/room/#mremoteng:matrix.org">
-  </a>  
-</p>
-
-<p align="center">
-  <a href="https://github.com/mRemoteNG/mRemoteNG/blob/develop/COPYING.TXT">
-    <img alt="License" src="https://img.shields.io/github/license/mremoteng/mremoteng?label=License&style=flat">
-  </a>
-  <a href="https://bestpractices.coreinfrastructure.org/projects/529">
-    <img alt="CII Best Practices" src="https://bestpractices.coreinfrastructure.org/projects/529/badge?style=flat">
-  </a>
-  <a href='https://mremoteng.readthedocs.io/en/latest/?badge=latest'>
-    <img src='https://readthedocs.org/projects/mremoteng/badge/?version=latest' alt='Documentation Status' />
-  </a>
-  <a href="https://gurubase.io/g/mremoteng">
-    <img alt="Gurubase" src="https://img.shields.io/badge/Gurubase-Ask%20mRemoteNG%20Guru-006BFF?style=flat-square">
-  </a>
-</p>
-
----
-
-| Channel | Build Status | Downloads |
-| ---------------|--------------|-----------|
-| Stable | ![Build status](https://ci.appveyor.com/api/projects/status/rqwxjxldail7btcf?svg=true) | [![Github Releases (by Release)](https://img.shields.io/github/downloads/mRemoteNG/mRemoteNG/v1.76.20/total.svg)](https://github.com/mRemoteNG/mRemoteNG/releases/tag/v1.76.20) |
-| Preview | ![Build status](https://ci.appveyor.com/api/projects/status/rqwxjxldail7btcf/branch/preview?svg=true) | [![Github Releases (by Release)](https://img.shields.io/github/downloads/mRemoteNG/mRemoteNG/v1.77.1/total.svg)](https://github.com/mRemoteNG/mRemoteNG/releases/tag/v1.77.1) |
-| Nightly | ![Build status](https://ci.appveyor.com/api/projects/status/rqwxjxldail7btcf/branch/develop?svg=true) | [![Github Releases](https://img.shields.io/github/downloads/mRemoteNG/mRemoteNG/20250916-v1.78.2-NB-(3177)/total.svg)](https://github.com/mRemoteNG/mRemoteNG/releases/tag/20250916-v1.78.2-NB-(3177)) |
+**Huherko Remote is based on [mRemoteNG](https://github.com/mRemoteNG/mRemoteNG)**, which itself continues mRemote by
+Felix Deimel. Most of the code was written by the authors of these projects. Original copyright notices, authorship
+information and licenses are preserved: see [CREDITS.md](CREDITS.md), [COPYING.txt](COPYING.txt) and
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Huherko Remote is a modified version, first changed in November 2026.
+It is not an official release of mRemoteNG, and the mRemoteNG team does not support it.
+[CHANGELOG.md](CHANGELOG.md) and the Git history show what was changed.
 
 ## Features
 
@@ -66,6 +19,7 @@ The following protocols are supported:
 
 * RDP (Remote Desktop Protocol)
 * VNC (Virtual Network Computing)
+* ARD (Apple Remote Desktop)
 * SSH (Secure Shell)
 * Telnet (TELecommunication NETwork)
 * HTTP/HTTPS (Hypertext Transfer Protocol)
@@ -74,7 +28,65 @@ The following protocols are supported:
 * Powershell remoting
 * AnyDesk
 
-For a detailed feature list and general usage support, refer to the [Documentation](https://mremoteng.readthedocs.io/en/latest/).
+For a detailed feature list and general usage support, refer to the [documentation](mRemoteNGDocumentation/index.rst).
+
+## Upgrade from mRemoteNG
+
+Huherko Remote opens the connections of mRemoteNG and takes over its options. The MSI package replaces an mRemoteNG
+installed with an MSI package. Files, folders and registry keys keep the name mRemoteNG so that data, scripts and policies
+go on working: the program is still called `mRemoteNG.exe`. See the
+[upgrade guide](mRemoteNGDocumentation/upgrade_from_mremoteng.rst) for users and [MIGRATION.md](MIGRATION.md) for the details.
+
+Huherko Remote does not check for updates. The update server of mRemoteNG offers mRemoteNG, which would replace it.
+
+## Installation
+
+### Supported Operating Systems
+
+- [Windows 11](https://en.wikipedia.org/wiki/Windows_11)
+- [Windows 10](https://en.wikipedia.org/wiki/Windows_10)
+- [Windows 8.1](https://en.wikipedia.org/wiki/Windows_8.1)
+- [Windows Server 2022](https://en.wikipedia.org/wiki/Windows_Server_2022)
+- [Windows Server 2019](https://en.wikipedia.org/wiki/Windows_Server_2019)
+- [Windows Server 2016](https://en.wikipedia.org/wiki/Windows_Server_2016)
+- [Windows Server 2012 R2](https://en.wikipedia.org/wiki/Windows_Server_2012_R2)
+
+### Minimum Requirements
+
+Make sure you have the latest version installed:
+
+* [Microsoft .NET Desktop Runtime 11.0](https://dotnet.microsoft.com/download/dotnet/11.0)
+* Microsoft Visual C++ Redistributable 2015–2026: [x64](https://aka.ms/vs/18/release/vc_redist.x64.exe)
+* Microsoft Terminal Service Client 6.0 or later (needed if you use RDP with mstscax.dll and/or msrdp.ocx to be registered)
+
+### Download
+
+There is no release of Huherko Remote yet. Build it from source as described below.
+
+### Command line install
+
+The MSI package can be installed using the command line:
+
+`msiexec /i C:\Path\To\HuherkoRemote-Installer.msi [/qn] [INSTALLDIR=value] [IGNOREPREREQUISITES=value] [/lv* <log path>]`
+
+**Note on privileges**: The MSI installer supports dual-mode installation. By default, it will prompt for an installation scope in the UI. When running silently (`/qn`), it skips the UI and installs **per-machine** by default (which requires Administrator privileges). If you want to silently install it for the current user without requiring Administrator privileges, you must set the `MSIINSTALLPERUSER=1 ALLUSERS=2` properties from the command line.
+
+| Argument/Property | Value | Description |
+|-|-|-|
+| /qn | | Runs the installer silently in the background |
+| /lv* | file path | Writes a log to this file. Enclose a path with spaces in double quotes |
+| INSTALLDIR | folder path | The installation folder. Enclose a path with spaces in double quotes. The default is `%PROGRAMFILES%\Huherko Remote`, or the folder of an installed mRemoteNG |
+| IGNOREPREREQUISITES | `0` or `1` | When set to `1`, the installer does not stop if a prerequisite is not met |
+| ALLUSERS | `2` | Enables single-package authoring so `MSIINSTALLPERUSER` can select the installation scope. |
+| MSIINSTALLPERUSER | `1` | With `ALLUSERS=2`, installs for the current user; omit this property for a per-machine installation. |
+
+## Uninstall
+
+Remove Huherko Remote in the Windows settings, or delete the folder of the portable version. This user data stays and can be
+deleted by hand:
+
+* `%APPDATA%\mRemoteNG Connection Manager` has your connections. mRemoteNG uses this folder too
+* `%LOCALAPPDATA%\Huherko` has the options, `%LOCALAPPDATA%\mRemoteNG Connection Manager` the log
 
 ## Build environment
 
@@ -90,107 +102,30 @@ For local builds, prefer:
 
 If your installation path differs, locate the VS2026 MSBuild from `vswhere.exe` first and then call that `MSBuild.exe` explicitly.
 
-## Plugin development workflow
-
-Plugin projects are built from a separate plugin-only solution and loaded from the app's plugin folder at runtime.
-
-The plugins come with mRemoteNG. After building the application, build them into its `Plugins` folder:
+The plugins are built from a separate solution. After building the application, build them into its `Plugins` folder, then the installer, which stops if a plugin is missing there:
 
 ```powershell
 msbuild mRemoteNG.Plugins.proj /restore /p:Configuration=Release /p:Platform=x64
+msbuild mRemoteNGInstaller\Installer\Installer.wixproj /restore /p:Configuration=Release /p:Platform=x64
 ```
 
-The installer build stops if a plugin is missing there.
+See [README.plugins.md](README.plugins.md) for the full plugin workflow, [DEPLOYMENT_OPTIONS.md](DEPLOYMENT_OPTIONS.md) for the ZIP files and [branding/README.md](branding/README.md) for the graphics.
 
-See [README.plugins.md](README.plugins.md) for the full workflow and details.
+GitHub Actions builds and tests every pull request: the application, the plugins, the installer with an upgrade from mRemoteNG, known vulnerabilities of the packages, the licenses and a static security analysis.
 
-## Installation
+## License
 
-### Supported Operating Systems
+Huherko Remote comes under the same license as mRemoteNG, the [GNU General Public License](COPYING.txt), and without any
+warranty. Components of other projects have licenses of their own. Whether all of them can be distributed together is not
+settled: read [LICENSE_COMPLIANCE.md](LICENSE_COMPLIANCE.md) before you distribute binaries.
 
-- [Windows 11](https://en.wikipedia.org/wiki/Windows_11)
-- [Windows 10](https://en.wikipedia.org/wiki/Windows_10)
-- [Windows 8.1](https://en.wikipedia.org/wiki/Windows_8.1)
-- [Windows Server 2022](https://en.wikipedia.org/wiki/Windows_Server_2022)
-- [Windows Server 2019](https://en.wikipedia.org/wiki/Windows_Server_2019)
-- [Windows Server 2016](https://en.wikipedia.org/wiki/Windows_Server_2016)
-- [Windows Server 2012 R2](https://en.wikipedia.org/wiki/Windows_Server_2012_R2)
+## Contribute
 
-#### Source package
+Report problems and suggest changes in the [issues](https://github.com/traczpol-ai/Mremote-Huherko/issues) of this
+repository. To support the project that this one is based on, see [mremoteng.org](https://mremoteng.org).
 
-This contains the source code from which mRemoteNG is built.
-You will need to compile it yourself using Visual Studio.
-
-### Minimum Requirements
-
-Make sure you have the latest version installed:
-
-* [Microsoft .NET Desktop Runtime 11.0](https://dotnet.microsoft.com/download/dotnet/11.0)
-* Microsoft Visual C++ Redistributable 2015–2026 is needed:
- - [x64](https://aka.ms/vs/18/release/vc_redist.x64.exe)
- - [ARM64](https://aka.ms/vs/18/release/vc_redist.arm64.exe)
- - [x86](https://aka.ms/vs/18/release/vc_redist.x86.exe)
-* Microsoft Terminal Service Client 6.0 or later (needed if you use RDP with mstscax.dll and/or msrdp.ocx to be registered)
-
-### Download
-
-> :star: Starting Windows 11 you can use winget to install mRemoteNG. Just run `winget install -e --id mRemoteNG.mRemoteNG`
-
-mRemoteNG is available as a redistributable MSI package or as a portable ZIP package and can be downloaded from the following locations:
-* [GitHub](https://github.com/mRemoteNG/mRemoteNG/releases)
-* [Project Website](https://mremoteng.org/download)
-
-### Command line install
-
-The MSI package of mRemoteNG can be installed using the command line:
-
-`msiexec /i C:\Path\To\mRemoteNG-Installer.msi [/qn] [INSTALLDIR=value] [IGNOREPREREQUISITES=value] [/lv* <log path>]`
-
-**Note on privileges**: The MSI installer supports dual-mode installation. By default, it will prompt for an installation scope in the UI. When running silently (`/qn`), it skips the UI and installs **per-machine** by default (which requires Administrator privileges). If you want to silently install it for the current user without requiring Administrator privileges, you must set the `MSIINSTALLPERUSER=1 ALLUSERS=2` properties from the command line.
-
-| Argument/Property | Value | Description |
-|-|-|-|
-| /qn | `Silent Installation` | Will run the installer silently in the background. |
-| /lv* | `Silent Installation` | Will write a logfile to the specified location. (For paths that contain spaces, enclose the path in double quotes) |
-| INSTALLDIR | `folder path` | Allows you to set the installation directory from the command line. (For paths that contain spaces, enclose the path in double quotes) |
-| IGNOREPREREQUISITES | `0` or `1` | When set to `1`, the installer will not be halted if any prerequisite check is not met. Administrator privileges are still required for a per-machine installation. |
-| ALLUSERS | `2` | Enables single-package authoring so `MSIINSTALLPERUSER` can select the installation scope. |
-| MSIINSTALLPERUSER | `1` | With `ALLUSERS=2`, installs for the current user; omit this property for a per-machine installation. |
-
-## Manual Uninstall
-
-_If you are using the Portable version, simply deleting the folder that contains mRemoteNG should be sufficient. These uninstall instructions are only necessary for the normal binary .MSI installed version of mRemoteNG_
-
-* Delete the folder where mRemoteNG was installed. By default, this is:
-	`%PROGRAMFILES%\mRemoteNG` (for versions before 1.77 on a x64 Windows its `%programfiles(x86)%\mRemoteNG`)
-
-* Delete the mRemoteNG install entry from the following location. You may search for "mRemoteNG" in the DisplayName field:
-  * x86 Windows or mRemoteNG starting with v1.77: `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\`
-  * x64 Windows and mRemoteNG before 1.77: `HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\`
-* Remove the following registry key: `HKLM\SOFTWARE\mRemoteNG` (on x64 Windows with mRemoteNG before 1.77 it's `HKLM\SOFTWARE\WOW6432Node\mRemoteNG`)
-
-* (Optional) If you would also like to delete user data remove `%LOCALAPPDATA%\mRemoteNG`
-* (Optional) If you would also like to remove the connection configuration, delete `%APPDATA%\mRemoteNG`
-
-* (Optional) If no other software uses it, the "Microsoft Windows Desktop Runtime" may be uninstalled too.
-
-## Featured Projects
+These projects were made for mRemoteNG and use its connections file:
 
 * [PSmRemoteNG](https://github.com/realslacker/PSmRemoteNG) A module to create mRemoteNG connection files from PowerShell.
 * [mRemoteNGOpenVPN](https://github.com/T3los/mRemoteNGOpenVPN) A script that can be embedded as an external tool to control OpenVPN.
 * [mRemoteNG-Icons](https://github.com/bearlikelion/mRemoteNG-Icons) A collection of fancy icons to customize the connections
-
-## Contribute
-
-If you find mRemoteNG useful and would like to contribute, it would be greatly appreciated. When you contribute, you make it possible for the team to cover the costs of producing mRemoteNG.
-
-### Submit Code
-Check out the [Wiki page](https://github.com/mRemoteNG/mRemoteNG/wiki) on how to configure your development environment and submit a pull request.
-
-### Translate
-Check out the [Wiki page](https://github.com/mRemoteNG/mRemoteNG/wiki) on how to help make mRemoteNG a polyglot.
-
-</br>
-<p align="center">
-  <img alt="Developed with ReSharper" src="https://github.com/mRemoteNG/mRemoteNG/blob/mRemoteNGProjectFiles/icon_ReSharper.png">
-</p>

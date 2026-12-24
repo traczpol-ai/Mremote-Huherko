@@ -44,7 +44,7 @@ This feature allows users to bind the Connections and Config panels together whe
 
 ### How to Test
 
-1. Build and run mRemoteNG
+1. Build and run Huherko Remote
 2. Go to Tools > Options > Tabs & Panels
 3. Verify the new checkbox "Bind Connections and Config panels together when auto-hidden" is present
 4. Create a test connection in the Connections panel

@@ -15,4 +15,4 @@ Full details are available `here <https://www.chiark.greenend.org.uk/~sgtatham/p
 How can I edit or create connections in bulk?
 =============================================
 
-Currently, mRemoteNG does not have a feature to support editing or creating connections in bulk. See :ref:`bulk_connections` for more info on this.
+Currently, Huherko Remote does not have a feature to support editing or creating connections in bulk. See :ref:`bulk_connections` for more info on this.

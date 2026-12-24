@@ -5,14 +5,14 @@ Menu Container
 Hide Menu Container
 ===================
 
-You can hide the Menu Container when right-clicking the mRemoteNG title bar.
+You can hide the Menu Container when right-clicking the Huherko Remote title bar.
 
 .. figure:: /images/menus_hide_menu_strip.png
 
 Main Menu
 =========
 
-In this section we are going to explain the menus located in mRemoteNG.
+In this section we are going to explain the menus located in Huherko Remote.
 
 - **Red** - Anchor to move menu around the interface
 - **Green** - The menu items
@@ -48,13 +48,13 @@ Contains standard commands for the application.
    * - Duplicate
      - Duplicate current selected item in connections dialog.
    * - Reconnect All Open Connections
-     - Sends a reconnect to all the open connections in mRemoteNG.
+     - Sends a reconnect to all the open connections in Huherko Remote.
    * - Exit
-     - Exit mRemoteNG application
+     - Exit Huherko Remote application
 
 View Menu
 ---------
-Menu for additional dialogs for mRemoteNG.
+Menu for additional dialogs for Huherko Remote.
 
 .. list-table::
    :widths: 30 70
@@ -87,11 +87,11 @@ Menu for additional dialogs for mRemoteNG.
    * - Multi SSH Toolbar
      - Show multi ssh toolbar
    * - Fullscreen
-     - Fullscreen mRemoteNG (will not fullscreen connection window but only the mRemoteNG application)
+     - Fullscreen Huherko Remote (will not fullscreen connection window but only the Huherko Remote application)
 
 Tools Menu
 ----------
-Additional tools that can be used and triggered in mRemoteNG.
+Additional tools that can be used and triggered in Huherko Remote.
 
 .. list-table::
    :widths: 30 70
@@ -106,7 +106,7 @@ Additional tools that can be used and triggered in mRemoteNG.
    * - Port Scan
      - Show port scan dialog (See: :ref:`port_scan`)
    * - Options
-     - Opens mRemoteNG global settings and options dialog
+     - Opens Huherko Remote global settings and options dialog
 
 Help Menu
 ---------
@@ -118,17 +118,17 @@ Get more information for the application.
 
    * - Item
      - Description
-   * - mRemoteNG Help
+   * - Huherko Remote Help
      - Show help panel (this panel)
    * - Website
-     - Go to mRemoteNG website
+     - Go to Huherko Remote website
    * - Donate
-     - Go to mRemoteNG donation page
+     - Go to the donation page of mRemoteNG, the project Huherko Remote is based on
    * - Support Forum
-     - Go to mRemoteNG suport forum
+     - Go to the support forum of mRemoteNG
    * - Report a Bug
      - Go to github page to report a bug
    * - Check for Updates
-     - Opens dialog to check for any updates of mRemoteNG
+     - Opens dialog to check for updates. Turned off, because Huherko Remote has no update server
    * - About
-     - Open about dialog for mRemoteNG (Shows contributors, changelog and more)
+     - Open about dialog for Huherko Remote (Shows contributors, changelog and more)

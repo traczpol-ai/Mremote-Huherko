@@ -116,7 +116,7 @@ any computer. Make it again to protect it.
 Disclaimer
 ==========
 Any changes made by yourself to the system settings, including but not limited to the Windows Registry, are undertaken at your own risk. 
-mRemoteNG shall not be held liable for any consequences arising from user-initiated modifications.
+Huherko Remote shall not be held liable for any consequences arising from user-initiated modifications.
 
 Please be advised of the following:
 
@@ -124,7 +124,7 @@ Please be advised of the following:
    - You, as the user, are solely responsible for the changes made to system configurations.
 
 2. **No Liability Assumed:**
-   - mRemoteNG do not assume any liability for potential issues, damages, or data loss resulting from user-initiated modifications.
+   - Huherko Remote do not assume any liability for potential issues, damages, or data loss resulting from user-initiated modifications.
 
 3. **Recommended Best Practices:**
    - Users are encouraged to adhere to recommended best practices, such as creating backups and seeking professional assistance when necessary.

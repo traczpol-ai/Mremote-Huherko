@@ -3,13 +3,13 @@ Options
 *******
 
 Options window which can also be named settings is the window
-where you can personalize your options for all of mRemoteNG.
+where you can personalize your options for all of Huherko Remote.
 This includes how to set logging, credentials and so on.
 Continue reading for the details of the different options here.
 
 Startup/Exit
 ============
-Options below are for the various settings for Startup/Exit of mRemoteNG.
+Options below are for the various settings for Startup/Exit of Huherko Remote.
 
 .. list-table::
    :widths: 30 70 70
@@ -21,13 +21,13 @@ Options below are for the various settings for Startup/Exit of mRemoteNG.
    * - Reconnect to previously opened sessions on startup
      - Off
      - This option will allow you to open the connection from which you where connected to after last exit of application
-   * - Allow only a single instance of the application (mRemoteNG restart required)
+   * - Allow only a single instance of the application (Huherko Remote restart required)
      - Off
-     - Enforces and makes sure only a single instance of mRemoteNG is running on the computer
+     - Enforces and makes sure only a single instance of Huherko Remote is running on the computer
 
 Appearance
 ==========
-Various options for mRemoteNG appearance.
+Various options for Huherko Remote appearance.
 
 .. list-table::
    :widths: 30 70 70
@@ -38,23 +38,23 @@ Various options for mRemoteNG appearance.
      - Description
    * - Language
      - (Automatically Detect)
-     - Which language to use for the interface of mRemoteNG
+     - Which language to use for the interface of Huherko Remote
    * - Show description tooltips in connection tree
      - Off
      - Holding mouse over a item in connection tree will show a popout from mouse with information
    * - Show full connections file path in window title
      - Off
-     - Adds the complete path to the title of mRemoteNG to where the connection file is located
+     - Adds the complete path to the title of Huherko Remote to where the connection file is located
    * - Always show notification area icon
      - Off
-     - Adds mRemoteNG to the taskbar in the OS
+     - Adds Huherko Remote to the taskbar in the OS
    * - Minimize to notification area
      - Off
-     - Will place mRemoteNG in taskbar on minimize
+     - Will place Huherko Remote in taskbar on minimize
 
 Tabs & Panels
 =============
-Various settings for how tabs & panels should work in mRemoteNG.
+Various settings for how tabs & panels should work in Huherko Remote.
 
 .. list-table::
    :widths: 30 70 70
@@ -65,10 +65,10 @@ Various settings for how tabs & panels should work in mRemoteNG.
      - Description
    * - Always show panel tabs
      - Off
-     - Will always show the tabs & panels in mRemoteNG
+     - Will always show the tabs & panels in Huherko Remote
    * - Open new tab to the right of the currently selected tab
      - On
-     - When active then open next tab on the right of the active selection in mRemoteNG. Turn this off and next tab will open the next connection at the end of all tabs
+     - When active then open next tab on the right of the active selection in Huherko Remote. Turn this off and next tab will open the next connection at the end of all tabs
    * - Show logon information on tab names
      - Off
      - Show your login in the connection tab
@@ -84,9 +84,9 @@ Various settings for how tabs & panels should work in mRemoteNG.
    * - Always show panel selection dialog when opening connections
      - Off
      - 	Option to allow you to always select what panel to place the connection on. If this is off it will create a General panel where the connection is placed or use the connections set panel from the connection options
-   * - Create a empty panel when mRemoteNG starts
+   * - Create a empty panel when Huherko Remote starts
      - Off
-     - On startup if this is active mRemoteNG will create a panel mentioned under Panel Name
+     - On startup if this is active Huherko Remote will create a panel mentioned under Panel Name
 
 Connections
 ===========
@@ -105,7 +105,7 @@ Connections
      - Allows you to single click on a active connection in the connection tree to go to that open connection in the tabs faster.
    * - Set hostname like display name when creating or renaming connections
      - Off
-     - Will make mRemoteNG try to use the remote host hostname to set the title of the tab in mRemoteNG.
+     - Will make Huherko Remote try to use the remote host hostname to set the title of the tab in Huherko Remote.
    * - Filter search matches in connection tree
      - Off
      - Allows you to filter out the connections to which does not match your filter search in the connection tree. If not active the search will only select the filter to which you do search.
@@ -120,17 +120,17 @@ Connections
      - Value in minutes
    * - When closing connections Warn me...
      - ... when any connection closes
-     - Various options of how mRemoteNG should act when you close connections. The different options are listed below:
+     - Various options of how Huherko Remote should act when you close connections. The different options are listed below:
        ::
 
            - ... when any connection closes
            - ... when closing multiple connections
-           - ... only when exiting mRemoteNG
+           - ... only when exiting Huherko Remote
            - ... never
            By default a warning will come up on closing a connection. Change this value based on your prefered settings.
    * - Connection Backup Frequency
      - On Edit
-     - Various options of when mRemoteNG should create a backup of the connections file. The different options are listed below:
+     - Various options of when Huherko Remote should create a backup of the connections file. The different options are listed below:
        ::
 
            - Never backup connections
@@ -148,7 +148,7 @@ Connections
 	
 Credentials
 ===========
-Options for credentials in mRemoteNG. The main purpose here is that when you have empty username, password or domain field then use below information.
+Options for credentials in Huherko Remote. The main purpose here is that when you have empty username, password or domain field then use below information.
 
 .. list-table::
    :widths: 30 70 70
@@ -187,7 +187,8 @@ SQL Server
 
 Updates
 =======
-Options for how mRemoteNG should check for updates from the website.
+Options for how Huherko Remote should check for updates. They are turned off, because Huherko Remote has no
+update server and does not use the one of mRemoteNG. See :doc:`/upgrade_from_mremoteng`.
 
 .. list-table::
    :widths: 30 70 70
@@ -198,19 +199,19 @@ Options for how mRemoteNG should check for updates from the website.
      - Description
    * - Check for updates at startup
      - On (Every 14 days)
-     - Here you can choose how often mRemoteNG checks for updates. Standard is every 14 days
+     - Here you can choose how often Huherko Remote checks for updates. Standard is every 14 days
    * - Release Channel
      - Stable
-     - The main channel to use for mRemoteNG. Note that the channels are described under the selection. Stable is suggested for normal usage but its always good to get feedback on upcoming releases
+     - The main channel to use for Huherko Remote. Note that the channels are described under the selection. Stable is suggested for normal usage but its always good to get feedback on upcoming releases
    * - Use a proxy server to connect
      - Off
      - Proxy to connect through to check for updates. This is not a proxy connection for when you connect to a server but more to check for updates
 
 Theme
 =====
-This is not enabled by default but can be used inside mRemoteNG.
+This is not enabled by default but can be used inside Huherko Remote.
 To enable themes you have to first enable it in the checkbox at the bottom of the options.
-Then restart mRemoteNG in order for it to work.
+Then restart Huherko Remote in order for it to work.
 
 .. note::
 

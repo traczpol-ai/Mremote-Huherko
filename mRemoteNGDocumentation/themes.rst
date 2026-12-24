@@ -6,7 +6,7 @@ Themes
 
 These can be chosen from the :menuselection:`File --> Options`.
 There are also possibilities to create your own themes inside the settings for themes.
-By default mRemoteNG has turned off the themes but they are easily
+By default Huherko Remote has turned off the themes but they are easily
 enabled by choosing another theme rather then the default (vs2015light) one.
 
 .. toctree::
@@ -28,4 +28,4 @@ enabled by choosing another theme rather then the default (vs2015light) one.
 
 .. warning::
 
-	In order for the theme to load, mRemoteNG needs to be restarted
+	In order for the theme to load, Huherko Remote needs to be restarted

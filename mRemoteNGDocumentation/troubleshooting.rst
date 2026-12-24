@@ -5,22 +5,22 @@ Troubleshooting
 Logfile
 =======
 
-The mRemoteNG.log is located in the following location:
+The log and the folders with settings still have the name of mRemoteNG, on which Huherko Remote is based.
+The log is located in the following location:
 
 MSI/Installed version
 ---------------------
 
 ::
 
-   %APPDATA%\mRemoteNG\mRemoteNG.log
-   (example: `C:\Users\[username]\AppData\Roaming\mRemoteNG\mRemoteNG.log`)
+   %LOCALAPPDATA%\mRemoteNG Connection Manager\mRemoteNG Connection Manager.log
 
 Portable version
 ----------------
 
 ::
 
-   [location of mRemoteNG.exe]\mRemoteNG.log
+   [location of mRemoteNG.exe]\mRemoteNG Connection Manager.log
 
 Crash at Startup
 ================
@@ -32,29 +32,29 @@ Installed Version
 
 ::
 
-   %LOCALAPPDATA%\mRemoteNG\<most recently updated folder>\<mRemoteNG version>\user.config
+   %LOCALAPPDATA%\Huherko\mRemoteNG_Url_<identifier>\<Huherko Remote version>\user.config
 
 Portable Version
 ----------------
 
 ::
 
-   %APPDATA%\mRemoteNG\<most recently updated folder>\<mRemoteNG version>\user.config
+   [location of mRemoteNG.exe]\mRemoteNG.settings
 
 Crash Information
 =================
 
 - Provide the Stack Trace from the crash prompt or from the Windows Application Event Log `example <https://blogs.msdn.microsoft.com/cobold/2010/03/01/collecting-crash-dumps/>`_)
-- Check `C:\Users\All Users\Microsoft\Windows\WER\Report*` folders for any reports related to mRemoteNG
+- Check `C:\Users\All Users\Microsoft\Windows\WER\Report*` folders for any reports related to Huherko Remote
 - Check `%LOCALAPPDATA%\CrashDumps <https://msdn.microsoft.com/en-us/library/windows/desktop/bb787181(v=vs.85).aspx>`_ for any mRemoteNG.exe.*.dmp files
-- Attach the Error Reports, Dumps and mRemoteNG.log to a new `Issue <https://github.com/mRemoteNG/mRemoteNG/issues>`_
+- Attach the Error Reports, Dumps and the log to a new `Issue <https://github.com/traczpol-ai/Mremote-Huherko/issues>`_
 
 Backup and Recovery
 ===================
 
 By default, your connections file is backed up every time it is saved.
 These backup files are normal/valid connections file - they have only been renamed to avoid being overwritten.
-mRemoteNG will save the 10 most recent backups.
+Huherko Remote will save the 10 most recent backups.
 
 Files and Locations
 -------------------
@@ -62,7 +62,7 @@ Files and Locations
 Your backup files are located in the same place as your normal connections file.
 This could be one of three places:
 
-- Normal version: `%AppData%\\mRemoteNG`
+- Normal version: `%AppData%\\mRemoteNG Connection Manager`
 - Portable version: In the same location as mRemoteNG.exe
 - If you have saved your confCons.xml to a custom location, go there.
 

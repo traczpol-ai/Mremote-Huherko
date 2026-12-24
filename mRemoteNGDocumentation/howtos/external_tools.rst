@@ -25,7 +25,7 @@ What we are going to use is the following for our entry:
 
 For a complete list of available variables, see the :ref:`variables_reference` page.
 
-All of the variables are parsed from mRemoteNG connection item to the filezilla command line.
+All of the variables are parsed from Huherko Remote connection item to the filezilla command line.
 So lets build this entry up in **External Tools** where we add all these items.
 
 .. figure:: /images/example_et_start_application_02.png

@@ -5,7 +5,7 @@ Screenshot Manager
 ******************
 
 The screenshot manager is a panel and tool that can be used to organize
-and take screenshots inside mRemoteNG.
+and take screenshots inside Huherko Remote.
 
 Take a screenshot
 =================
@@ -16,9 +16,9 @@ the connection tab and press Screenshot and it will open the screenshot manager.
 .. figure:: /images/screenshot_manager_overview.png
 
 On the first image you can see the right click menu of the connection tab.
-Clicking the screenshot there will allow mRemoteNG to create a screenshot.
+Clicking the screenshot there will allow Huherko Remote to create a screenshot.
 
-The second image is where the screenshots are stored in mRemoteNG.
+The second image is where the screenshots are stored in Huherko Remote.
 Here you can store and then decide what to do with the images after you are done taking screenshots.
 
 Editing

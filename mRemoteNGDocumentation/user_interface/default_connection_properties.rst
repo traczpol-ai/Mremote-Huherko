@@ -5,7 +5,7 @@ Default Connection Properties
 Default connection properties are a template that is applied when creating new connections. You can set both property values (**Default Properties**) and inheritance settings (**Default Inheritance**) that will be set in new connections and folders.
 
 .. note::
-	Currently, default connection properties are saved within the user settings of mRemoteNG and not with the connection file. Sharing a connection file between multiple machines will not share default connection properties.
+	Currently, default connection properties are saved within the user settings of Huherko Remote and not with the connection file. Sharing a connection file between multiple machines will not share default connection properties.
 
 
 How to set them
@@ -80,6 +80,6 @@ Importing
 Connections and folders created by an import start with the default inheritance and with the default values for many
 (but not all) properties, such as protocol and the RDP display and redirection settings. Username, domain, password and hostname are not taken from the defaults.
 Any value that the imported file provides replaces the default.
-Some import formats set their own inheritance, for example importing from an mRemoteNG connection file keeps the inheritance stored in that file,
+Some import formats set their own inheritance, for example importing from a Huherko Remote connection file keeps the inheritance stored in that file,
 and the Active Directory import turns on inheritance for every property except Description on imported connections.
 Imported Active Directory folders retain the default inheritance settings.

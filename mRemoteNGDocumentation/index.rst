@@ -1,6 +1,11 @@
-*************************************
-Welcome to mRemoteNG's documentation!
-*************************************
+******************************************
+Welcome to Huherko Remote's documentation!
+******************************************
+
+Huherko Remote is a multi-protocol remote connections manager for Windows, based on
+`mRemoteNG <https://mremoteng.org>`_. Most of this documentation was written by the mRemoteNG team, and its
+pictures still show mRemoteNG. The files, folders and registry keys keep the name mRemoteNG on purpose:
+see :doc:`upgrade_from_mremoteng`.
 
 .. toctree::
    :maxdepth: 2
@@ -42,13 +47,12 @@ Welcome to mRemoteNG's documentation!
    
    variables_reference.rst
    external_tools_cheat_sheet.rst
+   upgrade_from_mremoteng.rst
    migrate.rst
-   Contribute <https://github.com/mRemoteNG/mRemoteNG/wiki>
+   Source code <https://github.com/traczpol-ai/Mremote-Huherko>
 
 .. toctree::
    :maxdepth: 2
    :caption: Contact Us
    
-   Chat <https://gitter.im/mRemoteNG/PublicChat>
-   Reddit <https://reddit.com/r/mremoteng>
    contact_mail.rst

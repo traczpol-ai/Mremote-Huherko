@@ -1,6 +1,6 @@
-# mRemoteNG Deployment Options
+# Huherko Remote Deployment Options
 
-This document explains the two deployment options for mRemoteNG and how to build each version.
+This document explains the two deployment options for Huherko Remote and how to build each version.
 
 ## Deployment Types
 
@@ -60,20 +60,18 @@ dotnet publish mRemoteNG\mRemoteNG.csproj `
 
 The new workflow file `Build_and_Release_mR-NB-MultiDeploy.yml` automatically builds all four variants:
 
-1. **x64 Framework-Dependent** - `mRemoteNG-YYYYMMDD-vX.X.X-NB-XXXX-x64-FD.zip`
-2. **x64 Self-Contained** - `mRemoteNG-YYYYMMDD-vX.X.X-NB-XXXX-x64-SC.zip`
-3. **ARM64 Framework-Dependent** - `mRemoteNG-YYYYMMDD-vX.X.X-NB-XXXX-arm64-FD.zip`
-4. **ARM64 Self-Contained** - `mRemoteNG-YYYYMMDD-vX.X.X-NB-XXXX-arm64-SC.zip`
+1. **x64 Framework-Dependent** - `HuherkoRemote-YYYYMMDD-vX.X.X-NB-XXXX-x64-FD.zip`
+2. **x64 Self-Contained** - `HuherkoRemote-YYYYMMDD-vX.X.X-NB-XXXX-x64-SC.zip`
+3. **ARM64 Framework-Dependent** - `HuherkoRemote-YYYYMMDD-vX.X.X-NB-XXXX-arm64-FD.zip`
+4. **ARM64 Self-Contained** - `HuherkoRemote-YYYYMMDD-vX.X.X-NB-XXXX-arm64-SC.zip`
 
 ### Workflow Triggers
 
-The workflow runs when:
-- You push to `v1.78.2-dev` branch with commit message containing "NB release"
-- You manually trigger via workflow_dispatch
+The workflow runs only when you start it by hand (workflow_dispatch).
 
 ### Release Output
 
-All four zip files are uploaded to a single GitHub Release with clear descriptions:
+All four zip files are uploaded to a single draft of a GitHub Release, which nobody sees until you publish it, with clear descriptions:
 - Framework-Dependent versions are marked as requiring .NET 11 Runtime
 - Self-Contained versions are marked as portable/no installation needed
 
@@ -129,7 +127,7 @@ Consider offering both options:
 Self-contained builds use these optimizations:
 - `PublishReadyToRun=true` - AOT compilation for faster startup
 - `IncludeNativeLibrariesForSelfExtract=true` - Bundle native dependencies
-- `PublishSingleFile=false` - Keep files separate for better compatibility with mRemoteNG's plugin system
+- `PublishSingleFile=false` - Keep files separate for better compatibility with Huherko Remote's plugin system
 
 ## File Size Comparison
 

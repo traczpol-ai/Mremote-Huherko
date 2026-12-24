@@ -2,7 +2,7 @@
 
 ## Overview
 
-This feature provides a development-only options management system for mRemoteNG that allows manual addition, editing, and deletion of application options at runtime. The system is only available in DEBUG builds and is automatically initialized during application startup.
+This feature provides a development-only options management system for Huherko Remote that allows manual addition, editing, and deletion of application options at runtime. The system is only available in DEBUG builds and is automatically initialized during application startup.
 
 ## Architecture
 
@@ -58,7 +58,7 @@ CREATE INDEX idx_options_category ON options(category);
 
 ### Accessing the Options Management UI
 
-1. Open mRemoteNG in DEBUG build
+1. Open Huherko Remote in DEBUG build
 2. Go to **Tools → Options** (or press Ctrl+O)
 3. In the Options dialog, you'll see a new page: **"Options Management (Dev)"**
 4. This page is only visible in DEBUG builds
@@ -122,8 +122,8 @@ var categoryOptions = await repository.GetOptionsByCategoryAsync("Development");
 
 ## Data Location
 
-The options database file (`mremoteng.options.db`) is stored in the same directory as other mRemoteNG settings, typically:
-- Windows: `%AppData%\mRemoteNG\`
+The options database file (`mremoteng.options.db`) is stored in the same directory as other Huherko Remote settings, typically:
+- Windows: `%AppData%\mRemoteNG Connection Manager\`
 
 ## Conditional Compilation
 
@@ -206,4 +206,4 @@ To add more functionality:
 
 ## Credits
 
-Developed for mRemoteNG as a development utility to simplify options management during development and testing phases.
+Developed for Huherko Remote as a development utility to simplify options management during development and testing phases.
