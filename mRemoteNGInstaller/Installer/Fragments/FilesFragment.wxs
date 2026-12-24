@@ -14,10 +14,6 @@
                 <Exclude Files="$(var.HarvestPath)\**\*.pdb" />
                 <!-- The build output has native assets for every platform; x64 ones are added below -->
                 <Exclude Files="$(var.HarvestPath)\runtimes\**" />
-                <!-- Plugins belong to the user. Installer.wixproj defines this only when the folder exists -->
-                <?ifdef HasPluginsFolder?>
-                <Exclude Files="$(var.HarvestPath)\Plugins\**" />
-                <?endif?>
             </Files>
             <Files Include="$(var.HarvestPath)\mRemoteNG.pdb;$(var.HarvestPath)\ObjectListView.pdb" />
             <Files Subdirectory="runtimes\win" Include="$(var.HarvestPath)\runtimes\win\**" />

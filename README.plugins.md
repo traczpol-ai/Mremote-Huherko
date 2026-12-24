@@ -1,40 +1,28 @@
 # Plugin build and install workflow
 
-This repository now separates the app solution from the plugin solution.
+The plugins come with mRemoteNG: the MSI installer and the ZIP files contain all of them. The app loads them from its `Plugins` folder at runtime.
 
 ## Build the plugins
 
-From the repository root on Windows using the Visual Studio 2026 toolchain:
+From the repository root on Windows using the MSBuild.exe of Visual Studio 2026, after building `mRemoteNG.csproj` with the same configuration and platform:
 
 ```powershell
-& "$env:ProgramFiles(x86)\Microsoft Visual Studio\2026\Enterprise\MSBuild\Current\Bin\MSBuild.exe" mRemoteNG.Plugins.sln /p:Configuration=Release /p:Platform=x64
+msbuild mRemoteNG.Plugins.proj /restore /p:Configuration=Release /p:Platform=x64
 ```
 
-If you do not use the Enterprise edition folder name, replace it with your installed VS2026 edition (Community, Professional, or Enterprise).
+This builds the plugins and copies them into the `Plugins` folder of the app build:
 
-This builds the shared contract assembly and the plugin assemblies:
-
-- `mRp.Contracts.dll`
 - `mRp.ARD.dll`
 - `mRp.PortScan.dll`
 - `mRp.SshTransfer.dll`
 - `mRp.AWS.dll`
 - `mRp.MultiAddress.dll`
 
-## Install into the app
+For development, `mRemoteNG.Plugins.sln` has the plugins together with their tests. It does not copy anything into the app.
 
-After building, copy the generated plugin DLLs into the app's default plugin folder, while keeping the shared contracts assembly in the app's `Assemblies` folder:
+A new plugin has to be added to `mRemoteNG.Plugins.proj` and to the list in `Installer.wixproj`, which stops the installer build if one is missing.
 
-The example below uses the x64 output path. For ARM64 builds, replace `x64` with `arm64`.
-
-```powershell
-Copy-Item .\mRemoteNG.PluginContracts\bin\x64\Release\net11.0-windows10.0.26100.0\mRp.Contracts.dll .\mRemoteNG\bin\x64\Release\Assemblies\
-Copy-Item .\mRemoteNG.Plugins.ARD\bin\x64\Release\net11.0-windows10.0.26100.0\mRp.ARD.dll .\mRemoteNG\bin\x64\Release\Plugins\
-Copy-Item .\mRemoteNG.Plugins.PortScan\bin\x64\Release\net11.0-windows10.0.26100.0\mRp.PortScan.dll .\mRemoteNG\bin\x64\Release\Plugins\
-Copy-Item .\mRemoteNG.Plugins.SshTransfer\bin\x64\Release\net11.0-windows10.0.26100.0\mRp.SshTransfer.dll .\mRemoteNG\bin\x64\Release\Plugins\
-Copy-Item .\mRemoteNG.Plugins.AWS\bin\x64\Release\net11.0-windows10.0.26100.0\mRp.AWS.dll .\mRemoteNG\bin\x64\Release\Plugins\
-Copy-Item .\mRemoteNG.Plugins.MultiAddress\bin\x64\Release\net11.0-windows10.0.26100.0\mRp.MultiAddress.dll .\mRemoteNG\bin\x64\Release\Plugins\
-```
+## Where the app looks
 
 The app looks for plugin DLLs in:
 
@@ -42,7 +30,7 @@ The app looks for plugin DLLs in:
 <app output folder>\Plugins
 ```
 
-If other folders are set in Options > Plugins, they are used instead; separate several folders with `;`. DLLs in the app output folder itself are always scanned too. Subfolders are not.
+This folder is always used. Folders set in Options > Plugins are searched after it; separate several with `;`. DLLs in the app output folder itself are scanned last. Subfolders are not. If two folders have a DLL of the same name, the first one is used, so an old copy of a bundled plugin does no harm.
 
 Close mRemoteNG before you replace a plugin DLL. Plugins are loaded at startup, and again when the Plugins page is saved or refreshed, but the Tools menu shows a newly added plugin only after a restart.
 
@@ -52,7 +40,7 @@ A plugin is not loaded if its ID is in the list of disabled plugins, if it needs
 
 Uploads one file at a time over SCP or SFTP. The user documentation is in [ssh_file_transfer.rst](mRemoteNGDocumentation/user_interface/ssh_file_transfer.rst).
 
-- **Dependencies:** SSH.NET is a dependency of the app too and is in its `Assemblies` folder, so only the plugin DLL has to be copied. Build both from the same sources, so that the versions match.
+- **Dependencies:** SSH.NET is a dependency of the app too and is in its `Assemblies` folder, so the plugin has no other files. Build both from the same sources, so that the versions match.
 - **Authentication:** user name and password only. There is no support for private keys, SSH agents or keyboard-interactive authentication.
 - **Host keys:** checked before the credentials are sent. A new or changed key is trusted only after the user confirms its SHA-256 fingerprint; without a user to ask, the connection is refused. Ed25519, ECDSA and RSA keys are supported, host certificates are not.
 - **Known hosts:** `ssh-transfer-known-hosts` in the settings directory of the app, which is `%AppData%\mRemoteNG Connection Manager`, or the app folder in the portable edition. The host passes that directory to plugins through `IPluginStorageContext`; without it the plugin does not connect. The format is its own, and the keys of PuTTY and OpenSSH are not read. A damaged file blocks all transfers until it is repaired or deleted.
@@ -67,5 +55,6 @@ Uploads one file at a time over SCP or SFTP. The user documentation is in [ssh_f
 - Keep `mRp.Contracts.dll` in the app's `Assemblies` directory so it resolves like the other runtime dependencies.
 - Apple Remote Desktop connections require the `mRp.ARD.dll` plugin. VNC remains built into the app.
 - The repository's `NuGet.Config` uses the checked-in `VncSharpCore.2.0.0.nupkg` local feed because this release is not published on NuGet.org.
+- Plugins of your own belong in a separate folder set in Options > Plugins, or in `Plugins` under another file name. The installer leaves files that it did not install.
 - Do not keep plugin projects inside the main `mRemoteNG.sln` unless you intentionally want the app solution to build them too.
 - The app project does not reference the plugin projects directly anymore; it loads them from the plugin folder at runtime.

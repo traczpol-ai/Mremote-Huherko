@@ -250,6 +250,11 @@ jobs:
           & $env:MSBUILD_EXE mRemoteNG\mRemoteNG.csproj /p:Configuration=Release /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
           if ($LASTEXITCODE -ne 0) { throw "Application build failed with exit code $LASTEXITCODE" }
 
+      - name: Build plugins into the application
+        run: |
+          & $env:MSBUILD_EXE mRemoteNG.Plugins.proj /restore /p:Configuration=Release /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
+          if ($LASTEXITCODE -ne 0) { throw "Plugin build failed with exit code $LASTEXITCODE" }
+
       - name: Build installer
         run: |
           & $env:MSBUILD_EXE mRemoteNGInstaller\Installer\Installer.wixproj /restore /p:Configuration=Release /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
@@ -273,7 +278,6 @@ jobs:
             'symbols other than mRemoteNG.pdb and ObjectListView.pdb' = '^(?!(mRemoteNG|ObjectListView)\.pdb$).*\.pdb$'
             'native assets of other operating systems'                = '^runtimes\\(?!win)[^\\]+\\'
             'native assets of other Windows architectures'            = '^runtimes\\win[^\\]*-(x86|arm|arm64)\\'
-            'plugins, which are installed separately'                 = '^Plugins\\'
           }
 
           $msi = @(Get-ChildItem -Path mRemoteNGInstaller\Installer\bin\x64\Release -Filter *.msi -File -Recurse)

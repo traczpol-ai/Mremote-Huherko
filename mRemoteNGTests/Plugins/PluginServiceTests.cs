@@ -1,6 +1,7 @@
 ﻿#nullable enable
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Threading;
@@ -170,6 +171,37 @@ public class PluginServiceTests
         string[] actual = service.GetPluginDirectories().ToArray();
 
         Assert.That(actual, Is.EqualTo(expected.Select(path => System.IO.Path.GetFullPath(path)).ToArray()));
+    }
+
+    [Test]
+    public void GetPluginFiles_PrefersTheApplicationFolderAndStillUsesTheConfiguredOne()
+    {
+        PluginService service = new();
+        string bundledDirectory = service.GetDefaultPluginDirectory();
+        string ownDirectory = Directory.CreateTempSubdirectory("mRemoteNG-plugins-").FullName;
+        string bundled = Path.Combine(bundledDirectory, "tests.Bundled.dll");
+        string ownCopy = Path.Combine(ownDirectory, "Tests.bundled.dll");
+        string own = Path.Combine(ownDirectory, "tests.Own.dll");
+        bool existed = Directory.Exists(bundledDirectory);
+        try
+        {
+            Directory.CreateDirectory(bundledDirectory);
+            foreach (string file in new[] { bundled, ownCopy, own })
+                File.WriteAllText(file, string.Empty);
+            Settings.Default.PluginFolderPath = ownDirectory;
+
+            string[] files = service.GetPluginFiles().ToArray();
+
+            Assert.That(files, Does.Contain(bundled));
+            Assert.That(files, Does.Contain(own));
+            Assert.That(files, Does.Not.Contain(ownCopy));
+        }
+        finally
+        {
+            File.Delete(bundled);
+            if (!existed) Directory.Delete(bundledDirectory);
+            Directory.Delete(ownDirectory, true);
+        }
     }
 
     [Test]

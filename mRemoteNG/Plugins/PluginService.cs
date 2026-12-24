@@ -96,42 +96,30 @@ public sealed class PluginService
         Version hostVersion = Assembly.GetExecutingAssembly().GetName().Version ?? new Version(0, 0);
         PluginContext pluginContext = _pluginContext ?? new PluginContext(new PluginConnectionImportService(), new PluginMessageWriter(), new PluginResources());
 
-        foreach (string pluginDirectory in GetPluginSearchDirectories())
+        foreach (string pluginPath in GetPluginFiles())
         {
-            if (!Directory.Exists(pluginDirectory))
+            App.Runtime.MessageCollector.AddMessage(Messages.MessageClass.InformationMsg, $"Plugin candidate: '{pluginPath}'.", true);
+
+            try
             {
-                App.Runtime.MessageCollector.AddMessage(Messages.MessageClass.WarningMsg, $"Plugin scan directory not found: '{pluginDirectory}'.", true);
-                continue;
+                Assembly assembly = AssemblyLoadContext.Default.LoadFromAssemblyPath(pluginPath);
+                App.Runtime.MessageCollector.AddMessage(Messages.MessageClass.InformationMsg, $"Loaded plugin assembly '{pluginPath}' successfully.", true);
+
+                List<IPlugin> discoveredPlugins = DiscoverPlugins(assembly, pluginContext, hostVersion).ToList();
+                App.Runtime.MessageCollector.AddMessage(Messages.MessageClass.InformationMsg, $"Assembly '{pluginPath}' discovered {discoveredPlugins.Count} plugin(s).", true);
+
+                foreach (IPlugin plugin in discoveredPlugins)
+                {
+                    entries.Add(new PluginCatalogEntry(
+                        plugin.Id,
+                        plugin.Id,
+                        plugin.Version?.ToString() ?? string.Empty,
+                        !disabledPluginIds.Contains(plugin.Id)));
+                }
             }
-
-            string[] pluginFiles = Directory.EnumerateFiles(pluginDirectory, "*.dll", SearchOption.TopDirectoryOnly).ToArray();
-            App.Runtime.MessageCollector.AddMessage(Messages.MessageClass.InformationMsg, $"Plugin scan directory '{pluginDirectory}' found {pluginFiles.Length} DLL(s).", true);
-
-            foreach (string pluginPath in pluginFiles)
+            catch (Exception ex)
             {
-                App.Runtime.MessageCollector.AddMessage(Messages.MessageClass.InformationMsg, $"Plugin candidate: '{pluginPath}'.", true);
-
-                try
-                {
-                    Assembly assembly = AssemblyLoadContext.Default.LoadFromAssemblyPath(pluginPath);
-                    App.Runtime.MessageCollector.AddMessage(Messages.MessageClass.InformationMsg, $"Loaded plugin assembly '{pluginPath}' successfully.", true);
-
-                    List<IPlugin> discoveredPlugins = DiscoverPlugins(assembly, pluginContext, hostVersion).ToList();
-                    App.Runtime.MessageCollector.AddMessage(Messages.MessageClass.InformationMsg, $"Assembly '{pluginPath}' discovered {discoveredPlugins.Count} plugin(s).", true);
-
-                    foreach (IPlugin plugin in discoveredPlugins)
-                    {
-                        entries.Add(new PluginCatalogEntry(
-                            plugin.Id,
-                            plugin.Id,
-                            plugin.Version?.ToString() ?? string.Empty,
-                            !disabledPluginIds.Contains(plugin.Id)));
-                    }
-                }
-                catch (Exception ex)
-                {
-                    App.Runtime.MessageCollector.AddExceptionMessage($"Failed to inspect plugin assembly '{pluginPath}'.", ex);
-                }
+                App.Runtime.MessageCollector.AddExceptionMessage($"Failed to inspect plugin assembly '{pluginPath}'.", ex);
             }
         }
 
@@ -150,38 +138,31 @@ public sealed class PluginService
         HashSet<string> disabledPluginIds = GetDisabledPluginIds();
         Version hostVersion = Assembly.GetExecutingAssembly().GetName().Version ?? new Version(0, 0);
 
-        foreach (string pluginDirectory in GetPluginSearchDirectories())
+        foreach (string pluginPath in GetPluginFiles())
         {
-            if (!Directory.Exists(pluginDirectory))
+            try
             {
-                continue;
-            }
-
-            foreach (string pluginPath in Directory.EnumerateFiles(pluginDirectory, "*.dll", SearchOption.TopDirectoryOnly))
-            {
-                try
+                Assembly assembly = AssemblyLoadContext.Default.LoadFromAssemblyPath(pluginPath);
+                foreach (IPlugin plugin in DiscoverPlugins(assembly, _pluginContext, hostVersion))
                 {
-                    Assembly assembly = AssemblyLoadContext.Default.LoadFromAssemblyPath(pluginPath);
-                    foreach (IPlugin plugin in DiscoverPlugins(assembly, _pluginContext, hostVersion))
+                    if (disabledPluginIds.Contains(plugin.Id))
                     {
-                        if (disabledPluginIds.Contains(plugin.Id))
-                        {
-                            continue;
-                        }
-
-                        if (_plugins.Any(existingPlugin => string.Equals(existingPlugin.Id, plugin.Id, StringComparison.OrdinalIgnoreCase)))
-                        {
-                            App.Runtime.MessageCollector.AddMessage(Messages.MessageClass.WarningMsg, $"Skipping duplicate plugin '{plugin.Id}'.", true);
-                            continue;
-                        }
-
-                        _plugins.Add(plugin);
+                        continue;
                     }
+
+                    if (_plugins.Any(existingPlugin => string.Equals(existingPlugin.Id, plugin.Id, StringComparison.OrdinalIgnoreCase)))
+                    {
+                        App.Runtime.MessageCollector.AddMessage(Messages.MessageClass.WarningMsg, $"Skipping duplicate plugin '{plugin.Id}'.", true);
+                        continue;
+                    }
+
+                    _plugins.Add(plugin);
+                    App.Runtime.MessageCollector.AddMessage(Messages.MessageClass.InformationMsg, $"Loaded plugin '{plugin.Id}' {plugin.Version} from '{pluginPath}'.", true);
                 }
-                catch (Exception ex)
-                {
-                    App.Runtime.MessageCollector.AddExceptionMessage($"Failed to load plugin assembly '{pluginPath}'.", ex);
-                }
+            }
+            catch (Exception ex)
+            {
+                App.Runtime.MessageCollector.AddExceptionMessage($"Failed to load plugin assembly '{pluginPath}'.", ex);
             }
         }
 
@@ -228,16 +209,34 @@ public sealed class PluginService
         return plugins;
     }
 
-    private IEnumerable<string> GetPluginSearchDirectories()
+    /// <summary>
+    /// The DLLs to look for plugins in. The Plugins folder of the application comes first and is always
+    /// used, because it holds the plugins that belong to this version. A file with the same name in another
+    /// folder is an older or a second copy of the same plugin, which cannot be loaded beside it.
+    /// </summary>
+    internal IReadOnlyCollection<string> GetPluginFiles()
     {
-        List<string> directories = [.. GetPluginDirectories()];
-        string appBaseDirectory = AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
-        if (!directories.Any(directory => string.Equals(directory, appBaseDirectory, StringComparison.OrdinalIgnoreCase)))
+        Dictionary<string, string> files = new(StringComparer.OrdinalIgnoreCase);
+        List<string> directories = [GetDefaultPluginDirectory(), .. GetPluginDirectories(), AppContext.BaseDirectory];
+
+        foreach (string directory in directories.Select(Path.TrimEndingDirectorySeparator).Distinct(StringComparer.OrdinalIgnoreCase))
         {
-            directories.Add(appBaseDirectory);
+            if (!Directory.Exists(directory))
+            {
+                App.Runtime.MessageCollector.AddMessage(Messages.MessageClass.WarningMsg, $"Plugin scan directory not found: '{directory}'.", true);
+                continue;
+            }
+
+            foreach (string file in Directory.EnumerateFiles(directory, "*.dll", SearchOption.TopDirectoryOnly))
+            {
+                if (!files.TryAdd(Path.GetFileName(file), file))
+                {
+                    App.Runtime.MessageCollector.AddMessage(Messages.MessageClass.WarningMsg, $"Skipping '{file}', because '{files[Path.GetFileName(file)]}' is used.", true);
+                }
+            }
         }
 
-        return directories.Distinct(StringComparer.OrdinalIgnoreCase);
+        return files.Values;
     }
 
     private static IEnumerable<Type> GetLoadableTypes(Assembly assembly)

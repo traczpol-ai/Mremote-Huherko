@@ -7,27 +7,19 @@ SSH File Transfer
 SSH File Transfer uploads a file to a remote host over SSH, using either
 **SFTP** or **SCP**. It only uploads, and one file at a time.
 
-SSH File Transfer is a plugin, ``mRp.SshTransfer.dll``. See `Installing the plugin`_.
+SSH File Transfer is a plugin, ``mRp.SshTransfer.dll``. It comes with mRemoteNG. See `Turning the plugin off`_.
 
 Prerequisites
 =============
-- The plugin must be installed and enabled.
+- The plugin must be enabled, which is the default.
 - The remote host must run an SSH server that can be reached on its port (default 22).
   SFTP needs the SFTP subsystem of the server, SCP needs the ``scp`` program on the server.
 - The server must accept password authentication. Private keys, SSH agents (such as Pageant)
   and keyboard-interactive authentication are not supported.
 - The account must be able to write to the remote folder.
 
-Installing the plugin
-=====================
-The plugin is built separately from mRemoteNG. The steps to build it are in ``README.plugins.md`` in the
-source repository.
-
-1. Close mRemoteNG.
-2. Copy ``mRp.SshTransfer.dll`` to the :file:`Plugins` folder next to :file:`mRemoteNG.exe`, or to a folder
-   listed under :menuselection:`File --> Options --> Plugins`.
-3. Start mRemoteNG.
-
+Turning the plugin off
+======================
 :menuselection:`File --> Options --> Plugins` lists the plugins that were found and lets you turn each of
 them off. After a change there, the :menuselection:`Tools` menu is updated the next time mRemoteNG starts.
 
