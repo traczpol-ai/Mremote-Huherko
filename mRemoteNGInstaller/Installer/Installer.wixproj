@@ -11,18 +11,14 @@
     <SuppressPdbOutput>true</SuppressPdbOutput>
     <DefineConstants>InstallerSolutionDir=$(MSBuildProjectDirectory)\..\..\;HarvestPath=$(MSBuildProjectDirectory)\..\..\mRemoteNG\bin\x64\$(Configuration)</DefineConstants>
     <DefineConstants Condition="Exists('$(MSBuildProjectDirectory)\..\..\mRemoteNG\bin\x64\$(Configuration)\Plugins')">$(DefineConstants);HasPluginsFolder=yes</DefineConstants>
+    <DefineConstants Condition="'$(TestProductVersion)' != ''">$(DefineConstants);ProductVersion=$(TestProductVersion)</DefineConstants>
     <OutputPath>bin\$(Platform)\$(Configuration)\</OutputPath>
     <IntermediateOutputPath>obj\$(Platform)\$(Configuration)\</IntermediateOutputPath>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="WixToolset.UI.wixext" />
-    <PackageReference Include="WixToolset.Netfx.wixext" />
     <PackageReference Include="WixToolset.Util.wixext" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\CustomActions\CustomActions.csproj" RefTargetDir="INSTALLDIR" DoNotHarvest="true" />
   </ItemGroup>
 
   <ItemGroup>

@@ -80,7 +80,7 @@ For a detailed feature list and general usage support, refer to the [Documentati
 
 This project must be built on Windows using Visual Studio 2026 tooling and the .NET 11 SDK. Use the MSBuild.exe from the Visual Studio 2026 installation instead of the .NET Core `dotnet build` fallback; the Windows desktop project requires the Visual Studio build environment and COM/desktop targets.
 
-The application, libraries, plugins, and tests target .NET 11. The WiX installer custom actions remain on .NET Framework 4.8.1 for DTF hosting compatibility.
+The application, libraries, plugins, and tests target .NET 11. The installer runs no .NET code of its own.
 
 For local builds, prefer:
 
