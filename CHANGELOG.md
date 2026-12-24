@@ -47,6 +47,7 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - the package Windows API Code Pack, whose license does not fit the GPL. The folder dialogs in Options > Backup and Options > Plugins are now those of Windows Forms
 - the package VaultSharp, whose license (Apache 2.0) does not fit the GPL 2. Requests to HashiCorp Vault and OpenBao are now made by code of this project; the supported secrets engines, the settings and the messages stay the same
 - the packages Microsoft.Data.Sqlite and SQLitePCLRaw, because the license of the second (Apache 2.0) does not fit the GPL 2. Settings and profiles databases are now opened by code of this project with the same SQLite library; existing databases open without a conversion
+- the AWS SDK, for the same reason. The lookup of EC2 instances is now made by code of this project; it no longer fails for an account that has an instance without tags
 
 ## [1.78.2]
 ### Fixed
