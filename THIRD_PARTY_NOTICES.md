@@ -29,7 +29,6 @@ package declares. `Tools/Test-LicenseCompliance.ps1` checks this list in every b
 | Microsoft.Bcl.AsyncInterfaces | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | Microsoft.Bcl.Cryptography | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | Microsoft.Data.Sqlite.Core | MIT | © Microsoft Corporation. All rights reserved. | https://docs.microsoft.com/dotnet/standard/data/sqlite/ |
-| Microsoft.Extensions.Caching.Memory | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | Microsoft.Extensions.Configuration | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | Microsoft.Extensions.Configuration.FileExtensions | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | Microsoft.Extensions.Configuration.Json | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |

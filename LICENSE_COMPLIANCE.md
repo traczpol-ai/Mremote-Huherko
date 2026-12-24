@@ -48,7 +48,7 @@ version and claims nothing about the code of others.
 
 ## Components
 
-`THIRD_PARTY_NOTICES.md` lists the 48 packages and the other components. By license:
+`THIRD_PARTY_NOTICES.md` lists the 47 packages and the other components. By license:
 
 | License | Components |
 |-|-|
