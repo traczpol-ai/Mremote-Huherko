@@ -1,4 +1,5 @@
 ﻿using mRemoteNG.App.Info;
+using mRemoteNG.Config.DatabaseConnectors;
 using mRemoteNG.Config.Putty;
 using mRemoteNG.Connection;
 using mRemoteNG.Credential;
@@ -235,9 +236,10 @@ namespace mRemoteNG.App
                 if (Properties.OptionsDBsPage.Default.UseSQLServer)
                 {
                     MessageCollector.AddExceptionMessage(Language.LoadFromSqlFailed, ex);
+                    string content = ex is SqlServerOdbcDriverMissingException ? ex.Message : Language.LoadFromSqlFailedContent;
                     TaskAnswer answer = new TaskPrompt(Language.LoadFromSqlFailed)
                     {
-                        Content = Language.LoadFromSqlFailedContent,
+                        Content = content,
                         Details = MiscTools.GetExceptionMessageRecursive(ex),
                         Commands = [Language._TryAgain, Language.CommandOpenConnectionFile, string.Format(Language.CommandExitProgram, Application.ProductName)],
                         Icon = MessageBoxIcon.Error

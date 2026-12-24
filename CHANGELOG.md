@@ -17,6 +17,7 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - the installer uses the standard dialogs of the WiX Toolset, which show the Disk Usage button again
 - the program files as a whole are distributed under the GPL 3; LICENSE_COMPLIANCE.md gives the reasons and the open questions
 - the MSI installer is built with WiX built from its source code instead of the released packages, whose use is subject to a maintenance fee agreement
+- connections stored in Microsoft SQL Server now need the Microsoft ODBC Driver 18 for SQL Server (17 works too), which has to be installed from [Microsoft](https://learn.microsoft.com/sql/connect/odbc/download-odbc-driver-for-sql-server). It is not part of the installer, because its license does not fit the GPL. Without it a message says so, and settings and connections stay as they are. The SQL Server options, the database and MySQL do not change
 ### Fixed
 - fixed the start menu shortcuts License, Readme and Credits of the MSI installer, which led to files that were not installed
 - fixed the RDP load balance info losing its end when it contains characters outside of ASCII
@@ -26,6 +27,9 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - the dark theme shows a readable selection and visible lines in the connection tree, and themed controls in Options > Security and Options > Backup
 - the search box above the connection tree no longer shows the button that clears it while it is empty, in languages other than English
 - added missing Polish translations, among them the Sessions menu, colors, and the pages Plugins, Backup and Startup/Exit
+- fixed the upgrade of a SQL Server database with connections from version 2.8 to 3.1 of its tables, which always failed, so that changes were not saved
+- fixed the options on other pages not being saved when the SQL Server set in Options could not be reached
+- Test connection now names the reason of a failed SQL Server connection also when Windows is not in English
 ### Security
 - Huherko Remote does not check for updates, because it has no update server of its own yet. It never uses the one of mRemoteNG and never offers a mRemoteNG build, which would replace it. An administrator can set an HTTPS server as `UpdateAddress` in `mRemoteNG.dll.config`
 - the nightly build workflow no longer publishes anything by itself: it is started by hand and creates a draft
@@ -35,6 +39,7 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - every pull request is checked for packages with known vulnerabilities, for missing licenses and notices, and with CodeQL
 ### Removed
 - the programs of Visual Studio and Sysinternals in `Tools/exes`, and packages that nothing used, such as OpenTelemetry
+- the closed library Microsoft.Data.SqlClient.SNI.runtime and the package Microsoft.Data.SqlClient, whose license terms do not fit together with the GPL
 - the font Handel Gothic of the splash screen: it is a commercial font and nothing shows a right to distribute it
 - the package Windows API Code Pack, whose license does not fit the GPL. The folder dialogs in Options > Backup and Options > Plugins are now those of Windows Forms
 

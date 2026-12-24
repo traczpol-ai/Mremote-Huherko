@@ -26,7 +26,6 @@
     <PackageVersion Include="System.IO.Hashing" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Bcl.AsyncInterfaces" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
-    <PackageVersion Include="Microsoft.Data.SqlClient" Version="8.0.0" />
     <PackageVersion Include="Microsoft.Data.Sqlite" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Caching.Abstractions" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Caching.Memory" Version="11.0.1" />

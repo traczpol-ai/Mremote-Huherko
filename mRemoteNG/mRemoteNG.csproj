@@ -131,7 +131,6 @@
     <PackageReference Include="log4net" />
     <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" />
     <PackageReference Include="Microsoft.Bcl.Cryptography" />
-    <PackageReference Include="Microsoft.Data.SqlClient" />
     <PackageReference Include="Microsoft.Data.Sqlite" />
     <PackageReference Include="Microsoft.Web.WebView2" />
     <PackageReference Include="MySql.Data" />
@@ -583,7 +582,7 @@
       <!-- Reroute top-level third-party managed NuGet DLLs into Assemblies\. Native runtime
            assets stay at the publish root, as required by self-contained publishing. Items whose RelativePath
            already contains a path separator (e.g. runtimes\..., culture satellite folders)
-           are left untouched so the SQL Client SNI layout and satellite assemblies remain
+           are left untouched so the runtimes folder and satellite assemblies remain
            intact. The .NET shared-framework / runtime packs (Microsoft.NETCore.App.*,
            Microsoft.WindowsDesktop.App.*, Microsoft.AspNetCore.App.*) must stay next to the
            apphost in a self-contained publish so coreclr.dll / hostfxr.dll resolve, so they

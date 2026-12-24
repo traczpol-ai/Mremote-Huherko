@@ -1,9 +1,10 @@
-﻿using System.Data;
+﻿using System;
+using System.Data;
+using System.Data.Odbc;
 using mRemoteNG.Config.DatabaseConnectors;
 using mRemoteNG.Messages;
 using mRemoteNG.App;
 using MySql.Data.MySqlClient;
-using Microsoft.Data.SqlClient;
 using System.Runtime.Versioning;
 
 namespace mRemoteNG.Config.DataProviders
@@ -15,6 +16,9 @@ namespace mRemoteNG.Config.DataProviders
 
         public DataTable Load()
         {
+            if (DatabaseConnector is MSSqlDatabaseConnector)
+                return LoadFromSqlServer();
+
             DataTable dataTable = new();
             System.Data.Common.DbCommand dbQuery = DatabaseConnector.DbCommand("SELECT * FROM tblCons ORDER BY PositionID ASC");
             DatabaseConnector.AssociateItemToThisConnector(dbQuery);
@@ -26,6 +30,27 @@ namespace mRemoteNG.Config.DataProviders
                 dataTable.Load(dbDataReader);
             dbDataReader.Close();
             return dataTable;
+        }
+
+        private DataTable LoadFromSqlServer()
+        {
+            if (!DatabaseConnector.IsConnected)
+                OpenConnection();
+
+            DataTable dataTable = new();
+            using OdbcCommand selectCommand = (OdbcCommand)DatabaseConnector.DbCommand("SELECT * FROM tblCons ORDER BY PositionID ASC");
+            using OdbcDataAdapter dataAdapter = new(selectCommand);
+            dataAdapter.FillSchema(dataTable, SchemaType.Source);
+
+            // The driver reports varchar(max) with the length 0, which would allow no text at all in it.
+            foreach (DataColumn column in dataTable.Columns)
+                if (column.DataType == typeof(string) && column.MaxLength == 0)
+                    column.MaxLength = -1;
+
+            dataAdapter.Fill(dataTable);
+
+            // Without a row the serializer makes the columns itself, as for a table that does not exist.
+            return dataTable.Rows.Count > 0 ? dataTable : new DataTable();
         }
 
         public void Save(DataTable dataTable)
@@ -40,24 +65,21 @@ namespace mRemoteNG.Config.DataProviders
                 OpenConnection();
             if (DatabaseConnector.GetType() == typeof(MSSqlDatabaseConnector))
             {
-                SqlConnection sqlConnection = (SqlConnection)DatabaseConnector.DbConnection();
-                using SqlTransaction transaction = sqlConnection.BeginTransaction(System.Data.IsolationLevel.Serializable);
-                using SqlCommand sqlCommand = new();
-                sqlCommand.Connection = sqlConnection;
-                sqlCommand.Transaction = transaction;
-                sqlCommand.CommandText = "SELECT * FROM tblCons";
-                using SqlDataAdapter dataAdapter = new();
-                dataAdapter.SelectCommand = sqlCommand;
+                OdbcConnection connection = (OdbcConnection)DatabaseConnector.DbConnection();
+                using OdbcTransaction transaction = connection.BeginTransaction(System.Data.IsolationLevel.Serializable);
+                using OdbcCommand selectCommand = new("SELECT * FROM tblCons", connection, transaction);
+                using OdbcDataAdapter dataAdapter = new(selectCommand);
 
-                SqlCommandBuilder builder = new(dataAdapter)
+                using OdbcCommandBuilder builder = new(dataAdapter)
                 {
                     // Avoid optimistic concurrency, check if it is necessary.
-                    ConflictOption = ConflictOption.OverwriteChanges
+                    ConflictOption = ConflictOption.OverwriteChanges,
+                    QuotePrefix = "[",
+                    QuoteSuffix = "]"
                 };
 
-                dataAdapter.UpdateCommand = builder.GetUpdateCommand();
-                dataAdapter.DeleteCommand = builder.GetDeleteCommand();
-                dataAdapter.InsertCommand = builder.GetInsertCommand();
+                // Added after the builder, which makes the command for each row in the same event.
+                dataAdapter.RowUpdating += (_, e) => SendTextAsUnicode(e.Command);
                 dataAdapter.Update(dataTable);
                 transaction.Commit();
             }
@@ -74,6 +96,32 @@ namespace mRemoteNG.Config.DataProviders
                 using MySqlCommandBuilder cb = new(dataAdapter);
                 dataAdapter.Update(dataTable);
                 transaction.Commit();
+            }
+        }
+
+        /// <summary>
+        /// The columns are varchar, and .NET sends a varchar parameter as UTF-8, which the driver takes for the code page
+        /// of Windows: every letter with an accent would be damaged. As Unicode, the server converts it to the
+        /// code page of the column. Plain ASCII stays varchar, because it is the same in all of them and the server cannot
+        /// always use the primary key to look for a Unicode value.
+        /// </summary>
+        private static void SendTextAsUnicode(OdbcCommand command)
+        {
+            if (command == null)
+                return;
+
+            foreach (OdbcParameter parameter in command.Parameters)
+            {
+                if (parameter.OdbcType is not (OdbcType.VarChar or OdbcType.Char or OdbcType.Text or OdbcType.NVarChar or OdbcType.NText))
+                    continue;
+
+                string text = parameter.Value as string ?? string.Empty;
+                int length = text.Length;
+                parameter.OdbcType = length > 4000 ? OdbcType.NText
+                    : System.Text.Ascii.IsValid(text) ? OdbcType.VarChar
+                    : OdbcType.NVarChar;
+                // The whole value, so that the server refuses one that is too long instead of getting it cut off.
+                parameter.Size = Math.Max(1, length);
             }
         }
 

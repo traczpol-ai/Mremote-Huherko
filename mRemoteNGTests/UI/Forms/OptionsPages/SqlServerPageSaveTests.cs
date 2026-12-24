@@ -283,6 +283,64 @@ namespace mRemoteNGTests.UI.Forms.OptionsPages
         }
 
         [Test]
+        public void TestConnectionSaysWhereToGetAMissingDriver()
+        {
+            StoreSettings(true, "sql01.example.local", "mRemoteNG", "", "");
+            SqlServerPage page = LoadPage();
+            page.Size = new System.Drawing.Size(656, 500);
+            page.CreateControl();
+            string shown = "";
+            page.ShowMessage = text => shown = text;
+            DatabaseConnectionTester tester = Substitute.For<DatabaseConnectionTester>();
+            tester.TestConnectivity(default, default, default, default, default, default)
+                  .ReturnsForAnyArgs(Task.FromResult(ConnectionTestResult.OdbcDriverMissing));
+            typeof(SqlServerPage).GetField("_databaseConnectionTester", BindingFlags.NonPublic | BindingFlags.Instance)
+                                 .SetValue(page, tester);
+            MethodInfo click = typeof(SqlServerPage).GetMethod("btnTestConnection_Click", BindingFlags.NonPublic | BindingFlags.Instance);
+
+            click.Invoke(page, [page.Controls.Find("btnTestConnection", true).Single(), EventArgs.Empty]);
+
+            Control result = page.Controls.Find("lblTestConnectionResults", true).Single();
+            System.Drawing.Size needed = TextRenderer.MeasureText(result.Text, result.Font,
+                new System.Drawing.Size(result.Width, int.MaxValue), TextFormatFlags.WordBreak | TextFormatFlags.TextBoxControl);
+            Assert.Multiple(() =>
+            {
+                Assert.That(shown, Does.Contain(SqlServerOdbcDriver.DownloadUrl));
+                Assert.That(result.Text, Does.Contain(Language.SqlServerOdbcDriverMissingShort));
+                Assert.That(needed.Height, Is.LessThanOrEqualTo(result.Height), "the message is cut off");
+            });
+        }
+
+        [Test]
+        public void SettingsAreKeptWhenTheDriverIsMissing()
+        {
+            StoreSettings(false, "sql01.example.local", "mRemoteNG", "mrng_login", "secret");
+            SqlServerPage page = LoadPage();
+            ((CheckBox)page.Controls.Find("chkUseSQLServer", true).Single()).Checked = true;
+            page.txtSQLServer.Text = "sql02.example.local";
+            Func<string, bool> isInstalled = SqlServerOdbcDriver.IsInstalled;
+            SqlServerOdbcDriver.IsInstalled = _ => false;
+            try
+            {
+                Assert.DoesNotThrow(page.SaveSettings);
+            }
+            finally
+            {
+                SqlServerOdbcDriver.IsInstalled = isInstalled;
+                Runtime.ConnectionsService.RemoteConnectionsSyncronizer?.Dispose();
+                Runtime.ConnectionsService.RemoteConnectionsSyncronizer = null;
+            }
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(OptionsDBsPage.Default.UseSQLServer, Is.True);
+                Assert.That(OptionsDBsPage.Default.SQLHost, Is.EqualTo("sql02.example.local"));
+                Assert.That(OptionPasswords.Unprotect(OptionsDBsPage.Default.SQLPass), Is.EqualTo("secret"));
+                Assert.That(Runtime.MessageCollector.Messages.Any(message => message.Text.Contains(SqlServerOdbcDriver.DownloadUrl)), Is.True);
+            });
+        }
+
+        [Test]
         public void TestConnectionRunsItsHandler()
         {
             SqlServerPage page = LoadPage();

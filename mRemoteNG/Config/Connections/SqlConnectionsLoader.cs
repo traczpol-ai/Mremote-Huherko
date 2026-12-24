@@ -31,7 +31,7 @@ namespace mRemoteNG.Config.Connections
 
         public ConnectionTreeModel Load()
         {
-            IDatabaseConnector connector = DatabaseConnectorFactory.DatabaseConnectorFromSettings();
+            using IDatabaseConnector connector = DatabaseConnectorFactory.DatabaseConnectorFromSettings();
             SqlDataProvider dataProvider = new(connector);
             SqlDatabaseMetaDataRetriever metaDataRetriever = new();
             SqlDatabaseVersionVerifier databaseVersionVerifier = new(connector);

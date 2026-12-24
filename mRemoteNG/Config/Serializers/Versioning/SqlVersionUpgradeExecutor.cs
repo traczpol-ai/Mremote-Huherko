@@ -22,7 +22,7 @@ namespace mRemoteNG.Config.Serializers.Versioning
                 dbCommand = databaseConnector.DbCommand(msSqlAlter);
                 dbCommand.Transaction = sqlTran;
                 dbCommand.ExecuteNonQuery();
-                dbCommand = databaseConnector.DbCommand(msSqlUpdate);
+                dbCommand = databaseConnector.ParameterizedCommand(msSqlUpdate, ("@confVersion", version.ToString()));
                 dbCommand.Transaction = sqlTran;
             }
             else if (databaseConnector.GetType() == typeof(MySqlDatabaseConnector))
@@ -32,18 +32,18 @@ namespace mRemoteNG.Config.Serializers.Versioning
                 dbCommand.ExecuteNonQuery();
                 dbCommand = databaseConnector.DbCommand(mySqlUpdate);
                 dbCommand.Transaction = sqlTran;
+                DbParameter pConfVersion = dbCommand.CreateParameter();
+                pConfVersion.ParameterName = "confVersion";
+                pConfVersion.Value = version.ToString();
+                pConfVersion.DbType = System.Data.DbType.String;
+                pConfVersion.Direction = System.Data.ParameterDirection.Input;
+                dbCommand.Parameters.Add(pConfVersion);
             }
             else
             {
                 throw new NotSupportedException("Unknown database back-end");
             }
 
-            DbParameter pConfVersion = dbCommand.CreateParameter();
-            pConfVersion.ParameterName = "confVersion";
-            pConfVersion.Value = version.ToString();
-            pConfVersion.DbType = System.Data.DbType.String;
-            pConfVersion.Direction = System.Data.ParameterDirection.Input;
-            dbCommand.Parameters.Add(pConfVersion);
             dbCommand.ExecuteNonQuery();
             sqlTran.Commit();
 

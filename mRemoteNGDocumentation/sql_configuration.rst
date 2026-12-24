@@ -16,6 +16,45 @@ The list below includes databases that are officially supported. Others may alre
 - MSSQL
 - MySQL
 
+.. _sql_odbc_driver:
+
+ODBC driver for Microsoft SQL Server
+====================================
+Huherko Remote connects to Microsoft SQL Server through the ODBC driver of Microsoft. The driver is not part of Huherko Remote and is
+not downloaded by it, because its license does not fit the license of this program. MySQL does not need it.
+
+Install it on every computer that uses a Microsoft SQL Server database:
+
+- Download **Microsoft ODBC Driver 18 for SQL Server**, x64, from `Microsoft <https://learn.microsoft.com/sql/connect/odbc/download-odbc-driver-for-sql-server>`_.
+- Run the installer as an administrator and accept the license of Microsoft.
+- Choose "Try again" in Huherko Remote or start it again. No option has to be changed.
+
+To install it on many computers without questions, for someone who has accepted the license::
+
+    msiexec /quiet /i msodbcsql.msi IACCEPTMSODBCSQLLICENSETERMS=YES
+
+"ODBC Driver 17 for SQL Server" is used if version 18 is not installed. The older drivers "SQL Server" and
+"SQL Server Native Client" are not used. Keep the driver up to date: a newer version of
+driver 18 is installed over the old one. The driver needs Windows 11 or Windows Server 2016 or later.
+
+If the driver is missing, Huherko Remote says so when it loads connections, saves them or tests the connection. The settings, the
+database and the connections that are open stay as they are.
+
+The connection is always encrypted and the certificate of the server is verified, unless "Trust server certificate" is set. Only
+LocalDB (``(localdb)\name``), which runs on the same computer and offers no encryption, is opened without it.
+
+Server names
+------------
+============================== ==============================================
+Server name or IP              Meaning
+============================== ==============================================
+``sql01``                      default port
+``sql01:1500``, ``sql01,1500`` port 1500
+``sql01\PROD``                 named instance, found by SQL Server Browser
+``fe80::1``, ``fe80::1,1500``  IPv6 address, without and with a port
+``[fe80::1]:1500``             the same with brackets
+============================== ==============================================
+
 Steps to configure your SQL Server
 ==================================
 - Create a new Database called "mRemoteNG" on your SQL Server.

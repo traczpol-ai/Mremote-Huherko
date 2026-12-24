@@ -1,6 +1,6 @@
 using System.Data.Common;
 using System.Threading.Tasks;
-using Microsoft.Data.SqlClient;
+using MySql.Data.MySqlClient;
 using mRemoteNG.Config.DatabaseConnectors;
 using mRemoteNG.Config.Serializers.ConnectionSerializers.Sql;
 using NUnit.Framework;
@@ -77,7 +77,7 @@ public class SqlDatabaseMetaDataRetrieverTests
 
     private sealed class StubDatabaseConnector(string database) : IDatabaseConnector
     {
-        private readonly SqlConnection _connection = new($"Server=unused;Database={database};");
+        private readonly MySqlConnection _connection = new($"Server=unused;Database={database};");
 
         public DbConnection DbConnection() => _connection;
         public DbCommand DbCommand(string dbCommand) => _connection.CreateCommand();
