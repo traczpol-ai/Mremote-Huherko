@@ -24,7 +24,7 @@ HuherkoRemote.Documentation/conf.py | The mRemoteNG Team | Copyright of the docu
 Tools/Test-LicenseCompliance.ps1 | 'mRemoteNG'|mRemoteNG Dev Team|/Mremote-Huherko/ | Checks that the origin is named
 
 # Guides for people who come from mRemoteNG
-README.md | mRemoteNG|mremoteng | Origin and takeover of the data
+README.md | mRemote(NG)?|mremoteng | Origin and takeover of the data
 MIGRATION.md | .* | Old and new names
 CONTRIBUTING.md | mRemoteNG | Difference between the projects
 SECURITY.md | mRemoteNG | Difference between the projects
@@ -82,7 +82,7 @@ HuherkoRemote/Security/SymmetricEncryption/DpapiCryptographyProvider.cs | mRemot
 
 # What the program shows
 HuherkoRemote/Language/* | (Based on|Na podstawie) mRemoteNG|official mRemoteNG release|oficjalne wydanie mRemoteNG | Origin in the About window
-HuherkoRemote/Language/* | [mM]Remote(/mRemoteNG|NG)?(?!\w*\.) | Messages about files and data of the original project
+HuherkoRemote/Language/* | [mM]Remote(/mRemoteNG|NG)?(?!\.(exe|dll)) | Messages about files and data of the original project
 HuherkoRemote/App/Info/GeneralAppInfo.cs | Of mRemoteNG | Links to the original project
 HuherkoRemote/UI/Menu/msMain/HelpMenu.cs | \(mRemoteNG\) | Marks links to the original project
 HuherkoRemote/App/Info/UpdateChannelInfo.cs | mRemoteNG|"[\w./]*mremoteng[\w./]*" | No updates from the original project

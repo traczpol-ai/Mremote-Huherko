@@ -69,7 +69,7 @@ namespace HuherkoRemote.Tests.UI
             graphics.GetResolutionScalingFactor().Returns(new SizeF(4, 2));
             var sut = new DisplayProperties(graphics);
 
-            var initialValue = Resources.TestImage;
+            var initialValue = Properties.Resources.TestImage;
             var scaledValue = sut.ScaleImage(initialValue);
 
             Assert.That(scaledValue.Height, Is.EqualTo(sut.ResolutionScalingFactor.Height * initialValue.Height));
@@ -82,7 +82,7 @@ namespace HuherkoRemote.Tests.UI
             graphics.GetResolutionScalingFactor().Returns(new SizeF(4, 2));
             var sut = new DisplayProperties(graphics);
 
-            var initialValue = Resources.TestImage;
+            var initialValue = Properties.Resources.TestImage;
             var scaledValue = sut.ScaleImage(initialValue);
 
             Assert.That(scaledValue.Width, Is.EqualTo(sut.ResolutionScalingFactor.Width * initialValue.Width));
