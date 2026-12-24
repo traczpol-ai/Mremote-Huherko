@@ -7,7 +7,6 @@
         UnknownDatabase,
         CredentialsRejected,
         UnknownError,
-        ServerCertificateNotTrusted,
-        OdbcDriverMissing
+        ServerCertificateNotTrusted
     }
 }

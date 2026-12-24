@@ -101,7 +101,7 @@ namespace mRemoteNG.Tools
 					return typeof(MySqlDateTime);
 				case "mssql":
 				default:
-					return typeof(DateTime);
+					return typeof(SqlDateTime);
 			}
 		}
 

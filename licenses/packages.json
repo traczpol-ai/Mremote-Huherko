@@ -11,6 +11,7 @@
     "ConsoleControl": { "declared": "https://github.com/dwmkerr/consolecontrol/LICENSE.md", "license": "MIT" },
     "ConsoleControlAPI": { "declared": "https://github.com/dwmkerr/consolecontrol/LICENSE.md", "license": "MIT" },
     "K4os.Hash.xxHash": { "declared": "https://raw.githubusercontent.com/MiloszKrajewski/K4os.Hash.xxHash/master/LICENSE", "license": "MIT" },
+    "Microsoft.Data.SqlClient.SNI.runtime": { "declared": "file: LICENSE.txt", "license": "Microsoft Software License Terms" },
     "Microsoft.Web.WebView2": { "declared": "file: LICENSE.txt", "license": "BSD-3-Clause" },
     "SQLite": { "declared": "file: LICENSE.txt", "license": "Public domain" },
     "SQLitePCLRaw.lib.e_sqlite3": { "declared": "file: LICENSE.txt", "license": "Public domain" },

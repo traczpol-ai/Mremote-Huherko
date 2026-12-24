@@ -240,15 +240,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         {
             Runtime.ConnectionsService.RemoteConnectionsSyncronizer?.Dispose();
             Runtime.ConnectionsService.RemoteConnectionsSyncronizer = new RemoteConnectionsSyncronizer(new SqlConnectionsUpdateChecker());
-            try
-            {
-                Runtime.ConnectionsService.LoadConnections(true, false, "");
-            }
-            catch (Exception ex)
-            {
-                // The connections that are open stay open, and the options on the other pages still have to be saved.
-                Runtime.MessageCollector.AddExceptionMessage(Language.LoadFromSqlFailed, ex, logOnly: false);
-            }
+            Runtime.ConnectionsService.LoadConnections(true, false, "");
         }
 
         private void DisableSql()
@@ -344,11 +336,6 @@ namespace mRemoteNG.UI.Forms.OptionsPages
                     UpdateConnectionImage(false);
                     lblTestConnectionResults.Text = BuildTestFailedMessage(Language.ServerCertificateNotTrusted);
                     break;
-                case ConnectionTestResult.OdbcDriverMissing:
-                    UpdateConnectionImage(false);
-                    lblTestConnectionResults.Text = BuildTestFailedMessage(Language.SqlServerOdbcDriverMissingShort);
-                    ShowMessage(string.Format(Language.SqlServerOdbcDriverMissing, SqlServerOdbcDriver.DownloadUrl));
-                    break;
                 case ConnectionTestResult.UnknownError:
                     UpdateConnectionImage(false);
                     lblTestConnectionResults.Text = BuildTestFailedMessage(Language.RdpErrorUnknown);
@@ -359,10 +346,6 @@ namespace mRemoteNG.UI.Forms.OptionsPages
                     break;
             }
         }
-
-        /// <summary>Shows a text that is too long for the label. Replaced by tests.</summary>
-        internal Action<string> ShowMessage { get; set; } = text =>
-            MessageBox.Show(text, Application.ProductName, MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
         private void UpdateConnectionImage(bool connectionSuccess)
         {

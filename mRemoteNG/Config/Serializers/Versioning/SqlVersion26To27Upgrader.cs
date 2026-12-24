@@ -2,7 +2,7 @@
 using mRemoteNG.Config.DatabaseConnectors;
 using mRemoteNG.Messages;
 using System;
-using System.Data.Odbc;
+using Microsoft.Data.SqlClient;
 using System.Runtime.Versioning;
 
 namespace mRemoteNG.Config.Serializers.Versioning
@@ -42,7 +42,7 @@ UPDATE tblRoot
                 System.Data.Common.DbCommand dbCommand = _databaseConnector.DbCommand(sqlText);
                 dbCommand.ExecuteNonQuery();
             }
-            catch (OdbcException)
+            catch (SqlException)
             {
                 // no-op
             }

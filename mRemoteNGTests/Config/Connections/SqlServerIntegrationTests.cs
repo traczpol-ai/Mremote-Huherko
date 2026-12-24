@@ -19,7 +19,6 @@ using mRemoteNG.Properties;
 using mRemoteNG.Security;
 using mRemoteNG.Tree;
 using mRemoteNG.Tree.Root;
-using mRemoteNGTests.TestHelpers;
 using NUnit.Framework;
 
 namespace mRemoteNGTests.Config.Connections;
@@ -30,10 +29,9 @@ namespace mRemoteNGTests.Config.Connections;
 /// authentication; the tests create databases of their own there and drop them. Without the variable they
 /// are ignored. The validation workflow sets it and fails when they did not run.
 /// </summary>
-[TestFixtureSource(typeof(SqlServerTestDrivers), nameof(SqlServerTestDrivers.Installed))]
 [NonParallelizable]
 [Category("SqlServer")]
-public class SqlServerIntegrationTests(string driver)
+public class SqlServerIntegrationTests
 {
     private const string Polish = "Zażółć gęślą jaźń ŁÓDŹ";
     private static readonly string Server = Environment.GetEnvironmentVariable("HUHERKO_TEST_SQLSERVER") ?? "";
@@ -46,7 +44,6 @@ public class SqlServerIntegrationTests(string driver)
     private MemoryDataProvider _localProperties;
     private DateTime _lastSqlUpdate;
     private string _database;
-    private IDisposable _driver;
 
     [SetUp]
     public void Setup()
@@ -54,7 +51,6 @@ public class SqlServerIntegrationTests(string driver)
         if (Server.Length == 0)
             Assert.Ignore("HUHERKO_TEST_SQLSERVER does not name a SQL Server.");
 
-        _driver = SqlServerTestDrivers.Use(driver);
         foreach (string name in SettingNames)
             _settings[name] = OptionsDBsPage.Default[name];
         _lastSqlUpdate = Runtime.ConnectionsService.LastSqlUpdate;
@@ -76,7 +72,6 @@ public class SqlServerIntegrationTests(string driver)
             OptionsDBsPage.Default[name] = _settings[name];
         _settings.Clear();
         Runtime.ConnectionsService.LastSqlUpdate = _lastSqlUpdate;
-        _driver.Dispose();
     }
 
     [Test]
@@ -461,37 +456,7 @@ public class SqlServerIntegrationTests(string driver)
     }
 
     [Test]
-    public async Task WithoutADriverNothingIsChanged()
-    {
-        Save(Tree(Connection("kept")));
-        ConnectionTreeModel tree = Load();
-        ConnectionsOf(tree).Single().Name = "changed";
-        Func<string, bool> isInstalled = SqlServerOdbcDriver.IsInstalled;
-        SqlServerOdbcDriver.IsInstalled = _ => false;
-        try
-        {
-            Assert.Throws<SqlServerOdbcDriverMissingException>(() => Load());
-            Assert.Throws<SqlServerOdbcDriverMissingException>(() => Save(tree));
-            Assert.That(await Test(_database, "", ""), Is.EqualTo(ConnectionTestResult.OdbcDriverMissing));
-            using SqlConnectionsUpdateChecker checker = new();
-            Assert.That(checker.IsUpdateAvailable(), Is.False);
-
-            // installed while the application is running
-            SqlServerOdbcDriver.IsInstalled = isInstalled;
-            Runtime.ConnectionsService.LastSqlUpdate = DateTime.MinValue.ToUniversalTime();
-            Assert.That(checker.IsUpdateAvailable(), Is.True);
-        }
-        finally
-        {
-            SqlServerOdbcDriver.IsInstalled = isInstalled;
-        }
-
-        Assert.Multiple(() =>
-        {
-            Assert.That(OptionsDBsPage.Default.SQLHost, Is.EqualTo(Server));
-            Assert.That(Query("SELECT Name FROM tblCons"), Is.EqualTo("kept"));
-        });
-    }
+    public void ProbeEncryption() => TestContext.Out.WriteLine("encrypt_option=" + Query("SELECT encrypt_option + ' ' + net_transport FROM sys.dm_exec_connections WHERE session_id = @@SPID"));
 
     private static Task<ConnectionTestResult> Test(string database, string user, string password) =>
         new DatabaseConnectionTester().TestConnectivity("mssql", Server, database, user, password, true);
@@ -612,9 +577,8 @@ public class SqlServerIntegrationTests(string driver)
         Execute(_database, $"UPDATE tblRoot SET ConfVersion = '{version}'");
     }
 
-    // InheritUseVmId may be NULL in a new table but not in an upgraded one, which makes no difference.
     private string Columns() => string.Join(Environment.NewLine, Table(
-            "SELECT column_name, data_type, character_maximum_length, is_nullable FROM information_schema.columns WHERE table_name = 'tblCons' AND column_name <> 'InheritUseVmId' ORDER BY column_name")
+            "SELECT column_name, data_type, character_maximum_length, is_nullable FROM information_schema.columns WHERE table_name = 'tblCons' ORDER BY column_name")
         .Rows.Cast<DataRow>().Select(row => string.Join(" ", row.ItemArray)));
 
     private object Query(string sql) => Table(sql).Rows[0][0];

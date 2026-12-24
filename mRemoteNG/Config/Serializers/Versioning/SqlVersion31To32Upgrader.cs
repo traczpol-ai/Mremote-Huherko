@@ -25,11 +25,12 @@ UPDATE tblCons SET TerminalBackend='PuttyNg' WHERE TerminalBackend IS NULL;
 UPDATE tblCons SET InheritTerminalBackend=0 WHERE InheritTerminalBackend IS NULL;
 ALTER TABLE tblCons MODIFY COLUMN InheritTerminalBackend tinyint NOT NULL;
 SET SQL_SAFE_UPDATES=1;";
-            // SQL Server compiles all of the text before it runs any, so a new column can only be used in an EXEC.
             const string msSqlAlter = @"
 ALTER TABLE tblCons ADD TerminalBackend varchar(32) NULL;
-ALTER TABLE tblCons ADD InheritTerminalBackend bit NOT NULL DEFAULT 0;
-EXEC('UPDATE tblCons SET TerminalBackend=''PuttyNg''');";
+ALTER TABLE tblCons ADD InheritTerminalBackend bit NULL;
+UPDATE tblCons SET TerminalBackend='PuttyNg' WHERE TerminalBackend IS NULL;
+UPDATE tblCons SET InheritTerminalBackend=0 WHERE InheritTerminalBackend IS NULL;
+ALTER TABLE tblCons ALTER COLUMN InheritTerminalBackend bit NOT NULL;";
             return SqlVersionUpgradeExecutor.Upgrade(_databaseConnector, _version, msSqlAlter, mySqlAlter);
         }
     }

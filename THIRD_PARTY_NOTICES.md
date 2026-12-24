@@ -28,6 +28,10 @@ package declares. `Tools/Test-LicenseCompliance.ps1` checks this list in every b
 | log4net | Apache-2.0 | Copyright © 2004 - 2026 The Apache Software Foundation | https://logging.apache.org/log4net/ |
 | Microsoft.Bcl.AsyncInterfaces | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | Microsoft.Bcl.Cryptography | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
+| Microsoft.Data.SqlClient | MIT | © Microsoft Corporation. All rights reserved. | https://aka.ms/sqlclientproject |
+| Microsoft.Data.SqlClient.Extensions.Abstractions | MIT | © Microsoft Corporation. All rights reserved. | https://aka.ms/sqlclientproject |
+| Microsoft.Data.SqlClient.Internal.Logging | MIT | © Microsoft Corporation. All rights reserved. | https://aka.ms/sqlclientproject |
+| Microsoft.Data.SqlClient.SNI.runtime | Microsoft Software License Terms | © Microsoft Corporation. All rights reserved. | https://aka.ms/sqlclientproject |
 | Microsoft.Data.Sqlite.Core | MIT | © Microsoft Corporation. All rights reserved. | https://docs.microsoft.com/dotnet/standard/data/sqlite/ |
 | Microsoft.Extensions.Caching.Memory | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | Microsoft.Extensions.Configuration | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
@@ -40,6 +44,7 @@ package declares. `Tools/Test-LicenseCompliance.ps1` checks this list in every b
 | Microsoft.IdentityModel.JsonWebTokens | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet |
 | Microsoft.IdentityModel.Logging | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet |
 | Microsoft.IdentityModel.Tokens | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet |
+| Microsoft.SqlServer.Server | MIT | © Microsoft Corporation. All rights reserved. | https://aka.ms/sqlclientproject |
 | Microsoft.Web.WebView2 | BSD-3-Clause | © Microsoft Corporation. All rights reserved. | https://aka.ms/webview |
 | Microsoft.Xaml.Behaviors.Wpf | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/Microsoft/XamlBehaviorsWpf |
 | MySql.Data | GPL-2.0-only WITH Universal-FOSS-exception-1.0 | Copyright © 2004, 2026, Oracle and/or its affiliates. | https://dev.mysql.com/downloads/ |

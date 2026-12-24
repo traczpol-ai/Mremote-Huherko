@@ -36,7 +36,7 @@ review does not choose one. The name change does not change the license: all cod
 | Keep copyright notices and the license text | GPL 2 section 1; MIT, BSD, Apache | Done. No notice was removed. `COPYING.txt` and `CREDITS.md` are unchanged |
 | Name the original authors | As above | Done: About window, file properties, `README.md`, `CREDITS.md` |
 | Say that the program was changed, and when | GPL 2 section 2 a | Done in `README.md` and `CHANGELOG.md`. The changed files have no notice of their own, as in mRemoteNG (R6) |
-| Whole work under the GPL | GPL 2 section 2 b | No new license was added. Open: R1 and R2 |
+| Whole work under the GPL | GPL 2 section 2 b | No new license was added. Open: R1 to R3 |
 | Show copyright and the missing warranty | GPL 2 section 2 c | Done in the About window |
 | License with every copy | GPL 2 section 1 | Done: folder `Licenses` in the MSI and ZIP files, checked by the build |
 | Source code for every binary | GPL 2 section 3 | The repository is public. The release workflow links the exact commit. PuTTYNG is open: R5 |
@@ -48,7 +48,7 @@ version and claims nothing about the code of others.
 
 ## Components
 
-`THIRD_PARTY_NOTICES.md` lists the 48 packages and the other components. By license:
+`THIRD_PARTY_NOTICES.md` lists the 53 packages and the other components. By license:
 
 | License | Components |
 |-|-|
@@ -57,6 +57,7 @@ version and claims nothing about the code of others.
 | GPL-2.0-only as declared | VncSharpCore |
 | GPL-2.0-only with the Universal FOSS Exception | MySql.Data |
 | GPL-3.0-or-later | ObjectListView |
+| Microsoft Software License Terms | Microsoft.Data.SqlClient.SNI.runtime |
 | Microsoft Reciprocal License | Two dialog files of the installer |
 
 CREDITS.md also names CefSharp, which the application no longer contains. The entry was left as it is.
@@ -81,11 +82,10 @@ Both the [Free Software Foundation](https://www.gnu.org/l/license-list.html) and
 [Apache Software Foundation](https://apache.org/licenses/GPL-compatibility.html) describe Apache 2.0 as usable together with GPL 3
 but not with GPL 2. If the application can be used under GPL 3, this question is settled too.
 
-### R3. Closed Microsoft library (settled in 1.78.3)
-Microsoft.Data.SqlClient.SNI.runtime, which came under the Microsoft Software License Terms without source code, is no longer part of
-the application. SQL Server connections use System.Data.Odbc (MIT) and the ODBC driver of Microsoft. That driver is closed too, so it is
-neither in this repository nor in the installer, and the application does not download it: the user installs it from Microsoft and
-accepts its license there. The build fails if one of these libraries comes back.
+### R3. Closed Microsoft library (critical)
+Microsoft.Data.SqlClient.SNI.runtime comes under the Microsoft Software License Terms, without source code. SQL Server connections use
+it on Windows. The GPL has an exception for components of the operating system, but it is doubtful here, because this library comes with
+the application. The authors of the application could allow the combination, or the connector could be distributed separately.
 
 ### R4. Files whose origin or right of use is not documented
 - FilteredPropertyGrid, InputBox, IP TextBox and ADTree in `CREDITS.md` have an author but no license. Code Project articles
@@ -129,5 +129,5 @@ result may have to pay the fee.
 | License files, copyright and authors kept | Met, checked by `Tools/Test-LicenseCompliance.ps1` in every build |
 | Every distributed package has a known license | Met, checked in every build |
 | Source code available | Met for this repository, not verified for PuTTYNG (R5) |
-| All licenses fit together in one distributed program | **Not confirmed**: R1, R2 |
+| All licenses fit together in one distributed program | **Not confirmed**: R1, R2, R3 |
 | Right to use every file | **Not confirmed**: R4 |
