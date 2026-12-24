@@ -22,6 +22,7 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - every pull request is checked for packages with known vulnerabilities, for missing licenses and notices, and with CodeQL
 ### Removed
 - the font Handel Gothic of the splash screen: it is a commercial font and nothing shows a right to distribute it
+- the package Windows API Code Pack, whose license does not fit the GPL. The folder dialogs in Options > Backup and Options > Plugins are now those of Windows Forms
 
 ## [1.78.2]
 ### Fixed

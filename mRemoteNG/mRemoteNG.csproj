@@ -130,7 +130,6 @@
     <PackageReference Include="DockPanelSuite.ThemeVS2015" />
     <PackageReference Include="Google.Protobuf" />
     <PackageReference Include="log4net" />
-    <PackageReference Include="Microsoft-WindowsAPICodePack-Shell" />
     <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" />
     <PackageReference Include="Microsoft.Bcl.Cryptography" />
     <PackageReference Include="Microsoft.Data.SqlClient" />

@@ -11,8 +11,6 @@
     "ConsoleControl": { "declared": "https://github.com/dwmkerr/consolecontrol/LICENSE.md", "license": "MIT" },
     "ConsoleControlAPI": { "declared": "https://github.com/dwmkerr/consolecontrol/LICENSE.md", "license": "MIT" },
     "K4os.Hash.xxHash": { "declared": "https://raw.githubusercontent.com/MiloszKrajewski/K4os.Hash.xxHash/master/LICENSE", "license": "MIT" },
-    "Microsoft-WindowsAPICodePack-Core": { "declared": "https://github.com/contre/Windows-API-Code-Pack-1.1/LICENSE", "license": "Microsoft license of the Windows API Code Pack" },
-    "Microsoft-WindowsAPICodePack-Shell": { "declared": "https://github.com/contre/Windows-API-Code-Pack-1.1/LICENSE", "license": "Microsoft license of the Windows API Code Pack" },
     "Microsoft.Data.SqlClient.SNI.runtime": { "declared": "file: LICENSE.txt", "license": "Microsoft Software License Terms" },
     "Microsoft.Web.WebView2": { "declared": "file: LICENSE.txt", "license": "BSD-3-Clause" },
     "SQLite": { "declared": "file: LICENSE.txt", "license": "Public domain" },

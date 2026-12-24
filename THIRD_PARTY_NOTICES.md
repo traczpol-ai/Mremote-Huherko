@@ -26,8 +26,6 @@ package declares. `Tools/Test-LicenseCompliance.ps1` checks this list in every b
 | K4os.Compression.LZ4.Streams | MIT | Milosz Krajewski | https://github.com/MiloszKrajewski/K4os.Compression.LZ4 |
 | K4os.Hash.xxHash | MIT | Milosz Krajewski | https://github.com/MiloszKrajewski/K4os.Hash.xxHash |
 | log4net | Apache-2.0 | Copyright © 2004 - 2026 The Apache Software Foundation | https://logging.apache.org/log4net/ |
-| Microsoft-WindowsAPICodePack-Core | Microsoft license of the Windows API Code Pack | Copyright © 2020 | https://github.com/contre/Windows-API-Code-Pack-1.1 |
-| Microsoft-WindowsAPICodePack-Shell | Microsoft license of the Windows API Code Pack | Copyright © 2020 | https://github.com/contre/Windows-API-Code-Pack-1.1 |
 | Microsoft.Bcl.AsyncInterfaces | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | Microsoft.Bcl.Cryptography | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | Microsoft.Data.SqlClient | MIT | © Microsoft Corporation. All rights reserved. | https://aka.ms/sqlclientproject |

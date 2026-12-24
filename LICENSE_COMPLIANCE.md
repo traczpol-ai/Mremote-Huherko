@@ -17,9 +17,6 @@ The first commit of the history (1e65ee06, 6 January 2010) has the message "Orig
 Felix Deimel." The history names 174 authors; those with the most commits are David Sparer, Dimitrij Gorodeckij, Sean Kaim,
 Faryan Rezagholi and Riley McArdle. `CREDITS.md` lists the contributors and translators.
 
-The task for this change called the old application "Mezoterapia". That name is nowhere in the repository or its history of
-files. Everything here is about mRemoteNG, which the repository does contain.
-
 ## The license of the project
 
 The license is the GNU General Public License. The evidence about the version:
@@ -51,7 +48,7 @@ version and claims nothing about the code of others.
 
 ## Components
 
-`THIRD_PARTY_NOTICES.md` lists the 55 packages and the other components. By license:
+`THIRD_PARTY_NOTICES.md` lists the 53 packages and the other components. By license:
 
 | License | Components |
 |-|-|
@@ -60,14 +57,14 @@ version and claims nothing about the code of others.
 | GPL-2.0-only as declared | VncSharpCore |
 | GPL-2.0-only with the Universal FOSS Exception | MySql.Data |
 | GPL-3.0-or-later | ObjectListView |
-| Microsoft Software License Terms | Microsoft.Data.SqlClient.SNI.runtime, Windows API Code Pack |
+| Microsoft Software License Terms | Microsoft.Data.SqlClient.SNI.runtime |
 | Microsoft Reciprocal License | Two dialog files of the installer |
 
 CREDITS.md also names CefSharp, which the application no longer contains. The entry was left as it is.
 
 ## Open questions
 
-All of them were in mRemoteNG before the name change. None could be settled from the repository.
+All of them were in mRemoteNG before the name change and could not be settled from the repository.
 
 ### R1. GPL 3 and GPL 2 in one program (critical)
 ObjectListView is under GPL 3 or later and is compiled into the application. The Free Software Foundation
@@ -85,12 +82,10 @@ Both the [Free Software Foundation](https://www.gnu.org/l/license-list.html) and
 [Apache Software Foundation](https://apache.org/licenses/GPL-compatibility.html) describe Apache 2.0 as usable together with GPL 3
 but not with GPL 2. If the application can be used under GPL 3, this question is settled too.
 
-### R3. Microsoft components (critical)
-The license of the Windows API Code Pack forbids distributing it so that it becomes subject to a license that requires source
-code or allows changes for everyone. The GPL is such a license. Two option pages and the dialog helper use the package for file
-and message dialogs, which Windows Forms and WPF also offer. **Replacing it is recommended before the first release.**
-Microsoft.Data.SqlClient.SNI.runtime is a closed library as well. SqlClient has a managed alternative for some platforms.
-Whether the GPL exception for system components covers either of them is doubtful, because they come with the application.
+### R3. Closed Microsoft library (critical)
+Microsoft.Data.SqlClient.SNI.runtime comes under the Microsoft Software License Terms, without source code. SQL Server connections use
+it on Windows. The GPL has an exception for components of the operating system, but it is doubtful here, because this library comes with
+the application. The authors of the application could allow the combination, or the connector could be distributed separately.
 
 ### R4. Files whose origin or right of use is not documented
 - FilteredPropertyGrid, InputBox, IP TextBox and ADTree in `CREDITS.md` have an author but no license. Code Project articles
@@ -119,6 +114,8 @@ result may have to pay the fee.
 
 ## Settled with this change
 
+- The Windows API Code Pack was removed. Its license forbids distributing it so that it becomes subject to a license that requires
+  source code or allows everyone to change it, which the GPL does. The two folder dialogs that used it are now those of Windows Forms.
 - The font Handel Gothic (URW Software, 1994, in `HandelGotDBol.ttf`) was removed. It is a commercial font, and nothing in the
   repository shows a right to distribute it. It stays in the Git history, which was not rewritten.
 - The logo of mRemoteNG was replaced everywhere in the application and the installer by one made for this project. The pictures in the
