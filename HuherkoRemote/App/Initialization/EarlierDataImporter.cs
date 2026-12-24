@@ -229,6 +229,18 @@ namespace HuherkoRemote.App.Initialization
             string file = Path.Combine(copies, SqliteUserProfileStore.DatabaseFileName);
             if (!File.Exists(file)) return;
 
+            try
+            {
+                UpdateProfileDatabase(file, findCopy);
+            }
+            catch (SqliteException)
+            {
+                // Damaged for mRemoteNG too. The program reports it when the user opens the profiles.
+            }
+        }
+
+        private static void UpdateProfileDatabase(string file, Func<string, string?> findCopy)
+        {
             SqliteConnectionStringBuilder builder = new() { DataSource = file, Mode = SqliteOpenMode.ReadWrite, Pooling = false };
             using SqliteConnection connection = new(builder.ToString());
             connection.Open();

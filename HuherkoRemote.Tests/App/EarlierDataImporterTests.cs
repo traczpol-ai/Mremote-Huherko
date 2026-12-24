@@ -203,8 +203,8 @@ public class EarlierDataImporterTests
         Write(folder, "mRemoteNG.exe", "program");
         Write(folder, "mRemoteNG.dll", "program");
         Write(folder, "confCons.xml", "connections");
-        Write(folder, "mremoteng.profiles.db", "database");
-        Write(folder, "mremoteng.profiles.db-wal", "log of the database");
+        Write(folder, "mremoteng.settings.db", "database");
+        Write(folder, "mremoteng.settings.db-wal", "log of the database");
         Write(folder, "mRemoteNG.settings", Settings(
             ("ConnectionFilePath", Path.Combine(folder, "confCons.xml")),
             ("LogFilePath", Path.Combine(folder, "mRemoteNG Connection Manager.log")),
@@ -219,8 +219,8 @@ public class EarlierDataImporterTests
             Assert.That(Value(options, "ConnectionFilePath"), Is.EqualTo(Path.Combine(folder, "confCons.xml")));
             Assert.That(Value(options, "LogFilePath"), Is.Null);
             Assert.That(Value(options, "StartOnScreen"), Is.EqualTo("3"));
-            Assert.That(File.ReadAllText(Path.Combine(folder, "HuherkoRemote.profiles.db")), Is.EqualTo("database"));
-            Assert.That(File.ReadAllText(Path.Combine(folder, "HuherkoRemote.profiles.db-wal")), Is.EqualTo("log of the database"));
+            Assert.That(File.ReadAllText(Path.Combine(folder, "HuherkoRemote.settings.db")), Is.EqualTo("database"));
+            Assert.That(File.ReadAllText(Path.Combine(folder, "HuherkoRemote.settings.db-wal")), Is.EqualTo("log of the database"));
             Assert.That(File.Exists(Path.Combine(folder, "HuherkoRemote.exe")), Is.False);
             Assert.That(File.Exists(Path.Combine(folder, "HuherkoRemote.dll")), Is.False);
         });
