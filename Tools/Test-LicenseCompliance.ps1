@@ -120,9 +120,11 @@ if ($hasRuntime) {
     foreach ($pack in 'Microsoft.NETCore.App.Runtime', 'Microsoft.WindowsDesktop.App.Runtime') {
         $folder = @(Get-ChildItem (Join-Path $delivered 'Packages') -Directory -Filter "$pack.*")
         if ($folder.Count -ne 1) { $problems.Add("The build output has $($folder.Count) folders with notices of $pack instead of 1"); continue }
-        foreach ($file in 'LICENSE.TXT', 'THIRD-PARTY-NOTICES.TXT') {
-            if ($file -notin (Get-ChildItem $folder[0]).Name) { $problems.Add("The build output lacks $file of $pack") }
-        }
+        $files = @(Get-ChildItem $folder[0] -File -Recurse)
+        Write-Host "Notices of $($folder[0].Name): $(($files | ForEach-Object { "$($_.Name) ($($_.Length) bytes)" }) -join ', ')"
+        $license = $files | Where-Object Name -NotLike '*notice*' | Where-Object { $text = Get-Content $_.FullName -Raw; !($licenseTexts['MIT'] | Where-Object { $text -notmatch $_ }) }
+        if (!$license) { $problems.Add("The build output lacks the license of $pack") }
+        if (!($files | Where-Object Name -Like '*notice*')) { $problems.Add("The build output lacks the notices of other projects in $pack") }
     }
 }
 
