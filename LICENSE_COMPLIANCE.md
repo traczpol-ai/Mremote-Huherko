@@ -124,8 +124,8 @@ GPL 2 asks for them in the changed files. mRemoteNG never had them, and Git show
 for a notice in the work, which `README.md` and `Licenses\README.txt` have.
 
 ### R7. Settled: NOTICE files of Apache packages
-The packages of log4net and the AWS SDK contain neither their license nor their NOTICE. Both now come from their source repositories
-(`licenses/packages`). SQLitePCLRaw and VaultSharp have no NOTICE file in their repositories.
+The packages of log4net, the AWS SDK and SQLitePCLRaw contain neither their license nor their NOTICE. Both now come from their source
+repositories (`licenses/package-texts`). VaultSharp has no NOTICE file in its repository.
 
 ### R8. WiX Toolset 7
 The build accepts its maintenance fee agreement (`AcceptEula` in `Installer.wixproj`). Organizations that earn money with the

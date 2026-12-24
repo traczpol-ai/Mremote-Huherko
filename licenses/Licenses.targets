@@ -10,7 +10,7 @@
     <None Include="$(MSBuildThisFileDirectory)*.txt" Exclude="$(MSBuildThisFileDirectory)README.template.txt" LinkBase="Licenses" CopyToOutputDirectory="PreserveNewest" />
     <None Include="$(MSBuildThisFileDirectory)components\*.txt" LinkBase="Licenses\components" CopyToOutputDirectory="PreserveNewest" />
     <!-- Of packages that come without the text of their license -->
-    <None Include="$(MSBuildThisFileDirectory)packages\**\*.*" LinkBase="Licenses\Packages" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(MSBuildThisFileDirectory)package-texts\**\*.*" LinkBase="Licenses\Packages" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <!-- The license and notice files of every package with files in the output, and of the .NET runtime if it is included -->
