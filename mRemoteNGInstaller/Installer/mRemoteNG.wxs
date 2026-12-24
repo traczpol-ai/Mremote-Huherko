@@ -1,4 +1,4 @@
-﻿<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+﻿<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
   <?include $(sys.CURRENTDIR)Includes\Config.wxi?>
   <Package Name="$(var.ProductNameWithPlatform)" Manufacturer="$(var.Company)" Version="$(var.ProductVersion)" UpgradeCode="$(var.UpgradeCode)" Language="1033" InstallerVersion="200" ProductCode="$(var.ProductCode)">
     
@@ -19,11 +19,6 @@
 
     <CustomActionRef Id="UninstallLegacyVersion" />
 
-    <UI>
-      <UIRef Id="WixUI_Common" />
-      <Publish Dialog="BrowseDlg" Control="OK" Event="EndDialog" Value="Return" />
-    </UI>
-
     <Launch Condition="Privileged" Message="!(loc.Install_NeedToBeAdminToInstall)" />
     <!-- The oldest Windows in README.md. Windows Installer reports every later one as version 6.3 too. -->
     <Launch Condition="Installed OR (IGNOREPREREQUISITES = 1) OR (VersionNT64 &gt;= 603)" Message="!(loc.Install_OSVersionRequirement)" />
@@ -43,8 +38,9 @@
       <ComponentRef Id="C.ApplicationStartMenuShortcut" Primary="yes" />
     </Feature>
     
+    <!-- The standard dialogs of the WiX Toolset. Localizations\en-US.wxl has the texts of this installer. -->
+    <ui:WixUI Id="WixUI_FeatureTree" />
     <UI>
-      <UIRef Id="My_WixUI_FeatureTree" />
       <UIRef Id="WixUI_ErrorProgressText" />
       <Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="LaunchApplication" Condition="WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 and NOT Installed" />
     </UI>

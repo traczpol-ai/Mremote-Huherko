@@ -114,16 +114,11 @@ jobs:
           $env:PATH += ";$env:USERPROFILE\.dotnet\tools"
           $ttFile = "$env:GITHUB_WORKSPACE\mRemoteNG\Properties\AssemblyInfo.tt"
           $generatedFile = "$env:GITHUB_WORKSPACE\mRemoteNG\Properties\AssemblyInfo.cs"
-          $interopDll = "$env:GITHUB_WORKSPACE\mRemoteNG\libs\Microsoft.VisualStudio.Interop.dll"
-          if (!(Test-Path $interopDll)) {
-            throw "Microsoft.VisualStudio.Interop.dll was not found at $interopDll"
-          }
-
           Write-Host "Transforming T4 template"
           # Delete the committed file so that the check below only sees what t4 wrote
           Remove-Item $generatedFile -ErrorAction Ignore
           # "-p" sets a template parameter; "-P" is another option, an assembly search path
-          t4 $ttFile "-p:platformType=${{ matrix.platform }}" -r:"$interopDll"
+          t4 $ttFile "-p:platformType=${{ matrix.platform }}"
           if ($LASTEXITCODE -ne 0) { throw "T4 transformation failed with exit code $LASTEXITCODE" }
 
           if (!(Test-Path $generatedFile) -or !(Select-String -Path $generatedFile -SimpleMatch 'AssemblyConfiguration("${{ matrix.platform }}")' -Quiet)) {

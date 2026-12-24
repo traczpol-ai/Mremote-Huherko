@@ -12,15 +12,22 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - options are now saved in `%LOCALAPPDATA%\Huherko`. The options of mRemoteNG 1.77 and later are copied from their old folder on the first start, and stay there for going back
 - Help > Website and Report an Issue lead to the project page of Huherko Remote; the entries that lead to the mRemoteNG project say so
 - License, Changelog and Credits in the About window open the files of this project
+- new icons for toolbars, menus and connections, made from Fluent UI System Icons (MIT). The names of the icons in connections files stay the same. The old ones looked like those of Visual Studio or showed logos of other companies
+- the property grid of the Config panel, the tree of the Active Directory import, and the dialogs with commands and check boxes were written anew, because the license of the old code was not documented. Closing a question with Yes and No now counts as No, and pressing Tab after the last property goes on with the first
+- the installer uses the standard dialogs of the WiX Toolset, which show the Disk Usage button again
+- the program files as a whole are distributed under the GPL 3; LICENSE_COMPLIANCE.md gives the reasons and the open questions
 ### Fixed
 - fixed the start menu shortcuts License, Readme and Credits of the MSI installer, which led to files that were not installed
+- fixed the RDP load balance info losing its end when it contains characters outside of ASCII
 ### Security
 - Huherko Remote does not check for updates, because it has no update server of its own yet. It never uses the one of mRemoteNG and never offers a mRemoteNG build, which would replace it. An administrator can set an HTTPS server as `UpdateAddress` in `mRemoteNG.dll.config`
 - the nightly build workflow no longer publishes anything by itself: it is started by hand and creates a draft
 ### Added
-- the MSI installer and the ZIP files now contain the licenses and notices of all components in the folder `Licenses`
+- the MSI installer and the ZIP files now contain the licenses and notices of all components in the folder `Licenses`, with the license files of every package and, in the self-contained version, of the .NET runtime
+- the About window and `Licenses\README.txt` lead to the source code of exactly this build
 - every pull request is checked for packages with known vulnerabilities, for missing licenses and notices, and with CodeQL
 ### Removed
+- the programs of Visual Studio and Sysinternals in `Tools/exes`, and packages that nothing used, such as OpenTelemetry
 - the font Handel Gothic of the splash screen: it is a commercial font and nothing shows a right to distribute it
 - the package Windows API Code Pack, whose license does not fit the GPL. The folder dialogs in Options > Backup and Options > Plugins are now those of Windows Forms
 

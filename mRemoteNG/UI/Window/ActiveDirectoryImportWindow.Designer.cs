@@ -63,7 +63,6 @@ namespace mRemoteNG.UI.Window
             // 
             // ActiveDirectoryTree
             // 
-            this.activeDirectoryTree.AdPath = null;
             this.activeDirectoryTree.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
@@ -71,10 +70,9 @@ namespace mRemoteNG.UI.Window
             this.activeDirectoryTree.Location = new System.Drawing.Point(12, 52);
             this.activeDirectoryTree.Margin = new System.Windows.Forms.Padding(4);
             this.activeDirectoryTree.Name = "ActiveDirectoryTree";
-            this.activeDirectoryTree.SelectedNode = null;
             this.activeDirectoryTree.Size = new System.Drawing.Size(510, 285);
             this.activeDirectoryTree.TabIndex = 3;
-            this.activeDirectoryTree.AdPathChanged += new mRemoteNG.UI.Controls.MrngAdTree.AdPathChangedEventHandler(this.ActiveDirectoryTree_ADPathChanged);
+            this.activeDirectoryTree.AdPathChanged += new System.EventHandler(this.ActiveDirectoryTree_ADPathChanged);
             // 
             // btnClose
             // 

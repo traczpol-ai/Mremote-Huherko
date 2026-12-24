@@ -1,421 +1,174 @@
-﻿using System;
+// Copyright (C) 2026 Huherko Remote contributors
+// SPDX-License-Identifier: GPL-2.0-or-later
+
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
+using System.Runtime.Versioning;
 using System.Windows.Forms;
 
 namespace mRemoteNG.UI.Controls.FilteredPropertyGrid
 {
     /// <summary>
-    /// This class overrides the standard PropertyGrid provided by Microsoft.
-    /// It also allows to hide (or filter) the properties of the SelectedObject displayed by the PropertyGrid.
+    /// A property grid that shows a choice of the properties of an object, and whose rows can be walked through.
+    /// The filters are read each time the grid builds its rows: call <see cref="Control.Refresh"/> after changing
+    /// them while an object is shown.
     /// </summary>
-    public partial class FilteredPropertyGrid : PropertyGrid
+    [SupportedOSPlatform("windows")]
+    public class FilteredPropertyGrid : PropertyGrid
     {
-        /// <summary>
-        /// Contain a reference to the collection of properties to show in the parent PropertyGrid.
-        /// </summary>
-        /// <remarks>By default, m_PropertyDescriptors contain all the properties of the object. </remarks>
-        readonly List<PropertyDescriptor> _propertyDescriptors = [];
+        private FilteredObject _shown;
+        private string[] _browsableProperties;
+        private string[] _hiddenProperties;
 
-        /// <summary>
-        /// Contain a reference to the array of properties to display in the PropertyGrid.
-        /// </summary>
-        private AttributeCollection _hiddenAttributes;
-
-        private AttributeCollection _browsableAttributes;
-
-        /// <summary>
-        /// Contain references to the arrays of properties or categories to hide.
-        /// </summary>
-        private string[] _mBrowsableProperties;
-
-        private string[] _mHiddenProperties;
-
-        /// <summary>
-        /// Contain a reference to the wrapper that contains the object to be displayed into the PropertyGrid.
-        /// </summary>
-        private ObjectWrapper _mWrapper;
-
-        /// <summary>
-        /// Public constructor.
-        /// </summary>
-        public FilteredPropertyGrid()
-        {
-            InitializeComponent();
-            base.SelectedObject = _mWrapper;
-        }
-
-        /// <summary>
-        /// A list of all currently properties being shown by the property grid.
-        /// </summary>
-        public IEnumerable<string> VisibleProperties => _propertyDescriptors.Select(p => p.Name);
-
-        public new AttributeCollection BrowsableAttributes
-        {
-            get => _browsableAttributes;
-            set
-            {
-                if (_browsableAttributes == value) return;
-                _hiddenAttributes = null;
-                _browsableAttributes = value;
-                RefreshProperties();
-            }
-        }
-
-        /// <summary>
-        /// Get or set the categories to hide.
-        /// </summary>
-        public AttributeCollection HiddenAttributes
-        {
-            get => _hiddenAttributes;
-            set
-            {
-                if (value == _hiddenAttributes) return;
-                _hiddenAttributes = value;
-                _browsableAttributes = null;
-                RefreshProperties();
-            }
-        }
-
-        /// <summary>
-        /// Get or set the properties to show.
-        /// </summary>
-        /// <exception cref="ArgumentException">if one or several properties don't exist.</exception>
-        public string[] BrowsableProperties
-        {
-            get => _mBrowsableProperties;
-            set
-            {
-                if (value == _mBrowsableProperties) return;
-                _mBrowsableProperties = value;
-                RefreshProperties();
-            }
-        }
-
-        /// <summary>Get or set the properties to hide.</summary>
-        public string[] HiddenProperties
-        {
-            get => _mHiddenProperties;
-            set
-            {
-                if (value == _mHiddenProperties) return;
-                _mHiddenProperties = value;
-                RefreshProperties();
-            }
-        }
-
-        /// <summary>
-        /// Overwrite the PropertyGrid.SelectedObject property.
-        /// </summary>
-        /// <remarks>The object passed to the base PropertyGrid is the wrapper.</remarks>
+        /// <summary>The object whose properties are shown.</summary>
+        [Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public new object SelectedObject
         {
-            get =>
-                _mWrapper != null
-                    ? ((ObjectWrapper)base.SelectedObject).SelectedObject
-                    : null;
+            get => _shown?.Target;
             set
             {
-                // Set the new object to the wrapper and create one if necessary.
-                if (_mWrapper == null)
-                {
-                    _mWrapper = new ObjectWrapper(value);
-                    RefreshProperties();
-                }
-                else if (_mWrapper.SelectedObject != value)
-                {
-                    bool needrefresh = value?.GetType() != _mWrapper.SelectedObject?.GetType();
-                    _mWrapper.SelectedObject = value ?? new object();
-                    if (needrefresh)
-                        RefreshProperties();
-                }
-
-                // Set the list of properties to the wrapper.
-                _mWrapper.PropertyDescriptors = _propertyDescriptors;
-                // Link the wrapper to the parent PropertyGrid.
-                base.SelectedObject = _mWrapper;
+                ThrowIfAnyIsMissing(_browsableProperties, value);
+                _shown = value == null ? null : new FilteredObject(this, value);
+                base.SelectedObject = _shown;
             }
-        }
-
-        public List<GridItem> GetVisibleGridItems()
-        {
-            GridItem gridRoot = SelectedGridItem;
-            while (gridRoot.GridItemType != GridItemType.Root)
-            {
-                gridRoot = gridRoot.Parent;
-            }
-            return GetVisibleGridItemsRecursive(gridRoot, []);
-        }
-
-        private List<GridItem> GetVisibleGridItemsRecursive(GridItem item, List<GridItem> gridItems)
-        {
-            if (item.GridItemType == GridItemType.Property && !gridItems.Contains(item))
-                gridItems.Add(item);
-
-            if (item.Expandable && !item.Expanded)
-                return gridItems;
-
-            foreach (GridItem child in item.GridItems)
-            {
-                GetVisibleGridItemsRecursive(child, gridItems);
-            }
-
-            return gridItems;
-        }
-
-        public GridItem FindPreviousGridItemProperty(GridItem startItem)
-        {
-            List<GridItem> gridItems = GetVisibleGridItems();
-
-            if (gridItems.Count == 0 || startItem == null)
-                return null;
-
-            int startIndex = gridItems.IndexOf(startItem);
-            if (startItem.GridItemType == GridItemType.Property)
-            {
-                startIndex--;
-                if (startIndex < 0)
-                {
-                    startIndex = gridItems.Count - 1;
-                }
-            }
-
-            int previousIndex = 0;
-            bool previousIndexValid = false;
-            for (int index = startIndex; index >= 0; index--)
-            {
-                if (gridItems[index].GridItemType != GridItemType.Property) continue;
-                previousIndex = index;
-                previousIndexValid = true;
-                break;
-            }
-
-            if (previousIndexValid)
-                return gridItems[previousIndex];
-
-            for (int index = gridItems.Count - 1; index >= startIndex + 1; index--)
-            {
-                if (gridItems[index].GridItemType != GridItemType.Property) continue;
-                previousIndex = index;
-                previousIndexValid = true;
-                break;
-            }
-
-            return !previousIndexValid ? null : gridItems[previousIndex];
-        }
-
-        public GridItem FindNextGridItemProperty(GridItem startItem)
-        {
-            List<GridItem> gridItems = GetVisibleGridItems();
-
-            if (gridItems.Count == 0 || startItem == null)
-                return null;
-
-            int startIndex = gridItems.IndexOf(startItem);
-            if (startItem.GridItemType == GridItemType.Property)
-            {
-                startIndex++;
-                if (startIndex >= gridItems.Count)
-                {
-                    startIndex = 0;
-                }
-            }
-
-            int nextIndex = 0;
-            bool nextIndexValid = false;
-            for (int index = startIndex; index <= gridItems.Count - 1; index++)
-            {
-                if (gridItems[index].GridItemType != GridItemType.Property) continue;
-                nextIndex = index;
-                nextIndexValid = true;
-                break;
-            }
-
-            if (nextIndexValid)
-                return gridItems[nextIndex];
-
-            for (int index = 0; index <= startIndex - 1; index++)
-            {
-                if (gridItems[index].GridItemType != GridItemType.Property) continue;
-                nextIndex = index;
-                nextIndexValid = true;
-                break;
-            }
-
-            return !nextIndexValid ? null : gridItems[nextIndex];
         }
 
         /// <summary>
-        /// Selects the next grid item in the property grid
-        /// using the currently selected grid item as a reference.
-        /// Does nothing if there is no next item.
+        /// The names of the only properties to show, in this order. Null shows all of them.
         /// </summary>
-        public void SelectNextGridItem()
+        /// <exception cref="InvalidOperationException">The shown object has no property of such a name.</exception>
+        [Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public string[] BrowsableProperties
         {
-            GridItem nextGridItem = FindNextGridItemProperty(SelectedGridItem);
-            if (nextGridItem != null)
-                SelectedGridItem = nextGridItem;
+            get => _browsableProperties;
+            set
+            {
+                ThrowIfAnyIsMissing(value, SelectedObject);
+                _browsableProperties = value;
+            }
         }
 
         /// <summary>
-        /// Selects the previous grid item in the property grid
-        /// using the currently selected grid item as a reference.
-        /// Does nothing if there is no previous item.
+        /// The names of properties that are never shown, also when <see cref="BrowsableProperties"/> names them.
+        /// The shown object does not need to have them.
         /// </summary>
-        public void SelectPreviousGridItem()
+        [Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public string[] HiddenProperties
         {
-            GridItem previousGridItem = FindPreviousGridItemProperty(SelectedGridItem);
-            if (previousGridItem != null)
-                SelectedGridItem = previousGridItem;
+            get => _hiddenProperties;
+            set => _hiddenProperties = value;
         }
 
-        /// <summary>
-        /// Select the grid item whose backing property name
-        /// matches the given <see cref="propertyName"/>.
-        /// </summary>
-        /// <param name="propertyName"></param>
-        public void SelectGridItem(string propertyName)
-        {
-            GridItem item = GetVisibleGridItems()
-                .FirstOrDefault(gridItem => gridItem.PropertyDescriptor?.Name == propertyName);
+        /// <summary>The names of the properties that the filters let through.</summary>
+        [Browsable(false)]
+        public IEnumerable<string> VisibleProperties =>
+            _shown == null ? [] : Filter(_shown.Target, [BrowsableAttribute.Yes]).Select(property => property.Name);
 
+        /// <summary>Shows all properties of the next object again.</summary>
+        protected void ClearFilters()
+        {
+            _browsableProperties = null;
+            _hiddenProperties = null;
+        }
+
+        /// <summary>The rows of properties that are not inside a collapsed row, from top to bottom.</summary>
+        public IEnumerable<GridItem> GetVisibleGridItems() => DisplayedItems().Where(IsProperty);
+
+        /// <summary>Selects the row of the property with this name, if it is displayed.</summary>
+        public void SelectGridItem(string propertyName) =>
+            SelectRow(GetVisibleGridItems().FirstOrDefault(item => item.PropertyDescriptor?.Name == propertyName));
+
+        /// <summary>Selects the next property, and after the last one the first.</summary>
+        public void SelectNextGridItem() => SelectRow(FindNextGridItemProperty(SelectedGridItem));
+
+        /// <summary>Selects the previous property, and before the first one the last.</summary>
+        public void SelectPreviousGridItem() => SelectRow(FindPreviousGridItemProperty(SelectedGridItem));
+
+        /// <summary>The property below a row, or the first one if there is none below. Null if no property is displayed.</summary>
+        public GridItem FindNextGridItemProperty(GridItem startItem) => FirstPropertyAfter(startItem, DisplayedItems().ToList());
+
+        /// <summary>The property above a row, or the last one if there is none above. Null if no property is displayed.</summary>
+        public GridItem FindPreviousGridItemProperty(GridItem startItem) =>
+            FirstPropertyAfter(startItem, DisplayedItems().Reverse().ToList());
+
+        private static GridItem FirstPropertyAfter(GridItem startItem, List<GridItem> items)
+        {
+            int start = items.IndexOf(startItem);
+            return items.Skip(start + 1).Concat(items.Take(start + 1)).FirstOrDefault(IsProperty);
+        }
+
+        private static bool IsProperty(GridItem item) => item.GridItemType == GridItemType.Property;
+
+        private void SelectRow(GridItem item)
+        {
             if (item != null)
                 SelectedGridItem = item;
         }
 
-        public void ClearFilters()
+        /// <summary>All rows in the order of display: categories, properties and the parts of expanded properties.</summary>
+        private IEnumerable<GridItem> DisplayedItems()
         {
-            _mBrowsableProperties = null;
-            _mHiddenProperties = null;
-            RefreshProperties();
+            // Without a selected row, the grid gives its invisible root here.
+            GridItem root = SelectedGridItem;
+            while (root?.Parent != null)
+                root = root.Parent;
+
+            return root == null ? [] : Below(root);
+
+            static IEnumerable<GridItem> Below(GridItem parent) => parent.GridItems.Cast<GridItem>()
+                .SelectMany(item => item.Expanded ? Below(item).Prepend(item) : [item]);
+        }
+
+        private IEnumerable<PropertyDescriptor> Filter(object target, Attribute[] attributes)
+        {
+            PropertyDescriptorCollection properties = TypeDescriptor.GetProperties(target, attributes);
+            IEnumerable<PropertyDescriptor> candidates = _browsableProperties == null
+                ? properties.Cast<PropertyDescriptor>()
+                : _browsableProperties.Select(name => properties[name]).Where(property => property != null);
+
+            HashSet<string> hidden = [.. _hiddenProperties ?? []];
+            return candidates.Where(property => !hidden.Contains(property.Name));
+        }
+
+        private static void ThrowIfAnyIsMissing(string[] names, object target)
+        {
+            if (names == null || target == null) return;
+
+            PropertyDescriptorCollection properties = TypeDescriptor.GetProperties(target);
+            string missing = names.FirstOrDefault(name => properties[name] == null);
+            if (missing != null)
+                throw new InvalidOperationException($"{target.GetType().Name} has no property '{missing}'.");
         }
 
         /// <summary>
-        /// Build the list of the properties to be displayed in the PropertyGrid, following the filters defined the Browsable and Hidden properties.
+        /// Stands for an object towards the grid and describes it with the filtered properties only. The values are
+        /// still read from and written to the object itself.
         /// </summary>
-        private void RefreshProperties()
+        private sealed class FilteredObject(FilteredPropertyGrid grid, object target) : CustomTypeDescriptor
         {
-            if (_mWrapper == null)
-                return;
+            public object Target => target;
 
-            // Clear the list of properties to be displayed.
-            _propertyDescriptors.Clear();
-            // Check whether the list is filtered 
-            if (_browsableAttributes != null && _browsableAttributes.Count > 0)
+            public override object GetPropertyOwner(PropertyDescriptor property) => target;
+
+            public override PropertyDescriptorCollection GetProperties() => GetProperties(null);
+
+            public override PropertyDescriptorCollection GetProperties(Attribute[] attributes) =>
+                new(grid.Filter(target, attributes).ToArray());
+
+            // The grid selects this property first.
+            public override PropertyDescriptor GetDefaultProperty()
             {
-                // Add to the list the attributes that need to be displayed.
-                foreach (Attribute attribute in _browsableAttributes)
-                    ShowAttribute(attribute);
+                PropertyDescriptor property = TypeDescriptor.GetDefaultProperty(target);
+                return property == null ? null : GetProperties()[property.Name];
             }
 
-            // Display if necessary, some properties
-            if (_mBrowsableProperties != null && _mBrowsableProperties.Length > 0)
-            {
-                PropertyDescriptorCollection allproperties = TypeDescriptor.GetProperties(_mWrapper.SelectedObject);
-                foreach (string propertyname in _mBrowsableProperties)
-                {
-                    PropertyDescriptor property = allproperties[propertyname];
+            public override AttributeCollection GetAttributes() => TypeDescriptor.GetAttributes(target);
 
-                    if (property == null)
-                        throw new InvalidOperationException($"Property '{propertyname}' not found on object '{_mWrapper.GetClassName()}'");
+            public override string GetClassName() => TypeDescriptor.GetClassName(target);
 
-                    ShowProperty(property);
-                }
-            }
-
-            if ((_browsableAttributes == null || _browsableAttributes.Count == 0) &&
-                (_mBrowsableProperties == null || _mBrowsableProperties.Length == 0))
-            {
-                // Fill the collection with all the properties.
-                IEnumerable<PropertyDescriptor> originalPropertyDescriptors = TypeDescriptor
-                                                  .GetProperties(_mWrapper.SelectedObject)
-                                                  .OfType<PropertyDescriptor>()
-                                                  .Where(PropertyDoesntHaveBrowsableFalseAttribute);
-
-                foreach (PropertyDescriptor propertyDescriptor in originalPropertyDescriptors)
-                    _propertyDescriptors.Add(propertyDescriptor);
-            }
-
-            // Remove from the list the attributes that mustn't be displayed.
-            if (_hiddenAttributes != null)
-                foreach (Attribute attribute in _hiddenAttributes)
-                    HideAttribute(attribute);
-
-            // Hide if necessary, some properties
-            if (_mHiddenProperties != null && _mHiddenProperties.Length > 0)
-            {
-                // Remove from the list the properties that mustn't be displayed.
-                foreach (string propertyname in _mHiddenProperties)
-                {
-                    PropertyDescriptor property = _propertyDescriptors.FirstOrDefault(p => p.Name == propertyname);
-
-                    // Remove from the list the property
-                    HideProperty(property);
-                }
-            }
-        }
-
-        /// <summary>
-        /// Predicate to determine if a property has a Browsable(false) attribute
-        /// attatched to it. If so, it should not be shown.
-        /// </summary>
-        /// <param name="propertyDescriptor"></param>
-        /// <returns></returns>
-        private bool PropertyDoesntHaveBrowsableFalseAttribute(PropertyDescriptor propertyDescriptor)
-        {
-            return !propertyDescriptor.Attributes.Contains(new BrowsableAttribute(false));
-        }
-
-        /// <summary>
-        /// Allows to hide a set of properties to the parent PropertyGrid.
-        /// </summary>
-        /// <param name="attribute">A set of attributes that filter the original collection of properties.</param>
-        /// <remarks>For better performance, include the BrowsableAttribute with true value.</remarks>
-        private void HideAttribute(Attribute attribute)
-        {
-            PropertyDescriptorCollection filteredoriginalpropertydescriptors =
-                TypeDescriptor.GetProperties(_mWrapper.SelectedObject, new[] {attribute});
-            if (filteredoriginalpropertydescriptors == null || filteredoriginalpropertydescriptors.Count == 0)
-                throw new ArgumentException("Attribute not found", attribute.ToString());
-
-            foreach (PropertyDescriptor propertydescriptor in filteredoriginalpropertydescriptors)
-                HideProperty(propertydescriptor);
-        }
-
-        /// <summary>
-        /// Add all the properties that match an attribute to the list of properties to be displayed in the PropertyGrid.
-        /// </summary>
-        /// <param name="attribute">The attribute to be added.</param>
-        private void ShowAttribute(Attribute attribute)
-        {
-            PropertyDescriptorCollection filteredoriginalpropertydescriptors =
-                TypeDescriptor.GetProperties(_mWrapper.SelectedObject, new[] {attribute});
-            if (filteredoriginalpropertydescriptors == null || filteredoriginalpropertydescriptors.Count == 0)
-                throw new ArgumentException("Attribute not found", attribute.ToString());
-
-            foreach (PropertyDescriptor propertydescriptor in filteredoriginalpropertydescriptors)
-                ShowProperty(propertydescriptor);
-        }
-
-        /// <summary>
-        /// Add a property to the list of properties to be displayed in the PropertyGrid.
-        /// </summary>
-        /// <param name="property">The property to be added.</param>
-        private void ShowProperty(PropertyDescriptor property)
-        {
-            if (!_propertyDescriptors.Contains(property))
-                _propertyDescriptors.Add(property);
-        }
-
-        /// <summary>
-        /// Allows to hide a property to the parent PropertyGrid.
-        /// </summary>
-        /// <param name="property">The name of the property to be hidden.</param>
-        private void HideProperty(PropertyDescriptor property)
-        {
-            if (_propertyDescriptors.Contains(property))
-                _propertyDescriptors.Remove(property);
+            public override string GetComponentName() => TypeDescriptor.GetComponentName(target);
         }
     }
 }

@@ -4,9 +4,10 @@ Checks that the licenses and notices are complete and lists the license of every
 
 .DESCRIPTION
 Run it after the application and the plugins were built. It fails if a required file or an original
-author is missing, if a package has a license that licenses\packages.json does not know, or if
-THIRD_PARTY_NOTICES.md does not name a distributed package. It does not judge whether the licenses
-are compatible with each other: LICENSE_COMPLIANCE.md lists the open questions.
+author is missing, if a package has a license that licenses\packages.json does not know, if the output
+lacks the text of the license of a package or a notice that the package contains, or if the list in
+THIRD_PARTY_NOTICES.md differs from the distributed packages. It does not judge whether the licenses
+are compatible with each other: LICENSE_COMPLIANCE.md has the open questions.
 #>
 param(
     [Parameter(Mandatory)] [string] $BuildDir,
@@ -16,6 +17,18 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $problems = [System.Collections.Generic.List[string]]::new()
+
+# What the text of each license contains. MIT and BSD ask for the copyright notice next to it.
+$licenseTexts = @{
+    'MIT'                              = 'Permission is hereby granted, free of charge', 'copyright'
+    'BSD-3-Clause'                     = 'Redistributions? of source code must retain|Redistribution and use in source and binary forms', 'copyright'
+    'BSD-2-Clause'                     = 'Redistribution and use in source and binary forms', 'copyright'
+    'Apache-2.0'                       = 'Apache License', 'Version 2\.0, January 2004', 'END OF TERMS AND CONDITIONS'
+    'GPL-2.0-only'                     = 'GNU GENERAL PUBLIC LICENSE', 'Version 2, June 1991', 'END OF TERMS AND CONDITIONS'
+    'GPL-2.0-only WITH Universal-FOSS-exception-1.0' = 'GNU GENERAL PUBLIC LICENSE', 'Version 2, June 1991', 'Universal FOSS Exception'
+    'Public domain'                    = 'public domain'
+    'Microsoft Software License Terms' = 'MICROSOFT SOFTWARE LICENSE TERMS'
+}
 
 # The notices
 $copying = Get-Content (Join-Path $root 'COPYING.txt') -Raw
@@ -32,13 +45,15 @@ foreach ($file in $required.Keys) {
     $text = Get-Content $path -Raw
     foreach ($part in $required[$file]) { if (!$text.Contains($part)) { $problems.Add("$file does not contain '$part'") } }
 }
-foreach ($file in 'COPYING.txt', 'CREDITS.md', 'THIRD_PARTY_NOTICES.md', 'GPL-3.0.txt', 'Apache-2.0.txt') {
-    if (!(Test-Path (Join-Path $BuildDir "Licenses\$file"))) { $problems.Add("The build output does not contain Licenses\$file") }
+
+$delivered = Join-Path $BuildDir 'Licenses'
+$components = Get-ChildItem (Join-Path $root 'licenses\components') -File | ForEach-Object { "components\$($_.Name)" }
+foreach ($file in @('README.txt', 'COPYING.txt', 'CREDITS.md', 'THIRD_PARTY_NOTICES.md', 'GPL-3.0.txt', 'Apache-2.0.txt', 'MS-RL.txt') + $components) {
+    if (!(Test-Path (Join-Path $delivered $file))) { $problems.Add("The build output does not contain Licenses\$file") }
 }
 
 # The packages
 $policy = Get-Content (Join-Path $root 'licenses\packages.json') -Raw | ConvertFrom-Json -AsHashtable
-$notices = Get-Content (Join-Path $root 'THIRD_PARTY_NOTICES.md') -Raw
 $packages = [ordered]@{}
 $projects = @('mRemoteNG\mRemoteNG.csproj') + @(Get-ChildItem $root -Filter 'mRemoteNG.Plugins.*' -Directory | Where-Object Name -notlike '*.Tests' | ForEach-Object { "$($_.Name)\$($_.Name).csproj" })
 foreach ($project in $projects) {
@@ -58,7 +73,6 @@ foreach ($project in $projects) {
     }
 }
 
-$licenseTexts = [System.Collections.Generic.List[string]]::new()
 $rows = foreach ($name in $packages.Keys | Sort-Object) {
     $id, $version = $name -split '/'
     $nuspec = [xml](Get-Content (Get-ChildItem $packages[$name] -Filter *.nuspec -File)[0].FullName -Raw)
@@ -68,24 +82,68 @@ $rows = foreach ($name in $packages.Keys | Sort-Object) {
         elseif ($license) { "file: $($license.InnerText)" }
         elseif ($metadata.licenseUrl) { $metadata.licenseUrl }
         else { 'none' }
-    if ($declared.StartsWith('file: ')) {
-        $text = Get-Content (Join-Path $packages[$name] $license.InnerText)
-        '', "## License of $id $version", '', '```text', $text, '```' | ForEach-Object { $_ } | ForEach-Object { $licenseTexts.Add($_) }
-    }
     $reviewed = $policy.reviewed[$id]
     $result = if ($policy.known -contains $declared) { $declared }
         elseif ($reviewed -and $reviewed.declared -eq $declared) { $reviewed.license }
         else { $problems.Add("$id $version declares the license '$declared', which licenses\packages.json does not know"); 'UNKNOWN' }
-    if ($notices -notmatch "(?m)^\| $([regex]::Escape($id)) \|") { $problems.Add("THIRD_PARTY_NOTICES.md does not name $id") }
-    [pscustomobject]@{ Id = $id; Version = $version; License = $result; Declared = $declared; Copyright = "$($metadata.copyright)".Trim() -replace '\s+', ' '; Authors = "$($metadata.authors)".Trim(); Url = "$($metadata.projectUrl)" }
+
+    # Everything about the license that the package contains has to be delivered as it is.
+    $target = Join-Path $delivered "Packages\$id"
+    $own = @(Get-ChildItem $packages[$name] -File -Recurse | Where-Object { $_.Name -match '^(.*licen[cs]e.*|.*notice.*|copying.*)$' -and $_.Extension -notin '.dll', '.xml' } |
+        ForEach-Object { [System.IO.Path]::GetRelativePath($packages[$name], $_.FullName) } | Where-Object { $_ -notlike 'contentFiles\*' })
+    foreach ($file in $own) {
+        $copy = Join-Path $target $file
+        if (!(Test-Path $copy)) { $problems.Add("The build output lacks $file of $id") }
+        elseif ((Get-FileHash $copy).Hash -ne (Get-FileHash (Join-Path $packages[$name] $file)).Hash) { $problems.Add("$file of $id was changed in the build output") }
+    }
+    $texts = @(if (Test-Path $target) { Get-ChildItem $target -File -Recurse })
+    # The notices about parts of a package have licenses too, but not the one of the package.
+    $complete = $texts | Where-Object Name -NotLike '*notice*' | Where-Object { $text = Get-Content $_.FullName -Raw; !($licenseTexts[$result] | Where-Object { $text -notmatch $_ }) }
+    if (!$licenseTexts[$result]) { $problems.Add("The check does not know the text of the license '$result' of $id") }
+    elseif (!$complete) { $problems.Add("The build output has no complete text of the license $result for $id") }
+    [pscustomobject]@{ Id = $id; Version = $version; License = $result; Declared = $declared; Files = ($texts | ForEach-Object { [System.IO.Path]::GetRelativePath($target, $_.FullName) }) -join ', '; FromPackage = $own.Count; Url = "$($metadata.projectUrl)" }
 }
 
-$report = @("# Packages distributed with Huherko Remote", '', '| Package | Version | License | Declared in the package | Copyright | Authors | Project |', '|-|-|-|-|-|-|-|')
-$report += $rows | ForEach-Object { "| $($_.Id) | $($_.Version) | $($_.License) | $($_.Declared) | $($_.Copyright -replace '\|', '/') | $($_.Authors -replace '\|', '/') | $($_.Url) |" }
+# The list for people has to name the same packages with the same licenses.
+$listed = @{}
+$section = (Get-Content (Join-Path $root 'THIRD_PARTY_NOTICES.md') -Raw) -replace '(?s)^.*?\n## Packages', '' -replace '(?s)\n## .*$', ''
+foreach ($row in [regex]::Matches($section, '(?m)^\| ([^|]+) \| ([^|]+) \|')) { $listed[$row.Groups[1].Value] = $row.Groups[2].Value }
+foreach ($row in $rows) {
+    if (!$listed.ContainsKey($row.Id)) { $problems.Add("THIRD_PARTY_NOTICES.md does not name $($row.Id)") }
+    elseif ($listed[$row.Id] -ne $row.License) { $problems.Add("THIRD_PARTY_NOTICES.md has the license '$($listed[$row.Id])' for $($row.Id) instead of '$($row.License)'") }
+}
+foreach ($id in $listed.Keys | Where-Object { $_ -ne 'Package' -and $_ -notin $rows.Id }) { $problems.Add("THIRD_PARTY_NOTICES.md names $id, which is not distributed") }
+
+# The .NET runtime is only part of a self-contained build.
+$hasRuntime = Test-Path (Join-Path $BuildDir 'coreclr.dll')
+if ($hasRuntime) {
+    foreach ($pack in 'Microsoft.NETCore.App.Runtime', 'Microsoft.WindowsDesktop.App.Runtime') {
+        $folder = @(Get-ChildItem (Join-Path $delivered 'Packages') -Directory -Filter "$pack.*")
+        if ($folder.Count -ne 1) { $problems.Add("The build output has $($folder.Count) folders with notices of $pack instead of 1"); continue }
+        $files = @(Get-ChildItem $folder[0] -File -Recurse)
+        Write-Host "Notices of $($folder[0].Name): $(($files | ForEach-Object { "$($_.Name) ($($_.Length) bytes)" }) -join ', ')"
+        $license = $files | Where-Object Name -NotLike '*notice*' | Where-Object { $text = Get-Content $_.FullName -Raw; !($licenseTexts['MIT'] | Where-Object { $text -notmatch $_ }) }
+        if (!$license) { $problems.Add("The build output lacks the license of $pack") }
+        if (!($files | Where-Object Name -Like '*notice*')) { $problems.Add("The build output lacks the notices of other projects in $pack") }
+    }
+}
+
+# The offer of the source code has to lead to this commit and to the versions that are distributed.
+$readmeFile = Join-Path $delivered 'README.txt'
+if (Test-Path $readmeFile) {
+    $readme = Get-Content $readmeFile -Raw
+    $commit = git -C $root rev-parse HEAD
+    if ($LASTEXITCODE -ne 0) { throw "Reading the commit failed with exit code $LASTEXITCODE" }
+    $expected = @("/Mremote-Huherko/tree/$commit") + @($rows | Where-Object License -like 'GPL-*' | ForEach-Object { "$($_.Id) $($_.Version)" })
+    foreach ($part in $expected) { if (!$readme.Contains($part)) { $problems.Add("Licenses\README.txt does not lead to the source code of '$part'") } }
+}
+
+$report = @("# Packages distributed with Huherko Remote", '', "Contains the .NET runtime: $hasRuntime", '', '| Package | Version | License | Declared in the package | License files in the output | Of them from the package | Project |', '|-|-|-|-|-|-|-|')
+$report += $rows | ForEach-Object { "| $($_.Id) | $($_.Version) | $($_.License) | $($_.Declared) | $($_.Files) | $($_.FromPackage) | $($_.Url) |" }
 $report += '', "Problems: $($problems.Count)"
 $report += $problems | ForEach-Object { "- $_" }
-Set-Content $ReportPath ($report + $licenseTexts) -Encoding utf8
-$report + $licenseTexts | Write-Host
+Set-Content $ReportPath $report -Encoding utf8
+$report | Write-Host
 if ($problems.Count -gt 0) {
     $problems | ForEach-Object { Write-Host "::error title=License compliance::$_" }
     exit 1

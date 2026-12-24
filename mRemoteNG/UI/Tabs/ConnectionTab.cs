@@ -9,7 +9,7 @@ using mRemoteNG.Connection.Protocol.VNC;
 using mRemoteNG.Properties;
 using mRemoteNG.UI.Forms;
 using mRemoteNG.UI.Window;
-using mRemoteNG.UI.TaskDialog;
+using mRemoteNG.UI.Dialogs;
 using WeifenLuo.WinFormsUI.Docking;
 using mRemoteNG.Resources.Language;
 using System.Runtime.Versioning;
@@ -133,20 +133,19 @@ namespace mRemoteNG.UI.Tabs
                 {
                     if (Settings.Default.ConfirmCloseConnection == (int)ConfirmCloseEnum.All)
                     {
-                        DialogResult result = CTaskDialog.MessageBox(this, GeneralAppInfo.ProductName,
-                                                            string
-                                                                .Format(Language.ConfirmCloseConnectionPanelMainInstruction,
-                                                                        TabText), "", "", "",
-                                                            Language.CheckboxDoNotShowThisMessageAgain,
-                                                            ETaskDialogButtons.YesNo, ESysIcons.Question,
-                                                            ESysIcons.Question);
-                        if (CTaskDialog.VerificationChecked)
+                        TaskAnswer answer = new TaskPrompt(string.Format(Language.ConfirmCloseConnectionPanelMainInstruction, TabText))
+                        {
+                            CheckBox = Language.CheckboxDoNotShowThisMessageAgain,
+                            Buttons = MessageBoxButtons.YesNo,
+                            Icon = MessageBoxIcon.Question
+                        }.Show(this);
+                        if (answer.IsChecked)
                         {
                             Settings.Default.ConfirmCloseConnection = (int)ConfirmCloseEnum.Never;
                             Settings.Default.Save();
                         }
 
-                        if (result == DialogResult.No)
+                        if (answer.Button == DialogResult.No)
                         {
                             e.Cancel = true;
                         }

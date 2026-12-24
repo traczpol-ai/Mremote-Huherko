@@ -6,7 +6,8 @@ using System.Linq;
 using System.Collections.Generic;
 using BrightIdeasSoftware;
 using mRemoteNG.Properties;
-using mRemoteNG.UI.TaskDialog;
+using mRemoteNG.App.Info;
+using mRemoteNG.UI.Dialogs;
 using mRemoteNG.Resources.Language;
 using System.Runtime.Versioning;
 
@@ -105,7 +106,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
                     // startup picks the right color mode without loading themes (the theme is
                     // only actually applied on restart).
                     Properties.OptionsThemePage.Default.IsActiveThemeDark = ThemeManager.IsThemeDark((ThemeInfo)cboTheme.SelectedItem);
-                    CTaskDialog.MessageBox("Theme Changed", "Restart Required.", "Please restart Huherko Remote to apply the selected theme.", ETaskDialogButtons.Ok, ESysIcons.Information);
+                    new TaskPrompt("Restart Required.") { Title = "Theme Changed", Content = $"Please restart {GeneralAppInfo.DisplayName} to apply the selected theme." }.Show();
                 }
             }
 
@@ -348,19 +349,21 @@ namespace mRemoteNG.UI.Forms.OptionsPages
                 }
                 else
                 {
-                    CTaskDialog.ShowTaskDialogBox(this, Language.Errors, Language.OptionsThemeNewThemeError, "", "", "", "", "", "", ETaskDialogButtons.Ok, ESysIcons.Error, ESysIcons.Information, 0);
+                    new TaskPrompt(Language.OptionsThemeNewThemeError) { Title = Language.Errors, Icon = MessageBoxIcon.Error }.Show(this);
                 }
             }
         }
 
         private void btnThemeDelete_Click(object sender, EventArgs e)
         {
-            DialogResult res = CTaskDialog.ShowTaskDialogBox(this, Language.Warnings,
-                                                    Language.OptionsThemeDeleteConfirmation, "", "", "", "", "", "",
-                                                    ETaskDialogButtons.YesNo,
-                                                    ESysIcons.Question, ESysIcons.Information, 0);
+            TaskAnswer answer = new TaskPrompt(Language.OptionsThemeDeleteConfirmation)
+            {
+                Title = Language.Warnings,
+                Buttons = MessageBoxButtons.YesNo,
+                Icon = MessageBoxIcon.Question
+            }.Show(this);
 
-            if (res != DialogResult.Yes) return;
+            if (answer.Button != DialogResult.Yes) return;
             if (modifiedThemes.Contains(_themeManager.ActiveTheme))
                 modifiedThemes.Remove(_themeManager.ActiveTheme);
             _themeManager.deleteTheme(_themeManager.ActiveTheme);

@@ -10,6 +10,7 @@
             llCredits = new System.Windows.Forms.LinkLabel();
             llChangelog = new System.Windows.Forms.LinkLabel();
             llLicense = new System.Windows.Forms.LinkLabel();
+            llSource = new System.Windows.Forms.LinkLabel();
             lblTitle = new Controls.MrngLabel();
             lblVersion = new Controls.MrngLabel();
             lblLicense = new Controls.MrngLabel();
@@ -35,6 +36,7 @@
             // pnlBottom
             // 
             pnlBottom.BackColor = System.Drawing.SystemColors.Control;
+            pnlBottom.Controls.Add(llSource);
             pnlBottom.Controls.Add(llCredits);
             pnlBottom.Controls.Add(llChangelog);
             pnlBottom.Controls.Add(llLicense);
@@ -47,8 +49,20 @@
             pnlBottom.ForeColor = System.Drawing.SystemColors.ControlText;
             pnlBottom.Location = new System.Drawing.Point(0, 120);
             pnlBottom.Name = "pnlBottom";
-            pnlBottom.Size = new System.Drawing.Size(584, 183);
+            pnlBottom.Size = new System.Drawing.Size(584, 200);
             pnlBottom.TabIndex = 1;
+            // 
+            // llSource
+            // 
+            llSource.AutoSize = true;
+            llSource.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            llSource.Location = new System.Drawing.Point(5, 173);
+            llSource.Name = "llSource";
+            llSource.Size = new System.Drawing.Size(79, 17);
+            llSource.TabIndex = 11;
+            llSource.TabStop = true;
+            llSource.Text = "Source code";
+            llSource.LinkClicked += llSource_LinkClicked;
             // 
             // llCredits
             // 
@@ -151,7 +165,7 @@
             AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             BackColor = System.Drawing.SystemColors.Control;
-            ClientSize = new System.Drawing.Size(584, 303);
+            ClientSize = new System.Drawing.Size(584, 320);
             Controls.Add(pnlBottom);
             Controls.Add(pbLogo);
             Font = new System.Drawing.Font("Segoe UI", 8.25F);
@@ -177,5 +191,6 @@
         private System.Windows.Forms.LinkLabel llCredits;
         private System.Windows.Forms.LinkLabel llChangelog;
         private System.Windows.Forms.LinkLabel llLicense;
+        private System.Windows.Forms.LinkLabel llSource;
     }
 }

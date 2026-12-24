@@ -3142,4 +3142,10 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
   <data name="AboutOrigin" xml:space="preserve">
     <value>Based on mRemoteNG. This is not an official mRemoteNG release. It comes without any warranty.</value>
   </data>
+  <data name="Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="SourceCode" xml:space="preserve">
+    <value>Source code ({0})</value>
+  </data>
 </root>

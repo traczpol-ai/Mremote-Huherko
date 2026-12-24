@@ -2429,4 +2429,10 @@ Kanał nocny obejmuje wersje alfa, beta i RC (gotowe do wydania).</value>
   <data name="AboutOrigin" xml:space="preserve">
     <value>Na podstawie mRemoteNG. To nie jest oficjalne wydanie mRemoteNG. Program nie jest objęty żadną gwarancją.</value>
   </data>
+  <data name="Details" xml:space="preserve">
+    <value>Szczegóły</value>
+  </data>
+  <data name="SourceCode" xml:space="preserve">
+    <value>Kod źródłowy ({0})</value>
+  </data>
 </root>

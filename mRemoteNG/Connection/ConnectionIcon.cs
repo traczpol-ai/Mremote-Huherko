@@ -35,8 +35,8 @@ namespace mRemoteNG.Connection
 
                 if (System.IO.File.Exists(iconPath))
                 {
-                    System.Drawing.Icon nI = new(iconPath);
-                    return nI;
+                    // Without a size this would be the picture for 32 pixels, which menus and trees make smaller again.
+                    return new System.Drawing.Icon(iconPath, System.Windows.Forms.SystemInformation.SmallIconSize);
                 }
             }
             catch (Exception ex)

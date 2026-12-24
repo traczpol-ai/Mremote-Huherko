@@ -5,7 +5,7 @@ using System.Windows.Forms;
 using mRemoteNG.App;
 using mRemoteNG.App.Info;
 using mRemoteNG.Messages;
-using mRemoteNG.UI.TaskDialog;
+using mRemoteNG.UI.Dialogs;
 using mRemoteNG.Resources.Language;
 using System.Runtime.Versioning;
 
@@ -49,9 +49,9 @@ namespace mRemoteNG.UI
             {
                 try
                 {
-                    CTaskDialog.ShowTaskDialogBox(GeneralAppInfo.ProductName, messageText, "", "", "", "", "", string.Join(" | ", commandButtons), ETaskDialogButtons.None, ESysIcons.Question, ESysIcons.Question);
+                    TaskAnswer answer = new TaskPrompt(messageText) { Commands = commandButtons, Icon = MessageBoxIcon.Question }.Show();
 
-                    switch (CTaskDialog.CommandButtonResult)
+                    switch (answer.Command)
                     {
                         case 0: // New
                             SaveFileDialog saveAsDialog = ConnectionsSaveAsDialog();
