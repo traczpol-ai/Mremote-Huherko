@@ -84,10 +84,19 @@ namespace mRemoteNGTests.UI.Forms
             ListView pages = _optionsForm.FindControl<ListView>("lstOptionPages");
             Panel pnlMain = _optionsForm.FindControl<Panel>("pnlMain");
 
+            foreach (OptionsPage p in (System.Collections.IEnumerable)typeof(mRemoteNG.UI.Forms.FrmOptions).GetField("_optionPages", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(_optionsForm))
+                foreach (Control c in AllControls(p))
+                {
+                    if (c is ComboBox b) b.SelectedIndexChanged += (_, _) => TestContext.Out.WriteLine("DIAG " + c.Name + System.Environment.StackTrace);
+                    if (c is TextBox t) t.TextChanged += (_, _) => TestContext.Out.WriteLine("DIAG " + c.Name + System.Environment.StackTrace);
+                    if (c is CheckBox k) k.CheckedChanged += (_, _) => TestContext.Out.WriteLine("DIAG " + c.Name + System.Environment.StackTrace);
+                }
+
             Assert.Multiple(() =>
             {
                 for (int i = 0; i < pages.Items.Count; i++)
                 {
+                    TestContext.Out.WriteLine($"PAGE {pages.Items[i].Text}");
                     pages.SelectedIndices.Clear();
                     pages.Items[i].Selected = true;
                     Application.DoEvents();
