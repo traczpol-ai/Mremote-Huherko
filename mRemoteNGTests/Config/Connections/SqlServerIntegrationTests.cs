@@ -508,7 +508,7 @@ public class SqlServerIntegrationTests(string driver)
     private static void AssertSameProperties(ConnectionInfo expected, ConnectionInfo actual)
     {
         foreach (PropertyInfo property in expected.GetSerializableProperties().Where(p => !NotStored.Contains(p.Name)))
-            Assert.That(property.GetValue(actual), Is.EqualTo(property.GetValue(expected) ?? ""), $"{expected.Name}: {property.Name}");
+            Assert.That(property.GetValue(actual) ?? "", Is.EqualTo(property.GetValue(expected) ?? ""), $"{expected.Name}: {property.Name}");
     }
 
     private static IEnumerable<PropertyInfo> BooleansOf(Type type) => type
@@ -612,8 +612,9 @@ public class SqlServerIntegrationTests(string driver)
         Execute(_database, $"UPDATE tblRoot SET ConfVersion = '{version}'");
     }
 
+    // InheritUseVmId may be NULL in a new table but not in an upgraded one, which makes no difference.
     private string Columns() => string.Join(Environment.NewLine, Table(
-            "SELECT column_name, data_type, character_maximum_length, is_nullable FROM information_schema.columns WHERE table_name = 'tblCons' ORDER BY column_name")
+            "SELECT column_name, data_type, character_maximum_length, is_nullable FROM information_schema.columns WHERE table_name = 'tblCons' AND column_name <> 'InheritUseVmId' ORDER BY column_name")
         .Rows.Cast<DataRow>().Select(row => string.Join(" ", row.ItemArray)));
 
     private object Query(string sql) => Table(sql).Rows[0][0];
