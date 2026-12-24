@@ -29,6 +29,7 @@ public static class Native {
     delegate bool EnumProc(IntPtr h, IntPtr l);
     [StructLayout(LayoutKind.Sequential)] struct RECT { public int L, T, R, B; }
     [DllImport("user32.dll")] static extern bool EnumWindows(EnumProc p, IntPtr l);
+    [DllImport("user32.dll")] static extern bool EnumChildWindows(IntPtr h, EnumProc p, IntPtr l);
     [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr h);
     [DllImport("user32.dll")] static extern bool IsIconic(IntPtr h);
     [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
@@ -48,6 +49,19 @@ public static class Native {
     public static void Click(int x, int y) {
         SetCursorPos(x, y); System.Threading.Thread.Sleep(120);
         mouse_event(2, 0, 0, 0, IntPtr.Zero); System.Threading.Thread.Sleep(60); mouse_event(4, 0, 0, 0, IntPtr.Zero);
+    }
+
+    // The visible controls of a classic dialog, such as the pages of Windows Installer.
+    public static List<Win> Children(IntPtr parent) {
+        var list = new List<Win>();
+        EnumChildWindows(parent, (h, l) => {
+            if (!IsWindowVisible(h)) return true;
+            var t = new StringBuilder(2000); GetWindowText(h, t, 2000);
+            GetWindowRect(h, out RECT r);
+            list.Add(new Win { Handle = h, Title = t.ToString().Replace("&", ""), Class = "", X = r.L, Y = r.T, W = r.R - r.L, H = r.B - r.T });
+            return true;
+        }, IntPtr.Zero);
+        return list;
     }
 
     public static List<Win> Windows() {
@@ -195,6 +209,8 @@ try { Set-DisplayResolution -Width 1920 -Height 1080 -Force } catch { Write-Host
 Start-Sleep -Seconds 3
 Write-Host "Screen: $([System.Windows.Forms.Screen]::PrimaryScreen.Bounds)"
 (New-Object -ComObject Shell.Application).MinimizeAll()
+# A message of the runner itself stands in the middle of the screen. It is moved to the corner.
+[Native]::Windows() | Where-Object Title -eq 'System Properties' | ForEach-Object { [Native]::SetWindowPos($_.Handle, [IntPtr]::Zero, 1500, 1000, 0, 0, 0x15) | Out-Null }
 Start-Sleep -Seconds 2
 [Native]::Windows() | ForEach-Object { Write-Host "  $_" }
 
@@ -203,25 +219,40 @@ $msi = @(Get-ChildItem (Join-Path $root 'mRemoteNGInstaller\Installer\bin\x64\Re
 Step 'installer' {
     $setup = Start-Process msiexec.exe -ArgumentList "/i `"$msi`"" -PassThru
     $dialog = Wait-Window { $_.Class -eq 'MsiDialogCloseClass' -and $_.W -gt 400 } 90
-    function Next-Page([string] $Button, [string[]] $Types = 'Button') {
-        $w = Wait-Window { $_.Class -eq 'MsiDialogCloseClass' -and $_.W -gt 400 } 30
-        Click-Element $w.Pid $Button $Types
-        Move-MouseAway
+    function Get-Page([string] $Text, [int] $Seconds = 30) {
+        $end = (Get-Date).AddSeconds($Seconds)
+        do {
+            $page = Wait-Window { $_.Class -eq 'MsiDialogCloseClass' -and $_.W -gt 400 } $Seconds
+            $control = [Native]::Children($page.Handle) | Where-Object { $_.Title.Trim() -eq $Text } | Select-Object -First 1
+            if ($control) { return @($page, $control) }
+            Start-Sleep -Milliseconds 300
+        } while ((Get-Date) -lt $end)
+        [Native]::Children($page.Handle) | ForEach-Object { Write-Host "  $_" }
+        throw "No page with '$Text'"
     }
-    function Save-Page([string] $Name) { Save-Window $Name (Wait-Window { $_.Class -eq 'MsiDialogCloseClass' -and $_.W -gt 400 } 30) }
+    function Click-Page([string] $Text) {
+        $control = (Get-Page $Text)[1]
+        [Native]::Click($control.X + [Math]::Min(8, $control.W / 2), $control.Y + $control.H / 2)
+        Start-Sleep -Milliseconds 700; Move-MouseAway
+    }
+    # A page is known by a button that it has.
+    function Save-Page([string] $Name, [string] $Text, [int] $Seconds = 30) {
+        $page = (Get-Page $Text $Seconds)[0]; Start-Sleep -Milliseconds 700; Save-Window $Name $page
+    }
     [Native]::SetForegroundWindow($dialog.Handle) | Out-Null
     Start-Sleep -Seconds 2
-    Save-Page 'installer-1-welcome'
-    Next-Page 'Next'; Save-Page 'installer-2-license'
-    Next-Page 'I accept the terms in the License Agreement' 'CheckBox'
-    Next-Page 'Next'; Save-Page 'installer-3-features'
-    Next-Page 'Next'; Save-Page 'installer-4-ready'
-    Next-Page 'Install'
-    Start-Sleep -Seconds 1; Save-Page 'installer-5-progress'
-    $w = Wait-Window { $_.Class -eq 'MsiDialogCloseClass' -and $_.W -gt 400 } 30
-    Find-Element $w.Pid 'Finish' 'Button' 240 | Out-Null
-    Start-Sleep -Seconds 1; Save-Page 'installer-6-finished'
-    Next-Page 'Finish'
+    Save-Page 'installer-1-welcome' 'Next'
+    Click-Page 'Next'
+    Save-Page 'installer-2-license' 'I accept the terms in the License Agreement'
+    Click-Page 'I accept the terms in the License Agreement'
+    Click-Page 'Next'
+    Save-Page 'installer-3-features' 'Reset'
+    Click-Page 'Next'
+    Save-Page 'installer-4-ready' 'Install'
+    Click-Page 'Install'
+    Save-Page 'installer-5-progress' 'Cancel'
+    Save-Page 'installer-6-finished' 'Finish' 300
+    Click-Page 'Finish'
     $setup.WaitForExit(30000) | Out-Null
 }
 $exe = Join-Path $env:ProgramFiles 'Huherko Remote\mRemoteNG.exe'
@@ -235,7 +266,6 @@ Write-Host "Application: $exe"
 Step 'first start' {
     Start-App 'splash'
     Set-MainWindow; Move-MouseAway
-    Save-Screen 'zz-screen-first-start'
     Save-Window 'main-first-start' $main
 }
 Stop-App
@@ -300,17 +330,57 @@ function Save-OptionPage([string] $Name, [string] $Page) {
     Start-Sleep -Milliseconds 1200; Move-MouseAway; Save-Window $Name $main
 }
 
+# Shows the connections above the properties, as a user can arrange them. By default they are two tabs.
+$layoutFile = Join-Path $dataDir 'pnlLayout.xml'
+if (Test-Path $layoutFile) {
+    $layout = [xml](Get-Content $layoutFile -Raw)
+    $dock = $layout.DocumentElement
+    $tree = $dock.SelectSingleNode("Contents/Content[@PersistString='mRemoteNG.UI.Window.ConnectionTreeWindow']").GetAttribute('ID')
+    $config = $dock.SelectSingleNode("Contents/Content[@PersistString='mRemoteNG.UI.Window.ConfigWindow']").GetAttribute('ID')
+    $pane = $dock.SelectSingleNode("Panes/Pane[@DockState='DockLeft'][Contents/Content[@RefID='$tree']][Contents/Content[@RefID='$config']]")
+    if ($pane) {
+        $panes = $dock.SelectSingleNode('Panes')
+        $newPane = $pane.Clone()
+        $newId = $panes.GetAttribute('Count')
+        $newPane.SetAttribute('ID', $newId)
+        foreach ($part in @(@($pane, $tree), @($newPane, $config))) {
+            $contents = $part[0].SelectSingleNode('Contents')
+            foreach ($c in @($contents.SelectNodes('Content'))) { if ($c.GetAttribute('RefID') -ne $part[1]) { $contents.RemoveChild($c) | Out-Null } else { $c.SetAttribute('ID', '0') } }
+            $contents.SetAttribute('Count', '1'); $part[0].SetAttribute('ActiveContent', $part[1])
+        }
+        $panes.AppendChild($newPane) | Out-Null
+        $panes.SetAttribute('Count', [string] ([int] $newId + 1))
+        $nested = $dock.SelectSingleNode("DockWindows/DockWindow[@DockState='DockLeft']/NestedPanes")
+        $place = $nested.SelectSingleNode("Pane[@RefID='$($pane.GetAttribute('ID'))']")
+        $newPlace = $place.Clone()
+        $newPlace.SetAttribute('ID', $nested.GetAttribute('Count')); $newPlace.SetAttribute('RefID', $newId)
+        $newPlace.SetAttribute('PrevPane', $pane.GetAttribute('ID')); $newPlace.SetAttribute('Alignment', 'Bottom'); $newPlace.SetAttribute('Proportion', '0.6')
+        $nested.AppendChild($newPlace) | Out-Null
+        $nested.SetAttribute('Count', [string] ([int] $nested.GetAttribute('Count') + 1))
+        $dock.SetAttribute('DockLeftPortion', '0.3')
+        $layout.Save($layoutFile)
+    }
+    else { Get-Content $layoutFile | Write-Host }
+}
+else { Write-Host 'No saved layout' }
+
 # ---- Light theme
 Step 'main window' {
-    Start-App 'splash2'
+    Start-App ''
     Set-MainWindow; Move-MouseAway
-    Save-Screen 'zz-screen-main'
     Click-Element $app.Id 'Domain controller' 'ListItem', 'DataItem', 'TreeItem', 'Text', 'Edit' 60
     Start-Sleep -Seconds 1; Move-MouseAway
     Save-Window 'main-connections-light' $main
 }
 Step 'about' { Save-About 'light' 'Help' 'About' }
-Step 'options' { Open-Options 'Tools' 'Options'; Move-MouseAway; Save-Window 'options-light-00' $main }
+foreach ($tool in 'External Tool', 'Port Scan', 'SSH File Transfer') {
+    Step "tool $tool" {
+        Click-Element $app.Id 'Tools' 'MenuItem'
+        Click-Element $app.Id $tool 'MenuItem'
+        Start-Sleep -Seconds 2; Move-MouseAway; Save-Window "tool-$($tool.ToLower() -replace ' ', '-')" $main
+    }
+}
+Step 'options' { Open-Options 'File' 'Options'; Move-MouseAway; Save-Window 'options-light-00' $main }
 $n = 1
 foreach ($page in 'Startup/Exit', 'Appearance', 'Connections', 'Tabs & Panels', 'Notifications', 'Credentials', 'SQL Server', 'Updates', 'Theme', 'Security', 'Plugins', 'Advanced', 'Backup') {
     $file = "options-light-$('{0:d2}' -f $n++)-$($page -replace '\W+', '-')"
@@ -330,7 +400,7 @@ Step 'dark theme' {
     Save-Window 'main-connections-dark' $main
 }
 Step 'dark about' { Save-About 'dark' 'Help' 'About' }
-Step 'dark options' { Open-Options 'Tools' 'Options'; Move-MouseAway; Save-Window 'options-dark-00' $main; Save-OptionPage 'options-dark-theme' 'Theme' }
+Step 'dark options' { Open-Options 'File' 'Options'; Move-MouseAway; Save-Window 'options-dark-00' $main; Save-OptionPage 'options-dark-theme' 'Theme' }
 Stop-App
 
 # ---- Polish
@@ -345,7 +415,7 @@ Step 'Polish' {
     Save-Window 'main-connections-polish' $main
 }
 Step 'Polish about' { Save-About 'polish' 'Pomoc' 'O programie' }
-Step 'Polish options' { Open-Options 'Narzędzia' 'Opcje'; Move-MouseAway; Save-Window 'options-polish-00' $main }
+Step 'Polish options' { Open-Options 'Plik' 'Opcje'; Move-MouseAway; Save-Window 'options-polish-00' $main }
 Stop-App
 
 Get-ChildItem $dataDir, (Join-Path $env:LOCALAPPDATA 'mRemoteNG Connection Manager') -Filter *.log -File -ErrorAction Ignore | ForEach-Object {
