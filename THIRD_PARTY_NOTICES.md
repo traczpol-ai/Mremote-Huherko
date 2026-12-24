@@ -15,9 +15,6 @@ also contains the .NET runtime (MIT, .NET Foundation and contributors), whose no
 
 | Package | License | Copyright or authors | Source |
 |-|-|-|-|
-| AWSSDK.Core | Apache-2.0 | Amazon Web Services | https://github.com/aws/aws-sdk-net/ |
-| AWSSDK.EC2 | Apache-2.0 | Amazon Web Services | https://github.com/aws/aws-sdk-net/ |
-| AWSSDK.Extensions.Numerics | Apache-2.0 | Amazon Web Services | https://github.com/aws/aws-sdk-net/ |
 | BouncyCastle.Cryptography | MIT | Copyright © Legion of the Bouncy Castle Inc. 2000-2026 | https://www.bouncycastle.org/stable/nuget/csharp/website |
 | ConsoleControl | MIT | Copyright © Dave Kerr 2019 | https://github.com/dwmkerr/consolecontrol |
 | ConsoleControlAPI | MIT | Copyright © Dave Kerr 2019 | https://github.com/dwmkerr/consolecontrol |
