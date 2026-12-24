@@ -6,10 +6,10 @@ Installs Huherko Remote with its installer, starts it with sample data and photo
 For a disposable CI runner only: it installs the program and writes to the data folder of the application.
 Every picture is a copy of the screen. The sample hosts use example.com and 192.0.2.0/24, without passwords.
 #>
-param([Parameter(Mandatory)] [string] $OutDir, [Parameter(Mandatory)] [string] $Source)
+param([Parameter(Mandatory)] [string] $OutDir, [Parameter(Mandatory)] [string] $Repo)
 
 $ErrorActionPreference = 'Stop'
-$root = (Resolve-Path $Source).Path
+$root = (Resolve-Path $Repo).Path
 New-Item $OutDir -ItemType Directory -Force | Out-Null
 
 Add-Type -AssemblyName System.Drawing, System.Windows.Forms, UIAutomationClient, UIAutomationTypes

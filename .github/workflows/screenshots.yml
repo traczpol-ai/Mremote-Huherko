@@ -102,7 +102,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Plugin build failed with exit code $LASTEXITCODE" }
 
       - name: Take screenshots
-        run: .\shots\.github\screenshots\Take-Screenshots.ps1 -Source $PWD -OutDir (Join-Path $env:RUNNER_TEMP 'screenshots')
+        run: .\shots\.github\screenshots\Take-Screenshots.ps1 -Repo $PWD -OutDir (Join-Path $env:RUNNER_TEMP 'screenshots')
 
       - name: Upload screenshots
         if: always()
