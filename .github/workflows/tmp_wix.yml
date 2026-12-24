@@ -1,0 +1,16 @@
+name: tmp wix build
+on:
+  push:
+    branches: [tmp/wix-build]
+permissions:
+  contents: read
+jobs:
+  wix:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - shell: pwsh
+        run: .\mRemoteNGInstaller\WiX\Build-Wix.ps1 -WorkDir (Join-Path $env:RUNNER_TEMP 'wix-src')
