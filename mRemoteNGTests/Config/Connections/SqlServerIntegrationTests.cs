@@ -455,6 +455,39 @@ public class SqlServerIntegrationTests
             Is.EqualTo(ConnectionTestResult.ServerNotAccessible));
     }
 
+    [Test]
+    public async Task WithoutADriverNothingIsChanged()
+    {
+        Save(Tree(Connection("kept")));
+        ConnectionTreeModel tree = Load();
+        ConnectionsOf(tree).Single().Name = "changed";
+        Func<string, bool> isInstalled = SqlServerOdbcDriver.IsInstalled;
+        SqlServerOdbcDriver.IsInstalled = _ => false;
+        try
+        {
+            Assert.Throws<SqlServerOdbcDriverMissingException>(() => Load());
+            Assert.Throws<SqlServerOdbcDriverMissingException>(() => Save(tree));
+            Assert.That(await Test(_database, "", ""), Is.EqualTo(ConnectionTestResult.OdbcDriverMissing));
+            using SqlConnectionsUpdateChecker checker = new();
+            Assert.That(checker.IsUpdateAvailable(), Is.False);
+
+            // installed while the application is running
+            SqlServerOdbcDriver.IsInstalled = isInstalled;
+            Runtime.ConnectionsService.LastSqlUpdate = DateTime.MinValue.ToUniversalTime();
+            Assert.That(checker.IsUpdateAvailable(), Is.True);
+        }
+        finally
+        {
+            SqlServerOdbcDriver.IsInstalled = isInstalled;
+        }
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(OptionsDBsPage.Default.SQLHost, Is.EqualTo(Server));
+            Assert.That(Query("SELECT Name FROM tblCons"), Is.EqualTo("kept"));
+        });
+    }
+
     private static Task<ConnectionTestResult> Test(string database, string user, string password) =>
         new DatabaseConnectionTester().TestConnectivity("mssql", Server, database, user, password, true);
 

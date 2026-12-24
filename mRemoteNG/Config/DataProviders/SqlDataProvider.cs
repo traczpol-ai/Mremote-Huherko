@@ -1,9 +1,10 @@
-﻿using System.Data;
+﻿using System;
+using System.Data;
+using System.Data.Odbc;
 using mRemoteNG.Config.DatabaseConnectors;
 using mRemoteNG.Messages;
 using mRemoteNG.App;
 using MySql.Data.MySqlClient;
-using Microsoft.Data.SqlClient;
 using System.Runtime.Versioning;
 
 namespace mRemoteNG.Config.DataProviders
@@ -40,24 +41,21 @@ namespace mRemoteNG.Config.DataProviders
                 OpenConnection();
             if (DatabaseConnector.GetType() == typeof(MSSqlDatabaseConnector))
             {
-                SqlConnection sqlConnection = (SqlConnection)DatabaseConnector.DbConnection();
-                using SqlTransaction transaction = sqlConnection.BeginTransaction(System.Data.IsolationLevel.Serializable);
-                using SqlCommand sqlCommand = new();
-                sqlCommand.Connection = sqlConnection;
-                sqlCommand.Transaction = transaction;
-                sqlCommand.CommandText = "SELECT * FROM tblCons";
-                using SqlDataAdapter dataAdapter = new();
-                dataAdapter.SelectCommand = sqlCommand;
+                OdbcConnection connection = (OdbcConnection)DatabaseConnector.DbConnection();
+                using OdbcTransaction transaction = connection.BeginTransaction(System.Data.IsolationLevel.Serializable);
+                using OdbcCommand selectCommand = new("SELECT * FROM tblCons", connection, transaction);
+                using OdbcDataAdapter dataAdapter = new(selectCommand);
 
-                SqlCommandBuilder builder = new(dataAdapter)
+                using OdbcCommandBuilder builder = new(dataAdapter)
                 {
                     // Avoid optimistic concurrency, check if it is necessary.
-                    ConflictOption = ConflictOption.OverwriteChanges
+                    ConflictOption = ConflictOption.OverwriteChanges,
+                    QuotePrefix = "[",
+                    QuoteSuffix = "]"
                 };
 
-                dataAdapter.UpdateCommand = builder.GetUpdateCommand();
-                dataAdapter.DeleteCommand = builder.GetDeleteCommand();
-                dataAdapter.InsertCommand = builder.GetInsertCommand();
+                // Added after the builder, which makes the command for each row in the same event.
+                dataAdapter.RowUpdating += (_, e) => SendTextAsUnicode(e.Command);
                 dataAdapter.Update(dataTable);
                 transaction.Commit();
             }
@@ -74,6 +72,28 @@ namespace mRemoteNG.Config.DataProviders
                 using MySqlCommandBuilder cb = new(dataAdapter);
                 dataAdapter.Update(dataTable);
                 transaction.Commit();
+            }
+        }
+
+        /// <summary>
+        /// The columns are varchar, and .NET sends a varchar parameter as UTF-8, which the driver takes for the code page
+        /// of Windows: every letter with an accent would be damaged. As Unicode, the server converts it to the
+        /// code page of the column.
+        /// </summary>
+        private static void SendTextAsUnicode(OdbcCommand command)
+        {
+            if (command == null)
+                return;
+
+            foreach (OdbcParameter parameter in command.Parameters)
+            {
+                if (parameter.OdbcType is not (OdbcType.VarChar or OdbcType.Char or OdbcType.Text or OdbcType.NVarChar or OdbcType.NText))
+                    continue;
+
+                int length = (parameter.Value as string)?.Length ?? 0;
+                parameter.OdbcType = length > 4000 ? OdbcType.NText : OdbcType.NVarChar;
+                // The whole value, so that the server refuses one that is too long instead of getting it cut off.
+                parameter.Size = Math.Max(1, length);
             }
         }
 

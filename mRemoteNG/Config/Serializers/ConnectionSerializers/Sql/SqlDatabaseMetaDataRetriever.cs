@@ -98,23 +98,11 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Sql
 
             if (rootTreeNode != null)
             {
-                cmd = databaseConnector.DbCommand(
-                        "INSERT INTO tblRoot (Name, Export, Protected, ConfVersion) VALUES(@Name, 0, @Protected, @ConfVersion)");
-
-                DbParameter nameParam = cmd.CreateParameter();
-                nameParam.ParameterName = "@Name";
-                nameParam.Value = rootTreeNode.Name;
-                cmd.Parameters.Add(nameParam);
-
-                DbParameter protectedParam = cmd.CreateParameter();
-                protectedParam.ParameterName = "@Protected";
-                protectedParam.Value = strProtected;
-                cmd.Parameters.Add(protectedParam);
-
-                DbParameter confVersionParam = cmd.CreateParameter();
-                confVersionParam.ParameterName = "@ConfVersion";
-                confVersionParam.Value = ConnectionsFileInfo.ConnectionFileVersion.ToString();
-                cmd.Parameters.Add(confVersionParam);
+                cmd = databaseConnector.ParameterizedCommand(
+                    "INSERT INTO tblRoot (Name, Export, Protected, ConfVersion) VALUES(@Name, 0, @Protected, @ConfVersion)",
+                    ("@Name", rootTreeNode.Name),
+                    ("@Protected", strProtected),
+                    ("@ConfVersion", ConnectionsFileInfo.ConnectionFileVersion.ToString()));
 
                 cmd.ExecuteNonQuery();
             }
@@ -182,17 +170,9 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Sql
             {
                 // ANSI SQL way.  Works in PostgreSQL, MSSQL, MySQL.
                 string database_name = ResolveDatabaseName(databaseConnector);
-                DbCommand cmd = databaseConnector.DbCommand(BuildTableExistsQuery(databaseConnector));
-                
-                DbParameter tableNameParam = cmd.CreateParameter();
-                tableNameParam.ParameterName = "@TableName";
-                tableNameParam.Value = tableName;
-                cmd.Parameters.Add(tableNameParam);
-
-                DbParameter databaseNameParam = cmd.CreateParameter();
-                databaseNameParam.ParameterName = "@DatabaseName";
-                databaseNameParam.Value = database_name;
-                cmd.Parameters.Add(databaseNameParam);
+                DbCommand cmd = databaseConnector.ParameterizedCommand(BuildTableExistsQuery(databaseConnector),
+                    ("@TableName", tableName),
+                    ("@DatabaseName", database_name));
 
                 short cmdResult = Convert.ToInt16(cmd.ExecuteScalar());
                 exists = (cmdResult == 1);

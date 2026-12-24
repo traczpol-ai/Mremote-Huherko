@@ -6891,6 +6891,24 @@ namespace mRemoteNG.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The Microsoft ODBC Driver 18 for SQL Server is not installed on this computer. It is needed to connect to Microsoft SQL Server, but it is not part of this program..
+        /// </summary>
+        internal static string SqlServerOdbcDriverMissing {
+            get {
+                return ResourceManager.GetString("SqlServerOdbcDriverMissing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Microsoft ODBC Driver 18 for SQL Server is not installed..
+        /// </summary>
+        internal static string SqlServerOdbcDriverMissingShort {
+            get {
+                return ResourceManager.GetString("SqlServerOdbcDriverMissingShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The server certificate is not trusted. Use a trusted certificate, or select Trust server certificate on the Security tab (Advanced)..
         /// </summary>
         internal static string ServerCertificateNotTrusted {
