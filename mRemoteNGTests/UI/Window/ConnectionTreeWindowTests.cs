@@ -67,6 +67,14 @@ namespace mRemoteNGTests.UI.Window
             }
         }
 
+        [Test]
+        public void AClosedWindowNoLongerFollowsTheSettings()
+        {
+            new ConnectionTreeWindow(new DockContent()).Dispose();
+
+            Assert.That(() => Settings.Default.UseFilterSearch = Settings.Default.UseFilterSearch, Throws.Nothing);
+        }
+
         [Test, Apartment(ApartmentState.STA)]
         public void PreviousSessionsAreReopenedWhenAutomaticReconnectIsTicked()
         {
