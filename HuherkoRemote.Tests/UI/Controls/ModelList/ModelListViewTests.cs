@@ -224,6 +224,8 @@ public class ModelListViewTests
     [Test]
     public void GroupedCellsHaveLinesInTheirColor()
     {
+        // The picture includes the border, the places of the cells do not.
+        _list.BorderStyle = BorderStyle.None;
         _list.CellBorderColor = Color.Red;
         _list.HeaderBackColor = Color.Blue;
         _list.HeaderForeColor = Color.White;
