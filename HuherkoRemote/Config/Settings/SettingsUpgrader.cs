@@ -117,7 +117,7 @@ namespace HuherkoRemote.Config.Settings
 
         /// <summary>
         /// Whether a version below the one <paramref name="userConfigPath"/> belongs to left a
-        /// user.config beside it: <c>...\mRemoteNG_Url_&lt;hash&gt;\&lt;version&gt;\user.config</c>.
+        /// user.config beside it: <c>...\HuherkoRemote_Url_&lt;hash&gt;\&lt;version&gt;\user.config</c>.
         /// </summary>
         internal static bool HasEarlierVersion(string userConfigPath)
         {

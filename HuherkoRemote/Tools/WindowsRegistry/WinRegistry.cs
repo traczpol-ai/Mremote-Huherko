@@ -1,4 +1,5 @@
-﻿using Microsoft.Win32;
+﻿using HuherkoRemote.App.Info;
+using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -44,6 +45,30 @@ namespace HuherkoRemote.Tools.WindowsRegistry
 
         #endregion
 
+        /// <summary>
+        /// Opens the key to read a value from. A policy of Huherko Remote that is missing or empty is read from the key
+        /// of mRemoteNG, see <see cref="WindowsRegistryInfo.EarlierRootKey"/>.
+        /// </summary>
+        /// <returns>The key, or null if it does not exist.</returns>
+        internal static RegistryKey? OpenKeyWithValue(RegistryHive hive, string path, string? name)
+        {
+            using RegistryKey baseKey = RegistryKey.OpenBaseKey(hive, RegistryView.Default);
+            RegistryKey? key = baseKey.OpenSubKey(path);
+            if (!string.IsNullOrEmpty(key?.GetValue(name)?.ToString())
+                || WindowsRegistryInfo.GetEarlierPath(path) is not { } earlierPath)
+                return key;
+
+            RegistryKey? earlierKey = baseKey.OpenSubKey(earlierPath);
+            if (string.IsNullOrEmpty(earlierKey?.GetValue(name)?.ToString()))
+            {
+                earlierKey?.Dispose();
+                return key;
+            }
+
+            key?.Dispose();
+            return earlierKey;
+        }
+
         #region Public Read Value Method 
 
         /// <summary>
@@ -59,15 +84,12 @@ namespace HuherkoRemote.Tools.WindowsRegistry
             ThrowIfHiveInvalid(Hive);
             ThrowIfPathInvalid(Path);
 
-            using var key = RegistryKey.OpenBaseKey(Hive, RegistryView.Default).OpenSubKey(Path);
-            if (key == null)
-                return null;
-
             // Ensure name is null when null or empty to get defaults value
             if (string.IsNullOrEmpty(Name))
                 Name = null;
 
-            return key.GetValue(Name)?.ToString();
+            using RegistryKey? key = OpenKeyWithValue(Hive, Path, Name);
+            return key?.GetValue(Name)?.ToString();
         }
 
         /// <summary>

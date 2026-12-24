@@ -8825,5 +8825,14 @@ namespace HuherkoRemote.Resources.Language {
                 return ResourceManager.GetString("UpdateSourceNotConfigured", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The data of mRemoteNG could not be copied: {0}.
+        /// </summary>
+        internal static string EarlierDataNotCopied {
+            get {
+                return ResourceManager.GetString("EarlierDataNotCopied", resourceCulture);
+            }
+        }
     }
 }

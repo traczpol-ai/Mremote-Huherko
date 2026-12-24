@@ -38,23 +38,22 @@ public class BrandingTests
         Assert.That(GeneralAppInfo.UrlSource, Does.EndWith("/tree/" + GeneralAppInfo.SourceCommit));
     }
 
-    // Plugins, scripts, satellite assemblies and user.config depend on it.
     [Test]
-    public void TheAssemblyKeepsItsName() => Assert.That(Application.GetName().Name, Is.EqualTo("mRemoteNG"));
+    public void TheAssembliesHaveTheNameOfTheProject()
+    {
+        Assert.That(Application.GetName().Name, Is.EqualTo("HuherkoRemote"));
+        Assert.That(typeof(HuherkoRemote.PluginContracts.IPlugin).Assembly.GetName().Name, Is.EqualTo("HuherkoRemote.PluginContracts"));
+    }
 
     [TestCase(GeneralAppInfo.DisplayName)]
     [TestCase("")]
     [TestCase(null)]
-    public void TheDataStaysInTheFolderOfMRemoteNG(string productName) =>
-        Assert.That(SettingsFileInfo.GetDataFolderName(productName), Is.EqualTo("mRemoteNG Connection Manager"));
+    public void TheDataIsInAFolderOfItsOwn(string productName) =>
+        Assert.That(SettingsFileInfo.GetDataFolderName(productName), Is.EqualTo("Huherko Remote"));
 
     [Test]
     public void AnotherProgramGetsAFolderOfItsOwn() =>
         Assert.That(SettingsFileInfo.GetDataFolderName("Microsoft.TestHost"), Is.EqualTo("Microsoft.TestHost"));
-
-    [Test]
-    public void AdministratorPoliciesStayWhereTheyAre() =>
-        Assert.That(WindowsRegistryInfo.RootKey, Is.EqualTo(@"SOFTWARE\mRemoteNG"));
 
     // Connections files name them. "mRemoteNG" is the default.
     private static readonly string[] ConnectionIcons =

@@ -1,5 +1,8 @@
 using System;
 using System.IO;
+using System.Linq;
+using System.Xml.Linq;
+using HuherkoRemote.App.Initialization;
 using HuherkoRemote.Config.Settings;
 using NUnit.Framework;
 
@@ -7,17 +10,22 @@ namespace HuherkoRemote.Tests.Config.Settings;
 
 public class SettingsFolderMigratorTests
 {
-    private const string SamePath = "mRemoteNG_Url_same";
+    private const string AppFolder = "HuherkoRemote_Url_new";
+    private const string SamePath = "mRemoteNG_Url_one";
     private const string OtherPath = "mRemoteNG_Url_other";
 
     private string _root;
     private string _current;
+    private EarlierPaths _paths;
 
     [SetUp]
     public void Setup()
     {
         _root = Path.Combine(Path.GetTempPath(), $"huherkofolder_{Guid.NewGuid():N}");
-        _current = Path.Combine(_root, "Huherko", SamePath, "1.78.3.3800", "user.config");
+        _current = Path.Combine(_root, "Huherko", AppFolder, "1.78.3.3800", "user.config");
+        _paths = new EarlierPaths(Path.Combine(_root, "roaming", "mRemoteNG Connection Manager"),
+                                  Path.Combine(_root, "local", "mRemoteNG Connection Manager"),
+                                  Path.Combine(_root, "roaming", "Huherko Remote"));
         Directory.CreateDirectory(_root);
     }
 
@@ -32,10 +40,10 @@ public class SettingsFolderMigratorTests
 
         SettingsFolderMigrator.Copy(_current);
 
-        string copy = Path.Combine(_root, "Huherko", SamePath, "1.78.2.3784", "user.config");
+        string copy = Path.Combine(_root, "Huherko", AppFolder, "1.78.2.3784", "user.config");
         Assert.Multiple(() =>
         {
-            Assert.That(File.ReadAllText(copy), Is.EqualTo(File.ReadAllText(newest)));
+            Assert.That(XDocument.Load(copy).Root!.Value, Is.EqualTo(XDocument.Load(newest).Root!.Value));
             Assert.That(SettingsUpgrader.HasEarlierVersion(_current), Is.True);
             Assert.That(File.Exists(_current), Is.False);
         });
@@ -52,22 +60,12 @@ public class SettingsFolderMigratorTests
     }
 
     [Test]
-    public void TheSameInstallationPathComesBeforeANewerVersionElsewhere()
+    public void TheNewestVersionOfAllInstallationsIsUsed()
     {
         WriteOld(SamePath, "1.78.2.3700");
         WriteOld(OtherPath, "1.78.2.3784");
 
-        Assert.That(SettingsFolderMigrator.Copy(_current), Does.Contain(SamePath));
-    }
-
-    [Test]
-    public void AnotherInstallationPathIsUsedIfThereIsNoneAtTheSame()
-    {
-        WriteOld(OtherPath, "1.78.2.3784");
-
-        SettingsFolderMigrator.Copy(_current);
-
-        Assert.That(File.Exists(Path.Combine(_root, "Huherko", SamePath, "1.78.2.3784", "user.config")), Is.True);
+        Assert.That(SettingsFolderMigrator.Copy(_current), Does.Contain(OtherPath));
     }
 
     [Test]
@@ -91,7 +89,7 @@ public class SettingsFolderMigratorTests
     public void NothingIsCopiedOverOptionsOfAnEarlierHuherkoRemote()
     {
         WriteOld(SamePath, "1.78.2.3784");
-        Write(Path.Combine(_root, "Huherko", SamePath, "1.78.3.3790", "user.config"));
+        Write(Path.Combine(_root, "Huherko", AppFolder, "1.78.3.3790", "user.config"));
 
         Assert.That(SettingsFolderMigrator.Copy(_current), Is.Null);
     }
@@ -122,25 +120,114 @@ public class SettingsFolderMigratorTests
     public void TheRestOfAnInterruptedCopyIsReplaced()
     {
         string old = WriteOld(SamePath, "1.78.2.3784");
-        string copy = Path.Combine(_root, "Huherko", SamePath, "1.78.2.3784", "user.config");
+        string copy = Path.Combine(_root, "Huherko", AppFolder, "1.78.2.3784", "user.config");
         Write(copy + ".tmp");
 
         SettingsFolderMigrator.Copy(_current);
 
-        Assert.That(File.ReadAllText(copy), Is.EqualTo(File.ReadAllText(old)));
+        Assert.That(XDocument.Load(copy).Root!.Value, Is.EqualTo(XDocument.Load(old).Root!.Value));
         Assert.That(File.Exists(copy + ".tmp"), Is.False);
     }
 
+    // mRemoteNG is another product, so its version can be higher. The upgrade of the settings only looks at lower ones.
     [Test]
-    public void ALaterVersionIsNotUsed()
+    public void OptionsOfAHigherVersionAreFoundByTheUpgrade()
     {
         WriteOld(SamePath, "1.79.0.4000");
 
-        Assert.That(SettingsFolderMigrator.Copy(_current), Is.Null);
+        Assert.That(SettingsFolderMigrator.Copy(_current), Does.Contain("1.79.0.4000"));
+        Assert.That(SettingsUpgrader.HasEarlierVersion(_current), Is.True);
+    }
+
+    [Test]
+    public void SectionsGetTheNewNamespaceAndValuesStay()
+    {
+        string old = WriteOld(SamePath, "1.78.2.3784");
+        File.WriteAllText(old, """
+            <?xml version="1.0" encoding="utf-8"?>
+            <configuration>
+                <configSections>
+                    <sectionGroup name="userSettings">
+                        <section name="mRemoteNG.Properties.OptionsDBsPage" type="System.Configuration.ClientSettingsSection" />
+                    </sectionGroup>
+                </configSections>
+                <userSettings>
+                    <mRemoteNG.Properties.OptionsDBsPage>
+                        <setting name="SQLPassword" serializeAs="String"><value>dpapi:mRemoteNG.Properties.abc=</value></setting>
+                        <setting name="SQLDatabaseName" serializeAs="String"><value>mRemoteNG</value></setting>
+                    </mRemoteNG.Properties.OptionsDBsPage>
+                </userSettings>
+            </configuration>
+            """);
+
+        XDocument copy = Copy();
+
+        XElement section = copy.Root!.Element("userSettings")!.Element("HuherkoRemote.Properties.OptionsDBsPage");
+        Assert.That(section, Is.Not.Null);
+        Assert.Multiple(() =>
+        {
+            Assert.That((string)copy.Descendants("section").Single().Attribute("name"), Is.EqualTo("HuherkoRemote.Properties.OptionsDBsPage"));
+            Assert.That(Value(copy, "SQLPassword"), Is.EqualTo("dpapi:mRemoteNG.Properties.abc="));
+            Assert.That(Value(copy, "SQLDatabaseName"), Is.EqualTo("mRemoteNG"));
+        });
+    }
+
+    [Test]
+    public void PathsLeadToTheCopies()
+    {
+        string plugins = Directory.CreateDirectory(Path.Combine(_root, "program", "Plugins")).FullName;
+        string ownPlugins = Directory.CreateDirectory(Path.Combine(_root, "own plugins")).FullName;
+        Write(Path.Combine(_root, "program", "mRemoteNG.exe"));
+        Write(Path.Combine(_paths.EarlierRoaming, "confCons.xml"));
+        Write(Path.Combine(_paths.Current, "confCons.xml"));
+        string old = WriteOld(SamePath, "1.78.2.3784");
+        File.WriteAllText(old, Options(
+            ("ConnectionFilePath", Path.Combine(_paths.EarlierRoaming, "confCons.xml")),
+            ("BackupLocation", Path.Combine(_root, "team", "confCons.xml")),
+            ("LogFilePath", Path.Combine(_paths.EarlierLocal, "mRemoteNG Connection Manager.log")),
+            ("PluginFolderPath", plugins + ";" + ownPlugins)));
+
+        XDocument copy = Copy();
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(Value(copy, "ConnectionFilePath"), Is.EqualTo(Path.Combine(_paths.Current, "confCons.xml")));
+            Assert.That(Value(copy, "BackupLocation"), Is.EqualTo(Path.Combine(_root, "team", "confCons.xml")));
+            Assert.That(Value(copy, "LogFilePath"), Is.Null);
+            Assert.That(Value(copy, "PluginFolderPath"), Is.EqualTo(ownPlugins));
+        });
+    }
+
+    // Otherwise Huherko Remote would save into the folder of mRemoteNG.
+    [Test]
+    public void APathWithoutACopyIsLeftOut()
+    {
+        string old = WriteOld(SamePath, "1.78.2.3784");
+        File.WriteAllText(old, Options(
+            ("ConnectionFilePath", Path.Combine(_paths.EarlierRoaming, "confCons.xml")),
+            ("PluginFolderPath", Path.Combine(_root, "uninstalled", "Plugins"))));
+
+        XDocument copy = Copy();
+
+        Assert.That(Value(copy, "ConnectionFilePath"), Is.Null);
+        Assert.That(Value(copy, "PluginFolderPath"), Is.Null);
     }
 
     [Test]
     public void AFirstInstallHasNothingToCopy() => Assert.That(SettingsFolderMigrator.Copy(_current), Is.Null);
+
+    private XDocument Copy()
+    {
+        SettingsFolderMigrator.Copy(_current, _paths);
+        return XDocument.Load(Path.Combine(_root, "Huherko", AppFolder, "1.78.2.3784", "user.config"));
+    }
+
+    private static string Options(params (string Name, string Value)[] values) =>
+        new XElement("configuration", new XElement("userSettings", new XElement("mRemoteNG.Properties.Settings",
+            values.Select(v => new XElement("setting", new XAttribute("name", v.Name), new XElement("value", v.Value)))))).ToString();
+
+    private static string Value(XDocument options, string name) =>
+        options.Descendants("setting").SingleOrDefault(setting => (string)setting.Attribute("name") == name)?.Element("value")!.Value;
 
     private string WriteOld(string application, string version, string company = "Profi-KOM_Ltd.") =>
         Write(Path.Combine(_root, company, application, version, "user.config"));

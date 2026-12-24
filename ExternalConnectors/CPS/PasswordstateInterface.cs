@@ -39,7 +39,7 @@ public class PasswordstateInterface
             if (initdone == true)
                 return;
 
-            RegistryKey key = Registry.CurrentUser.CreateSubKey(@"SOFTWARE\mRemoteCPSInterface");
+            RegistryKey key = ConnectorRegistryKey.Open("Passwordstate", @"SOFTWARE\mRemoteCPSInterface");
             try
             {
                 // display gui and ask for data

@@ -1,5 +1,6 @@
 ﻿﻿using Microsoft.IdentityModel.Tokens;
 
+using HuherkoRemote.App.Info;
 using HuherkoRemote.App.Initialization;
 using HuherkoRemote.App.Update;
 using HuherkoRemote.Config.Settings;
@@ -96,6 +97,10 @@ namespace HuherkoRemote.App
                 }
             }
 
+            // Before anything reads an option or writes a file.
+            if (!ImportEarlierData())
+                return Task.CompletedTask;
+
             // On a new version's first start, carry the options over before anything reads one.
             SettingsUpgrader.UpgradeIfNeeded(Runtime.MessageCollector);
 
@@ -111,6 +116,20 @@ namespace HuherkoRemote.App
                 StartApplication();
 
             return Task.CompletedTask;
+        }
+
+        /// <returns>False if the program should end, so that the next start tries again.</returns>
+        private static bool ImportEarlierData()
+        {
+            while (EarlierDataImporter.ImportIfNeeded(Runtime.MessageCollector) is { } error)
+            {
+                DialogResult answer = MessageBox.Show(string.Format(Language.EarlierDataNotCopied, error), GeneralAppInfo.DisplayName,
+                    MessageBoxButtons.CancelTryContinue, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
+                if (answer == DialogResult.Continue) return true;
+                if (answer != DialogResult.TryAgain) return false;
+            }
+
+            return true;
         }
 
         private static void InitializeSqliteProvider()

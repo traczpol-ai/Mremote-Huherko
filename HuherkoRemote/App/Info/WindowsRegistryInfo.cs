@@ -1,4 +1,5 @@
-﻿using Microsoft.Win32;
+﻿using System;
+using Microsoft.Win32;
 using System.Runtime.Versioning;
 
 namespace HuherkoRemote.App.Info
@@ -9,7 +10,18 @@ namespace HuherkoRemote.App.Info
         #region General Parameters
 
         public const RegistryHive Hive = RegistryHive.LocalMachine;
-        public const string RootKey = "SOFTWARE\\mRemoteNG";
+        public const string RootKey = "SOFTWARE\\HuherkoRemote";
+
+        /// <summary>
+        /// The key with the policies of mRemoteNG. A policy that <see cref="RootKey"/> does not have is read from
+        /// there, so that the restrictions of an administrator go on applying.
+        /// </summary>
+        public const string EarlierRootKey = "SOFTWARE\\mRemoteNG";
+
+        /// <summary>The key of mRemoteNG for a key of Huherko Remote, or null if the path is another one.</summary>
+        internal static string? GetEarlierPath(string path) =>
+            path.StartsWith(RootKey + "\\", StringComparison.OrdinalIgnoreCase) ? EarlierRootKey + path[RootKey.Length..] : null;
+
         private const string OptionsSubKey = "Options";
 
         #endregion

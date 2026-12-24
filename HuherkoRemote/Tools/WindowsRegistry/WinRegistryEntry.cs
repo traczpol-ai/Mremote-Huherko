@@ -456,7 +456,7 @@ namespace HuherkoRemote.Tools.WindowsRegistry
 
             try
             {
-                using var key = RegistryKey.OpenBaseKey(Hive, RegistryView.Default).OpenSubKey(Path);
+                using RegistryKey? key = WinRegistry.OpenKeyWithValue(Hive, Path, name);
                 if (key != null)
                     RawValue = rawValue = key.GetValue(name)?.ToString();
 

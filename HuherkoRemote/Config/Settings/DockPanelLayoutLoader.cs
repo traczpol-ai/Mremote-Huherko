@@ -63,11 +63,21 @@ namespace HuherkoRemote.Config.Settings
             }
         }
 
+        /// <summary>pnlLayout.xml has the full class name of each window. Files of mRemote and mRemoteNG have the names of their time.</summary>
+        internal static string ToCurrentTypeName(string persistString)
+        {
+            foreach (string earlier in new[] { "mRemote.", "mRemoteNG." })
+            {
+                if (persistString.StartsWith(earlier, StringComparison.Ordinal))
+                    return "HuherkoRemote." + persistString[earlier.Length..];
+            }
+
+            return persistString;
+        }
+
         private IDockContent? GetContentFromPersistString(string persistString)
         {
-            // pnlLayout.xml persistence XML fix for refactoring to mRemoteNG
-            if (persistString.StartsWith("mRemote."))
-                persistString = persistString.Replace("mRemote.", "mRemoteNG.");
+            persistString = ToCurrentTypeName(persistString);
 
             try
             {

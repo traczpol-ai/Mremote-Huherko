@@ -3465,4 +3465,10 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
   <data name="AboutVersion" xml:space="preserve">
     <value>Version {0}</value>
   </data>
+  <data name="EarlierDataNotCopied" xml:space="preserve">
+    <value>The data of mRemoteNG could not be copied:
+{0}
+
+Close mRemoteNG and try again. If you cancel, the program ends and the next start tries again. If you continue, the program starts without the connections and options of mRemoteNG, and you have to import them by hand later. The data of mRemoteNG stays unchanged in every case.</value>
+  </data>
 </root>

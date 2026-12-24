@@ -145,7 +145,6 @@ namespace HuherkoRemote.App
                 RemoteAddress = addresses[0],
                 RemotePort = port,
                 Facility = RemoteSyslogAppender.SyslogFacility.User,
-                // Unchanged by the new product name: filters on the syslog server depend on it.
                 Identity = new PatternLayout(SettingsFileInfo.DataFolderName),
                 Layout = layout
             };
