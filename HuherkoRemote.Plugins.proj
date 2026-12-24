@@ -1,0 +1,37 @@
+<Project DefaultTargets="Build">
+  <!--
+    Builds the plugins that come with Huherko Remote and puts them into the Plugins folder of an application
+    build. Build HuherkoRemote.csproj first, with the same configuration and platform:
+
+      msbuild HuherkoRemote.Plugins.proj /restore /p:Configuration=Release /p:Platform=x64
+
+    A new plugin belongs in this list and in the one in Installer.wixproj. HuherkoRemote.Plugins.sln is for
+    development and also has the tests.
+  -->
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Release</Configuration>
+    <Platform Condition="'$(Platform)' == ''">x64</Platform>
+    <AppOutputDirectory Condition="'$(AppOutputDirectory)' == ''">$(MSBuildThisFileDirectory)HuherkoRemote\bin\$(Platform)\$(Configuration)</AppOutputDirectory>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PluginProject Include="HuherkoRemote.Plugins.ARD\HuherkoRemote.Plugins.ARD.csproj" />
+    <PluginProject Include="HuherkoRemote.Plugins.AWS\HuherkoRemote.Plugins.AWS.csproj" />
+    <PluginProject Include="HuherkoRemote.Plugins.MultiAddress\HuherkoRemote.Plugins.MultiAddress.csproj" />
+    <PluginProject Include="HuherkoRemote.Plugins.PortScan\HuherkoRemote.Plugins.PortScan.csproj" />
+    <PluginProject Include="HuherkoRemote.Plugins.SshTransfer\HuherkoRemote.Plugins.SshTransfer.csproj" />
+  </ItemGroup>
+
+  <Target Name="Restore">
+    <MSBuild Projects="@(PluginProject)" Targets="Restore" Properties="Configuration=$(Configuration);Platform=$(Platform)" />
+  </Target>
+
+  <Target Name="Build">
+    <MSBuild Projects="@(PluginProject)" Targets="Build" Properties="Configuration=$(Configuration);Platform=$(Platform)">
+      <Output TaskParameter="TargetOutputs" ItemName="PluginAssembly" />
+    </MSBuild>
+    <!-- Only the plugins themselves: the application already has their dependencies in Assemblies. -->
+    <Copy SourceFiles="@(PluginAssembly)" DestinationFolder="$(AppOutputDirectory)\Plugins" SkipUnchangedFiles="true" />
+    <Message Importance="high" Text="Plugins -> $(AppOutputDirectory)\Plugins: @(PluginAssembly->'%(Filename)', ', ')" />
+  </Target>
+</Project>

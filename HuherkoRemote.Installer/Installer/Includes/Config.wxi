@@ -1,0 +1,21 @@
+﻿<Include xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <?define ProductName = "Huherko Remote" ?>
+  <?define Company = "Huherko" ?>
+  <!-- Every version of Huherko Remote has this code. It is not the one of mRemoteNG: neither installer replaces the other program. -->
+  <?define UpgradeCode = "352cdbad-256c-42d7-a70e-72953ae8ad2f" ?>
+  <?define ProductCode = "*" ?>
+  <!-- Installer.wixproj can set another version for the upgrade test. -->
+  <?ifndef ProductVersion?>
+  <?define ProductVersion = "1.78.3.0" ?>
+  <?endif?>
+  <?define ProductVersionDisplay = "1.78.3-dev" ?>
+  <?define ProductLanguage = 1033 ?>
+  <?define ExeProcessName = "HuherkoRemote.exe" ?>
+
+  <?define IGNOREPREREQUISITES = 0 ?>
+
+  <?if $(var.Platform) = x64 ?>
+    <?define ProductNameWithPlatform = "$(var.ProductName) (64 bit)" ?>
+    <?define Win64 = "yes" ?>
+  <?endif?>
+</Include>

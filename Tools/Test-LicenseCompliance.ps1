@@ -37,7 +37,7 @@ $required = @{
     'CREDITS.md'                          = 'Felix Deimel', 'Riley McArdle', 'David Sparer', 'Sean Kaim', 'Faryan Rezagholi', 'Dimitrij Gorodeckij', 'Phillip Piper', 'Simon Tatham'
     'README.md'                           = 'based on', 'mRemoteNG', 'COPYING.txt'
     'LICENSE_COMPLIANCE.md'               = 'mRemoteNG', 'GPL'
-    'mRemoteNG\Properties\AssemblyInfo.tt' = 'Riley McArdle', 'Felix Deimel', 'mRemoteNG Dev Team'
+    'HuherkoRemote\Properties\AssemblyInfo.tt' = 'Riley McArdle', 'Felix Deimel', 'mRemoteNG Dev Team'
 }
 foreach ($file in $required.Keys) {
     $path = Join-Path $root $file
@@ -55,7 +55,7 @@ foreach ($file in @('README.txt', 'COPYING.txt', 'CREDITS.md', 'THIRD_PARTY_NOTI
 # The packages
 $policy = Get-Content (Join-Path $root 'licenses\packages.json') -Raw | ConvertFrom-Json -AsHashtable
 $packages = [ordered]@{}
-$projects = @('mRemoteNG\mRemoteNG.csproj') + @(Get-ChildItem $root -Filter 'mRemoteNG.Plugins.*' -Directory | Where-Object Name -notlike '*.Tests' | ForEach-Object { "$($_.Name)\$($_.Name).csproj" })
+$projects = @('HuherkoRemote\HuherkoRemote.csproj') + @(Get-ChildItem $root -Filter 'HuherkoRemote.Plugins.*' -Directory | Where-Object Name -notlike '*.Tests' | ForEach-Object { "$($_.Name)\$($_.Name).csproj" })
 foreach ($project in $projects) {
     $assetsFile = Join-Path $root (Split-Path $project) 'obj\project.assets.json'
     if (!(Test-Path $assetsFile)) { $problems.Add("$project was not restored"); continue }

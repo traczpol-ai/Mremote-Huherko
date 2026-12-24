@@ -1,0 +1,48 @@
+<!-- This version of WiX is built from source by ..\WiX\Build-Wix.ps1 and exists nowhere else. -->
+<Project Sdk="WixToolset.Sdk/7.0.1-src.1">
+  <PropertyGroup>
+    <!-- The code of WiX stops without this value. The agreement itself is about the released binaries, see ..\WiX\README.md. -->
+    <AcceptEula>wix7</AcceptEula>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <Platform Condition="'$(Platform)' == ''">x64</Platform>
+    <Configurations>Debug;Release;Release Self-Contained</Configurations>
+    <OutputName>HuherkoRemote-Installer</OutputName>
+    <OutputType>Package</OutputType>
+    <Cultures>en-US</Cultures>
+    <SuppressPdbOutput>true</SuppressPdbOutput>
+    <!-- ICE61 objects to every upgrade of the same version, which MajorUpgrade in HuherkoRemote.wxs allows on purpose. -->
+    <SuppressIces>ICE61</SuppressIces>
+    <!-- The build output to install. The installer test sets another folder and version for an earlier package. -->
+    <HarvestPath Condition="'$(HarvestPath)' == ''">$(MSBuildProjectDirectory)\..\..\HuherkoRemote\bin\x64\$(Configuration)</HarvestPath>
+    <DefineConstants>InstallerSolutionDir=$(MSBuildProjectDirectory)\..\..\;HarvestPath=$(HarvestPath)</DefineConstants>
+    <DefineConstants Condition="'$(TestProductVersion)' != ''">$(DefineConstants);ProductVersion=$(TestProductVersion)</DefineConstants>
+    <OutputPath>bin\$(Platform)\$(Configuration)\</OutputPath>
+    <IntermediateOutputPath>obj\$(Platform)\$(Configuration)\</IntermediateOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WixToolset.UI.wixext" />
+    <PackageReference Include="WixToolset.Util.wixext" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Localizations\en-US.wxl" />
+    <Content Include="Includes\Config.wxi" />
+    <Content Include="Resources\AppIcon.ico" />
+    <Content Include="Resources\Installer_Header.png" />
+    <Content Include="Resources\Installer_Side.png" />
+  </ItemGroup>
+
+  <!-- WiX packs whatever is in the build output, so a plugin that was not built would be left out without a word. -->
+  <ItemGroup>
+    <BundledPlugin Include="HuherkoRemote.Plugins.ARD;HuherkoRemote.Plugins.AWS;HuherkoRemote.Plugins.MultiAddress;HuherkoRemote.Plugins.PortScan;HuherkoRemote.Plugins.SshTransfer" />
+  </ItemGroup>
+  <Target Name="CheckBundledPlugins" BeforeTargets="BeforeBuild">
+    <Error Condition="!Exists('$(HarvestPath)\Plugins\%(BundledPlugin.Identity).dll')" Text="The plugin %(BundledPlugin.Identity) is not in the application output. Build HuherkoRemote.Plugins.proj after HuherkoRemote.csproj." />
+  </Target>
+
+  <Target Name="RunInstallerPostBuild" AfterTargets="Build" Condition="'$(APPVEYOR_BUILD_FOLDER)' != ''">
+    <Exec Command='powershell.exe -ExecutionPolicy Bypass -File "$(InstallerSolutionDir)Tools\postbuild_installer.ps1" -SolutionDir "$(InstallerSolutionDir)\\" -TargetDir "$(TargetDir)" -TargetFileName "HuherkoRemote.exe" -ConfigurationName "$(Configuration)" -CertificatePath "$(CertPath)" -CertificatePassword "$(CertPassword)" -ExcludeFromSigning "PuTTYNG.exe"' />
+  </Target>
+</Project>

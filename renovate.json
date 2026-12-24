@@ -5,7 +5,7 @@
   ],
   "packageRules": [
     {
-      "description": "Built from source, see mRemoteNGInstaller/WiX/README.md",
+      "description": "Built from source, see HuherkoRemote.Installer/WiX/README.md",
       "matchPackageNames": ["WixToolset.**"],
       "enabled": false
     }

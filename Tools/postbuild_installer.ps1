@@ -29,7 +29,7 @@ param (
 
 Write-Output ""
 Write-Output "+===========================================================================================+"
-Write-Output "|                          Beginning mRemoteNG Installer Post Build                         |"
+Write-Output "|                          Beginning Huherko Remote Installer Post Build                         |"
 Write-Output "+===========================================================================================+"
 Format-Table -AutoSize -Wrap -InputObject @{
     "SolutionDir" = $SolutionDir
@@ -59,5 +59,5 @@ if ( $IsAppVeyor -and ($ConfigurationName.ToUpper() -match "RELEASE") -and (($en
 }
 
 
-Write-Output "End mRemoteNG Installer Post Build"
+Write-Output "End Huherko Remote Installer Post Build"
 Write-Output ""

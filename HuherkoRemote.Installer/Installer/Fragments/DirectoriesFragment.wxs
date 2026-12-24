@@ -1,0 +1,15 @@
+﻿<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <?include $(sys.CURRENTDIR)Includes\Config.wxi?>
+	<Fragment>
+      <StandardDirectory Id="ProgramFiles64Folder">
+        <!-- WiX derives the component GUIDs of the application files from this path, so they are not those of mRemoteNG. -->
+        <Directory Id="INSTALLDIR" Name="$(var.ProductName)" />
+      </StandardDirectory>
+
+      <StandardDirectory Id="DesktopFolder" />
+
+      <StandardDirectory Id="ProgramMenuFolder">
+        <Directory Id="ApplicationProgramsFolder" Name="$(var.ProductName)" />
+      </StandardDirectory>
+    </Fragment>
+</Wix>

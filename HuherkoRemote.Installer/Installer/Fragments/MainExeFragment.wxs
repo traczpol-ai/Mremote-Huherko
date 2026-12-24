@@ -1,0 +1,8 @@
+﻿<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <?include $(sys.CURRENTDIR)Includes\Config.wxi?>
+	<Fragment>
+		<Component Id="C.MainExe" Directory="INSTALLDIR" Guid="1b80a33f-881b-43d5-b9af-87d62415b669">
+			<File Id="MainExeFile" Source="$(var.HarvestPath)\HuherkoRemote.exe" />
+		</Component>
+	</Fragment>
+</Wix>

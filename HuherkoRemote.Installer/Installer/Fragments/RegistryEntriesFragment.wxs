@@ -1,0 +1,9 @@
+﻿<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+	<Fragment>
+      <Component Id="C.RegistryEntries" Guid="4042f9f0-be07-42a7-b6ed-855aa7ba6fa4" Directory="TARGETDIR">
+        <RegistryKey Root="HKLM" Key="Software\HuherkoRemote">
+          <RegistryValue Type="string" Name="InstallDir" Value="[INSTALLDIR]" KeyPath="yes" />
+        </RegistryKey>
+      </Component>
+    </Fragment>
+</Wix>

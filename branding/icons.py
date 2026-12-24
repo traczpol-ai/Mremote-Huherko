@@ -143,13 +143,13 @@ if __name__ == "__main__":
     if sys.argv[1:2] == ["--import"]:
         import_glyphs(sys.argv[2])
     for name, (shape, color) in RESOURCES.items():
-        write(f"mRemoteNG/Resources/{name}.png", png(plain(shape, color)))
+        write(f"HuherkoRemote/Resources/{name}.png", png(plain(shape, color)))
     for name, (shape, color) in CONNECTIONS.items():
-        write(f"mRemoteNG/Icons/{name}.ico", ico(lambda size: badge(shape, color, size), SIZES))
+        write(f"HuherkoRemote/Icons/{name}.ico", ico(lambda size: badge(shape, color, size), SIZES))
     for paths, (shape, color) in CONNECTORS.items():
         icon, form = (f"ExternalConnectors/{path}" for path in paths.split())
         write(icon, ico(lambda size: badge(shape, color, size), SIZES))
         embed(form, "$this.Icon", ico(lambda size: badge(shape, color, size), SIZES))
     for (form, name, size), (shape, color) in FORMS.items():
-        embed(f"mRemoteNG/{form}", name, png(plain(shape, color, size)))
-    write("mRemoteNG/Resources/Loading_Spinner.gif", spinner())
+        embed(f"HuherkoRemote/{form}", name, png(plain(shape, color, size)))
+    write("HuherkoRemote/Resources/Loading_Spinner.gif", spinner())

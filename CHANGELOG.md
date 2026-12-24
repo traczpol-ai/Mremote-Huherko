@@ -7,9 +7,12 @@ This is the first version under the name Huherko Remote. It is based on mRemoteN
 release. The entries below 1.78.3 are about mRemoteNG and about the changes made to it before the new name.
 ### Changed
 - the application is now called Huherko Remote in its windows, menus, messages, installer, shortcuts and file properties, and has a logo of its own. The original authors stay named in the About window, the file properties and CREDITS.md
-- the names that data, scripts, plugins and policies depend on stay the same: `mRemoteNG.exe`, the folder `%APPDATA%\mRemoteNG Connection Manager`, the registry key `SOFTWARE\mRemoteNG`, the connections file and the database. MIGRATION.md lists them all
-- the MSI installer replaces an installed mRemoteNG in its folder; without one, Huherko Remote is installed in its own folder
-- options are now saved in `%LOCALAPPDATA%\Huherko`. The options of mRemoteNG 1.77 and later are copied from their old folder on the first start, and stay there for going back
+- the program files, folders, namespaces and registry keys have the new name too: `HuherkoRemote.exe`, `%APPDATA%\Huherko Remote`, `SOFTWARE\HuherkoRemote`. MIGRATION.md lists them, and the names that stay because files, databases and stored passwords depend on them
+- on the first start, Huherko Remote copies the connections, passwords and options of mRemoteNG, also in the portable version. The files of mRemoteNG are not changed, and nothing is copied if Huherko Remote has data already
+- settings of an administrator are read from `SOFTWARE\HuherkoRemote` first; those under `SOFTWARE\mRemoteNG` go on applying where the new key has none
+- the MSI installer installs Huherko Remote beside mRemoteNG in a folder of its own. Neither installer replaces the other program
+- plugins have new file names and need `HuherkoRemote.PluginContracts.dll`; plugins made for mRemoteNG have to be built anew
+- SQL Server, syslog and Passwordstate servers see the new name of the program
 - Help > Website and Report an Issue lead to the project page of Huherko Remote; the entries that lead to the mRemoteNG project say so
 - License, Changelog and Credits in the About window open the files of this project
 - new icons for toolbars, menus and connections, made from Fluent UI System Icons (MIT). The names of the icons in connections files stay the same. The old ones looked like those of Visual Studio or showed logos of other companies
@@ -31,7 +34,7 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - fixed the options on other pages not being saved when the SQL Server set in Options could not be reached
 - Test connection now names the reason of a failed SQL Server connection also when Windows is not in English
 ### Security
-- Huherko Remote does not check for updates, because it has no update server of its own yet. It never uses the one of mRemoteNG and never offers a mRemoteNG build, which would replace it. An administrator can set an HTTPS server as `UpdateAddress` in `mRemoteNG.dll.config`
+- Huherko Remote does not check for updates, because it has no update server of its own yet. It never uses the one of mRemoteNG and never offers a mRemoteNG build. An administrator can set an HTTPS server as `UpdateAddress` in `HuherkoRemote.dll.config`
 - the nightly build workflow no longer publishes anything by itself: it is started by hand and creates a draft
 ### Added
 - the MSI installer and the ZIP files now contain the licenses and notices of all components in the folder `Licenses`, with the license files of every package and, in the self-contained version, of the .NET runtime
@@ -90,6 +93,7 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - fixed the MSI installer leaving out files that the application needs
 - fixed the MSI installer ending with error 1603 on computers with .NET Framework 3.5: the installer no longer contains or needs any .NET Framework code
 - the MSI installer no longer offers to install on Windows 7 and 8, where .NET 11 does not run
+- fixed the MSI installer installing a newer build of the same version as a second product
 - fixed upgrades with the MSI installer keeping libraries whose file version is the same or higher
 ### Added
 - all plugins (Apple Remote Desktop, AWS, Multi-address, Port Scan and SSH File Transfer) now come with the MSI installer and the ZIP files and are turned on; each can be turned off in Options > Plugins. The Plugins folder of mRemoteNG is now searched even if other folders are set there

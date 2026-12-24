@@ -10,7 +10,7 @@ $ErrorActionPreference = "Stop"
 Write-Output ""
 Write-Output "    /===== Begin rename_and_copy_installer =====/"
 
-$targetVersionedFile = "$SolutionDir\mRemoteNG\bin\x64\$BuildConfiguration\mRemoteNG.exe"
+$targetVersionedFile = "$SolutionDir\HuherkoRemote\bin\x64\$BuildConfiguration\HuherkoRemote.exe"
 #$prodversion = ((Get-Item -Path $targetVersionedFile).VersionInfo | Select-Object -Property ProductVersion)."ProductVersion"
 $fileversion = ((Get-Item -Path $targetVersionedFile).VersionInfo | Select-Object -Property FileVersion)."FileVersion"
 
@@ -31,9 +31,9 @@ if ($env:APPVEYOR_PROJECT_NAME -match "(Nightly)") {
 
 $dstPath = "$($SolutionDir)Release"
 New-Item -Path $dstPath -ItemType Directory -Force
-$srcMsi = $SolutionDir + "mRemoteNGInstaller\Installer\bin\x64\$BuildConfiguration\en-US\HuherkoRemote-Installer.msi"
+$srcMsi = $SolutionDir + "HuherkoRemote.Installer\Installer\bin\x64\$BuildConfiguration\en-US\HuherkoRemote-Installer.msi"
 $dstMsi = $dstPath + "\HuherkoRemote-Installer-" + $msiversion + ".msi"
-#$srcSymbols = $SolutionDir + "mRemoteNGInstaller\Installer\bin\x64\$BuildConfiguration\en-US\HuherkoRemote-Installer-Symbols*.zip"
+#$srcSymbols = $SolutionDir + "HuherkoRemote.Installer\Installer\bin\x64\$BuildConfiguration\en-US\HuherkoRemote-Installer-Symbols*.zip"
 #$dstSymbols = $SolutionDir + "Release\HuherkoRemote-Installer-Symbols-" + $msiversion + ".zip"
 
 Write-Output "        Copy Installer file:"

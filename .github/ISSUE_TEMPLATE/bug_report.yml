@@ -1,0 +1,60 @@
+name: Report a problem
+description: Something in Huherko Remote does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please remove passwords, user names, host names and addresses, and do not attach a connections file.
+        Report a security vulnerability [privately](https://github.com/traczpol-ai/Mremote-Huherko/security/policy) instead.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happens?
+      description: Also say what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce it
+      placeholder: |
+        1.
+        2.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of Huherko Remote
+      description: From Help > About, or the commit you built
+    validations:
+      required: true
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Edition
+      options:
+        - Installed with the MSI package
+        - Portable
+        - Built from source
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Version of Windows
+  - type: dropdown
+    id: origin
+    attributes:
+      label: Does it happen in mRemoteNG too?
+      options:
+        - I do not know
+        - "Yes"
+        - "No"
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: "The matching lines of %LOCALAPPDATA%\\Huherko Remote\\Huherko Remote.log. Check them for confidential data first."
+      render: text
