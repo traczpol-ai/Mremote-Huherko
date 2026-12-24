@@ -1,0 +1,355 @@
+<#
+.SYNOPSIS
+Installs Huherko Remote with its installer, starts it with sample data and photographs the real windows.
+
+.DESCRIPTION
+For a disposable CI runner only: it installs the program and writes to the data folder of the application.
+Every picture is a copy of the screen. The sample hosts use example.com and 192.0.2.0/24, without passwords.
+#>
+param([Parameter(Mandatory)] [string] $OutDir)
+
+$ErrorActionPreference = 'Stop'
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+New-Item $OutDir -ItemType Directory -Force | Out-Null
+
+Add-Type -AssemblyName System.Drawing, System.Windows.Forms, UIAutomationClient, UIAutomationTypes
+Add-Type -ReferencedAssemblies System.Drawing.Common, System.Drawing.Primitives, System.Collections, System.Runtime.InteropServices, System.Windows.Extensions, System.Private.Windows.GdiPlus -IgnoreWarnings -WarningAction Ignore -TypeDefinition @'
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using System.Text;
+
+public class Win {
+    public IntPtr Handle; public uint Pid; public string Title; public string Class;
+    public int X, Y, W, H;
+    public override string ToString() => $"[{Pid}] {Class} '{Title}' {X},{Y} {W}x{H}";
+}
+
+public static class Native {
+    delegate bool EnumProc(IntPtr h, IntPtr l);
+    [StructLayout(LayoutKind.Sequential)] struct RECT { public int L, T, R, B; }
+    [DllImport("user32.dll")] static extern bool EnumWindows(EnumProc p, IntPtr l);
+    [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr h);
+    [DllImport("user32.dll")] static extern bool IsIconic(IntPtr h);
+    [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetClassName(IntPtr h, StringBuilder s, int n);
+    [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h, out RECT r);
+    [DllImport("dwmapi.dll")] static extern int DwmGetWindowAttribute(IntPtr h, int a, out RECT r, int size);
+    [DllImport("dwmapi.dll", EntryPoint = "DwmGetWindowAttribute")] static extern int DwmGetInt(IntPtr h, int a, out int v, int size);
+    [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+    [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c);
+    [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int w, int t, uint f);
+    [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h, uint m, IntPtr w, IntPtr l);
+    [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
+    [DllImport("user32.dll")] static extern void mouse_event(uint f, uint x, uint y, uint d, IntPtr e);
+    [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
+
+    public static void Click(int x, int y) {
+        SetCursorPos(x, y); System.Threading.Thread.Sleep(120);
+        mouse_event(2, 0, 0, 0, IntPtr.Zero); System.Threading.Thread.Sleep(60); mouse_event(4, 0, 0, 0, IntPtr.Zero);
+    }
+
+    public static List<Win> Windows() {
+        var list = new List<Win>();
+        EnumWindows((h, l) => {
+            if (!IsWindowVisible(h) || IsIconic(h)) return true;
+            if (DwmGetInt(h, 14, out int cloaked, 4) == 0 && cloaked != 0) return true;
+            if (DwmGetWindowAttribute(h, 9, out RECT r, 16) != 0) GetWindowRect(h, out r);
+            if (r.R - r.L < 2 || r.B - r.T < 2) return true;
+            var t = new StringBuilder(300); GetWindowText(h, t, 300);
+            var c = new StringBuilder(300); GetClassName(h, c, 300);
+            GetWindowThreadProcessId(h, out uint pid);
+            list.Add(new Win { Handle = h, Pid = pid, Title = t.ToString(), Class = c.ToString(), X = r.L, Y = r.T, W = r.R - r.L, H = r.B - r.T });
+            return true;
+        }, IntPtr.Zero);
+        return list;
+    }
+}
+'@
+
+[Native]::SetProcessDPIAware() | Out-Null
+$problems = [System.Collections.Generic.List[string]]::new()
+
+function Save-Area([string] $Name, [int] $X, [int] $Y, [int] $W, [int] $H) {
+    $bitmap = [System.Drawing.Bitmap]::new($W, $H)
+    $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
+    $graphics.CopyFromScreen($X, $Y, 0, 0, $bitmap.Size)
+    $bitmap.Save((Join-Path $OutDir "$Name.png"), [System.Drawing.Imaging.ImageFormat]::Png)
+    $graphics.Dispose(); $bitmap.Dispose()
+    Write-Host "Saved $Name ${W}x$H"
+}
+function Save-Window([string] $Name, $Window) {
+    $now = [Native]::Windows() | Where-Object Handle -eq $Window.Handle
+    if (!$now) { throw "The window for $Name is gone" }
+    Save-Area $Name $now.X $now.Y $now.W $now.H
+}
+function Save-Screen([string] $Name) {
+    $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+    Save-Area $Name $b.X $b.Y $b.Width $b.Height
+}
+function Wait-Window([scriptblock] $Filter, [int] $Seconds = 60) {
+    $end = (Get-Date).AddSeconds($Seconds)
+    while ((Get-Date) -lt $end) {
+        $w = [Native]::Windows() | Where-Object $Filter | Select-Object -First 1
+        if ($w) { return $w }
+        Start-Sleep -Milliseconds 200
+    }
+    [Native]::Windows() | ForEach-Object { Write-Host "  $_" }
+    throw "No window for: $Filter"
+}
+function Show-Windows([uint32] $ProcessId) {
+    [Native]::Windows() | Where-Object Pid -eq $ProcessId | ForEach-Object { Write-Host "  $_" }
+}
+# A step that fails leaves a picture of the screen and lets the others run.
+function Step([string] $Name, [scriptblock] $Action) {
+    Write-Host "== $Name"
+    try { & $Action }
+    catch {
+        Write-Host "::warning title=$Name::$($_.Exception.Message)"
+        Write-Host $_.ScriptStackTrace
+        $problems.Add($Name)
+        Save-Screen "zz-failed-$($Name -replace '[^\w-]', '_')"
+    }
+}
+
+$auto = [System.Windows.Automation.AutomationElement]
+function Find-Element([uint32] $ProcessId, [string] $Name, [string[]] $Types, [int] $Seconds = 15) {
+    $condition = [System.Windows.Automation.AndCondition]::new(
+        [System.Windows.Automation.PropertyCondition]::new($auto::ProcessIdProperty, [int] $ProcessId),
+        [System.Windows.Automation.PropertyCondition]::new($auto::NameProperty, $Name))
+    $end = (Get-Date).AddSeconds($Seconds)
+    do {
+        foreach ($w in [Native]::Windows() | Where-Object Pid -eq $ProcessId) {
+            try { $found = $auto::FromHandle($w.Handle).FindAll('Subtree', $condition) } catch { continue }
+            foreach ($e in $found) {
+                $type = $e.Current.ControlType.ProgrammaticName -replace '^ControlType\.'
+                if ($Types -and $type -notin $Types) { continue }
+                if ($e.Current.IsOffscreen -or $e.Current.BoundingRectangle.IsEmpty) { continue }
+                return $e
+            }
+        }
+        Start-Sleep -Milliseconds 250
+    } while ((Get-Date) -lt $end)
+    throw "No element '$Name' ($($Types -join ', '))"
+}
+function Click-Element([uint32] $ProcessId, [string] $Name, [string[]] $Types, [int] $OffsetX = -1) {
+    $r = (Find-Element $ProcessId $Name $Types).Current.BoundingRectangle
+    $x = if ($OffsetX -ge 0) { $r.X + $OffsetX } else { $r.X + $r.Width / 2 }
+    [Native]::Click([int] $x, [int] ($r.Y + $r.Height / 2))
+    Start-Sleep -Milliseconds 700
+}
+function Move-MouseAway { [Native]::SetCursorPos([System.Windows.Forms.Screen]::PrimaryScreen.Bounds.Width - 2, 2) | Out-Null; Start-Sleep -Milliseconds 900 }
+
+function Start-App([string] $SplashName) {
+    $script:app = Start-Process $exe -PassThru
+    $end = (Get-Date).AddSeconds(90); $frame = 0; $main = $null
+    while ((Get-Date) -lt $end -and !$main) {
+        $windows = @([Native]::Windows() | Where-Object Pid -eq $app.Id)
+        $splash = $windows | Where-Object { $_.Class -like 'HwndWrapper*' -and $_.W -gt 400 -and $_.H -lt 200 } | Select-Object -First 1
+        if ($splash -and $SplashName -and $frame -lt 12) { Save-Window "$SplashName-frame$('{0:d2}' -f $frame)" $splash; $frame++ }
+        if (!$splash) { $main = $windows | Where-Object { $_.Title -like '*Huherko Remote*' -and $_.Class -like 'WindowsForms*' -and $_.W -gt 300 } | Select-Object -First 1 }
+        Start-Sleep -Milliseconds 60
+        if ($app.HasExited) { throw "The application ended with code $($app.ExitCode)" }
+    }
+    if (!$main) { Show-Windows $app.Id; throw 'The main window did not appear' }
+    Start-Sleep -Seconds 5
+    Show-Windows $app.Id
+    $script:main = $main
+}
+function Set-MainWindow {
+    [Native]::ShowWindow($main.Handle, 9) | Out-Null
+    [Native]::SetWindowPos($main.Handle, [IntPtr]::Zero, 100, 60, 1440, 880, 0x40) | Out-Null
+    [Native]::SetForegroundWindow($main.Handle) | Out-Null
+    Start-Sleep -Seconds 2
+}
+function Stop-App {
+    if (!$app -or $app.HasExited) { return }
+    [Native]::PostMessage($main.Handle, 0x10, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null
+    if (!$app.WaitForExit(20000)) { Show-Windows $app.Id; Save-Screen 'zz-not-closed'; $problems.Add('The application did not close'); $app.Kill() }
+    Start-Sleep -Seconds 1
+}
+# Changes one saved option while the application is closed.
+function Set-Option([string] $Page, [string] $Name, [string] $Value) {
+    $file = Get-ChildItem (Join-Path $env:LOCALAPPDATA 'Huherko\mRemoteNG_*\*\user.config') | Select-Object -First 1
+    $xml = [xml](Get-Content $file.FullName -Raw)
+    $section = "mRemoteNG.Properties.$Page"
+    $group = $xml.SelectSingleNode("//configSections/sectionGroup[@name='userSettings']")
+    if (!$group.SelectSingleNode("section[@name='$section']")) {
+        $new = $group.SelectSingleNode('section').Clone(); $new.SetAttribute('name', $section); $group.AppendChild($new) | Out-Null
+    }
+    $node = $xml.SelectSingleNode("//userSettings/*[local-name()='$section']")
+    if (!$node) { $node = $xml.SelectSingleNode('//userSettings').AppendChild($xml.CreateElement($section)) }
+    $setting = $node.SelectSingleNode("setting[@name='$Name']")
+    if (!$setting) {
+        $setting = $node.AppendChild($xml.CreateElement('setting'))
+        $setting.SetAttribute('name', $Name); $setting.SetAttribute('serializeAs', 'String')
+        $setting.AppendChild($xml.CreateElement('value')) | Out-Null
+    }
+    $setting.SelectSingleNode('value').InnerText = $Value
+    $xml.Save($file.FullName)
+}
+
+# ---- Screen
+try { Set-DisplayResolution -Width 1920 -Height 1080 -Force } catch { Write-Host "Resolution not changed: $_" }
+Start-Sleep -Seconds 3
+Write-Host "Screen: $([System.Windows.Forms.Screen]::PrimaryScreen.Bounds)"
+(New-Object -ComObject Shell.Application).MinimizeAll()
+Start-Sleep -Seconds 2
+[Native]::Windows() | ForEach-Object { Write-Host "  $_" }
+
+# ---- Installer
+$msi = @(Get-ChildItem (Join-Path $root 'mRemoteNGInstaller\Installer\bin\x64\Release') -Filter *.msi -File -Recurse)[0].FullName
+Step 'installer' {
+    $setup = Start-Process msiexec.exe -ArgumentList "/i `"$msi`"" -PassThru
+    $dialog = Wait-Window { $_.Class -eq 'MsiDialogCloseClass' -and $_.W -gt 400 } 90
+    function Next-Page([string] $Button, [string[]] $Types = 'Button') {
+        $w = Wait-Window { $_.Class -eq 'MsiDialogCloseClass' -and $_.W -gt 400 } 30
+        Click-Element $w.Pid $Button $Types
+        Move-MouseAway
+    }
+    function Save-Page([string] $Name) { Save-Window $Name (Wait-Window { $_.Class -eq 'MsiDialogCloseClass' -and $_.W -gt 400 } 30) }
+    [Native]::SetForegroundWindow($dialog.Handle) | Out-Null
+    Start-Sleep -Seconds 2
+    Save-Page 'installer-1-welcome'
+    Next-Page 'Next'; Save-Page 'installer-2-license'
+    Next-Page 'I accept the terms in the License Agreement' 'CheckBox'
+    Next-Page 'Next'; Save-Page 'installer-3-features'
+    Next-Page 'Next'; Save-Page 'installer-4-ready'
+    Next-Page 'Install'
+    Start-Sleep -Seconds 1; Save-Page 'installer-5-progress'
+    $w = Wait-Window { $_.Class -eq 'MsiDialogCloseClass' -and $_.W -gt 400 } 30
+    Find-Element $w.Pid 'Finish' 'Button' 240 | Out-Null
+    Start-Sleep -Seconds 1; Save-Page 'installer-6-finished'
+    Next-Page 'Finish'
+    $setup.WaitForExit(30000) | Out-Null
+}
+$exe = Join-Path $env:ProgramFiles 'Huherko Remote\mRemoteNG.exe'
+if (!(Test-Path $exe)) {
+    Get-Process msiexec -ErrorAction Ignore | Stop-Process -Force -ErrorAction Ignore
+    $exe = Join-Path $root 'mRemoteNG\bin\x64\Release\mRemoteNG.exe'
+}
+Write-Host "Application: $exe"
+
+# ---- First start, without data
+Step 'first start' {
+    Start-App 'splash'
+    Set-MainWindow; Move-MouseAway
+    Save-Screen 'zz-screen-first-start'
+    Save-Window 'main-first-start' $main
+}
+Stop-App
+
+# ---- Sample data
+$dataDir = Join-Path $env:APPDATA 'mRemoteNG Connection Manager'
+New-Item $dataDir -ItemType Directory -Force | Out-Null
+$source = [xml](Get-Content (Join-Path $root 'mRemoteNGTests\Resources\ConnectionsFile29\confCons_v2_9.xml') -Raw)
+$rootNode = $source.DocumentElement
+$template = $rootNode.SelectSingleNode("Node[@Type='Connection']").Clone()
+$folderTemplate = $rootNode.SelectSingleNode("Node[@Type='Container']").Clone()
+foreach ($child in @($folderTemplate.ChildNodes)) { $folderTemplate.RemoveChild($child) | Out-Null }
+foreach ($child in @($rootNode.ChildNodes)) { $rootNode.RemoveChild($child) | Out-Null }
+function Add-Node($Parent, $From, [hashtable] $Values) {
+    $node = $From.Clone()
+    foreach ($a in @($node.Attributes | Where-Object { $_.Name -match 'Password$|AccessToken$|Username$|Domain$' -and $_.Name -notlike 'Inherit*' })) { $a.Value = '' }
+    $node.SetAttribute('Id', [guid]::NewGuid().ToString())
+    foreach ($k in $Values.Keys) { $node.SetAttribute($k, $Values[$k]) }
+    $Parent.AppendChild($node)
+}
+$prod = Add-Node $rootNode $folderTemplate @{ Name = 'Production'; Descr = 'Sample production servers'; Icon = 'Production'; Expanded = 'true' }
+$lab = Add-Node $rootNode $folderTemplate @{ Name = 'Lab'; Descr = 'Sample lab'; Icon = 'Test Server'; Expanded = 'true' }
+$net = Add-Node $rootNode $folderTemplate @{ Name = 'Network'; Descr = 'Sample network devices'; Icon = 'Infrastructure'; Expanded = 'true' }
+$items = @(
+    @($prod, 'Domain controller', 'dc01.example.com', 'RDP', '3389', 'Domain Controller', 'Sample domain controller'),
+    @($prod, 'File server', 'files.example.com', 'RDP', '3389', 'File Server', 'Sample file server'),
+    @($prod, 'Database', 'db01.example.com', 'SSH2', '22', 'Database', 'Sample database server'),
+    @($prod, 'Web portal', 'www.example.com', 'HTTPS', '443', 'Web Server', 'Sample web site'),
+    @($lab, 'Linux test host', '192.0.2.10', 'SSH2', '22', 'Linux', 'Sample Linux host'),
+    @($lab, 'Windows test host', '192.0.2.20', 'RDP', '3389', 'Windows', 'Sample Windows host'),
+    @($lab, 'VNC workstation', '192.0.2.30', 'VNC', '5900', 'Workstation', 'Sample workstation'),
+    @($net, 'Router', '192.0.2.1', 'SSH2', '22', 'Router', 'Sample router'),
+    @($net, 'Switch', '192.0.2.2', 'Telnet', '23', 'Switch', 'Sample switch'))
+foreach ($i in $items) {
+    Add-Node $i[0] $template @{ Name = $i[1]; Hostname = $i[2]; Protocol = $i[3]; Port = $i[4]; Icon = $i[5]; Descr = $i[6]; Username = 'demo' } | Out-Null
+}
+$source.Save((Join-Path $dataDir 'confCons.xml'))
+
+function Save-About([string] $Name, [string] $Help, [string] $About) {
+    Click-Element $app.Id $Help 'MenuItem'
+    Move-MouseAway; Save-Window "$Name-help-menu" $main
+    Click-Element $app.Id $About 'MenuItem'
+    Start-Sleep -Seconds 1; Move-MouseAway; Save-Window "$Name-about" $main
+}
+function Open-Options([string] $Tools, [string] $Options) {
+    Click-Element $app.Id $Tools 'MenuItem'
+    Click-Element $app.Id $Options 'MenuItem'
+    Start-Sleep -Seconds 3; Show-Windows $app.Id
+}
+function Save-OptionPage([string] $Name, [string] $Page) {
+    $isList = [System.Windows.Automation.PropertyCondition]::new($auto::AutomationIdProperty, 'lstOptionPages')
+    $hasName = [System.Windows.Automation.PropertyCondition]::new($auto::NameProperty, $Page)
+    $list = $auto::FromHandle($main.Handle).FindFirst('Descendants', $isList)
+    if (!$list) { throw 'No list of option pages' }
+    $item = $list.FindFirst('Descendants', $hasName)
+    if (!$item) {
+        $list.FindAll('Descendants', [System.Windows.Automation.Condition]::TrueCondition) | ForEach-Object { Write-Host "  $($_.Current.ControlType.ProgrammaticName) '$($_.Current.Name)'" }
+        throw "No option page '$Page'"
+    }
+    $r = $item.Current.BoundingRectangle
+    [Native]::Click([int] ($r.X + [Math]::Min(40, $r.Width / 2)), [int] ($r.Y + $r.Height / 2))
+    Start-Sleep -Milliseconds 1200; Move-MouseAway; Save-Window $Name $main
+}
+
+# ---- Light theme
+Step 'main window' {
+    Start-App 'splash2'
+    Set-MainWindow; Move-MouseAway
+    Save-Screen 'zz-screen-main'
+    Click-Element $app.Id 'Domain controller' 'ListItem', 'DataItem', 'TreeItem', 'Text', 'Edit' 60
+    Start-Sleep -Seconds 1; Move-MouseAway
+    Save-Window 'main-connections-light' $main
+}
+Step 'about' { Save-About 'light' 'Help' 'About' }
+Step 'options' { Open-Options 'Tools' 'Options'; Move-MouseAway; Save-Window 'options-light-00' $main }
+$n = 1
+foreach ($page in 'Startup/Exit', 'Appearance', 'Connections', 'Tabs & Panels', 'Notifications', 'Credentials', 'SQL Server', 'Updates', 'Theme', 'Security', 'Plugins', 'Advanced', 'Backup') {
+    $file = "options-light-$('{0:d2}' -f $n++)-$($page -replace '\W+', '-')"
+    Step "options $page" { Save-OptionPage $file $page }
+}
+Stop-App
+
+# ---- Dark theme
+Step 'dark theme' {
+    Set-Option 'OptionsThemePage' 'ThemeName' 'vs2015darkNG'
+    Set-Option 'OptionsThemePage' 'IsActiveThemeDark' 'True'
+    Set-Option 'OptionsThemePage' 'ThemingActive' 'True'
+    Start-App ''
+    Set-MainWindow
+    Click-Element $app.Id 'Domain controller' 'ListItem', 'DataItem', 'TreeItem', 'Text', 'Edit' 60
+    Start-Sleep -Seconds 1; Move-MouseAway
+    Save-Window 'main-connections-dark' $main
+}
+Step 'dark about' { Save-About 'dark' 'Help' 'About' }
+Step 'dark options' { Open-Options 'Tools' 'Options'; Move-MouseAway; Save-Window 'options-dark-00' $main; Save-OptionPage 'options-dark-theme' 'Theme' }
+Stop-App
+
+# ---- Polish
+Step 'Polish' {
+    Set-Option 'OptionsThemePage' 'ThemeName' 'vs2015lightNG'
+    Set-Option 'OptionsThemePage' 'IsActiveThemeDark' 'False'
+    Set-Option 'Settings' 'OverrideUICulture' 'pl'
+    Start-App ''
+    Set-MainWindow
+    Click-Element $app.Id 'Domain controller' 'ListItem', 'DataItem', 'TreeItem', 'Text', 'Edit' 60
+    Start-Sleep -Seconds 1; Move-MouseAway
+    Save-Window 'main-connections-polish' $main
+}
+Step 'Polish about' { Save-About 'polish' 'Pomoc' 'O programie' }
+Step 'Polish options' { Open-Options 'Narzędzia' 'Opcje'; Move-MouseAway; Save-Window 'options-polish-00' $main }
+Stop-App
+
+Get-ChildItem $dataDir, (Join-Path $env:LOCALAPPDATA 'mRemoteNG Connection Manager') -Filter *.log -File -ErrorAction Ignore | ForEach-Object {
+    Write-Host "Log $($_.FullName)"
+    Get-Content $_.FullName | Where-Object { $_ -match ' (ERROR|WARN|FATAL) ' } | Select-Object -First 60 | Write-Host
+}
+Write-Host "Steps with problems: $($problems.Count) $($problems -join ', ')"
