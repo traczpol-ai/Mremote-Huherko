@@ -25,7 +25,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - the remote path of an SCP upload is no longer interpreted by the shell of the server, so variables such as $HOME are not expanded in it any more
 - a wrong password for a file in a format up to 2.5 or for a SQL database is no longer taken as correct in about 1 of 256 cases
 - damaged encryption settings in a credentials file are no longer taken for the old, weaker encryption, and a connections file up to format 2.9 with more than 1,000,000 key derivation iterations is refused instead of keeping the program busy
-- updated the .NET packages to 11.0.1 (GHSA-jhxf-6qff-p2jg)
+- updated the .NET packages to 11.0.1 (GHSA-jhxf-6qff-p2jg) and every other library to its newest version, also those that only other libraries use
 ### Fixed
 - fixed the password of a connection or folder directly below the root being lost on save when it was set to inherit its password
 - a connections file in a format up to 2.9 with a damaged value is no longer opened in part, which lost the rest at the next save; the log names the damaged connection, and a backup has to be restored
