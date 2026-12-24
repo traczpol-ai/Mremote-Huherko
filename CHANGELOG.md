@@ -12,6 +12,7 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - options are now saved in `%LOCALAPPDATA%\Huherko`. The options of mRemoteNG 1.77 and later are copied from their old folder on the first start, and stay there for going back
 - Help > Website and Report an Issue lead to the project page of Huherko Remote; the entries that lead to the mRemoteNG project say so
 - License, Changelog and Credits in the About window open the files of this project
+- the MSI installer is built with WiX built from its source code instead of the released packages, whose use is subject to a maintenance fee agreement
 ### Fixed
 - fixed the start menu shortcuts License, Readme and Credits of the MSI installer, which led to files that were not installed
 ### Security
