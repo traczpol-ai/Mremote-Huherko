@@ -39,8 +39,8 @@ function New-MsiUpdateFileContent {
 
     $fileContents = `
 "Version: $version
-dURL: https://github.com/mRemoteNG/mRemoteNG/releases/download/$TagName/$($MsiFile.Name)
-clURL: https://raw.githubusercontent.com/mRemoteNG/mRemoteNG/$TagName/CHANGELOG.md
+dURL: https://github.com/traczpol-ai/Mremote-Huherko/releases/download/$TagName/$($MsiFile.Name)
+clURL: https://raw.githubusercontent.com/traczpol-ai/Mremote-Huherko/$TagName/CHANGELOG.md
 CertificateThumbprint: $certThumbprint
 Checksum: $hash"
     Write-Output $fileContents
@@ -63,8 +63,8 @@ function New-ZipUpdateFileContent {
 
     $fileContents = `
 "Version: $version
-dURL: https://github.com/mRemoteNG/mRemoteNG/releases/download/$TagName/$($ZipFile.Name)
-clURL: https://raw.githubusercontent.com/mRemoteNG/mRemoteNG/$TagName/CHANGELOG.TXT
+dURL: https://github.com/traczpol-ai/Mremote-Huherko/releases/download/$TagName/$($ZipFile.Name)
+clURL: https://raw.githubusercontent.com/traczpol-ai/Mremote-Huherko/$TagName/CHANGELOG.TXT
 Checksum: $hash"
     Write-Output $fileContents
 }

@@ -3,16 +3,16 @@
   <!-- Install Conditions -->
   <String Id="Upgrade_NewerVersionInstalled" Overridable="yes" Value="A newer version of [ProductName] is already installed." />
   <String Id="Install_NeedToBeAdminToInstall" Value="You need to be an administrator to install this product." />
-  <String Id="Install_OSVersionRequirement" Value="mRemoteNG requires the 64-bit edition of Windows 8.1, Windows Server 2012 R2 or newer. Please update your operating system and try again." />
+  <String Id="Install_OSVersionRequirement" Value="Huherko Remote requires the 64-bit edition of Windows 8.1, Windows Server 2012 R2 or newer. Please update your operating system and try again." />
 
   <!-- Features and install options -->
   <String Id="Feature_DesktopShortcut" Value="Desktop Shortcut" />
   <String Id="Feature_StartMenuShortcut" Value="Start Menu Shortcut" />
 
   <!-- GUI Page Text -->
-  <String Id="FinishPage_LaunchMremoteNow" Overridable="yes" Value="Launch mRemoteNG now" />
+  <String Id="FinishPage_LaunchMremoteNow" Overridable="yes" Value="Launch Huherko Remote now" />
   <String Id="CustomizeDlg_Title" Value="Choose Install Location" />
-  <String Id="CustomizeDlgText" Value="Choose the features and install location for mRemoteNG." />
+  <String Id="CustomizeDlgText" Value="Choose the features and install location for Huherko Remote." />
   <String Id="CustomizeDlgDescription" Value="Select the features you want to install." />
   <String Id="CustomizeDlgBrowse" Value="Browse..." />
   <String Id="CustomizeDlgReset" Value="Reset" />
