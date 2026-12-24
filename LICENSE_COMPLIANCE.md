@@ -127,9 +127,14 @@ for a notice in the work, which `README.md` and `Licenses\README.txt` have.
 The packages of log4net, the AWS SDK and SQLitePCLRaw contain neither their license nor their NOTICE. Both now come from their source
 repositories (`licenses/package-texts`). VaultSharp has no NOTICE file in its repository.
 
-### R8. WiX Toolset 7
-The build accepts its maintenance fee agreement (`AcceptEula` in `Installer.wixproj`). Organizations that earn money with the
-result may have to pay the fee.
+### R8. WiX Toolset 7 (settled)
+The installer is built with WiX packages that the build makes from the source code of WiX, unchanged and under the Microsoft
+Reciprocal License. The maintenance fee agreement names only the released binaries, which are no longer used: section 4 allows
+compiling the source code without it. `mRemoteNGInstaller/WiX/README.md` has the details, also why `AcceptEula` is still set.
+Every build of the installer in GitHub Actions checks that no other WiX package was used.
+
+The MSI contains code of WiX: dialogs, texts and pictures, and the custom action library of the extension Util. Therefore
+`THIRD_PARTY_NOTICES.md` names it with its source code, and the installed application contains `Licenses\MS-RL.txt`.
 
 ## The installer
 

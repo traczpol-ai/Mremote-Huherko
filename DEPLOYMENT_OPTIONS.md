@@ -24,6 +24,8 @@ This document explains the two deployment options for Huherko Remote and how to 
 
 ### Framework-Dependent Build
 
+For x64 the solution also builds the installer, which needs WiX: see [mRemoteNGInstaller/WiX/README.md](mRemoteNGInstaller/WiX/README.md).
+
 ```powershell
 # x64
 msbuild mRemoteNG.sln -p:Configuration=Release -p:Platform=x64

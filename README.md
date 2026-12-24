@@ -102,6 +102,13 @@ For local builds, prefer:
 
 If your installation path differs, locate the VS2026 MSBuild from `vswhere.exe` first and then call that `MSBuild.exe` explicitly.
 
+The solution contains the installer, which is built with WiX. WiX is built from its source code once before that, see
+[mRemoteNGInstaller/WiX/README.md](mRemoteNGInstaller/WiX/README.md). For the application alone, build `mRemoteNG\mRemoteNG.csproj` instead of the solution.
+
+```powershell
+.\mRemoteNGInstaller\WiX\Build-Wix.ps1
+```
+
 The plugins are built from a separate solution. After building the application, build them into its `Plugins` folder, then the installer, which stops if a plugin is missing there:
 
 ```powershell

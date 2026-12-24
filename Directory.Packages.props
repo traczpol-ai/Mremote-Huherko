@@ -126,8 +126,9 @@
     <PackageVersion Include="System.Xml.ReaderWriter" Version="4.3.1" />
     <PackageVersion Include="VaultSharp" Version="1.17.5.1" />
     <PackageVersion Include="VncSharpCore" Version="2.0.0" />
-    <PackageVersion Include="WixToolset.UI.wixext" Version="7.0.1" />
-    <PackageVersion Include="WixToolset.Util.wixext" Version="7.0.1" />
+    <!-- Built from source, see mRemoteNGInstaller\WiX\README.md -->
+    <PackageVersion Include="WixToolset.UI.wixext" Version="7.0.1-src.1" />
+    <PackageVersion Include="WixToolset.Util.wixext" Version="7.0.1-src.1" />
     <PackageVersion Include="ZstdSharp.Port" Version="0.9.1" />
     <PackageVersion Include="zxcvbn-core" Version="7.0.92" />
   </ItemGroup>

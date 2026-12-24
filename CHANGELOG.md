@@ -16,6 +16,7 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - the property grid of the Config panel, the tree of the Active Directory import, and the dialogs with commands and check boxes were written anew, because the license of the old code was not documented. Closing a question with Yes and No now counts as No, and pressing Tab after the last property goes on with the first
 - the installer uses the standard dialogs of the WiX Toolset, which show the Disk Usage button again
 - the program files as a whole are distributed under the GPL 3; LICENSE_COMPLIANCE.md gives the reasons and the open questions
+- the MSI installer is built with WiX built from its source code instead of the released packages, whose use is subject to a maintenance fee agreement
 ### Fixed
 - fixed the start menu shortcuts License, Readme and Credits of the MSI installer, which led to files that were not installed
 - fixed the RDP load balance info losing its end when it contains characters outside of ASCII

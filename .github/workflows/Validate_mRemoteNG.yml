@@ -294,8 +294,13 @@ jobs:
       - name: Check license compliance
         run: .\Tools\Test-LicenseCompliance.ps1 -BuildDir mRemoteNG\bin\x64\x64\Release -ReportPath (Join-Path $env:RUNNER_TEMP 'license-report.md')
 
+  wix:
+    name: WiX
+    uses: ./.github/workflows/Build_WiX.yml
+
   installer:
     name: Installer (x64, non-blocking)
+    needs: wix
     runs-on: windows-2025
     timeout-minutes: 45
     # Non-blocking until the installer build has proven reliable on hosted
@@ -339,11 +344,19 @@ jobs:
       - name: Cache NuGet packages
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ~/.nuget/packages
+          # Without WiX: its packages come from the job above only.
+          path: |
+            ~/.nuget/packages/*
+            !~/.nuget/packages/wix*
           key: ${{ runner.os }}-x64-validate-installer-nuget-${{ hashFiles('**/*.csproj', '**/*.wixproj', 'Directory.Packages.props') }}
           restore-keys: |
             ${{ runner.os }}-x64-validate-installer-nuget-
-            ${{ runner.os }}-x64-validate-nuget-
+
+      - name: Get the WiX packages built from source
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: wix-packages
+          path: mRemoteNGInstaller/WiX/packages
 
       - name: Install dotnet-t4
         run: |
@@ -460,6 +473,17 @@ jobs:
           git worktree add --quiet --detach $source $commit
           if ($LASTEXITCODE -ne 0) { throw "Checking out $commit failed with exit code $LASTEXITCODE" }
 
+          # That version used the released WiX packages. Here it gets the ones built from source as well.
+          $wixVersion = (Get-Content mRemoteNGInstaller\WiX\source.json -Raw | ConvertFrom-Json).version
+          Copy-Item NuGet.Config $source
+          Copy-Item mRemoteNGInstaller\WiX "$source\mRemoteNGInstaller" -Recurse
+          foreach ($file in "$source\mRemoteNGInstaller\Installer\Installer.wixproj", "$source\Directory.Packages.props") {
+            $text = Get-Content $file -Raw
+            $changed = $text -replace '(WixToolset\.[\w.]+(?:/|" Version="))[\w.-]+', "`${1}$wixVersion"
+            if ($changed -eq $text) { throw "Found no WiX version in $file" }
+            Set-Content $file $changed -NoNewline
+          }
+
           $options = '/p:Configuration=Release', '/p:Platform=x64', '/p:MSBuildEnableWorkloadResolver=false', '/verbosity:minimal'
           dotnet restore "$source\mRemoteNG\mRemoteNG.csproj" -p:Configuration=Release -p:Platform=x64
           if ($LASTEXITCODE -ne 0) { throw "Restore failed with exit code $LASTEXITCODE" }
@@ -492,3 +516,6 @@ jobs:
           .\Tools\Test-Installer.ps1 -OldMsi (Join-Path $env:RUNNER_TEMP 'old.msi') -NewMsi $msi `
             -BuildDir (Resolve-Path 'mRemoteNG\bin\x64\Release').Path -ChangedFiles $env:CHANGED_FILES.Split(';') `
             -ObsoleteFile 'obsolete-in-test.txt' -ConnectionsFile 'mRemoteNGTests\Resources\ConnectionsFile29\confCons_v2_9.xml'
+
+      - name: Check that only WiX built from source was used
+        run: .\mRemoteNGInstaller\WiX\Test-WixPackages.ps1
