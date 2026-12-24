@@ -2,14 +2,14 @@
 using System.Reflection;
 using System.Threading;
 using System.Windows.Forms;
-using mRemoteNG.UI.Window;
+using HuherkoRemote.UI.Window;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.UI.Window.ConfigWindowTests
+namespace HuherkoRemote.Tests.UI.Window.ConfigWindowTests
 {
     /// <summary>
     /// The host status ping runs on a background thread and reports back to the window.
-    /// An exception there is unhandled and terminates mRemoteNG (#3301).
+    /// An exception there is unhandled and terminates Huherko Remote (#3301).
     /// </summary>
     [Apartment(ApartmentState.STA)]
     public class ConfigWindowHostStatusTests

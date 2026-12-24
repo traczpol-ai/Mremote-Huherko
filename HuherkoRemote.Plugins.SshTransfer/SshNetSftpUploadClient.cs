@@ -3,7 +3,7 @@ using System.IO;
 using Renci.SshNet;
 using Renci.SshNet.Sftp;
 
-namespace mRemoteNG.Plugins.SshTransfer;
+namespace HuherkoRemote.Plugins.SshTransfer;
 
 /// <summary><see cref="ISftpUploadClient"/> on top of SSH.NET.</summary>
 internal sealed class SshNetSftpUploadClient : ISftpUploadClient

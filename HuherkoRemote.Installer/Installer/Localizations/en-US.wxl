@@ -10,7 +10,7 @@
   <String Id="Feature_StartMenuShortcut" Value="Start Menu Shortcut" />
 
   <!-- GUI Page Text -->
-  <String Id="FinishPage_LaunchMremoteNow" Overridable="yes" Value="Launch Huherko Remote now" />
+  <String Id="FinishPage_LaunchApplication" Overridable="yes" Value="Launch Huherko Remote now" />
   <String Id="CustomizeDlg_Title" Value="Choose Install Location" />
   <String Id="CustomizeDlgText" Value="Choose the features and install location for Huherko Remote." />
   <String Id="CustomizeDlgDescription" Value="Select the features you want to install." />

@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Windows.Forms;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Resources.Language;
 
-namespace mRemoteNG.Messages.MessageWriters
+namespace HuherkoRemote.Messages.MessageWriters
 {
     public class PopupMessageWriter : IMessageWriter
     {

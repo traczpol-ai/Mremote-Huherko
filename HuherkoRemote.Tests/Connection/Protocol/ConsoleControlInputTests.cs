@@ -8,10 +8,10 @@ using System.Runtime.Versioning;
 using System.Text;
 using System.Threading;
 using System.Windows.Forms;
-using mRemoteNG.Connection.Protocol;
+using HuherkoRemote.Connection.Protocol;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Connection.Protocol;
+namespace HuherkoRemote.Tests.Connection.Protocol;
 
 // The WSL, PowerShell and Terminal protocols show their process in a ConsoleControl. The tests of Enter start
 // no process: they press Enter in the control and record what it would send. The tests of line endings start

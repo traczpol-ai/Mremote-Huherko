@@ -1,12 +1,12 @@
 ﻿using System;
-using mRemoteNG.Config.Connections.Multiuser;
-using mRemoteNG.Config.DatabaseConnectors;
+using HuherkoRemote.Config.Connections.Multiuser;
+using HuherkoRemote.Config.DatabaseConnectors;
 using NSubstitute;
 using NUnit.Framework;
 
 // ReSharper disable ObjectCreationAsStatement
 
-namespace mRemoteNGTests.Config.Connections.Multiuser;
+namespace HuherkoRemote.Tests.Config.Connections.Multiuser;
 
 public class ConnectionsUpdateAvailableEventArgsTests
 {

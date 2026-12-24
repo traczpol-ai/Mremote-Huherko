@@ -1,8 +1,8 @@
 ﻿using System.ComponentModel;
-using mRemoteNG.Tools;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Tools;
+using HuherkoRemote.Resources.Language;
 
-namespace mRemoteNG.Connection.Protocol.VNC
+namespace HuherkoRemote.Connection.Protocol.VNC
 {
     public enum Defaults
     {

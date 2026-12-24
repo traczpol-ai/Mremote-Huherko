@@ -5,12 +5,12 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Text.RegularExpressions;
-using mRemoteNG.Connection;
-using mRemoteNG.Properties;
-using mRemoteNG.Security;
-using mRemoteNG.Tools.Cmdline;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tools.Cmdline;
 
-namespace mRemoteNG.Tools
+namespace HuherkoRemote.Tools
 {
     [SupportedOSPlatform("windows")]
     public class ExternalToolArgumentParser(ConnectionInfo connectionInfo)

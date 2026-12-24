@@ -2,22 +2,22 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.Versioning;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Connection.Protocol.Http;
-using mRemoteNG.Connection.Protocol.RDP;
-using mRemoteNG.Connection.Protocol.Terminal;
-using mRemoteNG.Connection.Protocol.VNC;
-using mRemoteNG.Container;
-using mRemoteNG.Plugins;
-using mRemoteNG.Security;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Connection.Protocol.Http;
+using HuherkoRemote.Connection.Protocol.RDP;
+using HuherkoRemote.Connection.Protocol.Terminal;
+using HuherkoRemote.Connection.Protocol.VNC;
+using HuherkoRemote.Container;
+using HuherkoRemote.Plugins;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
 
-namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Csv
+namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv
 {
     [SupportedOSPlatform("windows")]
-    public class CsvConnectionsDeserializerMremotengFormat : IDeserializer<string, ConnectionTreeModel>
+    public class CsvConnectionsDeserializerNativeFormat : IDeserializer<string, ConnectionTreeModel>
     {
         public ConnectionTreeModel Deserialize(string serializedData)
         {

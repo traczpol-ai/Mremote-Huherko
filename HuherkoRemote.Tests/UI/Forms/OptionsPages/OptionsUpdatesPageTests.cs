@@ -1,9 +1,9 @@
 ﻿using System.Threading;
 using System.Windows.Forms;
-using mRemoteNGTests.TestHelpers;
+using HuherkoRemote.Tests.TestHelpers;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.UI.Forms.OptionsPages
+namespace HuherkoRemote.Tests.UI.Forms.OptionsPages
 {
     [TestFixture]
     [Apartment(ApartmentState.STA)]

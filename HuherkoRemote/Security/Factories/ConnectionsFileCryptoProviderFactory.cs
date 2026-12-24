@@ -1,7 +1,7 @@
-using mRemoteNG.Properties;
-using mRemoteNG.Security.SymmetricEncryption;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Security.SymmetricEncryption;
 
-namespace mRemoteNG.Security.Factories
+namespace HuherkoRemote.Security.Factories
 {
     /// <summary>
     /// Builds the cryptography provider used specifically for <c>confCons.xml</c> (the connections

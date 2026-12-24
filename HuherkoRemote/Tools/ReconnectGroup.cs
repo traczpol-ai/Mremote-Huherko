@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Drawing;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Resources.Language;
 
-namespace mRemoteNG.Tools
+namespace HuherkoRemote.Tools
 {
     public partial class ReconnectGroup
     {

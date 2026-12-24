@@ -1,11 +1,11 @@
 using System.Linq;
-using mRemoteNG.Config.Serializers.ConnectionSerializers.Xml;
-using mRemoteNG.Connection;
-using mRemoteNG.Security;
-using mRemoteNG.Tree;
+using HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tree;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Serializers.ConnectionSerializers.Xml;
+namespace HuherkoRemote.Tests.Config.Serializers.ConnectionSerializers.Xml;
 
 public class XmlConnectionsDeserializerRedirectAudioCaptureTests
 {

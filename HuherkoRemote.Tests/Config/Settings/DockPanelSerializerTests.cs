@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Xml.Linq;
-using mRemoteNG.Config.Settings;
+using HuherkoRemote.Config.Settings;
 using NUnit.Framework;
 using WeifenLuo.WinFormsUI.Docking;
 
-namespace mRemoteNGTests.Config.Settings;
+namespace HuherkoRemote.Tests.Config.Settings;
 
 public class DockPanelSerializerTests
 {

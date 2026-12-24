@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections;
-using mRemoteNG.Security;
-using mRemoteNG.Security.Factories;
+using HuherkoRemote.Security;
+using HuherkoRemote.Security.Factories;
 using NUnit.Framework;
 
 
-namespace mRemoteNGTests.Security
+namespace HuherkoRemote.Tests.Security
 {
     [TestFixture]
     public class CryptographyProviderFactoryTests

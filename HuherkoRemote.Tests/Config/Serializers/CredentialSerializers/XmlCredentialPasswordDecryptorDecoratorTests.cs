@@ -1,11 +1,11 @@
 ﻿using System.Linq;
 using System.Security;
-using mRemoteNG.Config.Serializers.CredentialSerializer;
-using mRemoteNG.Security;
-using mRemoteNG.Security.SymmetricEncryption;
+using HuherkoRemote.Config.Serializers.CredentialSerializer;
+using HuherkoRemote.Security;
+using HuherkoRemote.Security.SymmetricEncryption;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Serializers.CredentialSerializers;
+namespace HuherkoRemote.Tests.Config.Serializers.CredentialSerializers;
 
 public class XmlCredentialPasswordDecryptorDecoratorTests
 {

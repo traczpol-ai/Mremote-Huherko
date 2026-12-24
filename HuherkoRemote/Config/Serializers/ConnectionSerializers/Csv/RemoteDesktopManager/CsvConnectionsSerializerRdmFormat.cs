@@ -1,11 +1,11 @@
 ﻿#region
 
 using System;
-using mRemoteNG.Connection;
+using HuherkoRemote.Connection;
 
 #endregion
 
-namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Csv.RemoteDesktopManager;
+namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv.RemoteDesktopManager;
 
 public partial class CsvConnectionsDeserializerRdmFormat : ISerializer<ConnectionInfo, string>
 {

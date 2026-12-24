@@ -3,10 +3,10 @@ using System.Linq;
 using System.Runtime.Versioning;
 using System.Security;
 using System.Threading.Tasks;
-using mRemoteNG.Resources.Language;
-using mRemoteNG.Tools;
+using HuherkoRemote.Resources.Language;
+using HuherkoRemote.Tools;
 
-namespace mRemoteNG.Security.KeyManagement
+namespace HuherkoRemote.Security.KeyManagement
 {
     /// <summary>
     /// Obtains a master key by prompting the user for a password.

@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
-using mRemoteNG.Tree;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Resources.Language;
 
 
-namespace mRemoteNG.Credential
+namespace HuherkoRemote.Credential
 {
     public class CredentialDeletionMsgBoxConfirmer : IConfirm<IEnumerable<ICredentialRecord>>
     {

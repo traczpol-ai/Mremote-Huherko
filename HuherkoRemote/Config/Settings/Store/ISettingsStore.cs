@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-namespace mRemoteNG.Config.Settings.Store
+namespace HuherkoRemote.Config.Settings.Store
 {
     /// <summary>
     /// Abstraction for reading and writing application settings.

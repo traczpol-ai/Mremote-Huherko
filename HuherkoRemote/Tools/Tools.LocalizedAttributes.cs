@@ -1,10 +1,10 @@
 ﻿using System;
 using System.ComponentModel;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Resources.Language;
 
 // ReSharper disable ArrangeAccessorOwnerBody
 
-namespace mRemoteNG.Tools
+namespace HuherkoRemote.Tools
 {
     public class LocalizedAttributes
     {

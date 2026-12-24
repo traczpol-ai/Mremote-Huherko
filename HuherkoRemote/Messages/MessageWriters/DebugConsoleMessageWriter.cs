@@ -1,6 +1,6 @@
 ﻿using System.Diagnostics;
 
-namespace mRemoteNG.Messages.MessageWriters
+namespace HuherkoRemote.Messages.MessageWriters
 {
     public class DebugConsoleMessageWriter : IMessageWriter
     {

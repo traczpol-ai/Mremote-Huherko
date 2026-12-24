@@ -4,7 +4,7 @@ using System.Security;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace mRemoteNG.Security.SymmetricEncryption
+namespace HuherkoRemote.Security.SymmetricEncryption
 {
     /// <summary>
     /// Encrypts connection passwords using Windows DPAPI (<see cref="ProtectedData"/>), bound to the

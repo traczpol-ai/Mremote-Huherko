@@ -3,7 +3,7 @@ using System.ComponentModel;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace mRemoteNG.Plugins.SshTransfer.HostKeys;
+namespace HuherkoRemote.Plugins.SshTransfer.HostKeys;
 
 /// <summary>
 /// Shows the host key dialog on the thread of the owning control. If that is not possible,

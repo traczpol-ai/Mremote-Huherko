@@ -543,11 +543,11 @@ Se Microsofts support-artikkel på http://support.microsoft.com/kb/811833 for me
   <data name="FilterApplication" xml:space="preserve">
     <value>Programfiler (*.exe)</value>
   </data>
-  <data name="FiltermRemoteCSV" xml:space="preserve">
-    <value>mRemote CSV-filer (*.csv)</value>
+  <data name="FilterConnectionsCsv" xml:space="preserve">
+    <value>Huherko Remote CSV-filer (*.csv)</value>
   </data>
-  <data name="FiltermRemoteXML" xml:space="preserve">
-    <value>mRemote XML-filer (*.xml)</value>
+  <data name="FilterConnectionsXml" xml:space="preserve">
+    <value>Huherko Remote XML-filer (*.xml)</value>
   </data>
   <data name="FilterPuttyConnectionManager" xml:space="preserve">
     <value>PuTTY Connection Manager-filer</value>
@@ -1937,13 +1937,13 @@ Huherko Remote vil nå avslutte og starte installasjonen.</value>
   <data name="ExceptionMessage" xml:space="preserve">
     <value>Unntaksbeskjed</value>
   </data>
-  <data name="mRemoteNGUnhandledException" xml:space="preserve">
+  <data name="ApplicationUnhandledException" xml:space="preserve">
     <value>Huherko Remote ubehandlet unntak</value>
   </data>
   <data name="UnhandledExceptionOccured" xml:space="preserve">
     <value>Et ubehandlet unntak har oppstått</value>
   </data>
-  <data name="ExceptionForcesmRemoteNGToClose" xml:space="preserve">
+  <data name="ExceptionForcesApplicationToClose" xml:space="preserve">
     <value>Dette unntaket gjør at Huherko Remote må lukkes</value>
   </data>
   <data name="CopyHostname" xml:space="preserve">

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
 
-namespace mRemoteNG.UI.Controls.PageSequence
+namespace HuherkoRemote.UI.Controls.PageSequence
 {
     [SupportedOSPlatform("windows")]
     public class PageSequence : IDisposable

@@ -1,12 +1,12 @@
 ﻿using System;
 using System.ComponentModel;
-using mRemoteNG.Connection;
-using mRemoteNG.Container;
-using mRemoteNG.Tools;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Container;
+using HuherkoRemote.Tools;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Tree.Root
+namespace HuherkoRemote.Tree.Root
 {
     [SupportedOSPlatform("windows")]
     [DefaultProperty("Name")]

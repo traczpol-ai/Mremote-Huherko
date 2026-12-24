@@ -1,13 +1,13 @@
 ﻿using System.Security;
-using mRemoteNG.Config;
-using mRemoteNG.Config.DataProviders;
-using mRemoteNG.Config.Serializers.CredentialSerializer;
-using mRemoteNG.Credential;
-using mRemoteNG.Credential.Repositories;
-using mRemoteNG.Security;
-using mRemoteNG.Security.SymmetricEncryption;
+using HuherkoRemote.Config;
+using HuherkoRemote.Config.DataProviders;
+using HuherkoRemote.Config.Serializers.CredentialSerializer;
+using HuherkoRemote.Credential;
+using HuherkoRemote.Credential.Repositories;
+using HuherkoRemote.Security;
+using HuherkoRemote.Security.SymmetricEncryption;
 
-namespace mRemoteNGSpecs.Utilities
+namespace HuherkoRemote.Specs.Utilities
 {
     public class XmlCredentialRepoBuilder
     {

@@ -10,7 +10,7 @@
 // ------------------------------------------------------------------------------
 #region Designer generated code
 #pragma warning disable
-namespace mRemoteNGSpecs.Features
+namespace HuherkoRemote.Specs.Features
 {
     using TechTalk.SpecFlow;
     using System;

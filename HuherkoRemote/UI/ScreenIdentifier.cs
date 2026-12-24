@@ -2,9 +2,9 @@ using System;
 using System.Drawing;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Resources.Language;
 
-namespace mRemoteNG.UI
+namespace HuherkoRemote.UI
 {
     // Shows a click-through overlay on a screen (border + number) so the user can tell which screen a menu entry refers to
     [SupportedOSPlatform("windows")]

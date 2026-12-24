@@ -542,11 +542,11 @@
   <data name="FilterApplication" xml:space="preserve">
     <value>Файли додатків (*.exe)</value>
   </data>
-  <data name="FiltermRemoteCSV" xml:space="preserve">
-    <value>Файли mRemote CSV (*.csv)</value>
+  <data name="FilterConnectionsCsv" xml:space="preserve">
+    <value>Файли Huherko Remote CSV (*.csv)</value>
   </data>
-  <data name="FiltermRemoteXML" xml:space="preserve">
-    <value>Файли mRemote XML (*.xml)</value>
+  <data name="FilterConnectionsXml" xml:space="preserve">
+    <value>Файли Huherko Remote XML (*.xml)</value>
   </data>
   <data name="FilterPuttyConnectionManager" xml:space="preserve">
     <value>Файли PuTTY Connection Manager</value>
@@ -1898,7 +1898,7 @@ Huherko Remote зараз припинить роботу і почне проц
   <data name="UnhandledExceptionOccured" xml:space="preserve">
     <value>Стався необроблений виняток</value>
   </data>
-  <data name="ExceptionForcesmRemoteNGToClose" xml:space="preserve">
+  <data name="ExceptionForcesApplicationToClose" xml:space="preserve">
     <value>Цей виняток змусить Huherko Remote закритися</value>
   </data>
   <data name="CopyHostname" xml:space="preserve">

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.Versioning;
 
 
-namespace mRemoteNG.Credential
+namespace HuherkoRemote.Credential
 {
     [SupportedOSPlatform("windows")]
     public class CredentialDomainUserComparer : IComparer<ICredentialRecord>, IEqualityComparer<ICredentialRecord>

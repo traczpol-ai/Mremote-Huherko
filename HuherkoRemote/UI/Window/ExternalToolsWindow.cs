@@ -2,17 +2,17 @@
 using System.Linq;
 using System.Windows.Forms;
 using BrightIdeasSoftware;
-using mRemoteNG.App;
-using mRemoteNG.Config.Settings;
-using mRemoteNG.Tools;
+using HuherkoRemote.App;
+using HuherkoRemote.Config.Settings;
+using HuherkoRemote.Tools;
 using WeifenLuo.WinFormsUI.Docking;
-using mRemoteNG.UI.Forms;
-using mRemoteNG.Themes;
-using mRemoteNG.Tools.CustomCollections;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.UI.Forms;
+using HuherkoRemote.Themes;
+using HuherkoRemote.Tools.CustomCollections;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.UI.Window
+namespace HuherkoRemote.UI.Window
 {
     [SupportedOSPlatform("windows")]
     public partial class ExternalToolsWindow

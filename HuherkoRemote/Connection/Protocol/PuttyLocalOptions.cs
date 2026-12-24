@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
-using mRemoteNG.App;
-using mRemoteNG.Messages;
-using mRemoteNG.Resources.Language;
-using mRemoteNG.Tools;
-using mRemoteNG.Tools.Cmdline;
+using HuherkoRemote.App;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Resources.Language;
+using HuherkoRemote.Tools;
+using HuherkoRemote.Tools.Cmdline;
 
-namespace mRemoteNG.Connection.Protocol
+namespace HuherkoRemote.Connection.Protocol
 {
     /// <summary>
     /// Guards the PuTTY options that run a program or write a file on this computer. The SSH options and the

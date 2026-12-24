@@ -1,4 +1,4 @@
-﻿namespace mRemoteNG.Connection.Protocol.RDP
+﻿namespace HuherkoRemote.Connection.Protocol.RDP
 {
     public enum RdpVersion
     {

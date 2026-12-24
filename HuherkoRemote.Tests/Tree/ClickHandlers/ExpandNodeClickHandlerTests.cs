@@ -1,13 +1,13 @@
 ﻿using System;
-using mRemoteNG.Connection;
-using mRemoteNG.Container;
-using mRemoteNG.Tree.ClickHandlers;
-using mRemoteNG.UI.Controls.ConnectionTree;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Container;
+using HuherkoRemote.Tree.ClickHandlers;
+using HuherkoRemote.UI.Controls.ConnectionTree;
 using NSubstitute;
 using NUnit.Framework;
 
 
-namespace mRemoteNGTests.Tree.ClickHandlers
+namespace HuherkoRemote.Tests.Tree.ClickHandlers
 {
     public class ExpandNodeClickHandlerTests
     {

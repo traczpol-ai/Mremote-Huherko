@@ -1,10 +1,10 @@
 ﻿using System;
 using System.IO;
 using System.Threading;
-using mRemoteNG.Plugins.SshTransfer.Tests.Support;
+using HuherkoRemote.Plugins.SshTransfer.Tests.Support;
 using NUnit.Framework;
 
-namespace mRemoteNG.Plugins.SshTransfer.Tests;
+namespace HuherkoRemote.Plugins.SshTransfer.Tests;
 
 /// <summary>The lifecycle of one SFTP upload, against a fake client.</summary>
 [TestFixture]

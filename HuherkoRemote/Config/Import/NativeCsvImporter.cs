@@ -1,16 +1,16 @@
 ﻿using System.IO;
 using System.Linq;
 using System.Runtime.Versioning;
-using mRemoteNG.App;
-using mRemoteNG.Config.DataProviders;
-using mRemoteNG.Config.Serializers.ConnectionSerializers.Csv;
-using mRemoteNG.Container;
-using mRemoteNG.Messages;
+using HuherkoRemote.App;
+using HuherkoRemote.Config.DataProviders;
+using HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv;
+using HuherkoRemote.Container;
+using HuherkoRemote.Messages;
 
-namespace mRemoteNG.Config.Import
+namespace HuherkoRemote.Config.Import
 {
     [SupportedOSPlatform("windows")]
-    public class MRemoteNGCsvImporter : IConnectionImporter<string>
+    public class NativeCsvImporter : IConnectionImporter<string>
     {
         public void Import(string filePath, ContainerInfo destinationContainer)
         {
@@ -26,7 +26,7 @@ namespace mRemoteNG.Config.Import
 
             FileDataProvider dataProvider = new(filePath);
             string xmlString = dataProvider.Load();
-            CsvConnectionsDeserializerMremotengFormat xmlConnectionsDeserializer = new();
+            CsvConnectionsDeserializerNativeFormat xmlConnectionsDeserializer = new();
             Tree.ConnectionTreeModel connectionTreeModel = xmlConnectionsDeserializer.Deserialize(xmlString);
 
             ContainerInfo rootImportContainer = new() { Name = Path.GetFileNameWithoutExtension(filePath)};

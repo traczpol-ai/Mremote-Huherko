@@ -4,7 +4,7 @@ using System.Linq;
 using System.Reflection;
 using Enum = System.Enum;
 
-namespace mRemoteNGTests.TestHelpers
+namespace HuherkoRemote.Tests.TestHelpers
 {
 	internal static class Randomizer
     {

@@ -1,7 +1,7 @@
-﻿using mRemoteNG.UI.Controls.ConnectionTree;
+﻿using HuherkoRemote.UI.Controls.ConnectionTree;
 
 
-namespace mRemoteNG.Tree
+namespace HuherkoRemote.Tree
 {
     public class RootNodeExpander : IConnectionTreeDelegate
     {

@@ -1,4 +1,4 @@
-﻿namespace mRemoteNG.Tools.Clipboard
+﻿namespace HuherkoRemote.Tools.Clipboard
 {
     /// <summary>
     /// An abstraction of an operating system clipboard where

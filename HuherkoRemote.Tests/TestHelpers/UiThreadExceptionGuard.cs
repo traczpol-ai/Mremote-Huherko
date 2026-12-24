@@ -7,7 +7,7 @@ using System.Threading;
 using System.Windows.Forms;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.TestHelpers
+namespace HuherkoRemote.Tests.TestHelpers
 {
     /// <summary>
     /// Records the exceptions WinForms reports through <see cref="Application.ThreadException"/> on the

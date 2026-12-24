@@ -3,10 +3,10 @@ using System.Drawing;
 using System.IO;
 using System.Threading;
 using System.Windows.Forms;
-using mRemoteNG.PluginContracts;
-using mRemoteNG.Plugins.SshTransfer.HostKeys;
+using HuherkoRemote.PluginContracts;
+using HuherkoRemote.Plugins.SshTransfer.HostKeys;
 
-namespace mRemoteNG.Plugins.SshTransfer;
+namespace HuherkoRemote.Plugins.SshTransfer;
 
 internal sealed class SshTransferControl : UserControl
 {

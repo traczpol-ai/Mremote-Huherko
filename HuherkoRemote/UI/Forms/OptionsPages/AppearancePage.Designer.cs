@@ -1,9 +1,9 @@
 ﻿
 
 using System.Windows.Forms;
-using mRemoteNG.UI.Controls;
+using HuherkoRemote.UI.Controls;
 
-namespace mRemoteNG.UI.Forms.OptionsPages
+namespace HuherkoRemote.UI.Forms.OptionsPages
 {
 
     public sealed partial class AppearancePage : OptionsPage
@@ -32,15 +32,15 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         [System.Diagnostics.DebuggerStepThrough()]
         private void InitializeComponent()
         {
-            lblLanguageRestartRequired = new MrngLabel();
+            lblLanguageRestartRequired = new HuherkoLabel();
             cboLanguage = new ComboBox();
-            lblLanguage = new MrngLabel();
-            chkShowFullConnectionsFilePathInTitle = new MrngCheckBox();
-            chkShowDescriptionTooltipsInTree = new MrngCheckBox();
-            chkShowSystemTrayIcon = new MrngCheckBox();
-            chkMinimizeToSystemTray = new MrngCheckBox();
-            chkCloseToSystemTray = new MrngCheckBox();
-            chkEnableConnectionTreeAnimations = new MrngCheckBox();
+            lblLanguage = new HuherkoLabel();
+            chkShowFullConnectionsFilePathInTitle = new HuherkoCheckBox();
+            chkShowDescriptionTooltipsInTree = new HuherkoCheckBox();
+            chkShowSystemTrayIcon = new HuherkoCheckBox();
+            chkMinimizeToSystemTray = new HuherkoCheckBox();
+            chkCloseToSystemTray = new HuherkoCheckBox();
+            chkEnableConnectionTreeAnimations = new HuherkoCheckBox();
             pnlOptions = new Panel();
             tableLayoutPanelAppearance = new TableLayoutPanel();
             lblRegistrySettingsUsedInfo = new System.Windows.Forms.Label();
@@ -84,7 +84,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkShowFullConnectionsFilePathInTitle
             // 
-            chkShowFullConnectionsFilePathInTitle._mice = MrngCheckBox.MouseState.OUT;
+            chkShowFullConnectionsFilePathInTitle._mice = HuherkoCheckBox.MouseState.OUT;
             chkShowFullConnectionsFilePathInTitle.AutoSize = true;
             chkShowFullConnectionsFilePathInTitle.Dock = DockStyle.Fill;
             chkShowFullConnectionsFilePathInTitle.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
@@ -98,7 +98,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkShowDescriptionTooltipsInTree
             // 
-            chkShowDescriptionTooltipsInTree._mice = MrngCheckBox.MouseState.OUT;
+            chkShowDescriptionTooltipsInTree._mice = HuherkoCheckBox.MouseState.OUT;
             chkShowDescriptionTooltipsInTree.AutoSize = true;
             chkShowDescriptionTooltipsInTree.Dock = DockStyle.Fill;
             chkShowDescriptionTooltipsInTree.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
@@ -112,7 +112,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkShowSystemTrayIcon
             // 
-            chkShowSystemTrayIcon._mice = MrngCheckBox.MouseState.OUT;
+            chkShowSystemTrayIcon._mice = HuherkoCheckBox.MouseState.OUT;
             chkShowSystemTrayIcon.AutoSize = true;
             chkShowSystemTrayIcon.Dock = DockStyle.Fill;
             chkShowSystemTrayIcon.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
@@ -126,7 +126,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkMinimizeToSystemTray
             // 
-            chkMinimizeToSystemTray._mice = MrngCheckBox.MouseState.OUT;
+            chkMinimizeToSystemTray._mice = HuherkoCheckBox.MouseState.OUT;
             chkMinimizeToSystemTray.AutoSize = true;
             chkMinimizeToSystemTray.Dock = DockStyle.Fill;
             chkMinimizeToSystemTray.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
@@ -140,7 +140,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkCloseToSystemTray
             // 
-            chkCloseToSystemTray._mice = MrngCheckBox.MouseState.OUT;
+            chkCloseToSystemTray._mice = HuherkoCheckBox.MouseState.OUT;
             chkCloseToSystemTray.AutoSize = true;
             chkCloseToSystemTray.Dock = DockStyle.Fill;
             chkCloseToSystemTray.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
@@ -154,7 +154,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkEnableConnectionTreeAnimations
             // 
-            chkEnableConnectionTreeAnimations._mice = MrngCheckBox.MouseState.OUT;
+            chkEnableConnectionTreeAnimations._mice = HuherkoCheckBox.MouseState.OUT;
             chkEnableConnectionTreeAnimations.AutoSize = true;
             chkEnableConnectionTreeAnimations.Dock = DockStyle.Fill;
             chkEnableConnectionTreeAnimations.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
@@ -232,15 +232,15 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             ResumeLayout(false);
         }
 
-        internal Controls.MrngLabel lblLanguageRestartRequired;
+        internal Controls.HuherkoLabel lblLanguageRestartRequired;
         internal ComboBox cboLanguage;
-        internal Controls.MrngLabel lblLanguage;
-        internal MrngCheckBox chkShowFullConnectionsFilePathInTitle;
-        internal MrngCheckBox chkShowDescriptionTooltipsInTree;
-        internal MrngCheckBox chkShowSystemTrayIcon;
-        internal MrngCheckBox chkMinimizeToSystemTray;
-        internal MrngCheckBox chkCloseToSystemTray;
-        internal MrngCheckBox chkEnableConnectionTreeAnimations;
+        internal Controls.HuherkoLabel lblLanguage;
+        internal HuherkoCheckBox chkShowFullConnectionsFilePathInTitle;
+        internal HuherkoCheckBox chkShowDescriptionTooltipsInTree;
+        internal HuherkoCheckBox chkShowSystemTrayIcon;
+        internal HuherkoCheckBox chkMinimizeToSystemTray;
+        internal HuherkoCheckBox chkCloseToSystemTray;
+        internal HuherkoCheckBox chkEnableConnectionTreeAnimations;
         private Panel pnlOptions;
         private TableLayoutPanel tableLayoutPanelAppearance;
         internal System.Windows.Forms.Label lblRegistrySettingsUsedInfo;

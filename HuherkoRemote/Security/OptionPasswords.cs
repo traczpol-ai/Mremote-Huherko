@@ -4,12 +4,12 @@ using System.Configuration;
 using System.Runtime.Versioning;
 using System.Security.Cryptography;
 using System.Text;
-using mRemoteNG.App;
-using mRemoteNG.Messages;
-using mRemoteNG.Resources.Language;
-using mRemoteNG.Security.SymmetricEncryption;
+using HuherkoRemote.App;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Resources.Language;
+using HuherkoRemote.Security.SymmetricEncryption;
 
-namespace mRemoteNG.Security
+namespace HuherkoRemote.Security
 {
     /// <summary>
     /// The passwords kept in the options: the SQL server's, the update proxy's and the default

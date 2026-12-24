@@ -1,8 +1,8 @@
 ﻿using System;
-using mRemoteNG.Tools;
-using mRemoteNG.Tree;
+using HuherkoRemote.Tools;
+using HuherkoRemote.Tree;
 
-namespace mRemoteNG.Config.Connections
+namespace HuherkoRemote.Config.Connections
 {
     public class ConnectionsLoadedEventArgs : EventArgs
     {

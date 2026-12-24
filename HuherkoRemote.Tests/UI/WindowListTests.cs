@@ -1,9 +1,9 @@
 ﻿using System;
-using mRemoteNG.UI;
+using HuherkoRemote.UI;
 using NUnit.Framework;
-using mRemoteNG.UI.Window;
+using HuherkoRemote.UI.Window;
 
-namespace mRemoteNGTests.UI
+namespace HuherkoRemote.Tests.UI
 {
     [TestFixture]
     public class WindowListTests

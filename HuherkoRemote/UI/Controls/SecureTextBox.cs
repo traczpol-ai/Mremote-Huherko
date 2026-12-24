@@ -1,9 +1,9 @@
 ﻿using System.Security;
-using mRemoteNG.Security;
+using HuherkoRemote.Security;
 
-namespace mRemoteNG.UI.Controls
+namespace HuherkoRemote.UI.Controls
 {
-    public partial class SecureTextBox : MrngTextBox
+    public partial class SecureTextBox : HuherkoTextBox
     {
         public SecureString SecString { get; private set; } = new SecureString();
 

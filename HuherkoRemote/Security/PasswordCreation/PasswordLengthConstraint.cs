@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Security;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Resources.Language;
 
 
-namespace mRemoteNG.Security.PasswordCreation
+namespace HuherkoRemote.Security.PasswordCreation
 {
     public class PasswordLengthConstraint : IPasswordConstraint
     {

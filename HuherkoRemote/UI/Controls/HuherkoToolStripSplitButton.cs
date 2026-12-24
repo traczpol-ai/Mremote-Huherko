@@ -1,9 +1,9 @@
 ﻿using System.Drawing;
 using System.Windows.Forms;
 
-namespace mRemoteNG.UI.Controls
+namespace HuherkoRemote.UI.Controls
 {
-    public class MrngToolStripSplitButton : System.Windows.Forms.ToolStripSplitButton
+    public class HuherkoToolStripSplitButton : System.Windows.Forms.ToolStripSplitButton
     {
         public new ToolStripDropDown DropDown
         {

@@ -1,14 +1,14 @@
 ﻿using System;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Connection.Protocol.Http;
-using mRemoteNG.Connection.Protocol.RDP;
-using mRemoteNG.Connection.Protocol.VNC;
-using mRemoteNG.Security;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Connection.Protocol.Http;
+using HuherkoRemote.Connection.Protocol.RDP;
+using HuherkoRemote.Connection.Protocol.VNC;
+using HuherkoRemote.Security;
 using NUnit.Framework;
 
 
-namespace mRemoteNGTests.Connection;
+namespace HuherkoRemote.Tests.Connection;
 
 public class AbstractConnectionInfoDataTests
 {

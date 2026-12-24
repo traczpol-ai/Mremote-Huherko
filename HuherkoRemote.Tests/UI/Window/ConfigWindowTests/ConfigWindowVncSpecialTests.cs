@@ -1,9 +1,9 @@
 ﻿using System.Threading;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Connection.Protocol.VNC;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Connection.Protocol.VNC;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.UI.Window.ConfigWindowTests
+namespace HuherkoRemote.Tests.UI.Window.ConfigWindowTests
 {
     [Apartment(ApartmentState.STA)]
     public class ConfigWindowVncSpecialTests : ConfigWindowSpecialTestsBase

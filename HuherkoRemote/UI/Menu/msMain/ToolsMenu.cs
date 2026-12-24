@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
-using mRemoteNG.App;
-using mRemoteNG.Credential;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.App;
+using HuherkoRemote.Credential;
+using HuherkoRemote.Resources.Language;
 
-namespace mRemoteNG.UI.Menu
+namespace HuherkoRemote.UI.Menu
 {
     [SupportedOSPlatform("windows")]
     public class ToolsMenu : ToolStripMenuItem

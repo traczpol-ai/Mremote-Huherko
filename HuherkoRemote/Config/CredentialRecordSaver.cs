@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Security;
-using mRemoteNG.Config.DataProviders;
-using mRemoteNG.Config.Serializers;
-using mRemoteNG.Credential;
+using HuherkoRemote.Config.DataProviders;
+using HuherkoRemote.Config.Serializers;
+using HuherkoRemote.Credential;
 
 
-namespace mRemoteNG.Config
+namespace HuherkoRemote.Config
 {
     public class CredentialRecordSaver
     {

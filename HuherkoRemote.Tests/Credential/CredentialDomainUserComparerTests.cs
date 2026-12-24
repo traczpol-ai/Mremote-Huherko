@@ -1,9 +1,9 @@
-﻿using mRemoteNG.Credential;
+﻿using HuherkoRemote.Credential;
 using NSubstitute;
 using NUnit.Framework;
 
 
-namespace mRemoteNGTests.Credential
+namespace HuherkoRemote.Tests.Credential
 {
     public class CredentialDomainUserComparerTests
     {

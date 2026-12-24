@@ -1,4 +1,4 @@
-﻿namespace mRemoteNG.Config.ACL
+﻿namespace HuherkoRemote.Config.ACL
 {
     public enum ACLPermissions
     {

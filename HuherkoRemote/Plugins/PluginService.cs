@@ -6,16 +6,16 @@ using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Runtime.Loader;
-using mRemoteNG.App;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.PluginContracts;
-using mRemoteNG.Resources.Language;
-using mRemoteNG.UI.Forms;
-using mRemoteNG.UI.Panels;
-using mRemoteNG.UI.Window;
+using HuherkoRemote.App;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.PluginContracts;
+using HuherkoRemote.Resources.Language;
+using HuherkoRemote.UI.Forms;
+using HuherkoRemote.UI.Panels;
+using HuherkoRemote.UI.Window;
 using WeifenLuo.WinFormsUI.Docking;
 
-namespace mRemoteNG.Plugins;
+namespace HuherkoRemote.Plugins;
 
 public sealed class PluginService
 {

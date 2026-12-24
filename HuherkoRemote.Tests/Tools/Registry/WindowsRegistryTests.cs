@@ -5,15 +5,15 @@ using System.Runtime.Versioning;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using mRemoteNG.Tools.WindowsRegistry;
+using HuherkoRemote.Tools.WindowsRegistry;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Tools.Registry
+namespace HuherkoRemote.Tests.Tools.Registry
 {
     [SupportedOSPlatform("windows")]
     internal class WindowsRegistryTests : WinRegistry
     {
-        private const string TestRoot = @"Software\mRemoteNGTest";
+        private const string TestRoot = @"Software\HuherkoRemoteTest";
         private const RegistryHive TestHive = RegistryHive.CurrentUser;
         private const string TestPath = $"{TestRoot}\\WinRegistryTests";
 

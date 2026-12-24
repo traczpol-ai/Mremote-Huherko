@@ -1,7 +1,7 @@
-﻿using mRemoteNG.Config.Serializers.ConnectionSerializers.Csv;
+﻿using HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Serializers.ConnectionSerializers.Csv;
+namespace HuherkoRemote.Tests.Config.Serializers.ConnectionSerializers.Csv;
 
 public class SemicolonSeparatedValuesTests
 {

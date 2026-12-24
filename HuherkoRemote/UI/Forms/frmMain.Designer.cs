@@ -1,6 +1,6 @@
 ﻿using System.Windows.Forms;
 
-namespace mRemoteNG.UI.Forms
+namespace HuherkoRemote.UI.Forms
 {
 	public partial class FrmMain : System.Windows.Forms.Form
 	{
@@ -37,16 +37,16 @@ namespace mRemoteNG.UI.Forms
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmMain));
             this.pnlDock = new WeifenLuo.WinFormsUI.Docking.DockPanel();
             this.msMain = new System.Windows.Forms.MenuStrip();
-            this.fileMenu = new mRemoteNG.UI.Menu.FileMenu();
-            this.sessionsMenu = new mRemoteNG.UI.Menu.SessionsMenu();
-            this.viewMenu = new mRemoteNG.UI.Menu.ViewMenu();
-            this.toolsMenu = new mRemoteNG.UI.Menu.ToolsMenu();
-            this.helpMenu = new mRemoteNG.UI.Menu.HelpMenu();
+            this.fileMenu = new HuherkoRemote.UI.Menu.FileMenu();
+            this.sessionsMenu = new HuherkoRemote.UI.Menu.SessionsMenu();
+            this.viewMenu = new HuherkoRemote.UI.Menu.ViewMenu();
+            this.toolsMenu = new HuherkoRemote.UI.Menu.ToolsMenu();
+            this.helpMenu = new HuherkoRemote.UI.Menu.HelpMenu();
             this.mMenSep3 = new System.Windows.Forms.ToolStripSeparator();
             this.tsContainer = new System.Windows.Forms.ToolStripContainer();
-            this._quickConnectToolStrip = new mRemoteNG.UI.Controls.QuickConnectToolStrip();
-            this._multiSshToolStrip = new mRemoteNG.UI.Controls.MultiSshToolStrip();
-            this._externalToolsToolStrip = new mRemoteNG.UI.Controls.ExternalToolsToolStrip();
+            this._quickConnectToolStrip = new HuherkoRemote.UI.Controls.QuickConnectToolStrip();
+            this._multiSshToolStrip = new HuherkoRemote.UI.Controls.MultiSshToolStrip();
+            this._externalToolsToolStrip = new HuherkoRemote.UI.Controls.ExternalToolsToolStrip();
             this.tmrAutoSave = new System.Windows.Forms.Timer(this.components);
             this.vsToolStripExtender = new WeifenLuo.WinFormsUI.Docking.VisualStudioToolStripExtender(this.components);
             this.tsModeAdmin = new System.Windows.Forms.ToolStripMenuItem();
@@ -253,9 +253,9 @@ namespace mRemoteNG.UI.Forms
         private Menu.ViewMenu viewMenu;
         private Menu.ToolsMenu toolsMenu;
         private Menu.HelpMenu helpMenu;
-        internal mRemoteNG.UI.Controls.QuickConnectToolStrip _quickConnectToolStrip;
-        internal mRemoteNG.UI.Controls.ExternalToolsToolStrip _externalToolsToolStrip;
-		internal mRemoteNG.UI.Controls.MultiSshToolStrip _multiSshToolStrip;
+        internal HuherkoRemote.UI.Controls.QuickConnectToolStrip _quickConnectToolStrip;
+        internal HuherkoRemote.UI.Controls.ExternalToolsToolStrip _externalToolsToolStrip;
+		internal HuherkoRemote.UI.Controls.MultiSshToolStrip _multiSshToolStrip;
         //theming support
         private WeifenLuo.WinFormsUI.Docking.VisualStudioToolStripExtender vsToolStripExtender;
         private System.Windows.Forms.ToolStripMenuItem tsModeAdmin;

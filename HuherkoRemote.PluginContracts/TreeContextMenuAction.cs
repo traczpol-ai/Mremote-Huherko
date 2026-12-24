@@ -1,6 +1,6 @@
 using System.Drawing;
 
-namespace mRemoteNG.PluginContracts;
+namespace HuherkoRemote.PluginContracts;
 
 public sealed class TreeContextMenuAction
 {

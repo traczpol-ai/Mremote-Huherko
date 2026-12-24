@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.PluginContracts;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.PluginContracts;
 
-namespace mRemoteNG.Plugins;
+namespace HuherkoRemote.Plugins;
 
 internal static class PluginProtocolMapper
 {

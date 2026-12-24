@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Security;
-using mRemoteNG.Security;
-using mRemoteNG.Security.SymmetricEncryption;
+using HuherkoRemote.Security;
+using HuherkoRemote.Security.SymmetricEncryption;
 using NUnit.Framework;
 using NUnit.Framework.Constraints;
 
 
-namespace mRemoteNGTests.Security
+namespace HuherkoRemote.Tests.Security
 {
     public class LegacyRijndaelCryptographyProviderTests
     {

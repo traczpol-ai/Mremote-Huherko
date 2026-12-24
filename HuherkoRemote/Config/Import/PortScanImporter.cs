@@ -1,13 +1,13 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.Versioning;
-using mRemoteNG.Config.Serializers.MiscSerializers;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Container;
-using mRemoteNG.Tools;
+using HuherkoRemote.Config.Serializers.MiscSerializers;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Container;
+using HuherkoRemote.Tools;
 
 
-namespace mRemoteNG.Config.Import
+namespace HuherkoRemote.Config.Import
 {
     [SupportedOSPlatform("windows")]
     public class PortScanImporter(ProtocolType targetProtocolType) : IConnectionImporter<IEnumerable<ScanHost>>

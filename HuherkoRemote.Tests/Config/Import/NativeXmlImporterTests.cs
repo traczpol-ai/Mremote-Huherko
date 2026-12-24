@@ -4,21 +4,21 @@ using System.IO;
 using System.Linq;
 using System.Runtime.Versioning;
 using System.Security;
-using mRemoteNG.App;
-using mRemoteNG.Config.Import;
-using mRemoteNG.Container;
-using mRemoteNG.Messages;
-using mRemoteNG.Security;
-using mRemoteNG.Tools;
-using mRemoteNGTests.Properties;
-using mRemoteNGTests.TestHelpers;
+using HuherkoRemote.App;
+using HuherkoRemote.Config.Import;
+using HuherkoRemote.Container;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tools;
+using HuherkoRemote.Tests.Properties;
+using HuherkoRemote.Tests.TestHelpers;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Import;
+namespace HuherkoRemote.Tests.Config.Import;
 
 [SupportedOSPlatform("windows")]
 [NonParallelizable]
-public class MRemoteNGXmlImporterTests
+public class NativeXmlImporterTests
 {
     private const string CorrectPassword = "Password";
     private const string WrongPassword = "notThePassword";
@@ -52,9 +52,9 @@ public class MRemoteNGXmlImporterTests
     {
         using (FileTestHelpers.DisposableTempFile(out var file, ".xml"))
         {
-            File.WriteAllText(file, Resources.confCons_v2_6_passwordis_Password);
+            File.WriteAllText(file, Properties.Resources.confCons_v2_6_passwordis_Password);
 
-            new MRemoteNGXmlImporter(Answers(CorrectPassword)).Import(file, _destination);
+            new NativeXmlImporter(Answers(CorrectPassword)).Import(file, _destination);
 
             Assert.That(_prompts, Is.EqualTo(1));
             Assert.That(_destination.Children, Has.Count.EqualTo(2));
@@ -97,7 +97,7 @@ public class MRemoteNGXmlImporterTests
         string file = FileTestHelpers.NewTempFilePath(".xml");
         try
         {
-            new MRemoteNGXmlImporter().Import(file, _destination);
+            new NativeXmlImporter().Import(file, _destination);
 
             Assert.That(File.Exists(file), Is.False);
             AssertDestinationUnchanged();
@@ -114,7 +114,7 @@ public class MRemoteNGXmlImporterTests
     {
         using (FileTestHelpers.DisposableTempFile(out var file, ".xml"))
         {
-            new MRemoteNGXmlImporter().Import(file, _destination);
+            new NativeXmlImporter().Import(file, _destination);
 
             AssertDestinationUnchanged();
             Assert.That(NewMessages().Single().Text, Does.Contain("empty").And.Contain(file));
@@ -125,10 +125,10 @@ public class MRemoteNGXmlImporterTests
     {
         using (FileTestHelpers.DisposableTempFile(out var file, ".xml"))
         {
-            File.WriteAllText(file, Resources.confCons_v2_6_passwordis_Password);
+            File.WriteAllText(file, Properties.Resources.confCons_v2_6_passwordis_Password);
             byte[] before = File.ReadAllBytes(file);
 
-            new MRemoteNGXmlImporter(passwordPrompt).Import(file, _destination);
+            new NativeXmlImporter(passwordPrompt).Import(file, _destination);
 
             AssertDestinationUnchanged();
             Assert.That(File.ReadAllBytes(file), Is.EqualTo(before));

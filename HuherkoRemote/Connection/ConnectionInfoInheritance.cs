@@ -2,12 +2,12 @@
 using System.ComponentModel;
 using System.Linq;
 using System.Reflection;
-using mRemoteNG.Tools;
-using mRemoteNG.Tree.Root;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Tools;
+using HuherkoRemote.Tree.Root;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Connection
+namespace HuherkoRemote.Connection
 {
     [SupportedOSPlatform("windows")]
     public class ConnectionInfoInheritance

@@ -1,8 +1,8 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using mRemoteNG.Connection;
+using HuherkoRemote.Connection;
 
-namespace mRemoteNGTests.TestHelpers
+namespace HuherkoRemote.Tests.TestHelpers
 {
 	public class ConnectionInfoAllConnectionPropertiesEqualityComparer : IEqualityComparer<ConnectionInfo>
 	{

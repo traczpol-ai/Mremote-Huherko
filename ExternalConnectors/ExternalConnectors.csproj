@@ -23,7 +23,7 @@
     <PackageReference Include="VaultSharp" />
   </ItemGroup>
   <ItemGroup>
-    <InternalsVisibleTo Include="mRemoteNGTests" />
+    <InternalsVisibleTo Include="HuherkoRemote.Tests" />
   </ItemGroup>
   <ItemGroup>
     <Compile Update="AWS\AWSConnectionForm.cs" />

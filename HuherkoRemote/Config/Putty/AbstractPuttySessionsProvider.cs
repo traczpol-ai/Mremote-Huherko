@@ -1,14 +1,14 @@
 ﻿using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Linq;
-using mRemoteNG.Connection;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Tree.Root;
 using System.Net;
 using System.Runtime.Versioning;
 
 // ReSharper disable ArrangeAccessorOwnerBody
 
-namespace mRemoteNG.Config.Putty
+namespace HuherkoRemote.Config.Putty
 {
     [SupportedOSPlatform("windows")]
     public abstract class AbstractPuttySessionsProvider

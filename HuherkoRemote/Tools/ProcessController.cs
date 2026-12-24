@@ -2,12 +2,12 @@
 using System;
 using System.Diagnostics;
 using System.Text;
-using mRemoteNG.App;
-using mRemoteNG.Properties;
-using mRemoteNG.Tools.Cmdline;
+using HuherkoRemote.App;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Tools.Cmdline;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Tools
+namespace HuherkoRemote.Tools
 {
     [SupportedOSPlatform("windows")]
     public class ProcessController : IDisposable

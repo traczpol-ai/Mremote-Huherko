@@ -1,7 +1,7 @@
-﻿using mRemoteNG.Security.SymmetricEncryption;
+﻿using HuherkoRemote.Security.SymmetricEncryption;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Security.Factories
+namespace HuherkoRemote.Security.Factories
 {
     [SupportedOSPlatform("windows")]
     public class LegacyInsecureCryptoProviderFactory : ICryptoProviderFactory

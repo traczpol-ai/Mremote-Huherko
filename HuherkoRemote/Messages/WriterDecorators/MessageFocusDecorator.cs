@@ -2,13 +2,13 @@
 using System.Runtime.Versioning;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using mRemoteNG.Messages.MessageFilteringOptions;
-using mRemoteNG.Messages.MessageWriters;
-using mRemoteNG.UI.Forms;
-using mRemoteNG.UI.Window;
+using HuherkoRemote.Messages.MessageFilteringOptions;
+using HuherkoRemote.Messages.MessageWriters;
+using HuherkoRemote.UI.Forms;
+using HuherkoRemote.UI.Window;
 using WeifenLuo.WinFormsUI.Docking;
 
-namespace mRemoteNG.Messages.WriterDecorators
+namespace HuherkoRemote.Messages.WriterDecorators
 {
     [SupportedOSPlatform("windows")]
     public class MessageFocusDecorator(ErrorAndInfoWindow messageWindow, IMessageTypeFilteringOptions filter, IMessageWriter decoratedWriter) : IMessageWriter

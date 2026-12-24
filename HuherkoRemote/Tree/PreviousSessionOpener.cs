@@ -1,11 +1,11 @@
-﻿using mRemoteNG.Connection;
-using mRemoteNG.Container;
+﻿using HuherkoRemote.Connection;
+using HuherkoRemote.Container;
 using System;
 using System.Linq;
-using mRemoteNG.UI.Controls.ConnectionTree;
+using HuherkoRemote.UI.Controls.ConnectionTree;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Tree
+namespace HuherkoRemote.Tree
 {
     [SupportedOSPlatform("windows")]
     public class PreviousSessionOpener : IConnectionTreeDelegate

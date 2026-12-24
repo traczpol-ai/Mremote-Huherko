@@ -1,9 +1,9 @@
 ﻿using System.Collections.Generic;
-using mRemoteNG.Container;
-using mRemoteNG.UI.Window;
+using HuherkoRemote.Container;
+using HuherkoRemote.UI.Window;
 using WeifenLuo.WinFormsUI.Docking;
 
-namespace mRemoteNG.Connection
+namespace HuherkoRemote.Connection
 {
     public interface IConnectionInitiator
     {

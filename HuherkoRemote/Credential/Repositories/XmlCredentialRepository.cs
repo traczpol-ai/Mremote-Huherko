@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Security;
-using mRemoteNG.Config;
-using mRemoteNG.Tools.CustomCollections;
+using HuherkoRemote.Config;
+using HuherkoRemote.Tools.CustomCollections;
 
-namespace mRemoteNG.Credential.Repositories
+namespace HuherkoRemote.Credential.Repositories
 {
     public class XmlCredentialRepository : ICredentialRepository
     {

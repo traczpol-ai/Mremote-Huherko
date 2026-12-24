@@ -1,8 +1,8 @@
 using System;
-using mRemoteNG.Messages;
-using mRemoteNG.PluginContracts;
+using HuherkoRemote.Messages;
+using HuherkoRemote.PluginContracts;
 
-namespace mRemoteNG.Plugins;
+namespace HuherkoRemote.Plugins;
 
 internal sealed class PluginMessageWriter : IMessageWriter
 {

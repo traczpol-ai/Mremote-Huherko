@@ -2,17 +2,17 @@
 using System.Windows.Forms;
 using Microsoft.Web.WebView2.WinForms;
 using Microsoft.Web.WebView2.Core;
-using mRemoteNG.Tools;
-using mRemoteNG.App;
-using mRemoteNG.UI.Tabs;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Tools;
+using HuherkoRemote.App;
+using HuherkoRemote.UI.Tabs;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 using System.Windows.Forms.VisualStyles;
 using System.IO;
 using System.Threading.Tasks;
 
 
-namespace mRemoteNG.Connection.Protocol.Http
+namespace HuherkoRemote.Connection.Protocol.Http
 {
     [SupportedOSPlatform("windows")]
     public class HTTPBase : ProtocolBase
@@ -41,7 +41,7 @@ namespace mRemoteNG.Connection.Protocol.Http
                     // This prevents session sharing between multiple HTTP/HTTPS connections
                     _userDataFolder = Path.Combine(
                         Path.GetTempPath(),
-                        "mRemoteNG_WebView2",
+                        "HuherkoRemote_WebView2",
                         Guid.NewGuid().ToString()
                     );
                     
@@ -305,7 +305,7 @@ namespace mRemoteNG.Connection.Protocol.Http
                         if (!cleanupTask.Wait(TimeSpan.FromSeconds(2)))
                         {
                             // Initialization is taking too long, log and continue
-                            Runtime.MessageCollector.AddMessage(mRemoteNG.Messages.MessageClass.WarningMsg, 
+                            Runtime.MessageCollector.AddMessage(HuherkoRemote.Messages.MessageClass.WarningMsg, 
                                 "WebView2 initialization did not complete in time during cleanup");
                         }
                     });
@@ -340,7 +340,7 @@ namespace mRemoteNG.Connection.Protocol.Http
                         string fullUserDataPath = Path.GetFullPath(_userDataFolder);
                         
                         if (fullUserDataPath.StartsWith(Path.GetFullPath(tempPath), StringComparison.OrdinalIgnoreCase) &&
-                            fullUserDataPath.Contains("mRemoteNG_WebView2"))
+                            fullUserDataPath.Contains("HuherkoRemote_WebView2"))
                         {
                             Directory.Delete(_userDataFolder, true);
                         }

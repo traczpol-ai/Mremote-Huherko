@@ -1,12 +1,12 @@
 ﻿using System.Linq;
 using System.Runtime.Versioning;
-using mRemoteNG.Connection;
-using mRemoteNG.Security;
-using mRemoteNG.Security.SymmetricEncryption;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Security;
+using HuherkoRemote.Security.SymmetricEncryption;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
 
-namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Xml
+namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml
 {
     [SupportedOSPlatform("windows")]
     public class XmlConnectionSerializerFactory

@@ -1,9 +1,9 @@
 ﻿using System;
 using System.IO;
-using mRemoteNG.Config.DataProviders;
+using HuherkoRemote.Config.DataProviders;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.DataProviders;
+namespace HuherkoRemote.Tests.Config.DataProviders;
 
 [TestFixture]
 public class AtomicFileTests

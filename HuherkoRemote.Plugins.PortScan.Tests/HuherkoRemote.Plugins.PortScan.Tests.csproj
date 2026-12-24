@@ -20,7 +20,7 @@
     </PackageReference>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\mRemoteNG.PluginContracts\mRemoteNG.PluginContracts.csproj" />
-    <ProjectReference Include="..\mRemoteNG.Plugins.PortScan\mRemoteNG.Plugins.PortScan.csproj" />
+    <ProjectReference Include="..\HuherkoRemote.PluginContracts\HuherkoRemote.PluginContracts.csproj" />
+    <ProjectReference Include="..\HuherkoRemote.Plugins.PortScan\HuherkoRemote.Plugins.PortScan.csproj" />
   </ItemGroup>
 </Project>

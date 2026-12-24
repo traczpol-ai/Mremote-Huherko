@@ -1,4 +1,4 @@
-﻿namespace mRemoteNG.Config.DatabaseConnectors
+﻿namespace HuherkoRemote.Config.DatabaseConnectors
 {
     public enum ConnectionTestResult
     {

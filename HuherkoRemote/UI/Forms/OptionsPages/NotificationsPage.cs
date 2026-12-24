@@ -3,13 +3,13 @@ using System.Diagnostics;
 using System.IO;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
-using mRemoteNG.App;
-using mRemoteNG.Config.Settings.Registry;
-using mRemoteNG.Properties;
-using mRemoteNG.Resources.Language;
-using mRemoteNG.Tools;
+using HuherkoRemote.App;
+using HuherkoRemote.Config.Settings.Registry;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Resources.Language;
+using HuherkoRemote.Tools;
 
-namespace mRemoteNG.UI.Forms.OptionsPages
+namespace HuherkoRemote.UI.Forms.OptionsPages
 {
     [SupportedOSPlatform("windows")]
     public sealed partial class NotificationsPage

@@ -8,15 +8,15 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Configuration;
-using mRemoteNG.App;
-using mRemoteNG.Messages;
-using mRemoteNG.PluginContracts;
-using mRemoteNG.Plugins;
-using mRemoteNG.Properties;
+using HuherkoRemote.App;
+using HuherkoRemote.Messages;
+using HuherkoRemote.PluginContracts;
+using HuherkoRemote.Plugins;
+using HuherkoRemote.Properties;
 using NSubstitute;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Plugins;
+namespace HuherkoRemote.Tests.Plugins;
 
 [TestFixture]
 public class PluginServiceTests
@@ -108,7 +108,7 @@ public class PluginServiceTests
     [Test]
     public void PluginFolderPath_SettingRoundTripsThroughGeneratedSettings()
     {
-        const string pluginFolderPath = @"\\server\shared\mRemoteNG\Plugins";
+        const string pluginFolderPath = @"\\server\shared\HuherkoRemote\Plugins";
 
         Settings.Default.PluginFolderPath = pluginFolderPath;
 
@@ -119,7 +119,7 @@ public class PluginServiceTests
     public void GetPluginDirectory_ReturnsConfiguredFolderWhenSet()
     {
         PluginService service = new();
-        const string pluginFolderPath = @"\\server\shared\mRemoteNG\Plugins";
+        const string pluginFolderPath = @"\\server\shared\HuherkoRemote\Plugins";
         Settings.Default.PluginFolderPath = pluginFolderPath;
 
         string pluginDirectory = service.GetPluginDirectory();
@@ -178,7 +178,7 @@ public class PluginServiceTests
     {
         PluginService service = new();
         string bundledDirectory = service.GetDefaultPluginDirectory();
-        string ownDirectory = Directory.CreateTempSubdirectory("mRemoteNG-plugins-").FullName;
+        string ownDirectory = Directory.CreateTempSubdirectory("huherko-plugins-").FullName;
         string bundled = Path.Combine(bundledDirectory, "tests.Bundled.dll");
         string ownCopy = Path.Combine(ownDirectory, "Tests.bundled.dll");
         string own = Path.Combine(ownDirectory, "tests.Own.dll");

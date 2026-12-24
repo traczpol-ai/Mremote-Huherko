@@ -2,15 +2,15 @@
 using System.IO;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.TestHelpers
+namespace HuherkoRemote.Tests.TestHelpers
 {
     /// <summary>
     /// Optional log of the exceptions seen during a test run, used by repeated validation runs.
-    /// Nothing is written unless the environment variable MRNG_UI_DIAG_DIR names a directory.
+    /// Nothing is written unless the environment variable HUHERKO_UI_DIAG_DIR names a directory.
     /// </summary>
     internal static class UiTestDiagnostics
     {
-        public const string DirectoryVariable = "MRNG_UI_DIAG_DIR";
+        public const string DirectoryVariable = "HUHERKO_UI_DIAG_DIR";
 
         private static readonly object Sync = new();
 

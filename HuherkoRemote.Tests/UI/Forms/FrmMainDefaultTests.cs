@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Threading;
-using mRemoteNG.UI.Forms;
+using HuherkoRemote.UI.Forms;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.UI.Forms
+namespace HuherkoRemote.Tests.UI.Forms
 {
     [Apartment(ApartmentState.STA)]
     public class FrmMainDefaultTests

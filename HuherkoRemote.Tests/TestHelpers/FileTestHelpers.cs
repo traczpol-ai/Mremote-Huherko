@@ -1,7 +1,7 @@
 ﻿using System.IO;
-using mRemoteNG.Tools;
+using HuherkoRemote.Tools;
 
-namespace mRemoteNGTests.TestHelpers
+namespace HuherkoRemote.Tests.TestHelpers
 {
 	public class FileTestHelpers
     {
@@ -38,11 +38,11 @@ namespace mRemoteNGTests.TestHelpers
 
 		/// <summary>
 		/// Gets a testing directory that should be unique for a
-		/// particular mRemoteNG test.
+		/// particular Huherko Remote test.
 		/// </summary>
         public static string GetTestSpecificTempDirectory()
         {
-            return Path.Combine(Path.GetTempPath(), "mRemoteNGTests", Path.GetRandomFileName());
+            return Path.Combine(Path.GetTempPath(), "HuherkoRemote.Tests", Path.GetRandomFileName());
         }
 
 		public static DisposableAction DisposableTempFile(out string filePath, string extension = "")

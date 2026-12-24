@@ -1,13 +1,13 @@
 ﻿using AxMSTSCLib;
-using mRemoteNG.App;
-using mRemoteNG.Messages;
+using HuherkoRemote.App;
+using HuherkoRemote.Messages;
 using MSTSCLib;
 using System;
 using System.Windows.Forms;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Connection.Protocol.RDP
+namespace HuherkoRemote.Connection.Protocol.RDP
 {
     [SupportedOSPlatform("windows")]
     public class RdpProtocol7 : RdpProtocol

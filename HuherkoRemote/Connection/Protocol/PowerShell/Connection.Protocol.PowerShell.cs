@@ -3,11 +3,11 @@ using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Runtime.Versioning;
-using mRemoteNG.App;
-using mRemoteNG.Messages;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.App;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Resources.Language;
 
-namespace mRemoteNG.Connection.Protocol.PowerShell
+namespace HuherkoRemote.Connection.Protocol.PowerShell
 {
     [SupportedOSPlatform("windows")]
     public class ProtocolPowerShell(ConnectionInfo connectionInfo) : ConsoleProtocolBase
@@ -15,9 +15,9 @@ namespace mRemoteNG.Connection.Protocol.PowerShell
         #region Private Fields
 
         // The environment variables which hand the connection values to the PowerShell process.
-        internal const string HostnameVariable = "MREMOTENG_PS_HOSTNAME";
-        internal const string UsernameVariable = "MREMOTENG_PS_USERNAME";
-        internal const string PasswordVariable = "MREMOTENG_PS_PASSWORD";
+        internal const string HostnameVariable = "HUHERKO_PS_HOSTNAME";
+        internal const string UsernameVariable = "HUHERKO_PS_USERNAME";
+        internal const string PasswordVariable = "HUHERKO_PS_PASSWORD";
 
         private const string WindowsPowerShellFile = "powershell.exe";
 

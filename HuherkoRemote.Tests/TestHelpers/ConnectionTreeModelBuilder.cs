@@ -1,10 +1,10 @@
-﻿using mRemoteNG.Connection;
-using mRemoteNG.Container;
-using mRemoteNG.Security;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
+﻿using HuherkoRemote.Connection;
+using HuherkoRemote.Container;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
 
-namespace mRemoteNGTests.TestHelpers
+namespace HuherkoRemote.Tests.TestHelpers
 {
     public class ConnectionTreeModelBuilder
     {

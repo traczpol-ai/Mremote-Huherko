@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Diagnostics;
-using mRemoteNG.Connection.Protocol;
+using HuherkoRemote.Connection.Protocol;
 using System.IO;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Tools
+namespace HuherkoRemote.Tools
 {
     [SupportedOSPlatform("windows")]
     public class PuttyTypeDetector

@@ -1,10 +1,10 @@
 ﻿using System.Runtime.Versioning;
 using System.Windows.Forms;
-using mRemoteNG.UI.Forms;
-using mRemoteNG.UI.Window;
+using HuherkoRemote.UI.Forms;
+using HuherkoRemote.UI.Window;
 using WeifenLuo.WinFormsUI.Docking;
 
-namespace mRemoteNG.App
+namespace HuherkoRemote.App
 {
     public static class Screens
     {

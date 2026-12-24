@@ -2,10 +2,10 @@
 using System.Globalization;
 using System.Runtime.Versioning;
 using System.Xml.Linq;
-using mRemoteNG.Config.Serializers.ConnectionSerializers.Xml;
-using mRemoteNG.Security.SymmetricEncryption;
+using HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml;
+using HuherkoRemote.Security.SymmetricEncryption;
 
-namespace mRemoteNG.Security.Factories
+namespace HuherkoRemote.Security.Factories
 {
     [SupportedOSPlatform("windows")]
     public class CryptoProviderFactoryFromXml : ICryptoProviderFactory

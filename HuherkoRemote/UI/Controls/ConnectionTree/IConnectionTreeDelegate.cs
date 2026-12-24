@@ -1,4 +1,4 @@
-﻿namespace mRemoteNG.UI.Controls.ConnectionTree
+﻿namespace HuherkoRemote.UI.Controls.ConnectionTree
 {
     public interface IConnectionTreeDelegate
     {

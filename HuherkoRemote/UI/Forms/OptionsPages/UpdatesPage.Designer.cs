@@ -1,8 +1,8 @@
 ﻿
 using System.Windows.Forms;
-using mRemoteNG.UI.Controls;
+using HuherkoRemote.UI.Controls;
 
-namespace mRemoteNG.UI.Forms.OptionsPages
+namespace HuherkoRemote.UI.Forms.OptionsPages
 {
 
     public sealed partial class UpdatesPage : OptionsPage
@@ -31,28 +31,28 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         [System.Diagnostics.DebuggerStepThrough()]
         private void InitializeComponent()
         {
-            lblUpdatesExplanation = new MrngLabel();
+            lblUpdatesExplanation = new HuherkoLabel();
             pnlUpdateCheck = new System.Windows.Forms.Panel();
             cboUpdateCheckFrequency = new ComboBox();
-            btnUpdateCheckNow = new MrngButton();
-            chkCheckForUpdatesOnStartup = new MrngCheckBox();
-            lblReleaseChannelExplanation = new MrngTextBox();
+            btnUpdateCheckNow = new HuherkoButton();
+            chkCheckForUpdatesOnStartup = new HuherkoCheckBox();
+            lblReleaseChannelExplanation = new HuherkoTextBox();
             cboReleaseChannel = new ComboBox();
             pnlProxy = new System.Windows.Forms.Panel();
             tblProxyBasic = new System.Windows.Forms.TableLayoutPanel();
-            numProxyPort = new MrngNumericUpDown();
-            lblProxyAddress = new MrngLabel();
-            txtProxyAddress = new MrngTextBox();
-            lblProxyPort = new MrngLabel();
+            numProxyPort = new HuherkoNumericUpDown();
+            lblProxyAddress = new HuherkoLabel();
+            txtProxyAddress = new HuherkoTextBox();
+            lblProxyPort = new HuherkoLabel();
             tblProxyAuthentication = new System.Windows.Forms.TableLayoutPanel();
-            lblProxyPassword = new MrngLabel();
-            lblProxyUsername = new MrngLabel();
-            txtProxyUsername = new MrngTextBox();
-            txtProxyPassword = new MrngTextBox();
-            chkUseProxyForAutomaticUpdates = new MrngCheckBox();
-            chkUseProxyAuthentication = new MrngCheckBox();
-            btnTestProxy = new MrngButton();
-            groupBoxReleaseChannel = new MrngGroupBox();
+            lblProxyPassword = new HuherkoLabel();
+            lblProxyUsername = new HuherkoLabel();
+            txtProxyUsername = new HuherkoTextBox();
+            txtProxyPassword = new HuherkoTextBox();
+            chkUseProxyForAutomaticUpdates = new HuherkoCheckBox();
+            chkUseProxyAuthentication = new HuherkoCheckBox();
+            btnTestProxy = new HuherkoButton();
+            groupBoxReleaseChannel = new HuherkoGroupBox();
             pnlDefaultUpdate = new System.Windows.Forms.Panel();
             lblRegistrySettingsUsedInfo = new System.Windows.Forms.Label();
             pnlUpdateCheck.SuspendLayout();
@@ -99,7 +99,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // btnUpdateCheckNow
             // 
-            btnUpdateCheckNow._mice = MrngButton.MouseState.OUT;
+            btnUpdateCheckNow._mice = HuherkoButton.MouseState.OUT;
             btnUpdateCheckNow.Location = new System.Drawing.Point(5, 79);
             btnUpdateCheckNow.Name = "btnUpdateCheckNow";
             btnUpdateCheckNow.Size = new System.Drawing.Size(122, 25);
@@ -110,7 +110,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkCheckForUpdatesOnStartup
             // 
-            chkCheckForUpdatesOnStartup._mice = MrngCheckBox.MouseState.OUT;
+            chkCheckForUpdatesOnStartup._mice = HuherkoCheckBox.MouseState.OUT;
             chkCheckForUpdatesOnStartup.AutoSize = true;
             chkCheckForUpdatesOnStartup.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkCheckForUpdatesOnStartup.Location = new System.Drawing.Point(9, 21);
@@ -279,7 +279,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkUseProxyForAutomaticUpdates
             // 
-            chkUseProxyForAutomaticUpdates._mice = MrngCheckBox.MouseState.OUT;
+            chkUseProxyForAutomaticUpdates._mice = HuherkoCheckBox.MouseState.OUT;
             chkUseProxyForAutomaticUpdates.AutoSize = true;
             chkUseProxyForAutomaticUpdates.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkUseProxyForAutomaticUpdates.Location = new System.Drawing.Point(6, 5);
@@ -292,7 +292,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkUseProxyAuthentication
             // 
-            chkUseProxyAuthentication._mice = MrngCheckBox.MouseState.OUT;
+            chkUseProxyAuthentication._mice = HuherkoCheckBox.MouseState.OUT;
             chkUseProxyAuthentication.AutoSize = true;
             chkUseProxyAuthentication.Enabled = false;
             chkUseProxyAuthentication.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
@@ -306,7 +306,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // btnTestProxy
             // 
-            btnTestProxy._mice = MrngButton.MouseState.OUT;
+            btnTestProxy._mice = HuherkoButton.MouseState.OUT;
             btnTestProxy.Location = new System.Drawing.Point(6, 187);
             btnTestProxy.Name = "btnTestProxy";
             btnTestProxy.Size = new System.Drawing.Size(120, 25);
@@ -375,25 +375,25 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             ResumeLayout(false);
         }
 
-        internal Controls.MrngLabel lblUpdatesExplanation;
+        internal Controls.HuherkoLabel lblUpdatesExplanation;
         internal System.Windows.Forms.Panel pnlUpdateCheck;
-        internal MrngButton btnUpdateCheckNow;
-        internal MrngCheckBox chkCheckForUpdatesOnStartup;
+        internal HuherkoButton btnUpdateCheckNow;
+        internal HuherkoCheckBox chkCheckForUpdatesOnStartup;
         internal System.Windows.Forms.Panel pnlProxy;
-        internal Controls.MrngLabel lblProxyAddress;
-        internal Controls.MrngTextBox txtProxyAddress;
-        internal Controls.MrngLabel lblProxyPort;
-        internal Controls.MrngNumericUpDown numProxyPort;
-        internal MrngCheckBox chkUseProxyForAutomaticUpdates;
-        internal MrngCheckBox chkUseProxyAuthentication;
-        internal Controls.MrngLabel lblProxyUsername;
-        internal Controls.MrngTextBox txtProxyUsername;
-        internal Controls.MrngLabel lblProxyPassword;
-        internal Controls.MrngTextBox txtProxyPassword;
-        internal MrngButton btnTestProxy;
+        internal Controls.HuherkoLabel lblProxyAddress;
+        internal Controls.HuherkoTextBox txtProxyAddress;
+        internal Controls.HuherkoLabel lblProxyPort;
+        internal Controls.HuherkoNumericUpDown numProxyPort;
+        internal HuherkoCheckBox chkUseProxyForAutomaticUpdates;
+        internal HuherkoCheckBox chkUseProxyAuthentication;
+        internal Controls.HuherkoLabel lblProxyUsername;
+        internal Controls.HuherkoTextBox txtProxyUsername;
+        internal Controls.HuherkoLabel lblProxyPassword;
+        internal Controls.HuherkoTextBox txtProxyPassword;
+        internal HuherkoButton btnTestProxy;
         private ComboBox cboReleaseChannel;
-        private Controls.MrngTextBox lblReleaseChannelExplanation;
-        private MrngGroupBox groupBoxReleaseChannel;
+        private Controls.HuherkoTextBox lblReleaseChannelExplanation;
+        private HuherkoGroupBox groupBoxReleaseChannel;
         private System.Windows.Forms.TableLayoutPanel tblProxyBasic;
         private System.Windows.Forms.TableLayoutPanel tblProxyAuthentication;
         private System.Windows.Forms.Panel pnlDefaultUpdate;

@@ -1,8 +1,8 @@
 ﻿
 
-using mRemoteNG.UI.Controls;
+using HuherkoRemote.UI.Controls;
 
-namespace mRemoteNG.UI.Window
+namespace HuherkoRemote.UI.Window
 {
     public partial class UpdateWindow
     {
@@ -10,17 +10,17 @@ namespace mRemoteNG.UI.Window
 
         private void InitializeComponent()
         {
-            btnCheckForUpdate = new MrngButton();
-            lblChangeLogLabel = new MrngLabel();
-            txtChangeLog = new MrngTextBox();
-            lblStatus = new MrngLabel();
-            lblLatestVersionLabel = new MrngLabel();
-            lblInstalledVersionLabel = new MrngLabel();
-            lblLatestVersion = new MrngLabel();
-            lblInstalledVersion = new MrngLabel();
+            btnCheckForUpdate = new HuherkoButton();
+            lblChangeLogLabel = new HuherkoLabel();
+            txtChangeLog = new HuherkoTextBox();
+            lblStatus = new HuherkoLabel();
+            lblLatestVersionLabel = new HuherkoLabel();
+            lblInstalledVersionLabel = new HuherkoLabel();
+            lblLatestVersion = new HuherkoLabel();
+            lblInstalledVersion = new HuherkoLabel();
             tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
-            btnDownload = new MrngButton();
-            prgbDownload = new MrngProgressBar();
+            btnDownload = new HuherkoButton();
+            prgbDownload = new HuherkoProgressBar();
             pbUpdateImage = new System.Windows.Forms.PictureBox();
             tableLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pbUpdateImage).BeginInit();
@@ -28,7 +28,7 @@ namespace mRemoteNG.UI.Window
             // 
             // btnCheckForUpdate
             // 
-            btnCheckForUpdate._mice = MrngButton.MouseState.OUT;
+            btnCheckForUpdate._mice = HuherkoButton.MouseState.OUT;
             btnCheckForUpdate.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             btnCheckForUpdate.Location = new System.Drawing.Point(3, 94);
             btnCheckForUpdate.Name = "btnCheckForUpdate";
@@ -155,7 +155,7 @@ namespace mRemoteNG.UI.Window
             // 
             // btnDownload
             // 
-            btnDownload._mice = MrngButton.MouseState.OUT;
+            btnDownload._mice = HuherkoButton.MouseState.OUT;
             tableLayoutPanel1.SetColumnSpan(btnDownload, 2);
             btnDownload.Dock = System.Windows.Forms.DockStyle.Fill;
             btnDownload.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -208,16 +208,16 @@ namespace mRemoteNG.UI.Window
         #endregion
 
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
-        internal MrngButton btnDownload;
-        internal Controls.MrngProgressBar prgbDownload;
+        internal HuherkoButton btnDownload;
+        internal Controls.HuherkoProgressBar prgbDownload;
         internal System.Windows.Forms.PictureBox pbUpdateImage;
-        internal Controls.MrngLabel lblStatus;
-        internal Controls.MrngTextBox txtChangeLog;
-        internal Controls.MrngLabel lblChangeLogLabel;
-        internal Controls.MrngLabel lblLatestVersionLabel;
-        internal Controls.MrngLabel lblInstalledVersionLabel;
-        internal Controls.MrngLabel lblLatestVersion;
-        internal Controls.MrngLabel lblInstalledVersion;
-        internal MrngButton btnCheckForUpdate;
+        internal Controls.HuherkoLabel lblStatus;
+        internal Controls.HuherkoTextBox txtChangeLog;
+        internal Controls.HuherkoLabel lblChangeLogLabel;
+        internal Controls.HuherkoLabel lblLatestVersionLabel;
+        internal Controls.HuherkoLabel lblInstalledVersionLabel;
+        internal Controls.HuherkoLabel lblLatestVersion;
+        internal Controls.HuherkoLabel lblInstalledVersion;
+        internal HuherkoButton btnCheckForUpdate;
     }
 }

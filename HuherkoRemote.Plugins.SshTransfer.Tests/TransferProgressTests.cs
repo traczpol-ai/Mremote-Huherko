@@ -1,6 +1,6 @@
 ﻿using NUnit.Framework;
 
-namespace mRemoteNG.Plugins.SshTransfer.Tests;
+namespace HuherkoRemote.Plugins.SshTransfer.Tests;
 
 [TestFixture]
 public class TransferProgressTests

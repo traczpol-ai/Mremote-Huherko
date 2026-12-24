@@ -1,7 +1,7 @@
 ﻿using System.Runtime.Versioning;
-using mRemoteNG.App.Info;
+using HuherkoRemote.App.Info;
 
-namespace mRemoteNG.UI.Forms
+namespace HuherkoRemote.UI.Forms
 {
     [SupportedOSPlatform("windows")]
     /// <summary>

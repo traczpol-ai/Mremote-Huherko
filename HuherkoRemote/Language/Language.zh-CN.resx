@@ -545,11 +545,11 @@
   <data name="FilterApplication" xml:space="preserve">
     <value>应用程序(*.exe)</value>
   </data>
-  <data name="FiltermRemoteCSV" xml:space="preserve">
-    <value>mRemote CSV(*.csv)</value>
+  <data name="FilterConnectionsCsv" xml:space="preserve">
+    <value>Huherko Remote CSV(*.csv)</value>
   </data>
-  <data name="FiltermRemoteXML" xml:space="preserve">
-    <value>mRemote XML(*.xml)</value>
+  <data name="FilterConnectionsXml" xml:space="preserve">
+    <value>Huherko Remote XML(*.xml)</value>
   </data>
   <data name="FilterPuttyConnectionManager" xml:space="preserve">
     <value>PuTTY 连接管理器文件</value>
@@ -857,11 +857,11 @@
   <data name="MoveUp" xml:space="preserve">
     <value>上移</value>
   </data>
-  <data name="MremoteNgCsv" xml:space="preserve">
-    <value>mRemoteNG CSV</value>
+  <data name="NativeCsv" xml:space="preserve">
+    <value>Huherko Remote CSV</value>
   </data>
-  <data name="MremoteNgXml" xml:space="preserve">
-    <value>mRemoteNG XML</value>
+  <data name="NativeXml" xml:space="preserve">
+    <value>Huherko Remote XML</value>
   </data>
   <data name="MyCurrentWindowsCreds" xml:space="preserve">
     <value>当前凭据(Windows登录信息)</value>
@@ -1958,13 +1958,13 @@ Huherko Remote 将退出并安装更新。</value>
   <data name="ExceptionMessage" xml:space="preserve">
     <value>异常消息:</value>
   </data>
-  <data name="mRemoteNGUnhandledException" xml:space="preserve">
+  <data name="ApplicationUnhandledException" xml:space="preserve">
     <value>Huherko Remote 未处理的异常</value>
   </data>
   <data name="UnhandledExceptionOccured" xml:space="preserve">
     <value>出现未处理的异常情况。</value>
   </data>
-  <data name="ExceptionForcesmRemoteNGToClose" xml:space="preserve">
+  <data name="ExceptionForcesApplicationToClose" xml:space="preserve">
     <value>此异常将强制 Huherko Remote 关闭</value>
   </data>
   <data name="CopyHostname" xml:space="preserve">

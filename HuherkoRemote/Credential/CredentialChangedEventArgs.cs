@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace mRemoteNG.Credential
+namespace HuherkoRemote.Credential
 {
     public class CredentialChangedEventArgs : EventArgs
     {

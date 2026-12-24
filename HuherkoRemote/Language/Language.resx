@@ -629,11 +629,11 @@ See the Microsoft Support article at http://support.microsoft.com/kb/811833 for 
   <data name="FilterApplication" xml:space="preserve">
     <value>Application Files (*.exe)</value>
   </data>
-  <data name="FiltermRemoteCSV" xml:space="preserve">
-    <value>mRemote CSV Files (*.csv)</value>
+  <data name="FilterConnectionsCsv" xml:space="preserve">
+    <value>Huherko Remote CSV Files (*.csv)</value>
   </data>
-  <data name="FiltermRemoteXML" xml:space="preserve">
-    <value>mRemote XML Files (*.xml)</value>
+  <data name="FilterConnectionsXml" xml:space="preserve">
+    <value>Huherko Remote XML Files (*.xml)</value>
   </data>
   <data name="FilterPuttyConnectionManager" xml:space="preserve">
     <value>PuTTY Connection Manager files</value>
@@ -994,11 +994,11 @@ Connections saved in the profile are kept. You can turn the prompt back on in Op
   <data name="MoveUp" xml:space="preserve">
     <value>Move up</value>
   </data>
-  <data name="MremoteNgCsv" xml:space="preserve">
-    <value>mRemoteNG CSV</value>
+  <data name="NativeCsv" xml:space="preserve">
+    <value>Huherko Remote CSV</value>
   </data>
-  <data name="MremoteNgXml" xml:space="preserve">
-    <value>mRemoteNG XML</value>
+  <data name="NativeXml" xml:space="preserve">
+    <value>Huherko Remote XML</value>
   </data>
   <data name="MyCurrentWindowsCreds" xml:space="preserve">
     <value>My current credentials (Windows logon information)</value>
@@ -2339,13 +2339,13 @@ Your settings and connections were not changed.</value>
   <data name="ExceptionMessage" xml:space="preserve">
     <value>Exception Message</value>
   </data>
-  <data name="mRemoteNGUnhandledException" xml:space="preserve">
+  <data name="ApplicationUnhandledException" xml:space="preserve">
     <value>Huherko Remote Unhandled Exception</value>
   </data>
   <data name="UnhandledExceptionOccured" xml:space="preserve">
     <value>An unhandled exception has occurred</value>
   </data>
-  <data name="ExceptionForcesmRemoteNGToClose" xml:space="preserve">
+  <data name="ExceptionForcesApplicationToClose" xml:space="preserve">
     <value>This exception will force Huherko Remote to close</value>
   </data>
   <data name="CopyHostname" xml:space="preserve">
@@ -2614,7 +2614,7 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
   <data name="ShowForUser" xml:space="preserve">
     <value>Show for user</value>
   </data>
-  <data name="FiltermRemoteRemoteDesktopManagerCSV" xml:space="preserve">
+  <data name="FilterRemoteDesktopManagerCsv" xml:space="preserve">
     <value>Remote Desktop Manager Files (*.csv)</value>
   </data>
   <data name="FileMenu" xml:space="preserve">

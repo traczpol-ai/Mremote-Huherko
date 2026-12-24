@@ -2,19 +2,19 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security;
-using mRemoteNG.App;
-using mRemoteNG.Config.Serializers;
-using mRemoteNG.Config.Serializers.ConnectionSerializers.Xml;
-using mRemoteNG.Connection;
-using mRemoteNG.Security;
-using mRemoteNG.Security.SymmetricEncryption;
-using mRemoteNG.Tools;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
-using mRemoteNGTests.Properties;
+using HuherkoRemote.App;
+using HuherkoRemote.Config.Serializers;
+using HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Security;
+using HuherkoRemote.Security.SymmetricEncryption;
+using HuherkoRemote.Tools;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
+using HuherkoRemote.Tests.Properties;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Serializers.ConnectionSerializers.Xml;
+namespace HuherkoRemote.Tests.Config.Serializers.ConnectionSerializers.Xml;
 
 // The cipher of the formats up to 2.5 (AES-CBC) has no authentication: about 1 in 256 wrong passwords
 // leaves a valid padding and decrypts to nonsense without an error. The values below were searched for,
@@ -76,7 +76,7 @@ public class LegacyPasswordFalseAcceptTests
 
         Assert.Multiple(() =>
         {
-            AssertDecryptsToSomethingElse(Resources.confCons_v2_5_passwordis_Password_fullencryption, PasswordPassingTheFixture);
+            AssertDecryptsToSomethingElse(Properties.Resources.confCons_v2_5_passwordis_Password_fullencryption, PasswordPassingTheFixture);
             AssertDecryptsToSomethingElse(FilePassingTheDefaultPassword, DefaultPassword);
             AssertDecryptsToSomethingElse(MarkerPassingTheDefaultPassword, DefaultPassword);
             AssertDecryptsToSomethingElse(MarkerPassingTheDefaultPassword, PasswordPassingTheMarker);
@@ -93,7 +93,7 @@ public class LegacyPasswordFalseAcceptTests
     public void AFullyEncryptedFileIsNotOpenedWithAWrongPasswordThatDecrypts()
     {
         ConnectionTreeModel loaded = Deserializer(PasswordPassingTheFixture)
-            .Deserialize(Resources.confCons_v2_5_passwordis_Password_fullencryption);
+            .Deserialize(Properties.Resources.confCons_v2_5_passwordis_Password_fullencryption);
 
         Assert.That(loaded, Is.Null);
         Assert.That(_prompts, Is.EqualTo(2));
@@ -104,7 +104,7 @@ public class LegacyPasswordFalseAcceptTests
     public void TheCorrectPasswordAfterAWrongOneThatDecryptsOpensTheFullyEncryptedFile()
     {
         ConnectionTreeModel loaded = Deserializer(PasswordPassingTheFixture, CorrectPassword)
-            .Deserialize(Resources.confCons_v2_5_passwordis_Password_fullencryption);
+            .Deserialize(Properties.Resources.confCons_v2_5_passwordis_Password_fullencryption);
 
         Assert.That(loaded.RootNodes.Single().Children, Has.Count.EqualTo(3));
         Assert.That(_prompts, Is.EqualTo(2));

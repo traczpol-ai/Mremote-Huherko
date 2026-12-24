@@ -2,7 +2,7 @@
 using System.Globalization;
 using System.Text;
 
-namespace mRemoteNG.Plugins.SshTransfer.HostKeys;
+namespace HuherkoRemote.Plugins.SshTransfer.HostKeys;
 
 internal enum HostKeyFailure
 {

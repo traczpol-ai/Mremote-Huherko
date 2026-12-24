@@ -1,6 +1,6 @@
-﻿namespace mRemoteNG.UI.Controls
+﻿namespace HuherkoRemote.UI.Controls
 {
-    partial class MrngPictureBox
+    partial class HuherkoPictureBox
     {
         /// <summary>
         /// Required designer variable.

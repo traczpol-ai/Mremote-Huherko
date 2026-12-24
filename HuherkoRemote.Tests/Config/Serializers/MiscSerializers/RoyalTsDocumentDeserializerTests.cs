@@ -1,13 +1,13 @@
 ﻿using System;
 using System.Linq;
-using mRemoteNG.Config.Serializers.MiscSerializers;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Container;
-using mRemoteNG.Tree;
+using HuherkoRemote.Config.Serializers.MiscSerializers;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Container;
+using HuherkoRemote.Tree;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Serializers.MiscSerializers;
+namespace HuherkoRemote.Tests.Config.Serializers.MiscSerializers;
 
 public class RoyalTsDocumentDeserializerTests
 {

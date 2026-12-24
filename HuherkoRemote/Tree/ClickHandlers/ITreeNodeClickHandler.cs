@@ -1,4 +1,4 @@
-﻿namespace mRemoteNG.Tree.ClickHandlers
+﻿namespace HuherkoRemote.Tree.ClickHandlers
 {
     public interface ITreeNodeClickHandler<in T>
     {

@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace mRemoteNG.Tools
+namespace HuherkoRemote.Tools
 {
     /// <summary>
     /// Represents a type that may or may not have been assigned a value.

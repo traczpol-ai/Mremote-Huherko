@@ -6,13 +6,13 @@ using System.Reflection;
 using System.Runtime.Versioning;
 using System.Threading;
 using System.Windows.Forms;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol.VNC;
-using mRemoteNG.UI.Forms;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol.VNC;
+using HuherkoRemote.UI.Forms;
 using NUnit.Framework;
-using ProtocolType = mRemoteNG.Connection.Protocol.ProtocolType;
+using ProtocolType = HuherkoRemote.Connection.Protocol.ProtocolType;
 
-namespace mRemoteNGTests.Connection.Protocol;
+namespace HuherkoRemote.Tests.Connection.Protocol;
 
 // A handler left behind by a connection that is not there throws at every clipboard change, and the
 // handlers added after it are not called.

@@ -1,6 +1,6 @@
 ﻿using System.Runtime.Versioning;
 
-namespace mRemoteNG.Connection.Protocol.Telnet
+namespace HuherkoRemote.Connection.Protocol.Telnet
 {
     [SupportedOSPlatform("windows")]
     public class ProtocolTelnet : PuttyBase

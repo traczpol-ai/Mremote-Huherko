@@ -3,9 +3,9 @@ using System.IO;
 using System.Reflection;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
-using mRemoteNG.Connection;
+using HuherkoRemote.Connection;
 
-namespace mRemoteNG.App.Info
+namespace HuherkoRemote.App.Info
 {
     [SupportedOSPlatform("windows")]
     public static class SettingsFileInfo

@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Collections;
-using mRemoteNG.Connection;
-using mRemoteNG.Security;
-using mRemoteNG.Tools;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tools;
 using NUnit.Framework;
 
 
-namespace mRemoteNGTests.Tools
+namespace HuherkoRemote.Tests.Tools
 {
     public class ExternalToolsArgumentParserTests
     {

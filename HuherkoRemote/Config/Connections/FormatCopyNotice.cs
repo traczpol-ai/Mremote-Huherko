@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Linq;
 using System.Runtime.Versioning;
-using mRemoteNG.Properties;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Resources.Language;
 
-namespace mRemoteNG.Config.Connections
+namespace HuherkoRemote.Config.Connections
 {
     /// <summary>
     /// The copies made by <see cref="ConnectionsFileFormatCopy"/> that the user has not been told about

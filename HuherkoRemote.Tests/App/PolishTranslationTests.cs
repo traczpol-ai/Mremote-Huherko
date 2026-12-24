@@ -4,10 +4,10 @@ using System.Globalization;
 using System.Linq;
 using System.Resources;
 using System.Text.RegularExpressions;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Resources.Language;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.App;
+namespace HuherkoRemote.Tests.App;
 
 public class PolishTranslationTests
 {

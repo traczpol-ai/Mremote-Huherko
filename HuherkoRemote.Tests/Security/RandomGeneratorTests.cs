@@ -1,7 +1,7 @@
-﻿using mRemoteNG.Security;
+﻿using HuherkoRemote.Security;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Security
+namespace HuherkoRemote.Tests.Security
 {
     public class RandomGeneratorTests
     {

@@ -1,6 +1,6 @@
 ﻿using System.Security;
 
-namespace mRemoteNG.Config.Serializers
+namespace HuherkoRemote.Config.Serializers
 {
     public interface ISecureSerializer<in TIn, out TOut>
     {

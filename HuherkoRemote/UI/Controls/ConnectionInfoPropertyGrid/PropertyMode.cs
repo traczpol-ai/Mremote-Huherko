@@ -1,4 +1,4 @@
-﻿namespace mRemoteNG.UI.Controls.ConnectionInfoPropertyGrid
+﻿namespace HuherkoRemote.UI.Controls.ConnectionInfoPropertyGrid
 {
     public enum PropertyMode
     {

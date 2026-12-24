@@ -4,12 +4,12 @@ using System.Linq;
 using System.Reflection;
 using System.Threading;
 using System.Windows.Forms;
-using mRemoteNG.Themes;
-using mRemoteNG.UI.Controls;
-using mRemoteNG.UI.Controls.PageSequence;
+using HuherkoRemote.Themes;
+using HuherkoRemote.UI.Controls;
+using HuherkoRemote.UI.Controls.PageSequence;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Themes;
+namespace HuherkoRemote.Tests.Themes;
 
 // The theme manager lives as long as the program: a control that stays subscribed is never freed.
 [Apartment(ApartmentState.STA)]
@@ -28,9 +28,9 @@ public class ThemeSubscriptionTests
 
     private static IEnumerable<Type> ThemedControls() =>
     [
-        typeof(MrngButton), typeof(MrngCheckBox), typeof(MrngComboBox), typeof(MrngGroupBox),
-        typeof(MrngLabel), typeof(MrngListView), typeof(MrngNumericUpDown), typeof(MrngPictureBox),
-        typeof(MrngProgressBar), typeof(MrngRadioButton), typeof(MrngTextBox), typeof(SequencedControl)
+        typeof(HuherkoButton), typeof(HuherkoCheckBox), typeof(HuherkoComboBox), typeof(HuherkoGroupBox),
+        typeof(HuherkoLabel), typeof(HuherkoListView), typeof(HuherkoNumericUpDown), typeof(HuherkoPictureBox),
+        typeof(HuherkoProgressBar), typeof(HuherkoRadioButton), typeof(HuherkoTextBox), typeof(SequencedControl)
     ];
 
     private static List<object> Subscribers()

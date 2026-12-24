@@ -1,6 +1,6 @@
 using System.Threading.Tasks;
 
-namespace mRemoteNG.Connection.Protocol
+namespace HuherkoRemote.Connection.Protocol
 {
     /// <summary>
     /// Signifies that a protocol can log the user off the remote computer: it ends the user's

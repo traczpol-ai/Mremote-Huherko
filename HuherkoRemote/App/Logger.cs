@@ -9,9 +9,9 @@ using log4net.Config;
 using log4net.Layout;
 using log4net.Repository;
 using log4net.Repository.Hierarchy;
-using mRemoteNG.App.Info;
+using HuherkoRemote.App.Info;
 
-namespace mRemoteNG.App
+namespace HuherkoRemote.App
 {
     [SupportedOSPlatform("windows")]
     public class Logger
@@ -33,7 +33,7 @@ namespace mRemoteNG.App
 
         private void Initialize()
         {
-            XmlConfigurator.Configure(LogManager.CreateRepository("mRemoteNG"));
+            XmlConfigurator.Configure(LogManager.CreateRepository("HuherkoRemote"));
 
             if (string.IsNullOrEmpty(Properties.OptionsNotificationsPage.Default.LogFilePath))
             {
@@ -45,7 +45,7 @@ namespace mRemoteNG.App
 
         public void SetLogPath(string path)
         {
-            ILoggerRepository repository = LogManager.GetRepository("mRemoteNG");
+            ILoggerRepository repository = LogManager.GetRepository("HuherkoRemote");
 
             // Not the current directory, which is another one when the application is started by, for example,
             // the installer or a script. Without the configuration nothing is logged.
@@ -68,17 +68,17 @@ namespace mRemoteNG.App
 
             ConfigureSyslog();
 
-            Log = LogManager.GetLogger("mRemoteNG", "Logger");
+            Log = LogManager.GetLogger("HuherkoRemote", "Logger");
         }
 
         /// <summary>
-        /// Adds or removes the syslog appender on the "mRemoteNG" repository based on the
+        /// Adds or removes the syslog appender on the "HuherkoRemote" repository based on the
         /// current notification options. When enabled, log messages are forwarded to the
         /// configured remote syslog server via UDP (RFC 3164).
         /// </summary>
         public void ConfigureSyslog()
         {
-            if (LogManager.GetRepository("mRemoteNG") is not Hierarchy hierarchy)
+            if (LogManager.GetRepository("HuherkoRemote") is not Hierarchy hierarchy)
                 return;
 
             log4net.Repository.Hierarchy.Logger root = hierarchy.Root;
@@ -112,7 +112,7 @@ namespace mRemoteNG.App
             {
                 Properties.OptionsNotificationsPage.Default.LogToSyslog = false;
                 RestoreFileAppender(root);
-                LogManager.GetLogger("mRemoteNG", "Logger").Warn("Syslog has been disabled because its server endpoint is invalid.", ex);
+                LogManager.GetLogger("HuherkoRemote", "Logger").Warn("Syslog has been disabled because its server endpoint is invalid.", ex);
             }
 
             hierarchy.Configured = true;

@@ -1,4 +1,4 @@
-﻿namespace mRemoteNGTests.UI.Controls
+﻿namespace HuherkoRemote.Tests.UI.Controls
 {
     partial class TestForm
     {

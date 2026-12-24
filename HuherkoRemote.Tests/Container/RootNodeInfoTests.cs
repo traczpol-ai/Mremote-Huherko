@@ -1,8 +1,8 @@
-﻿using mRemoteNG.Connection;
-using mRemoteNG.Tree.Root;
+﻿using HuherkoRemote.Connection;
+using HuherkoRemote.Tree.Root;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Container
+namespace HuherkoRemote.Tests.Container
 {
 	public class RootNodeInfoTests
     {

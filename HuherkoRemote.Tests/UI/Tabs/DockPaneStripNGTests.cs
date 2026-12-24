@@ -5,15 +5,15 @@ using System.Runtime.ExceptionServices;
 using System.Threading;
 using System.Windows.Forms;
 using System.Linq;
-using mRemoteNG.Connection;
-using mRemoteNG.Themes;
-using mRemoteNG.UI.Tabs;
-using mRemoteNG.UI.Window;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Themes;
+using HuherkoRemote.UI.Tabs;
+using HuherkoRemote.UI.Window;
 using NUnit.Framework;
 using WeifenLuo.WinFormsUI.Docking;
 using WeifenLuo.WinFormsUI.ThemeVS2015;
 
-namespace mRemoteNGTests.UI.Tabs
+namespace HuherkoRemote.Tests.UI.Tabs
 {
     [TestFixture]
     public class DockPaneStripNGTests
@@ -138,7 +138,7 @@ namespace mRemoteNGTests.UI.Tabs
                 Theme = new VS2015LightTheme()
             };
 
-            dockPanel.Theme.Extender.DockPaneStripFactory = new MremoteDockPaneStripFactory();
+            dockPanel.Theme.Extender.DockPaneStripFactory = new HuherkoDockPaneStripFactory();
 
             hostForm.Controls.Add(dockPanel);
             hostForm.Show();
@@ -195,7 +195,7 @@ namespace mRemoteNGTests.UI.Tabs
                 Theme = new VS2015LightTheme()
             };
 
-            dockPanel.Theme.Extender.DockPaneStripFactory = new MremoteDockPaneStripFactory();
+            dockPanel.Theme.Extender.DockPaneStripFactory = new HuherkoDockPaneStripFactory();
 
             hostForm.Controls.Add(dockPanel);
             hostForm.Show();
@@ -239,7 +239,7 @@ namespace mRemoteNGTests.UI.Tabs
                 Theme = new VS2015LightTheme()
             };
 
-            dockPanel.Theme.Extender.DockPaneStripFactory = new MremoteDockPaneStripFactory();
+            dockPanel.Theme.Extender.DockPaneStripFactory = new HuherkoDockPaneStripFactory();
 
             hostForm.Controls.Add(dockPanel);
             hostForm.Show();
@@ -287,7 +287,7 @@ namespace mRemoteNGTests.UI.Tabs
                 Theme = new VS2015LightTheme()
             };
 
-            dockPanel.Theme.Extender.DockPaneStripFactory = new MremoteDockPaneStripFactory();
+            dockPanel.Theme.Extender.DockPaneStripFactory = new HuherkoDockPaneStripFactory();
 
             hostForm.Controls.Add(dockPanel);
             hostForm.Show();
@@ -333,7 +333,7 @@ namespace mRemoteNGTests.UI.Tabs
                 Theme = new VS2015LightTheme()
             };
 
-            dockPanel.Theme.Extender.DockPaneStripFactory = new MremoteDockPaneStripFactory();
+            dockPanel.Theme.Extender.DockPaneStripFactory = new HuherkoDockPaneStripFactory();
 
             hostForm.Controls.Add(dockPanel);
             hostForm.Show();
@@ -381,7 +381,7 @@ namespace mRemoteNGTests.UI.Tabs
                 Theme = new VS2015LightTheme()
             };
 
-            dockPanel.Theme.Extender.DockPaneStripFactory = new MremoteDockPaneStripFactory();
+            dockPanel.Theme.Extender.DockPaneStripFactory = new HuherkoDockPaneStripFactory();
 
             hostForm.Controls.Add(dockPanel);
             hostForm.Show();
@@ -423,7 +423,7 @@ namespace mRemoteNGTests.UI.Tabs
                 Theme = new VS2015LightTheme()
             };
 
-            dockPanel.Theme.Extender.DockPaneStripFactory = new MremoteDockPaneStripFactory();
+            dockPanel.Theme.Extender.DockPaneStripFactory = new HuherkoDockPaneStripFactory();
 
             hostForm.Controls.Add(dockPanel);
             hostForm.Show();
@@ -482,7 +482,7 @@ namespace mRemoteNGTests.UI.Tabs
                 Theme = new VS2015LightTheme()
             };
 
-            dockPanel.Theme.Extender.DockPaneStripFactory = new MremoteDockPaneStripFactory();
+            dockPanel.Theme.Extender.DockPaneStripFactory = new HuherkoDockPaneStripFactory();
 
             hostForm.Controls.Add(dockPanel);
             hostForm.Show();
@@ -536,7 +536,7 @@ namespace mRemoteNGTests.UI.Tabs
                 Theme = new VS2015LightTheme()
             };
 
-            dockPanel.Theme.Extender.DockPaneStripFactory = new MremoteDockPaneStripFactory();
+            dockPanel.Theme.Extender.DockPaneStripFactory = new HuherkoDockPaneStripFactory();
 
             hostForm.Controls.Add(dockPanel);
             hostForm.Show();
@@ -599,7 +599,7 @@ namespace mRemoteNGTests.UI.Tabs
                 Theme = new VS2015LightTheme()
             };
 
-            dockPanel.Theme.Extender.DockPaneStripFactory = new MremoteDockPaneStripFactory();
+            dockPanel.Theme.Extender.DockPaneStripFactory = new HuherkoDockPaneStripFactory();
 
             hostForm.Controls.Add(dockPanel);
             hostForm.Show();
@@ -735,7 +735,7 @@ namespace mRemoteNGTests.UI.Tabs
                 Theme = new VS2015LightTheme()
             };
 
-            dockPanel.Theme.Extender.DockPaneStripFactory = new MremoteDockPaneStripFactory();
+            dockPanel.Theme.Extender.DockPaneStripFactory = new HuherkoDockPaneStripFactory();
 
             hostForm.Controls.Add(dockPanel);
             hostForm.Show();

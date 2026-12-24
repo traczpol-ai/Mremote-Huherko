@@ -1,10 +1,10 @@
 ﻿using System;
-using mRemoteNG.Security.SymmetricEncryption;
+using HuherkoRemote.Security.SymmetricEncryption;
 using Org.BouncyCastle.Crypto;
 using Org.BouncyCastle.Crypto.Engines;
 using Org.BouncyCastle.Crypto.Modes;
 
-namespace mRemoteNG.Security.Factories
+namespace HuherkoRemote.Security.Factories
 {
     public class CryptoProviderFactory : ICryptoProviderFactory
     {

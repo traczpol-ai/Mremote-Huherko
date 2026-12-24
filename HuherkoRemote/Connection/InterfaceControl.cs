@@ -1,13 +1,13 @@
-﻿using mRemoteNG.App;
-using mRemoteNG.Connection.Protocol;
+﻿using HuherkoRemote.App;
+using HuherkoRemote.Connection.Protocol;
 using System;
 using System.Drawing;
 using System.Windows.Forms;
-using mRemoteNG.UI.Tabs;
+using HuherkoRemote.UI.Tabs;
 using WeifenLuo.WinFormsUI.Docking;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Connection
+namespace HuherkoRemote.Connection
 {
     [SupportedOSPlatform("windows")]
     public sealed partial class InterfaceControl

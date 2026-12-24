@@ -1,4 +1,4 @@
-﻿namespace mRemoteNG.UI.Controls
+﻿namespace HuherkoRemote.UI.Controls
 {
     partial class CredentialRecordListView
     {
@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.objectListView1 = new mRemoteNG.UI.Controls.MrngListView();
+            this.objectListView1 = new HuherkoRemote.UI.Controls.HuherkoListView();
             this.olvColumnTitle = ((BrightIdeasSoftware.OLVColumn)(new BrightIdeasSoftware.OLVColumn()));
             this.olvColumnUsername = ((BrightIdeasSoftware.OLVColumn)(new BrightIdeasSoftware.OLVColumn()));
             this.olvColumnDomain = ((BrightIdeasSoftware.OLVColumn)(new BrightIdeasSoftware.OLVColumn()));
@@ -118,7 +118,7 @@
 
         #endregion
 
-        private MrngListView objectListView1;
+        private HuherkoListView objectListView1;
         private BrightIdeasSoftware.OLVColumn olvColumnCredentialId;
         private BrightIdeasSoftware.OLVColumn olvColumnTitle;
         private BrightIdeasSoftware.OLVColumn olvColumnUsername;

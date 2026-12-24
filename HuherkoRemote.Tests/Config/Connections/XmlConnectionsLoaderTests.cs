@@ -1,5 +1,5 @@
-﻿using mRemoteNG.Config.Connections;
-using mRemoteNGTests.TestHelpers;
+﻿using HuherkoRemote.Config.Connections;
+using HuherkoRemote.Tests.TestHelpers;
 using NUnit.Framework;
 using System;
 using System.Collections.Generic;
@@ -8,7 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace mRemoteNGTests.Config.Connections;
+namespace HuherkoRemote.Tests.Config.Connections;
 
 internal class XmlConnectionsLoaderTests
 {

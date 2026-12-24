@@ -1,7 +1,7 @@
 ﻿using System;
 using Renci.SshNet.Common;
 
-namespace mRemoteNG.Plugins.SshTransfer.HostKeys;
+namespace HuherkoRemote.Plugins.SshTransfer.HostKeys;
 
 /// <summary>
 /// The host key check of one SSH.NET client. SSH.NET raises the event on its message listener

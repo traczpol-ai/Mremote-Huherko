@@ -5,7 +5,7 @@ using System.Globalization;
 using System.Linq;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Config.Settings.Store
+namespace HuherkoRemote.Config.Settings.Store
 {
     /// <summary>
     /// Migrates settings from the legacy <see cref="ApplicationSettingsBase"/>-derived

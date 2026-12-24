@@ -1,11 +1,11 @@
 ﻿using System.Collections.Generic;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
+using HuherkoRemote.Resources.Language;
 using NUnit.Framework;
 
 
-namespace mRemoteNGTests.Tree
+namespace HuherkoRemote.Tests.Tree
 {
     public class RootNodeInfoTests
     {

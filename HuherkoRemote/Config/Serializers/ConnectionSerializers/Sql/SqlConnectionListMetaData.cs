@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Sql
+namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
 {
     public class SqlConnectionListMetaData
     {

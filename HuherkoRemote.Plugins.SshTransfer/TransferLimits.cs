@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace mRemoteNG.Plugins.SshTransfer;
+namespace HuherkoRemote.Plugins.SshTransfer;
 
 /// <summary>How long a connection and an upload may be silent.</summary>
 internal static class TransferLimits

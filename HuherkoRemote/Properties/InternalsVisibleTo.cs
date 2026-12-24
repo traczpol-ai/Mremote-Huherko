@@ -1,3 +1,3 @@
 ﻿using System.Runtime.CompilerServices;
 
-[assembly: InternalsVisibleTo("mRemoteNGTests")]
+[assembly: InternalsVisibleTo("HuherkoRemote.Tests")]

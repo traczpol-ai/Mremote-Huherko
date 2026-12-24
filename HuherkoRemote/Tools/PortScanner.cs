@@ -7,11 +7,11 @@ using System.Net.Sockets;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Threading;
-using mRemoteNG.App;
-using mRemoteNG.Messages;
+using HuherkoRemote.App;
+using HuherkoRemote.Messages;
 
 
-namespace mRemoteNG.Tools
+namespace HuherkoRemote.Tools
 {
     [SupportedOSPlatform("windows")]
     public class PortScanner

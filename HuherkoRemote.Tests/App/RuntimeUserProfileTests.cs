@@ -1,7 +1,7 @@
-using mRemoteNG.App;
+using HuherkoRemote.App;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.App;
+namespace HuherkoRemote.Tests.App;
 
 [TestFixture]
 public class RuntimeUserProfileTests
@@ -9,7 +9,7 @@ public class RuntimeUserProfileTests
     [Test]
     public void ProfilesAreOffByDefault()
     {
-        mRemoteNG.Properties.OptionsDBsPage settings = new();
+        HuherkoRemote.Properties.OptionsDBsPage settings = new();
         Assert.That(settings.UseUserProfiles, Is.False);
         Assert.That(settings.UserProfilePromptDeclined, Is.False);
     }
@@ -47,7 +47,7 @@ public class RuntimeUserProfileTests
     [Test]
     public void TurningThePromptOnClearsAnEarlierStop()
     {
-        mRemoteNG.Properties.OptionsDBsPage settings = new() { UserProfilePromptDeclined = true };
+        HuherkoRemote.Properties.OptionsDBsPage settings = new() { UserProfilePromptDeclined = true };
 
         Runtime.SetProfilePromptEnabled(settings, true);
 
@@ -59,7 +59,7 @@ public class RuntimeUserProfileTests
     [Test]
     public void TurningThePromptOffStopsItForAnExistingProfileStore()
     {
-        mRemoteNG.Properties.OptionsDBsPage settings = new() { UseUserProfiles = true };
+        HuherkoRemote.Properties.OptionsDBsPage settings = new() { UseUserProfiles = true };
 
         Runtime.SetProfilePromptEnabled(settings, false);
 
@@ -69,7 +69,7 @@ public class RuntimeUserProfileTests
     [Test]
     public void StoppingThePromptAfterProfilesWereTurnedOnStopsIt()
     {
-        mRemoteNG.Properties.OptionsDBsPage settings = new();
+        HuherkoRemote.Properties.OptionsDBsPage settings = new();
         Runtime.SetProfilePromptEnabled(settings, true);
 
         Runtime.SetProfilePromptEnabled(settings, false);

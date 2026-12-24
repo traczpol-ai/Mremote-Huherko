@@ -1,4 +1,4 @@
-﻿namespace mRemoteNG.Config.Connections
+﻿namespace HuherkoRemote.Config.Connections
 {
     public enum SaveFormat
     {

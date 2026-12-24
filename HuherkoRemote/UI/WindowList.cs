@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Collections;
-using mRemoteNG.UI.Window;
+using HuherkoRemote.UI.Window;
 
-namespace mRemoteNG.UI
+namespace HuherkoRemote.UI
 {
     public class WindowList : CollectionBase
     {

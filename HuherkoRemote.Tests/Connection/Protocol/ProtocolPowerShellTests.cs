@@ -6,10 +6,10 @@ using System.Linq;
 using System.Runtime.Versioning;
 using System.Text;
 using System.Threading.Tasks;
-using mRemoteNG.Connection.Protocol.PowerShell;
+using HuherkoRemote.Connection.Protocol.PowerShell;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Connection.Protocol;
+namespace HuherkoRemote.Tests.Connection.Protocol;
 
 // The hostname, username and password of a PowerShell connection come from the connections file. They used to be
 // put into the code which follows -Command, so a quote in one of them could run further PowerShell code.
@@ -24,7 +24,7 @@ public class ProtocolPowerShellTests
     // credentials and open a session. They only report what they have received.
     private const string StandIns = @"
 function Write-Value($name, $value) {
-    [Console]::WriteLine('MRNG:' + $name + ':' + [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes([string]$value)))
+    [Console]::WriteLine('HUHERKO:' + $name + ':' + [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes([string]$value)))
 }
 function Get-Credential {
     [CmdletBinding()] param($Message, $UserName)
@@ -35,7 +35,7 @@ function Enter-PSSession {
     Write-Value 'COMPUTER' $ComputerName
     Write-Value 'USER' $Credential.UserName
     Write-Value 'PASSWORD' (New-Object System.Net.NetworkCredential('', $Credential.Password)).Password
-    [Console]::WriteLine('MRNG:VARIABLES-LEFT:' + @(Get-ChildItem Env:MREMOTENG_PS_*).Count)
+    [Console]::WriteLine('HUHERKO:VARIABLES-LEFT:' + @(Get-ChildItem Env:HUHERKO_PS_*).Count)
     exit 0
 }
 ";
@@ -112,7 +112,7 @@ function Enter-PSSession {
             Reported("COMPUTER", hostname),
             Reported("USER", username),
             Reported("PASSWORD", password),
-            "MRNG:VARIABLES-LEFT:0"
+            "HUHERKO:VARIABLES-LEFT:0"
         }));
     }
 
@@ -181,7 +181,7 @@ function Enter-PSSession {
         ProtocolPowerShell.FindPowerShell(ProgramFiles, LocalData, System32, path => files.Contains(path));
 
     private static string Reported(string name, string value) =>
-        $"MRNG:{name}:{Convert.ToBase64String(Encoding.UTF8.GetBytes(value))}";
+        $"HUHERKO:{name}:{Convert.ToBase64String(Encoding.UTF8.GetBytes(value))}";
 
     // Runs the command of a connection, with the stand-ins in front of it, and returns what they reported.
     private static List<string> RunScript(string shell, string hostname, string username, string password)
@@ -214,7 +214,7 @@ function Enter-PSSession {
         Assert.That(text, Does.Not.Contain("INJECTED"));
         return output.Result.Split('\n')
                      .Select(line => line.TrimEnd('\r'))
-                     .Where(line => line.StartsWith("MRNG:", StringComparison.Ordinal))
+                     .Where(line => line.StartsWith("HUHERKO:", StringComparison.Ordinal))
                      .ToList();
     }
 

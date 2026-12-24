@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading;
 
-namespace mRemoteNG.Plugins.SshTransfer.Tests.Support;
+namespace HuherkoRemote.Plugins.SshTransfer.Tests.Support;
 
 /// <summary>
 /// Behaves like the SCP upload of SSH.NET: it reads the stream, reports progress between the parts on

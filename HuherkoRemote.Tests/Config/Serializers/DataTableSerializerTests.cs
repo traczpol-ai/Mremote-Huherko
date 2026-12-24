@@ -1,15 +1,15 @@
 ﻿using System.Linq;
-using mRemoteNG.Connection.Protocol.Terminal;
+using HuherkoRemote.Connection.Protocol.Terminal;
 using System.Security;
-using mRemoteNG.Config.Serializers.ConnectionSerializers.Sql;
-using mRemoteNG.Connection;
-using mRemoteNG.Security;
-using mRemoteNG.Security.SymmetricEncryption;
-using mRemoteNG.Tree;
-using mRemoteNGTests.TestHelpers;
+using HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Security;
+using HuherkoRemote.Security.SymmetricEncryption;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tests.TestHelpers;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Serializers;
+namespace HuherkoRemote.Tests.Config.Serializers;
 
 public class DataTableSerializerTests
 {

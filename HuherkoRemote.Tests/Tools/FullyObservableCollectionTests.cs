@@ -1,10 +1,10 @@
 ﻿using System.Collections.Generic;
 using System.ComponentModel;
-using mRemoteNG.Tools.CustomCollections;
+using HuherkoRemote.Tools.CustomCollections;
 using NSubstitute;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Tools
+namespace HuherkoRemote.Tests.Tools
 {
     public class FullyObservableCollectionTests
     {

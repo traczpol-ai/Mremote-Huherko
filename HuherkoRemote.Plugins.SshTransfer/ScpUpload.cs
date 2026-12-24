@@ -4,7 +4,7 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace mRemoteNG.Plugins.SshTransfer;
+namespace HuherkoRemote.Plugins.SshTransfer;
 
 /// <summary>How long <see cref="ScpUpload"/> waits.</summary>
 /// <param name="PollInterval">The time between two checks of the connection.</param>

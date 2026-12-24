@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace mRemoteNG.Plugins.SshTransfer.HostKeys;
+namespace HuherkoRemote.Plugins.SshTransfer.HostKeys;
 
 /// <summary>Trusted public host keys, one for each host and port.</summary>
 internal interface IHostKeyStore

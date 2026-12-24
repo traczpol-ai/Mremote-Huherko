@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Runtime.Versioning;
 using System.Text.RegularExpressions;
-using mRemoteNG.App;
+using HuherkoRemote.App;
 
 // ReSharper disable ArrangeAccessorOwnerBody
 
-namespace mRemoteNG.Tools.Cmdline
+namespace HuherkoRemote.Tools.Cmdline
 {
     [SupportedOSPlatform("windows")]
     //

@@ -4,10 +4,10 @@ using System.IO;
 using System.Linq;
 using System.Runtime.Versioning;
 using System.Text.RegularExpressions;
-using mRemoteNG.App.Info;
-using mRemoteNG.Messages;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.Messages;
 
-namespace mRemoteNG.App.Initialization
+namespace HuherkoRemote.App.Initialization
 {
     /// <summary>
     /// mRemoteNG 1.76 kept its connections, external tools, panel layout and themes in

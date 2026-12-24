@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.Versioning; // Add for SupportedOSPlatform
 
-namespace mRemoteNG.App.Update
+namespace HuherkoRemote.App.Update
 {
     public class VCppRuntimeCheck
     {

@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.InteropServices;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Tools.Cmdline;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Tools.Cmdline;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Connection.Protocol
+namespace HuherkoRemote.Tests.Connection.Protocol
 {
     /// <summary>
     /// PuTTYNG's -auth-plugin option takes one argument: the command line of the plugin. There are two separate

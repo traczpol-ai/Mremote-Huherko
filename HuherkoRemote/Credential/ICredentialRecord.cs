@@ -3,7 +3,7 @@ using System.ComponentModel;
 using System.Security;
 
 
-namespace mRemoteNG.Credential
+namespace HuherkoRemote.Credential
 {
     [TypeConverter(typeof(CredentialRecordTypeConverter))]
     public interface ICredentialRecord : INotifyPropertyChanged

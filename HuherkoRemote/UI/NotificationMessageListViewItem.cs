@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Windows.Forms;
-using mRemoteNG.Messages;
+using HuherkoRemote.Messages;
 
-namespace mRemoteNG.UI
+namespace HuherkoRemote.UI
 {
     public class NotificationMessageListViewItem : ListViewItem
     {

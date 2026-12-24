@@ -4,18 +4,18 @@ using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using mRemoteNG.App;
-using mRemoteNG.Config.Connections.Multiuser;
-using mRemoteNG.Config.DatabaseConnectors;
-using mRemoteNG.Properties;
-using mRemoteNG.Resources.Language;
-using mRemoteNG.Security;
-using mRemoteNG.Security.SymmetricEncryption;
-using mRemoteNG.UI.Forms.OptionsPages;
+using HuherkoRemote.App;
+using HuherkoRemote.Config.Connections.Multiuser;
+using HuherkoRemote.Config.DatabaseConnectors;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Resources.Language;
+using HuherkoRemote.Security;
+using HuherkoRemote.Security.SymmetricEncryption;
+using HuherkoRemote.UI.Forms.OptionsPages;
 using NSubstitute;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.UI.Forms.OptionsPages
+namespace HuherkoRemote.Tests.UI.Forms.OptionsPages
 {
     /// <summary>
     /// Saving the SQL Server page must store what the user sees, and must not re-apply
@@ -96,12 +96,12 @@ namespace mRemoteNGTests.UI.Forms.OptionsPages
             SqlServerPage page = LoadPage();
 
             // the simple view is what the page shows until "Advanced" is clicked
-            page.mrngTextBox2.Text = "sql01.example.local";
-            page.mrngTextBox1.Text = "mRemoteNG";
+            page.huherkoTextBox2.Text = "sql01.example.local";
+            page.huherkoTextBox1.Text = "HuherkoRemote";
             page.SaveSettings();
 
             Assert.That(OptionsDBsPage.Default.SQLHost, Is.EqualTo("sql01.example.local"));
-            Assert.That(OptionsDBsPage.Default.SQLDatabaseName, Is.EqualTo("mRemoteNG"));
+            Assert.That(OptionsDBsPage.Default.SQLDatabaseName, Is.EqualTo("HuherkoRemote"));
         }
 
         [Test]
@@ -112,25 +112,25 @@ namespace mRemoteNGTests.UI.Forms.OptionsPages
 
             page.txtSQLServer.Text = "sql02.example.local";
 
-            Assert.That(page.mrngTextBox2.Text, Is.EqualTo("sql02.example.local"));
+            Assert.That(page.huherkoTextBox2.Text, Is.EqualTo("sql02.example.local"));
         }
 
         [Test]
         public void StoredSqlLoginIsNotReplacedWhenThePageLoads()
         {
-            StoreSettings(false, "sql01.example.local", "mRemoteNG", "mrng_login", "secret");
+            StoreSettings(false, "sql01.example.local", "HuherkoRemote", "huherko_login", "secret");
             SqlServerPage page = LoadPage();
 
-            Assert.That(page.txtSQLUsername.Text, Is.EqualTo("mrng_login"));
+            Assert.That(page.txtSQLUsername.Text, Is.EqualTo("huherko_login"));
             page.SaveSettings();
-            Assert.That(OptionsDBsPage.Default.SQLUser, Is.EqualTo("mrng_login"));
+            Assert.That(OptionsDBsPage.Default.SQLUser, Is.EqualTo("huherko_login"));
         }
 
         [Test]
         public void WindowsAuthenticationIsSavedAsAnEmptyUserName()
         {
             // an empty user name is what makes the connector use Windows authentication
-            StoreSettings(false, "sql01.example.local", "mRemoteNG", "", "");
+            StoreSettings(false, "sql01.example.local", "HuherkoRemote", "", "");
             SqlServerPage page = LoadPage();
 
             page.SaveSettings();
@@ -141,7 +141,7 @@ namespace mRemoteNGTests.UI.Forms.OptionsPages
         [Test]
         public void MySqlIsSavedAsTheTypeTheConnectorFactoryReads()
         {
-            StoreSettings(false, "sql01.example.local", "mRemoteNG", "mrng_login", "secret");
+            StoreSettings(false, "sql01.example.local", "HuherkoRemote", "huherko_login", "secret");
             SqlServerPage page = LoadPage();
 
             ((ComboBox)page.Controls.Find("txtSQLType", true).Single()).SelectedIndex = 1;
@@ -195,7 +195,7 @@ namespace mRemoteNGTests.UI.Forms.OptionsPages
         [Test]
         public void UnchangedSettingsAreNotAppliedAgain()
         {
-            StoreSettings(true, "sql01.example.local", "mRemoteNG", "mrng_login", "secret");
+            StoreSettings(true, "sql01.example.local", "HuherkoRemote", "huherko_login", "secret");
             Runtime.ConnectionsService.RemoteConnectionsSyncronizer = null;
             SqlServerPage page = LoadPage();
 
@@ -208,7 +208,7 @@ namespace mRemoteNGTests.UI.Forms.OptionsPages
         [Test]
         public void WindowsAuthenticationStaysEmptyWhenAnotherFieldChanges()
         {
-            StoreSettings(false, "sql01.example.local", "mRemoteNG", "", "");
+            StoreSettings(false, "sql01.example.local", "HuherkoRemote", "", "");
             SqlServerPage page = LoadPage();
 
             page.txtSQLServer.Text = "sql02.example.local";
@@ -222,7 +222,7 @@ namespace mRemoteNGTests.UI.Forms.OptionsPages
         public void PasswordStoredWithDpapiIsShownAndKept()
         {
             // the form OptionPasswords stores since the option passwords moved to DPAPI
-            StoreSettings(true, "sql01.example.local", "mRemoteNG", "mrng_login", "");
+            StoreSettings(true, "sql01.example.local", "HuherkoRemote", "huherko_login", "");
             OptionsDBsPage.Default.SQLPass = OptionPasswords.Protect("secret");
             Runtime.ConnectionsService.RemoteConnectionsSyncronizer = null;
             SqlServerPage page = LoadPage();
@@ -238,7 +238,7 @@ namespace mRemoteNGTests.UI.Forms.OptionsPages
         [TestCase(false)]
         public void TrustServerCertificateIsShownAndSaved(bool stored)
         {
-            StoreSettings(false, "sql01.example.local", "mRemoteNG", "mrng_login", "secret");
+            StoreSettings(false, "sql01.example.local", "HuherkoRemote", "huherko_login", "secret");
             OptionsDBsPage.Default.SQLTrustServerCertificate = stored;
             SqlServerPage page = LoadPage();
             CheckBox trust = (CheckBox)page.Controls.Find("chkSQLTrustServerCertificate", true).Single();
@@ -251,13 +251,13 @@ namespace mRemoteNGTests.UI.Forms.OptionsPages
         }
 
         // an empty user name is Windows authentication
-        [TestCase("mrng_login", true)]
-        [TestCase("mrng_login", false)]
+        [TestCase("huherko_login", true)]
+        [TestCase("huherko_login", false)]
         [TestCase("", true)]
         [TestCase("", false)]
         public void TestConnectionOpensTheSameConnectionAsTheSavedSettings(string user, bool trustServerCertificate)
         {
-            StoreSettings(false, "sql01.example.local", "mRemoteNG", user, "secret");
+            StoreSettings(false, "sql01.example.local", "HuherkoRemote", user, "secret");
             OptionsDBsPage.Default.SQLTrustServerCertificate = !trustServerCertificate;
             SqlServerPage page = LoadPage();
             DatabaseConnectionTester tester = Substitute.For<DatabaseConnectionTester>();
@@ -285,7 +285,7 @@ namespace mRemoteNGTests.UI.Forms.OptionsPages
         [Test]
         public void TestConnectionSaysWhereToGetAMissingDriver()
         {
-            StoreSettings(true, "sql01.example.local", "mRemoteNG", "", "");
+            StoreSettings(true, "sql01.example.local", "HuherkoRemote", "", "");
             SqlServerPage page = LoadPage();
             page.Size = new System.Drawing.Size(656, 500);
             page.CreateControl();
@@ -314,7 +314,7 @@ namespace mRemoteNGTests.UI.Forms.OptionsPages
         [Test]
         public void SettingsAreKeptWhenTheDriverIsMissing()
         {
-            StoreSettings(false, "sql01.example.local", "mRemoteNG", "mrng_login", "secret");
+            StoreSettings(false, "sql01.example.local", "HuherkoRemote", "huherko_login", "secret");
             SqlServerPage page = LoadPage();
             ((CheckBox)page.Controls.Find("chkUseSQLServer", true).Single()).Checked = true;
             page.txtSQLServer.Text = "sql02.example.local";

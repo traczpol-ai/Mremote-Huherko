@@ -1,9 +1,9 @@
 ﻿using System;
-using mRemoteNG.Connection;
-using mRemoteNG.Tree.ClickHandlers;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Tree.ClickHandlers;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.UI.Controls.ConnectionTree
+namespace HuherkoRemote.UI.Controls.ConnectionTree
 {
     /// <summary>
     /// A click handler that implements Explorer-style slow-click rename behaviour,

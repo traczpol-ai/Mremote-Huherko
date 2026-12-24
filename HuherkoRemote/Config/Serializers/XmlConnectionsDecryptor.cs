@@ -3,14 +3,14 @@ using System.IO;
 using System.Runtime.Versioning;
 using System.Security;
 using System.Xml;
-using mRemoteNG.Security;
-using mRemoteNG.Security.Authentication;
-using mRemoteNG.Security.Factories;
-using mRemoteNG.Security.SymmetricEncryption;
-using mRemoteNG.Tools;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.Security;
+using HuherkoRemote.Security.Authentication;
+using HuherkoRemote.Security.Factories;
+using HuherkoRemote.Security.SymmetricEncryption;
+using HuherkoRemote.Tools;
+using HuherkoRemote.Tree.Root;
 
-namespace mRemoteNG.Config.Serializers
+namespace HuherkoRemote.Config.Serializers
 {
     [SupportedOSPlatform("windows")]
     public class XmlConnectionsDecryptor

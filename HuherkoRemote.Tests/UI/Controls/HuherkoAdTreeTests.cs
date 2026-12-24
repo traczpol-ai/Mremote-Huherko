@@ -4,24 +4,24 @@ using System.Drawing;
 using System.Linq;
 using System.Threading;
 using System.Windows.Forms;
-using mRemoteNG.Tools;
-using mRemoteNG.UI.Controls;
+using HuherkoRemote.Tools;
+using HuherkoRemote.UI.Controls;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.UI.Controls;
+namespace HuherkoRemote.Tests.UI.Controls;
 
 [Apartment(ApartmentState.STA)]
-public class MrngAdTreeTests
+public class HuherkoAdTreeTests
 {
     private Directory _directory;
-    private MrngAdTree _control;
+    private HuherkoAdTree _control;
     private TreeView _tree;
 
     [SetUp]
     public void SetUp()
     {
         _directory = new Directory();
-        _control = new MrngAdTree(_directory);
+        _control = new HuherkoAdTree(_directory);
         _tree = _control.Controls.OfType<TreeView>().Single();
         // Nodes are only expanded and selected in a window that exists.
         Assert.That(_tree.Handle, Is.Not.EqualTo(IntPtr.Zero));

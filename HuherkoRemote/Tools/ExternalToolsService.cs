@@ -1,8 +1,8 @@
 ﻿using System.Linq;
 using System.Runtime.Versioning;
-using mRemoteNG.Tools.CustomCollections;
+using HuherkoRemote.Tools.CustomCollections;
 
-namespace mRemoteNG.Tools
+namespace HuherkoRemote.Tools
 {
     [SupportedOSPlatform("windows")]
     public class ExternalToolsService

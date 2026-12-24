@@ -3,17 +3,17 @@ using System.IO;
 using System.Security.Cryptography;
 using System.Text;
 using System.Xml;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Connection.Protocol.RDP;
-using mRemoteNG.Container;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Connection.Protocol.RDP;
+using HuherkoRemote.Container;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
-using mRemoteNG.Security;
+using HuherkoRemote.Security;
 
-namespace mRemoteNG.Config.Serializers.MiscSerializers
+namespace HuherkoRemote.Config.Serializers.MiscSerializers
 {
     [SupportedOSPlatform("windows")]
     public class RemoteDesktopConnectionManagerDeserializer : IDeserializer<string, ConnectionTreeModel>

@@ -4,7 +4,7 @@ using System.Data.Odbc;
 using System.Linq;
 using System.Text.RegularExpressions;
 
-namespace mRemoteNG.Config.DatabaseConnectors
+namespace HuherkoRemote.Config.DatabaseConnectors
 {
     public static class DatabaseConnectorExtensions
     {

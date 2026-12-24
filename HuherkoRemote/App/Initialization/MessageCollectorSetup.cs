@@ -1,12 +1,12 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.Versioning;
-using mRemoteNG.Messages;
-using mRemoteNG.Messages.MessageFilteringOptions;
-using mRemoteNG.Messages.MessageWriters;
-using mRemoteNG.Messages.WriterDecorators;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Messages.MessageFilteringOptions;
+using HuherkoRemote.Messages.MessageWriters;
+using HuherkoRemote.Messages.WriterDecorators;
 
-namespace mRemoteNG.App.Initialization
+namespace HuherkoRemote.App.Initialization
 {
     [SupportedOSPlatform("windows")]
     public class MessageCollectorSetup

@@ -1,11 +1,11 @@
 using System.Runtime.Versioning;
 using System.Threading;
 using Microsoft.Win32;
-using mRemoteNG.Config.Settings.Registry;
-using mRemoteNG.Tools.WindowsRegistry;
+using HuherkoRemote.Config.Settings.Registry;
+using HuherkoRemote.Tools.WindowsRegistry;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Settings.Registry;
+namespace HuherkoRemote.Tests.Config.Settings.Registry;
 
 /// <summary>
 /// Exercises <see cref="OptRegistrySecurityPage"/> against a throwaway
@@ -13,7 +13,7 @@ namespace mRemoteNGTests.Config.Settings.Registry;
 /// production <see cref="RegistryHive.LocalMachine"/> location — writing to LocalMachine normally
 /// requires administrator rights, which a unit test must not depend on. CurrentUser needs no elevated
 /// privileges, matching the pattern already used by
-/// <c>mRemoteNGTests.Tools.Registry.RegistryEntryTest.BoolEntryTest</c> for the lower-level
+/// <c>HuherkoRemote.Tests.Tools.Registry.RegistryEntryTest.BoolEntryTest</c> for the lower-level
 /// <see cref="WinRegistryEntry{T}"/> itself.
 /// </summary>
 [SupportedOSPlatform("windows")]
@@ -21,7 +21,7 @@ namespace mRemoteNGTests.Config.Settings.Registry;
 public class OptRegistrySecurityPageTests
 {
     private const RegistryHive TestHive = RegistryHive.CurrentUser;
-    private const string TestRoot = @"Software\mRemoteNGTest";
+    private const string TestRoot = @"Software\HuherkoRemoteTest";
     private const string TestSubKey = $@"{TestRoot}\OptRegistrySecurityPageTests";
 
     [SetUp]
@@ -88,7 +88,7 @@ public class OptRegistrySecurityPageTests
     [Test]
     public void UseDpapiProtection_SetTrueInRegistry_OverridesUserSetting()
     {
-        mRemoteNG.Properties.OptionsSecurityPage.Default.UseDpapiProtection = false;
+        HuherkoRemote.Properties.OptionsSecurityPage.Default.UseDpapiProtection = false;
 
         WinRegistryEntry<bool>.New(TestHive, TestSubKey, "UseDpapiProtection", true).Write();
         _ = new OptRegistrySecurityPage(TestHive, TestSubKey);
@@ -97,18 +97,18 @@ public class OptRegistrySecurityPageTests
         // Properties.OptionsSecurityPage.Default settings object — this is the same mechanism the
         // Options UI checkbox reads from (SecurityPage.LoadSettings), and the same mechanism
         // CryptoProviderFactoryFromSettings.Build() consults to decide AES vs. DPAPI.
-        Assert.That(mRemoteNG.Properties.OptionsSecurityPage.Default.UseDpapiProtection, Is.True);
+        Assert.That(HuherkoRemote.Properties.OptionsSecurityPage.Default.UseDpapiProtection, Is.True);
     }
 
     [Test]
     public void UseDpapiProtection_NotSetInRegistry_DoesNotOverrideExistingUserSetting()
     {
-        mRemoteNG.Properties.OptionsSecurityPage.Default.UseDpapiProtection = true;
+        HuherkoRemote.Properties.OptionsSecurityPage.Default.UseDpapiProtection = true;
 
         _ = new OptRegistrySecurityPage(TestHive, TestSubKey);
 
         // No registry value was written for this test's subkey — the existing user setting (whatever
         // the user picked in Options > Security) must be left untouched.
-        Assert.That(mRemoteNG.Properties.OptionsSecurityPage.Default.UseDpapiProtection, Is.True);
+        Assert.That(HuherkoRemote.Properties.OptionsSecurityPage.Default.UseDpapiProtection, Is.True);
     }
 }

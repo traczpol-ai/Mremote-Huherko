@@ -1,10 +1,10 @@
 using System;
 using System.Reflection;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol.AnyDesk;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol.AnyDesk;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Connection.Protocol;
+namespace HuherkoRemote.Tests.Connection.Protocol;
 
 public class ProtocolAnyDeskTests
 {

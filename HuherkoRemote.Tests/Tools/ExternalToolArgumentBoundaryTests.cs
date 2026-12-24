@@ -4,17 +4,17 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using mRemoteNG.App;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Tools;
-using mRemoteNG.Tools.CustomCollections;
-using mRemoteNG.UI.Window;
-using mRemoteNGTests.TestHelpers;
+using HuherkoRemote.App;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Tools;
+using HuherkoRemote.Tools.CustomCollections;
+using HuherkoRemote.UI.Window;
+using HuherkoRemote.Tests.TestHelpers;
 using NUnit.Framework;
 using WeifenLuo.WinFormsUI.Docking;
 
-namespace mRemoteNGTests.Tools;
+namespace HuherkoRemote.Tests.Tools;
 
 /// <summary>
 /// Connection values (they may come from an imported file) must not change the arguments of an
@@ -91,14 +91,14 @@ public class ExternalToolArgumentBoundaryTests
     [Test]
     public void EnvironmentVariableStillSplitsIntoArguments()
     {
-        Environment.SetEnvironmentVariable("MRNG_PR06_FLAGS", "-a -b");
+        Environment.SetEnvironmentVariable("HUHERKO_PR06_FLAGS", "-a -b");
         try
         {
-            Assert.That(Run("%MRNG_PR06_FLAGS%", new ConnectionInfo()), Is.EqualTo(new[] { "-a", "-b" }));
+            Assert.That(Run("%HUHERKO_PR06_FLAGS%", new ConnectionInfo()), Is.EqualTo(new[] { "-a", "-b" }));
         }
         finally
         {
-            Environment.SetEnvironmentVariable("MRNG_PR06_FLAGS", null);
+            Environment.SetEnvironmentVariable("HUHERKO_PR06_FLAGS", null);
         }
     }
 

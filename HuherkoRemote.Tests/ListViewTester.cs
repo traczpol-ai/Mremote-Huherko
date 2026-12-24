@@ -37,9 +37,9 @@ using System.Collections;
 using System.Linq;
 using System.Reflection;
 using System.Windows.Forms;
-using mRemoteNGTests.TestHelpers;
+using HuherkoRemote.Tests.TestHelpers;
 
-namespace mRemoteNGTests
+namespace HuherkoRemote.Tests
 {
     /// <summary>
     /// A ControlTester for testing List Views.  

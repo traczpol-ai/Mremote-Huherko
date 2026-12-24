@@ -1,12 +1,12 @@
 ﻿using System;
-using mRemoteNG.App;
-using mRemoteNG.Properties;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.App;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
-using mRemoteNG.Config.Settings.Registry;
-using mRemoteNG.Security;
+using HuherkoRemote.Config.Settings.Registry;
+using HuherkoRemote.Security;
 
-namespace mRemoteNG.UI.Forms.OptionsPages
+namespace HuherkoRemote.UI.Forms.OptionsPages
 {
     [SupportedOSPlatform("windows")]
     public sealed partial class CredentialsPage : OptionsPage

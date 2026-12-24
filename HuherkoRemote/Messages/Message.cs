@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace mRemoteNG.Messages
+namespace HuherkoRemote.Messages
 {
     public class Message(MessageClass messageClass, string messageText, bool onlyLog = false) : IMessage
     {

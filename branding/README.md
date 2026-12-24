@@ -14,7 +14,7 @@ distributed, not the font.
 | `#2DD4BF` | Accent on dark |
 | `#0F766E` | Accent on light |
 
-The files `mRemoteNG.ico` and `mRemoteNG_Icon.ico` keep their names: connection files refer to the first one by
+The file `HuherkoRemote/Icons/mRemoteNG.ico` keeps its name: connection files refer to it by
 name (`Icon="mRemoteNG"`).
 
 ## Icons of toolbars, menus and connections

@@ -4,14 +4,14 @@ using System.Drawing;
 using System.IO;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
-using mRemoteNG.App;
-using mRemoteNG.App.Info;
-using mRemoteNG.Messages;
-using mRemoteNG.Properties;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.App;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Resources.Language;
 
 
-namespace mRemoteNG.Tools.Cmdline
+namespace HuherkoRemote.Tools.Cmdline
 {
     [SupportedOSPlatform("windows")]
     public class StartupArgumentsInterpreter

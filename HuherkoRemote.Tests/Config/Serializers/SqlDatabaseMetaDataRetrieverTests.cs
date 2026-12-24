@@ -1,14 +1,14 @@
 using System.Data.Common;
 using System.Threading.Tasks;
 using MySql.Data.MySqlClient;
-using mRemoteNG.Config.DatabaseConnectors;
-using mRemoteNG.Config.Serializers.ConnectionSerializers.Sql;
+using HuherkoRemote.Config.DatabaseConnectors;
+using HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Serializers;
+namespace HuherkoRemote.Tests.Config.Serializers;
 
 /// <summary>
-/// Regression cover for the table lookup that decides whether mRemoteNG's tables already exist.
+/// Regression cover for the table lookup that decides whether Huherko Remote's tables already exist.
 /// Getting this wrong is destructive: a false "missing" answer makes the retriever re-initialize
 /// the schema, which drops tblCons/tblRoot/tblUpdate and with them the user's connections.
 /// </summary>
@@ -67,7 +67,7 @@ public class SqlDatabaseMetaDataRetrieverTests
     [Test]
     public void DatabaseNameFallsBackToTheSettingWhenTheConnectionReportsNone()
     {
-        mRemoteNG.Properties.OptionsDBsPage.Default.SQLDatabaseName = "FromSettings";
+        HuherkoRemote.Properties.OptionsDBsPage.Default.SQLDatabaseName = "FromSettings";
         var connector = new StubDatabaseConnector(string.Empty);
 
         string resolved = SqlDatabaseMetaDataRetriever.ResolveDatabaseName(connector);

@@ -4,7 +4,7 @@ using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using System.Numerics;
 
-namespace mRemoteNG.Plugins.PortScan;
+namespace HuherkoRemote.Plugins.PortScan;
 
 internal sealed class PortScanService
 {

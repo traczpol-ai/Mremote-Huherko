@@ -4,9 +4,9 @@ using System.ComponentModel;
 using System.Linq;
 using System.Runtime.Versioning;
 using System.Security;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Resources.Language;
 
-namespace mRemoteNG.Credential
+namespace HuherkoRemote.Credential
 {
     [SupportedOSPlatform("windows")]
     public class PlaceholderCredentialRecord(IEnumerable<Guid> id) : ICredentialRecord

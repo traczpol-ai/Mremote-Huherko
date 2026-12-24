@@ -2,7 +2,7 @@
 
 // ReSharper disable UnusedAutoPropertyAccessor.Local
 
-namespace mRemoteNG.App.Update
+namespace HuherkoRemote.App.Update
 {
     public class UpdateInfo
     {

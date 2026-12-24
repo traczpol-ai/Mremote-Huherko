@@ -3,7 +3,7 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace mRemoteNG.Plugins.SshTransfer;
+namespace HuherkoRemote.Plugins.SshTransfer;
 
 /// <summary>How long <see cref="SftpUpload"/> waits.</summary>
 /// <param name="PollInterval">The time between two progress reports.</param>

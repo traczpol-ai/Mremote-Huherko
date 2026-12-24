@@ -1,10 +1,10 @@
 using System;
-using mRemoteNG.App;
-using mRemoteNG.Security;
-using mRemoteNG.Security.SymmetricEncryption;
+using HuherkoRemote.App;
+using HuherkoRemote.Security;
+using HuherkoRemote.Security.SymmetricEncryption;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Security
+namespace HuherkoRemote.Tests.Security
 {
     public class OptionPasswordsTests
     {

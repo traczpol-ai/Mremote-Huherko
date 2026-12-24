@@ -2,15 +2,15 @@
 using System.Diagnostics;
 using System.Windows.Forms;
 using Microsoft.Win32;
-using mRemoteNG.App.Info;
-using mRemoteNG.Messages;
-using mRemoteNG.Properties;
-using mRemoteNG.UI.Forms;
-using mRemoteNG.UI.Dialogs;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Properties;
+using HuherkoRemote.UI.Forms;
+using HuherkoRemote.UI.Dialogs;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.App
+namespace HuherkoRemote.App
 {
     [SupportedOSPlatform("windows")]
     public static class CompatibilityChecker

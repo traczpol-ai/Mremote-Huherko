@@ -484,11 +484,11 @@
   <data name="FilterApplication" xml:space="preserve">
     <value>應用程式檔案 (*.exe)</value>
   </data>
-  <data name="FiltermRemoteCSV" xml:space="preserve">
-    <value>mRemote CSV 檔案 (*.csv)</value>
+  <data name="FilterConnectionsCsv" xml:space="preserve">
+    <value>Huherko Remote CSV 檔案 (*.csv)</value>
   </data>
-  <data name="FiltermRemoteXML" xml:space="preserve">
-    <value>mRemote XML 檔案 (*.xml)</value>
+  <data name="FilterConnectionsXml" xml:space="preserve">
+    <value>Huherko Remote XML 檔案 (*.xml)</value>
   </data>
   <data name="FilterRDP" xml:space="preserve">
     <value>RDP 檔案 (*.rdp)</value>

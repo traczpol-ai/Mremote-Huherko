@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Runtime.Versioning;
-using mRemoteNG.Properties;
+using HuherkoRemote.Properties;
 
 // ReSharper disable InconsistentNaming
 
-namespace mRemoteNG.App.Info
+namespace HuherkoRemote.App.Info
 {
     [SupportedOSPlatform("windows")]
     public static class UpdateChannelInfo
@@ -23,16 +23,16 @@ namespace mRemoteNG.App.Info
 
 
         /// <summary>
-        /// False unless UpdateAddress in mRemoteNG.dll.config names a server of its own. Huherko Remote has
+        /// False unless UpdateAddress in HuherkoRemote.dll.config names a server of its own. Huherko Remote has
         /// none, and the one of mRemoteNG offers mRemoteNG builds, which would replace this application.
         /// </summary>
         public static bool IsUpdateSourceConfigured => IsAllowedSource(Properties.OptionsUpdatesPage.Default.UpdateAddress);
 
         internal static bool IsAllowedSource(string? address) =>
-            Uri.TryCreate(address, UriKind.Absolute, out Uri? uri) && uri.Scheme == Uri.UriSchemeHttps && !IsMRemoteNG(uri);
+            Uri.TryCreate(address, UriKind.Absolute, out Uri? uri) && uri.Scheme == Uri.UriSchemeHttps && !IsOriginalProject(uri);
 
         /// <summary>Whether the address belongs to the mRemoteNG project: its website or its GitHub organization.</summary>
-        internal static bool IsMRemoteNG(Uri uri)
+        internal static bool IsOriginalProject(Uri uri)
         {
             string host = uri.IdnHost.TrimEnd('.').ToLowerInvariant();
             return host is "mremoteng.org" or "mremoteng.github.io"

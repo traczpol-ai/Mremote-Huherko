@@ -1,11 +1,11 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.UI.Window;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.UI.Window;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.UI.Window.ConfigWindowTests
+namespace HuherkoRemote.Tests.UI.Window.ConfigWindowTests
 {
 	public abstract class ConfigWindowSpecialTestsBase
     {

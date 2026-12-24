@@ -1,9 +1,9 @@
 using System.ComponentModel;
 using System.Net;
 using System.Windows.Forms;
-using mRemoteNG.PluginContracts;
+using HuherkoRemote.PluginContracts;
 
-namespace mRemoteNG.Plugins.PortScan;
+namespace HuherkoRemote.Plugins.PortScan;
 
 internal sealed class PortScanControl : UserControl
 {

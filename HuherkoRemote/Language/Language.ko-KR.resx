@@ -538,11 +538,11 @@
   <data name="FilterApplication" xml:space="preserve">
     <value>응용 프로그램 파일 (*.exe)</value>
   </data>
-  <data name="FiltermRemoteCSV" xml:space="preserve">
-    <value>mRemote CSV 파일 (*.csv)</value>
+  <data name="FilterConnectionsCsv" xml:space="preserve">
+    <value>Huherko Remote CSV 파일 (*.csv)</value>
   </data>
-  <data name="FiltermRemoteXML" xml:space="preserve">
-    <value>mRemote XML 파일 (*.XML)</value>
+  <data name="FilterConnectionsXml" xml:space="preserve">
+    <value>Huherko Remote XML 파일 (*.XML)</value>
   </data>
   <data name="FilterPuttyConnectionManager" xml:space="preserve">
     <value>PuTTY 연결 관리자 파일</value>
@@ -850,11 +850,11 @@
   <data name="MoveUp" xml:space="preserve">
     <value>위로 이동</value>
   </data>
-  <data name="MremoteNgCsv" xml:space="preserve">
-    <value>mRemoteNG CSV</value>
+  <data name="NativeCsv" xml:space="preserve">
+    <value>Huherko Remote CSV</value>
   </data>
-  <data name="MremoteNgXml" xml:space="preserve">
-    <value>mRemoteNG XML</value>
+  <data name="NativeXml" xml:space="preserve">
+    <value>Huherko Remote XML</value>
   </data>
   <data name="MyCurrentWindowsCreds" xml:space="preserve">
     <value>내 현재 자격 증명 (Windows 로그온 정보)</value>

@@ -1,6 +1,6 @@
 ﻿using System.Runtime.Versioning;
 
-namespace mRemoteNG.Connection.Protocol.RAW
+namespace HuherkoRemote.Connection.Protocol.RAW
 {
     [SupportedOSPlatform("windows")]
     public class RawProtocol : PuttyBase

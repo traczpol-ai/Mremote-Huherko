@@ -1,7 +1,7 @@
 ﻿using System.Drawing;
-using mRemoteNG.PluginContracts;
+using HuherkoRemote.PluginContracts;
 
-namespace mRemoteNG.Plugins.SshTransfer;
+namespace HuherkoRemote.Plugins.SshTransfer;
 
 internal sealed class Resources(IPluginContext pluginContext)
 {

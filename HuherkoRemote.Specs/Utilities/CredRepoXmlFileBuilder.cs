@@ -1,4 +1,4 @@
-﻿namespace mRemoteNGSpecs.Utilities
+﻿namespace HuherkoRemote.Specs.Utilities
 {
     public class CredRepoXmlFileBuilder
     {

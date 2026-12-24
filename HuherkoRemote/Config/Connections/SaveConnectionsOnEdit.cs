@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Collections.Specialized;
 using System.ComponentModel;
-using mRemoteNG.Connection;
-using mRemoteNG.UI.Forms;
-using mRemoteNG.Properties;
+using HuherkoRemote.Connection;
+using HuherkoRemote.UI.Forms;
+using HuherkoRemote.Properties;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Config.Connections
+namespace HuherkoRemote.Config.Connections
 {
     [SupportedOSPlatform("windows")]
     public class SaveConnectionsOnEdit
@@ -46,7 +46,7 @@ namespace mRemoteNG.Config.Connections
 
         private void SaveConnectionOnEdit(string propertyName = "")
         {
-            //OBSOLETE: mRemoteNG.Settings.Default.SaveConnectionsAfterEveryEdit is obsolete and should be removed in a future release
+            //OBSOLETE: HuherkoRemote.Settings.Default.SaveConnectionsAfterEveryEdit is obsolete and should be removed in a future release
             if (Properties.OptionsBackupPage.Default.SaveConnectionsAfterEveryEdit || (Properties.OptionsBackupPage.Default.SaveConnectionsFrequency == (int)ConnectionsBackupFrequencyEnum.OnEdit))
             {
                 if (FrmMain.Default.IsClosing)

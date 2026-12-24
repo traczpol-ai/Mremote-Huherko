@@ -1,14 +1,14 @@
 using System;
 using System.IO;
-using mRemoteNG.Config.Connections;
-using mRemoteNG.Connection;
-using mRemoteNG.Properties;
-using mRemoteNG.Security;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.Config.Connections;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Connections;
+namespace HuherkoRemote.Tests.Config.Connections;
 
 public class FormatCopyNoticeTests
 {
@@ -26,7 +26,7 @@ public class FormatCopyNoticeTests
     [SetUp]
     public void Setup()
     {
-        _directory = Path.Combine(Path.GetTempPath(), "mrng-format-notice-" + Guid.NewGuid().ToString("N"));
+        _directory = Path.Combine(Path.GetTempPath(), "huherko-format-notice-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(_directory);
         _filePath = Path.Combine(_directory, "confCons.xml");
         _copyPath = _filePath + ".v2.6.bak";

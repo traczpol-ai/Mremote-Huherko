@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
-using mRemoteNG.Config.DatabaseConnectors;
-using mRemoteNG.Properties;
+using HuherkoRemote.Config.DatabaseConnectors;
+using HuherkoRemote.Properties;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.DatabaseConnectors;
+namespace HuherkoRemote.Tests.Config.DatabaseConnectors;
 
 /// <summary>
 /// The server certificate of Microsoft SQL Server is verified unless the user chose to trust it:
@@ -74,12 +74,12 @@ public class MSSqlDatabaseConnectorTests
     }
 
     // An empty user name is Windows authentication, any other is a SQL Server login
-    [TestCase("mrng_login")]
+    [TestCase("huherko_login")]
     [TestCase("")]
     public void ServerCertificateIsVerifiedByDefault(string username)
     {
         Dictionary<string, string> connectionString = ConnectionStringOf(
-            new MSSqlDatabaseConnector("sql01.example.local", "mRemoteNG", username, Password));
+            new MSSqlDatabaseConnector("sql01.example.local", "HuherkoRemote", username, Password));
 
         Assert.Multiple(() =>
         {
@@ -88,14 +88,14 @@ public class MSSqlDatabaseConnectorTests
         });
     }
 
-    [TestCase("mrng_login", true)]
-    [TestCase("mrng_login", false)]
+    [TestCase("huherko_login", true)]
+    [TestCase("huherko_login", false)]
     [TestCase("", true)]
     [TestCase("", false)]
     public void ServerCertificateIsTrustedOnlyWhenTheUserChoseIt(string username, bool trustServerCertificate)
     {
         Dictionary<string, string> connectionString = ConnectionStringOf(
-            new MSSqlDatabaseConnector("sql01.example.local", "mRemoteNG", username, Password, trustServerCertificate));
+            new MSSqlDatabaseConnector("sql01.example.local", "HuherkoRemote", username, Password, trustServerCertificate));
 
         Assert.Multiple(() =>
         {
@@ -119,7 +119,7 @@ public class MSSqlDatabaseConnectorTests
     public void SqlServerLoginUsesTheServerAsTyped(string server, string dataSource)
     {
         Dictionary<string, string> connectionString = ConnectionStringOf(
-            new MSSqlDatabaseConnector(server, "mRemoteNG", "mrng_login", Password));
+            new MSSqlDatabaseConnector(server, "HuherkoRemote", "huherko_login", Password));
 
         Assert.That(connectionString["Server"], Is.EqualTo(dataSource));
     }
@@ -132,20 +132,20 @@ public class MSSqlDatabaseConnectorTests
     public void WindowsAuthenticationUsesTheServerAsTyped(string server, string dataSource)
     {
         Dictionary<string, string> connectionString = ConnectionStringOf(
-            new MSSqlDatabaseConnector(server, "mRemoteNG", "", ""));
+            new MSSqlDatabaseConnector(server, "HuherkoRemote", "", ""));
 
         Assert.That(connectionString["Server"], Is.EqualTo(dataSource));
     }
 
     // The tree is written over the same connection, which a read-only replica refuses.
-    [TestCase("mrng_login", true, "ReadOnly")]
-    [TestCase("mrng_login", false, "ReadWrite")]
+    [TestCase("huherko_login", true, "ReadOnly")]
+    [TestCase("huherko_login", false, "ReadWrite")]
     [TestCase("", true, "ReadOnly")]
     [TestCase("", false, "ReadWrite")]
     public void OnlyTheReadOnlyOptionAsksForAReadOnlyConnection(string username, bool readOnly, string intent)
     {
         Dictionary<string, string> connectionString = ConnectionStringOf(DatabaseConnectorFactory.DatabaseConnector(
-            "mssql", "sql01", "mRemoteNG", username, Password, false, readOnly));
+            "mssql", "sql01", "HuherkoRemote", username, Password, false, readOnly));
 
         Assert.That(connectionString["ApplicationIntent"], Is.EqualTo(intent));
     }
@@ -154,12 +154,12 @@ public class MSSqlDatabaseConnectorTests
     public void SqlServerLoginSignsInWithTheUserNameAndPassword()
     {
         Dictionary<string, string> connectionString = ConnectionStringOf(
-            new MSSqlDatabaseConnector("sql01.example.local", "mRemoteNG", "mrng_login", Password, true));
+            new MSSqlDatabaseConnector("sql01.example.local", "HuherkoRemote", "huherko_login", Password, true));
 
         Assert.Multiple(() =>
         {
             Assert.That(connectionString.ContainsKey("Trusted_Connection"), Is.False);
-            Assert.That(connectionString["UID"], Is.EqualTo("mrng_login"));
+            Assert.That(connectionString["UID"], Is.EqualTo("huherko_login"));
             Assert.That(connectionString["PWD"], Is.EqualTo(Password));
         });
     }
@@ -168,7 +168,7 @@ public class MSSqlDatabaseConnectorTests
     public void WindowsAuthenticationSendsNoCredentials()
     {
         Dictionary<string, string> connectionString = ConnectionStringOf(
-            new MSSqlDatabaseConnector("sql01.example.local", "mRemoteNG", "", Password, true));
+            new MSSqlDatabaseConnector("sql01.example.local", "HuherkoRemote", "", Password, true));
 
         Assert.Multiple(() =>
         {
@@ -183,7 +183,7 @@ public class MSSqlDatabaseConnectorTests
     public void FactoryPassesTheChoiceToTheConnector(bool trustServerCertificate)
     {
         Dictionary<string, string> connectionString = ConnectionStringOf(DatabaseConnectorFactory.DatabaseConnector(
-            "mssql", "sql01.example.local", "mRemoteNG", "", "", trustServerCertificate));
+            "mssql", "sql01.example.local", "HuherkoRemote", "", "", trustServerCertificate));
 
         Assert.That(connectionString["TrustServerCertificate"], Is.EqualTo(trustServerCertificate ? "yes" : "no"));
     }
@@ -316,7 +316,7 @@ public class MSSqlDatabaseConnectorTests
         {
             settings.SQLServerType = "mssql";
             settings.SQLHost = "sql01.example.local";
-            settings.SQLDatabaseName = "mRemoteNG";
+            settings.SQLDatabaseName = "HuherkoRemote";
             settings.SQLUser = "";
             settings.SQLPass = "";
 

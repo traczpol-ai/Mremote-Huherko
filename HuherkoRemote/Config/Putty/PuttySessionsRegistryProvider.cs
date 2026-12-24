@@ -5,13 +5,13 @@ using System.Net;
 using System.Runtime.Versioning;
 using System.Security.Principal;
 using Microsoft.Win32;
-using mRemoteNG.App;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Messages;
+using HuherkoRemote.App;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Messages;
 
 
-namespace mRemoteNG.Config.Putty
+namespace HuherkoRemote.Config.Putty
 {
     [SupportedOSPlatform("windows")]
     public class PuttySessionsRegistryProvider : AbstractPuttySessionsProvider

@@ -1,7 +1,7 @@
-﻿using mRemoteNG.UI.Controls;
-using mRemoteNG.Resources.Language;
+﻿using HuherkoRemote.UI.Controls;
+using HuherkoRemote.Resources.Language;
 
-namespace mRemoteNG.UI.Forms
+namespace HuherkoRemote.UI.Forms
 {
 	
     public partial class FrmChoosePanel : System.Windows.Forms.Form
@@ -27,15 +27,15 @@ namespace mRemoteNG.UI.Forms
 		//Do not modify it using the code editor.
 		[System.Diagnostics.DebuggerStepThrough()]private void InitializeComponent()
 		{
-            this.cbPanels = new MrngComboBox();
-            this.btnOK = new MrngButton();
-            this.lblDescription = new mRemoteNG.UI.Controls.MrngLabel();
-            this.btnNew = new MrngButton();
+            this.cbPanels = new HuherkoComboBox();
+            this.btnOK = new HuherkoButton();
+            this.lblDescription = new HuherkoRemote.UI.Controls.HuherkoLabel();
+            this.btnNew = new HuherkoButton();
             this.SuspendLayout();
             // 
             // cbPanels
             // 
-            this.cbPanels._mice = MrngComboBox.MouseState.HOVER;
+            this.cbPanels._mice = HuherkoComboBox.MouseState.HOVER;
             this.cbPanels.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbPanels.FormattingEnabled = true;
             this.cbPanels.Location = new System.Drawing.Point(12, 42);
@@ -45,7 +45,7 @@ namespace mRemoteNG.UI.Forms
             // 
             // btnOK
             // 
-            this.btnOK._mice = MrngButton.MouseState.HOVER;
+            this.btnOK._mice = HuherkoButton.MouseState.HOVER;
             this.btnOK.Location = new System.Drawing.Point(167, 72);
             this.btnOK.Name = "btnOK";
             this.btnOK.Size = new System.Drawing.Size(75, 24);
@@ -65,8 +65,8 @@ namespace mRemoteNG.UI.Forms
             // 
             // btnNew
             // 
-            this.btnNew._mice = MrngButton.MouseState.HOVER;
-            this.btnNew.Image = global::mRemoteNG.Properties.Resources.InsertPanel_16x;
+            this.btnNew._mice = HuherkoButton.MouseState.HOVER;
+            this.btnNew.Image = global::HuherkoRemote.Properties.Resources.InsertPanel_16x;
             this.btnNew.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnNew.Location = new System.Drawing.Point(86, 72);
             this.btnNew.Name = "btnNew";
@@ -98,10 +98,10 @@ namespace mRemoteNG.UI.Forms
             this.ResumeLayout(false);
 
 		}
-		internal MrngComboBox cbPanels;
-		internal MrngButton btnOK;
-		internal Controls.MrngLabel lblDescription;
-		internal MrngButton btnNew;
+		internal HuherkoComboBox cbPanels;
+		internal HuherkoButton btnOK;
+		internal Controls.HuherkoLabel lblDescription;
+		internal HuherkoButton btnNew;
 		//Required by the Windows Form Designer
 		private System.ComponentModel.Container components = null;
 	}

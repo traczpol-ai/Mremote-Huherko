@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Security;
-using mRemoteNG.Security.SymmetricEncryption;
+using HuherkoRemote.Security.SymmetricEncryption;
 using Org.BouncyCastle.Security;
 
 // ReSharper disable ArrangeAccessorOwnerBody
 
-namespace mRemoteNG.Security
+namespace HuherkoRemote.Security
 {
     public class EncryptedSecureString : IDisposable
     {

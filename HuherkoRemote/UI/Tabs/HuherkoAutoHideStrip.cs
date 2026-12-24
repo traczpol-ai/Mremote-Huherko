@@ -5,10 +5,10 @@ using System.Runtime.Versioning;
 using System.Windows.Forms;
 using WeifenLuo.WinFormsUI.Docking;
 
-namespace mRemoteNG.UI.Tabs
+namespace HuherkoRemote.UI.Tabs
 {
     [SupportedOSPlatform("windows")]
-    internal sealed class MremoteNGAutoHideStrip : AutoHideStripBase
+    internal sealed class HuherkoAutoHideStrip : AutoHideStripBase
     {
         private class TabNG : Tab
         {
@@ -151,7 +151,7 @@ namespace mRemoteNG.UI.Tabs
             }
         }
 
-        public MremoteNGAutoHideStrip(DockPanel panel)
+        public HuherkoAutoHideStrip(DockPanel panel)
             : base(panel)
         {
             SetStyle(ControlStyles.ResizeRedraw |

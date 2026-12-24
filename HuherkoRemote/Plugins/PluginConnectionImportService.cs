@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using mRemoteNG.Connection;
-using mRemoteNG.Container;
-using mRemoteNG.PluginContracts;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Container;
+using HuherkoRemote.PluginContracts;
+using HuherkoRemote.Tree.Root;
 
-namespace mRemoteNG.Plugins;
+namespace HuherkoRemote.Plugins;
 
 internal sealed class PluginConnectionImportService : IConnectionImportService
 {

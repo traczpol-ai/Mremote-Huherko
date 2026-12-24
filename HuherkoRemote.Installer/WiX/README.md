@@ -6,11 +6,11 @@ packages from nuget.org but builds them from the source code, unchanged, at the 
 ## Build the packages
 
 ```powershell
-.\mRemoteNGInstaller\WiX\Build-Wix.ps1
+.\HuherkoRemote.Installer\WiX\Build-Wix.ps1
 ```
 
 This takes some minutes and has to be repeated only after a change of `source.json`. The script names what it needs in its
-description. The packages end up in `mRemoteNGInstaller\WiX\packages`. `NuGet.Config` takes `WixToolset.*` from there only, so
+description. The packages end up in `HuherkoRemote.Installer\WiX\packages`. `NuGet.Config` takes `WixToolset.*` from there only, so
 without this step the build of the installer stops with the message that `WixToolset.Sdk` was not found.
 
 GitHub Actions does the same in `Build_WiX.yml`. `Test-WixPackages.ps1` then checks that no other WiX package was used.

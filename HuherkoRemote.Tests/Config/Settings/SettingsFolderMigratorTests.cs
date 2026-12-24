@@ -1,9 +1,9 @@
 using System;
 using System.IO;
-using mRemoteNG.Config.Settings;
+using HuherkoRemote.Config.Settings;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Settings;
+namespace HuherkoRemote.Tests.Config.Settings;
 
 public class SettingsFolderMigratorTests
 {
@@ -16,7 +16,7 @@ public class SettingsFolderMigratorTests
     [SetUp]
     public void Setup()
     {
-        _root = Path.Combine(Path.GetTempPath(), $"mrngfolder_{Guid.NewGuid():N}");
+        _root = Path.Combine(Path.GetTempPath(), $"huherkofolder_{Guid.NewGuid():N}");
         _current = Path.Combine(_root, "Huherko", SamePath, "1.78.3.3800", "user.config");
         Directory.CreateDirectory(_root);
     }

@@ -1,7 +1,7 @@
-﻿using mRemoteNG.Connection;
-using mRemoteNG.Container;
+﻿using HuherkoRemote.Connection;
+using HuherkoRemote.Container;
 
-namespace mRemoteNGTests.TestHelpers
+namespace HuherkoRemote.Tests.TestHelpers
 {
 	internal static class ConnectionInfoHelpers
 	{

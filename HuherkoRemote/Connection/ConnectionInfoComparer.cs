@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Connection
+namespace HuherkoRemote.Connection
 {
     [SupportedOSPlatform("windows")]
     public class ConnectionInfoComparer<TProperty>(Func<ConnectionInfo, TProperty> sortExpression) : IComparer<ConnectionInfo> where TProperty : IComparable<TProperty>

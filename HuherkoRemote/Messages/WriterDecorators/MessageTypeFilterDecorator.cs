@@ -1,8 +1,8 @@
 ﻿using System;
-using mRemoteNG.Messages.MessageFilteringOptions;
-using mRemoteNG.Messages.MessageWriters;
+using HuherkoRemote.Messages.MessageFilteringOptions;
+using HuherkoRemote.Messages.MessageWriters;
 
-namespace mRemoteNG.Messages.WriterDecorators
+namespace HuherkoRemote.Messages.WriterDecorators
 {
     public class MessageTypeFilterDecorator : IMessageWriter
     {

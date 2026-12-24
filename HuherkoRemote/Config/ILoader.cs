@@ -1,4 +1,4 @@
-﻿namespace mRemoteNG.Config
+﻿namespace HuherkoRemote.Config
 {
     public interface ILoader<out T>
     {

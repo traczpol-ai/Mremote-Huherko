@@ -2,14 +2,14 @@ using System;
 using System.Runtime.Versioning;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using mRemoteNG.App;
-using mRemoteNG.App.Info;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Resources.Language;
-using mRemoteNG.UI.Dialogs;
+using HuherkoRemote.App;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Resources.Language;
+using HuherkoRemote.UI.Dialogs;
 
-namespace mRemoteNG.UI.Tabs
+namespace HuherkoRemote.UI.Tabs
 {
     /// <summary>
     /// "Log off" for a connection tab, shared by the tab's icon and its right-click menu so both

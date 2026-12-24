@@ -1,15 +1,15 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using mRemoteNG.Config.Serializers.ConnectionSerializers.Xml;
-using mRemoteNG.Connection;
-using mRemoteNG.Container;
-using mRemoteNG.Security;
-using mRemoteNG.Tree;
-using mRemoteNGTests.Properties;
+using HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Container;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tests.Properties;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Serializers.ConnectionSerializers.Xml;
+namespace HuherkoRemote.Tests.Config.Serializers.ConnectionSerializers.Xml;
 
 public class XmlConnectionsDeserializerTests
 {
@@ -46,7 +46,7 @@ public class XmlConnectionsDeserializerTests
         var connections = _connectionTreeModel.GetRecursiveChildList();
         Assert.That(connections, Is.Not.Empty);
         Assert.That(connections.Select(c => c.NetworkConnectionType),
-            Is.All.EqualTo(mRemoteNG.Connection.Protocol.RDP.RdpNetworkConnectionType.Modem));
+            Is.All.EqualTo(HuherkoRemote.Connection.Protocol.RDP.RdpNetworkConnectionType.Modem));
     }
 
     [TestCaseSource(typeof(XmlConnectionsDeserializerFixtureData),
@@ -160,20 +160,20 @@ public class XmlConnectionsDeserializerFixtureData
 {
     public static IEnumerable FixtureParams()
     {
-        yield return new TestCaseData(new Datagram("confCons v2.5", Resources.confCons_v2_5, "mR3m"));
+        yield return new TestCaseData(new Datagram("confCons v2.5", Properties.Resources.confCons_v2_5, "mR3m"));
         yield return new TestCaseData(new Datagram("confCons v2.5 fullencryption",
-            Resources.confCons_v2_5_fullencryption, "mR3m"));
+            Properties.Resources.confCons_v2_5_fullencryption, "mR3m"));
         yield return new TestCaseData(new Datagram("confCons v2.5 custompassword,fullencryption",
-            Resources.confCons_v2_5_passwordis_Password_fullencryption, "Password"));
-        yield return new TestCaseData(new Datagram("confCons v2.6", Resources.confCons_v2_6, "mR3m"));
+            Properties.Resources.confCons_v2_5_passwordis_Password_fullencryption, "Password"));
+        yield return new TestCaseData(new Datagram("confCons v2.6", Properties.Resources.confCons_v2_6, "mR3m"));
         yield return new TestCaseData(new Datagram("confCons v2.6 5k Iterations",
-            Resources.confCons_v2_6_5k_iterations, "mR3m"));
+            Properties.Resources.confCons_v2_6_5k_iterations, "mR3m"));
         yield return new TestCaseData(new Datagram("confCons v2.6 fullencryption",
-            Resources.confCons_v2_6_fullencryption, "mR3m"));
+            Properties.Resources.confCons_v2_6_fullencryption, "mR3m"));
         yield return new TestCaseData(new Datagram("confCons v2.6 custompassword",
-            Resources.confCons_v2_6_passwordis_Password, "Password"));
+            Properties.Resources.confCons_v2_6_passwordis_Password, "Password"));
         yield return new TestCaseData(new Datagram("confCons v2.6 custompassword,fullencryption",
-            Resources.confCons_v2_6_passwordis_Password_fullencryption, "Password"));
+            Properties.Resources.confCons_v2_6_passwordis_Password_fullencryption, "Password"));
     }
 }
 

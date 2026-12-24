@@ -7,7 +7,7 @@ using System.Runtime.Versioning;
 
 // ReSharper disable ArrangeAccessorOwnerBody
 
-namespace mRemoteNG.Messages
+namespace HuherkoRemote.Messages
 {
     [SupportedOSPlatform("windows")]
     public class MessageCollector : INotifyCollectionChanged

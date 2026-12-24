@@ -3,9 +3,9 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
-using mRemoteNG.Themes;
+using HuherkoRemote.Themes;
 
-namespace mRemoteNG.UI.Forms.OptionsPages
+namespace HuherkoRemote.UI.Forms.OptionsPages
 {
     [SupportedOSPlatform("windows")]
     public class OptionsPage : UserControl

@@ -2,7 +2,7 @@
 using System.ComponentModel;
 using System.Security;
 
-namespace mRemoteNG.Credential.Repositories
+namespace HuherkoRemote.Credential.Repositories
 {
     public interface ICredentialRepositoryConfig : INotifyPropertyChanged
     {

@@ -3,14 +3,14 @@ using System;
 using System.Drawing;
 using System.Reflection;
 using System.Windows.Forms;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Connection.Protocol.RDP;
-using mRemoteNG.UI.Tabs;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Connection.Protocol.RDP;
+using HuherkoRemote.UI.Tabs;
 using NSubstitute;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Connection.Protocol
+namespace HuherkoRemote.Tests.Connection.Protocol
 {
     [TestFixture]
     [Apartment(ApartmentState.STA)]

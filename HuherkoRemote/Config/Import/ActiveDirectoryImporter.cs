@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Linq;
 using System.Runtime.Versioning;
-using mRemoteNG.App;
-using mRemoteNG.Config.Serializers.MiscSerializers;
-using mRemoteNG.Container;
-using mRemoteNG.Tools;
+using HuherkoRemote.App;
+using HuherkoRemote.Config.Serializers.MiscSerializers;
+using HuherkoRemote.Container;
+using HuherkoRemote.Tools;
 
-namespace mRemoteNG.Config.Import
+namespace HuherkoRemote.Config.Import
 {
     [SupportedOSPlatform("windows")]
     public class ActiveDirectoryImporter : IConnectionImporter<string>

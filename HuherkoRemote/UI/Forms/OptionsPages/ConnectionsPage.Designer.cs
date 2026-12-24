@@ -1,7 +1,7 @@
-﻿using mRemoteNG.UI.Controls;
-using mRemoteNG.Resources.Language;
+﻿using HuherkoRemote.UI.Controls;
+using HuherkoRemote.Resources.Language;
 
-namespace mRemoteNG.UI.Forms.OptionsPages
+namespace HuherkoRemote.UI.Forms.OptionsPages
 {
 
     public sealed partial class ConnectionsPage : OptionsPage
@@ -30,28 +30,28 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         [System.Diagnostics.DebuggerStepThrough()]
         private void InitializeComponent()
         {
-            numRDPConTimeout = new MrngNumericUpDown();
-            lblRDPConTimeout = new MrngLabel();
-            lblRdpReconnectionCount = new MrngLabel();
-            numRdpReconnectionCount = new MrngNumericUpDown();
-            chkSingleClickOnConnectionOpensIt = new MrngCheckBox();
-            chkHostnameLikeDisplayName = new MrngCheckBox();
-            chkSingleClickOnOpenedConnectionSwitchesToIt = new MrngCheckBox();
-            lblAutoSave1 = new MrngLabel();
-            numAutoSave = new MrngNumericUpDown();
+            numRDPConTimeout = new HuherkoNumericUpDown();
+            lblRDPConTimeout = new HuherkoLabel();
+            lblRdpReconnectionCount = new HuherkoLabel();
+            numRdpReconnectionCount = new HuherkoNumericUpDown();
+            chkSingleClickOnConnectionOpensIt = new HuherkoCheckBox();
+            chkHostnameLikeDisplayName = new HuherkoCheckBox();
+            chkSingleClickOnOpenedConnectionSwitchesToIt = new HuherkoCheckBox();
+            lblAutoSave1 = new HuherkoLabel();
+            numAutoSave = new HuherkoNumericUpDown();
             pnlConfirmCloseConnection = new System.Windows.Forms.Panel();
-            lblClosingConnections = new MrngLabel();
-            radCloseWarnAll = new MrngRadioButton();
-            radCloseWarnMultiple = new MrngRadioButton();
-            radCloseWarnExit = new MrngRadioButton();
-            radCloseWarnNever = new MrngRadioButton();
-            chkSaveConnectionsAfterEveryEdit = new MrngCheckBox();
-            chkUseFilterSearch = new MrngCheckBox();
+            lblClosingConnections = new HuherkoLabel();
+            radCloseWarnAll = new HuherkoRadioButton();
+            radCloseWarnMultiple = new HuherkoRadioButton();
+            radCloseWarnExit = new HuherkoRadioButton();
+            radCloseWarnNever = new HuherkoRadioButton();
+            chkSaveConnectionsAfterEveryEdit = new HuherkoCheckBox();
+            chkUseFilterSearch = new HuherkoCheckBox();
             tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
-            chkPlaceSearchBarAboveConnectionTree = new MrngCheckBox();
-            chkConnectionTreeTrackActiveConnection = new MrngCheckBox();
-            chkDoNotTrimUsername = new MrngCheckBox();
-            chkSlowClickRename = new MrngCheckBox();
+            chkPlaceSearchBarAboveConnectionTree = new HuherkoCheckBox();
+            chkConnectionTreeTrackActiveConnection = new HuherkoCheckBox();
+            chkDoNotTrimUsername = new HuherkoCheckBox();
+            chkSlowClickRename = new HuherkoCheckBox();
             pnlOptions = new System.Windows.Forms.Panel();
             lblRegistrySettingsUsedInfo = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)numRDPConTimeout).BeginInit();
@@ -105,7 +105,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkSingleClickOnConnectionOpensIt
             // 
-            chkSingleClickOnConnectionOpensIt._mice = MrngCheckBox.MouseState.OUT;
+            chkSingleClickOnConnectionOpensIt._mice = HuherkoCheckBox.MouseState.OUT;
             chkSingleClickOnConnectionOpensIt.AutoSize = true;
             chkSingleClickOnConnectionOpensIt.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkSingleClickOnConnectionOpensIt.Location = new System.Drawing.Point(6, 3);
@@ -117,7 +117,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkHostnameLikeDisplayName
             // 
-            chkHostnameLikeDisplayName._mice = MrngCheckBox.MouseState.OUT;
+            chkHostnameLikeDisplayName._mice = HuherkoCheckBox.MouseState.OUT;
             chkHostnameLikeDisplayName.AutoSize = true;
             chkHostnameLikeDisplayName.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkHostnameLikeDisplayName.Location = new System.Drawing.Point(6, 72);
@@ -129,7 +129,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkSingleClickOnOpenedConnectionSwitchesToIt
             // 
-            chkSingleClickOnOpenedConnectionSwitchesToIt._mice = MrngCheckBox.MouseState.OUT;
+            chkSingleClickOnOpenedConnectionSwitchesToIt._mice = HuherkoCheckBox.MouseState.OUT;
             chkSingleClickOnOpenedConnectionSwitchesToIt.AutoSize = true;
             chkSingleClickOnOpenedConnectionSwitchesToIt.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkSingleClickOnOpenedConnectionSwitchesToIt.Location = new System.Drawing.Point(6, 26);
@@ -230,7 +230,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkSaveConnectionsAfterEveryEdit
             // 
-            chkSaveConnectionsAfterEveryEdit._mice = MrngCheckBox.MouseState.OUT;
+            chkSaveConnectionsAfterEveryEdit._mice = HuherkoCheckBox.MouseState.OUT;
             chkSaveConnectionsAfterEveryEdit.AutoSize = true;
             chkSaveConnectionsAfterEveryEdit.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkSaveConnectionsAfterEveryEdit.Location = new System.Drawing.Point(6, 95);
@@ -242,7 +242,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkUseFilterSearch
             // 
-            chkUseFilterSearch._mice = MrngCheckBox.MouseState.OUT;
+            chkUseFilterSearch._mice = HuherkoCheckBox.MouseState.OUT;
             chkUseFilterSearch.AutoSize = true;
             chkUseFilterSearch.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkUseFilterSearch.Location = new System.Drawing.Point(6, 118);
@@ -275,7 +275,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkPlaceSearchBarAboveConnectionTree
             // 
-            chkPlaceSearchBarAboveConnectionTree._mice = MrngCheckBox.MouseState.OUT;
+            chkPlaceSearchBarAboveConnectionTree._mice = HuherkoCheckBox.MouseState.OUT;
             chkPlaceSearchBarAboveConnectionTree.AutoSize = true;
             chkPlaceSearchBarAboveConnectionTree.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkPlaceSearchBarAboveConnectionTree.Location = new System.Drawing.Point(6, 141);
@@ -287,7 +287,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkConnectionTreeTrackActiveConnection
             // 
-            chkConnectionTreeTrackActiveConnection._mice = MrngCheckBox.MouseState.OUT;
+            chkConnectionTreeTrackActiveConnection._mice = HuherkoCheckBox.MouseState.OUT;
             chkConnectionTreeTrackActiveConnection.AutoSize = true;
             chkConnectionTreeTrackActiveConnection.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkConnectionTreeTrackActiveConnection.Location = new System.Drawing.Point(6, 49);
@@ -299,7 +299,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkDoNotTrimUsername
             // 
-            chkDoNotTrimUsername._mice = MrngCheckBox.MouseState.OUT;
+            chkDoNotTrimUsername._mice = HuherkoCheckBox.MouseState.OUT;
             chkDoNotTrimUsername.AutoSize = true;
             chkDoNotTrimUsername.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkDoNotTrimUsername.Location = new System.Drawing.Point(6, 165);
@@ -311,7 +311,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkSlowClickRename
             // 
-            chkSlowClickRename._mice = MrngCheckBox.MouseState.OUT;
+            chkSlowClickRename._mice = HuherkoCheckBox.MouseState.OUT;
             chkSlowClickRename.AutoSize = true;
             chkSlowClickRename.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkSlowClickRename.Location = new System.Drawing.Point(6, 188);
@@ -372,28 +372,28 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             ResumeLayout(false);
         }
 
-        internal Controls.MrngLabel lblRdpReconnectionCount;
-        internal MrngCheckBox chkSingleClickOnConnectionOpensIt;
-        internal MrngCheckBox chkHostnameLikeDisplayName;
-        internal MrngCheckBox chkSingleClickOnOpenedConnectionSwitchesToIt;
-        internal Controls.MrngLabel lblAutoSave1;
-        internal Controls.MrngNumericUpDown numAutoSave;
+        internal Controls.HuherkoLabel lblRdpReconnectionCount;
+        internal HuherkoCheckBox chkSingleClickOnConnectionOpensIt;
+        internal HuherkoCheckBox chkHostnameLikeDisplayName;
+        internal HuherkoCheckBox chkSingleClickOnOpenedConnectionSwitchesToIt;
+        internal Controls.HuherkoLabel lblAutoSave1;
+        internal Controls.HuherkoNumericUpDown numAutoSave;
         internal System.Windows.Forms.Panel pnlConfirmCloseConnection;
-        internal Controls.MrngLabel lblClosingConnections;
-        internal Controls.MrngRadioButton radCloseWarnAll;
-        internal Controls.MrngRadioButton radCloseWarnMultiple;
-        internal Controls.MrngRadioButton radCloseWarnExit;
-        internal Controls.MrngRadioButton radCloseWarnNever;
-        internal Controls.MrngNumericUpDown numRDPConTimeout;
-        internal Controls.MrngLabel lblRDPConTimeout;
-        internal Controls.MrngNumericUpDown numRdpReconnectionCount;
-        internal MrngCheckBox chkSaveConnectionsAfterEveryEdit;
-        private MrngCheckBox chkUseFilterSearch;
+        internal Controls.HuherkoLabel lblClosingConnections;
+        internal Controls.HuherkoRadioButton radCloseWarnAll;
+        internal Controls.HuherkoRadioButton radCloseWarnMultiple;
+        internal Controls.HuherkoRadioButton radCloseWarnExit;
+        internal Controls.HuherkoRadioButton radCloseWarnNever;
+        internal Controls.HuherkoNumericUpDown numRDPConTimeout;
+        internal Controls.HuherkoLabel lblRDPConTimeout;
+        internal Controls.HuherkoNumericUpDown numRdpReconnectionCount;
+        internal HuherkoCheckBox chkSaveConnectionsAfterEveryEdit;
+        private HuherkoCheckBox chkUseFilterSearch;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel2;
-        private MrngCheckBox chkPlaceSearchBarAboveConnectionTree;
-        private MrngCheckBox chkConnectionTreeTrackActiveConnection;
-        private MrngCheckBox chkDoNotTrimUsername;
-        private MrngCheckBox chkSlowClickRename;
+        private HuherkoCheckBox chkPlaceSearchBarAboveConnectionTree;
+        private HuherkoCheckBox chkConnectionTreeTrackActiveConnection;
+        private HuherkoCheckBox chkDoNotTrimUsername;
+        private HuherkoCheckBox chkSlowClickRename;
         internal System.Windows.Forms.Panel pnlOptions;
         internal System.Windows.Forms.Label lblRegistrySettingsUsedInfo;
         //Required by the Windows Form Designer

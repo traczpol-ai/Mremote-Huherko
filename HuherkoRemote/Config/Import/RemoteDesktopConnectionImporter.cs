@@ -1,12 +1,12 @@
 ﻿using System.IO;
 using System.Linq;
 using System.Runtime.Versioning;
-using mRemoteNG.Config.DataProviders;
-using mRemoteNG.Config.Serializers.MiscSerializers;
-using mRemoteNG.Container;
+using HuherkoRemote.Config.DataProviders;
+using HuherkoRemote.Config.Serializers.MiscSerializers;
+using HuherkoRemote.Container;
 
 
-namespace mRemoteNG.Config.Import
+namespace HuherkoRemote.Config.Import
 {
     [SupportedOSPlatform("windows")]
     public class RemoteDesktopConnectionImporter : IConnectionImporter<string>

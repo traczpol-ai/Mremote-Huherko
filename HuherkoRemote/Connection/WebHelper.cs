@@ -1,9 +1,9 @@
-﻿using mRemoteNG.App;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Resources.Language;
+﻿using HuherkoRemote.App;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Connection
+namespace HuherkoRemote.Connection
 {
     [SupportedOSPlatform("windows")]
     public class WebHelper

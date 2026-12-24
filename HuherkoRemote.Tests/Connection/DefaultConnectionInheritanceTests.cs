@@ -1,12 +1,12 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using mRemoteNG.Connection;
-using mRemoteNG.Properties;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Properties;
 using NUnit.Framework;
 
 
-namespace mRemoteNGTests.Connection
+namespace HuherkoRemote.Tests.Connection
 {
 	public class DefaultConnectionInheritanceTests
     {

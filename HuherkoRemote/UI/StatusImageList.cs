@@ -2,12 +2,12 @@
 using System.Drawing;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
-using mRemoteNG.App;
-using mRemoteNG.Connection;
-using mRemoteNG.Container;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.App;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Container;
+using HuherkoRemote.Tree.Root;
 
-namespace mRemoteNG.UI
+namespace HuherkoRemote.UI
 {
     [SupportedOSPlatform("windows")]
     public class StatusImageList : IDisposable

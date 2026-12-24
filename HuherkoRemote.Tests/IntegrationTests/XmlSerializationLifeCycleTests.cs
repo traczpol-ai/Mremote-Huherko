@@ -1,19 +1,19 @@
-﻿using mRemoteNG.Connection;
-using mRemoteNG.Container;
-using mRemoteNG.Plugins;
-using mRemoteNG.Security;
-using mRemoteNG.Security.Factories;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
-using mRemoteNGTests.TestHelpers;
+﻿using HuherkoRemote.Connection;
+using HuherkoRemote.Container;
+using HuherkoRemote.Plugins;
+using HuherkoRemote.Security;
+using HuherkoRemote.Security.Factories;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
+using HuherkoRemote.Tests.TestHelpers;
 using NUnit.Framework;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using mRemoteNG.Config.Serializers.ConnectionSerializers.Xml;
+using HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml;
 
-namespace mRemoteNGTests.IntegrationTests
+namespace HuherkoRemote.Tests.IntegrationTests
 {
     public class XmlSerializationLifeCycleTests
     {

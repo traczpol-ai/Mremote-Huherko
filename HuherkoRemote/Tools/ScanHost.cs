@@ -1,18 +1,18 @@
 ﻿using System;
 using System.Collections;
 using System.Runtime.Versioning;
-using mRemoteNG.App;
-using mRemoteNG.Connection.Protocol.Http;
-using mRemoteNG.Connection.Protocol.RDP;
-using mRemoteNG.Connection.Protocol.Rlogin;
-using mRemoteNG.Connection.Protocol.SSH;
-using mRemoteNG.Connection.Protocol.Telnet;
-using mRemoteNG.Connection.Protocol.VNC;
-using mRemoteNG.Messages;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.App;
+using HuherkoRemote.Connection.Protocol.Http;
+using HuherkoRemote.Connection.Protocol.RDP;
+using HuherkoRemote.Connection.Protocol.Rlogin;
+using HuherkoRemote.Connection.Protocol.SSH;
+using HuherkoRemote.Connection.Protocol.Telnet;
+using HuherkoRemote.Connection.Protocol.VNC;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Resources.Language;
 
 
-namespace mRemoteNG.Tools
+namespace HuherkoRemote.Tools
 {
     [SupportedOSPlatform("windows")]
     public class ScanHost(string host)

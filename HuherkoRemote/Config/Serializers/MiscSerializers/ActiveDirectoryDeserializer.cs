@@ -1,19 +1,19 @@
 ﻿using System;
 using System.DirectoryServices;
 using System.Text.RegularExpressions;
-using mRemoteNG.App;
-using mRemoteNG.Config.Import;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Container;
-using mRemoteNG.Tools;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
-using mRemoteNG.Resources.Language;
-using mRemoteNG.Security;
+using HuherkoRemote.App;
+using HuherkoRemote.Config.Import;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Container;
+using HuherkoRemote.Tools;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
+using HuherkoRemote.Resources.Language;
+using HuherkoRemote.Security;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Config.Serializers.MiscSerializers
+namespace HuherkoRemote.Config.Serializers.MiscSerializers
 {
     [SupportedOSPlatform("windows")]
     public class ActiveDirectoryDeserializer(string ldapPath, bool importSubOu)

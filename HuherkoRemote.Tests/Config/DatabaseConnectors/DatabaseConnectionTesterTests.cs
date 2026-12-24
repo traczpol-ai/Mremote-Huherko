@@ -1,8 +1,8 @@
 ﻿using System;
-using mRemoteNG.Config.DatabaseConnectors;
+using HuherkoRemote.Config.DatabaseConnectors;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.DatabaseConnectors;
+namespace HuherkoRemote.Tests.Config.DatabaseConnectors;
 
 /// <summary>
 /// Test connection names the reason a connection failed: a server certificate this computer does
@@ -30,13 +30,13 @@ public class DatabaseConnectionTesterTests
     }
 
     [TestCase("A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible.", ConnectionTestResult.ServerNotAccessible)]
-    [TestCase("Cannot open database \"mRemoteNG\" requested by the login. The login failed.", ConnectionTestResult.UnknownDatabase)]
-    [TestCase("Unknown database 'mremoteng'", ConnectionTestResult.UnknownDatabase)]
-    [TestCase("Login failed for user 'mrng_login'.", ConnectionTestResult.CredentialsRejected)]
+    [TestCase("Cannot open database \"HuherkoRemote\" requested by the login. The login failed.", ConnectionTestResult.UnknownDatabase)]
+    [TestCase("Unknown database 'huherkoremote'", ConnectionTestResult.UnknownDatabase)]
+    [TestCase("Login failed for user 'huherko_login'.", ConnectionTestResult.CredentialsRejected)]
     [TestCase("Login failed for user 'certificate_reader'.", ConnectionTestResult.CredentialsRejected)]
     [TestCase("Cannot open database \"certificates\" requested by the login. The login failed.", ConnectionTestResult.UnknownDatabase)]
     [TestCase("The target principal name is incorrect.  Cannot generate SSPI context.", ConnectionTestResult.UnknownError)]
-    [TestCase("Access denied for user 'mrng_login'@'localhost' (using password: YES)", ConnectionTestResult.CredentialsRejected)]
+    [TestCase("Access denied for user 'huherko_login'@'localhost' (using password: YES)", ConnectionTestResult.CredentialsRejected)]
     [TestCase("Something else went wrong.", ConnectionTestResult.UnknownError)]
     public void OtherFailuresKeepTheirResult(string message, ConnectionTestResult expected)
     {

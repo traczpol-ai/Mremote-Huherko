@@ -1,9 +1,9 @@
 ﻿using System.Windows.Forms;
-using mRemoteNG.Themes;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Themes;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.UI.Forms
+namespace HuherkoRemote.UI.Forms
 {
     [SupportedOSPlatform("windows")]
     public sealed partial class FrmInputBox : Form

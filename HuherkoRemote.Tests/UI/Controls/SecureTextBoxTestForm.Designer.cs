@@ -1,6 +1,6 @@
-﻿using mRemoteNG.UI.Controls;
+﻿using HuherkoRemote.UI.Controls;
 
-namespace mRemoteNGTests.UI.Controls
+namespace HuherkoRemote.Tests.UI.Controls
 {
     partial class SecureTextBoxTestForm
     {
@@ -30,7 +30,7 @@ namespace mRemoteNGTests.UI.Controls
         /// </summary>
         private void InitializeComponent()
         {
-            this.secureTextBox1 = new mRemoteNG.UI.Controls.SecureTextBox();
+            this.secureTextBox1 = new HuherkoRemote.UI.Controls.SecureTextBox();
             this.SuspendLayout();
             // 
             // secureTextBox1

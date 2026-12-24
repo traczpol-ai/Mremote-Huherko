@@ -1,9 +1,9 @@
 using System.Drawing;
 using System.Reflection;
-using mRemoteNG.PluginContracts;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.PluginContracts;
+using HuherkoRemote.Resources.Language;
 
-namespace mRemoteNG.Plugins;
+namespace HuherkoRemote.Plugins;
 
 internal sealed class PluginResources : IPluginResources
 {

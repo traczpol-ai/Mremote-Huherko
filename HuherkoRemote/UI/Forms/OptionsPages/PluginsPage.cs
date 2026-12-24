@@ -6,35 +6,35 @@ using System.IO;
 using System.Linq;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
-using mRemoteNG.App;
-using mRemoteNG.Plugins;
-using mRemoteNG.Properties;
-using mRemoteNG.Resources.Language;
-using mRemoteNG.Themes;
-using mRemoteNG.UI;
-using mRemoteNG.UI.Controls;
+using HuherkoRemote.App;
+using HuherkoRemote.Plugins;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Resources.Language;
+using HuherkoRemote.Themes;
+using HuherkoRemote.UI;
+using HuherkoRemote.UI.Controls;
 
-namespace mRemoteNG.UI.Forms.OptionsPages
+namespace HuherkoRemote.UI.Forms.OptionsPages
 {
     [SupportedOSPlatform("windows")]
     public sealed class PluginsPage : OptionsPage
     {
-        private readonly MrngLabel _lblExplanation;
-        private readonly MrngLabel _lblFolder;
-        private readonly MrngTextBox _txtFolder;
-        private readonly MrngLabel _lblFolderMode;
-        private readonly MrngLabel _lblFolderWarning;
-        private readonly MrngLabel _lblPanelOverride;
-        private readonly MrngTextBox _txtPluginPanel;
+        private readonly HuherkoLabel _lblExplanation;
+        private readonly HuherkoLabel _lblFolder;
+        private readonly HuherkoTextBox _txtFolder;
+        private readonly HuherkoLabel _lblFolderMode;
+        private readonly HuherkoLabel _lblFolderWarning;
+        private readonly HuherkoLabel _lblPanelOverride;
+        private readonly HuherkoTextBox _txtPluginPanel;
         private readonly ListView _lvPlugins;
         private readonly ColumnHeader _colEnabled;
         private readonly ColumnHeader _colName;
         private readonly ColumnHeader _colId;
         private readonly ColumnHeader _colPanel;
         private readonly ColumnHeader _colVersion;
-        private readonly MrngButton _btnBrowse;
-        private readonly MrngButton _btnResetToDefault;
-        private readonly MrngButton _btnRefresh;
+        private readonly HuherkoButton _btnBrowse;
+        private readonly HuherkoButton _btnResetToDefault;
+        private readonly HuherkoButton _btnRefresh;
         private readonly HashSet<string> _enabledWhenLoaded = new(StringComparer.OrdinalIgnoreCase);
         private bool _showingSelectedPlugin;
 
@@ -42,21 +42,21 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         {
             PageIcon = Resources.ImageConverter.GetImageAsIcon(Properties.Resources.Settings_16x);
 
-            _lblExplanation = new MrngLabel
+            _lblExplanation = new HuherkoLabel
             {
                 AutoSize = true,
                 Dock = DockStyle.Top,
                 Padding = new Padding(0, 0, 0, 8)
             };
 
-            _lblFolder = new MrngLabel
+            _lblFolder = new HuherkoLabel
             {
                 AutoSize = true,
                 Anchor = AnchorStyles.Left,
                 Padding = new Padding(0, 0, 0, 3)
             };
 
-            _txtFolder = new MrngTextBox
+            _txtFolder = new HuherkoTextBox
             {
                 Anchor = AnchorStyles.Left | AnchorStyles.Right,
                 BorderStyle = BorderStyle.FixedSingle,
@@ -69,16 +69,16 @@ namespace mRemoteNG.UI.Forms.OptionsPages
                 RefreshFolderState();
             };
 
-            _btnBrowse = new MrngButton { AutoSize = true, MinimumSize = new Size(90, 26) };
+            _btnBrowse = new HuherkoButton { AutoSize = true, MinimumSize = new Size(90, 26) };
             _btnBrowse.Click += (_, _) => BrowseForPluginFolder();
 
-            _btnResetToDefault = new MrngButton { AutoSize = true, MinimumSize = new Size(110, 26) };
+            _btnResetToDefault = new HuherkoButton { AutoSize = true, MinimumSize = new Size(110, 26) };
             _btnResetToDefault.Click += (_, _) => ResetPluginFolderToDefault();
 
-            _btnRefresh = new MrngButton { AutoSize = true, MinimumSize = new Size(90, 26) };
+            _btnRefresh = new HuherkoButton { AutoSize = true, MinimumSize = new Size(90, 26) };
             _btnRefresh.Click += (_, _) => RefreshPluginEntries();
 
-            _lblFolderMode = new MrngLabel
+            _lblFolderMode = new HuherkoLabel
             {
                 AutoSize = true,
                 ForeColor = Color.Gray,
@@ -86,7 +86,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
                 Padding = new Padding(0, 4, 0, 0)
             };
 
-            _lblFolderWarning = new MrngLabel
+            _lblFolderWarning = new HuherkoLabel
             {
                 AutoSize = true,
                 Dock = DockStyle.Top,
@@ -95,14 +95,14 @@ namespace mRemoteNG.UI.Forms.OptionsPages
                 Padding = new Padding(0, 4, 0, 0)
             };
 
-            _lblPanelOverride = new MrngLabel
+            _lblPanelOverride = new HuherkoLabel
             {
                 AutoSize = true,
                 Anchor = AnchorStyles.Left,
                 Text = "Plugin panel:"
             };
 
-            _txtPluginPanel = new MrngTextBox
+            _txtPluginPanel = new HuherkoTextBox
             {
                 Anchor = AnchorStyles.Left | AnchorStyles.Right,
                 BorderStyle = BorderStyle.FixedSingle,

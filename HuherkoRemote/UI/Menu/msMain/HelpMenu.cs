@@ -1,14 +1,14 @@
 ﻿using System;
 using System.Diagnostics;
 using System.Windows.Forms;
-using mRemoteNG.App;
-using mRemoteNG.App.Info;
-using mRemoteNG.UI.Forms;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.App;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.UI.Forms;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
-using mRemoteNG.Config.Settings.Registry;
+using HuherkoRemote.Config.Settings.Registry;
 
-namespace mRemoteNG.UI.Menu
+namespace HuherkoRemote.UI.Menu
 {
     [SupportedOSPlatform("windows")]
     public class HelpMenu : ToolStripMenuItem
@@ -108,28 +108,28 @@ namespace mRemoteNG.UI.Menu
             // 
             _mMenInfoDonate.Name = "mMenInfoDonate";
             _mMenInfoDonate.Size = new System.Drawing.Size(190, 22);
-            _mMenInfoDonate.Text = ForMRemoteNG(Language.MenuItem_Donate);
+            _mMenInfoDonate.Text = ForOriginalProject(Language.MenuItem_Donate);
             _mMenInfoDonate.Click += mMenInfoDonate_Click;
             // 
             // mMenInfoForum
             // 
             _mMenInfoForum.Name = "mMenInfoForum";
             _mMenInfoForum.Size = new System.Drawing.Size(190, 22);
-            _mMenInfoForum.Text = ForMRemoteNG(Language.MenuItem_SupportForum);
+            _mMenInfoForum.Text = ForOriginalProject(Language.MenuItem_SupportForum);
             _mMenInfoForum.Click += mMenInfoForum_Click;
             // 
             // mMenInfoChat
             // 
             _mMenInfoChat.Name = "mMenInfoChat";
             _mMenInfoChat.Size = new System.Drawing.Size(190, 22);
-            _mMenInfoChat.Text = ForMRemoteNG(Language.MenuItem_Chat);
+            _mMenInfoChat.Text = ForOriginalProject(Language.MenuItem_Chat);
             _mMenInfoChat.Click += mMenInfoChat_Click;
             // 
             // mMenInfoCommunity
             // 
             _mMenInfoCommunity.Name = "mMenInfoCommunity";
             _mMenInfoCommunity.Size = new System.Drawing.Size(190, 22);
-            _mMenInfoCommunity.Text = ForMRemoteNG(Language.MenuItem_Community);
+            _mMenInfoCommunity.Text = ForOriginalProject(Language.MenuItem_Community);
             _mMenInfoCommunity.Click += mMenInfoCommunity_Click;
             // 
             // mMenInfoBug
@@ -164,17 +164,17 @@ namespace mRemoteNG.UI.Menu
         }
 
         /// <summary>These lead to the project this application is based on, not to Huherko Remote.</summary>
-        private static string ForMRemoteNG(string text) => $"{text} (mRemoteNG)";
+        private static string ForOriginalProject(string text) => $"{text} (mRemoteNG)";
 
         public void ApplyLanguage()
         {
             Text = Language._Help;
             _mMenInfoHelp.Text = Language.MenuItem_HelpContents;
             _mMenInfoWebsite.Text = Language.MenuItem_Website;
-            _mMenInfoDonate.Text = ForMRemoteNG(Language.MenuItem_Donate);
-            _mMenInfoForum.Text = ForMRemoteNG(Language.MenuItem_SupportForum);
-            _mMenInfoChat.Text = ForMRemoteNG(Language.MenuItem_Chat);
-            _mMenInfoCommunity.Text = ForMRemoteNG(Language.MenuItem_Community);
+            _mMenInfoDonate.Text = ForOriginalProject(Language.MenuItem_Donate);
+            _mMenInfoForum.Text = ForOriginalProject(Language.MenuItem_SupportForum);
+            _mMenInfoChat.Text = ForOriginalProject(Language.MenuItem_Chat);
+            _mMenInfoCommunity.Text = ForOriginalProject(Language.MenuItem_Community);
             _mMenInfoBug.Text = Language.MenuItem_ReportIssue;
             _mMenInfoAbout.Text = Language.MenuItem_About;
             _mMenToolsUpdate.Text = Language.MenuItem_CheckForUpdates;

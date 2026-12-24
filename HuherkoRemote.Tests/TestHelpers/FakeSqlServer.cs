@@ -10,7 +10,7 @@ using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace mRemoteNGTests.TestHelpers;
+namespace HuherkoRemote.Tests.TestHelpers;
 
 /// <summary>
 /// The part of a SQL Server up to the login (MS-TDS): it offers encryption with a self-signed certificate and keeps

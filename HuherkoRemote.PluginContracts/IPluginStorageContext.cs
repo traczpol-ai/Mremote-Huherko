@@ -1,4 +1,4 @@
-namespace mRemoteNG.PluginContracts;
+namespace HuherkoRemote.PluginContracts;
 
 /// <summary>
 /// Optional capability of an <see cref="IPluginContext"/>: where the host keeps its settings.

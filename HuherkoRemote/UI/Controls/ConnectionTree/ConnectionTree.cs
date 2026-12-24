@@ -8,22 +8,22 @@ using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Windows.Forms;
 using BrightIdeasSoftware;
-using mRemoteNG.App;
-using mRemoteNG.Config.Putty;
-using mRemoteNG.Connection;
-using mRemoteNG.Container;
-using mRemoteNG.Properties;
-using mRemoteNG.Themes;
-using mRemoteNG.Tools.Clipboard;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.ClickHandlers;
-using mRemoteNG.Tree.Root;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.App;
+using HuherkoRemote.Config.Putty;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Container;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Themes;
+using HuherkoRemote.Tools.Clipboard;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.ClickHandlers;
+using HuherkoRemote.Tree.Root;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 
 // ReSharper disable ArrangeAccessorOwnerBody
 
-namespace mRemoteNG.UI.Controls.ConnectionTree
+namespace HuherkoRemote.UI.Controls.ConnectionTree
 {
     [SupportedOSPlatform("windows")]
     public partial class ConnectionTree : TreeListView, IConnectionTree

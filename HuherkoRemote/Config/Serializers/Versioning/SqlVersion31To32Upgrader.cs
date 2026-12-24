@@ -1,8 +1,8 @@
 using System;
 using System.Runtime.Versioning;
-using mRemoteNG.Config.DatabaseConnectors;
+using HuherkoRemote.Config.DatabaseConnectors;
 
-namespace mRemoteNG.Config.Serializers.Versioning
+namespace HuherkoRemote.Config.Serializers.Versioning
 {
     [SupportedOSPlatform("windows")]
     public class SqlVersion31To32Upgrader(IDatabaseConnector databaseConnector) : IVersionUpgrader

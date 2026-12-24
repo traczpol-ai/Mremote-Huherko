@@ -1,11 +1,11 @@
-﻿using mRemoteNG.Connection;
-using mRemoteNG.Container;
+﻿using HuherkoRemote.Connection;
+using HuherkoRemote.Container;
 using System;
 using System.Windows.Forms;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Tree
+namespace HuherkoRemote.Tree
 {
     [SupportedOSPlatform("windows")]
     public class SelectedConnectionDeletionConfirmer(Func<string, DialogResult> confirmationFunc) : IConfirm<ConnectionInfo>

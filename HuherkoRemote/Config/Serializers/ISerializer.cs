@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace mRemoteNG.Config.Serializers
+namespace HuherkoRemote.Config.Serializers
 {
     public interface ISerializer<in TIn, out TOut>
     {

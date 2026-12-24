@@ -5,7 +5,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.Data.Sqlite;
 
-namespace mRemoteNG.Config.Settings.Store
+namespace HuherkoRemote.Config.Settings.Store
 {
     /// <summary>
     /// SQLite-backed options store for development-only option management.

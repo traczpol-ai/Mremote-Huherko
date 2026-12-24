@@ -1,4 +1,4 @@
-﻿using mRemoteNG.App;
+﻿using HuherkoRemote.App;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -6,14 +6,14 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using mRemoteNG.Messages;
-using mRemoteNG.Properties;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Properties;
 using WeifenLuo.WinFormsUI.Docking;
 using System.Runtime.Versioning;
 using System.Drawing;
 using System.Windows.Forms;
 
-namespace mRemoteNG.Themes
+namespace HuherkoRemote.Themes
 {
     [SupportedOSPlatform("windows")]
     /// <summary>

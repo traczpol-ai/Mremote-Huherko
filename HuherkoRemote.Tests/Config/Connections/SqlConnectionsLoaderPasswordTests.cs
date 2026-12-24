@@ -1,14 +1,14 @@
 using System;
 using System.Linq;
 using System.Security;
-using mRemoteNG.Config.Connections;
-using mRemoteNG.Config.Serializers.ConnectionSerializers.Sql;
-using mRemoteNG.Security;
-using mRemoteNG.Security.SymmetricEncryption;
-using mRemoteNG.Tools;
+using HuherkoRemote.Config.Connections;
+using HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql;
+using HuherkoRemote.Security;
+using HuherkoRemote.Security.SymmetricEncryption;
+using HuherkoRemote.Tools;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Connections;
+namespace HuherkoRemote.Tests.Config.Connections;
 
 public class SqlConnectionsLoaderPasswordTests
 {

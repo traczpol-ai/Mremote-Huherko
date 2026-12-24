@@ -1,13 +1,13 @@
-﻿using mRemoteNG.App;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Tools;
-using mRemoteNG.Tools.CustomCollections;
-using mRemoteNG.UI.Window;
+﻿using HuherkoRemote.App;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Tools;
+using HuherkoRemote.Tools.CustomCollections;
+using HuherkoRemote.UI.Window;
 using NUnit.Framework;
 using WeifenLuo.WinFormsUI.Docking;
 
-namespace mRemoteNGTests.Connection.Protocol;
+namespace HuherkoRemote.Tests.Connection.Protocol;
 
 public class IntegratedProgramTests
 {

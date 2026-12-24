@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading;
-using mRemoteNG.Plugins.SshTransfer.HostKeys;
+using HuherkoRemote.Plugins.SshTransfer.HostKeys;
 
-namespace mRemoteNG.Plugins.SshTransfer.Tests.Support;
+namespace HuherkoRemote.Plugins.SshTransfer.Tests.Support;
 
 /// <summary>Values which exist only in these tests. The validation script searches logs for them.</summary>
 internal static class Synthetic
@@ -93,7 +93,7 @@ internal sealed class TemporaryDirectory : IDisposable
 {
     public TemporaryDirectory()
     {
-        Path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "mRng-ssh-tests-" + Guid.NewGuid().ToString("N"));
+        Path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "huherko-ssh-tests-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(Path);
     }
 

@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace mRemoteNG.UI.Tabs
+namespace HuherkoRemote.UI.Tabs
 {
     [Flags]
     internal enum FlagsSetWindowPos : uint

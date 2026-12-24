@@ -3,20 +3,20 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.Versioning;
 using System.Security;
-using mRemoteNG.Config.DatabaseConnectors;
-using mRemoteNG.Config.DataProviders;
-using mRemoteNG.Config.Serializers;
-using mRemoteNG.Config.Serializers.ConnectionSerializers.Sql;
-using mRemoteNG.Config.Serializers.Versioning;
-using mRemoteNG.Container;
-using mRemoteNG.Security;
-using mRemoteNG.Security.Authentication;
-using mRemoteNG.Security.SymmetricEncryption;
-using mRemoteNG.Tools;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.Config.DatabaseConnectors;
+using HuherkoRemote.Config.DataProviders;
+using HuherkoRemote.Config.Serializers;
+using HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql;
+using HuherkoRemote.Config.Serializers.Versioning;
+using HuherkoRemote.Container;
+using HuherkoRemote.Security;
+using HuherkoRemote.Security.Authentication;
+using HuherkoRemote.Security.SymmetricEncryption;
+using HuherkoRemote.Tools;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
 
-namespace mRemoteNG.Config.Connections
+namespace HuherkoRemote.Config.Connections
 {
     [SupportedOSPlatform("windows")]
     public class SqlConnectionsLoader(

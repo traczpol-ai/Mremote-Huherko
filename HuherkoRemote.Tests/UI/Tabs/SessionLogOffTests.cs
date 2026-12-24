@@ -1,9 +1,9 @@
 using System.Windows.Forms;
-using mRemoteNG.Properties;
-using mRemoteNG.UI.Tabs;
+using HuherkoRemote.Properties;
+using HuherkoRemote.UI.Tabs;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.UI.Tabs
+namespace HuherkoRemote.Tests.UI.Tabs
 {
     [TestFixture]
     [NonParallelizable]

@@ -1,10 +1,10 @@
 using System;
 using System.IO;
-using mRemoteNG.Config.DataProviders;
-using mRemoteNGTests.TestHelpers;
+using HuherkoRemote.Config.DataProviders;
+using HuherkoRemote.Tests.TestHelpers;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.DataProviders;
+namespace HuherkoRemote.Tests.Config.DataProviders;
 
 public class FileBackupPrunerTests
 {
@@ -70,7 +70,7 @@ public class FileBackupPrunerTests
 
     private string CreateBackup(int day)
     {
-        string path = string.Format(mRemoteNG.Properties.OptionsBackupPage.Default.BackupFileNameFormat, _testFilePath, new DateTime(2026, 1, day));
+        string path = string.Format(HuherkoRemote.Properties.OptionsBackupPage.Default.BackupFileNameFormat, _testFilePath, new DateTime(2026, 1, day));
         File.WriteAllText(path, "backup");
         return path;
     }

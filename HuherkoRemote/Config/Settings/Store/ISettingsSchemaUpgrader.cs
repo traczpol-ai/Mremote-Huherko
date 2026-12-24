@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace mRemoteNG.Config.Settings.Store
+namespace HuherkoRemote.Config.Settings.Store
 {
     /// <summary>
     /// Represents a single schema migration step for the SQLite settings store.

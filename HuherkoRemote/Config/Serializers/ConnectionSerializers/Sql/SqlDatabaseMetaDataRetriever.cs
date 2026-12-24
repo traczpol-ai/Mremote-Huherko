@@ -3,16 +3,16 @@ using System.Data.Common;
 using System.Globalization;
 using System.Runtime.Versioning;
 using System.Security;
-using mRemoteNG.App;
-using mRemoteNG.App.Info;
-using mRemoteNG.Config.DatabaseConnectors;
-using mRemoteNG.Messages;
-using mRemoteNG.Security;
-using mRemoteNG.Security.SymmetricEncryption;
-using mRemoteNG.Tools;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.App;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.Config.DatabaseConnectors;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Security;
+using HuherkoRemote.Security.SymmetricEncryption;
+using HuherkoRemote.Tools;
+using HuherkoRemote.Tree.Root;
 
-namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Sql
+namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
 {
     [SupportedOSPlatform("windows")]
     public class SqlDatabaseMetaDataRetriever

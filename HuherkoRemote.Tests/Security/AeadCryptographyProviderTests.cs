@@ -1,6 +1,6 @@
-﻿using mRemoteNG.Security;
-using mRemoteNG.Security.Factories;
-using mRemoteNG.Security.SymmetricEncryption;
+﻿using HuherkoRemote.Security;
+using HuherkoRemote.Security.Factories;
+using HuherkoRemote.Security.SymmetricEncryption;
 using NUnit.Framework;
 using NUnit.Framework.Constraints;
 using System;
@@ -8,7 +8,7 @@ using System.Collections;
 using System.Security;
 
 
-namespace mRemoteNGTests.Security
+namespace HuherkoRemote.Tests.Security
 {
     public class AeadCryptographyProviderTests
     {

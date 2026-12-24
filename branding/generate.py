@@ -30,22 +30,22 @@ def placed(x, y, scale, post, link):
 
 write("branding/huherko-remote-icon.svg", ICON.encode())
 icon = ico(lambda size: ICON, (16, 20, 24, 32, 40, 48, 64, 128, 256))
-for target in ("mRemoteNG/Icons/mRemoteNG.ico", "mRemoteNG/Resources/mRemoteNG_Icon.ico", "mRemoteNGInstaller/Installer/Resources/AppIcon.ico"):
+for target in ("HuherkoRemote/Icons/mRemoteNG.ico", "HuherkoRemote/Resources/HuherkoRemote_Icon.ico", "HuherkoRemote.Installer/Installer/Resources/AppIcon.ico"):
     write(target, icon)
 
 # The icon of the main window is embedded in its resource file.
-embed("mRemoteNG/UI/Forms/frmMain.resx", "$this.Icon", icon)
+embed("HuherkoRemote/UI/Forms/frmMain.resx", "$this.Icon", icon)
 
 header = svg(450, 120, f'<rect width="450" height="120" fill="{DARK}"/>' + placed(8, 8, 0.4, LIGHT, TEAL)
              + name(110, 64, 38, TEAL, LIGHT)
              + f'<text x="112" y="90" font-family="Inter" font-size="16" fill="{LIGHT}">Based on mRemoteNG</text>')
-write("mRemoteNG/Resources/Header_dark.png", png(header))
+write("HuherkoRemote/Resources/Header_dark.png", png(header))
 for size in (150, 70):
     tile = svg(256, 256, f'<rect width="256" height="256" fill="{DARK}"/>' + placed(38, 38, 0.7, LIGHT, TEAL))
-    write(f"mRemoteNG/VisualElements_{size}.png", png(tile, size))
-write("mRemoteNGInstaller/Installer/Resources/Installer_Header.png",
+    write(f"HuherkoRemote/VisualElements_{size}.png", png(tile, size))
+write("HuherkoRemote.Installer/Installer/Resources/Installer_Header.png",
       png(svg(497, 57, f'<rect width="497" height="57" fill="{LIGHT}"/>' + placed(284, 6, 0.17, DARK, INK) + name(484, 36, 19, INK, DARK, "end"))))
-write("mRemoteNGInstaller/Installer/Resources/Installer_Side.png",
+write("HuherkoRemote.Installer/Installer/Resources/Installer_Side.png",
       png(svg(493, 312, f'<rect width="493" height="312" fill="#FFFFFF"/><rect width="164" height="312" fill="{LIGHT}"/>'
               + placed(18, 160, 0.5, DARK, INK) + name(82, 296, 15, INK, DARK, "middle"))))
-write("mRemoteNGDocumentation/logo.png", png(ICON))
+write("HuherkoRemote.Documentation/logo.png", png(ICON))

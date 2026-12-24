@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 using ExternalConnectors.OP;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.ExternalConnectors;
+namespace HuherkoRemote.Tests.ExternalConnectors;
 
 public class OnePasswordCliTests
 {

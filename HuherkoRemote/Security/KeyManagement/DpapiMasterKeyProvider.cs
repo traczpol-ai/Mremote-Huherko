@@ -6,7 +6,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace mRemoteNG.Security.KeyManagement
+namespace HuherkoRemote.Security.KeyManagement
 {
     /// <summary>
     /// Uses Windows DPAPI (user-scoped) to store and retrieve a master key
@@ -25,7 +25,7 @@ namespace mRemoteNG.Security.KeyManagement
 
         /// <param name="protectedFilePath">
         /// Path to the DPAPI-protected file that stores the master key.
-        /// Defaults to <c>{SettingsPath}\mremoteng.dpapi.bin</c>.
+        /// Defaults to <c>{SettingsPath}\HuherkoRemote.dpapi.bin</c>.
         /// </param>
         public DpapiMasterKeyProvider(string protectedFilePath)
         {

@@ -1,25 +1,25 @@
 <Project DefaultTargets="Build">
   <!--
-    Builds the plugins that come with mRemoteNG and puts them into the Plugins folder of an application
-    build. Build mRemoteNG.csproj first, with the same configuration and platform:
+    Builds the plugins that come with Huherko Remote and puts them into the Plugins folder of an application
+    build. Build HuherkoRemote.csproj first, with the same configuration and platform:
 
-      msbuild mRemoteNG.Plugins.proj /restore /p:Configuration=Release /p:Platform=x64
+      msbuild HuherkoRemote.Plugins.proj /restore /p:Configuration=Release /p:Platform=x64
 
-    A new plugin belongs in this list and in the one in Installer.wixproj. mRemoteNG.Plugins.sln is for
+    A new plugin belongs in this list and in the one in Installer.wixproj. HuherkoRemote.Plugins.sln is for
     development and also has the tests.
   -->
   <PropertyGroup>
     <Configuration Condition="'$(Configuration)' == ''">Release</Configuration>
     <Platform Condition="'$(Platform)' == ''">x64</Platform>
-    <AppOutputDirectory Condition="'$(AppOutputDirectory)' == ''">$(MSBuildThisFileDirectory)mRemoteNG\bin\$(Platform)\$(Configuration)</AppOutputDirectory>
+    <AppOutputDirectory Condition="'$(AppOutputDirectory)' == ''">$(MSBuildThisFileDirectory)HuherkoRemote\bin\$(Platform)\$(Configuration)</AppOutputDirectory>
   </PropertyGroup>
 
   <ItemGroup>
-    <PluginProject Include="mRemoteNG.Plugins.ARD\mRemoteNG.Plugins.ARD.csproj" />
-    <PluginProject Include="mRemoteNG.Plugins.AWS\mRemoteNG.Plugins.AWS.csproj" />
-    <PluginProject Include="mRemoteNG.Plugins.MultiAddress\mRemoteNG.Plugins.MultiAddress.csproj" />
-    <PluginProject Include="mRemoteNG.Plugins.PortScan\mRemoteNG.Plugins.PortScan.csproj" />
-    <PluginProject Include="mRemoteNG.Plugins.SshTransfer\mRemoteNG.Plugins.SshTransfer.csproj" />
+    <PluginProject Include="HuherkoRemote.Plugins.ARD\HuherkoRemote.Plugins.ARD.csproj" />
+    <PluginProject Include="HuherkoRemote.Plugins.AWS\HuherkoRemote.Plugins.AWS.csproj" />
+    <PluginProject Include="HuherkoRemote.Plugins.MultiAddress\HuherkoRemote.Plugins.MultiAddress.csproj" />
+    <PluginProject Include="HuherkoRemote.Plugins.PortScan\HuherkoRemote.Plugins.PortScan.csproj" />
+    <PluginProject Include="HuherkoRemote.Plugins.SshTransfer\HuherkoRemote.Plugins.SshTransfer.csproj" />
   </ItemGroup>
 
   <Target Name="Restore">

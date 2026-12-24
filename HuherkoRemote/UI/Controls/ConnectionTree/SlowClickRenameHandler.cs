@@ -1,11 +1,11 @@
 ﻿using System;
-using mRemoteNG.Connection;
-using mRemoteNG.Config.Putty;
-using mRemoteNG.Tree.Root;
-using mRemoteNG.Tree.ClickHandlers;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Config.Putty;
+using HuherkoRemote.Tree.Root;
+using HuherkoRemote.Tree.ClickHandlers;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.UI.Controls.ConnectionTree
+namespace HuherkoRemote.UI.Controls.ConnectionTree
 {
     /// <summary>
     /// Tracks mouse clicks on tree nodes and triggers an inline rename

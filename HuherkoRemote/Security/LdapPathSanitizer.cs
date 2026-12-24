@@ -1,7 +1,7 @@
 using System;
 using System.Text;
 
-namespace mRemoteNG.Security
+namespace HuherkoRemote.Security
 {
     /// <summary>
     /// Provides methods to sanitize LDAP distinguished names and filter values to prevent LDAP injection attacks.

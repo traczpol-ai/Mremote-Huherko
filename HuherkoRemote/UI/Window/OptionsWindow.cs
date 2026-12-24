@@ -1,13 +1,13 @@
 ﻿using System;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
-using mRemoteNG.App;
-using mRemoteNG.Themes;
-using mRemoteNG.UI.Forms;
+using HuherkoRemote.App;
+using HuherkoRemote.Themes;
+using HuherkoRemote.UI.Forms;
 using WeifenLuo.WinFormsUI.Docking;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Resources.Language;
 
-namespace mRemoteNG.UI.Window
+namespace HuherkoRemote.UI.Window
 {
     [SupportedOSPlatform("windows")]
     public partial class OptionsWindow : BaseWindow
@@ -163,7 +163,7 @@ namespace mRemoteNG.UI.Window
 
         /// <summary>
         /// Asks whether to save the options that were changed but not saved yet, and saves or
-        /// discards them. Also called when mRemoteNG exits, which does not close this window.
+        /// discards them. Also called when Huherko Remote exits, which does not close this window.
         /// </summary>
         /// <returns>false if the user chose Cancel.</returns>
         internal bool ConfirmUnsavedChanges()

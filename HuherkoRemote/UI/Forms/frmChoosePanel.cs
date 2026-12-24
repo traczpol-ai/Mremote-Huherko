@@ -1,11 +1,11 @@
 ﻿using System.Windows.Forms;
-using mRemoteNG.App;
-using mRemoteNG.Themes;
-using mRemoteNG.UI.Panels;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.App;
+using HuherkoRemote.Themes;
+using HuherkoRemote.UI.Panels;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.UI.Forms
+namespace HuherkoRemote.UI.Forms
 {
     [SupportedOSPlatform("windows")]
     public partial class FrmChoosePanel

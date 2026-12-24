@@ -1,4 +1,4 @@
-namespace mRemoteNG.PluginContracts;
+namespace HuherkoRemote.PluginContracts;
 
 public enum PluginContextMenuGroup
 {

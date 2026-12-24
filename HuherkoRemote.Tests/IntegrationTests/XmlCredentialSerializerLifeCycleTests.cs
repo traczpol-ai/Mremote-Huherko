@@ -1,8 +1,8 @@
-﻿using mRemoteNG.Config.Serializers;
-using mRemoteNG.Config.Serializers.CredentialSerializer;
-using mRemoteNG.Credential;
-using mRemoteNG.Security;
-using mRemoteNG.Security.Factories;
+﻿using HuherkoRemote.Config.Serializers;
+using HuherkoRemote.Config.Serializers.CredentialSerializer;
+using HuherkoRemote.Credential;
+using HuherkoRemote.Security;
+using HuherkoRemote.Security.Factories;
 using NSubstitute;
 using NUnit.Framework;
 using System;
@@ -10,7 +10,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Security;
 
-namespace mRemoteNGTests.IntegrationTests
+namespace HuherkoRemote.Tests.IntegrationTests
 {
     public class XmlCredentialSerializerLifeCycleTests
     {

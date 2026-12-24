@@ -5,7 +5,7 @@ using System.Runtime.Versioning;
 
 // ReSharper disable ArrangeAccessorOwnerBody
 
-namespace mRemoteNG.Connection.Protocol
+namespace HuherkoRemote.Connection.Protocol
 {
     [SupportedOSPlatform("windows")]
     public class ProtocolList : CollectionBase, INotifyCollectionChanged

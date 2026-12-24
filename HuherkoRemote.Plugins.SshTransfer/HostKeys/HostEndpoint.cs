@@ -5,7 +5,7 @@ using System.Linq;
 using System.Net;
 using System.Net.Sockets;
 
-namespace mRemoteNG.Plugins.SshTransfer.HostKeys;
+namespace HuherkoRemote.Plugins.SshTransfer.HostKeys;
 
 /// <summary>
 /// The identity of an SSH server: canonical host and port. A trusted host key is bound to both.

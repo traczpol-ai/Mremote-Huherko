@@ -1,9 +1,9 @@
 ﻿using System;
-using mRemoteNG.Connection;
-using mRemoteNG.Container;
-using mRemoteNG.UI.Controls.ConnectionTree;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Container;
+using HuherkoRemote.UI.Controls.ConnectionTree;
 
-namespace mRemoteNG.Tree.ClickHandlers
+namespace HuherkoRemote.Tree.ClickHandlers
 {
     public class ExpandNodeClickHandler : ITreeNodeClickHandler<ConnectionInfo>
     {

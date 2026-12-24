@@ -4,11 +4,11 @@ using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.Versioning;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Tree;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Tree;
 
-namespace mRemoteNG.Container
+namespace HuherkoRemote.Container
 {
     [SupportedOSPlatform("windows")]
     [DefaultProperty("Name")]

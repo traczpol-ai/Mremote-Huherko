@@ -5,9 +5,9 @@ using System.Linq;
 using System.Runtime.Versioning;
 using System.Security;
 using System.Threading.Tasks;
-using mRemoteNG.Security.KeyManagement;
+using HuherkoRemote.Security.KeyManagement;
 
-namespace mRemoteNG.Config.Settings.Store
+namespace HuherkoRemote.Config.Settings.Store
 {
     /// <summary>
     /// Orchestrates the settings store initialisation workflow:
@@ -19,7 +19,7 @@ namespace mRemoteNG.Config.Settings.Store
     [SupportedOSPlatform("windows")]
     public class SettingsStoreInitializer
     {
-        public const string SettingsDatabaseFileName = "mremoteng.settings.db";
+        public const string SettingsDatabaseFileName = "HuherkoRemote.settings.db";
 
         private readonly string _settingsDbPath;
         private readonly string _keystorePath;
@@ -36,8 +36,8 @@ namespace mRemoteNG.Config.Settings.Store
             _keyProviders = keyProviders ?? throw new ArgumentNullException(nameof(keyProviders));
 
             _settingsDbPath = Path.Combine(settingsPath, SettingsDatabaseFileName);
-            _keystorePath = Path.Combine(settingsPath, "mremoteng.keystore.json");
-            _dpapiFilePath = Path.Combine(settingsPath, "mremoteng.dpapi.bin");
+            _keystorePath = Path.Combine(settingsPath, "HuherkoRemote.keystore.json");
+            _dpapiFilePath = Path.Combine(settingsPath, "HuherkoRemote.dpapi.bin");
         }
 
         /// <summary>

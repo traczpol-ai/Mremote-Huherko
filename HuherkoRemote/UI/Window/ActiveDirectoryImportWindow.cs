@@ -2,13 +2,13 @@
 using System.Linq;
 using System.Windows.Forms;
 using WeifenLuo.WinFormsUI.Docking;
-using mRemoteNG.App;
-using mRemoteNG.Container;
-using mRemoteNG.Themes;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.App;
+using HuherkoRemote.Container;
+using HuherkoRemote.Themes;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.UI.Window
+namespace HuherkoRemote.UI.Window
 {
     [SupportedOSPlatform("windows")]
     public partial class ActiveDirectoryImportWindow : BaseWindow

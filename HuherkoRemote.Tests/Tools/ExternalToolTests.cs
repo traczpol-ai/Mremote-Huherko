@@ -1,11 +1,11 @@
 using System;
 using System.Diagnostics;
 using System.Reflection;
-using mRemoteNG.Connection;
-using mRemoteNG.Tools;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Tools;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Tools
+namespace HuherkoRemote.Tests.Tools
 {
     [TestFixture]
     public class ExternalToolTests

@@ -3,20 +3,20 @@ using System.Drawing;
 using System.Reflection;
 using System.Threading;
 using System.Windows.Forms;
-using mRemoteNG.App;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.PluginContracts;
-using mRemoteNG.Plugins;
-using mRemoteNG.UI;
-using mRemoteNG.UI.Tabs;
-using mRemoteNG.UI.Window;
+using HuherkoRemote.App;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.PluginContracts;
+using HuherkoRemote.Plugins;
+using HuherkoRemote.UI;
+using HuherkoRemote.UI.Tabs;
+using HuherkoRemote.UI.Window;
 using NSubstitute;
 using NUnit.Framework;
 using WeifenLuo.WinFormsUI.Docking;
 using WeifenLuo.WinFormsUI.ThemeVS2015;
 
-namespace mRemoteNGTests.UI.Window
+namespace HuherkoRemote.Tests.UI.Window
 {
     [TestFixture]
     [Apartment(ApartmentState.STA)]

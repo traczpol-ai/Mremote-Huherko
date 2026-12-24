@@ -5,14 +5,14 @@ using System.Linq;
 using System.Runtime.Versioning;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using mRemoteNG.App;
-using mRemoteNG.App.Info;
-using mRemoteNG.Config.Settings;
-using mRemoteNG.Config.Settings.Store;
-using mRemoteNG.Resources.Language;
-using mRemoteNG.Themes;
+using HuherkoRemote.App;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.Config.Settings;
+using HuherkoRemote.Config.Settings.Store;
+using HuherkoRemote.Resources.Language;
+using HuherkoRemote.Themes;
 
-namespace mRemoteNG.UI.Forms.OptionsPages
+namespace HuherkoRemote.UI.Forms.OptionsPages
 {
     [SupportedOSPlatform("windows")]
     public sealed partial class OptionsManagementPage : OptionsPage

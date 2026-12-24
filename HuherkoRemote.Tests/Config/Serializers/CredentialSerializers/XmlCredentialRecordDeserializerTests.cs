@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Linq;
-using mRemoteNG.Config.Serializers.CredentialSerializer;
-using mRemoteNG.Security;
+using HuherkoRemote.Config.Serializers.CredentialSerializer;
+using HuherkoRemote.Security;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Serializers.CredentialSerializers;
+namespace HuherkoRemote.Tests.Config.Serializers.CredentialSerializers;
 
 public class XmlCredentialRecordDeserializerTests
 {

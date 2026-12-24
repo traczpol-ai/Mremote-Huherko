@@ -1,9 +1,9 @@
 ﻿using System.Windows;
 using System.Windows.Forms;
-using mRemoteNG.Themes;
-using mRemoteNG.UI.Controls;
+using HuherkoRemote.Themes;
+using HuherkoRemote.UI.Controls;
 
-namespace mRemoteNG.UI.Forms
+namespace HuherkoRemote.UI.Forms
 {
     partial class FrmOptions
     {
@@ -39,13 +39,13 @@ namespace mRemoteNG.UI.Forms
         private void InitializeComponent()
         {
             this.pnlBottom = new System.Windows.Forms.Panel();
-            this.btnApply = new mRemoteNG.UI.Controls.MrngButton();
-            this.btnCancel = new mRemoteNG.UI.Controls.MrngButton();
-            this.btnOK = new mRemoteNG.UI.Controls.MrngButton();
+            this.btnApply = new HuherkoRemote.UI.Controls.HuherkoButton();
+            this.btnCancel = new HuherkoRemote.UI.Controls.HuherkoButton();
+            this.btnOK = new HuherkoRemote.UI.Controls.HuherkoButton();
             this.splitter1 = new System.Windows.Forms.Splitter();
             this.splitter2 = new System.Windows.Forms.Splitter();
             this.pnlMain = new System.Windows.Forms.Panel();
-            this.lstOptionPages = new mRemoteNG.UI.Controls.MrngListView();
+            this.lstOptionPages = new HuherkoRemote.UI.Controls.HuherkoListView();
             this.PageName = new BrightIdeasSoftware.OLVColumn();
             this.pnlBottom.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.lstOptionPages)).BeginInit();
@@ -64,7 +64,7 @@ namespace mRemoteNG.UI.Forms
             // 
             // btnApply
             // 
-            this.btnApply._mice = mRemoteNG.UI.Controls.MrngButton.MouseState.OUT;
+            this.btnApply._mice = HuherkoRemote.UI.Controls.HuherkoButton.MouseState.OUT;
             this.btnApply.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnApply.Location = new System.Drawing.Point(677, 5);
             this.btnApply.Name = "btnApply";
@@ -76,7 +76,7 @@ namespace mRemoteNG.UI.Forms
             // 
             // btnCancel
             // 
-            this.btnCancel._mice = mRemoteNG.UI.Controls.MrngButton.MouseState.OUT;
+            this.btnCancel._mice = HuherkoRemote.UI.Controls.HuherkoButton.MouseState.OUT;
             this.btnCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnCancel.Location = new System.Drawing.Point(596, 5);
             this.btnCancel.Name = "btnCancel";
@@ -88,7 +88,7 @@ namespace mRemoteNG.UI.Forms
             // 
             // btnOK
             // 
-            this.btnOK._mice = mRemoteNG.UI.Controls.MrngButton.MouseState.OUT;
+            this.btnOK._mice = HuherkoRemote.UI.Controls.HuherkoButton.MouseState.OUT;
             this.btnOK.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnOK.Location = new System.Drawing.Point(515, 5);
             this.btnOK.Name = "btnOK";
@@ -188,12 +188,12 @@ namespace mRemoteNG.UI.Forms
 
         private System.Windows.Forms.Panel pnlBottom;
         private System.Windows.Forms.Splitter splitter1;
-        private Controls.MrngListView lstOptionPages;
+        private Controls.HuherkoListView lstOptionPages;
         private System.Windows.Forms.Splitter splitter2;
         private System.Windows.Forms.Panel pnlMain;
-        private MrngButton btnOK;
-        private MrngButton btnCancel;
+        private HuherkoButton btnOK;
+        private HuherkoButton btnCancel;
         private BrightIdeasSoftware.OLVColumn PageName;
-        private MrngButton btnApply;
+        private HuherkoButton btnApply;
     }
 }

@@ -1,13 +1,13 @@
 ﻿using System;
 using System.Data;
 using System.Data.Odbc;
-using mRemoteNG.Config.DatabaseConnectors;
-using mRemoteNG.Messages;
-using mRemoteNG.App;
+using HuherkoRemote.Config.DatabaseConnectors;
+using HuherkoRemote.Messages;
+using HuherkoRemote.App;
 using MySql.Data.MySqlClient;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Config.DataProviders
+namespace HuherkoRemote.Config.DataProviders
 {
     [SupportedOSPlatform("windows")]
     public class SqlDataProvider(IDatabaseConnector databaseConnector) : IDataProvider<DataTable>

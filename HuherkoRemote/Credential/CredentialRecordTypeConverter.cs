@@ -3,10 +3,10 @@ using System.ComponentModel;
 using System.Globalization;
 using System.Linq;
 using System.Runtime.Versioning;
-using mRemoteNG.App;
+using HuherkoRemote.App;
 
 
-namespace mRemoteNG.Credential
+namespace HuherkoRemote.Credential
 {
     [SupportedOSPlatform("windows")]
     public class CredentialRecordTypeConverter : TypeConverter

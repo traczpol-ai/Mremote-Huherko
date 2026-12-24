@@ -4,18 +4,18 @@ using System.IO;
 using System.Linq;
 using System.Runtime.Versioning;
 using System.Security;
-using mRemoteNG.App;
-using mRemoteNG.Config.Connections;
-using mRemoteNG.Config.UserProfiles;
-using mRemoteNG.Security;
-using mRemoteNG.Security.SymmetricEncryption;
-using mRemoteNG.Tools;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
-using mRemoteNGTests.Properties;
+using HuherkoRemote.App;
+using HuherkoRemote.Config.Connections;
+using HuherkoRemote.Config.UserProfiles;
+using HuherkoRemote.Security;
+using HuherkoRemote.Security.SymmetricEncryption;
+using HuherkoRemote.Tools;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
+using HuherkoRemote.Tests.Properties;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Connections;
+namespace HuherkoRemote.Tests.Config.Connections;
 
 [SupportedOSPlatform("windows")]
 [NonParallelizable]
@@ -25,7 +25,7 @@ public class ProfileConnectionsLoaderTests
     [Test]
     public void ConnectionsProtectedWithAPasswordAreRefused()
     {
-        string databasePath = Path.Combine(Path.GetTempPath(), $"mremoteng_profile_loader_{Guid.NewGuid()}.db");
+        string databasePath = Path.Combine(Path.GetTempPath(), $"huherko_profile_loader_{Guid.NewGuid()}.db");
         bool wasLoaded = Runtime.ConnectionsService.IsConnectionsFileLoaded;
         try
         {
@@ -34,7 +34,7 @@ public class ProfileConnectionsLoaderTests
                 new AeadCryptographyProvider { KeyDerivationIterations = 10_000 },
                 "profile password".ConvertToSecureString(),
                 ProfileAccessLevel.Write);
-            provider.Save(Resources.confCons_v2_6_passwordis_Password);
+            provider.Save(Properties.Resources.confCons_v2_6_passwordis_Password);
 
             Assert.That(() => new ProfileConnectionsLoader(provider, () => Optional<SecureString>.Empty).Load(), Throws.TypeOf<EncryptionException>());
         }
@@ -52,7 +52,7 @@ public class ProfileConnectionsLoaderTests
         ConnectionTreeModel loaded = null;
         int prompts = 0;
         KeepingTheLoadedState(() => loaded = new ProfileConnectionsLoader(
-            new ProfileStub(Resources.confCons_v2_6_passwordis_Password),
+            new ProfileStub(Properties.Resources.confCons_v2_6_passwordis_Password),
             Answers([.. Enumerable.Repeat("wrong password", wrongAnswers), "Password"], () => prompts++)).Load());
 
         RootNodeInfo root = loaded.RootNodes.OfType<RootNodeInfo>().Single();
@@ -68,7 +68,7 @@ public class ProfileConnectionsLoaderTests
     public void WithoutTheCorrectPasswordTheProfileIsRefusedAndLeftAsItWas(string answer, int answerCount, int expectedPrompts)
     {
         string[] answers = Enumerable.Repeat(answer, answerCount).ToArray();
-        ProfileStub profile = new(Resources.confCons_v2_6_passwordis_Password);
+        ProfileStub profile = new(Properties.Resources.confCons_v2_6_passwordis_Password);
         int prompts = 0;
 
         KeepingTheLoadedState(() =>
@@ -90,7 +90,7 @@ public class ProfileConnectionsLoaderTests
         ConnectionTreeModel loaded = null;
         int prompts = 0;
         KeepingTheLoadedState(() => loaded = new ProfileConnectionsLoader(
-            new ProfileStub(Resources.confCons_v2_6), Answers([], () => prompts++)).Load());
+            new ProfileStub(Properties.Resources.confCons_v2_6), Answers([], () => prompts++)).Load());
 
         Assert.That(loaded.RootNodes.Single().Children, Is.Not.Empty);
         Assert.That(prompts, Is.Zero);

@@ -2,7 +2,7 @@
 using System.Threading;
 using Renci.SshNet;
 
-namespace mRemoteNG.Plugins.SshTransfer.HostKeys;
+namespace HuherkoRemote.Plugins.SshTransfer.HostKeys;
 
 /// <summary>
 /// Connects SSH.NET clients with host key verification.

@@ -1,4 +1,4 @@
-﻿namespace mRemoteNG.Connection.Protocol
+﻿namespace HuherkoRemote.Connection.Protocol
 {
     /// <summary>
     /// Signifies that a protocol supports View Only mode. When in View Only mode,

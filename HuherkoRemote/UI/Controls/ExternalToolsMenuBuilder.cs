@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
-using mRemoteNG.Tools;
+using HuherkoRemote.Tools;
 
-namespace mRemoteNG.UI.Controls
+namespace HuherkoRemote.UI.Controls
 {
     [SupportedOSPlatform("windows")]
     internal static class ExternalToolsMenuBuilder

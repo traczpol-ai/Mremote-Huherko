@@ -1,9 +1,9 @@
 ﻿using System.ComponentModel;
-using mRemoteNG.Connection;
+using HuherkoRemote.Connection;
 using NUnit.Framework;
 
 
-namespace mRemoteNGTests.Connection;
+namespace HuherkoRemote.Tests.Connection;
 
 public class ConnectionInfoComparerTests
 {

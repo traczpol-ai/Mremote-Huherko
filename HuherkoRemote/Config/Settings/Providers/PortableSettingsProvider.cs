@@ -32,11 +32,11 @@ using System.Collections.Specialized;
 using System.Xml;
 using System.IO;
 using System.Linq;
-using mRemoteNG.Security;
+using HuherkoRemote.Security;
 
-//using mRemoteNG.App;
+//using HuherkoRemote.App;
 
-namespace mRemoteNG.Config.Settings.Providers
+namespace HuherkoRemote.Config.Settings.Providers
 {
     public class PortableSettingsProvider : SettingsProvider, IApplicationSettingsProvider
     {

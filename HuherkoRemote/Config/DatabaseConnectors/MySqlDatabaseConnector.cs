@@ -5,7 +5,7 @@ using MySql.Data.MySqlClient;
 
 // ReSharper disable ArrangeAccessorOwnerBody
 
-namespace mRemoteNG.Config.DatabaseConnectors
+namespace HuherkoRemote.Config.DatabaseConnectors
 {
     public class MySqlDatabaseConnector : IDatabaseConnector
     {

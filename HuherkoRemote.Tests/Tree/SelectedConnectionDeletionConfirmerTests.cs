@@ -1,10 +1,10 @@
-﻿using mRemoteNG.Connection;
-using mRemoteNG.Tree;
+﻿using HuherkoRemote.Connection;
+using HuherkoRemote.Tree;
 using NUnit.Framework;
 using System.Windows.Forms;
 
 
-namespace mRemoteNGTests.Tree
+namespace HuherkoRemote.Tests.Tree
 {
     public class SelectedConnectionDeletionConfirmerTests
     {

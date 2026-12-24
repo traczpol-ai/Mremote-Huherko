@@ -1,17 +1,17 @@
 using System.Linq;
 using System.Security.Cryptography;
 using System.Xml.Linq;
-using mRemoteNG.Config.Serializers.ConnectionSerializers.Xml;
-using mRemoteNG.Connection;
-using mRemoteNG.Container;
-using mRemoteNG.Security;
-using mRemoteNG.Security.Factories;
-using mRemoteNG.Security.SymmetricEncryption;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Container;
+using HuherkoRemote.Security;
+using HuherkoRemote.Security.Factories;
+using HuherkoRemote.Security.SymmetricEncryption;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Serializers.ConnectionSerializers.Xml;
+namespace HuherkoRemote.Tests.Config.Serializers.ConnectionSerializers.Xml;
 
 // Nothing is inherited from the root, so a connection or folder directly below it uses its own password
 // even when its password is marked as inherited. Saving has to keep that password.

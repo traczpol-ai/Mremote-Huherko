@@ -4,9 +4,9 @@
 using System.Collections.Generic;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
-using mRemoteNG.App.Info;
+using HuherkoRemote.App.Info;
 
-namespace mRemoteNG.UI.Dialogs
+namespace HuherkoRemote.UI.Dialogs
 {
     /// <summary>
     /// A message or question in a window of its own, in the colors of the theme. It offers more than

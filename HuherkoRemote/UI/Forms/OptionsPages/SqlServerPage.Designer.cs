@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Windows.Forms;
-using mRemoteNG.UI.Controls;
+using HuherkoRemote.UI.Controls;
 
-namespace mRemoteNG.UI.Forms.OptionsPages
+namespace HuherkoRemote.UI.Forms.OptionsPages
 {
 
     public sealed partial class SqlServerPage : OptionsPage
@@ -28,79 +28,79 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             pnlSQLCon = new System.Windows.Forms.TableLayoutPanel();
             chkSQLReadOnly = new System.Windows.Forms.CheckBox();
             txtSQLAuthType = new ComboBox();
-            lblSQLAuthType = new MrngLabel();
-            lblSQLReadOnly = new MrngLabel();
-            lblSQLType = new MrngLabel();
+            lblSQLAuthType = new HuherkoLabel();
+            lblSQLReadOnly = new HuherkoLabel();
+            lblSQLType = new HuherkoLabel();
             txtSQLType = new ComboBox();
-            lblSQLServer = new MrngLabel();
-            lblSQLUsername = new MrngLabel();
-            lblSQLPassword = new MrngLabel();
-            txtSQLServer = new MrngTextBox();
-            txtSQLPassword = new MrngTextBox();
-            txtSQLUsername = new MrngTextBox();
+            lblSQLServer = new HuherkoLabel();
+            lblSQLUsername = new HuherkoLabel();
+            lblSQLPassword = new HuherkoLabel();
+            txtSQLServer = new HuherkoTextBox();
+            txtSQLPassword = new HuherkoTextBox();
+            txtSQLUsername = new HuherkoTextBox();
             tabPage2 = new System.Windows.Forms.TabPage();
             tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
-            txtSQLDatabaseName = new MrngTextBox();
-            lblSQLDatabaseName = new MrngLabel();
+            txtSQLDatabaseName = new HuherkoTextBox();
+            lblSQLDatabaseName = new HuherkoLabel();
             numericUpDown3 = new System.Windows.Forms.NumericUpDown();
             numericUpDown2 = new System.Windows.Forms.NumericUpDown();
-            mrngLabel19 = new MrngLabel();
-            mrngComboBox4 = new ComboBox();
-            mrngLabel18 = new MrngLabel();
-            mrngLabel1 = new MrngLabel();
-            mrngLabel9 = new MrngLabel();
+            huherkoLabel19 = new HuherkoLabel();
+            huherkoComboBox4 = new ComboBox();
+            huherkoLabel18 = new HuherkoLabel();
+            huherkoLabel1 = new HuherkoLabel();
+            huherkoLabel9 = new HuherkoLabel();
             numericUpDown1 = new System.Windows.Forms.NumericUpDown();
             tabPage3 = new System.Windows.Forms.TabPage();
             tableLayoutPanel3 = new System.Windows.Forms.TableLayoutPanel();
-            chkSQLTrustServerCertificate = new MrngCheckBox();
-            mrngLabel7 = new MrngLabel();
-            mrngTextBox5 = new MrngTextBox();
-            mrngLabel3 = new MrngLabel();
-            mrngComboBox2 = new ComboBox();
-            mrngCheckBox2 = new MrngCheckBox();
-            mrngCheckBox4 = new MrngCheckBox();
-            mrngCheckBox3 = new MrngCheckBox();
-            mrngComboBox3 = new ComboBox();
-            mrngLabel11 = new MrngLabel();
-            mrngLabel12 = new MrngLabel();
-            mrngLabel13 = new MrngLabel();
-            mrngLabel14 = new MrngLabel();
-            mrngLabel15 = new MrngLabel();
-            mrngTextBox8 = new MrngTextBox();
-            mrngLabel16 = new MrngLabel();
-            mrngLabel17 = new MrngLabel();
-            mrngTextBox11 = new MrngTextBox();
+            chkSQLTrustServerCertificate = new HuherkoCheckBox();
+            huherkoLabel7 = new HuherkoLabel();
+            huherkoTextBox5 = new HuherkoTextBox();
+            huherkoLabel3 = new HuherkoLabel();
+            huherkoComboBox2 = new ComboBox();
+            huherkoCheckBox2 = new HuherkoCheckBox();
+            huherkoCheckBox4 = new HuherkoCheckBox();
+            huherkoCheckBox3 = new HuherkoCheckBox();
+            huherkoComboBox3 = new ComboBox();
+            huherkoLabel11 = new HuherkoLabel();
+            huherkoLabel12 = new HuherkoLabel();
+            huherkoLabel13 = new HuherkoLabel();
+            huherkoLabel14 = new HuherkoLabel();
+            huherkoLabel15 = new HuherkoLabel();
+            huherkoTextBox8 = new HuherkoTextBox();
+            huherkoLabel16 = new HuherkoLabel();
+            huherkoLabel17 = new HuherkoLabel();
+            huherkoTextBox11 = new HuherkoTextBox();
             tabPage4 = new System.Windows.Forms.TabPage();
             tableLayoutPanel4 = new System.Windows.Forms.TableLayoutPanel();
             DCMSetuptxtmandatory4 = new System.Windows.Forms.Label();
             DCMSetuptxtmandatory3 = new System.Windows.Forms.Label();
             DCMSetuptxtmandatory2 = new System.Windows.Forms.Label();
             DCMSetuptxtmandatory1 = new System.Windows.Forms.Label();
-            DCMSetuptxtuserpwd = new MrngTextBox();
-            DCMSetuptxtuser = new MrngTextBox();
+            DCMSetuptxtuserpwd = new HuherkoTextBox();
+            DCMSetuptxtuser = new HuherkoTextBox();
             DCMSetuplbluserpwd = new System.Windows.Forms.Label();
             DCMSetuplbluser = new System.Windows.Forms.Label();
-            DCMSetuptxtdbname = new MrngTextBox();
+            DCMSetuptxtdbname = new HuherkoTextBox();
             DCMSetuplbldbname = new System.Windows.Forms.Label();
-            DCMSetuptxtadmpwd = new MrngTextBox();
+            DCMSetuptxtadmpwd = new HuherkoTextBox();
             DCMSetuplbladminpwd = new System.Windows.Forms.Label();
-            DCMSetuptxtadmuser = new MrngTextBox();
+            DCMSetuptxtadmuser = new HuherkoTextBox();
             DCMSetupRdBtnC = new System.Windows.Forms.RadioButton();
             DCMSetupRdBtnV = new System.Windows.Forms.RadioButton();
             DCMSetuplblschema = new System.Windows.Forms.Label();
             DCMSetupddschema = new System.Windows.Forms.ComboBox();
             DCMSetuplbladminuser = new System.Windows.Forms.Label();
             imgConnectionStatus = new System.Windows.Forms.PictureBox();
-            lblTestConnectionResults = new MrngLabel();
-            btnTestConnection = new MrngButton();
-            btnExpandOptions = new MrngButton();
+            lblTestConnectionResults = new HuherkoLabel();
+            btnTestConnection = new HuherkoButton();
+            btnExpandOptions = new HuherkoButton();
             tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
-            mrngTextBox2 = new MrngTextBox();
-            mrngLabel4 = new MrngLabel();
-            mrngLabel5 = new MrngLabel();
-            mrngTextBox1 = new MrngTextBox();
-            mrngLabel6 = new MrngLabel();
-            mrngTextBox4 = new MrngTextBox();
+            huherkoTextBox2 = new HuherkoTextBox();
+            huherkoLabel4 = new HuherkoLabel();
+            huherkoLabel5 = new HuherkoLabel();
+            huherkoTextBox1 = new HuherkoTextBox();
+            huherkoLabel6 = new HuherkoLabel();
+            huherkoTextBox4 = new HuherkoTextBox();
             label1 = new System.Windows.Forms.Label();
             picboxLogo = new System.Windows.Forms.PictureBox();
             chkUseSQLServer = new System.Windows.Forms.CheckBox();
@@ -379,11 +379,11 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             tableLayoutPanel2.Controls.Add(lblSQLDatabaseName, 0, 0);
             tableLayoutPanel2.Controls.Add(numericUpDown3, 1, 4);
             tableLayoutPanel2.Controls.Add(numericUpDown2, 1, 3);
-            tableLayoutPanel2.Controls.Add(mrngLabel19, 0, 2);
-            tableLayoutPanel2.Controls.Add(mrngComboBox4, 1, 1);
-            tableLayoutPanel2.Controls.Add(mrngLabel18, 0, 1);
-            tableLayoutPanel2.Controls.Add(mrngLabel1, 0, 3);
-            tableLayoutPanel2.Controls.Add(mrngLabel9, 0, 4);
+            tableLayoutPanel2.Controls.Add(huherkoLabel19, 0, 2);
+            tableLayoutPanel2.Controls.Add(huherkoComboBox4, 1, 1);
+            tableLayoutPanel2.Controls.Add(huherkoLabel18, 0, 1);
+            tableLayoutPanel2.Controls.Add(huherkoLabel1, 0, 3);
+            tableLayoutPanel2.Controls.Add(huherkoLabel9, 0, 4);
             tableLayoutPanel2.Controls.Add(numericUpDown1, 1, 2);
             tableLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Fill;
             tableLayoutPanel2.Location = new System.Drawing.Point(12, 12);
@@ -436,57 +436,57 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             numericUpDown2.TabIndex = 29;
             numericUpDown2.Value = new decimal(new int[] { 30, 0, 0, 0 });
             // 
-            // mrngLabel19
+            // huherkoLabel19
             // 
-            mrngLabel19.Dock = System.Windows.Forms.DockStyle.Fill;
-            mrngLabel19.Location = new System.Drawing.Point(3, 52);
-            mrngLabel19.Name = "mrngLabel19";
-            mrngLabel19.Size = new System.Drawing.Size(154, 26);
-            mrngLabel19.TabIndex = 27;
-            mrngLabel19.Text = "Network packet size (bytes):";
-            mrngLabel19.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            huherkoLabel19.Dock = System.Windows.Forms.DockStyle.Fill;
+            huherkoLabel19.Location = new System.Drawing.Point(3, 52);
+            huherkoLabel19.Name = "huherkoLabel19";
+            huherkoLabel19.Size = new System.Drawing.Size(154, 26);
+            huherkoLabel19.TabIndex = 27;
+            huherkoLabel19.Text = "Network packet size (bytes):";
+            huherkoLabel19.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // mrngComboBox4
+            // huherkoComboBox4
             // 
-            mrngComboBox4.Dock = System.Windows.Forms.DockStyle.Fill;
-            mrngComboBox4.DropDownStyle = ComboBoxStyle.DropDownList;
-            mrngComboBox4.FormattingEnabled = true;
-            mrngComboBox4.IntegralHeight = false;
-            mrngComboBox4.Items.AddRange(new object[] { "<default>", "Named Pipes", "Shared Memory", "TCP/IP" });
-            mrngComboBox4.Location = new System.Drawing.Point(193, 35);
-            mrngComboBox4.Name = "mrngComboBox4";
-            mrngComboBox4.Size = new System.Drawing.Size(404, 23);
-            mrngComboBox4.TabIndex = 26;
+            huherkoComboBox4.Dock = System.Windows.Forms.DockStyle.Fill;
+            huherkoComboBox4.DropDownStyle = ComboBoxStyle.DropDownList;
+            huherkoComboBox4.FormattingEnabled = true;
+            huherkoComboBox4.IntegralHeight = false;
+            huherkoComboBox4.Items.AddRange(new object[] { "<default>", "Named Pipes", "Shared Memory", "TCP/IP" });
+            huherkoComboBox4.Location = new System.Drawing.Point(193, 35);
+            huherkoComboBox4.Name = "huherkoComboBox4";
+            huherkoComboBox4.Size = new System.Drawing.Size(404, 23);
+            huherkoComboBox4.TabIndex = 26;
             // 
-            // mrngLabel18
+            // huherkoLabel18
             // 
-            mrngLabel18.Dock = System.Windows.Forms.DockStyle.Fill;
-            mrngLabel18.Location = new System.Drawing.Point(3, 26);
-            mrngLabel18.Name = "mrngLabel18";
-            mrngLabel18.Size = new System.Drawing.Size(154, 26);
-            mrngLabel18.TabIndex = 25;
-            mrngLabel18.Text = "Network protocol:";
-            mrngLabel18.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            huherkoLabel18.Dock = System.Windows.Forms.DockStyle.Fill;
+            huherkoLabel18.Location = new System.Drawing.Point(3, 26);
+            huherkoLabel18.Name = "huherkoLabel18";
+            huherkoLabel18.Size = new System.Drawing.Size(154, 26);
+            huherkoLabel18.TabIndex = 25;
+            huherkoLabel18.Text = "Network protocol:";
+            huherkoLabel18.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // mrngLabel1
+            // huherkoLabel1
             // 
-            mrngLabel1.Dock = System.Windows.Forms.DockStyle.Fill;
-            mrngLabel1.Location = new System.Drawing.Point(3, 78);
-            mrngLabel1.Name = "mrngLabel1";
-            mrngLabel1.Size = new System.Drawing.Size(154, 26);
-            mrngLabel1.TabIndex = 23;
-            mrngLabel1.Text = "Connection time-out (s):";
-            mrngLabel1.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            huherkoLabel1.Dock = System.Windows.Forms.DockStyle.Fill;
+            huherkoLabel1.Location = new System.Drawing.Point(3, 78);
+            huherkoLabel1.Name = "huherkoLabel1";
+            huherkoLabel1.Size = new System.Drawing.Size(154, 26);
+            huherkoLabel1.TabIndex = 23;
+            huherkoLabel1.Text = "Connection time-out (s):";
+            huherkoLabel1.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // mrngLabel9
+            // huherkoLabel9
             // 
-            mrngLabel9.Dock = System.Windows.Forms.DockStyle.Fill;
-            mrngLabel9.Location = new System.Drawing.Point(3, 104);
-            mrngLabel9.Name = "mrngLabel9";
-            mrngLabel9.Size = new System.Drawing.Size(154, 26);
-            mrngLabel9.TabIndex = 7;
-            mrngLabel9.Text = "Execution time-out (s):";
-            mrngLabel9.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            huherkoLabel9.Dock = System.Windows.Forms.DockStyle.Fill;
+            huherkoLabel9.Location = new System.Drawing.Point(3, 104);
+            huherkoLabel9.Name = "huherkoLabel9";
+            huherkoLabel9.Size = new System.Drawing.Size(154, 26);
+            huherkoLabel9.TabIndex = 7;
+            huherkoLabel9.Text = "Execution time-out (s):";
+            huherkoLabel9.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // numericUpDown1
             // 
@@ -517,23 +517,23 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 190F));
             tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             tableLayoutPanel3.Controls.Add(chkSQLTrustServerCertificate, 1, 8);
-            tableLayoutPanel3.Controls.Add(mrngLabel7, 0, 8);
-            tableLayoutPanel3.Controls.Add(mrngTextBox5, 1, 7);
-            tableLayoutPanel3.Controls.Add(mrngLabel3, 0, 7);
-            tableLayoutPanel3.Controls.Add(mrngComboBox2, 1, 6);
-            tableLayoutPanel3.Controls.Add(mrngCheckBox2, 1, 5);
-            tableLayoutPanel3.Controls.Add(mrngCheckBox4, 1, 1);
-            tableLayoutPanel3.Controls.Add(mrngCheckBox3, 1, 0);
-            tableLayoutPanel3.Controls.Add(mrngComboBox3, 1, 3);
-            tableLayoutPanel3.Controls.Add(mrngLabel11, 0, 3);
-            tableLayoutPanel3.Controls.Add(mrngLabel12, 0, 6);
-            tableLayoutPanel3.Controls.Add(mrngLabel13, 0, 0);
-            tableLayoutPanel3.Controls.Add(mrngLabel14, 0, 1);
-            tableLayoutPanel3.Controls.Add(mrngLabel15, 0, 2);
-            tableLayoutPanel3.Controls.Add(mrngTextBox8, 1, 2);
-            tableLayoutPanel3.Controls.Add(mrngLabel16, 0, 4);
-            tableLayoutPanel3.Controls.Add(mrngLabel17, 0, 5);
-            tableLayoutPanel3.Controls.Add(mrngTextBox11, 1, 4);
+            tableLayoutPanel3.Controls.Add(huherkoLabel7, 0, 8);
+            tableLayoutPanel3.Controls.Add(huherkoTextBox5, 1, 7);
+            tableLayoutPanel3.Controls.Add(huherkoLabel3, 0, 7);
+            tableLayoutPanel3.Controls.Add(huherkoComboBox2, 1, 6);
+            tableLayoutPanel3.Controls.Add(huherkoCheckBox2, 1, 5);
+            tableLayoutPanel3.Controls.Add(huherkoCheckBox4, 1, 1);
+            tableLayoutPanel3.Controls.Add(huherkoCheckBox3, 1, 0);
+            tableLayoutPanel3.Controls.Add(huherkoComboBox3, 1, 3);
+            tableLayoutPanel3.Controls.Add(huherkoLabel11, 0, 3);
+            tableLayoutPanel3.Controls.Add(huherkoLabel12, 0, 6);
+            tableLayoutPanel3.Controls.Add(huherkoLabel13, 0, 0);
+            tableLayoutPanel3.Controls.Add(huherkoLabel14, 0, 1);
+            tableLayoutPanel3.Controls.Add(huherkoLabel15, 0, 2);
+            tableLayoutPanel3.Controls.Add(huherkoTextBox8, 1, 2);
+            tableLayoutPanel3.Controls.Add(huherkoLabel16, 0, 4);
+            tableLayoutPanel3.Controls.Add(huherkoLabel17, 0, 5);
+            tableLayoutPanel3.Controls.Add(huherkoTextBox11, 1, 4);
             tableLayoutPanel3.Dock = System.Windows.Forms.DockStyle.Fill;
             tableLayoutPanel3.Location = new System.Drawing.Point(12, 12);
             tableLayoutPanel3.Name = "tableLayoutPanel3";
@@ -552,7 +552,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkSQLTrustServerCertificate
             // 
-            chkSQLTrustServerCertificate._mice = MrngCheckBox.MouseState.OUT;
+            chkSQLTrustServerCertificate._mice = HuherkoCheckBox.MouseState.OUT;
             chkSQLTrustServerCertificate.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
             chkSQLTrustServerCertificate.AutoSize = true;
             chkSQLTrustServerCertificate.Font = new System.Drawing.Font("Segoe UI", 8.25F);
@@ -562,185 +562,185 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             chkSQLTrustServerCertificate.TabIndex = 33;
             chkSQLTrustServerCertificate.UseVisualStyleBackColor = true;
             // 
-            // mrngLabel7
+            // huherkoLabel7
             // 
-            mrngLabel7.Dock = System.Windows.Forms.DockStyle.Fill;
-            mrngLabel7.Location = new System.Drawing.Point(3, 208);
-            mrngLabel7.Name = "mrngLabel7";
-            mrngLabel7.Size = new System.Drawing.Size(154, 26);
-            mrngLabel7.TabIndex = 32;
-            mrngLabel7.Text = "Trust server certificate:";
-            mrngLabel7.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            huherkoLabel7.Dock = System.Windows.Forms.DockStyle.Fill;
+            huherkoLabel7.Location = new System.Drawing.Point(3, 208);
+            huherkoLabel7.Name = "huherkoLabel7";
+            huherkoLabel7.Size = new System.Drawing.Size(154, 26);
+            huherkoLabel7.TabIndex = 32;
+            huherkoLabel7.Text = "Trust server certificate:";
+            huherkoLabel7.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // mrngTextBox5
+            // huherkoTextBox5
             // 
-            mrngTextBox5.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            mrngTextBox5.Dock = System.Windows.Forms.DockStyle.Fill;
-            mrngTextBox5.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            mrngTextBox5.Location = new System.Drawing.Point(193, 227);
-            mrngTextBox5.Name = "mrngTextBox5";
-            mrngTextBox5.Size = new System.Drawing.Size(404, 22);
-            mrngTextBox5.TabIndex = 31;
+            huherkoTextBox5.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            huherkoTextBox5.Dock = System.Windows.Forms.DockStyle.Fill;
+            huherkoTextBox5.Font = new System.Drawing.Font("Segoe UI", 8.25F);
+            huherkoTextBox5.Location = new System.Drawing.Point(193, 227);
+            huherkoTextBox5.Name = "huherkoTextBox5";
+            huherkoTextBox5.Size = new System.Drawing.Size(404, 22);
+            huherkoTextBox5.TabIndex = 31;
             // 
-            // mrngLabel3
+            // huherkoLabel3
             // 
-            mrngLabel3.Dock = System.Windows.Forms.DockStyle.Fill;
-            mrngLabel3.Location = new System.Drawing.Point(3, 182);
-            mrngLabel3.Name = "mrngLabel3";
-            mrngLabel3.Size = new System.Drawing.Size(154, 26);
-            mrngLabel3.TabIndex = 30;
-            mrngLabel3.Text = "Host name in certificate:";
-            mrngLabel3.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            huherkoLabel3.Dock = System.Windows.Forms.DockStyle.Fill;
+            huherkoLabel3.Location = new System.Drawing.Point(3, 182);
+            huherkoLabel3.Name = "huherkoLabel3";
+            huherkoLabel3.Size = new System.Drawing.Size(154, 26);
+            huherkoLabel3.TabIndex = 30;
+            huherkoLabel3.Text = "Host name in certificate:";
+            huherkoLabel3.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // mrngComboBox2
+            // huherkoComboBox2
             // 
-            mrngComboBox2.Dock = System.Windows.Forms.DockStyle.Fill;
-            mrngComboBox2.DropDownStyle = ComboBoxStyle.DropDownList;
-            mrngComboBox2.FormattingEnabled = true;
-            mrngComboBox2.IntegralHeight = false;
-            mrngComboBox2.Items.AddRange(new object[] { "Optional", "Mandatory", "Strict (SQL Server 2022 and Azure SQL)" });
-            mrngComboBox2.Location = new System.Drawing.Point(193, 195);
-            mrngComboBox2.Name = "mrngComboBox2";
-            mrngComboBox2.Size = new System.Drawing.Size(404, 23);
-            mrngComboBox2.TabIndex = 29;
+            huherkoComboBox2.Dock = System.Windows.Forms.DockStyle.Fill;
+            huherkoComboBox2.DropDownStyle = ComboBoxStyle.DropDownList;
+            huherkoComboBox2.FormattingEnabled = true;
+            huherkoComboBox2.IntegralHeight = false;
+            huherkoComboBox2.Items.AddRange(new object[] { "Optional", "Mandatory", "Strict (SQL Server 2022 and Azure SQL)" });
+            huherkoComboBox2.Location = new System.Drawing.Point(193, 195);
+            huherkoComboBox2.Name = "huherkoComboBox2";
+            huherkoComboBox2.Size = new System.Drawing.Size(404, 23);
+            huherkoComboBox2.TabIndex = 29;
             // 
-            // mrngCheckBox2
+            // huherkoCheckBox2
             // 
-            mrngCheckBox2._mice = MrngCheckBox.MouseState.OUT;
-            mrngCheckBox2.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
-            mrngCheckBox2.AutoSize = true;
-            mrngCheckBox2.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            mrngCheckBox2.Location = new System.Drawing.Point(163, 133);
-            mrngCheckBox2.Name = "mrngCheckBox2";
-            mrngCheckBox2.Size = new System.Drawing.Size(15, 20);
-            mrngCheckBox2.TabIndex = 27;
-            mrngCheckBox2.UseVisualStyleBackColor = true;
+            huherkoCheckBox2._mice = HuherkoCheckBox.MouseState.OUT;
+            huherkoCheckBox2.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            huherkoCheckBox2.AutoSize = true;
+            huherkoCheckBox2.Font = new System.Drawing.Font("Segoe UI", 8.25F);
+            huherkoCheckBox2.Location = new System.Drawing.Point(163, 133);
+            huherkoCheckBox2.Name = "huherkoCheckBox2";
+            huherkoCheckBox2.Size = new System.Drawing.Size(15, 20);
+            huherkoCheckBox2.TabIndex = 27;
+            huherkoCheckBox2.UseVisualStyleBackColor = true;
             // 
-            // mrngCheckBox4
+            // huherkoCheckBox4
             // 
-            mrngCheckBox4._mice = MrngCheckBox.MouseState.OUT;
-            mrngCheckBox4.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
-            mrngCheckBox4.AutoSize = true;
-            mrngCheckBox4.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            mrngCheckBox4.Location = new System.Drawing.Point(163, 29);
-            mrngCheckBox4.Name = "mrngCheckBox4";
-            mrngCheckBox4.Size = new System.Drawing.Size(15, 20);
-            mrngCheckBox4.TabIndex = 26;
-            mrngCheckBox4.UseVisualStyleBackColor = true;
+            huherkoCheckBox4._mice = HuherkoCheckBox.MouseState.OUT;
+            huherkoCheckBox4.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            huherkoCheckBox4.AutoSize = true;
+            huherkoCheckBox4.Font = new System.Drawing.Font("Segoe UI", 8.25F);
+            huherkoCheckBox4.Location = new System.Drawing.Point(163, 29);
+            huherkoCheckBox4.Name = "huherkoCheckBox4";
+            huherkoCheckBox4.Size = new System.Drawing.Size(15, 20);
+            huherkoCheckBox4.TabIndex = 26;
+            huherkoCheckBox4.UseVisualStyleBackColor = true;
             // 
-            // mrngCheckBox3
+            // huherkoCheckBox3
             // 
-            mrngCheckBox3._mice = MrngCheckBox.MouseState.OUT;
-            mrngCheckBox3.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
-            mrngCheckBox3.AutoSize = true;
-            mrngCheckBox3.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            mrngCheckBox3.Location = new System.Drawing.Point(163, 3);
-            mrngCheckBox3.Name = "mrngCheckBox3";
-            mrngCheckBox3.Size = new System.Drawing.Size(15, 20);
-            mrngCheckBox3.TabIndex = 25;
-            mrngCheckBox3.UseVisualStyleBackColor = true;
+            huherkoCheckBox3._mice = HuherkoCheckBox.MouseState.OUT;
+            huherkoCheckBox3.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            huherkoCheckBox3.AutoSize = true;
+            huherkoCheckBox3.Font = new System.Drawing.Font("Segoe UI", 8.25F);
+            huherkoCheckBox3.Location = new System.Drawing.Point(163, 3);
+            huherkoCheckBox3.Name = "huherkoCheckBox3";
+            huherkoCheckBox3.Size = new System.Drawing.Size(15, 20);
+            huherkoCheckBox3.TabIndex = 25;
+            huherkoCheckBox3.UseVisualStyleBackColor = true;
             // 
-            // mrngComboBox3
+            // huherkoComboBox3
             // 
-            mrngComboBox3.Dock = System.Windows.Forms.DockStyle.Fill;
-            mrngComboBox3.DropDownStyle = ComboBoxStyle.DropDownList;
-            mrngComboBox3.FormattingEnabled = true;
-            mrngComboBox3.IntegralHeight = false;
-            mrngComboBox3.Items.AddRange(new object[] { "None", "Host Guardian Service", "Microsoft Azure Attestation" });
-            mrngComboBox3.Location = new System.Drawing.Point(193, 99);
-            mrngComboBox3.Name = "mrngComboBox3";
-            mrngComboBox3.Size = new System.Drawing.Size(404, 23);
-            mrngComboBox3.TabIndex = 24;
+            huherkoComboBox3.Dock = System.Windows.Forms.DockStyle.Fill;
+            huherkoComboBox3.DropDownStyle = ComboBoxStyle.DropDownList;
+            huherkoComboBox3.FormattingEnabled = true;
+            huherkoComboBox3.IntegralHeight = false;
+            huherkoComboBox3.Items.AddRange(new object[] { "None", "Host Guardian Service", "Microsoft Azure Attestation" });
+            huherkoComboBox3.Location = new System.Drawing.Point(193, 99);
+            huherkoComboBox3.Name = "huherkoComboBox3";
+            huherkoComboBox3.Size = new System.Drawing.Size(404, 23);
+            huherkoComboBox3.TabIndex = 24;
             // 
-            // mrngLabel11
+            // huherkoLabel11
             // 
-            mrngLabel11.Dock = System.Windows.Forms.DockStyle.Fill;
-            mrngLabel11.Location = new System.Drawing.Point(3, 78);
-            mrngLabel11.Name = "mrngLabel11";
-            mrngLabel11.Size = new System.Drawing.Size(154, 26);
-            mrngLabel11.TabIndex = 23;
-            mrngLabel11.Text = "Protocol:";
-            mrngLabel11.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            huherkoLabel11.Dock = System.Windows.Forms.DockStyle.Fill;
+            huherkoLabel11.Location = new System.Drawing.Point(3, 78);
+            huherkoLabel11.Name = "huherkoLabel11";
+            huherkoLabel11.Size = new System.Drawing.Size(154, 26);
+            huherkoLabel11.TabIndex = 23;
+            huherkoLabel11.Text = "Protocol:";
+            huherkoLabel11.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // mrngLabel12
+            // huherkoLabel12
             // 
-            mrngLabel12.Dock = System.Windows.Forms.DockStyle.Fill;
-            mrngLabel12.Location = new System.Drawing.Point(3, 156);
-            mrngLabel12.Name = "mrngLabel12";
-            mrngLabel12.Size = new System.Drawing.Size(154, 26);
-            mrngLabel12.TabIndex = 22;
-            mrngLabel12.Text = "Encryption:";
-            mrngLabel12.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            huherkoLabel12.Dock = System.Windows.Forms.DockStyle.Fill;
+            huherkoLabel12.Location = new System.Drawing.Point(3, 156);
+            huherkoLabel12.Name = "huherkoLabel12";
+            huherkoLabel12.Size = new System.Drawing.Size(154, 26);
+            huherkoLabel12.TabIndex = 22;
+            huherkoLabel12.Text = "Encryption:";
+            huherkoLabel12.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // mrngLabel13
+            // huherkoLabel13
             // 
-            mrngLabel13.Dock = System.Windows.Forms.DockStyle.Fill;
-            mrngLabel13.Location = new System.Drawing.Point(3, 0);
-            mrngLabel13.Name = "mrngLabel13";
-            mrngLabel13.Size = new System.Drawing.Size(154, 26);
-            mrngLabel13.TabIndex = 20;
-            mrngLabel13.Text = "Enable Always Encrypted:";
-            mrngLabel13.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            huherkoLabel13.Dock = System.Windows.Forms.DockStyle.Fill;
+            huherkoLabel13.Location = new System.Drawing.Point(3, 0);
+            huherkoLabel13.Name = "huherkoLabel13";
+            huherkoLabel13.Size = new System.Drawing.Size(154, 26);
+            huherkoLabel13.TabIndex = 20;
+            huherkoLabel13.Text = "Enable Always Encrypted:";
+            huherkoLabel13.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // mrngLabel14
+            // huherkoLabel14
             // 
-            mrngLabel14.Dock = System.Windows.Forms.DockStyle.Fill;
-            mrngLabel14.Location = new System.Drawing.Point(3, 26);
-            mrngLabel14.Name = "mrngLabel14";
-            mrngLabel14.Size = new System.Drawing.Size(154, 26);
-            mrngLabel14.TabIndex = 3;
-            mrngLabel14.Text = "Enable secure enclaves:";
-            mrngLabel14.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            huherkoLabel14.Dock = System.Windows.Forms.DockStyle.Fill;
+            huherkoLabel14.Location = new System.Drawing.Point(3, 26);
+            huherkoLabel14.Name = "huherkoLabel14";
+            huherkoLabel14.Size = new System.Drawing.Size(154, 26);
+            huherkoLabel14.TabIndex = 3;
+            huherkoLabel14.Text = "Enable secure enclaves:";
+            huherkoLabel14.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // mrngLabel15
+            // huherkoLabel15
             // 
-            mrngLabel15.Dock = System.Windows.Forms.DockStyle.Fill;
-            mrngLabel15.Location = new System.Drawing.Point(3, 52);
-            mrngLabel15.Name = "mrngLabel15";
-            mrngLabel15.Size = new System.Drawing.Size(154, 26);
-            mrngLabel15.TabIndex = 5;
-            mrngLabel15.Text = "Enclave attestation:";
-            mrngLabel15.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            huherkoLabel15.Dock = System.Windows.Forms.DockStyle.Fill;
+            huherkoLabel15.Location = new System.Drawing.Point(3, 52);
+            huherkoLabel15.Name = "huherkoLabel15";
+            huherkoLabel15.Size = new System.Drawing.Size(154, 26);
+            huherkoLabel15.TabIndex = 5;
+            huherkoLabel15.Text = "Enclave attestation:";
+            huherkoLabel15.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // mrngTextBox8
+            // huherkoTextBox8
             // 
-            mrngTextBox8.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            mrngTextBox8.Dock = System.Windows.Forms.DockStyle.Fill;
-            mrngTextBox8.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            mrngTextBox8.Location = new System.Drawing.Point(193, 67);
-            mrngTextBox8.Name = "mrngTextBox8";
-            mrngTextBox8.Size = new System.Drawing.Size(404, 22);
-            mrngTextBox8.TabIndex = 6;
+            huherkoTextBox8.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            huherkoTextBox8.Dock = System.Windows.Forms.DockStyle.Fill;
+            huherkoTextBox8.Font = new System.Drawing.Font("Segoe UI", 8.25F);
+            huherkoTextBox8.Location = new System.Drawing.Point(193, 67);
+            huherkoTextBox8.Name = "huherkoTextBox8";
+            huherkoTextBox8.Size = new System.Drawing.Size(404, 22);
+            huherkoTextBox8.TabIndex = 6;
             // 
-            // mrngLabel16
+            // huherkoLabel16
             // 
-            mrngLabel16.Dock = System.Windows.Forms.DockStyle.Fill;
-            mrngLabel16.Location = new System.Drawing.Point(3, 104);
-            mrngLabel16.Name = "mrngLabel16";
-            mrngLabel16.Size = new System.Drawing.Size(154, 26);
-            mrngLabel16.TabIndex = 7;
-            mrngLabel16.Text = "URL:";
-            mrngLabel16.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            huherkoLabel16.Dock = System.Windows.Forms.DockStyle.Fill;
+            huherkoLabel16.Location = new System.Drawing.Point(3, 104);
+            huherkoLabel16.Name = "huherkoLabel16";
+            huherkoLabel16.Size = new System.Drawing.Size(154, 26);
+            huherkoLabel16.TabIndex = 7;
+            huherkoLabel16.Text = "URL:";
+            huherkoLabel16.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // mrngLabel17
+            // huherkoLabel17
             // 
-            mrngLabel17.Dock = System.Windows.Forms.DockStyle.Fill;
-            mrngLabel17.Location = new System.Drawing.Point(3, 130);
-            mrngLabel17.Name = "mrngLabel17";
-            mrngLabel17.Size = new System.Drawing.Size(154, 26);
-            mrngLabel17.TabIndex = 9;
-            mrngLabel17.Text = "Enable MARS:";
-            mrngLabel17.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            huherkoLabel17.Dock = System.Windows.Forms.DockStyle.Fill;
+            huherkoLabel17.Location = new System.Drawing.Point(3, 130);
+            huherkoLabel17.Name = "huherkoLabel17";
+            huherkoLabel17.Size = new System.Drawing.Size(154, 26);
+            huherkoLabel17.TabIndex = 9;
+            huherkoLabel17.Text = "Enable MARS:";
+            huherkoLabel17.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // mrngTextBox11
+            // huherkoTextBox11
             // 
-            mrngTextBox11.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            mrngTextBox11.Dock = System.Windows.Forms.DockStyle.Fill;
-            mrngTextBox11.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            mrngTextBox11.Location = new System.Drawing.Point(193, 131);
-            mrngTextBox11.Name = "mrngTextBox11";
-            mrngTextBox11.Size = new System.Drawing.Size(404, 22);
-            mrngTextBox11.TabIndex = 8;
+            huherkoTextBox11.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            huherkoTextBox11.Dock = System.Windows.Forms.DockStyle.Fill;
+            huherkoTextBox11.Font = new System.Drawing.Font("Segoe UI", 8.25F);
+            huherkoTextBox11.Location = new System.Drawing.Point(193, 131);
+            huherkoTextBox11.Name = "huherkoTextBox11";
+            huherkoTextBox11.Size = new System.Drawing.Size(404, 22);
+            huherkoTextBox11.TabIndex = 8;
             // 
             // tabPage4
             // 
@@ -1018,7 +1018,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // btnTestConnection
             // 
-            btnTestConnection._mice = MrngButton.MouseState.OUT;
+            btnTestConnection._mice = HuherkoButton.MouseState.OUT;
             btnTestConnection.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             btnTestConnection.Location = new System.Drawing.Point(413, 108);
             btnTestConnection.Name = "btnTestConnection";
@@ -1030,7 +1030,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // btnExpandOptions
             // 
-            btnExpandOptions._mice = MrngButton.MouseState.OUT;
+            btnExpandOptions._mice = HuherkoButton.MouseState.OUT;
             btnExpandOptions.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             btnExpandOptions.Location = new System.Drawing.Point(535, 108);
             btnExpandOptions.Name = "btnExpandOptions";
@@ -1045,12 +1045,12 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             tableLayoutPanel1.ColumnCount = 2;
             tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 170F));
             tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            tableLayoutPanel1.Controls.Add(mrngTextBox2, 1, 0);
-            tableLayoutPanel1.Controls.Add(mrngLabel4, 0, 0);
-            tableLayoutPanel1.Controls.Add(mrngLabel5, 0, 1);
-            tableLayoutPanel1.Controls.Add(mrngTextBox1, 1, 1);
-            tableLayoutPanel1.Controls.Add(mrngLabel6, 0, 2);
-            tableLayoutPanel1.Controls.Add(mrngTextBox4, 1, 2);
+            tableLayoutPanel1.Controls.Add(huherkoTextBox2, 1, 0);
+            tableLayoutPanel1.Controls.Add(huherkoLabel4, 0, 0);
+            tableLayoutPanel1.Controls.Add(huherkoLabel5, 0, 1);
+            tableLayoutPanel1.Controls.Add(huherkoTextBox1, 1, 1);
+            tableLayoutPanel1.Controls.Add(huherkoLabel6, 0, 2);
+            tableLayoutPanel1.Controls.Add(huherkoTextBox4, 1, 2);
             tableLayoutPanel1.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             tableLayoutPanel1.Enabled = false;
             tableLayoutPanel1.Location = new System.Drawing.Point(12, 12);
@@ -1063,65 +1063,65 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             tableLayoutPanel1.Size = new System.Drawing.Size(632, 90);
             tableLayoutPanel1.TabIndex = 28;
             // 
-            // mrngTextBox2
+            // huherkoTextBox2
             // 
-            mrngTextBox2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            mrngTextBox2.Dock = System.Windows.Forms.DockStyle.Fill;
-            mrngTextBox2.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            mrngTextBox2.Location = new System.Drawing.Point(173, 3);
-            mrngTextBox2.Name = "mrngTextBox2";
-            mrngTextBox2.Size = new System.Drawing.Size(456, 22);
-            mrngTextBox2.TabIndex = 24;
+            huherkoTextBox2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            huherkoTextBox2.Dock = System.Windows.Forms.DockStyle.Fill;
+            huherkoTextBox2.Font = new System.Drawing.Font("Segoe UI", 8.25F);
+            huherkoTextBox2.Location = new System.Drawing.Point(173, 3);
+            huherkoTextBox2.Name = "huherkoTextBox2";
+            huherkoTextBox2.Size = new System.Drawing.Size(456, 22);
+            huherkoTextBox2.TabIndex = 24;
             // 
-            // mrngLabel4
+            // huherkoLabel4
             // 
-            mrngLabel4.Dock = System.Windows.Forms.DockStyle.Fill;
-            mrngLabel4.Location = new System.Drawing.Point(3, 0);
-            mrngLabel4.Name = "mrngLabel4";
-            mrngLabel4.Size = new System.Drawing.Size(154, 26);
-            mrngLabel4.TabIndex = 23;
-            mrngLabel4.Text = "Server name or IP:";
-            mrngLabel4.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            huherkoLabel4.Dock = System.Windows.Forms.DockStyle.Fill;
+            huherkoLabel4.Location = new System.Drawing.Point(3, 0);
+            huherkoLabel4.Name = "huherkoLabel4";
+            huherkoLabel4.Size = new System.Drawing.Size(154, 26);
+            huherkoLabel4.TabIndex = 23;
+            huherkoLabel4.Text = "Server name or IP:";
+            huherkoLabel4.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // mrngLabel5
+            // huherkoLabel5
             // 
-            mrngLabel5.Dock = System.Windows.Forms.DockStyle.Fill;
-            mrngLabel5.Location = new System.Drawing.Point(3, 26);
-            mrngLabel5.Name = "mrngLabel5";
-            mrngLabel5.Size = new System.Drawing.Size(154, 26);
-            mrngLabel5.TabIndex = 5;
-            mrngLabel5.Text = "Database name:";
-            mrngLabel5.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            huherkoLabel5.Dock = System.Windows.Forms.DockStyle.Fill;
+            huherkoLabel5.Location = new System.Drawing.Point(3, 26);
+            huherkoLabel5.Name = "huherkoLabel5";
+            huherkoLabel5.Size = new System.Drawing.Size(154, 26);
+            huherkoLabel5.TabIndex = 5;
+            huherkoLabel5.Text = "Database name:";
+            huherkoLabel5.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // mrngTextBox1
+            // huherkoTextBox1
             // 
-            mrngTextBox1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            mrngTextBox1.Dock = System.Windows.Forms.DockStyle.Fill;
-            mrngTextBox1.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            mrngTextBox1.Location = new System.Drawing.Point(173, 33);
-            mrngTextBox1.Name = "mrngTextBox1";
-            mrngTextBox1.Size = new System.Drawing.Size(456, 22);
-            mrngTextBox1.TabIndex = 6;
+            huherkoTextBox1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            huherkoTextBox1.Dock = System.Windows.Forms.DockStyle.Fill;
+            huherkoTextBox1.Font = new System.Drawing.Font("Segoe UI", 8.25F);
+            huherkoTextBox1.Location = new System.Drawing.Point(173, 33);
+            huherkoTextBox1.Name = "huherkoTextBox1";
+            huherkoTextBox1.Size = new System.Drawing.Size(456, 22);
+            huherkoTextBox1.TabIndex = 6;
             // 
-            // mrngLabel6
+            // huherkoLabel6
             // 
-            mrngLabel6.Dock = System.Windows.Forms.DockStyle.Fill;
-            mrngLabel6.Location = new System.Drawing.Point(3, 52);
-            mrngLabel6.Name = "mrngLabel6";
-            mrngLabel6.Size = new System.Drawing.Size(154, 26);
-            mrngLabel6.TabIndex = 7;
-            mrngLabel6.Text = "Username:";
-            mrngLabel6.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            huherkoLabel6.Dock = System.Windows.Forms.DockStyle.Fill;
+            huherkoLabel6.Location = new System.Drawing.Point(3, 52);
+            huherkoLabel6.Name = "huherkoLabel6";
+            huherkoLabel6.Size = new System.Drawing.Size(154, 26);
+            huherkoLabel6.TabIndex = 7;
+            huherkoLabel6.Text = "Username:";
+            huherkoLabel6.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // mrngTextBox4
+            // huherkoTextBox4
             // 
-            mrngTextBox4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            mrngTextBox4.Dock = System.Windows.Forms.DockStyle.Fill;
-            mrngTextBox4.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            mrngTextBox4.Location = new System.Drawing.Point(173, 63);
-            mrngTextBox4.Name = "mrngTextBox4";
-            mrngTextBox4.Size = new System.Drawing.Size(456, 22);
-            mrngTextBox4.TabIndex = 8;
+            huherkoTextBox4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            huherkoTextBox4.Dock = System.Windows.Forms.DockStyle.Fill;
+            huherkoTextBox4.Font = new System.Drawing.Font("Segoe UI", 8.25F);
+            huherkoTextBox4.Location = new System.Drawing.Point(173, 63);
+            huherkoTextBox4.Name = "huherkoTextBox4";
+            huherkoTextBox4.Size = new System.Drawing.Size(456, 22);
+            huherkoTextBox4.TabIndex = 8;
             // 
             // label1
             // 
@@ -1210,80 +1210,80 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         private System.Windows.Forms.PictureBox picboxLogo;
         internal System.Windows.Forms.Label label1;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
-        internal MrngLabel mrngLabel5;
-        internal MrngTextBox mrngTextBox1;
-        internal MrngLabel mrngLabel6;
-        internal MrngTextBox mrngTextBox4;
-        internal MrngTextBox mrngTextBox2;
-        internal MrngLabel mrngLabel4;
-        private MrngButton btnTestConnection;
-        private MrngButton btnExpandOptions;
+        internal HuherkoLabel huherkoLabel5;
+        internal HuherkoTextBox huherkoTextBox1;
+        internal HuherkoLabel huherkoLabel6;
+        internal HuherkoTextBox huherkoTextBox4;
+        internal HuherkoTextBox huherkoTextBox2;
+        internal HuherkoLabel huherkoLabel4;
+        private HuherkoButton btnTestConnection;
+        private HuherkoButton btnExpandOptions;
         private System.Windows.Forms.TabControl tabCtrlSQL;
         private System.Windows.Forms.TabPage tabPage1;
         private System.Windows.Forms.TableLayoutPanel pnlSQLCon;
         private ComboBox txtSQLAuthType;
-        internal MrngLabel lblSQLAuthType;
-        internal MrngLabel lblSQLType;
+        internal HuherkoLabel lblSQLAuthType;
+        internal HuherkoLabel lblSQLType;
         private ComboBox txtSQLType;
-        internal MrngLabel lblSQLServer;
-        internal MrngLabel lblSQLUsername;
-        internal MrngLabel lblSQLPassword;
-        internal MrngTextBox txtSQLServer;
-        internal MrngTextBox txtSQLPassword;
-        internal MrngTextBox txtSQLUsername;
+        internal HuherkoLabel lblSQLServer;
+        internal HuherkoLabel lblSQLUsername;
+        internal HuherkoLabel lblSQLPassword;
+        internal HuherkoTextBox txtSQLServer;
+        internal HuherkoTextBox txtSQLPassword;
+        internal HuherkoTextBox txtSQLUsername;
         private System.Windows.Forms.TabPage tabPage2;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel2;
-        internal MrngLabel mrngLabel1;
-        internal MrngLabel mrngLabel9;
+        internal HuherkoLabel huherkoLabel1;
+        internal HuherkoLabel huherkoLabel9;
         private System.Windows.Forms.TabPage tabPage3;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel3;
-        private ComboBox mrngComboBox3;
-        internal MrngLabel mrngLabel11;
-        internal MrngLabel mrngLabel15;
-        internal MrngTextBox mrngTextBox8;
-        internal MrngLabel mrngLabel16;
-        internal MrngLabel mrngLabel17;
-        internal MrngTextBox mrngTextBox11;
+        private ComboBox huherkoComboBox3;
+        internal HuherkoLabel huherkoLabel11;
+        internal HuherkoLabel huherkoLabel15;
+        internal HuherkoTextBox huherkoTextBox8;
+        internal HuherkoLabel huherkoLabel16;
+        internal HuherkoLabel huherkoLabel17;
+        internal HuherkoTextBox huherkoTextBox11;
         private System.Windows.Forms.TabPage tabPage4;
         private System.Windows.Forms.PictureBox imgConnectionStatus;
-        private MrngLabel lblTestConnectionResults;
-        internal MrngLabel mrngLabel13;
-        internal MrngLabel mrngLabel14;
-        private MrngCheckBox mrngCheckBox4;
-        private MrngCheckBox mrngCheckBox3;
-        private ComboBox mrngComboBox2;
-        private MrngCheckBox mrngCheckBox2;
-        internal MrngLabel mrngLabel12;
-        private MrngCheckBox chkSQLTrustServerCertificate;
-        internal MrngLabel mrngLabel7;
-        internal MrngTextBox mrngTextBox5;
-        internal MrngLabel mrngLabel3;
+        private HuherkoLabel lblTestConnectionResults;
+        internal HuherkoLabel huherkoLabel13;
+        internal HuherkoLabel huherkoLabel14;
+        private HuherkoCheckBox huherkoCheckBox4;
+        private HuherkoCheckBox huherkoCheckBox3;
+        private ComboBox huherkoComboBox2;
+        private HuherkoCheckBox huherkoCheckBox2;
+        internal HuherkoLabel huherkoLabel12;
+        private HuherkoCheckBox chkSQLTrustServerCertificate;
+        internal HuherkoLabel huherkoLabel7;
+        internal HuherkoTextBox huherkoTextBox5;
+        internal HuherkoLabel huherkoLabel3;
         private System.Windows.Forms.CheckBox chkSQLReadOnly;
         private System.Windows.Forms.CheckBox chkUseSQLServer;
-        internal MrngLabel mrngLabel19;
-        private ComboBox mrngComboBox4;
-        internal MrngLabel mrngLabel18;
+        internal HuherkoLabel huherkoLabel19;
+        private ComboBox huherkoComboBox4;
+        internal HuherkoLabel huherkoLabel18;
         private System.Windows.Forms.NumericUpDown numericUpDown3;
         private System.Windows.Forms.NumericUpDown numericUpDown2;
         private System.Windows.Forms.NumericUpDown numericUpDown1;
-        internal MrngTextBox txtSQLDatabaseName;
-        internal MrngLabel lblSQLDatabaseName;
-        internal MrngLabel lblSQLReadOnly;
+        internal HuherkoTextBox txtSQLDatabaseName;
+        internal HuherkoLabel lblSQLDatabaseName;
+        internal HuherkoLabel lblSQLReadOnly;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel4;
         private System.Windows.Forms.RadioButton DCMSetupRdBtnC;
         private System.Windows.Forms.RadioButton DCMSetupRdBtnV;
-        internal MrngTextBox DCMSetuptxtadmuser;
+        internal HuherkoTextBox DCMSetuptxtadmuser;
         private System.Windows.Forms.Label DCMSetuplblschema;
         private System.Windows.Forms.ComboBox DCMSetupddschema;
         private System.Windows.Forms.Label DCMSetuplbladminuser;
         private System.Windows.Forms.ToolTip frmtoolTip;
         private System.ComponentModel.IContainer components;
         private System.Windows.Forms.Label DCMSetuplbladminpwd;
-        internal MrngTextBox DCMSetuptxtadmpwd;
-        internal MrngTextBox DCMSetuptxtdbname;
+        internal HuherkoTextBox DCMSetuptxtadmpwd;
+        internal HuherkoTextBox DCMSetuptxtdbname;
         private System.Windows.Forms.Label DCMSetuplbldbname;
-        internal MrngTextBox DCMSetuptxtuserpwd;
-        internal MrngTextBox DCMSetuptxtuser;
+        internal HuherkoTextBox DCMSetuptxtuserpwd;
+        internal HuherkoTextBox DCMSetuptxtuser;
         private System.Windows.Forms.Label DCMSetuplbluserpwd;
         private System.Windows.Forms.Label DCMSetuplbluser;
         private System.Windows.Forms.Label DCMSetuptxtmandatory4;

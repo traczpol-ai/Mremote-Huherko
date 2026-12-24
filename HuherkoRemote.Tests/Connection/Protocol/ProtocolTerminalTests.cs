@@ -1,9 +1,9 @@
 using System;
 using System.Reflection;
-using mRemoteNG.Connection.Protocol.Terminal;
+using HuherkoRemote.Connection.Protocol.Terminal;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Connection.Protocol;
+namespace HuherkoRemote.Tests.Connection.Protocol;
 
 // Regression coverage for issue #3335: the Terminal protocol used to build "cmd.exe /K ssh <host>"
 // by concatenating the unsanitized Hostname/Username connection fields, letting a malicious .xml

@@ -2,14 +2,14 @@
 using System.IO;
 using System.Runtime.Versioning;
 using System.Xml;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Container;
-using mRemoteNG.Security;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Container;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
 
-namespace mRemoteNG.Config.Serializers.MiscSerializers
+namespace HuherkoRemote.Config.Serializers.MiscSerializers
 {
     [SupportedOSPlatform("windows")]
     public class PuttyConnectionManagerDeserializer : IDeserializer<string, ConnectionTreeModel>

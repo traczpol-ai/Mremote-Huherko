@@ -1,7 +1,7 @@
 ﻿using System;
-using mRemoteNG.Connection.Protocol;
+using HuherkoRemote.Connection.Protocol;
 
-namespace mRemoteNG.Connection
+namespace HuherkoRemote.Connection
 {
     public static class Converter
     {

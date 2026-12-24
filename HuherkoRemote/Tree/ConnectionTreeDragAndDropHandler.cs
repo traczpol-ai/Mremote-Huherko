@@ -2,13 +2,13 @@
 using System.Linq;
 using System.Windows.Forms;
 using BrightIdeasSoftware;
-using mRemoteNG.Connection;
-using mRemoteNG.Container;
-using mRemoteNG.Tree.Root;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Container;
+using HuherkoRemote.Tree.Root;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Tree
+namespace HuherkoRemote.Tree
 {
     [SupportedOSPlatform("windows")]
     public class ConnectionTreeDragAndDropHandler

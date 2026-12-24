@@ -2,9 +2,9 @@ using System;
 using System.ComponentModel;
 using System.Drawing;
 using System.Drawing.Design;
-using mRemoteNG.Tools;
+using HuherkoRemote.Tools;
 
-namespace mRemoteNG.UI.Controls.ConnectionInfoPropertyGrid
+namespace HuherkoRemote.UI.Controls.ConnectionInfoPropertyGrid
 {
     /// <summary>
     /// Color picker for properties that are stored as a string. The stock

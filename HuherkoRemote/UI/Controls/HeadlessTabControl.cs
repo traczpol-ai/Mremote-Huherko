@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
-using mRemoteNG.App;
+using HuherkoRemote.App;
 
-namespace mRemoteNG.UI.Controls
+namespace HuherkoRemote.UI.Controls
 {
     [SupportedOSPlatform("windows")]
     public class HeadlessTabControl : TabControl

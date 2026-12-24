@@ -1,4 +1,4 @@
-﻿namespace mRemoteNG.Messages
+﻿namespace HuherkoRemote.Messages
 {
     public enum MessageClass
     {

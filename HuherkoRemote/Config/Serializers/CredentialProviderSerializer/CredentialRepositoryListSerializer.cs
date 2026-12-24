@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Xml.Linq;
-using mRemoteNG.Credential;
+using HuherkoRemote.Credential;
 
 
-namespace mRemoteNG.Config.Serializers.CredentialProviderSerializer
+namespace HuherkoRemote.Config.Serializers.CredentialProviderSerializer
 {
     public class CredentialRepositoryListSerializer
     {

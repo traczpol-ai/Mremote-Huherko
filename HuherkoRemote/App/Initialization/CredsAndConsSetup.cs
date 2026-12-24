@@ -1,9 +1,9 @@
 ﻿using System.IO;
 using System.Runtime.Versioning;
-using mRemoteNG.Config.Connections;
-using mRemoteNG.Properties;
+using HuherkoRemote.Config.Connections;
+using HuherkoRemote.Properties;
 
-namespace mRemoteNG.App.Initialization
+namespace HuherkoRemote.App.Initialization
 {
     [SupportedOSPlatform("windows")]
     public class CredsAndConsSetup

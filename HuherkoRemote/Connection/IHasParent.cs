@@ -1,6 +1,6 @@
-﻿using mRemoteNG.Container;
+﻿using HuherkoRemote.Container;
 
-namespace mRemoteNG.Connection
+namespace HuherkoRemote.Connection
 {
     public interface IHasParent
     {

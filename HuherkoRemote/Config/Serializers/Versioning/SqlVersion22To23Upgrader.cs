@@ -1,10 +1,10 @@
-﻿using mRemoteNG.App;
-using mRemoteNG.Config.DatabaseConnectors;
-using mRemoteNG.Messages;
+﻿using HuherkoRemote.App;
+using HuherkoRemote.Config.DatabaseConnectors;
+using HuherkoRemote.Messages;
 using System;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Config.Serializers.Versioning
+namespace HuherkoRemote.Config.Serializers.Versioning
 {
     [SupportedOSPlatform("windows")]
     public class SqlVersion22To23Upgrader(IDatabaseConnector databaseConnector) : IVersionUpgrader

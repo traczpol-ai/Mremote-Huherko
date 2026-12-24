@@ -1,4 +1,4 @@
-namespace mRemoteNG.Config.UserProfiles
+namespace HuherkoRemote.Config.UserProfiles
 {
     public enum ProfileAccessLevel
     {

@@ -4,12 +4,12 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Drawing.Design;
 using System.Linq;
-using mRemoteNG.Connection;
-using mRemoteNG.Tools;
-using mRemoteNG.UI.Controls.ConnectionInfoPropertyGrid;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Tools;
+using HuherkoRemote.UI.Controls.ConnectionInfoPropertyGrid;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.UI.Controls
+namespace HuherkoRemote.Tests.UI.Controls
 {
     [NUnit.Framework.Apartment(System.Threading.ApartmentState.STA)]
     public class ColorStringEditorTests

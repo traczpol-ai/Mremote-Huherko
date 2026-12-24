@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using mRemoteNG.Tools.CustomCollections;
+using HuherkoRemote.Tools.CustomCollections;
 
-namespace mRemoteNG.Credential
+namespace HuherkoRemote.Credential
 {
     public interface ICredentialRepositoryList : IEnumerable<ICredentialRepository>
     {

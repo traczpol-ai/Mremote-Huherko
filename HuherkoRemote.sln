@@ -3,17 +3,17 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31912.275
 MinimumVisualStudioVersion = 14.0.25420.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "mRemoteNG", "mRemoteNG\mRemoteNG.csproj", "{4934A491-40BC-4E5B-9166-EA1169A220F6}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "HuherkoRemote", "HuherkoRemote\HuherkoRemote.csproj", "{4934A491-40BC-4E5B-9166-EA1169A220F6}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ExternalConnectors", "ExternalConnectors\ExternalConnectors.csproj", "{A56A2029-79B8-492A-ABE5-D2BFE05801BD}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "mRemoteNG.PluginContracts", "mRemoteNG.PluginContracts\mRemoteNG.PluginContracts.csproj", "{F1B8B500-3A25-4DCA-95C8-30E46F0687F2}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "HuherkoRemote.PluginContracts", "HuherkoRemote.PluginContracts\HuherkoRemote.PluginContracts.csproj", "{F1B8B500-3A25-4DCA-95C8-30E46F0687F2}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ObjectListView.NetCore", "ObjectListView\ObjectListView.NetCore.csproj", "{5718734C-03AC-4954-89B1-1723CF03AF10}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "mRemoteNGTests", "mRemoteNGTests\mRemoteNGTests.csproj", "{B5CD6448-41AE-4D2E-8F20-1E2A81B8B8E4}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "HuherkoRemote.Tests", "HuherkoRemote.Tests\HuherkoRemote.Tests.csproj", "{B5CD6448-41AE-4D2E-8F20-1E2A81B8B8E4}"
 EndProject
-Project("{B7DD6F7E-DEF8-4E67-B5B7-07EF123DB6F0}") = "Installer", "mRemoteNGInstaller\Installer\Installer.wixproj", "{2AB84485-7F86-4F0A-905A-5B0D32FEA17F}"
+Project("{B7DD6F7E-DEF8-4E67-B5B7-07EF123DB6F0}") = "Installer", "HuherkoRemote.Installer\Installer\Installer.wixproj", "{2AB84485-7F86-4F0A-905A-5B0D32FEA17F}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

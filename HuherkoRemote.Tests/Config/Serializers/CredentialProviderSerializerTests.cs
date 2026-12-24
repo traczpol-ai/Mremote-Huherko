@@ -1,13 +1,13 @@
 ﻿using System;
 using System.Linq;
 using System.Xml.Linq;
-using mRemoteNG.Config.Serializers.CredentialProviderSerializer;
-using mRemoteNG.Credential;
+using HuherkoRemote.Config.Serializers.CredentialProviderSerializer;
+using HuherkoRemote.Credential;
 using NSubstitute;
 using NUnit.Framework;
 
 
-namespace mRemoteNGTests.Config.Serializers;
+namespace HuherkoRemote.Tests.Config.Serializers;
 
 public class CredentialProviderSerializerTests
 {

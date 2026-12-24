@@ -2,9 +2,9 @@ using System;
 using System.Linq;
 using System.Runtime.Versioning;
 using Microsoft.Win32;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Resources.Language;
 
-namespace mRemoteNG.Config.DatabaseConnectors
+namespace HuherkoRemote.Config.DatabaseConnectors
 {
     /// <summary>
     /// The ODBC driver for Microsoft SQL Server. It comes under a license of Microsoft that does not fit the GPL,

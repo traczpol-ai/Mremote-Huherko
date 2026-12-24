@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace mRemoteNG.Credential.Repositories
+namespace HuherkoRemote.Credential.Repositories
 {
     public class CredentialRepoUnlockerBuilder
     {

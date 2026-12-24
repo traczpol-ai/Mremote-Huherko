@@ -1,7 +1,7 @@
 ﻿using Mysqlx.Notice;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Connection.Protocol.Http
+namespace HuherkoRemote.Connection.Protocol.Http
 {
     [SupportedOSPlatform("windows")]
     public class ProtocolHTTP : HTTPBase

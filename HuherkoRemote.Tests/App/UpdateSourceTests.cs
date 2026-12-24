@@ -1,9 +1,9 @@
 using System;
-using mRemoteNG.App.Info;
-using mRemoteNG.App.Update;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.App.Update;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.App;
+namespace HuherkoRemote.Tests.App;
 
 /// <summary>A build of mRemoteNG would replace Huherko Remote, so none may be offered as an update.</summary>
 public class UpdateSourceTests
@@ -43,5 +43,5 @@ public class UpdateSourceTests
 
     [Test]
     public void ADownloadOfMRemoteNGIsRecognized() =>
-        Assert.That(UpdateChannelInfo.IsMRemoteNG(UpdateInfo.FromString(Properties.Resources.update).DownloadAddress!), Is.True);
+        Assert.That(UpdateChannelInfo.IsOriginalProject(UpdateInfo.FromString(Properties.Resources.update).DownloadAddress!), Is.True);
 }

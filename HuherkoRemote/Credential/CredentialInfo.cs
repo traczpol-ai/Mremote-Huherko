@@ -1,8 +1,8 @@
-using mRemoteNG.Tools;
+using HuherkoRemote.Tools;
 using System.ComponentModel;
 
 
-namespace mRemoteNG.Credential
+namespace HuherkoRemote.Credential
 {
 	public class CredentialInfo
 	{

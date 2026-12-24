@@ -74,7 +74,7 @@ public class OnePasswordCli
 	/// <summary>
 	/// Reads <paramref name="input"/> like <see cref="ReadPassword(string, out string, out string, out string, out string)"/>,
 	/// on a thread pool thread, so that the caller's thread is free while op waits, for instance for the
-	/// 1Password authorization prompt, which stays blank while the UI thread of mRemoteNG is blocked (#3628).
+	/// 1Password authorization prompt, which stays blank while the UI thread of Huherko Remote is blocked (#3628).
 	/// It does not throw: what ReadPassword throws is kept in the result, and thrown when the result is used.
 	/// </summary>
 	public static async Task<OnePasswordRead> ReadPasswordAsync(string input)

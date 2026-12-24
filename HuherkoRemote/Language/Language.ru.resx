@@ -545,11 +545,11 @@
   <data name="FilterApplication" xml:space="preserve">
     <value>Файлы приложений (*. EXE)</value>
   </data>
-  <data name="FiltermRemoteCSV" xml:space="preserve">
-    <value>mRemote CSV-файлы (*. CSV)</value>
+  <data name="FilterConnectionsCsv" xml:space="preserve">
+    <value>Huherko Remote CSV-файлы (*. CSV)</value>
   </data>
-  <data name="FiltermRemoteXML" xml:space="preserve">
-    <value>mRemote XML-файлы (*. XML)</value>
+  <data name="FilterConnectionsXml" xml:space="preserve">
+    <value>Huherko Remote XML-файлы (*. XML)</value>
   </data>
   <data name="FilterPuttyConnectionManager" xml:space="preserve">
     <value>Файлы диспетчера соединений PuTTY</value>
@@ -857,11 +857,11 @@
   <data name="MoveUp" xml:space="preserve">
     <value>Вверх</value>
   </data>
-  <data name="MremoteNgCsv" xml:space="preserve">
-    <value>mRemoteNG CSV</value>
+  <data name="NativeCsv" xml:space="preserve">
+    <value>Huherko Remote CSV</value>
   </data>
-  <data name="MremoteNgXml" xml:space="preserve">
-    <value>mRemoteNG XML</value>
+  <data name="NativeXml" xml:space="preserve">
+    <value>Huherko Remote XML</value>
   </data>
   <data name="MyCurrentWindowsCreds" xml:space="preserve">
     <value>Мои текущие учетные данные (Windows учетные данные)</value>
@@ -1954,13 +1954,13 @@ Huherko Remote сейчас прекратит работу и начнет пр
   <data name="ExceptionMessage" xml:space="preserve">
     <value>Сообщение исключения</value>
   </data>
-  <data name="mRemoteNGUnhandledException" xml:space="preserve">
+  <data name="ApplicationUnhandledException" xml:space="preserve">
     <value>Huherko Remote необработанное исключение</value>
   </data>
   <data name="UnhandledExceptionOccured" xml:space="preserve">
     <value>Произошло необработанное исключение</value>
   </data>
-  <data name="ExceptionForcesmRemoteNGToClose" xml:space="preserve">
+  <data name="ExceptionForcesApplicationToClose" xml:space="preserve">
     <value>Это исключение заставит Huherko Remote закрыться</value>
   </data>
   <data name="CopyHostname" xml:space="preserve">

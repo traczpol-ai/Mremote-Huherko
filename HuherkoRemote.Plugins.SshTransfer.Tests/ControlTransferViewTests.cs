@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Threading;
 using System.Windows.Forms;
-using mRemoteNG.Plugins.SshTransfer.Tests.Support;
+using HuherkoRemote.Plugins.SshTransfer.Tests.Support;
 using NUnit.Framework;
 
-namespace mRemoteNG.Plugins.SshTransfer.Tests;
+namespace HuherkoRemote.Plugins.SshTransfer.Tests;
 
 [TestFixture]
 [Apartment(ApartmentState.STA)]

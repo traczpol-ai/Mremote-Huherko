@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Windows.Forms;
-using mRemoteNG.UI.Window;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.UI.Window;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
-using mRemoteNG.UI.Forms;
+using HuherkoRemote.UI.Forms;
 
-namespace mRemoteNG.UI.Menu
+namespace HuherkoRemote.UI.Menu
 {
     [SupportedOSPlatform("windows")]
     public class SessionsMenu : ToolStripMenuItem

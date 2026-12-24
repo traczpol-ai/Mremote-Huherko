@@ -1,7 +1,7 @@
 ﻿using System;
-using mRemoteNG.Tree;
+using HuherkoRemote.Tree;
 
-namespace mRemoteNG.Config.Connections
+namespace HuherkoRemote.Config.Connections
 {
     public class ConnectionsSavedEventArgs
     {

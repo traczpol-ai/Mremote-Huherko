@@ -1,10 +1,10 @@
 using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
-using mRemoteNG.UI.Forms;
+using HuherkoRemote.UI.Forms;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.UI.Forms;
+namespace HuherkoRemote.Tests.UI.Forms;
 
 [TestFixture]
 [Apartment(ApartmentState.STA)]

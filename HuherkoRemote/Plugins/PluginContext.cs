@@ -1,8 +1,8 @@
 using System.Runtime.Versioning;
-using mRemoteNG.App.Info;
-using mRemoteNG.PluginContracts;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.PluginContracts;
 
-namespace mRemoteNG.Plugins;
+namespace HuherkoRemote.Plugins;
 
 internal sealed class PluginContext : IPluginContext, IPluginStorageContext
 {

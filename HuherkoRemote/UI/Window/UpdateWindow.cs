@@ -1,8 +1,8 @@
-﻿using mRemoteNG.App;
-using mRemoteNG.App.Update;
-using mRemoteNG.Messages;
-using mRemoteNG.Resources.Language;
-using mRemoteNG.Themes;
+﻿using HuherkoRemote.App;
+using HuherkoRemote.App.Update;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Resources.Language;
+using HuherkoRemote.Themes;
 
 using System;
 using System.Diagnostics;
@@ -14,7 +14,7 @@ using System.Windows.Forms;
 
 using WeifenLuo.WinFormsUI.Docking;
 
-namespace mRemoteNG.UI.Window
+namespace HuherkoRemote.UI.Window
 {
     [SupportedOSPlatform("windows")]
     public partial class UpdateWindow : BaseWindow

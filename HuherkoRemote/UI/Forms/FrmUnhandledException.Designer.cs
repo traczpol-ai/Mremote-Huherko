@@ -1,4 +1,4 @@
-﻿namespace mRemoteNG.UI.Forms
+﻿namespace HuherkoRemote.UI.Forms
 {
     partial class FrmUnhandledException
     {

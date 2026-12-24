@@ -1,23 +1,23 @@
 ﻿#region Usings
 using Microsoft.Win32;
-using mRemoteNG.App;
-using mRemoteNG.App.Info;
-using mRemoteNG.App.Initialization;
-using mRemoteNG.Config;
-using mRemoteNG.Config.Connections;
-using mRemoteNG.Config.DataProviders;
-using mRemoteNG.Config.Putty;
-using mRemoteNG.Config.Settings;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol.RDP;
-using mRemoteNG.Messages;
-using mRemoteNG.Messages.MessageWriters;
-using mRemoteNG.Themes;
-using mRemoteNG.Tools;
-using mRemoteNG.UI.Menu;
-using mRemoteNG.UI.Tabs;
-using mRemoteNG.UI.Dialogs;
-using mRemoteNG.UI.Window;
+using HuherkoRemote.App;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.App.Initialization;
+using HuherkoRemote.Config;
+using HuherkoRemote.Config.Connections;
+using HuherkoRemote.Config.DataProviders;
+using HuherkoRemote.Config.Putty;
+using HuherkoRemote.Config.Settings;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol.RDP;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Messages.MessageWriters;
+using HuherkoRemote.Themes;
+using HuherkoRemote.Tools;
+using HuherkoRemote.UI.Menu;
+using HuherkoRemote.UI.Tabs;
+using HuherkoRemote.UI.Dialogs;
+using HuherkoRemote.UI.Window;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -29,20 +29,20 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using mRemoteNG.UI.Panels;
+using HuherkoRemote.UI.Panels;
 using WeifenLuo.WinFormsUI.Docking;
-using mRemoteNG.UI.Controls;
+using HuherkoRemote.UI.Controls;
 using System.Linq;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
-using mRemoteNG.Config.Settings.Registry;
-using mRemoteNG.Security;
+using HuherkoRemote.Config.Settings.Registry;
+using HuherkoRemote.Security;
 using System.Threading; // ADDED
 #endregion
 
 // ReSharper disable MemberCanBePrivate.Global
 
-namespace mRemoteNG.UI.Forms
+namespace HuherkoRemote.UI.Forms
 {
     [SupportedOSPlatform("windows")]
     public partial class FrmMain
@@ -752,7 +752,7 @@ namespace mRemoteNG.UI.Forms
                             {
                                 if (controlThatWasClicked is TreeView ||
                                     controlThatWasClicked is ComboBox ||
-                                    controlThatWasClicked is MrngTextBox ||
+                                    controlThatWasClicked is HuherkoTextBox ||
                                     controlThatWasClicked is FrmMain)
                                 {
                                     controlThatWasClicked.Focus();

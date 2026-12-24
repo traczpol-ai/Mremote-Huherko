@@ -1,9 +1,9 @@
-﻿using mRemoteNG.Messages;
+﻿using HuherkoRemote.Messages;
 using NSubstitute;
 using NUnit.Framework;
 
 
-namespace mRemoteNGTests.Messages
+namespace HuherkoRemote.Tests.Messages
 {
     public class MessageCollectorTests
     {

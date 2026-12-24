@@ -4,11 +4,11 @@ using System.IO;
 using System.Linq;
 using System.Runtime.Versioning;
 using System.Xml;
-using mRemoteNG.Security;
-using mRemoteNG.Security.Factories;
-using mRemoteNG.Security.SymmetricEncryption;
+using HuherkoRemote.Security;
+using HuherkoRemote.Security.Factories;
+using HuherkoRemote.Security.SymmetricEncryption;
 
-namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Xml
+namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml
 {
     /// <summary>
     /// The root element of a connections file in format 3.0. Its encryption settings are read before

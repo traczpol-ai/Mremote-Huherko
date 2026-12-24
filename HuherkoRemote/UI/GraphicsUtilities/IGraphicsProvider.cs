@@ -1,6 +1,6 @@
 ﻿using System.Drawing;
 
-namespace mRemoteNG.UI.GraphicsUtilities
+namespace HuherkoRemote.UI.GraphicsUtilities
 {
     public interface IGraphicsProvider
     {

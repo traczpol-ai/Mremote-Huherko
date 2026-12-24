@@ -2,13 +2,13 @@ using System;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
-using mRemoteNG.App;
-using mRemoteNG.Messages;
-using mRemoteNG.Security;
-using mRemoteNG.Security.SymmetricEncryption;
+using HuherkoRemote.App;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Security;
+using HuherkoRemote.Security.SymmetricEncryption;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Security;
+namespace HuherkoRemote.Tests.Security;
 
 /// <summary>
 /// A password an administrator sets in the registry used to be encrypted under the default key,

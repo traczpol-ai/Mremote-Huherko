@@ -1,7 +1,7 @@
 ﻿using Microsoft.Win32;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.App.Info
+namespace HuherkoRemote.App.Info
 {
     [SupportedOSPlatform("windows")]
     public static class WindowsRegistryInfo

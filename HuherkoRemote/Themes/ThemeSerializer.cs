@@ -4,7 +4,7 @@ using WeifenLuo.WinFormsUI.Docking;
 using System.Linq;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Themes
+namespace HuherkoRemote.Themes
 {
     [SupportedOSPlatform("windows")]
     public static class ThemeSerializer
@@ -46,7 +46,7 @@ namespace mRemoteNG.Themes
             if (themeToUpdate.URI == null || themeToUpdate.URI.Contains("../") || themeToUpdate.URI.Contains(@"..\"))
                 throw new ArgumentException("Invalid file path");
             byte[] bytesIn = File.ReadAllBytes(themeToUpdate.URI);
-            MremoteNGPaletteManipulator manipulator = new(bytesIn, themeToUpdate.ExtendedPalette);
+            HuherkoPaletteManipulator manipulator = new(bytesIn, themeToUpdate.ExtendedPalette);
             byte[] bytesOut = manipulator.mergePalette(themeToUpdate.ExtendedPalette);
             File.WriteAllBytes(themeToUpdate.URI, bytesOut);
         }
@@ -63,10 +63,10 @@ namespace mRemoteNG.Themes
                 throw new ArgumentException("Invalid file path");
             byte[] bytes = File.ReadAllBytes(filename);
             //Load the dockpanel part
-            MremoteNGThemeBase themeBaseLoad = new(bytes);
-            //Load the mremote part
+            HuherkoThemeBase themeBaseLoad = new(bytes);
+            //Load the part of this application
             //Cause we cannot default the theme for the default theme
-            MremoteNGPaletteManipulator extColorLoader = new(bytes, defaultTheme?.ExtendedPalette);
+            HuherkoPaletteManipulator extColorLoader = new(bytes, defaultTheme?.ExtendedPalette);
             ThemeInfo loadedTheme = new(Path.GetFileNameWithoutExtension(filename), themeBaseLoad, filename,
                                             VisualStudioToolStripExtender.VsVersion.Vs2015, extColorLoader.getColors());
             if (new[] {"darcula", "vs2015blue", "vs2015dark", "vs2015light"}.Contains(

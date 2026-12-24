@@ -1,19 +1,19 @@
 ﻿using System.Drawing;
 using System.Runtime.Versioning;
-using mRemoteNG.UI.Tabs;
+using HuherkoRemote.UI.Tabs;
 using WeifenLuo.WinFormsUI.Docking;
 using WeifenLuo.WinFormsUI.ThemeVS2015;
 
-namespace mRemoteNG.Themes
+namespace HuherkoRemote.Themes
 {
     [SupportedOSPlatform("windows")]
 
     /// <summary>
     /// Visual Studio 2015 Light theme.
     /// </summary>
-    public class MremoteNGThemeBase : VS2015ThemeBase
+    public class HuherkoThemeBase : VS2015ThemeBase
     {
-        public MremoteNGThemeBase(byte[] themeResource)
+        public HuherkoThemeBase(byte[] themeResource)
             : base(themeResource)
         {
             Measures.SplitterSize = 3;
@@ -24,12 +24,12 @@ namespace mRemoteNG.Themes
     }
 
     [SupportedOSPlatform("windows")]
-    public class MremoteDockPaneStripFactory : DockPanelExtender.IDockPaneStripFactory
+    public class HuherkoDockPaneStripFactory : DockPanelExtender.IDockPaneStripFactory
     {
         public DockPaneStripBase CreateDockPaneStrip(DockPane pane) => new DockPaneStripNG(pane);
     }
 
-    public class MremoteFloatWindowFactory : DockPanelExtender.IFloatWindowFactory
+    public class HuherkoFloatWindowFactory : DockPanelExtender.IFloatWindowFactory
     {
         public FloatWindow CreateFloatWindow(DockPanel dockPanel, DockPane pane, Rectangle bounds)
         {

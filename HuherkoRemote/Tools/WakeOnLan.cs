@@ -2,11 +2,11 @@
 using System.Globalization;
 using System.Net;
 using System.Net.Sockets;
-using mRemoteNG.App;
-using mRemoteNG.Messages;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.App;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Resources.Language;
 
-namespace mRemoteNG.Tools
+namespace HuherkoRemote.Tools
 {
     /// <summary>
     /// Builds and broadcasts Wake-on-LAN "magic packets" so that sleeping or

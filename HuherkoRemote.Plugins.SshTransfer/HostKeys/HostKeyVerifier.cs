@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace mRemoteNG.Plugins.SshTransfer.HostKeys;
+namespace HuherkoRemote.Plugins.SshTransfer.HostKeys;
 
 internal enum HostKeyStatus
 {

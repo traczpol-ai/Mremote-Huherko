@@ -2,13 +2,13 @@
 using System.IO.Compression;
 using System.Linq;
 using System.Runtime.Versioning;
-using mRemoteNG.App;
-using mRemoteNG.Config.Serializers.MiscSerializers;
-using mRemoteNG.Container;
-using mRemoteNG.Messages;
-using mRemoteNG.Tree;
+using HuherkoRemote.App;
+using HuherkoRemote.Config.Serializers.MiscSerializers;
+using HuherkoRemote.Container;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Tree;
 
-namespace mRemoteNG.Config.Import
+namespace HuherkoRemote.Config.Import
 {
     /// <summary>
     /// Imports a Royal TS / Royal TSX document into a new folder named after the document.

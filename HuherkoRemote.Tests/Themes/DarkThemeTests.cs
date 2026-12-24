@@ -4,15 +4,15 @@ using System.Drawing;
 using System.Linq;
 using System.Threading;
 using System.Windows.Forms;
-using mRemoteNG.Themes;
-using mRemoteNG.UI.Controls;
-using mRemoteNG.UI.Controls.ConnectionTree;
-using mRemoteNG.UI.Forms.OptionsPages;
-using mRemoteNG.UI.Window;
+using HuherkoRemote.Themes;
+using HuherkoRemote.UI.Controls;
+using HuherkoRemote.UI.Controls.ConnectionTree;
+using HuherkoRemote.UI.Forms.OptionsPages;
+using HuherkoRemote.UI.Window;
 using NUnit.Framework;
 using WeifenLuo.WinFormsUI.Docking;
 
-namespace mRemoteNGTests.Themes;
+namespace HuherkoRemote.Tests.Themes;
 
 [Apartment(ApartmentState.STA)]
 [NonParallelizable]
@@ -66,9 +66,9 @@ public class DarkThemeTests
 
         Assert.Multiple(() =>
         {
-            Assert.That(controls.OfType<Button>(), Is.All.InstanceOf<MrngButton>());
-            Assert.That(controls.OfType<GroupBox>(), Is.All.InstanceOf<MrngGroupBox>());
-            Assert.That(controls.OfType<RadioButton>(), Is.All.InstanceOf<MrngRadioButton>());
+            Assert.That(controls.OfType<Button>(), Is.All.InstanceOf<HuherkoButton>());
+            Assert.That(controls.OfType<GroupBox>(), Is.All.InstanceOf<HuherkoGroupBox>());
+            Assert.That(controls.OfType<RadioButton>(), Is.All.InstanceOf<HuherkoRadioButton>());
             Assert.That(controls.OfType<TextBox>().Where(box => box.Parent is not UpDownBase).Select(box => box.BorderStyle),
                 Is.All.EqualTo(BorderStyle.FixedSingle));
         });

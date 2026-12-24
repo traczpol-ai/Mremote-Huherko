@@ -1,9 +1,9 @@
-using mRemoteNG.Connection.Protocol.RDP;
+using HuherkoRemote.Connection.Protocol.RDP;
 using MSTSCLib;
 using NSubstitute;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Connection.Protocol
+namespace HuherkoRemote.Tests.Connection.Protocol
 {
     [TestFixture]
     public class RdpProtocolKeyboardTests

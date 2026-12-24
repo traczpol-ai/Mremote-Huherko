@@ -1,11 +1,11 @@
 using System;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol.RDP;
-using mRemoteNG.Properties;
-using mRemoteNG.Tools;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol.RDP;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Tools;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Connection.Protocol;
+namespace HuherkoRemote.Tests.Connection.Protocol;
 
 public class RdpNetworkConnectionTypeTests
 {

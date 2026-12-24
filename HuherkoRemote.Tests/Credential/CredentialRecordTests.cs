@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Security;
-using mRemoteNG.Credential;
-using mRemoteNG.Security;
+using HuherkoRemote.Credential;
+using HuherkoRemote.Security;
 using NUnit.Framework;
 
 
-namespace mRemoteNGTests.Credential
+namespace HuherkoRemote.Tests.Credential
 {
     public class CredentialRecordTests
     {

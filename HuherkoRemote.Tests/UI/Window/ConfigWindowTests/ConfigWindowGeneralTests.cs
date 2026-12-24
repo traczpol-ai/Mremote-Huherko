@@ -2,17 +2,17 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
-using mRemoteNG.App;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Connection.Protocol.RDP;
-using mRemoteNG.Connection.Protocol.VNC;
-using mRemoteNG.Container;
-using mRemoteNG.Tree.Root;
-using mRemoteNG.UI.Window;
+using HuherkoRemote.App;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Connection.Protocol.RDP;
+using HuherkoRemote.Connection.Protocol.VNC;
+using HuherkoRemote.Container;
+using HuherkoRemote.Tree.Root;
+using HuherkoRemote.UI.Window;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.UI.Window.ConfigWindowTests
+namespace HuherkoRemote.Tests.UI.Window.ConfigWindowTests
 {
     [Apartment(ApartmentState.STA)]
     public class ConfigWindowGeneralTests

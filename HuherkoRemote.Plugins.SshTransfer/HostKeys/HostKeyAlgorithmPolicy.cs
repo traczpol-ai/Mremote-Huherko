@@ -1,7 +1,7 @@
 ﻿using System.Linq;
 using Renci.SshNet;
 
-namespace mRemoteNG.Plugins.SshTransfer.HostKeys;
+namespace HuherkoRemote.Plugins.SshTransfer.HostKeys;
 
 internal static class HostKeyAlgorithmPolicy
 {

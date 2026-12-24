@@ -3,13 +3,13 @@ using System.Runtime.InteropServices;
 using System.Security;
 using System.Security.Cryptography;
 using System.Text;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Resources.Language;
 using Org.BouncyCastle.Crypto;
 using Org.BouncyCastle.Crypto.Engines;
 using Org.BouncyCastle.Crypto.Modes;
 using Org.BouncyCastle.Crypto.Parameters;
 
-namespace mRemoteNG.Security.SymmetricEncryption
+namespace HuherkoRemote.Security.SymmetricEncryption
 {
     /// <summary>
     /// The cryptography of a connections file in format 3.0. The key is derived once for the whole

@@ -2,9 +2,9 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
-using mRemoteNG.Config.UserProfiles;
+using HuherkoRemote.Config.UserProfiles;
 
-namespace mRemoteNG.UI.Forms
+namespace HuherkoRemote.UI.Forms
 {
     internal sealed class ProfileSelectionDialog : Form
     {

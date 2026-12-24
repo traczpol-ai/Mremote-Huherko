@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
-using mRemoteNG.PluginContracts;
-using mRemoteNG.Plugins.PortScan;
+using HuherkoRemote.PluginContracts;
+using HuherkoRemote.Plugins.PortScan;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Plugins;
+namespace HuherkoRemote.Tests.Plugins;
 
 [TestFixture]
 public class PortScanConnectionRequestBuilderTests

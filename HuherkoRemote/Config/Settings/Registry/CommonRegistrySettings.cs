@@ -1,9 +1,9 @@
 ﻿using Microsoft.Win32;
 using System.Runtime.Versioning;
-using mRemoteNG.App.Info;
-using mRemoteNG.Tools.WindowsRegistry;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.Tools.WindowsRegistry;
 
-namespace mRemoteNG.Config.Settings.Registry
+namespace HuherkoRemote.Config.Settings.Registry
 {
     [SupportedOSPlatform("windows")]
     public static class CommonRegistrySettings
@@ -11,7 +11,7 @@ namespace mRemoteNG.Config.Settings.Registry
         #region general update registry settings
 
         /// <summary>
-        /// Indicates whether searching for updates is allowed. If false, there is no way to update directly from mRemoteNG.
+        /// Indicates whether searching for updates is allowed. If false, there is no way to update directly from Huherko Remote.
         /// </summary>
         /// <remarks>
         /// Default value is true, which allows check for updates.

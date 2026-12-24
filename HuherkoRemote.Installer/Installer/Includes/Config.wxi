@@ -10,7 +10,7 @@
   <?endif?>
   <?define ProductVersionDisplay = "1.78.3-dev" ?>
   <?define ProductLanguage = 1033 ?>
-  <?define ExeProcessName = "mRemoteNG.exe" ?>
+  <?define ExeProcessName = "HuherkoRemote.exe" ?>
 
   <?define IGNOREPREREQUISITES = 0 ?>
 

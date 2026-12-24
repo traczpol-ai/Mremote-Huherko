@@ -4,22 +4,22 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Security.Permissions;
 using System.Windows.Forms;
-using mRemoteNG.Connection;
-using mRemoteNG.Properties;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Properties;
 using WeifenLuo.WinFormsUI.Docking;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.UI.Tabs
+namespace HuherkoRemote.UI.Tabs
 {
     [SupportedOSPlatform("windows")]
     /// <summary>
-    /// This class is lifted from VS2013DockPaneStrip from DockPanelSuite and customized for MremoteNG
+    /// This class is lifted from VS2013DockPaneStrip from DockPanelSuite and customized for this application
     /// </summary>
     [ToolboxItem(false)]
     internal class DockPaneStripNG : DockPaneStripBase
     {
-        private class MremoteNGTab(IDockContent content) : Tab(content)
+        private class HuherkoTab(IDockContent content) : Tab(content)
         {
             public int TabX { get; set; }
 
@@ -32,7 +32,7 @@ namespace mRemoteNG.UI.Tabs
 
         protected override Tab CreateTab(IDockContent content)
         {
-            return new MremoteNGTab(content);
+            return new HuherkoTab(content);
         }
 
         [ToolboxItem(false)]
@@ -186,7 +186,7 @@ namespace mRemoteNG.UI.Tabs
             }
         }
 
-        private static GraphicsPath GraphicsPath => MremoteNGAutoHideStrip.GraphicsPath;
+        private static GraphicsPath GraphicsPath => HuherkoAutoHideStrip.GraphicsPath;
 
         private IContainer Components { get; }
 
@@ -517,7 +517,7 @@ namespace mRemoteNG.UI.Tabs
             int countTabs = Tabs.Count;
             foreach (Tab tab1 in Tabs)
             {
-                MremoteNGTab tab = (MremoteNGTab)tab1;
+                HuherkoTab tab = (HuherkoTab)tab1;
                 tab.MaxWidth = GetMaxTabWidth(Tabs.IndexOf(tab));
                 tab.Flag = false;
             }
@@ -533,7 +533,7 @@ namespace mRemoteNG.UI.Tabs
                 anyWidthWithinAverage = false;
                 foreach (Tab tab1 in Tabs)
                 {
-                    MremoteNGTab tab = (MremoteNGTab)tab1;
+                    HuherkoTab tab = (HuherkoTab)tab1;
                     if (tab.Flag)
                         continue;
 
@@ -555,7 +555,7 @@ namespace mRemoteNG.UI.Tabs
                 int roundUpWidth = (totalWidth - totalAllocatedWidth) - (averageWidth * remainedTabs);
                 foreach (Tab tab1 in Tabs)
                 {
-                    MremoteNGTab tab = (MremoteNGTab)tab1;
+                    HuherkoTab tab = (HuherkoTab)tab1;
                     if (tab.Flag)
                         continue;
 
@@ -574,7 +574,7 @@ namespace mRemoteNG.UI.Tabs
             int x = rectTabStrip.X + ToolWindowStripGapLeft;
             foreach (Tab tab1 in Tabs)
             {
-                MremoteNGTab tab = (MremoteNGTab)tab1;
+                HuherkoTab tab = (HuherkoTab)tab1;
                 tab.TabX = x;
                 x += tab.TabWidth;
             }
@@ -584,7 +584,7 @@ namespace mRemoteNG.UI.Tabs
         {
             bool overflow = false;
 
-            if (!(Tabs[index] is MremoteNGTab tab)) return false;
+            if (!(Tabs[index] is HuherkoTab tab)) return false;
             tab.MaxWidth = GetMaxTabWidth(index);
             int width = Math.Min(tab.MaxWidth, DocumentTabMaxWidth);
             if (x + width < rectTabStrip.Right || index == StartDisplayingTab)
@@ -626,7 +626,7 @@ namespace mRemoteNG.UI.Tabs
             if (m_startDisplayingTab > 0)
             {
                 int tempX = x;
-                if (Tabs[m_startDisplayingTab] is MremoteNGTab tab)
+                if (Tabs[m_startDisplayingTab] is HuherkoTab tab)
                     tab.MaxWidth = GetMaxTabWidth(m_startDisplayingTab);
 
                 // Add the active tab and tabs to the left
@@ -666,7 +666,7 @@ namespace mRemoteNG.UI.Tabs
                 x = rectTabStrip.X;
                 foreach (Tab tab1 in Tabs)
                 {
-                    MremoteNGTab tab = (MremoteNGTab)tab1;
+                    HuherkoTab tab = (HuherkoTab)tab1;
                     tab.TabX = x;
                     x += tab.TabWidth;
                 }
@@ -690,7 +690,7 @@ namespace mRemoteNG.UI.Tabs
             if (index == -1) // TODO: should prevent it from being -1;
                 return false;
 
-            if (Tabs[index] is MremoteNGTab tab && tab.TabWidth != 0)
+            if (Tabs[index] is HuherkoTab tab && tab.TabWidth != 0)
                 return false;
 
             StartDisplayingTab = index;
@@ -820,20 +820,20 @@ namespace mRemoteNG.UI.Tabs
             // Draw the tabs
             Rectangle rectTabOnly = TabsRectangle;
             Rectangle rectTab;
-            MremoteNGTab tabActive = null;
+            HuherkoTab tabActive = null;
             g.SetClip(DrawHelper.RtlTransform(this, rectTabOnly));
             for (int i = 0; i < count; i++)
             {
                 rectTab = GetTabRectangle(i);
                 if (Tabs[i].Content == DockPane.ActiveContent)
                 {
-                    tabActive = Tabs[i] as MremoteNGTab;
+                    tabActive = Tabs[i] as HuherkoTab;
                     if (tabActive != null) tabActive.Rectangle = rectTab;
                     continue;
                 }
 
                 if (!rectTab.IntersectsWith(rectTabOnly)) continue;
-                if (!(Tabs[i] is MremoteNGTab tab)) continue;
+                if (!(Tabs[i] is HuherkoTab tab)) continue;
                 tab.Rectangle = rectTab;
                 DrawTab(g, tab);
             }
@@ -871,7 +871,7 @@ namespace mRemoteNG.UI.Tabs
 
             for (int i = 0; i < Tabs.Count; i++)
             {
-                if (!(Tabs[i] is MremoteNGTab tab)) continue;
+                if (!(Tabs[i] is HuherkoTab tab)) continue;
                 tab.Rectangle = GetTabRectangle(i);
                 DrawTab(g, tab);
             }
@@ -888,14 +888,14 @@ namespace mRemoteNG.UI.Tabs
         {
             Rectangle rectTabStrip = TabStripRectangle;
 
-            MremoteNGTab tab = (MremoteNGTab)Tabs[index];
+            HuherkoTab tab = (HuherkoTab)Tabs[index];
             return new Rectangle(tab.TabX, rectTabStrip.Y, tab.TabWidth, rectTabStrip.Height);
         }
 
         private Rectangle GetTabRectangle_Document(int index)
         {
             Rectangle rectTabStrip = TabStripRectangle;
-            MremoteNGTab tab = (MremoteNGTab)Tabs[index];
+            HuherkoTab tab = (HuherkoTab)Tabs[index];
 
             Rectangle rect = new()
             {
@@ -910,7 +910,7 @@ namespace mRemoteNG.UI.Tabs
             return rect;
         }
 
-        private void DrawTab(Graphics g, MremoteNGTab tab)
+        private void DrawTab(Graphics g, HuherkoTab tab)
         {
             if (Appearance == DockPane.AppearanceStyle.ToolWindow)
                 DrawTab_ToolWindow(g, tab);
@@ -955,7 +955,7 @@ namespace mRemoteNG.UI.Tabs
             return GraphicsPath;
         }
 
-        private void DrawTab_ToolWindow(Graphics g, MremoteNGTab tab)
+        private void DrawTab_ToolWindow(Graphics g, HuherkoTab tab)
         {
             if (tab.Rectangle == null) return;
             Rectangle rect = tab.Rectangle.Value;
@@ -1030,7 +1030,7 @@ namespace mRemoteNG.UI.Tabs
                 g.DrawIcon(tab.Content.DockHandler.Icon, rectIcon);
         }
 
-        private void DrawTab_Document(Graphics g, MremoteNGTab tab)
+        private void DrawTab_Document(Graphics g, HuherkoTab tab)
         {
             if (tab.Rectangle == null) return;
             Rectangle rect = tab.Rectangle.Value;
@@ -1203,7 +1203,7 @@ namespace mRemoteNG.UI.Tabs
             bool buttonUpdate = false;
             if (index != -1)
             {
-                if (Tabs[index] is MremoteNGTab tab)
+                if (Tabs[index] is HuherkoTab tab)
                 {
                     if (Appearance == DockPane.AppearanceStyle.ToolWindow ||
                         Appearance == DockPane.AppearanceStyle.Document)
@@ -1296,7 +1296,7 @@ namespace mRemoteNG.UI.Tabs
         /// Where the tab's icon is drawn, when that icon works as a Log off button: document tabs
         /// that show icons, for a connection that can log off right now. Empty otherwise.
         /// </summary>
-        private Rectangle GetLogOffIconRect(MremoteNGTab tab)
+        private Rectangle GetLogOffIconRect(HuherkoTab tab)
         {
             if (Appearance != DockPane.AppearanceStyle.Document || !DockPane.DockPanel.ShowDocumentIcon ||
                 tab.Rectangle == null || tab.Content is not ConnectionTab connectionTab ||
@@ -1444,7 +1444,7 @@ namespace mRemoteNG.UI.Tabs
             SelectMenu.Items.Clear();
             foreach (Tab tab1 in Tabs)
             {
-                MremoteNGTab tab = (MremoteNGTab)tab1;
+                HuherkoTab tab = (HuherkoTab)tab1;
                 IDockContent content = tab.Content;
                 ToolStripItem item = SelectMenu.Items.Add(content.DockHandler.TabText, content.DockHandler.Icon.ToBitmap());
                 item.Tag = tab.Content;

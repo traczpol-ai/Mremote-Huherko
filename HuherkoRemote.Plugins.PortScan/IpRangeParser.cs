@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Net;
 using System.Net.Sockets;
 
-namespace mRemoteNG.Plugins.PortScan;
+namespace HuherkoRemote.Plugins.PortScan;
 
 /// <summary>
 /// Parses the port scanner's single address field into a start/end address pair. Three notations

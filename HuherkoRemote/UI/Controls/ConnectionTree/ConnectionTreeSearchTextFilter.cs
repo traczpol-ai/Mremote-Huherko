@@ -1,9 +1,9 @@
 ﻿using System.Collections.Generic;
 using System.Runtime.Versioning;
 using BrightIdeasSoftware;
-using mRemoteNG.Connection;
+using HuherkoRemote.Connection;
 
-namespace mRemoteNG.UI.Controls.ConnectionTree
+namespace HuherkoRemote.UI.Controls.ConnectionTree
 {
     [SupportedOSPlatform("windows")]
     public class ConnectionTreeSearchTextFilter : IModelFilter

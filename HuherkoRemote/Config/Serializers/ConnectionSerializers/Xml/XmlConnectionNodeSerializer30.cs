@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Runtime.Versioning;
 using System.Security;
-using mRemoteNG.Security;
+using HuherkoRemote.Security;
 
-namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Xml
+namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml
 {
     /// <summary>
     /// The connection nodes are written as in 2.9. What format 3.0 changes is how the key is derived:

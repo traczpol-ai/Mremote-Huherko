@@ -2,9 +2,9 @@ using System;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
-using mRemoteNG.App;
+using HuherkoRemote.App;
 
-namespace mRemoteNG.Connection.Protocol
+namespace HuherkoRemote.Connection.Protocol
 {
     [SupportedOSPlatform("windows")]
     internal static class ConsoleControlInput

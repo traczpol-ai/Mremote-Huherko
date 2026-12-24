@@ -5,9 +5,9 @@ using System;
 using System.IO;
 using System.Runtime.Versioning;
 using Microsoft.Win32;
-using mRemoteNG.App;
+using HuherkoRemote.App;
 
-namespace mRemoteNG.Tools
+namespace HuherkoRemote.Tools
 {
     /// <summary>
     /// Sets how the Internet Explorer control behaves inside this program. Without these registry values it acts like

@@ -1,10 +1,10 @@
 ﻿using System;
-using mRemoteNG.Config.DatabaseConnectors;
-using mRemoteNG.Config.Serializers.Versioning;
+using HuherkoRemote.Config.DatabaseConnectors;
+using HuherkoRemote.Config.Serializers.Versioning;
 using NSubstitute;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Serializers.Versioning;
+namespace HuherkoRemote.Tests.Config.Serializers.Versioning;
 
 public class SqlVersion22To23UpgraderTests
 {

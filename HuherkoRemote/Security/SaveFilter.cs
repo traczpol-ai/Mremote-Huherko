@@ -1,7 +1,7 @@
-﻿using mRemoteNG.Config.Settings.Registry;
+﻿using HuherkoRemote.Config.Settings.Registry;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Security
+namespace HuherkoRemote.Security
 {
     [SupportedOSPlatform("windows")]
     public class SaveFilter

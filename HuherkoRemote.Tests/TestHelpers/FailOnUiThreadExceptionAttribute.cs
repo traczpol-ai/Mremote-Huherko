@@ -1,13 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
-using mRemoteNGTests.TestHelpers;
+using HuherkoRemote.Tests.TestHelpers;
 using NUnit.Framework;
 using NUnit.Framework.Interfaces;
 
 // Applies to every test of the assembly, around its SetUp and TearDown.
 [assembly: FailOnUiThreadException]
 
-namespace mRemoteNGTests.TestHelpers
+namespace HuherkoRemote.Tests.TestHelpers
 {
     /// <summary>
     /// Fails the running test when WinForms reports an unhandled exception on its thread, instead of

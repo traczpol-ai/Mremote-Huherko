@@ -5,17 +5,17 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Xml;
-using mRemoteNG.Config.Serializers.MiscSerializers;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Connection.Protocol.RDP;
-using mRemoteNG.Container;
-using mRemoteNG.Security;
-using mRemoteNG.Tree;
-using mRemoteNGTests.Properties;
+using HuherkoRemote.Config.Serializers.MiscSerializers;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Connection.Protocol.RDP;
+using HuherkoRemote.Container;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tests.Properties;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Serializers.MiscSerializers;
+namespace HuherkoRemote.Tests.Config.Serializers.MiscSerializers;
 
 public class RemoteDesktopConnectionManager27DeserializerTests
 {
@@ -49,7 +49,7 @@ public class RemoteDesktopConnectionManager27DeserializerTests
     [OneTimeSetUp]
     public void OnetimeSetup()
     {
-        _connectionFileContents = Resources.test_rdcman_v2_7_schema3;
+        _connectionFileContents = Properties.Resources.test_rdcman_v2_7_schema3;
         _deserializer = new RemoteDesktopConnectionManagerDeserializer();
     }
 
@@ -113,7 +113,7 @@ public class RemoteDesktopConnectionManager27DeserializerTests
     [TestCaseSource(nameof(NullPropertyValues))]
     public void PropertiesWithoutValuesAreIgnored(Func<ConnectionInfo, object> propSelector)
     {
-        var connectionTreeModel = _deserializer.Deserialize(Resources.test_rdcman_v2_7_schema3_empty_values);
+        var connectionTreeModel = _deserializer.Deserialize(Properties.Resources.test_rdcman_v2_7_schema3_empty_values);
 
         var importedConnection = connectionTreeModel
             .GetRecursiveChildList()
@@ -128,7 +128,7 @@ public class RemoteDesktopConnectionManager27DeserializerTests
     [TestCaseSource(nameof(NullPropertyValues))]
     public void NonExistantPropertiesAreIgnored(Func<ConnectionInfo, object> propSelector)
     {
-        var connectionTreeModel = _deserializer.Deserialize(Resources.test_rdcman_v2_7_schema3_null_values);
+        var connectionTreeModel = _deserializer.Deserialize(Properties.Resources.test_rdcman_v2_7_schema3_null_values);
 
         var importedConnection = connectionTreeModel
             .GetRecursiveChildList()
@@ -143,21 +143,21 @@ public class RemoteDesktopConnectionManager27DeserializerTests
     [Test]
     public void ExceptionThrownOnBadSchemaVersion()
     {
-        var badFileContents = Resources.test_rdcman_v2_2_badschemaversion;
+        var badFileContents = Properties.Resources.test_rdcman_v2_2_badschemaversion;
         Assert.That(() => _deserializer.Deserialize(badFileContents), Throws.TypeOf<FileFormatException>());
     }
 
     [Test]
     public void ExceptionThrownOnUnsupportedVersion()
     {
-        var badFileContents = Resources.test_rdcman_badVersionNumber;
+        var badFileContents = Properties.Resources.test_rdcman_badVersionNumber;
         Assert.That(() => _deserializer.Deserialize(badFileContents), Throws.TypeOf<FileFormatException>());
     }
 
     [Test]
     public void ExceptionThrownOnNoVersion()
     {
-        var badFileContents = Resources.test_rdcman_noversion;
+        var badFileContents = Properties.Resources.test_rdcman_noversion;
         Assert.That(() => _deserializer.Deserialize(badFileContents), Throws.TypeOf<FileFormatException>());
     }
 

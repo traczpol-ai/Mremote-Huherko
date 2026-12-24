@@ -1,7 +1,7 @@
 ﻿using System;
-using mRemoteNG.Connection.Protocol;
+using HuherkoRemote.Connection.Protocol;
 
-namespace mRemoteNG.Tools.Attributes
+namespace HuherkoRemote.Tools.Attributes
 {
     [AttributeUsage(AttributeTargets.Property)]
     public class AttributeUsedInProtocol(params ProtocolType[] supportedProtocolTypes) : Attribute

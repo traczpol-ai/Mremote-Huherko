@@ -5,7 +5,7 @@ using System.Runtime.Versioning;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace mRemoteNG.Config.MachineIdentifier
+namespace HuherkoRemote.Config.MachineIdentifier
 {
     [SupportedOSPlatform("windows")]
     /// <summary>

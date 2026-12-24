@@ -4,10 +4,10 @@ using System.Configuration;
 using System.IO;
 using System.Linq;
 using System.Runtime.Versioning;
-using mRemoteNG.App;
-using mRemoteNG.Messages;
+using HuherkoRemote.App;
+using HuherkoRemote.Messages;
 
-namespace mRemoteNG.Config.Settings
+namespace HuherkoRemote.Config.Settings
 {
     /// <summary>
     /// Carries the options over to a new version on its first start. Each version keeps its
@@ -76,7 +76,7 @@ namespace mRemoteNG.Config.Settings
             // Nothing from an earlier 1.77/1.78 version: the options may still be where
             // mRemoteNG 1.76 left them, which no later version looks at.
             if (!earlierVersionFound && !Runtime.IsPortableEdition)
-                ImportFromMRemoteNG176(messageCollector);
+                ImportFrom176(messageCollector);
 
             // App's own Upgrade() just copied the previous version's "false" in; set it last.
             Properties.App.Default.DoUpgrade = false;
@@ -137,7 +137,7 @@ namespace mRemoteNG.Config.Settings
             return false;
         }
 
-        private static void ImportFromMRemoteNG176(MessageCollector messageCollector)
+        private static void ImportFrom176(MessageCollector messageCollector)
         {
             try
             {

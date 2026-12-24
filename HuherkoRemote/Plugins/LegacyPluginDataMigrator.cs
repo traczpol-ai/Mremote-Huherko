@@ -1,6 +1,6 @@
-﻿using mRemoteNG.Connection;
+﻿using HuherkoRemote.Connection;
 
-namespace mRemoteNG.Plugins;
+namespace HuherkoRemote.Plugins;
 
 internal static class LegacyPluginDataMigrator
 {

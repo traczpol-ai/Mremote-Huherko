@@ -477,11 +477,11 @@
   <data name="FilterApplication" xml:space="preserve">
     <value>Arquivos de aplicação (*.exe)</value>
   </data>
-  <data name="FiltermRemoteCSV" xml:space="preserve">
-    <value>mRemote arquivos CSV (.csv)</value>
+  <data name="FilterConnectionsCsv" xml:space="preserve">
+    <value>Huherko Remote arquivos CSV (.csv)</value>
   </data>
-  <data name="FiltermRemoteXML" xml:space="preserve">
-    <value>mRemote arquivos XML (*.XML)</value>
+  <data name="FilterConnectionsXml" xml:space="preserve">
+    <value>Huherko Remote arquivos XML (*.XML)</value>
   </data>
   <data name="FilterRDP" xml:space="preserve">
     <value>Arquivos RDP (*.rdp)</value>

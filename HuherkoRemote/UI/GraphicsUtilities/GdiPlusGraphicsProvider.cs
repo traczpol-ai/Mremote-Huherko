@@ -2,7 +2,7 @@
 using System.Runtime.Versioning;
 using System.Windows.Forms;
 
-namespace mRemoteNG.UI.GraphicsUtilities
+namespace HuherkoRemote.UI.GraphicsUtilities
 {
     [SupportedOSPlatform("windows")]
     /// <summary>

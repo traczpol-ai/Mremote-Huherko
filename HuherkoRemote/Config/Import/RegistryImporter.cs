@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Runtime.Versioning;
 using Microsoft.Win32;
-using mRemoteNG.App;
-using mRemoteNG.Container;
+using HuherkoRemote.App;
+using HuherkoRemote.Container;
 
-namespace mRemoteNG.Config.Import
+namespace HuherkoRemote.Config.Import
 {
     [SupportedOSPlatform("windows")]
     internal class RegistryImporter : IConnectionImporter<string>

@@ -1,8 +1,8 @@
 ﻿
 
-using mRemoteNG.UI.Controls;
+using HuherkoRemote.UI.Controls;
 
-namespace mRemoteNG.UI.Forms.OptionsPages
+namespace HuherkoRemote.UI.Forms.OptionsPages
 {
     public sealed partial class AdvancedPage : OptionsPage
     {
@@ -29,23 +29,23 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         [System.Diagnostics.DebuggerStepThrough()]
         private void InitializeComponent()
         {
-            lblMaximumPuttyWaitTime = new MrngLabel();
-            chkAutomaticReconnect = new MrngCheckBox();
-            numPuttyWaitTime = new MrngNumericUpDown();
-            chkUseCustomPuttyPath = new MrngCheckBox();
-            lblConfigurePuttySessions = new MrngLabel();
-            numUVNCSCPort = new MrngNumericUpDown();
-            txtCustomPuttyPath = new MrngTextBox();
-            btnLaunchPutty = new MrngButton();
-            lblUVNCSCPort = new MrngLabel();
-            lblSeconds = new MrngLabel();
-            btnBrowseCustomPuttyPath = new MrngButton();
-            chkLoadBalanceInfoUseUtf8 = new MrngCheckBox();
-            chkSendDesktopScaleFactor = new MrngCheckBox();
-            chkNoReconnect = new MrngCheckBox();
-            chkShowPuttySessionsInTree = new MrngCheckBox();
-            chkUseUserProfiles = new MrngCheckBox();
-            chkConfirmSessionLogOff = new MrngCheckBox();
+            lblMaximumPuttyWaitTime = new HuherkoLabel();
+            chkAutomaticReconnect = new HuherkoCheckBox();
+            numPuttyWaitTime = new HuherkoNumericUpDown();
+            chkUseCustomPuttyPath = new HuherkoCheckBox();
+            lblConfigurePuttySessions = new HuherkoLabel();
+            numUVNCSCPort = new HuherkoNumericUpDown();
+            txtCustomPuttyPath = new HuherkoTextBox();
+            btnLaunchPutty = new HuherkoButton();
+            lblUVNCSCPort = new HuherkoLabel();
+            lblSeconds = new HuherkoLabel();
+            btnBrowseCustomPuttyPath = new HuherkoButton();
+            chkLoadBalanceInfoUseUtf8 = new HuherkoCheckBox();
+            chkSendDesktopScaleFactor = new HuherkoCheckBox();
+            chkNoReconnect = new HuherkoCheckBox();
+            chkShowPuttySessionsInTree = new HuherkoCheckBox();
+            chkUseUserProfiles = new HuherkoCheckBox();
+            chkConfirmSessionLogOff = new HuherkoCheckBox();
             ((System.ComponentModel.ISupportInitialize)numPuttyWaitTime).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numUVNCSCPort).BeginInit();
             SuspendLayout();
@@ -61,7 +61,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkAutomaticReconnect
             // 
-            chkAutomaticReconnect._mice = MrngCheckBox.MouseState.OUT;
+            chkAutomaticReconnect._mice = HuherkoCheckBox.MouseState.OUT;
             chkAutomaticReconnect.AutoSize = true;
             chkAutomaticReconnect.Font = new System.Drawing.Font("Segoe UI", 8.25F);
             chkAutomaticReconnect.Location = new System.Drawing.Point(9, 8);
@@ -85,7 +85,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkUseCustomPuttyPath
             // 
-            chkUseCustomPuttyPath._mice = MrngCheckBox.MouseState.OUT;
+            chkUseCustomPuttyPath._mice = HuherkoCheckBox.MouseState.OUT;
             chkUseCustomPuttyPath.AutoSize = true;
             chkUseCustomPuttyPath.Font = new System.Drawing.Font("Segoe UI", 8.25F);
             chkUseCustomPuttyPath.Location = new System.Drawing.Point(9, 78);
@@ -130,7 +130,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // btnLaunchPutty
             // 
-            btnLaunchPutty._mice = MrngButton.MouseState.OUT;
+            btnLaunchPutty._mice = HuherkoButton.MouseState.OUT;
             btnLaunchPutty.Image = Properties.Resources.PuttyConfig;
             btnLaunchPutty.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             btnLaunchPutty.Location = new System.Drawing.Point(379, 138);
@@ -163,7 +163,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // btnBrowseCustomPuttyPath
             // 
-            btnBrowseCustomPuttyPath._mice = MrngButton.MouseState.OUT;
+            btnBrowseCustomPuttyPath._mice = HuherkoButton.MouseState.OUT;
             btnBrowseCustomPuttyPath.Enabled = false;
             btnBrowseCustomPuttyPath.Location = new System.Drawing.Point(379, 99);
             btnBrowseCustomPuttyPath.Name = "btnBrowseCustomPuttyPath";
@@ -175,7 +175,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkLoadBalanceInfoUseUtf8
             // 
-            chkLoadBalanceInfoUseUtf8._mice = MrngCheckBox.MouseState.OUT;
+            chkLoadBalanceInfoUseUtf8._mice = HuherkoCheckBox.MouseState.OUT;
             chkLoadBalanceInfoUseUtf8.AutoSize = true;
             chkLoadBalanceInfoUseUtf8.Font = new System.Drawing.Font("Segoe UI", 8.25F);
             chkLoadBalanceInfoUseUtf8.Location = new System.Drawing.Point(9, 54);
@@ -187,7 +187,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkSendDesktopScaleFactor
             // 
-            chkSendDesktopScaleFactor._mice = MrngCheckBox.MouseState.OUT;
+            chkSendDesktopScaleFactor._mice = HuherkoCheckBox.MouseState.OUT;
             chkSendDesktopScaleFactor.AutoSize = true;
             chkSendDesktopScaleFactor.Font = new System.Drawing.Font("Segoe UI", 8.25F);
             chkSendDesktopScaleFactor.Location = new System.Drawing.Point(9, 290);
@@ -199,7 +199,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkNoReconnect
             // 
-            chkNoReconnect._mice = MrngCheckBox.MouseState.OUT;
+            chkNoReconnect._mice = HuherkoCheckBox.MouseState.OUT;
             chkNoReconnect.AutoSize = true;
             chkNoReconnect.Font = new System.Drawing.Font("Segoe UI", 8.25F);
             chkNoReconnect.Location = new System.Drawing.Point(27, 31);
@@ -212,7 +212,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkShowPuttySessionsInTree
             // 
-            chkShowPuttySessionsInTree._mice = MrngCheckBox.MouseState.OUT;
+            chkShowPuttySessionsInTree._mice = HuherkoCheckBox.MouseState.OUT;
             chkShowPuttySessionsInTree.AutoSize = true;
             chkShowPuttySessionsInTree.Font = new System.Drawing.Font("Segoe UI", 8.25F);
             chkShowPuttySessionsInTree.Location = new System.Drawing.Point(27, 234);
@@ -224,7 +224,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             //
             // chkUseUserProfiles
             //
-            chkUseUserProfiles._mice = MrngCheckBox.MouseState.OUT;
+            chkUseUserProfiles._mice = HuherkoCheckBox.MouseState.OUT;
             chkUseUserProfiles.AutoSize = true;
             chkUseUserProfiles.Font = new System.Drawing.Font("Segoe UI", 8.25F);
             chkUseUserProfiles.Location = new System.Drawing.Point(9, 266);
@@ -236,7 +236,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             //
             // chkConfirmSessionLogOff
             //
-            chkConfirmSessionLogOff._mice = MrngCheckBox.MouseState.OUT;
+            chkConfirmSessionLogOff._mice = HuherkoCheckBox.MouseState.OUT;
             chkConfirmSessionLogOff.AutoSize = true;
             chkConfirmSessionLogOff.Font = new System.Drawing.Font("Segoe UI", 8.25F);
             chkConfirmSessionLogOff.Location = new System.Drawing.Point(9, 314);
@@ -276,23 +276,23 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             PerformLayout();
         }
 
-        internal Controls.MrngLabel lblMaximumPuttyWaitTime;
-        internal MrngCheckBox chkAutomaticReconnect;
-        internal Controls.MrngNumericUpDown numPuttyWaitTime;
-        internal MrngCheckBox chkUseCustomPuttyPath;
-        internal Controls.MrngLabel lblConfigurePuttySessions;
-        internal Controls.MrngNumericUpDown numUVNCSCPort;
-        internal Controls.MrngTextBox txtCustomPuttyPath;
-        internal MrngButton btnLaunchPutty;
-        internal Controls.MrngLabel lblUVNCSCPort;
-        internal Controls.MrngLabel lblSeconds;
-        internal MrngButton btnBrowseCustomPuttyPath;
-        private MrngCheckBox chkLoadBalanceInfoUseUtf8;
-        private MrngCheckBox chkSendDesktopScaleFactor;
-        internal MrngCheckBox chkNoReconnect;
-        internal MrngCheckBox chkShowPuttySessionsInTree;
-        internal MrngCheckBox chkUseUserProfiles;
-        internal MrngCheckBox chkConfirmSessionLogOff;
+        internal Controls.HuherkoLabel lblMaximumPuttyWaitTime;
+        internal HuherkoCheckBox chkAutomaticReconnect;
+        internal Controls.HuherkoNumericUpDown numPuttyWaitTime;
+        internal HuherkoCheckBox chkUseCustomPuttyPath;
+        internal Controls.HuherkoLabel lblConfigurePuttySessions;
+        internal Controls.HuherkoNumericUpDown numUVNCSCPort;
+        internal Controls.HuherkoTextBox txtCustomPuttyPath;
+        internal HuherkoButton btnLaunchPutty;
+        internal Controls.HuherkoLabel lblUVNCSCPort;
+        internal Controls.HuherkoLabel lblSeconds;
+        internal HuherkoButton btnBrowseCustomPuttyPath;
+        private HuherkoCheckBox chkLoadBalanceInfoUseUtf8;
+        private HuherkoCheckBox chkSendDesktopScaleFactor;
+        internal HuherkoCheckBox chkNoReconnect;
+        internal HuherkoCheckBox chkShowPuttySessionsInTree;
+        internal HuherkoCheckBox chkUseUserProfiles;
+        internal HuherkoCheckBox chkConfirmSessionLogOff;
         //Required by the Windows Form Designer
         private System.ComponentModel.Container components = null;
     }

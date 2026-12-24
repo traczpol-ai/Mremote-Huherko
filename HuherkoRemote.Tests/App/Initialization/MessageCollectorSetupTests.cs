@@ -1,11 +1,11 @@
 using System.Collections.Generic;
-using mRemoteNG.App.Initialization;
-using mRemoteNG.Messages;
-using mRemoteNG.Messages.MessageWriters;
+using HuherkoRemote.App.Initialization;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Messages.MessageWriters;
 using NSubstitute;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.App.Initialization
+namespace HuherkoRemote.Tests.App.Initialization
 {
     public class MessageCollectorSetupTests
     {

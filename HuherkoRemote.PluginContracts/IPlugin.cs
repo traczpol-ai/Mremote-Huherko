@@ -1,6 +1,6 @@
 using System;
 
-namespace mRemoteNG.PluginContracts;
+namespace HuherkoRemote.PluginContracts;
 
 public interface IPlugin
 {

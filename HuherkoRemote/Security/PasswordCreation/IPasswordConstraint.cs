@@ -1,7 +1,7 @@
 ﻿using System.Security;
 
 
-namespace mRemoteNG.Security.PasswordCreation
+namespace HuherkoRemote.Security.PasswordCreation
 {
     public interface IPasswordConstraint
     {

@@ -1,10 +1,10 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.Versioning;
-using mRemoteNG.Connection;
+using HuherkoRemote.Connection;
 
 
-namespace mRemoteNG.Tree
+namespace HuherkoRemote.Tree
 {
     [SupportedOSPlatform("windows")]
     public class NodeSearcher(ConnectionTreeModel connectionTreeModel)

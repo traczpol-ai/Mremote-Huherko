@@ -1,23 +1,23 @@
 ﻿
-using mRemoteNG.UI.Controls;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.UI.Controls;
+using HuherkoRemote.Resources.Language;
 
-namespace mRemoteNG.UI.Window
+namespace HuherkoRemote.UI.Window
 {
 	public partial class ErrorAndInfoWindow
 	{
         private void InitializeComponent()
 		{
             this.components = new System.ComponentModel.Container();
-            this.txtMsgText = new mRemoteNG.UI.Controls.MrngTextBox();
-            this.pbError = new MrngPictureBox(this.components);
+            this.txtMsgText = new HuherkoRemote.UI.Controls.HuherkoTextBox();
+            this.pbError = new HuherkoPictureBox(this.components);
             this.lvErrorCollector = new System.Windows.Forms.ListView();
             this.clmMessage = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.cMenMC = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.cMenMCCopy = new System.Windows.Forms.ToolStripMenuItem();
             this.cMenMCDelete = new System.Windows.Forms.ToolStripMenuItem();
             this.imgListMC = new System.Windows.Forms.ImageList(this.components);
-            this.lblMsgDate = new mRemoteNG.UI.Controls.MrngLabel();
+            this.lblMsgDate = new HuherkoRemote.UI.Controls.HuherkoLabel();
             this.pnlErrorMsg = new System.Windows.Forms.Panel();
             ((System.ComponentModel.ISupportInitialize)(this.pbError)).BeginInit();
             this.cMenMC.SuspendLayout();
@@ -90,7 +90,7 @@ namespace mRemoteNG.UI.Window
             // 
             // cMenMCCopy
             // 
-            this.cMenMCCopy.Image = global::mRemoteNG.Properties.Resources.Copy_16x;
+            this.cMenMCCopy.Image = global::HuherkoRemote.Properties.Resources.Copy_16x;
             this.cMenMCCopy.Name = "cMenMCCopy";
             this.cMenMCCopy.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.C)));
             this.cMenMCCopy.Size = new System.Drawing.Size(140, 22);
@@ -99,7 +99,7 @@ namespace mRemoteNG.UI.Window
             // 
             // cMenMCDelete
             // 
-            this.cMenMCDelete.Image = global::mRemoteNG.Properties.Resources.Close_16x;
+            this.cMenMCDelete.Image = global::HuherkoRemote.Properties.Resources.Close_16x;
             this.cMenMCDelete.Name = "cMenMCDelete";
             this.cMenMCDelete.ShortcutKeys = System.Windows.Forms.Keys.Delete;
             this.cMenMCDelete.Size = new System.Drawing.Size(140, 22);
@@ -157,12 +157,12 @@ namespace mRemoteNG.UI.Window
 		}
 
         private System.ComponentModel.IContainer components;
-        internal Controls.MrngLabel lblMsgDate;
+        internal Controls.HuherkoLabel lblMsgDate;
         internal System.Windows.Forms.Panel pnlErrorMsg;
-		internal MrngPictureBox pbError;
+		internal HuherkoPictureBox pbError;
 		internal System.Windows.Forms.ListView lvErrorCollector;
 		internal System.Windows.Forms.ColumnHeader clmMessage;
-		internal Controls.MrngTextBox txtMsgText;
+		internal Controls.HuherkoTextBox txtMsgText;
 		internal System.Windows.Forms.ImageList imgListMC;
 		internal System.Windows.Forms.ContextMenuStrip cMenMC;
 		internal System.Windows.Forms.ToolStripMenuItem cMenMCCopy;

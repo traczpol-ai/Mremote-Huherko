@@ -6,14 +6,14 @@ using System.Drawing.Imaging;
 using System.Globalization;
 using System.IO;
 using System.Security;
-using mRemoteNG.App;
-using mRemoteNG.Messages;
-using mRemoteNG.UI.Forms;
+using HuherkoRemote.App;
+using HuherkoRemote.Messages;
+using HuherkoRemote.UI.Forms;
 using MySql.Data.Types;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Tools
+namespace HuherkoRemote.Tools
 {
     [SupportedOSPlatform("windows")]
     public static class MiscTools
@@ -27,7 +27,7 @@ namespace mRemoteNG.Tools
             catch (ArgumentException AEx)
             {
                 Runtime.MessageCollector.AddMessage(MessageClass.WarningMsg, "GetIconFromFile failed (Tools.Misc) - using default icon" + Environment.NewLine + AEx.Message, true);
-                return Properties.Resources.mRemoteNG_Icon;
+                return Properties.Resources.HuherkoRemote_Icon;
             }
             catch (Exception ex)
             {

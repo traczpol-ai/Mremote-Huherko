@@ -4,11 +4,11 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Runtime.Serialization;
 using System.Runtime.Versioning;
-using mRemoteNG.Properties;
+using HuherkoRemote.Properties;
 
 // ReSharper disable ArrangeAccessorOwnerBody
 
-namespace mRemoteNG.App
+namespace HuherkoRemote.App
 {
     [SupportedOSPlatform("windows")]
     [Serializable]

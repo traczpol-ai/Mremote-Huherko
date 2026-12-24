@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 
-namespace mRemoteNG.Tools
+namespace HuherkoRemote.Tools
 {
     public static class Extensions
     {

@@ -22,6 +22,6 @@
     <PackageReference Include="SpecFlow.NUnit" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\mRemoteNG\mRemoteNG.csproj" />
+    <ProjectReference Include="..\HuherkoRemote\HuherkoRemote.csproj" />
   </ItemGroup>
 </Project>

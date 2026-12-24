@@ -4,11 +4,11 @@ using System.IO;
 using System.Runtime.Versioning;
 using System.Text;
 using System.Xml;
-using mRemoteNG.App;
-using mRemoteNG.App.Info;
-using mRemoteNG.Tools;
+using HuherkoRemote.App;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.Tools;
 
-namespace mRemoteNG.Config.Settings
+namespace HuherkoRemote.Config.Settings
 {
     [SupportedOSPlatform("windows")]
     public class ExternalAppsSaver

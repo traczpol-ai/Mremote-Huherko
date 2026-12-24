@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace mRemoteNG.Tools.CustomCollections
+namespace HuherkoRemote.Tools.CustomCollections
 {
     public class CollectionUpdatedEventArgs<T> : EventArgs
     {

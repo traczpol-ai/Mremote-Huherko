@@ -2,7 +2,7 @@
 using System.Runtime.Versioning;
 using System.Windows.Forms;
 
-namespace mRemoteNG.UI
+namespace HuherkoRemote.UI
 {
     [SupportedOSPlatform("windows")]
     public class FontOverrider

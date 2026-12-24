@@ -1,4 +1,4 @@
-﻿namespace mRemoteNG.Config.DataProviders
+﻿namespace HuherkoRemote.Config.DataProviders
 {
     public interface IDataProvider<TFormat>
     {

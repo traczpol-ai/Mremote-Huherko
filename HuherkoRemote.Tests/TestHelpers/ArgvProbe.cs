@@ -7,7 +7,7 @@ using System.Text;
 using System.Threading;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.TestHelpers;
+namespace HuherkoRemote.Tests.TestHelpers;
 
 /// <summary>
 /// A small program, compiled for the test with the C# compiler of the .NET Framework, that records
@@ -46,7 +46,7 @@ static class Probe
 
     public static ArgvProbe Create()
     {
-        ArgvProbe probe = new(System.IO.Path.Combine(System.IO.Path.GetTempPath(), $"mrng probe {Guid.NewGuid():N}"));
+        ArgvProbe probe = new(System.IO.Path.Combine(System.IO.Path.GetTempPath(), $"huherko probe {Guid.NewGuid():N}"));
         Directory.CreateDirectory(probe.Folder);
         string source = System.IO.Path.Combine(probe.Folder, "probe.cs");
         File.WriteAllText(source, Source);

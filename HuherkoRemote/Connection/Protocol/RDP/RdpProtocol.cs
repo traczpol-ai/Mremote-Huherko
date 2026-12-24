@@ -1,14 +1,14 @@
 ﻿using AxMSTSCLib;
-using mRemoteNG.App;
-using mRemoteNG.Messages;
-using mRemoteNG.Properties;
-using mRemoteNG.Resources.Language;
-using mRemoteNG.Tools;
-using mRemoteNG.Tree.Root;
-using mRemoteNG.UI;
-using mRemoteNG.UI.Forms;
-using mRemoteNG.UI.Tabs;
-using mRemoteNG.Security;
+using HuherkoRemote.App;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Resources.Language;
+using HuherkoRemote.Tools;
+using HuherkoRemote.Tree.Root;
+using HuherkoRemote.UI;
+using HuherkoRemote.UI.Forms;
+using HuherkoRemote.UI.Tabs;
+using HuherkoRemote.Security;
 using MSTSCLib;
 using System;
 using System.Collections.Generic;
@@ -22,7 +22,7 @@ using System.Threading.Tasks;
 using System.Timers;
 using System.Windows.Forms;
 
-namespace mRemoteNG.Connection.Protocol.RDP
+namespace HuherkoRemote.Connection.Protocol.RDP
 {
     [SupportedOSPlatform("windows")]
     public class RdpProtocol : ProtocolBase, ISupportsViewOnly, ISupportsLogOff

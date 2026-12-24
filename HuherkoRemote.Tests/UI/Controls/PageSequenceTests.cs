@@ -1,9 +1,9 @@
 ﻿using System.Linq;
 using System.Windows.Forms;
-using mRemoteNG.UI.Controls.PageSequence;
+using HuherkoRemote.UI.Controls.PageSequence;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.UI.Controls
+namespace HuherkoRemote.Tests.UI.Controls
 {
     public class PageSequenceTests
     {

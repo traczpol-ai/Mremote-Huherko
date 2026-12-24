@@ -5,7 +5,7 @@ using System.Reflection;
 
 // ReSharper disable ArrangeAccessorOwnerBody
 
-namespace mRemoteNG.Tools
+namespace HuherkoRemote.Tools
 {
     public class PropertyGridCommandSite(object @object) : IMenuCommandService, ISite
     {

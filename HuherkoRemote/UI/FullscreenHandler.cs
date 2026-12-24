@@ -1,7 +1,7 @@
 ﻿using System.Drawing;
 using System.Windows.Forms;
 
-namespace mRemoteNG.UI
+namespace HuherkoRemote.UI
 {
     public class FullscreenHandler(Form handledForm)
     {

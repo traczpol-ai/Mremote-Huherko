@@ -1,15 +1,15 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using mRemoteNG.Config.Serializers.MiscSerializers;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Container;
+using HuherkoRemote.Config.Serializers.MiscSerializers;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Container;
 using NUnit.Framework;
-using mRemoteNGTests.Properties;
-using mRemoteNG.Tree;
+using HuherkoRemote.Tests.Properties;
+using HuherkoRemote.Tree;
 using System.Runtime.Versioning;
 
-namespace mRemoteNGTests.Config.Serializers.MiscSerializers;
+namespace HuherkoRemote.Tests.Config.Serializers.MiscSerializers;
 
 [SupportedOSPlatform("windows")]
 public class SecureCRTFileDeserializerTests
@@ -20,7 +20,7 @@ public class SecureCRTFileDeserializerTests
     [OneTimeSetUp]
     public void OnetimeSetup()
     {
-        var fileContents = Resources.test_securecrt;
+        var fileContents = Properties.Resources.test_securecrt;
         _deserializer = new SecureCRTFileDeserializer();
         _connectionTreeModel = _deserializer.Deserialize(fileContents);        
     }

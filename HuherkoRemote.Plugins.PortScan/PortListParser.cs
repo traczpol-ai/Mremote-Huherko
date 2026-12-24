@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace mRemoteNG.Plugins.PortScan;
+namespace HuherkoRemote.Plugins.PortScan;
 
 /// <summary>
 /// Parses the port scanner's custom port field: a comma/semicolon/space separated list of

@@ -1,6 +1,6 @@
 ﻿using WinClipboard = System.Windows.Forms.Clipboard;
 
-namespace mRemoteNG.Tools.Clipboard
+namespace HuherkoRemote.Tools.Clipboard
 {
     /// <summary>
     /// Represents the Windows system clipboard

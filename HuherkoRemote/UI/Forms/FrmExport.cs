@@ -2,15 +2,15 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows.Forms;
-using mRemoteNG.Config.Connections;
-using mRemoteNG.Connection;
-using mRemoteNG.Container;
-using mRemoteNG.Themes;
-using mRemoteNG.Resources.Language;
-using mRemoteNG.Security;
+using HuherkoRemote.Config.Connections;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Container;
+using HuherkoRemote.Themes;
+using HuherkoRemote.Resources.Language;
+using HuherkoRemote.Security;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.UI.Forms
+namespace HuherkoRemote.UI.Forms
 {
     [SupportedOSPlatform("windows")]
     public partial class FrmExport
@@ -177,8 +177,8 @@ namespace mRemoteNG.UI.Forms
                 saveFileDialog.OverwritePrompt = true;
 
                 List<string> fileTypes = new();
-                fileTypes.AddRange(new[] {Language.FiltermRemoteXML, "*.xml"});
-                fileTypes.AddRange(new[] {Language.FiltermRemoteCSV, "*.csv"});
+                fileTypes.AddRange(new[] {Language.FilterConnectionsXml, "*.xml"});
+                fileTypes.AddRange(new[] {Language.FilterConnectionsCsv, "*.csv"});
                 fileTypes.AddRange(new[] {Language.FilterAll, "*.*"});
 
                 saveFileDialog.Filter = string.Join("|", fileTypes.ToArray());
@@ -304,9 +304,9 @@ namespace mRemoteNG.UI.Forms
                 switch (Format)
                 {
                     case SaveFormat.mRXML:
-                        return Language.MremoteNgXml;
+                        return Language.NativeXml;
                     case SaveFormat.mRCSV:
-                        return Language.MremoteNgCsv;
+                        return Language.NativeCsv;
                     default:
                         return Format.ToString();
                 }

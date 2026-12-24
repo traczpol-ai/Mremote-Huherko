@@ -6,13 +6,13 @@ using System.Linq;
 using System.Runtime.Versioning;
 using System.Xml.Linq;
 
-namespace mRemoteNG.Config.Settings
+namespace HuherkoRemote.Config.Settings
 {
     /// <summary>
     /// Reads the options mRemoteNG 1.76 left behind. 1.76 was built with no company name, so
     /// its user.config is under <c>%LOCALAPPDATA%\mRemoteNG\mRemoteNG.exe_Url_&lt;hash&gt;\&lt;version&gt;</c>,
     /// where later versions do not look; and it kept every option in one class,
-    /// mRemoteNG.Settings, which later versions split into several. Each value is found again
+    /// HuherkoRemote.Settings, which later versions split into several. Each value is found again
     /// by its name, in whichever class has it now.
     /// </summary>
     [SupportedOSPlatform("windows")]

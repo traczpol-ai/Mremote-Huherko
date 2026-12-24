@@ -1,15 +1,15 @@
 using System;
 using System.IO;
 using System.Linq;
-using mRemoteNG.App;
-using mRemoteNG.Config.Connections;
-using mRemoteNG.Connection;
-using mRemoteNG.Messages;
-using mRemoteNG.Security;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.App;
+using HuherkoRemote.Config.Connections;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tree.Root;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.App;
+namespace HuherkoRemote.Tests.App;
 
 public class ExportTests
 {
@@ -18,7 +18,7 @@ public class ExportTests
     [SetUp]
     public void Setup()
     {
-        _directory = Path.Combine(Path.GetTempPath(), "mrng-export-" + Guid.NewGuid().ToString("N"));
+        _directory = Path.Combine(Path.GetTempPath(), "huherko-export-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(_directory);
     }
 

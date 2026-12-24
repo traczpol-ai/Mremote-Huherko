@@ -6,11 +6,11 @@ using System.Linq;
 using System.Reflection;
 using System.Threading;
 using System.Windows.Forms;
-using mRemoteNG.UI.Forms;
-using mRemoteNGTests.TestHelpers;
+using HuherkoRemote.UI.Forms;
+using HuherkoRemote.Tests.TestHelpers;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.UI.Forms
+namespace HuherkoRemote.Tests.UI.Forms
 {
 	[TestFixture]
     [Apartment(ApartmentState.STA)]

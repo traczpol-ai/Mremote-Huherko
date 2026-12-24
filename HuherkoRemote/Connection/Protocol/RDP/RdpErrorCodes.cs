@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections;
 using System.Runtime.Versioning;
-using mRemoteNG.App;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.App;
+using HuherkoRemote.Resources.Language;
 
-namespace mRemoteNG.Connection.Protocol.RDP
+namespace HuherkoRemote.Connection.Protocol.RDP
 {
     [SupportedOSPlatform("windows")]
     public static class RdpErrorCodes

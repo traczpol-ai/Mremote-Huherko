@@ -5,7 +5,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 
-namespace mRemoteNG.Security.KeyManagement
+namespace HuherkoRemote.Security.KeyManagement
 {
     /// <summary>
     /// Manages the Data Encryption Key (DEK) envelope.

@@ -1,13 +1,13 @@
 ﻿using System;
 using System.Windows.Forms;
-using mRemoteNG.App;
-using mRemoteNG.Properties;
-using mRemoteNG.Tools;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.App;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Tools;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
-using mRemoteNG.Config.Settings.Registry;
+using HuherkoRemote.Config.Settings.Registry;
 
-namespace mRemoteNG.UI.Forms.OptionsPages
+namespace HuherkoRemote.UI.Forms.OptionsPages
 {
     [SupportedOSPlatform("windows")]
     public sealed partial class AppearancePage

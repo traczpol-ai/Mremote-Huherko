@@ -1,10 +1,10 @@
 ﻿using System;
 using System.ComponentModel;
 using System.Runtime.Versioning;
-using mRemoteNG.App;
+using HuherkoRemote.App;
 
 
-namespace mRemoteNG.Connection
+namespace HuherkoRemote.Connection
 {
     [SupportedOSPlatform("windows")]
     public class DefaultConnectionInheritance : ConnectionInfoInheritance

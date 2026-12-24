@@ -1,4 +1,4 @@
-﻿namespace mRemoteNG.UI.Tabs
+﻿namespace HuherkoRemote.UI.Tabs
 {
     partial class ConnectionTab
     {

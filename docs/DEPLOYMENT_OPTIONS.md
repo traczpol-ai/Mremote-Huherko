@@ -24,21 +24,21 @@ This document explains the two deployment options for Huherko Remote and how to 
 
 ### Framework-Dependent Build
 
-For x64 the solution also builds the installer, which needs WiX: see [mRemoteNGInstaller/WiX/README.md](mRemoteNGInstaller/WiX/README.md).
+For x64 the solution also builds the installer, which needs WiX: see [HuherkoRemote.Installer/WiX/README.md](HuherkoRemote.Installer/WiX/README.md).
 
 ```powershell
 # x64
-msbuild mRemoteNG.sln -p:Configuration=Release -p:Platform=x64
+msbuild HuherkoRemote.sln -p:Configuration=Release -p:Platform=x64
 
 # ARM64
-msbuild mRemoteNG.sln -p:Configuration=Release -p:Platform=ARM64
+msbuild HuherkoRemote.sln -p:Configuration=Release -p:Platform=ARM64
 ```
 
 ### Self-Contained Build
 
 ```powershell
 # x64
-dotnet publish mRemoteNG\mRemoteNG.csproj `
+dotnet publish HuherkoRemote\HuherkoRemote.csproj `
   --configuration Release `
   --runtime win-x64 `
   --self-contained true `
@@ -48,7 +48,7 @@ dotnet publish mRemoteNG\mRemoteNG.csproj `
   -p:DefineConstants="SELF_CONTAINED"
 
 # ARM64
-dotnet publish mRemoteNG\mRemoteNG.csproj `
+dotnet publish HuherkoRemote\HuherkoRemote.csproj `
   --configuration Release `
   --runtime win-arm64 `
   --self-contained true `
@@ -60,7 +60,7 @@ dotnet publish mRemoteNG\mRemoteNG.csproj `
 
 ## GitHub Actions Workflow
 
-The new workflow file `Build_and_Release_mR-NB-MultiDeploy.yml` automatically builds all four variants:
+The new workflow file `Build_and_Release_NB-MultiDeploy.yml` automatically builds all four variants:
 
 1. **x64 Framework-Dependent** - `HuherkoRemote-YYYYMMDD-vX.X.X-NB-XXXX-x64-FD.zip`
 2. **x64 Self-Contained** - `HuherkoRemote-YYYYMMDD-vX.X.X-NB-XXXX-x64-SC.zip`
@@ -148,22 +148,22 @@ Use an isolated test machine without the .NET 11 Desktop Runtime installed.
 
 ### Framework-Dependent Build
 1. Confirm .NET 11 Desktop Runtime is absent
-2. Run mRemoteNG.exe
+2. Run HuherkoRemote.exe
 3. Should prompt to download .NET 11 Runtime
 4. Install runtime and verify app launches
 
 ### Self-Contained Build
 1. Confirm .NET 11 Desktop Runtime is absent
-2. Run mRemoteNG.exe
+2. Run HuherkoRemote.exe
 3. Should launch immediately without runtime check
 4. Verify full functionality
 
 ## Migration from Old Workflow
 
-The original workflow `Build_and_Release_mR-NB.yml` is preserved. To migrate:
+The original workflow `Build_and_Release_NB.yml` is preserved. To migrate:
 
-1. Rename or remove old workflow: `Build_and_Release_mR-NB.yml`
-2. Rename new workflow: `Build_and_Release_mR-NB-MultiDeploy.yml` → `Build_and_Release_mR-NB.yml`
+1. Rename or remove old workflow: `Build_and_Release_NB.yml`
+2. Rename new workflow: `Build_and_Release_NB-MultiDeploy.yml` → `Build_and_Release_NB.yml`
 3. Commit and push with "NB release" in message
 
 

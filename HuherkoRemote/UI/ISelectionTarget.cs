@@ -1,6 +1,6 @@
 ﻿using System.Drawing;
 
-namespace mRemoteNG.UI
+namespace HuherkoRemote.UI
 {
     public interface ISelectionTarget<out T>
     {

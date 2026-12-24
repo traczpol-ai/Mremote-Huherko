@@ -10,17 +10,17 @@ using System;
 using System.IO;
 using System.Security;
 using System.Text;
-using mRemoteNG.Security.KeyDerivation;
+using HuherkoRemote.Security.KeyDerivation;
 using Org.BouncyCastle.Crypto;
 using Org.BouncyCastle.Crypto.Engines;
 using Org.BouncyCastle.Crypto.Modes;
 using Org.BouncyCastle.Crypto.Parameters;
 using Org.BouncyCastle.Security;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Resources.Language;
 
 // ReSharper disable ArrangeAccessorOwnerBody
 
-namespace mRemoteNG.Security.SymmetricEncryption
+namespace HuherkoRemote.Security.SymmetricEncryption
 {
     public class AeadCryptographyProvider : ICryptographyProvider
     {

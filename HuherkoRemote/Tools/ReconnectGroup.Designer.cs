@@ -1,7 +1,7 @@
-﻿using mRemoteNG.UI.Controls;
-using mRemoteNG.Resources.Language;
+﻿using HuherkoRemote.UI.Controls;
+using HuherkoRemote.Resources.Language;
 
-namespace mRemoteNG.Tools
+namespace HuherkoRemote.Tools
 {
     public partial class ReconnectGroup : System.Windows.Forms.UserControl
 	{
@@ -29,10 +29,10 @@ namespace mRemoteNG.Tools
 		{
             this.components = new System.ComponentModel.Container();
             this.grpAutomaticReconnect = new System.Windows.Forms.GroupBox();
-            this.lblAnimation = new mRemoteNG.UI.Controls.MrngLabel();
-            this.btnClose = new MrngButton();
-            this.lblServerStatus = new mRemoteNG.UI.Controls.MrngLabel();
-            this.chkReconnectWhenReady = new MrngCheckBox();
+            this.lblAnimation = new HuherkoRemote.UI.Controls.HuherkoLabel();
+            this.btnClose = new HuherkoButton();
+            this.lblServerStatus = new HuherkoRemote.UI.Controls.HuherkoLabel();
+            this.chkReconnectWhenReady = new HuherkoCheckBox();
             this.pbServerStatus = new System.Windows.Forms.PictureBox();
             this.tmrAnimation = new System.Windows.Forms.Timer(this.components);
             this.grpAutomaticReconnect.SuspendLayout();
@@ -64,7 +64,7 @@ namespace mRemoteNG.Tools
             // 
             // btnClose
             // 
-            this.btnClose._mice = MrngButton.MouseState.HOVER;
+            this.btnClose._mice = HuherkoButton.MouseState.HOVER;
             this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnClose.Location = new System.Drawing.Point(6, 67);
             this.btnClose.Name = "btnClose";
@@ -85,7 +85,7 @@ namespace mRemoteNG.Tools
             // 
             // chkReconnectWhenReady
             // 
-            this.chkReconnectWhenReady._mice = MrngCheckBox.MouseState.HOVER;
+            this.chkReconnectWhenReady._mice = HuherkoCheckBox.MouseState.HOVER;
             this.chkReconnectWhenReady.AutoSize = true;
             this.chkReconnectWhenReady.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.chkReconnectWhenReady.Location = new System.Drawing.Point(18, 44);
@@ -98,7 +98,7 @@ namespace mRemoteNG.Tools
             // 
             // pbServerStatus
             // 
-            this.pbServerStatus.Image = global::mRemoteNG.Properties.Resources.HostStatus_Check;
+            this.pbServerStatus.Image = global::HuherkoRemote.Properties.Resources.HostStatus_Check;
             this.pbServerStatus.Location = new System.Drawing.Point(99, 23);
             this.pbServerStatus.Name = "pbServerStatus";
             this.pbServerStatus.Size = new System.Drawing.Size(16, 16);
@@ -128,12 +128,12 @@ namespace mRemoteNG.Tools
 
 		}
 		internal System.Windows.Forms.GroupBox grpAutomaticReconnect;
-		internal MrngButton btnClose;
-		internal UI.Controls.MrngLabel lblServerStatus;
-		internal MrngCheckBox chkReconnectWhenReady;
+		internal HuherkoButton btnClose;
+		internal UI.Controls.HuherkoLabel lblServerStatus;
+		internal HuherkoCheckBox chkReconnectWhenReady;
 		internal System.Windows.Forms.PictureBox pbServerStatus;
 		internal System.Windows.Forms.Timer tmrAnimation;
-		internal UI.Controls.MrngLabel lblAnimation;
+		internal UI.Controls.HuherkoLabel lblAnimation;
         private System.ComponentModel.IContainer components;
     }
 }

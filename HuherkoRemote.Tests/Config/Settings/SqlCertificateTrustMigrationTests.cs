@@ -2,12 +2,12 @@
 using System.IO;
 using System.Linq;
 using System.Runtime.Versioning;
-using mRemoteNG.Config.Settings;
-using mRemoteNG.Messages;
-using mRemoteNG.Properties;
+using HuherkoRemote.Config.Settings;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Properties;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Settings;
+namespace HuherkoRemote.Tests.Config.Settings;
 
 /// <summary>
 /// Verifying the SQL Server certificate must not cut off a SQL Server login that is already set
@@ -70,7 +70,7 @@ public class SqlCertificateTrustMigrationTests
     [TestCase(false)]
     public void ExistingSqlServerLoginKeepsTrustingTheCertificate(bool useSqlServer)
     {
-        StoreEarlierOptions("mssql", "sql01.example.local", "mrng_login", useSqlServer);
+        StoreEarlierOptions("mssql", "sql01.example.local", "huherko_login", useSqlServer);
 
         Migrate();
 
@@ -85,9 +85,9 @@ public class SqlCertificateTrustMigrationTests
     // Windows authentication, a new installation, a login without a server, another database
     [TestCase("mssql", "sql01.example.local", "")]
     [TestCase("mssql", "", "")]
-    [TestCase("mssql", "", "mrng_login")]
-    [TestCase("mysql", "sql01.example.local", "mrng_login")]
-    [TestCase("odbc", "sql01.example.local", "mrng_login")]
+    [TestCase("mssql", "", "huherko_login")]
+    [TestCase("mysql", "sql01.example.local", "huherko_login")]
+    [TestCase("odbc", "sql01.example.local", "huherko_login")]
     public void WithoutAnExistingSqlServerLoginTheCertificateIsVerified(string serverType, string host, string user)
     {
         StoreEarlierOptions(serverType, host, user);
@@ -109,7 +109,7 @@ public class SqlCertificateTrustMigrationTests
         Migrate();
 
         Options.SQLHost = "sql01.example.local";
-        Options.SQLUser = "mrng_login";
+        Options.SQLUser = "huherko_login";
         Migrate();
 
         Assert.That(Options.SQLTrustServerCertificate, Is.False);
@@ -119,7 +119,7 @@ public class SqlCertificateTrustMigrationTests
     [Test]
     public void ChoiceMadeAfterTheMigrationIsKept()
     {
-        StoreEarlierOptions("mssql", "sql01.example.local", "mrng_login");
+        StoreEarlierOptions("mssql", "sql01.example.local", "huherko_login");
         Migrate();
 
         Options.SQLTrustServerCertificate = false;
@@ -133,14 +133,14 @@ public class SqlCertificateTrustMigrationTests
     public void LoginImportedFromAnEarlierVersionKeepsTrustingTheCertificate()
     {
         StoreEarlierOptions("mssql", "", "", useSqlServer: false);
-        string folder = Path.Combine(Path.GetTempPath(), $"mrngsqltrust_{Guid.NewGuid():N}");
+        string folder = Path.Combine(Path.GetTempPath(), $"huherkosqltrust_{Guid.NewGuid():N}");
         Directory.CreateDirectory(folder);
         try
         {
             // a user.config written before the certificate option existed
             string file = Path.Combine(folder, "user.config");
             File.WriteAllText(file, "<?xml version=\"1.0\" encoding=\"utf-8\"?><configuration><userSettings><mRemoteNG.Settings>"
-                + Setting("UseSQLServer", "True") + Setting("SQLHost", "sql01.example.local") + Setting("SQLUser", "mrng_login")
+                + Setting("UseSQLServer", "True") + Setting("SQLHost", "sql01.example.local") + Setting("SQLUser", "huherko_login")
                 + "</mRemoteNG.Settings></userSettings></configuration>");
 
             Settings176Importer.Import(file, [Options], folder);

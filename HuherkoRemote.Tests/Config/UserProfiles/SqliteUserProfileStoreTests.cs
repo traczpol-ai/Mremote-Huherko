@@ -3,12 +3,12 @@ using System.IO;
 using System.Linq;
 using System.Runtime.Versioning;
 using System.Security;
-using mRemoteNG.Config.UserProfiles;
-using mRemoteNG.Security;
-using mRemoteNG.Tools;
+using HuherkoRemote.Config.UserProfiles;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tools;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.UserProfiles
+namespace HuherkoRemote.Tests.Config.UserProfiles
 {
     [SupportedOSPlatform("windows")]
     public class SqliteUserProfileStoreTests
@@ -19,7 +19,7 @@ namespace mRemoteNGTests.Config.UserProfiles
         [SetUp]
         public void SetUp()
         {
-            _settingsPath = Path.Combine(Path.GetTempPath(), $"mremoteng_profiles_{Guid.NewGuid()}");
+            _settingsPath = Path.Combine(Path.GetTempPath(), $"huherko_profiles_{Guid.NewGuid()}");
             _store = new SqliteUserProfileStore(_settingsPath, "admin password".ConvertToSecureString());
         }
 
@@ -134,7 +134,7 @@ namespace mRemoteNGTests.Config.UserProfiles
         [Test]
         public void Administrator_RequiresPasswordOnFirstRun()
         {
-            string path = Path.Combine(Path.GetTempPath(), $"mremoteng_profiles_{Guid.NewGuid()}");
+            string path = Path.Combine(Path.GetTempPath(), $"huherko_profiles_{Guid.NewGuid()}");
             try
             {
                 Assert.Throws<InvalidOperationException>(() => new SqliteUserProfileStore(path));

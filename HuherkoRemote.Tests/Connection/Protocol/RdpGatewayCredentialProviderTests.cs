@@ -1,8 +1,8 @@
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol.RDP;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol.RDP;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Connection.Protocol
+namespace HuherkoRemote.Tests.Connection.Protocol
 {
     [TestFixture]
     public class RdpGatewayCredentialProviderTests

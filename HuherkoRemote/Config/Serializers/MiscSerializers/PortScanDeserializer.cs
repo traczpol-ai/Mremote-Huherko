@@ -1,13 +1,13 @@
 ﻿using System.Collections.Generic;
 using System.Runtime.Versioning;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Container;
-using mRemoteNG.Tools;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Container;
+using HuherkoRemote.Tools;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
 
-namespace mRemoteNG.Config.Serializers.MiscSerializers
+namespace HuherkoRemote.Config.Serializers.MiscSerializers
 {
     [SupportedOSPlatform("windows")]
     public class PortScanDeserializer(ProtocolType targetProtocolType) : IDeserializer<IEnumerable<ScanHost>, ConnectionTreeModel>

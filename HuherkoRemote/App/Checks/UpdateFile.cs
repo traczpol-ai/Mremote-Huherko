@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 
-namespace mRemoteNG.App.Update
+namespace HuherkoRemote.App.Update
 {
     public class UpdateFile
     {

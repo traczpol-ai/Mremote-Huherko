@@ -5,15 +5,15 @@ using System.Globalization;
 using System.Windows.Forms;
 using System.Text;
 using WeifenLuo.WinFormsUI.Docking;
-using mRemoteNG.App;
-using mRemoteNG.Messages;
-using mRemoteNG.UI.Forms;
-using mRemoteNG.Themes;
-using mRemoteNG.Resources.Language;
-using Message = mRemoteNG.Messages.Message;
+using HuherkoRemote.App;
+using HuherkoRemote.Messages;
+using HuherkoRemote.UI.Forms;
+using HuherkoRemote.Themes;
+using HuherkoRemote.Resources.Language;
+using Message = HuherkoRemote.Messages.Message;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.UI.Window
+namespace HuherkoRemote.UI.Window
 {
     [SupportedOSPlatform("windows")]
     public partial class ErrorAndInfoWindow : BaseWindow

@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel;
 
-namespace mRemoteNG.Connection;
+namespace HuherkoRemote.Connection;
 
 public sealed class ConnectionInfoTypeDescriptionProvider : TypeDescriptionProvider
 {

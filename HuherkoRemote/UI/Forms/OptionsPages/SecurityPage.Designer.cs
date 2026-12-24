@@ -1,7 +1,7 @@
 ﻿using System.Windows.Forms;
-using mRemoteNG.UI.Controls;
+using HuherkoRemote.UI.Controls;
 
-namespace mRemoteNG.UI.Forms.OptionsPages
+namespace HuherkoRemote.UI.Forms.OptionsPages
 {
     sealed partial class SecurityPage
     {
@@ -31,24 +31,24 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         /// </summary>
         private void InitializeComponent()
         {
-            chkEncryptCompleteFile = new MrngCheckBox();
-            chkUseDpapiProtection = new MrngCheckBox();
+            chkEncryptCompleteFile = new HuherkoCheckBox();
+            chkUseDpapiProtection = new HuherkoCheckBox();
             comboBoxEncryptionEngine = new ComboBox();
-            labelEncryptionEngine = new MrngLabel();
-            labelBlockCipher = new MrngLabel();
+            labelEncryptionEngine = new HuherkoLabel();
+            labelBlockCipher = new HuherkoLabel();
             comboBoxBlockCipher = new ComboBox();
-            groupAdvancedSecurityOptions = new MrngGroupBox();
+            groupAdvancedSecurityOptions = new HuherkoGroupBox();
             tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
-            labelKdfIterations = new MrngLabel();
-            numberBoxKdfIterations = new MrngNumericUpDown();
-            btnTestSettings = new MrngButton();
+            labelKdfIterations = new HuherkoLabel();
+            numberBoxKdfIterations = new HuherkoNumericUpDown();
+            btnTestSettings = new HuherkoButton();
             lblRegistrySettingsUsedInfo = new System.Windows.Forms.Label();
             pnlOptions = new System.Windows.Forms.Panel();
-            groupPasswordGenerator = new MrngGroupBox();
+            groupPasswordGenerator = new HuherkoGroupBox();
             pnlPasswordTxtAndBtn = new System.Windows.Forms.TableLayoutPanel();
-            txtPasswdGenerator = new MrngTextBox();
-            btnPasswdGenerator = new MrngButton();
-            lblPasswdGenDescription = new MrngLabel();
+            txtPasswdGenerator = new HuherkoTextBox();
+            btnPasswdGenerator = new HuherkoButton();
+            lblPasswdGenDescription = new HuherkoLabel();
             groupAdvancedSecurityOptions.SuspendLayout();
             tableLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numberBoxKdfIterations).BeginInit();
@@ -59,7 +59,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkEncryptCompleteFile
             // 
-            chkEncryptCompleteFile._mice = MrngCheckBox.MouseState.OUT;
+            chkEncryptCompleteFile._mice = HuherkoCheckBox.MouseState.OUT;
             chkEncryptCompleteFile.AutoSize = true;
             chkEncryptCompleteFile.Dock = System.Windows.Forms.DockStyle.Top;
             chkEncryptCompleteFile.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
@@ -74,7 +74,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             //
             // chkUseDpapiProtection
             //
-            chkUseDpapiProtection._mice = MrngCheckBox.MouseState.OUT;
+            chkUseDpapiProtection._mice = HuherkoCheckBox.MouseState.OUT;
             chkUseDpapiProtection.AutoSize = true;
             chkUseDpapiProtection.Dock = System.Windows.Forms.DockStyle.Top;
             chkUseDpapiProtection.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
@@ -205,7 +205,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // btnTestSettings
             // 
-            btnTestSettings._mice = MrngButton.MouseState.OUT;
+            btnTestSettings._mice = HuherkoButton.MouseState.OUT;
             btnTestSettings.AutoSize = true;
             btnTestSettings.Location = new System.Drawing.Point(197, 96);
             btnTestSettings.Margin = new System.Windows.Forms.Padding(4);
@@ -281,7 +281,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // btnPasswdGenerator
             // 
-            btnPasswdGenerator._mice = MrngButton.MouseState.OUT;
+            btnPasswdGenerator._mice = HuherkoButton.MouseState.OUT;
             btnPasswdGenerator.Anchor = System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             btnPasswdGenerator.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             btnPasswdGenerator.Enabled = false;
@@ -329,23 +329,23 @@ namespace mRemoteNG.UI.Forms.OptionsPages
 
         #endregion
 
-        internal MrngCheckBox chkEncryptCompleteFile;
-        internal MrngCheckBox chkUseDpapiProtection;
+        internal HuherkoCheckBox chkEncryptCompleteFile;
+        internal HuherkoCheckBox chkUseDpapiProtection;
         private ComboBox comboBoxEncryptionEngine;
-        private Controls.MrngLabel labelEncryptionEngine;
-        private Controls.MrngLabel labelBlockCipher;
+        private Controls.HuherkoLabel labelEncryptionEngine;
+        private Controls.HuherkoLabel labelBlockCipher;
         private ComboBox comboBoxBlockCipher;
-        private MrngGroupBox groupAdvancedSecurityOptions;
-        internal Controls.MrngNumericUpDown numberBoxKdfIterations;
-        private Controls.MrngLabel labelKdfIterations;
+        private HuherkoGroupBox groupAdvancedSecurityOptions;
+        internal Controls.HuherkoNumericUpDown numberBoxKdfIterations;
+        private Controls.HuherkoLabel labelKdfIterations;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
-        private MrngButton btnTestSettings;
+        private HuherkoButton btnTestSettings;
         internal System.Windows.Forms.Label lblRegistrySettingsUsedInfo;
         private System.Windows.Forms.Panel pnlOptions;
-        private MrngGroupBox groupPasswordGenerator;
+        private HuherkoGroupBox groupPasswordGenerator;
         private System.Windows.Forms.TableLayoutPanel pnlPasswordTxtAndBtn;
-        private MrngTextBox txtPasswdGenerator;
-        private MrngButton btnPasswdGenerator;
-        private MrngLabel lblPasswdGenDescription;
+        private HuherkoTextBox txtPasswdGenerator;
+        private HuherkoButton btnPasswdGenerator;
+        private HuherkoLabel lblPasswdGenDescription;
     }
 }

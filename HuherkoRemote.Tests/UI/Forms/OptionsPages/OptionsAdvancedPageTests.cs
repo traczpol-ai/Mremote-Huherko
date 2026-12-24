@@ -3,16 +3,16 @@ using System.Windows.Forms;
 using System.Reflection;
 using System.Collections.Generic;
 using System.Linq;
-using mRemoteNG.App;
-using mRemoteNG.Config.Putty;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
-using mRemoteNG.Properties;
-using mRemoteNG.UI.Forms.OptionsPages;
-using mRemoteNGTests.TestHelpers;
+using HuherkoRemote.App;
+using HuherkoRemote.Config.Putty;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
+using HuherkoRemote.Properties;
+using HuherkoRemote.UI.Forms.OptionsPages;
+using HuherkoRemote.Tests.TestHelpers;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.UI.Forms.OptionsPages
+namespace HuherkoRemote.Tests.UI.Forms.OptionsPages
 {
     [TestFixture]
     [Apartment(ApartmentState.STA)]
@@ -156,7 +156,7 @@ namespace mRemoteNGTests.UI.Forms.OptionsPages
             {
                 testModel.AddRootNode(regularRoot);
                 testModel.AddRootNode(puttyRoot);
-                typeof(mRemoteNG.Connection.ConnectionsService)
+                typeof(HuherkoRemote.Connection.ConnectionsService)
                     .GetProperty(nameof(Runtime.ConnectionsService.ConnectionTreeModel), BindingFlags.Instance | BindingFlags.Public)!
                     .SetValue(Runtime.ConnectionsService, testModel);
 
@@ -179,7 +179,7 @@ namespace mRemoteNGTests.UI.Forms.OptionsPages
                 OptionsAdvancedPage.Default.ShowPuttySessionsInTree = originalSetting;
                 manager.RootPuttySessionsNodes.Clear();
                 manager.RootPuttySessionsNodes.AddRange(originalManagerRoots);
-                typeof(mRemoteNG.Connection.ConnectionsService)
+                typeof(HuherkoRemote.Connection.ConnectionsService)
                     .GetProperty(nameof(Runtime.ConnectionsService.ConnectionTreeModel), BindingFlags.Instance | BindingFlags.Public)!
                     .SetValue(Runtime.ConnectionsService, originalModel);
             }
@@ -203,7 +203,7 @@ namespace mRemoteNGTests.UI.Forms.OptionsPages
                 testModel.AddRootNode(regularRoot);
                 testModel.AddRootNode(firstPuttyRoot);
                 testModel.AddRootNode(secondPuttyRoot);
-                typeof(mRemoteNG.Connection.ConnectionsService)
+                typeof(HuherkoRemote.Connection.ConnectionsService)
                     .GetProperty(nameof(Runtime.ConnectionsService.ConnectionTreeModel), BindingFlags.Instance | BindingFlags.Public)!
                     .SetValue(Runtime.ConnectionsService, testModel);
 
@@ -228,7 +228,7 @@ namespace mRemoteNGTests.UI.Forms.OptionsPages
                 OptionsAdvancedPage.Default.ShowPuttySessionsInTree = originalSetting;
                 manager.RootPuttySessionsNodes.Clear();
                 manager.RootPuttySessionsNodes.AddRange(originalManagerRoots);
-                typeof(mRemoteNG.Connection.ConnectionsService)
+                typeof(HuherkoRemote.Connection.ConnectionsService)
                     .GetProperty(nameof(Runtime.ConnectionsService.ConnectionTreeModel), BindingFlags.Instance | BindingFlags.Public)!
                     .SetValue(Runtime.ConnectionsService, originalModel);
             }
@@ -251,7 +251,7 @@ namespace mRemoteNGTests.UI.Forms.OptionsPages
             {
                 testModel.AddRootNode(regularRoot);
                 testModel.AddRootNode(existingPuttyRoot);
-                typeof(mRemoteNG.Connection.ConnectionsService)
+                typeof(HuherkoRemote.Connection.ConnectionsService)
                     .GetProperty(nameof(Runtime.ConnectionsService.ConnectionTreeModel), BindingFlags.Instance | BindingFlags.Public)!
                     .SetValue(Runtime.ConnectionsService, testModel);
 
@@ -277,7 +277,7 @@ namespace mRemoteNGTests.UI.Forms.OptionsPages
                 OptionsAdvancedPage.Default.ShowPuttySessionsInTree = originalSetting;
                 manager.RootPuttySessionsNodes.Clear();
                 manager.RootPuttySessionsNodes.AddRange(originalManagerRoots);
-                typeof(mRemoteNG.Connection.ConnectionsService)
+                typeof(HuherkoRemote.Connection.ConnectionsService)
                     .GetProperty(nameof(Runtime.ConnectionsService.ConnectionTreeModel), BindingFlags.Instance | BindingFlags.Public)!
                     .SetValue(Runtime.ConnectionsService, originalModel);
             }
@@ -299,7 +299,7 @@ namespace mRemoteNGTests.UI.Forms.OptionsPages
             try
             {
                 testModel.AddRootNode(regularRoot);
-                typeof(mRemoteNG.Connection.ConnectionsService)
+                typeof(HuherkoRemote.Connection.ConnectionsService)
                     .GetProperty(nameof(Runtime.ConnectionsService.ConnectionTreeModel), BindingFlags.Instance | BindingFlags.Public)!
                     .SetValue(Runtime.ConnectionsService, testModel);
 
@@ -326,7 +326,7 @@ namespace mRemoteNGTests.UI.Forms.OptionsPages
                 OptionsAdvancedPage.Default.ShowPuttySessionsInTree = originalSetting;
                 manager.RootPuttySessionsNodes.Clear();
                 manager.RootPuttySessionsNodes.AddRange(originalManagerRoots);
-                typeof(mRemoteNG.Connection.ConnectionsService)
+                typeof(HuherkoRemote.Connection.ConnectionsService)
                     .GetProperty(nameof(Runtime.ConnectionsService.ConnectionTreeModel), BindingFlags.Instance | BindingFlags.Public)!
                     .SetValue(Runtime.ConnectionsService, originalModel);
             }
@@ -350,7 +350,7 @@ namespace mRemoteNGTests.UI.Forms.OptionsPages
                 testModel.AddRootNode(firstRegularRoot);
                 testModel.AddRootNode(puttyRoot);
                 testModel.AddRootNode(secondRegularRoot);
-                typeof(mRemoteNG.Connection.ConnectionsService)
+                typeof(HuherkoRemote.Connection.ConnectionsService)
                     .GetProperty(nameof(Runtime.ConnectionsService.ConnectionTreeModel), BindingFlags.Instance | BindingFlags.Public)!
                     .SetValue(Runtime.ConnectionsService, testModel);
 
@@ -374,7 +374,7 @@ namespace mRemoteNGTests.UI.Forms.OptionsPages
                 OptionsAdvancedPage.Default.ShowPuttySessionsInTree = originalSetting;
                 manager.RootPuttySessionsNodes.Clear();
                 manager.RootPuttySessionsNodes.AddRange(originalManagerRoots);
-                typeof(mRemoteNG.Connection.ConnectionsService)
+                typeof(HuherkoRemote.Connection.ConnectionsService)
                     .GetProperty(nameof(Runtime.ConnectionsService.ConnectionTreeModel), BindingFlags.Instance | BindingFlags.Public)!
                     .SetValue(Runtime.ConnectionsService, originalModel);
             }

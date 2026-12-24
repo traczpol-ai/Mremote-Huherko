@@ -1,7 +1,7 @@
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace mRemoteNG.PluginContracts;
+namespace HuherkoRemote.PluginContracts;
 
 public interface IConnectionAddressResolverPlugin : IPlugin
 {

@@ -2,11 +2,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Windows.Forms;
-using mRemoteNG.Plugins.SshTransfer.HostKeys;
-using mRemoteNG.Plugins.SshTransfer.Tests.Support;
+using HuherkoRemote.Plugins.SshTransfer.HostKeys;
+using HuherkoRemote.Plugins.SshTransfer.Tests.Support;
 using NUnit.Framework;
 
-namespace mRemoteNG.Plugins.SshTransfer.Tests;
+namespace HuherkoRemote.Plugins.SshTransfer.Tests;
 
 /// <summary>The dialog is inspected without being shown.</summary>
 [TestFixture]

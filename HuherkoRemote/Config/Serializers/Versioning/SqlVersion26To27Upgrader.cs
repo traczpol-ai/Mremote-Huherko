@@ -1,11 +1,11 @@
-﻿using mRemoteNG.App;
-using mRemoteNG.Config.DatabaseConnectors;
-using mRemoteNG.Messages;
+﻿using HuherkoRemote.App;
+using HuherkoRemote.Config.DatabaseConnectors;
+using HuherkoRemote.Messages;
 using System;
 using System.Data.Odbc;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Config.Serializers.Versioning
+namespace HuherkoRemote.Config.Serializers.Versioning
 {
     [SupportedOSPlatform("windows")]
     public class SqlVersion26To27Upgrader(IDatabaseConnector databaseConnector) : IVersionUpgrader

@@ -4,12 +4,12 @@ using System.Linq;
 using System.Net;
 using System.Net.Sockets;
 using System.Threading;
-using mRemoteNG.Plugins.SshTransfer.Tests.Support;
+using HuherkoRemote.Plugins.SshTransfer.Tests.Support;
 using NUnit.Framework;
 using Renci.SshNet;
 using Renci.SshNet.Common;
 
-namespace mRemoteNG.Plugins.SshTransfer.Tests;
+namespace HuherkoRemote.Plugins.SshTransfer.Tests;
 
 /// <summary>The referenced SSH.NET and the production service. No server is needed.</summary>
 [TestFixture]

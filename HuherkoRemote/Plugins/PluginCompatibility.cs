@@ -1,7 +1,7 @@
 using System;
-using mRemoteNG.PluginContracts;
+using HuherkoRemote.PluginContracts;
 
-namespace mRemoteNG.Plugins;
+namespace HuherkoRemote.Plugins;
 
 public static class PluginCompatibility
 {

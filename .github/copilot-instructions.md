@@ -26,28 +26,28 @@ Huherko Remote is an open-source, multi-protocol, tabbed remote connections mana
 dotnet restore
 
 # Build the solution
-msbuild mRemoteNG.sln -p:Configuration=Release -p:Platform=x64
+msbuild HuherkoRemote.sln -p:Configuration=Release -p:Platform=x64
 
 # Or for ARM64
-msbuild mRemoteNG.sln -p:Configuration=Release -p:Platform=arm64
+msbuild HuherkoRemote.sln -p:Configuration=Release -p:Platform=arm64
 ```
 
 ### Running Tests
-The project uses NUnit for testing. Test projects are in `mRemoteNGTests/` directory.
+The project uses NUnit for testing. Test projects are in `HuherkoRemote.Tests/` directory.
 
 ```powershell
-dotnet test mRemoteNGTests/mRemoteNGTests.csproj
+dotnet test HuherkoRemote.Tests/HuherkoRemote.Tests.csproj
 ```
 
 ## Code Organization
 
 ### Main Projects
-- **mRemoteNG**: Main application project
-- **mRemoteNGTests**: Unit and integration tests
-- **mRemoteNGSpecs**: Specification tests
+- **HuherkoRemote**: Main application project
+- **HuherkoRemote.Tests**: Unit and integration tests
+- **HuherkoRemote.Specs**: Specification tests
 - **ObjectListView.NetCore**: Custom list view control
 - **ExternalConnectors**: External protocol connector implementations
-- **mRemoteNGDocumentation**: reStructuredText documentation
+- **HuherkoRemote.Documentation**: reStructuredText documentation
 
 ### Key Directories in Huherko Remote Project
 - `App/`: Application startup and initialization
@@ -64,7 +64,7 @@ dotnet test mRemoteNGTests/mRemoteNGTests.csproj
 ## Code Style and Conventions
 
 ### EditorConfig Settings
-The project uses EditorConfig (`.editorconfig` in `mRemoteNG/` directory) with these key rules:
+The project uses EditorConfig (`.editorconfig` in `HuherkoRemote/` directory) with these key rules:
 
 - **Indentation**: 4 spaces (no tabs)
 - **Line Endings**: CRLF (Windows-style)
@@ -127,10 +127,10 @@ All user-facing strings must be localized:
 3. **Add inheritance support** in `ConnectionInfoInheritance.cs`
 4. **Update serializers**:
    - XML: Update latest `XmlConnectionNodeSerializer*.cs` and `XmlConnectionsDeserializer.cs`
-   - CSV: Update `CsvConnectionsSerializerMremotengFormat.cs`
+   - CSV: Update `CsvConnectionsSerializerNativeFormat.cs`
 5. **Add localization** in `Language/Language.resx`
-6. **Write tests** in `mRemoteNGTests/Connection/`
-7. **Update documentation** in `mRemoteNGDocumentation/` if user-facing
+6. **Write tests** in `HuherkoRemote.Tests/Connection/`
+7. **Update documentation** in `HuherkoRemote.Documentation/` if user-facing
 
 #### UI Controls
 - Prefer existing Huherko Remote patterns for UI controls
@@ -151,7 +151,7 @@ All user-facing strings must be localized:
 - Example: `ConnectionInfo_SetPassword_EncryptsValue`
 
 ### Test Organization
-Mirror the main project structure in `mRemoteNGTests/`:
+Mirror the main project structure in `HuherkoRemote.Tests/`:
 - `Connection/` for connection tests
 - `Security/` for security tests
 - `Config/` for configuration/serialization tests
@@ -187,7 +187,7 @@ Mirror the main project structure in `mRemoteNGTests/`:
 ## Documentation
 
 ### User Documentation
-- Located in `mRemoteNGDocumentation/`
+- Located in `HuherkoRemote.Documentation/`
 - Written in reStructuredText (.rst)
 - Follows ReadTheDocs format
 - Include screenshots and examples for new features
@@ -209,7 +209,7 @@ Mirror the main project structure in `mRemoteNGTests/`:
 ### Adding a Theme
 1. Add theme files to `Themes/` directory
 2. Update theme manager
-3. Add documentation in `mRemoteNGDocumentation/themes/`
+3. Add documentation in `HuherkoRemote.Documentation/themes/`
 
 ### Updating Dependencies
 - Dependencies are centrally managed in `Directory.Packages.props`
@@ -219,14 +219,14 @@ Mirror the main project structure in `mRemoteNGTests/`:
 ## Version and Release
 
 - Current development version: 1.78.3-dev
-- Version is set in `mRemoteNG.csproj`
+- Version is set in `HuherkoRemote.csproj`
 - Builds are automated via GitHub Actions (`.github/workflows/`)
 - Changelog maintained in `CHANGELOG.md`
 
 ## Getting Help
 
 - Repository: https://github.com/traczpol-ai/Mremote-Huherko
-- Documentation: `mRemoteNGDocumentation/`
+- Documentation: `HuherkoRemote.Documentation/`
 - Names that have to stay mRemoteNG: `MIGRATION.md`
 - GitHub Issues: Report bugs and feature requests
 

@@ -1,4 +1,4 @@
-﻿namespace mRemoteNG.UI.Controls
+﻿namespace HuherkoRemote.UI.Controls
 {
     partial class CredentialRecordListBox
     {

@@ -1,18 +1,18 @@
-﻿using mRemoteNG.Themes;
+﻿using HuherkoRemote.Themes;
 using System.Drawing;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
 
-namespace mRemoteNG.UI.Controls
+namespace HuherkoRemote.UI.Controls
 {
     [SupportedOSPlatform("windows")]
     // Repaint of a ProgressBar on a flat style
-    internal class MrngProgressBar : ProgressBar
+    internal class HuherkoProgressBar : ProgressBar
     {
         private ThemeManager _themeManager;
 
 
-        public MrngProgressBar()
+        public HuherkoProgressBar()
         {
             ThemeManager.getInstance().SubscribeUntilDisposed(this, OnCreateControl);
         }

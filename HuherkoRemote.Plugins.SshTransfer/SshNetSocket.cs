@@ -3,7 +3,7 @@ using System.Net.Sockets;
 using System.Reflection;
 using Renci.SshNet;
 
-namespace mRemoteNG.Plugins.SshTransfer;
+namespace HuherkoRemote.Plugins.SshTransfer;
 
 /// <summary>
 /// Closes the socket of an SSH.NET client from outside. A send which is stuck, because the other side

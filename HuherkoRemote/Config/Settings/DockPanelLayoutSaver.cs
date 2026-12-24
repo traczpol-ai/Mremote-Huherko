@@ -1,14 +1,14 @@
 ﻿using System;
 using System.IO;
 using System.Runtime.Versioning;
-using mRemoteNG.App;
-using mRemoteNG.App.Info;
-using mRemoteNG.Config.DataProviders;
-using mRemoteNG.Config.Serializers;
-using mRemoteNG.UI.Forms;
+using HuherkoRemote.App;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.Config.DataProviders;
+using HuherkoRemote.Config.Serializers;
+using HuherkoRemote.UI.Forms;
 using WeifenLuo.WinFormsUI.Docking;
 
-namespace mRemoteNG.Config.Settings
+namespace HuherkoRemote.Config.Settings
 {
     [SupportedOSPlatform("windows")]
     public class DockPanelLayoutSaver

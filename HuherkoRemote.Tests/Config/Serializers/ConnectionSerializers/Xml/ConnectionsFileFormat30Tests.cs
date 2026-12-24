@@ -6,21 +6,21 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 using System.Xml.Linq;
-using mRemoteNG.App;
-using mRemoteNG.Config.Connections;
-using mRemoteNG.Config.Serializers.ConnectionSerializers.Xml;
-using mRemoteNG.Config.UserProfiles;
-using mRemoteNG.Connection;
-using mRemoteNG.Security;
-using mRemoteNG.Security.Factories;
-using mRemoteNG.Security.SymmetricEncryption;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
-using mRemoteNGTests.Config.Connections;
+using HuherkoRemote.App;
+using HuherkoRemote.Config.Connections;
+using HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml;
+using HuherkoRemote.Config.UserProfiles;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Security;
+using HuherkoRemote.Security.Factories;
+using HuherkoRemote.Security.SymmetricEncryption;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
+using HuherkoRemote.Tests.Config.Connections;
 using NSubstitute;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Serializers.ConnectionSerializers.Xml;
+namespace HuherkoRemote.Tests.Config.Serializers.ConnectionSerializers.Xml;
 
 [Apartment(ApartmentState.STA)]
 public class ConnectionsFileFormat30Tests
@@ -41,11 +41,11 @@ public class ConnectionsFileFormat30Tests
     public void Setup()
     {
         _prompts = 0;
-        _directory = Path.Combine(Path.GetTempPath(), "mrng-format-30-" + Guid.NewGuid().ToString("N"));
+        _directory = Path.Combine(Path.GetTempPath(), "huherko-format-30-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(_directory);
         _wasLoaded = Runtime.ConnectionsService.IsConnectionsFileLoaded;
 
-        var settings = mRemoteNG.Properties.OptionsSecurityPage.Default;
+        var settings = HuherkoRemote.Properties.OptionsSecurityPage.Default;
         _useDpapiProtection = settings.UseDpapiProtection;
         _encryptCompleteFile = settings.EncryptCompleteConnectionsFile;
         _engine = settings.EncryptionEngine;
@@ -60,7 +60,7 @@ public class ConnectionsFileFormat30Tests
     [TearDown]
     public void Teardown()
     {
-        var settings = mRemoteNG.Properties.OptionsSecurityPage.Default;
+        var settings = HuherkoRemote.Properties.OptionsSecurityPage.Default;
         settings.UseDpapiProtection = _useDpapiProtection;
         settings.EncryptCompleteConnectionsFile = _encryptCompleteFile;
         settings.EncryptionEngine = _engine;
@@ -148,7 +148,7 @@ public class ConnectionsFileFormat30Tests
     [TestCase(true)]
     public void SaverWritesFormat30ThatLoadsAgain(bool fullFileEncryption)
     {
-        mRemoteNG.Properties.OptionsSecurityPage.Default.EncryptCompleteConnectionsFile = fullFileEncryption;
+        HuherkoRemote.Properties.OptionsSecurityPage.Default.EncryptCompleteConnectionsFile = fullFileEncryption;
         string path = Path.Combine(_directory, "confCons.xml");
 
         new XmlConnectionsSaver(path, new SaveFilter()).Save(SyntheticConnections.BuildModel(MasterPassword));
@@ -163,9 +163,9 @@ public class ConnectionsFileFormat30Tests
     [TestCaseSource(nameof(EngineAndModeCombinations))]
     public void SaverUsesTheEngineAndModeOfTheSettings(BlockCipherEngines engine, BlockCipherModes mode)
     {
-        mRemoteNG.Properties.OptionsSecurityPage.Default.EncryptionEngine = engine;
-        mRemoteNG.Properties.OptionsSecurityPage.Default.EncryptionBlockCipherMode = mode;
-        mRemoteNG.Properties.OptionsSecurityPage.Default.EncryptCompleteConnectionsFile = true;
+        HuherkoRemote.Properties.OptionsSecurityPage.Default.EncryptionEngine = engine;
+        HuherkoRemote.Properties.OptionsSecurityPage.Default.EncryptionBlockCipherMode = mode;
+        HuherkoRemote.Properties.OptionsSecurityPage.Default.EncryptCompleteConnectionsFile = true;
         string path = Path.Combine(_directory, "confCons.xml");
 
         new XmlConnectionsSaver(path, new SaveFilter()).Save(SyntheticConnections.BuildModel(MasterPassword));
@@ -180,7 +180,7 @@ public class ConnectionsFileFormat30Tests
     [Test]
     public void TheIterationSettingDoesNotApplyToTheConnectionsFile()
     {
-        mRemoteNG.Properties.OptionsSecurityPage.Default.EncryptionKeyDerivationIterations = 12_345;
+        HuherkoRemote.Properties.OptionsSecurityPage.Default.EncryptionKeyDerivationIterations = 12_345;
 
         ICryptographyProvider provider = new ConnectionsFileCryptoProviderFactory().Build();
 
@@ -202,7 +202,7 @@ public class ConnectionsFileFormat30Tests
     [Test]
     public void DpapiProtectedFileStaysInTheEarlierFormat()
     {
-        mRemoteNG.Properties.OptionsSecurityPage.Default.UseDpapiProtection = true;
+        HuherkoRemote.Properties.OptionsSecurityPage.Default.UseDpapiProtection = true;
         string path = Path.Combine(_directory, "confCons.xml");
 
         new XmlConnectionsSaver(path, new SaveFilter()).Save(SyntheticConnections.BuildModel());
@@ -240,7 +240,7 @@ public class ConnectionsFileFormat30Tests
         Assert.That(root.Attribute("KdfAlgorithm"), Is.Null);
         Assert.That(root.Attribute("KdfSalt"), Is.Null);
         Assert.That(root.Attribute("KdfIterations")?.Value,
-                    Is.EqualTo(mRemoteNG.Properties.OptionsSecurityPage.Default.EncryptionKeyDerivationIterations.ToString()));
+                    Is.EqualTo(HuherkoRemote.Properties.OptionsSecurityPage.Default.EncryptionKeyDerivationIterations.ToString()));
     }
 
     #endregion
@@ -497,7 +497,7 @@ public class ConnectionsFileFormat30Tests
         Runtime.ConnectionsService.IsConnectionsFileLoaded = true;
 
         Assert.That(() => Deserializer(MasterPassword).Deserialize(xml, import: true),
-                    Throws.TypeOf<mRemoteNG.Security.EncryptionException>());
+                    Throws.TypeOf<HuherkoRemote.Security.EncryptionException>());
         Assert.That(Runtime.ConnectionsService.IsConnectionsFileLoaded, Is.True);
     }
 
@@ -632,7 +632,7 @@ public class ConnectionsFileFormat30Tests
         int messagesBefore = Runtime.MessageCollector.Messages.Count();
         ConnectionTreeModel loaded = null;
 
-        mRemoteNG.Security.EncryptionException exception = Assert.Throws<mRemoteNG.Security.EncryptionException>(
+        HuherkoRemote.Security.EncryptionException exception = Assert.Throws<HuherkoRemote.Security.EncryptionException>(
             () => loaded = Deserializer(MasterPassword).Deserialize(xml));
 
         Assert.That(loaded, Is.Null);

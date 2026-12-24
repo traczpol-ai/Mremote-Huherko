@@ -1,20 +1,20 @@
 ﻿using System;
 using System.Windows.Forms;
-using mRemoteNG.App;
-using mRemoteNG.App.Info;
-using mRemoteNG.Config;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Connection.Protocol.VNC;
-using mRemoteNG.Properties;
-using mRemoteNG.UI.Forms;
-using mRemoteNG.UI.Window;
-using mRemoteNG.UI.Dialogs;
+using HuherkoRemote.App;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.Config;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Connection.Protocol.VNC;
+using HuherkoRemote.Properties;
+using HuherkoRemote.UI.Forms;
+using HuherkoRemote.UI.Window;
+using HuherkoRemote.UI.Dialogs;
 using WeifenLuo.WinFormsUI.Docking;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.UI.Tabs
+namespace HuherkoRemote.UI.Tabs
 {
     [SupportedOSPlatform("windows")]
     public partial class ConnectionTab : DockContent

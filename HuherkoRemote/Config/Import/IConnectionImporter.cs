@@ -1,6 +1,6 @@
-﻿using mRemoteNG.Container;
+﻿using HuherkoRemote.Container;
 
-namespace mRemoteNG.Config.Import
+namespace HuherkoRemote.Config.Import
 {
     public interface IConnectionImporter<in TSource>
         where TSource : class

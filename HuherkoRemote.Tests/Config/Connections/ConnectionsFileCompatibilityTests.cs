@@ -4,17 +4,17 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Xml.Linq;
-using mRemoteNG.App;
-using mRemoteNG.Config.Connections;
-using mRemoteNG.Config.DataProviders;
-using mRemoteNG.Config.Serializers.ConnectionSerializers.Xml;
-using mRemoteNG.Security;
-using mRemoteNG.Security.SymmetricEncryption;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.App;
+using HuherkoRemote.Config.Connections;
+using HuherkoRemote.Config.DataProviders;
+using HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml;
+using HuherkoRemote.Security;
+using HuherkoRemote.Security.SymmetricEncryption;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Connections;
+namespace HuherkoRemote.Tests.Config.Connections;
 
 /// <summary>
 /// Files in the formats up to 2.9 keep loading, are not touched by being read, and are saved in
@@ -34,11 +34,11 @@ public class ConnectionsFileCompatibilityTests
     [SetUp]
     public void Setup()
     {
-        _directory = Path.Combine(Path.GetTempPath(), "mrng-compatibility-" + Guid.NewGuid().ToString("N"));
+        _directory = Path.Combine(Path.GetTempPath(), "huherko-compatibility-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(_directory);
         _filePath = Path.Combine(_directory, "confCons.xml");
         _wasLoaded = Runtime.ConnectionsService.IsConnectionsFileLoaded;
-        var settings = mRemoteNG.Properties.OptionsSecurityPage.Default;
+        var settings = HuherkoRemote.Properties.OptionsSecurityPage.Default;
         _useDpapiProtection = settings.UseDpapiProtection;
         _encryptCompleteFile = settings.EncryptCompleteConnectionsFile;
         settings.UseDpapiProtection = false;
@@ -48,7 +48,7 @@ public class ConnectionsFileCompatibilityTests
     [TearDown]
     public void Teardown()
     {
-        var settings = mRemoteNG.Properties.OptionsSecurityPage.Default;
+        var settings = HuherkoRemote.Properties.OptionsSecurityPage.Default;
         settings.UseDpapiProtection = _useDpapiProtection;
         settings.EncryptCompleteConnectionsFile = _encryptCompleteFile;
         Runtime.ConnectionsService.IsConnectionsFileLoaded = _wasLoaded;
@@ -145,7 +145,7 @@ public class ConnectionsFileCompatibilityTests
     [TestCaseSource(nameof(Files29))]
     public void FileOfFormat29IsCopiedAndSavedInFormat30(string fileName, string masterPassword, bool fullFileEncryption)
     {
-        mRemoteNG.Properties.OptionsSecurityPage.Default.EncryptCompleteConnectionsFile = fullFileEncryption;
+        HuherkoRemote.Properties.OptionsSecurityPage.Default.EncryptCompleteConnectionsFile = fullFileEncryption;
         byte[] original = Write(Fixture29(fileName));
         ConnectionTreeModel loaded = Load(masterPassword ?? "mR3m");
 
@@ -172,7 +172,7 @@ public class ConnectionsFileCompatibilityTests
     #region Helpers
 
     private static string Resource(string name) =>
-        mRemoteNGTests.Properties.Resources.ResourceManager.GetString(name, mRemoteNGTests.Properties.Resources.Culture)
+        HuherkoRemote.Tests.Properties.Resources.ResourceManager.GetString(name, HuherkoRemote.Tests.Properties.Resources.Culture)
         ?? throw new InvalidOperationException($"There is no resource named {name}.");
 
     // Missing files fail the test: a compatibility check that quietly does not run proves nothing.
@@ -208,7 +208,7 @@ public class ConnectionsFileCompatibilityTests
             provider.Decrypt(value, password.ConvertToSecureString());
             return true;
         }
-        catch (mRemoteNG.Security.EncryptionException)
+        catch (HuherkoRemote.Security.EncryptionException)
         {
             return false;
         }

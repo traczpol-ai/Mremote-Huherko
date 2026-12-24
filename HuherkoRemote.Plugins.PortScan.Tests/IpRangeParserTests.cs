@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Net;
-using mRemoteNG.Plugins.PortScan;
+using HuherkoRemote.Plugins.PortScan;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Plugins;
+namespace HuherkoRemote.Tests.Plugins;
 
 [TestFixture]
 public class IpRangeParserTests

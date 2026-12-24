@@ -2,29 +2,29 @@
 using System.IO;
 using System.Threading;
 using System.Windows.Forms;
-using mRemoteNG.App;
-using mRemoteNG.App.Info;
-using mRemoteNG.Config;
-using mRemoteNG.Config.Connections;
-using mRemoteNG.Config.Connections.Multiuser;
-using mRemoteNG.Config.DataProviders;
-using mRemoteNG.Config.Putty;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Messages;
-using mRemoteNG.Security;
-using mRemoteNG.Tools;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
-using mRemoteNG.UI;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.App;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.Config;
+using HuherkoRemote.Config.Connections;
+using HuherkoRemote.Config.Connections.Multiuser;
+using HuherkoRemote.Config.DataProviders;
+using HuherkoRemote.Config.Putty;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tools;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
+using HuherkoRemote.UI;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
-using mRemoteNG.Config.Serializers.ConnectionSerializers.Sql;
-using mRemoteNG.Properties;
-using mRemoteNG.Config.UserProfiles;
-using mRemoteNG.Config.Serializers.ConnectionSerializers.Xml;
-using mRemoteNG.Security.Factories;
+using HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Config.UserProfiles;
+using HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml;
+using HuherkoRemote.Security.Factories;
 
-namespace mRemoteNG.Connection
+namespace HuherkoRemote.Connection
 {
     [SupportedOSPlatform("windows")]
     public class ConnectionsService(PuttySessionsManager puttySessionsManager)

@@ -1,11 +1,11 @@
 using System.Drawing;
 using System.IO;
 using System.Reflection;
-using mRemoteNG.App.Info;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.Resources.Language;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.App;
+namespace HuherkoRemote.Tests.App;
 
 public class BrandingTests
 {

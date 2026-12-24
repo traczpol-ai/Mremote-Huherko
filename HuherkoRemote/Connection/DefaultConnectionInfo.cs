@@ -3,11 +3,11 @@ using System.ComponentModel;
 using System.Linq;
 using System.Configuration;
 using System.Runtime.Versioning;
-using mRemoteNG.App;
-using mRemoteNG.Connection.Protocol.RDP;
+using HuherkoRemote.App;
+using HuherkoRemote.Connection.Protocol.RDP;
 
 
-namespace mRemoteNG.Connection
+namespace HuherkoRemote.Connection
 {
     [SupportedOSPlatform("windows")]
     public class DefaultConnectionInfo : ConnectionInfo

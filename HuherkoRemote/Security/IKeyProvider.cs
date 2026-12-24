@@ -1,7 +1,7 @@
 ﻿using System.Security;
-using mRemoteNG.Tools;
+using HuherkoRemote.Tools;
 
-namespace mRemoteNG.Security
+namespace HuherkoRemote.Security
 {
     public interface IKeyProvider
     {

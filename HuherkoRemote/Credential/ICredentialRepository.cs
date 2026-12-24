@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Security;
-using mRemoteNG.Credential.Repositories;
-using mRemoteNG.Tools.CustomCollections;
+using HuherkoRemote.Credential.Repositories;
+using HuherkoRemote.Tools.CustomCollections;
 
 
-namespace mRemoteNG.Credential
+namespace HuherkoRemote.Credential
 {
     public interface ICredentialRepository
     {

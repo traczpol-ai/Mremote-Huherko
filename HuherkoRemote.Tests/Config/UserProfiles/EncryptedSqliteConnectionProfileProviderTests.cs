@@ -2,13 +2,13 @@ using System;
 using System.IO;
 using System.Runtime.Versioning;
 using System.Security.Cryptography;
-using mRemoteNG.Config.UserProfiles;
-using mRemoteNG.Security;
-using mRemoteNG.Security.SymmetricEncryption;
-using mRemoteNG.Tools;
+using HuherkoRemote.Config.UserProfiles;
+using HuherkoRemote.Security;
+using HuherkoRemote.Security.SymmetricEncryption;
+using HuherkoRemote.Tools;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.UserProfiles
+namespace HuherkoRemote.Tests.Config.UserProfiles
 {
     [SupportedOSPlatform("windows")]
     public class EncryptedSqliteConnectionProfileProviderTests
@@ -18,7 +18,7 @@ namespace mRemoteNGTests.Config.UserProfiles
         [SetUp]
         public void SetUp()
         {
-            _databasePath = Path.Combine(Path.GetTempPath(), $"mremoteng_connection_profile_{Guid.NewGuid()}.db");
+            _databasePath = Path.Combine(Path.GetTempPath(), $"huherko_connection_profile_{Guid.NewGuid()}.db");
         }
 
         [TearDown]

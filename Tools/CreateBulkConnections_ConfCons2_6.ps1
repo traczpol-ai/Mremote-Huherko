@@ -1,49 +1,49 @@
 ﻿#####################################
 # Authors: David Sparer & Jack Denton
 # Summary:
-#   This is intended to be a template for creating connections in bulk. This uses the serializers directly from the mRemoteNG binaries.
+#   This is intended to be a template for creating connections in bulk. This uses the serializers directly from the Huherko Remote binaries.
 #   You will still need to create the connection info objects, but the library will handle serialization. It is expected that you
-#   are familiar with PowerShell. If this is not the case, reach out to the mRemoteNG community for help.
+#   are familiar with PowerShell. If this is not the case, reach out to the project for help.
 # Usage:
 #   Replace or modify the examples that are shown toward the end of the script to create your own connection info objects.
 #####################################
 
-foreach ($Path in 'HKLM:\SOFTWARE\WOW6432Node\mRemoteNG', 'HKLM:\SOFTWARE\mRemoteNG') {
+foreach ($Path in 'HKLM:\SOFTWARE\HuherkoRemote') {
     Try {
-        $mRNGPath = (Get-ItemProperty -Path $Path -Name InstallDir -ErrorAction Stop).InstallDir
+        $HuherkoPath = (Get-ItemProperty -Path $Path -Name InstallDir -ErrorAction Stop).InstallDir
         break
     }
     Catch {
         continue
     }
 }
-if (!$mRNGPath) {
+if (!$HuherkoPath) {
     Add-Type -AssemblyName System.Windows.Forms
     $FolderBrowser = [System.Windows.Forms.FolderBrowserDialog]@{
-        Description         = 'Please select the folder which contains mRemoteNG.exe'
+        Description         = 'Please select the folder which contains HuherkoRemote.exe'
         ShowNewFolderButton = $false
     }
     
     $Response = $FolderBrowser.ShowDialog()
     
     if ($Response.value__ -eq 1) {
-        $mRNGPath = $FolderBrowser.SelectedPath
+        $HuherkoPath = $FolderBrowser.SelectedPath
     }
     elseif ($Response.value__ -eq 2) {
-        Write-Warning 'A folder containing mRemoteNG.exe has not been selected'
+        Write-Warning 'A folder containing HuherkoRemote.exe has not been selected'
         return
     }
 }
-$null = [System.Reflection.Assembly]::LoadFile((Join-Path -Path $mRNGPath -ChildPath "mRemoteNG.exe"))
-Add-Type -Path (Join-Path -Path $mRNGPath -ChildPath "BouncyCastle.Crypto.dll")
+$null = [System.Reflection.Assembly]::LoadFile((Join-Path -Path $HuherkoPath -ChildPath "HuherkoRemote.exe"))
+Add-Type -Path (Join-Path -Path $HuherkoPath -ChildPath "BouncyCastle.Crypto.dll")
 
 
 
-function ConvertTo-mRNGSerializedXml {
+function ConvertTo-HuherkoSerializedXml {
     [CmdletBinding()]
     Param (
         [Parameter(Mandatory)]
-        [mRemoteNG.Connection.ConnectionInfo[]]
+        [HuherkoRemote.Connection.ConnectionInfo[]]
         $Xml
 )
 
@@ -52,7 +52,7 @@ function ConvertTo-mRNGSerializedXml {
 
         $Xml
 
-        if ($Xml -is [mRemoteNG.Container.ContainerInfo] -and $Xml.HasChildren()) {
+        if ($Xml -is [HuherkoRemote.Container.ContainerInfo] -and $Xml.HasChildren()) {
             foreach ($Node in $Xml.Children) {
                 Get-ChildNodes -Xml $Node
             }
@@ -70,19 +70,19 @@ function ConvertTo-mRNGSerializedXml {
     else {
         $Password = [securestring]::new()
     }
-    $CryptoProvider = [mRemoteNG.Security.SymmetricEncryption.AeadCryptographyProvider]::new()
-    $SaveFilter = [mRemoteNG.Security.SaveFilter]::new()
-    $ConnectionNodeSerializer = [mRemoteNG.Config.Serializers.Xml.XmlConnectionNodeSerializer26]::new($CryptoProvider, $Password, $SaveFilter)
-    $XmlSerializer = [mRemoteNG.Config.Serializers.Xml.XmlConnectionsSerializer]::new($CryptoProvider, $ConnectionNodeSerializer)
+    $CryptoProvider = [HuherkoRemote.Security.SymmetricEncryption.AeadCryptographyProvider]::new()
+    $SaveFilter = [HuherkoRemote.Security.SaveFilter]::new()
+    $ConnectionNodeSerializer = [HuherkoRemote.Config.Serializers.Xml.XmlConnectionNodeSerializer26]::new($CryptoProvider, $Password, $SaveFilter)
+    $XmlSerializer = [HuherkoRemote.Config.Serializers.Xml.XmlConnectionsSerializer]::new($CryptoProvider, $ConnectionNodeSerializer)
 
-    $RootNode = [mRemoteNG.Tree.Root.RootNodeInfo]::new('Connection')
+    $RootNode = [HuherkoRemote.Tree.Root.RootNodeInfo]::new('Connection')
     foreach ($Node in $Xml) {
         $RootNode.AddChild($Node)
     }
     $XmlSerializer.Serialize($RootNode)
 }
 
-function New-mRNGConnection {
+function New-HuherkoConnection {
     [CmdletBinding(DefaultParameterSetName = 'Credential')]
     Param (
         [Parameter(Mandatory)]
@@ -94,7 +94,7 @@ function New-mRNGConnection {
         $Hostname,
 
         [Parameter(Mandatory)]
-        [mRemoteNG.Connection.Protocol.ProtocolType]
+        [HuherkoRemote.Connection.Protocol.ProtocolType]
         $Protocol,
 
         [Parameter(ParameterSetName = 'Credential')]
@@ -106,7 +106,7 @@ function New-mRNGConnection {
         $InheritCredential,
 
         [Parameter()]
-        [mRemoteNG.Container.ContainerInfo]
+        [HuherkoRemote.Container.ContainerInfo]
         $ParentContainer,
 
         [Parameter()]
@@ -114,7 +114,7 @@ function New-mRNGConnection {
         $PassThru
     )
 
-    $Connection = [mRemoteNG.Connection.ConnectionInfo]@{
+    $Connection = [HuherkoRemote.Connection.ConnectionInfo]@{
         Name     = $Name
         Hostname = $Hostname
         Protocol = $Protocol
@@ -144,7 +144,7 @@ function New-mRNGConnection {
     }
 }
 
-function New-mRNGContainer {
+function New-HuherkoContainer {
     [CmdletBinding(DefaultParameterSetName = 'Credential')]
     Param (
         [Parameter(Mandatory)]
@@ -160,11 +160,11 @@ function New-mRNGContainer {
         $InheritCredential,
 
         [Parameter()]
-        [mRemoteNG.Container.ContainerInfo]
+        [HuherkoRemote.Container.ContainerInfo]
         $ParentContainer
     )
 
-    $Container = [mRemoteNG.Container.ContainerInfo]@{
+    $Container = [HuherkoRemote.Container.ContainerInfo]@{
         Name = $Name
     }
 
@@ -187,7 +187,7 @@ function New-mRNGContainer {
     $Container
 }
 
-function Export-mRNGXml {
+function Export-HuherkoXml {
     [CmdletBinding()]
     param (
         [Parameter()]
@@ -199,7 +199,7 @@ function Export-mRNGXml {
         $SerializedXml
     )
 
-    $FilePathProvider = [mRemoteNG.Config.DataProviders.FileDataProvider]::new($Path)
+    $FilePathProvider = [HuherkoRemote.Config.DataProviders.FileDataProvider]::new($Path)
     $filePathProvider.Save($SerializedXml)
 }
 
@@ -219,16 +219,16 @@ $Connections = foreach ($i in 1..5) {
         Protocol          = 'RDP'
         InheritCredential = $true
     }
-    New-mRNGConnection @Splat
+    New-HuherkoConnection @Splat
 }
 
 # Serialize the connections
-$SerializedXml = ConvertTo-mRNGSerializedXml -Xml $Connections
+$SerializedXml = ConvertTo-HuherkoSerializedXml -Xml $Connections
 
-# Write the XML to a file ready to import into mRemoteNG
-Export-mRNGXml -Path "$ENV:APPDATA\mRemoteNG\PowerShellGenerated.xml" -SerializedXml $SerializedXml
+# Write the XML to a file ready to import into Huherko Remote
+Export-HuherkoXml -Path "$ENV:APPDATA\Huherko Remote\PowerShellGenerated.xml" -SerializedXml $SerializedXml
 
-# Now open up mRemoteNG and press Ctrl+O and open up the exported XML file
+# Now open up Huherko Remote and press Ctrl+O and open up the exported XML file
 
 
 
@@ -239,7 +239,7 @@ Export-mRNGXml -Path "$ENV:APPDATA\mRemoteNG\PowerShellGenerated.xml" -Serialize
 # If you specify the ParentContainer parameter for new connections then there will be no output unless the PassThru parameter is also used
 
 $ProdServerCreds = Get-Credential
-$ProdServers = New-mRNGContainer -Name 'ProdServers' -Credential $ProdServerCreds
+$ProdServers = New-HuherkoContainer -Name 'ProdServers' -Credential $ProdServerCreds
 
 foreach ($i in 1..3) {
     # Create new connection
@@ -250,10 +250,10 @@ foreach ($i in 1..3) {
         InheritCredential = $true
         ParentContainer   = $ProdServers
     }
-    New-mRNGConnection @Splat
+    New-HuherkoConnection @Splat
 }
 
-$ProdWebServers = New-mRNGContainer -Name 'WebServers' -ParentContainer $ProdServers -InheritCredential
+$ProdWebServers = New-HuherkoContainer -Name 'WebServers' -ParentContainer $ProdServers -InheritCredential
 
 foreach ($i in 1..3) {
     # Create new connection
@@ -264,10 +264,10 @@ foreach ($i in 1..3) {
         InheritCredential = $true
         ParentContainer   = $ProdWebServers
     }
-    New-mRNGConnection @Splat
+    New-HuherkoConnection @Splat
 }
 
-$DevServers = New-mRNGContainer -Name 'DevServers'
+$DevServers = New-HuherkoContainer -Name 'DevServers'
 
 foreach ($i in 1..3) {
     # Create new connection
@@ -281,14 +281,14 @@ foreach ($i in 1..3) {
     }
 
     # Specified the PassThru parameter in order to catch the connection and change a property
-    $Connection = New-mRNGConnection @Splat
+    $Connection = New-HuherkoConnection @Splat
     $Connection.Resolution = 'FullScreen'
 }
 
 # Serialize the container
-$SerializedXml = ConvertTo-mRNGSerializedXml -Xml $ProdServers, $DevServers
+$SerializedXml = ConvertTo-HuherkoSerializedXml -Xml $ProdServers, $DevServers
 
-# Write the XML to a file ready to import into mRemoteNG
-Export-mRNGXml -Path "$ENV:APPDATA\mRemoteNG\PowerShellGenerated.xml" -SerializedXml $SerializedXml
+# Write the XML to a file ready to import into Huherko Remote
+Export-HuherkoXml -Path "$ENV:APPDATA\Huherko Remote\PowerShellGenerated.xml" -SerializedXml $SerializedXml
 
-# Now open up mRemoteNG and press Ctrl+O and open up the exported XML file
+# Now open up Huherko Remote and press Ctrl+O and open up the exported XML file

@@ -1,7 +1,7 @@
-using mRemoteNG.Connection.Protocol.WSL;
+using HuherkoRemote.Connection.Protocol.WSL;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Connection.Protocol;
+namespace HuherkoRemote.Tests.Connection.Protocol;
 
 // wsl.exe splits its command line at spaces and tabs and does not understand quoted -d and -u values.
 // The Hostname and Username fields come from the connections file, so a value with whitespace used to add

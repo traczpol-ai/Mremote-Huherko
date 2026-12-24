@@ -4,18 +4,18 @@ using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
-using mRemoteNG.App;
-using mRemoteNG.App.Info;
-using mRemoteNG.Config.Putty;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Container;
-using mRemoteNG.Properties;
-using mRemoteNG.Tools;
-using mRemoteNG.Tree.Root;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.App;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.Config.Putty;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Container;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Tools;
+using HuherkoRemote.Tree.Root;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.UI.Forms.OptionsPages
+namespace HuherkoRemote.UI.Forms.OptionsPages
 {
     [SupportedOSPlatform("windows")]
     public sealed partial class AdvancedPage
@@ -237,7 +237,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             RefreshConnectionTreeRoots();
         }
 
-        private List<ContainerInfo> BuildDesiredRootOrder(mRemoteNG.Tree.ConnectionTreeModel connectionTreeModel)
+        private List<ContainerInfo> BuildDesiredRootOrder(HuherkoRemote.Tree.ConnectionTreeModel connectionTreeModel)
         {
             List<ContainerInfo> desiredRootOrder = connectionTreeModel.RootNodes
                 .Where(root => root is not RootPuttySessionsNodeInfo)

@@ -5,11 +5,11 @@ using System.IO;
 using System.Runtime.Versioning;
 using System.Threading;
 using System.Windows.Forms;
-using mRemoteNG.App;
-using mRemoteNG.Messages;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.App;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Resources.Language;
 
-namespace mRemoteNG.Connection.Protocol.AnyDesk
+namespace HuherkoRemote.Connection.Protocol.AnyDesk
 {
     [SupportedOSPlatform("windows")]
     public class ProtocolAnyDesk : ProtocolBase

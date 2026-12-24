@@ -1,9 +1,9 @@
 using System;
 using System.IO;
-using mRemoteNG.App.Initialization;
+using HuherkoRemote.App.Initialization;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.App
+namespace HuherkoRemote.Tests.App
 {
     [TestFixture]
     public class DataFolder176CopierTests
@@ -15,7 +15,7 @@ namespace mRemoteNGTests.App
         [SetUp]
         public void Setup()
         {
-            _root = Path.Combine(Path.GetTempPath(), $"mrngdata_{Guid.NewGuid():N}");
+            _root = Path.Combine(Path.GetTempPath(), $"huherkodata_{Guid.NewGuid():N}");
             _old = Path.Combine(_root, "mRemoteNG");
             _new = Path.Combine(_root, "mRemoteNG Connection Manager");
             Directory.CreateDirectory(_old);

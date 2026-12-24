@@ -1,13 +1,13 @@
 using System.Linq;
 using System.Runtime.Versioning;
 using System.Threading;
-using mRemoteNG.Connection;
-using mRemoteNG.Messages;
-using mRemoteNG.Resources.Language;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Resources.Language;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
 
-namespace mRemoteNG.Security
+namespace HuherkoRemote.Security
 {
     /// <summary>
     /// A connection list whose root node has no password of its own encrypts its passwords under

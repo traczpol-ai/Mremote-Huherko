@@ -1,10 +1,10 @@
-﻿using mRemoteNG.Messages;
-using mRemoteNG.Messages.MessageWriters;
-using mRemoteNG.Messages.WriterDecorators;
+﻿using HuherkoRemote.Messages;
+using HuherkoRemote.Messages.MessageWriters;
+using HuherkoRemote.Messages.WriterDecorators;
 using NSubstitute;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Messages.MessageWriters
+namespace HuherkoRemote.Tests.Messages.MessageWriters
 {
     public class OnlyLogMessageFilterTests
     {

@@ -2,26 +2,26 @@
 using System.Linq;
 using System.Runtime.Versioning;
 using System.Text;
-using mRemoteNG.Connection;
-using mRemoteNG.Container;
-using mRemoteNG.Credential;
-using mRemoteNG.Plugins;
-using mRemoteNG.Security;
-using mRemoteNG.Tools;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Container;
+using HuherkoRemote.Credential;
+using HuherkoRemote.Plugins;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tools;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
 
-namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Csv
+namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv
 {
     [SupportedOSPlatform("windows")]
-    public class CsvConnectionsSerializerMremotengFormat : ISerializer<ConnectionInfo, string>
+    public class CsvConnectionsSerializerNativeFormat : ISerializer<ConnectionInfo, string>
     {
         private readonly SaveFilter _saveFilter;
         private readonly ICredentialRepositoryList _credentialRepositoryList;
 
         public Version Version { get; } = new Version(2, 8);
 
-        public CsvConnectionsSerializerMremotengFormat(SaveFilter saveFilter,
+        public CsvConnectionsSerializerNativeFormat(SaveFilter saveFilter,
                                                        ICredentialRepositoryList credentialRepositoryList)
         {
             saveFilter.ThrowIfNull(nameof(saveFilter));

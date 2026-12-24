@@ -2,7 +2,7 @@
 using System.Windows.Forms;
 
 
-namespace mRemoteNG.UI
+namespace HuherkoRemote.UI
 {
     public static class FormExtensions
     {

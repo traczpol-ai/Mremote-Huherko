@@ -1,7 +1,7 @@
-using mRemoteNG.Security.PasswordCreation;
+using HuherkoRemote.Security.PasswordCreation;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Security.PasswordCreation
+namespace HuherkoRemote.Tests.Security.PasswordCreation
 {
     public class PasswordStrengthMeterTests
     {

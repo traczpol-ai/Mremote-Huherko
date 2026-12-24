@@ -6,7 +6,7 @@ using System.Runtime.Versioning;
 using System.Threading.Tasks;
 using Microsoft.Data.Sqlite;
 
-namespace mRemoteNG.Config.Settings.Store
+namespace HuherkoRemote.Config.Settings.Store
 {
     /// <summary>
     /// SQLite-backed settings store with optional encryption via a connection-level password.

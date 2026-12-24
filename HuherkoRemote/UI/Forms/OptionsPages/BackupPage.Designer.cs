@@ -1,6 +1,6 @@
-﻿using mRemoteNG.UI.Controls;
+﻿using HuherkoRemote.UI.Controls;
 
-namespace mRemoteNG.UI.Forms.OptionsPages
+namespace HuherkoRemote.UI.Forms.OptionsPages
 {
 
     public sealed partial class BackupPage : OptionsPage
@@ -30,25 +30,25 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         private void InitializeComponent()
         {
             tableLayoutPanelBackupFile = new System.Windows.Forms.TableLayoutPanel();
-            lblBackupType = new MrngLabel();
-            lblBackupEnable = new MrngLabel();
-            lblMakeBackup = new MrngLabel();
-            lblConnectionsBackupMaxCount = new MrngLabel();
+            lblBackupType = new HuherkoLabel();
+            lblBackupEnable = new HuherkoLabel();
+            lblMakeBackup = new HuherkoLabel();
+            lblConnectionsBackupMaxCount = new HuherkoLabel();
             numMaxBackups = new System.Windows.Forms.NumericUpDown();
             pnlBackupEnable = new System.Windows.Forms.FlowLayoutPanel();
-            rbBackupEnableEnable = new MrngRadioButton();
-            rbBackupEnableDisable = new MrngRadioButton();
+            rbBackupEnableEnable = new HuherkoRadioButton();
+            rbBackupEnableDisable = new HuherkoRadioButton();
             pnlBackupType = new System.Windows.Forms.FlowLayoutPanel();
-            radioButton2 = new MrngRadioButton();
-            radioButton1 = new MrngRadioButton();
-            lblConnectionsBackupPath = new MrngLabel();
-            txtConnectionsBackupPath = new MrngTextBox();
-            btnBrowsePath = new MrngButton();
-            lblBackupNameFormat = new MrngLabel();
-            txtBackupNameFormat = new MrngTextBox();
+            radioButton2 = new HuherkoRadioButton();
+            radioButton1 = new HuherkoRadioButton();
+            lblConnectionsBackupPath = new HuherkoLabel();
+            txtConnectionsBackupPath = new HuherkoTextBox();
+            btnBrowsePath = new HuherkoButton();
+            lblBackupNameFormat = new HuherkoLabel();
+            txtBackupNameFormat = new HuherkoTextBox();
             lblBacupPageShowInOptionsMenu = new System.Windows.Forms.Label();
             pnlShowForUser = new System.Windows.Forms.Panel();
-            cbBacupPageInOptionMenu = new MrngCheckBox();
+            cbBacupPageInOptionMenu = new HuherkoCheckBox();
             lblACL = new System.Windows.Forms.Label();
             plBackupEnable = new System.Windows.Forms.Panel();
             cbBackupEnableACL = new System.Windows.Forms.ComboBox();
@@ -63,9 +63,9 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             plBackupLocation = new System.Windows.Forms.Panel();
             cbBackupLocationACL = new System.Windows.Forms.ComboBox();
             plMakeBackup = new System.Windows.Forms.FlowLayoutPanel();
-            cbMakeBackupOnSave = new MrngCheckBox();
-            cbMakeBackupOnEdit = new MrngCheckBox();
-            cbMakeBackupOnExit = new MrngCheckBox();
+            cbMakeBackupOnSave = new HuherkoCheckBox();
+            cbMakeBackupOnEdit = new HuherkoCheckBox();
+            cbMakeBackupOnExit = new HuherkoCheckBox();
             panel1 = new System.Windows.Forms.Panel();
             tableLayoutPanelBackupFile.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numMaxBackups).BeginInit();
@@ -277,7 +277,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // btnBrowsePath
             // 
-            btnBrowsePath._mice = MrngButton.MouseState.OUT;
+            btnBrowsePath._mice = HuherkoButton.MouseState.OUT;
             btnBrowsePath.AutoSize = true;
             btnBrowsePath.Location = new System.Drawing.Point(497, 180);
             btnBrowsePath.Name = "btnBrowsePath";
@@ -573,31 +573,31 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         }
 
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanelBackupFile;
-        private MrngTextBox txtConnectionsBackupPath;
-        private MrngLabel lblConnectionsBackupPath;
-        private MrngLabel lblMakeBackup;
-        private MrngLabel lblConnectionsBackupMaxCount;
-        private MrngButton btnBrowsePath;
+        private HuherkoTextBox txtConnectionsBackupPath;
+        private HuherkoLabel lblConnectionsBackupPath;
+        private HuherkoLabel lblMakeBackup;
+        private HuherkoLabel lblConnectionsBackupMaxCount;
+        private HuherkoButton btnBrowsePath;
         private System.Windows.Forms.NumericUpDown numMaxBackups;
         private System.Windows.Forms.Label lblACL;
-        private MrngLabel lblBackupType;
-        private MrngLabel lblBackupEnable;
+        private HuherkoLabel lblBackupType;
+        private HuherkoLabel lblBackupEnable;
         private System.Windows.Forms.ComboBox cbBackupEnableACL;
         private System.Windows.Forms.FlowLayoutPanel pnlBackupEnable;
-        private MrngRadioButton rbBackupEnableEnable;
-        private MrngRadioButton rbBackupEnableDisable;
+        private HuherkoRadioButton rbBackupEnableEnable;
+        private HuherkoRadioButton rbBackupEnableDisable;
         private System.Windows.Forms.FlowLayoutPanel pnlBackupType;
-        private MrngRadioButton radioButton2;
-        private MrngRadioButton radioButton1;
+        private HuherkoRadioButton radioButton2;
+        private HuherkoRadioButton radioButton1;
         private System.Windows.Forms.ComboBox cbBackupFrequencyACL;
         private System.Windows.Forms.ComboBox cbBackupTypeACL;
         private System.Windows.Forms.ComboBox cbBackupNumberACL;
         private System.Windows.Forms.ComboBox cbBackupNameFormatACL;
         private System.Windows.Forms.ComboBox cbBackupLocationACL;
-        private MrngLabel lblBackupNameFormat;
-        private MrngTextBox txtBackupNameFormat;
+        private HuherkoLabel lblBackupNameFormat;
+        private HuherkoTextBox txtBackupNameFormat;
         private System.Windows.Forms.Label lblBacupPageShowInOptionsMenu;
-        private MrngCheckBox cbBacupPageInOptionMenu;
+        private HuherkoCheckBox cbBacupPageInOptionMenu;
         private System.Windows.Forms.Panel pnlShowForUser;
         private System.Windows.Forms.Panel plBackupEnable;
         private System.Windows.Forms.Panel plBackupType;
@@ -606,9 +606,9 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         private System.Windows.Forms.Panel plBackupNameFormat;
         private System.Windows.Forms.Panel plBackupLocation;
         private System.Windows.Forms.FlowLayoutPanel plMakeBackup;
-        private MrngCheckBox cbMakeBackupOnSave;
-        private MrngCheckBox cbMakeBackupOnEdit;
-        private MrngCheckBox cbMakeBackupOnExit;
+        private HuherkoCheckBox cbMakeBackupOnSave;
+        private HuherkoCheckBox cbMakeBackupOnEdit;
+        private HuherkoCheckBox cbMakeBackupOnExit;
         private System.Windows.Forms.Panel panel1;
         //Required by the Windows Form Designer
         private System.ComponentModel.Container components = null;

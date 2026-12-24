@@ -1,12 +1,12 @@
 ﻿﻿using Microsoft.IdentityModel.Tokens;
 
-using mRemoteNG.App.Initialization;
-using mRemoteNG.App.Update;
-using mRemoteNG.Config.Settings;
-using mRemoteNG.Messages;
-using mRemoteNG.Themes;
-using mRemoteNG.UI.Forms;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.App.Initialization;
+using HuherkoRemote.App.Update;
+using HuherkoRemote.Config.Settings;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Themes;
+using HuherkoRemote.UI.Forms;
+using HuherkoRemote.Resources.Language;
 using System;
 using System.Diagnostics;
 using System.Drawing;
@@ -21,7 +21,7 @@ using System.Globalization;
 
 
 
-namespace mRemoteNG.App
+namespace HuherkoRemote.App
 {
     [SupportedOSPlatform("windows")]
     public static class ProgramRoot
@@ -154,7 +154,7 @@ namespace mRemoteNG.App
                 }
             }
 
-            string? envValue = Environment.GetEnvironmentVariable("MREMOTENG_SKIP_RUNTIME_CHECKS");
+            string? envValue = Environment.GetEnvironmentVariable("HUHERKO_SKIP_RUNTIME_CHECKS");
             if (string.IsNullOrWhiteSpace(envValue))
             {
                 return false;
@@ -186,7 +186,7 @@ namespace mRemoteNG.App
                 if (File.Exists(assemblyPath))
                     return Assembly.LoadFrom(assemblyPath);
 
-                // Fall back to the Plugins\ folder for plugin-shared assemblies (e.g. mRp.Contracts)
+                // Fall back to the Plugins\ folder for plugin-shared assemblies (e.g. HuherkoRemote.PluginContracts)
                 // that are deployed alongside the plugin DLLs instead of under Assemblies\.
                 string pluginsAssemblyPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Plugins", assemblyFile);
                 if (File.Exists(pluginsAssemblyPath))
@@ -287,7 +287,7 @@ namespace mRemoteNG.App
 
         private static void StartApplicationAsSingleInstance()
         {
-            const string mutexID = "mRemoteNG_SingleInstanceMutex";
+            const string mutexID = "HuherkoRemote_SingleInstanceMutex";
             _mutex = new Mutex(false, mutexID, out bool newInstanceCreated);
             if (!newInstanceCreated)
             {

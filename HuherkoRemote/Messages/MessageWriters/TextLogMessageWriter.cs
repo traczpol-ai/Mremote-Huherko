@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Runtime.Versioning;
-using mRemoteNG.App;
+using HuherkoRemote.App;
 
-namespace mRemoteNG.Messages.MessageWriters
+namespace HuherkoRemote.Messages.MessageWriters
 {
     [SupportedOSPlatform("windows")]
     public class TextLogMessageWriter(Logger logger) : IMessageWriter

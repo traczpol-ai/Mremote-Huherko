@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using mRemoteNG.Config;
-using mRemoteNG.Tools.CustomCollections;
+using HuherkoRemote.Config;
+using HuherkoRemote.Tools.CustomCollections;
 
-namespace mRemoteNG.Credential
+namespace HuherkoRemote.Credential
 {
     public class CredentialServiceFacade
     {

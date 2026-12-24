@@ -1,13 +1,13 @@
 ﻿using System.Linq;
-using mRemoteNG.Config.Serializers.MiscSerializers;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Container;
-using mRemoteNG.Security;
-using mRemoteNGTests.Properties;
+using HuherkoRemote.Config.Serializers.MiscSerializers;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Container;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tests.Properties;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Serializers.MiscSerializers;
+namespace HuherkoRemote.Tests.Config.Serializers.MiscSerializers;
 
 public class PuttyConnectionManagerDeserializerTests
 {
@@ -27,7 +27,7 @@ public class PuttyConnectionManagerDeserializerTests
     [OneTimeSetUp]
     public void OnetimeSetup()
     {
-        var fileContents = Resources.test_puttyConnectionManager_database;
+        var fileContents = Properties.Resources.test_puttyConnectionManager_database;
         _deserializer = new PuttyConnectionManagerDeserializer();
         var connectionTreeModel = _deserializer.Deserialize(fileContents);
         var rootNode = connectionTreeModel.RootNodes.First();

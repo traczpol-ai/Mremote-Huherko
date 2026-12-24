@@ -1,18 +1,18 @@
-﻿using mRemoteNG.Tools;
+﻿using HuherkoRemote.Tools;
 using System;
 using System.Diagnostics;
 using System.Windows.Forms;
-using mRemoteNG.Config.Connections;
-using mRemoteNG.Config.Putty;
-using mRemoteNG.Properties;
-using mRemoteNG.UI.Controls;
-using mRemoteNG.UI.Forms;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Config.Connections;
+using HuherkoRemote.Config.Putty;
+using HuherkoRemote.Properties;
+using HuherkoRemote.UI.Controls;
+using HuherkoRemote.UI.Forms;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 
 // ReSharper disable ArrangeAccessorOwnerBody
 
-namespace mRemoteNG.App
+namespace HuherkoRemote.App
 {
     [SupportedOSPlatform("windows")]
     public static class Shutdown

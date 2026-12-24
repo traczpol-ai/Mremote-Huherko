@@ -1,14 +1,14 @@
-﻿using mRemoteNG.App;
-using mRemoteNG.App.Info;
-using mRemoteNG.UI.Forms;
-using mRemoteNG.UI.Window;
+﻿using HuherkoRemote.App;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.UI.Forms;
+using HuherkoRemote.UI.Window;
 using System;
 using System.IO;
-using mRemoteNG.Messages;
+using HuherkoRemote.Messages;
 using WeifenLuo.WinFormsUI.Docking;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Config.Settings
+namespace HuherkoRemote.Config.Settings
 {
     [SupportedOSPlatform("windows")]
     public class DockPanelLayoutLoader

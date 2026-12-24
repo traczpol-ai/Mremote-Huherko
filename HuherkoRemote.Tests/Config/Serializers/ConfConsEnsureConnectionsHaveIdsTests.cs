@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Xml.Linq;
-using mRemoteNG.Config.Serializers;
+using HuherkoRemote.Config.Serializers;
 using NUnit.Framework;
 
 
-namespace mRemoteNGTests.Config.Serializers;
+namespace HuherkoRemote.Tests.Config.Serializers;
 
 public class ConfConsEnsureConnectionsHaveIdsTests
 {

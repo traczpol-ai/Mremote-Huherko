@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using System.Security;
 using System.Security.Cryptography;
 using System.Text;
-using mRemoteNG.Security;
-using mRemoteNG.Security.Factories;
-using mRemoteNG.Security.KeyDerivation;
-using mRemoteNG.Security.SymmetricEncryption;
+using HuherkoRemote.Security;
+using HuherkoRemote.Security.Factories;
+using HuherkoRemote.Security.KeyDerivation;
+using HuherkoRemote.Security.SymmetricEncryption;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Security;
+namespace HuherkoRemote.Tests.Security;
 
 public class DerivedKeyCryptographyProviderTests
 {
@@ -99,7 +99,7 @@ public class DerivedKeyCryptographyProviderTests
 
         foreach (int index in new[] { 0, nonceSize - 1, nonceSize, length - 17, length - 16, length - 1 })
             Assert.That(() => provider.Decrypt(FlipByte(value, index), Password()),
-                        Throws.TypeOf<mRemoteNG.Security.EncryptionException>(), $"Byte {index} was changed.");
+                        Throws.TypeOf<HuherkoRemote.Security.EncryptionException>(), $"Byte {index} was changed.");
 
         Assert.That(provider.Decrypt(value, Password()), Is.EqualTo(PlainText));
     }
@@ -116,7 +116,7 @@ public class DerivedKeyCryptographyProviderTests
 
         Assert.That(provider.Decrypt(value, Password(password)), Is.EqualTo(PlainText));
         Assert.That(() => provider.Decrypt(value, Password(similarPassword)),
-                    Throws.TypeOf<mRemoteNG.Security.EncryptionException>());
+                    Throws.TypeOf<HuherkoRemote.Security.EncryptionException>());
     }
 
     [Test]
@@ -125,7 +125,7 @@ public class DerivedKeyCryptographyProviderTests
         using DerivedKeyCryptographyProvider provider = Build();
         string value = provider.Encrypt(PlainText, Password("synthetic-right-password"));
 
-        mRemoteNG.Security.EncryptionException exception = Assert.Throws<mRemoteNG.Security.EncryptionException>(
+        HuherkoRemote.Security.EncryptionException exception = Assert.Throws<HuherkoRemote.Security.EncryptionException>(
             () => provider.Decrypt(value, Password("synthetic-wrong-password")));
 
         Assert.That(exception.ToString(), Does.Not.Contain("synthetic-right-password")
@@ -140,7 +140,7 @@ public class DerivedKeyCryptographyProviderTests
         using DerivedKeyCryptographyProvider otherSalt = new(DerivedKeyCryptographyProvider.NewSalt());
         string value = provider.Encrypt(PlainText, Password());
 
-        Assert.That(() => otherSalt.Decrypt(value, Password()), Throws.TypeOf<mRemoteNG.Security.EncryptionException>());
+        Assert.That(() => otherSalt.Decrypt(value, Password()), Throws.TypeOf<HuherkoRemote.Security.EncryptionException>());
     }
 
     [TestCase("not base64 at all!")]
@@ -151,7 +151,7 @@ public class DerivedKeyCryptographyProviderTests
     {
         using DerivedKeyCryptographyProvider provider = Build();
 
-        Assert.That(() => provider.Decrypt(value, Password()), Throws.TypeOf<mRemoteNG.Security.EncryptionException>());
+        Assert.That(() => provider.Decrypt(value, Password()), Throws.TypeOf<HuherkoRemote.Security.EncryptionException>());
         Assert.That(provider.KeyDerivationCount, Is.Zero);
     }
 
@@ -180,7 +180,7 @@ public class DerivedKeyCryptographyProviderTests
         Assert.That(provider.Decrypt(value, Password("synthetic-second-password")), Is.EqualTo(PlainText));
         Assert.That(provider.KeyDerivationCount, Is.EqualTo(2));
         Assert.That(() => provider.Decrypt(value, Password("synthetic-first-password")),
-                    Throws.TypeOf<mRemoteNG.Security.EncryptionException>());
+                    Throws.TypeOf<HuherkoRemote.Security.EncryptionException>());
     }
 
     [Test]
@@ -263,7 +263,7 @@ public class DerivedKeyCryptographyProviderTests
 
         provider.KeyDerivationIterations = 600_001;
 
-        Assert.That(() => provider.Decrypt(value, Password()), Throws.TypeOf<mRemoteNG.Security.EncryptionException>());
+        Assert.That(() => provider.Decrypt(value, Password()), Throws.TypeOf<HuherkoRemote.Security.EncryptionException>());
     }
 
     [Test]

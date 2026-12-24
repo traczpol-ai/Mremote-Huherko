@@ -1,25 +1,25 @@
 ﻿
-using mRemoteNG.UI.Controls;
+using HuherkoRemote.UI.Controls;
 
-namespace mRemoteNG.UI.Window
+namespace HuherkoRemote.UI.Window
 {
 	public partial class ActiveDirectoryImportWindow
 	{
         #region  Windows Form Designer generated code
 		private void InitializeComponent()
 		{
-            this.btnImport = new MrngButton();
-            this.txtDomain = new mRemoteNG.UI.Controls.MrngTextBox();
-            this.lblDomain = new mRemoteNG.UI.Controls.MrngLabel();
-            this.btnChangeDomain = new MrngButton();
-            this.activeDirectoryTree = new mRemoteNG.UI.Controls.MrngAdTree();
-            this.btnClose = new MrngButton();
-            this.chkSubOU = new MrngCheckBox();
+            this.btnImport = new HuherkoButton();
+            this.txtDomain = new HuherkoRemote.UI.Controls.HuherkoTextBox();
+            this.lblDomain = new HuherkoRemote.UI.Controls.HuherkoLabel();
+            this.btnChangeDomain = new HuherkoButton();
+            this.activeDirectoryTree = new HuherkoRemote.UI.Controls.HuherkoAdTree();
+            this.btnClose = new HuherkoButton();
+            this.chkSubOU = new HuherkoCheckBox();
             this.SuspendLayout();
             // 
             // btnImport
             // 
-            this.btnImport._mice = MrngButton.MouseState.HOVER;
+            this.btnImport._mice = HuherkoButton.MouseState.HOVER;
             this.btnImport.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.btnImport.Location = new System.Drawing.Point(126, 345);
             this.btnImport.Name = "btnImport";
@@ -51,7 +51,7 @@ namespace mRemoteNG.UI.Window
             // 
             // btnChangeDomain
             // 
-            this.btnChangeDomain._mice = MrngButton.MouseState.HOVER;
+            this.btnChangeDomain._mice = HuherkoButton.MouseState.HOVER;
             this.btnChangeDomain.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnChangeDomain.Location = new System.Drawing.Point(422, 23);
             this.btnChangeDomain.Name = "btnChangeDomain";
@@ -76,7 +76,7 @@ namespace mRemoteNG.UI.Window
             // 
             // btnClose
             // 
-            this.btnClose._mice = MrngButton.MouseState.HOVER;
+            this.btnClose._mice = HuherkoButton.MouseState.HOVER;
             this.btnClose.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.btnClose.Location = new System.Drawing.Point(422, 344);
             this.btnClose.Name = "btnClose";
@@ -88,7 +88,7 @@ namespace mRemoteNG.UI.Window
             // 
             // chkSubOU
             // 
-            this.chkSubOU._mice = MrngCheckBox.MouseState.HOVER;
+            this.chkSubOU._mice = HuherkoCheckBox.MouseState.HOVER;
             this.chkSubOU.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.chkSubOU.AutoSize = true;
             this.chkSubOU.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -121,14 +121,14 @@ namespace mRemoteNG.UI.Window
             this.PerformLayout();
 
 		}
-		private MrngButton btnImport;
-		private Controls.MrngTextBox txtDomain;
-		private Controls.MrngLabel lblDomain;
-		private MrngButton btnChangeDomain;
-		private mRemoteNG.UI.Controls.MrngAdTree activeDirectoryTree; 
+		private HuherkoButton btnImport;
+		private Controls.HuherkoTextBox txtDomain;
+		private Controls.HuherkoLabel lblDomain;
+		private HuherkoButton btnChangeDomain;
+		private HuherkoRemote.UI.Controls.HuherkoAdTree activeDirectoryTree; 
         #endregion
 
-       private MrngButton btnClose;
-       private MrngCheckBox chkSubOU;
+       private HuherkoButton btnClose;
+       private HuherkoCheckBox chkSubOU;
     }
 }

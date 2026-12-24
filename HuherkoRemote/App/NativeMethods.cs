@@ -8,7 +8,7 @@ using System.Text;
 #pragma warning disable 649
 #pragma warning disable 169
 
-namespace mRemoteNG.App
+namespace HuherkoRemote.App
 {
     [SupportedOSPlatform("windows")]
     public static class NativeMethods

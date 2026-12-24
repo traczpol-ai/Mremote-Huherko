@@ -1,14 +1,14 @@
 using System.Linq;
-using mRemoteNG.App;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol.RDP;
-using mRemoteNG.Properties;
+using HuherkoRemote.App;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol.RDP;
+using HuherkoRemote.Properties;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Connection;
+namespace HuherkoRemote.Tests.Connection;
 
 /// <summary>
-/// The connection defaults as mRemoteNG loads and saves them at startup and exit, through the
+/// The connection defaults as Huherko Remote loads and saves them at startup and exit, through the
 /// ConDefault* settings rather than another connection.
 /// </summary>
 public class DefaultConnectionSettingsTests

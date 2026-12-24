@@ -1,11 +1,11 @@
-﻿using mRemoteNG.App;
-using mRemoteNG.Config.Settings.Registry;
-using mRemoteNG.Properties;
-using mRemoteNG.Resources.Language;
+﻿using HuherkoRemote.App;
+using HuherkoRemote.Config.Settings.Registry;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Resources.Language;
 using System;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.UI.Forms.OptionsPages
+namespace HuherkoRemote.UI.Forms.OptionsPages
 {
     [SupportedOSPlatform("windows")]
     public sealed partial class TabsPanelsPage

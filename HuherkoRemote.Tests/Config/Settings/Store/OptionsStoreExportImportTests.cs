@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
-using mRemoteNG.Config.Settings;
-using mRemoteNG.Config.Settings.Store;
+using HuherkoRemote.Config.Settings;
+using HuherkoRemote.Config.Settings.Store;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Settings.Store
+namespace HuherkoRemote.Tests.Config.Settings.Store
 {
     /// <summary>
     /// Tests for OptionsStore export/import roundtrip functionality.

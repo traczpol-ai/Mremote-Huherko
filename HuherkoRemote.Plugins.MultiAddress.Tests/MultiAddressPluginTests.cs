@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using mRemoteNG.PluginContracts;
-using mRemoteNG.Plugins.MultiAddress;
+using HuherkoRemote.PluginContracts;
+using HuherkoRemote.Plugins.MultiAddress;
 using NSubstitute;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Plugins;
+namespace HuherkoRemote.Tests.Plugins;
 
 [TestFixture]
 public class MultiAddressPluginTests

@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace mRemoteNG.Connection.Protocol.RDP
+namespace HuherkoRemote.Connection.Protocol.RDP
 {
     /// <summary>
     /// Reads the default disk drive redirection kept in the ConDefaultRedirectDiskDrives setting.

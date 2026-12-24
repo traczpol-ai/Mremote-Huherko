@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Drawing;
-using mRemoteNG.UI;
-using mRemoteNG.UI.GraphicsUtilities;
-using mRemoteNGTests.Properties;
+using HuherkoRemote.UI;
+using HuherkoRemote.UI.GraphicsUtilities;
+using HuherkoRemote.Tests.Properties;
 using NSubstitute;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.UI
+namespace HuherkoRemote.Tests.UI
 {
     public class DisplayPropertiesTests
     {

@@ -2,10 +2,10 @@
 using System.Linq;
 using System.Runtime.Versioning;
 using Microsoft.Win32;
-using mRemoteNG.App.Info;
-using mRemoteNG.Tools.WindowsRegistry;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.Tools.WindowsRegistry;
 
-namespace mRemoteNG.Config.Settings.Registry
+namespace HuherkoRemote.Config.Settings.Registry
 {
     [SupportedOSPlatform("windows")]
     public sealed partial class OptRegistryNotificationsPage

@@ -2,17 +2,17 @@
 using System.ComponentModel;
 using System.Globalization;
 using System.Windows.Forms;
-using mRemoteNG.Themes;
+using HuherkoRemote.Themes;
 using System.Linq;
 using System.Collections.Generic;
 using BrightIdeasSoftware;
-using mRemoteNG.Properties;
-using mRemoteNG.App.Info;
-using mRemoteNG.UI.Dialogs;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Properties;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.UI.Dialogs;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.UI.Forms.OptionsPages
+namespace HuherkoRemote.UI.Forms.OptionsPages
 {
     [SupportedOSPlatform("windows")]
     public sealed partial class ThemePage

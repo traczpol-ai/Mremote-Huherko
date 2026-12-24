@@ -3,9 +3,9 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Security;
 using System.Windows.Forms;
-using mRemoteNG.Security;
+using HuherkoRemote.Security;
 
-namespace mRemoteNG.UI.Controls
+namespace HuherkoRemote.UI.Controls
 {
     public partial class NewPasswordWithVerification : UserControl
     {

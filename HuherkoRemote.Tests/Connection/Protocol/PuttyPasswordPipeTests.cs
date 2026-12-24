@@ -2,10 +2,10 @@ using System;
 using System.IO;
 using System.IO.Pipes;
 using System.Threading.Tasks;
-using mRemoteNG.Connection.Protocol;
+using HuherkoRemote.Connection.Protocol;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Connection.Protocol
+namespace HuherkoRemote.Tests.Connection.Protocol
 {
     [TestFixture]
     public class PuttyPasswordPipeTests
@@ -16,7 +16,7 @@ namespace mRemoteNGTests.Connection.Protocol
             string first = PuttyBase.CreateSecretPipeName();
             string second = PuttyBase.CreateSecretPipeName();
 
-            Assert.That(first, Does.Match("^mRemoteNGSecretPipe[0-9a-f]{32}$"));
+            Assert.That(first, Does.Match("^HuherkoRemoteSecretPipe[0-9a-f]{32}$"));
             Assert.That(second, Is.Not.EqualTo(first));
         }
 

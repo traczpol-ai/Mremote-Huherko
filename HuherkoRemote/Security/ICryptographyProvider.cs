@@ -1,6 +1,6 @@
 ﻿using System.Security;
 
-namespace mRemoteNG.Security
+namespace HuherkoRemote.Security
 {
     public interface ICryptographyProvider
     {

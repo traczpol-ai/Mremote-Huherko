@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
-using mRemoteNG.UI;
-using mRemoteNG.UI.Window;
+using HuherkoRemote.UI;
+using HuherkoRemote.UI.Window;
 
-namespace mRemoteNG.Messages.MessageWriters
+namespace HuherkoRemote.Messages.MessageWriters
 {
     [SupportedOSPlatform("windows")]
     public class NotificationPanelMessageWriter(ErrorAndInfoWindow messageWindow) : IMessageWriter

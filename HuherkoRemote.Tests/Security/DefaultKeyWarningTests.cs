@@ -1,19 +1,19 @@
 using System;
 using System.IO;
 using System.Linq;
-using mRemoteNG.App;
-using mRemoteNG.Config;
-using mRemoteNG.Config.Connections;
-using mRemoteNG.Connection;
-using mRemoteNG.Container;
-using mRemoteNG.Messages;
-using mRemoteNG.Resources.Language;
-using mRemoteNG.Security;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.App;
+using HuherkoRemote.Config;
+using HuherkoRemote.Config.Connections;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Container;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Resources.Language;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Security;
+namespace HuherkoRemote.Tests.Security;
 
 public class DefaultKeyWarningTests
 {
@@ -132,19 +132,19 @@ public class DefaultKeyWarningTests
 
     private int WarningsAfterSaving(bool useDpapi)
     {
-        string directory = Path.Combine(Path.GetTempPath(), "mrng-default-key-" + Guid.NewGuid().ToString("N"));
+        string directory = Path.Combine(Path.GetTempPath(), "huherko-default-key-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(directory);
-        bool previousDpapi = mRemoteNG.Properties.OptionsSecurityPage.Default.UseDpapiProtection;
+        bool previousDpapi = HuherkoRemote.Properties.OptionsSecurityPage.Default.UseDpapiProtection;
         int before = FileWarningsIn(Runtime.MessageCollector);
         try
         {
-            mRemoteNG.Properties.OptionsSecurityPage.Default.UseDpapiProtection = useDpapi;
+            HuherkoRemote.Properties.OptionsSecurityPage.Default.UseDpapiProtection = useDpapi;
             new XmlConnectionsSaver(Path.Combine(directory, "confCons.xml"), new SaveFilter()).Save(_model);
             return FileWarningsIn(Runtime.MessageCollector) - before;
         }
         finally
         {
-            mRemoteNG.Properties.OptionsSecurityPage.Default.UseDpapiProtection = previousDpapi;
+            HuherkoRemote.Properties.OptionsSecurityPage.Default.UseDpapiProtection = previousDpapi;
             Directory.Delete(directory, true);
         }
     }

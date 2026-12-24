@@ -1,13 +1,13 @@
 ﻿using System;
-using mRemoteNG.Connection;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
-using mRemoteNG.UI.Controls.ConnectionTree;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
+using HuherkoRemote.UI.Controls.ConnectionTree;
 using NSubstitute;
 using NUnit.Framework;
 
 
-namespace mRemoteNGTests.Tree
+namespace HuherkoRemote.Tests.Tree
 {
     public class PreviousSessionOpenerTests
     {

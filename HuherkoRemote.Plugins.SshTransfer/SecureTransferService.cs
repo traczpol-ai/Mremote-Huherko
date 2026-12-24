@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Threading;
-using mRemoteNG.Plugins.SshTransfer.HostKeys;
+using HuherkoRemote.Plugins.SshTransfer.HostKeys;
 using Renci.SshNet;
 
-namespace mRemoteNG.Plugins.SshTransfer;
+namespace HuherkoRemote.Plugins.SshTransfer;
 
 internal sealed class SecureTransferService : ITransferService
 {

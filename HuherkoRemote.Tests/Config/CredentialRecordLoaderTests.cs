@@ -1,13 +1,13 @@
 ﻿using System.Collections.Generic;
 using System.Security;
-using mRemoteNG.Config;
-using mRemoteNG.Config.DataProviders;
-using mRemoteNG.Config.Serializers;
-using mRemoteNG.Credential;
+using HuherkoRemote.Config;
+using HuherkoRemote.Config.DataProviders;
+using HuherkoRemote.Config.Serializers;
+using HuherkoRemote.Credential;
 using NSubstitute;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config;
+namespace HuherkoRemote.Tests.Config;
 
 public class CredentialRecordLoaderTests
 {

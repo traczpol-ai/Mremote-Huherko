@@ -2,15 +2,15 @@
 using System.IO.Compression;
 using System.Linq;
 using System.Text;
-using mRemoteNG.Config.Import;
-using mRemoteNG.Config.Putty;
-using mRemoteNG.Connection;
-using mRemoteNG.Container;
-using mRemoteNGTests.Config.Serializers.MiscSerializers;
-using mRemoteNGTests.TestHelpers;
+using HuherkoRemote.Config.Import;
+using HuherkoRemote.Config.Putty;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Container;
+using HuherkoRemote.Tests.Config.Serializers.MiscSerializers;
+using HuherkoRemote.Tests.TestHelpers;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Import;
+namespace HuherkoRemote.Tests.Config.Import;
 
 public class RoyalTsImporterTests
 {
@@ -91,8 +91,8 @@ public class RoyalTsImporterTests
             var destination = new ContainerInfo();
             var failed = false;
 
-            // Import alone would name this test namespace, not mRemoteNG.App.Import.
-            mRemoteNG.App.Import.HeadlessFileImport(new[] { file }, destination, conService, _ => failed = true);
+            // Import alone would name this test namespace, not HuherkoRemote.App.Import.
+            HuherkoRemote.App.Import.HeadlessFileImport(new[] { file }, destination, conService, _ => failed = true);
 
             Assert.That(failed, Is.False);
             Assert.That(destination.Children, Has.One.Items);

@@ -1,11 +1,11 @@
-﻿using mRemoteNG.App;
+﻿using HuherkoRemote.App;
 using System;
 using System.Runtime.Versioning;
 using System.Timers;
 
 // ReSharper disable ArrangeAccessorOwnerBody
 
-namespace mRemoteNG.Config.Connections.Multiuser
+namespace HuherkoRemote.Config.Connections.Multiuser
 {
     [SupportedOSPlatform("windows")]
     public class RemoteConnectionsSyncronizer : IConnectionsUpdateChecker

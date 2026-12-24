@@ -2,7 +2,7 @@
 using System.Windows.Forms;
 using AxMSTSCLib;
 
-namespace mRemoteNG.Connection.Protocol.RDP
+namespace HuherkoRemote.Connection.Protocol.RDP
 {
     [SupportedOSPlatform("windows")]
     public class RdpProtocol11 : RdpProtocol10

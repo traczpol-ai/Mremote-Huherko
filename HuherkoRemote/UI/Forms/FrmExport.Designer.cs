@@ -1,9 +1,9 @@
 ﻿
 using System.Windows.Forms;
-using mRemoteNG.Config.Settings.Registry;
-using mRemoteNG.UI.Controls;
+using HuherkoRemote.Config.Settings.Registry;
+using HuherkoRemote.UI.Controls;
 
-namespace mRemoteNG.UI.Forms
+namespace HuherkoRemote.UI.Forms
 {
 	public partial class FrmExport : Form
 	{
@@ -11,27 +11,27 @@ namespace mRemoteNG.UI.Forms
 			
 		private void InitializeComponent()
 		{
-            this.btnCancel = new MrngButton();
-            this.btnOK = new MrngButton();
-            this.lblUncheckProperties = new mRemoteNG.UI.Controls.MrngLabel();
-            this.chkUsername = new MrngCheckBox();
-            this.chkPassword = new MrngCheckBox();
-            this.chkDomain = new MrngCheckBox();
-            this.chkInheritance = new MrngCheckBox();
-            this.txtFileName = new mRemoteNG.UI.Controls.MrngTextBox();
-            this.btnBrowse = new MrngButton();
+            this.btnCancel = new HuherkoButton();
+            this.btnOK = new HuherkoButton();
+            this.lblUncheckProperties = new HuherkoRemote.UI.Controls.HuherkoLabel();
+            this.chkUsername = new HuherkoCheckBox();
+            this.chkPassword = new HuherkoCheckBox();
+            this.chkDomain = new HuherkoCheckBox();
+            this.chkInheritance = new HuherkoCheckBox();
+            this.txtFileName = new HuherkoRemote.UI.Controls.HuherkoTextBox();
+            this.btnBrowse = new HuherkoButton();
             this.grpProperties = new System.Windows.Forms.GroupBox();
-            this.chkAssignedCredential = new MrngCheckBox();
+            this.chkAssignedCredential = new HuherkoCheckBox();
             this.grpFile = new System.Windows.Forms.GroupBox();
-            this.lblFileFormat = new mRemoteNG.UI.Controls.MrngLabel();
-            this.lblFileName = new mRemoteNG.UI.Controls.MrngLabel();
-            this.cboFileFormat = new MrngComboBox();
+            this.lblFileFormat = new HuherkoRemote.UI.Controls.HuherkoLabel();
+            this.lblFileName = new HuherkoRemote.UI.Controls.HuherkoLabel();
+            this.cboFileFormat = new HuherkoComboBox();
             this.grpItems = new System.Windows.Forms.GroupBox();
-            this.lblSelectedConnection = new mRemoteNG.UI.Controls.MrngLabel();
-            this.lblSelectedFolder = new mRemoteNG.UI.Controls.MrngLabel();
-            this.rdoExportSelectedConnection = new mRemoteNG.UI.Controls.MrngRadioButton();
-            this.rdoExportSelectedFolder = new mRemoteNG.UI.Controls.MrngRadioButton();
-            this.rdoExportEverything = new mRemoteNG.UI.Controls.MrngRadioButton();
+            this.lblSelectedConnection = new HuherkoRemote.UI.Controls.HuherkoLabel();
+            this.lblSelectedFolder = new HuherkoRemote.UI.Controls.HuherkoLabel();
+            this.rdoExportSelectedConnection = new HuherkoRemote.UI.Controls.HuherkoRadioButton();
+            this.rdoExportSelectedFolder = new HuherkoRemote.UI.Controls.HuherkoRadioButton();
+            this.rdoExportEverything = new HuherkoRemote.UI.Controls.HuherkoRadioButton();
             this.grpProperties.SuspendLayout();
             this.grpFile.SuspendLayout();
             this.grpItems.SuspendLayout();
@@ -39,7 +39,7 @@ namespace mRemoteNG.UI.Forms
             // 
             // btnCancel
             // 
-            this.btnCancel._mice = MrngButton.MouseState.HOVER;
+            this.btnCancel._mice = HuherkoButton.MouseState.HOVER;
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnCancel.Location = new System.Drawing.Point(447, 473);
             this.btnCancel.Name = "btnCancel";
@@ -51,7 +51,7 @@ namespace mRemoteNG.UI.Forms
             // 
             // btnOK
             // 
-            this.btnOK._mice = MrngButton.MouseState.HOVER;
+            this.btnOK._mice = HuherkoButton.MouseState.HOVER;
             this.btnOK.Location = new System.Drawing.Point(366, 473);
             this.btnOK.Name = "btnOK";
             this.btnOK.Size = new System.Drawing.Size(75, 23);
@@ -71,7 +71,7 @@ namespace mRemoteNG.UI.Forms
             // 
             // chkUsername
             // 
-            this.chkUsername._mice = MrngCheckBox.MouseState.HOVER;
+            this.chkUsername._mice = HuherkoCheckBox.MouseState.HOVER;
             this.chkUsername.AutoSize = true;
             this.chkUsername.Location = new System.Drawing.Point(15, 32);
             this.chkUsername.Name = "chkUsername";
@@ -83,7 +83,7 @@ namespace mRemoteNG.UI.Forms
             // 
             // chkPassword
             // 
-            this.chkPassword._mice = MrngCheckBox.MouseState.HOVER;
+            this.chkPassword._mice = HuherkoCheckBox.MouseState.HOVER;
             this.chkPassword.AutoSize = true;
             this.chkPassword.Location = new System.Drawing.Point(15, 55);
             this.chkPassword.Name = "chkPassword";
@@ -95,7 +95,7 @@ namespace mRemoteNG.UI.Forms
             // 
             // chkDomain
             // 
-            this.chkDomain._mice = MrngCheckBox.MouseState.HOVER;
+            this.chkDomain._mice = HuherkoCheckBox.MouseState.HOVER;
             this.chkDomain.AutoSize = true;
             this.chkDomain.Checked = true;
             this.chkDomain.CheckState = System.Windows.Forms.CheckState.Checked;
@@ -108,7 +108,7 @@ namespace mRemoteNG.UI.Forms
             // 
             // chkInheritance
             // 
-            this.chkInheritance._mice = MrngCheckBox.MouseState.HOVER;
+            this.chkInheritance._mice = HuherkoCheckBox.MouseState.HOVER;
             this.chkInheritance.AutoSize = true;
             this.chkInheritance.Checked = true;
             this.chkInheritance.CheckState = System.Windows.Forms.CheckState.Checked;
@@ -130,7 +130,7 @@ namespace mRemoteNG.UI.Forms
             // 
             // btnBrowse
             // 
-            this.btnBrowse._mice = MrngButton.MouseState.HOVER;
+            this.btnBrowse._mice = HuherkoButton.MouseState.HOVER;
             this.btnBrowse.Location = new System.Drawing.Point(417, 46);
             this.btnBrowse.Name = "btnBrowse";
             this.btnBrowse.Size = new System.Drawing.Size(75, 23);
@@ -156,7 +156,7 @@ namespace mRemoteNG.UI.Forms
             // 
             // chkAssignedCredential
             // 
-            this.chkAssignedCredential._mice = MrngCheckBox.MouseState.HOVER;
+            this.chkAssignedCredential._mice = HuherkoCheckBox.MouseState.HOVER;
             this.chkAssignedCredential.AutoSize = true;
             this.chkAssignedCredential.Checked = true;
             this.chkAssignedCredential.CheckState = System.Windows.Forms.CheckState.Checked;
@@ -202,7 +202,7 @@ namespace mRemoteNG.UI.Forms
             // 
             // cboFileFormat
             // 
-            this.cboFileFormat._mice = MrngComboBox.MouseState.HOVER;
+            this.cboFileFormat._mice = HuherkoComboBox.MouseState.HOVER;
             this.cboFileFormat.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboFileFormat.FormattingEnabled = true;
             this.cboFileFormat.Location = new System.Drawing.Point(15, 100);
@@ -310,28 +310,28 @@ namespace mRemoteNG.UI.Forms
             this.ResumeLayout(false);
 
 		}
-		private MrngButton btnCancel;
-		private MrngButton btnOK;
-		private Controls.MrngLabel lblUncheckProperties;
-		private MrngCheckBox chkUsername;
-		private MrngCheckBox chkPassword;
-		private MrngCheckBox chkDomain;
-		private MrngCheckBox chkInheritance;
-		private Controls.MrngTextBox txtFileName;
-		private MrngButton btnBrowse;
+		private HuherkoButton btnCancel;
+		private HuherkoButton btnOK;
+		private Controls.HuherkoLabel lblUncheckProperties;
+		private HuherkoCheckBox chkUsername;
+		private HuherkoCheckBox chkPassword;
+		private HuherkoCheckBox chkDomain;
+		private HuherkoCheckBox chkInheritance;
+		private Controls.HuherkoTextBox txtFileName;
+		private HuherkoButton btnBrowse;
 		private System.Windows.Forms.GroupBox grpProperties;
 		private System.Windows.Forms.GroupBox grpFile;
-		private Controls.MrngLabel lblFileFormat;
-		private Controls.MrngLabel lblFileName;
-		private MrngComboBox cboFileFormat;
+		private Controls.HuherkoLabel lblFileFormat;
+		private Controls.HuherkoLabel lblFileName;
+		private HuherkoComboBox cboFileFormat;
 		private System.Windows.Forms.GroupBox grpItems;
-		private Controls.MrngLabel lblSelectedConnection;
-		private Controls.MrngLabel lblSelectedFolder;
-		private Controls.MrngRadioButton rdoExportSelectedConnection;
-		private Controls.MrngRadioButton rdoExportSelectedFolder;
-		private Controls.MrngRadioButton rdoExportEverything;
+		private Controls.HuherkoLabel lblSelectedConnection;
+		private Controls.HuherkoLabel lblSelectedFolder;
+		private Controls.HuherkoRadioButton rdoExportSelectedConnection;
+		private Controls.HuherkoRadioButton rdoExportSelectedFolder;
+		private Controls.HuherkoRadioButton rdoExportEverything;
         #endregion
 
-        private MrngCheckBox chkAssignedCredential;
+        private HuherkoCheckBox chkAssignedCredential;
     }
 }

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Security;
 
-namespace mRemoteNG.Credential.Repositories
+namespace HuherkoRemote.Credential.Repositories
 {
     public class CompositeRepositoryUnlocker
     {

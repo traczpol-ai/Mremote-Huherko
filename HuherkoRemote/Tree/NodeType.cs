@@ -1,4 +1,4 @@
-﻿namespace mRemoteNG.Tree
+﻿namespace HuherkoRemote.Tree
 {
     public enum TreeNodeType
     {

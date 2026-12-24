@@ -1,10 +1,10 @@
 ﻿using System.Runtime.Versioning;
 using Microsoft.Win32;
-using mRemoteNG.App.Info;
-using mRemoteNG.Security;
-using mRemoteNG.Tools.WindowsRegistry;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tools.WindowsRegistry;
 
-namespace mRemoteNG.Config.Settings.Registry
+namespace HuherkoRemote.Config.Settings.Registry
 {
     [SupportedOSPlatform("windows")]
     public sealed partial class OptRegistrySecurityPage
@@ -16,7 +16,7 @@ namespace mRemoteNG.Config.Settings.Registry
 
         /// <summary>
         /// Specifies whether the connections file is protected with Windows DPAPI
-        /// (<see cref="mRemoteNG.Security.SymmetricEncryption.DpapiCryptographyProvider"/>) instead of a
+        /// (<see cref="HuherkoRemote.Security.SymmetricEncryption.DpapiCryptographyProvider"/>) instead of a
         /// password-derived key. When set, the Encryption Engine / Block Cipher Mode / KDF Iterations
         /// settings below have no effect, since DPAPI uses none of them.
         /// </summary>
@@ -44,7 +44,7 @@ namespace mRemoteNG.Config.Settings.Registry
         /// <summary>
         /// Initializes a new instance reading from an explicit hive/subkey instead of the production
         /// <see cref="WindowsRegistryInfo.Hive"/>/<see cref="WindowsRegistryInfo.SecurityOptions"/>
-        /// location. Internal so tests (<c>InternalsVisibleTo("mRemoteNGTests")</c>) can exercise this
+        /// location. Internal so tests (<c>InternalsVisibleTo("HuherkoRemote.Tests")</c>) can exercise this
         /// class against a throwaway <see cref="RegistryHive.CurrentUser"/> path instead of
         /// <see cref="RegistryHive.LocalMachine"/>, which would require administrator rights to write.
         /// </summary>

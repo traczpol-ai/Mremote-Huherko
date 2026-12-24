@@ -5,11 +5,11 @@ using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Threading;
-using mRemoteNG.PluginContracts;
-using mRemoteNG.Plugins.SshTransfer.HostKeys;
+using HuherkoRemote.PluginContracts;
+using HuherkoRemote.Plugins.SshTransfer.HostKeys;
 using NUnit.Framework;
 
-namespace mRemoteNG.Plugins.SshTransfer.Tests.Support;
+namespace HuherkoRemote.Plugins.SshTransfer.Tests.Support;
 
 /// <summary>Creates the production service, in one place for every test which needs it.</summary>
 internal static class Services

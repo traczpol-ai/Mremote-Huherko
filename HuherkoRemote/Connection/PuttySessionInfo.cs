@@ -1,16 +1,16 @@
-﻿using mRemoteNG.App;
-using mRemoteNG.Messages;
-using mRemoteNG.Tools;
+﻿using HuherkoRemote.App;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Tools;
 using System;
 using System.ComponentModel;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 using System.Security;
 
-namespace mRemoteNG.Connection
+namespace HuherkoRemote.Connection
 {
     [SupportedOSPlatform("windows")]
     public sealed class PuttySessionInfo : ConnectionInfo, IComponent

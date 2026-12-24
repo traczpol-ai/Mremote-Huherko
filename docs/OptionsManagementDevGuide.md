@@ -8,28 +8,28 @@ This feature provides a development-only options management system for Huherko R
 
 ### Components
 
-1. **OptionInfo** (`mRemoteNG/Config/Settings/OptionInfo.cs`)
+1. **OptionInfo** (`HuherkoRemote/Config/Settings/OptionInfo.cs`)
    - Model class representing a single option
    - Properties: Id, Key, Value, Category, Description, OptionType, CreatedDate, ModifiedDate
 
-2. **IOptionsRepository** (`mRemoteNG/Config/Settings/IOptionsRepository.cs`)
+2. **IOptionsRepository** (`HuherkoRemote/Config/Settings/IOptionsRepository.cs`)
    - Interface defining CRUD operations for options
    - Async-based design for database operations
 
-3. **OptionsRepository** (`mRemoteNG/Config/Settings/OptionsRepository.cs`)
+3. **OptionsRepository** (`HuherkoRemote/Config/Settings/OptionsRepository.cs`)
    - Implementation of IOptionsRepository
    - Provides business logic and validation
 
-4. **OptionsStore** (`mRemoteNG/Config/Settings/Store/OptionsStore.cs`)
+4. **OptionsStore** (`HuherkoRemote/Config/Settings/Store/OptionsStore.cs`)
    - SQLite-based persistence layer
    - Handles database schema creation and low-level CRUD operations
    - Uses WAL mode for better concurrent performance
 
-5. **OptionsRepositoryManager** (`mRemoteNG/Config/Settings/OptionsRepositoryManager.cs`)
+5. **OptionsRepositoryManager** (`HuherkoRemote/Config/Settings/OptionsRepositoryManager.cs`)
    - Manages lifecycle of the options store and repository
    - Handles initialization and cleanup
 
-6. **OptionsManagementPage** (`mRemoteNG/UI/Forms/OptionsPages/OptionsManagementPage.cs`)
+6. **OptionsManagementPage** (`HuherkoRemote/UI/Forms/OptionsPages/OptionsManagementPage.cs`)
    - Windows Forms UI for managing options
    - DataGridView for displaying options
    - Add, Edit, Delete, and Refresh functionality
@@ -129,15 +129,15 @@ The options database file (`mremoteng.options.db`) is stored in the same directo
 
 The options management feature is only compiled into DEBUG builds via the `#if DEBUG` preprocessor directives:
 
-- **Startup initialization**: `mRemoteNG/App/Startup.cs` - Options repository is initialized during app startup
-- **UI page**: `mRemoteNG/UI/Forms/frmOptions.cs` - Options page is added to the Options dialog
-- **Runtime property**: `mRemoteNG/App/Runtime.cs` - OptionsRepositoryManager is available
+- **Startup initialization**: `HuherkoRemote/App/Startup.cs` - Options repository is initialized during app startup
+- **UI page**: `HuherkoRemote/UI/Forms/frmOptions.cs` - Options page is added to the Options dialog
+- **Runtime property**: `HuherkoRemote/App/Runtime.cs` - OptionsRepositoryManager is available
 
 For RELEASE builds, all of this code is completely excluded, ensuring no production impact.
 
 ## Testing
 
-Comprehensive unit tests are included: `mRemoteNGTests/Config/Settings/OptionsRepositoryTests.cs`
+Comprehensive unit tests are included: `HuherkoRemote.Tests/Config/Settings/OptionsRepositoryTests.cs`
 
 Test coverage includes:
 - Adding options (valid, null, empty key, duplicate key)
@@ -149,7 +149,7 @@ Test coverage includes:
 
 Run tests with:
 ```bash
-dotnet test mRemoteNGTests/mRemoteNGTests.csproj --filter "OptionsRepository"
+dotnet test HuherkoRemote.Tests/HuherkoRemote.Tests.csproj --filter "OptionsRepository"
 ```
 
 All 24 tests pass successfully.

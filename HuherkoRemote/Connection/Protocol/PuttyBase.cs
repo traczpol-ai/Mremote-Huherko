@@ -1,11 +1,11 @@
-﻿using mRemoteNG.App;
-using mRemoteNG.Messages;
-using mRemoteNG.Resources.Language;
-using mRemoteNG.Security;
-using mRemoteNG.Tools;
-using mRemoteNG.Tools.Cmdline;
-using mRemoteNG.Tree.Root;
-using mRemoteNG.UI;
+﻿using HuherkoRemote.App;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Resources.Language;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tools;
+using HuherkoRemote.Tools.Cmdline;
+using HuherkoRemote.Tree.Root;
+using HuherkoRemote.UI;
 using Microsoft.Win32;
 using System;
 using System.Diagnostics;
@@ -25,7 +25,7 @@ using System.Windows.Forms;
 
 // ReSharper disable ArrangeAccessorOwnerBody
 
-namespace mRemoteNG.Connection.Protocol
+namespace HuherkoRemote.Connection.Protocol
 {
     [SupportedOSPlatform("windows")]
     public class PuttyBase : ProtocolBase, ISupportsLogOff
@@ -372,7 +372,7 @@ namespace mRemoteNG.Connection.Protocol
         // never starts does not leave the password waiting in memory forever.
         internal static readonly TimeSpan PasswordPipeTimeout = TimeSpan.FromSeconds(30);
 
-        internal static string CreateSecretPipeName() => $"mRemoteNGSecretPipe{Guid.NewGuid():N}";
+        internal static string CreateSecretPipeName() => $"HuherkoRemoteSecretPipe{Guid.NewGuid():N}";
 
         internal static async Task ServePasswordAsync(string pipeName, string password, TimeSpan timeout)
         {
@@ -615,7 +615,7 @@ namespace mRemoteNG.Connection.Protocol
 
                 // Start the process minimized for non-PuTTYNG so the window
                 // does not flash at its default position on screen before
-                // being reparented into the mRemoteNG panel.
+                // being reparented into the Huherko Remote panel.
                 if (!_isPuttyNg)
                 {
                     PuttyProcess.StartInfo.WindowStyle = ProcessWindowStyle.Minimized;
@@ -925,7 +925,7 @@ namespace mRemoteNG.Connection.Protocol
 
         /// <summary>
         /// The ANSI code page of a process without an activeCodePage manifest, such as PuTTYNG. The manifest of
-        /// mRemoteNG selects UTF-8, so GetACP() in this process would not tell it.
+        /// Huherko Remote selects UTF-8, so GetACP() in this process would not tell it.
         /// </summary>
         internal static int GetSystemAnsiCodePage()
         {

@@ -1,13 +1,13 @@
-﻿using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol.RDP;
-using mRemoteNG.Tree;
-using mRemoteNGTests.Properties;
+﻿using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol.RDP;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tests.Properties;
 using NUnit.Framework;
 using System;
 using System.Linq;
-using mRemoteNG.Config.Serializers.MiscSerializers;
+using HuherkoRemote.Config.Serializers.MiscSerializers;
 
-namespace mRemoteNGTests.Config.Serializers.MiscSerializers;
+namespace HuherkoRemote.Tests.Config.Serializers.MiscSerializers;
 
 public class RemoteDesktopConnectionDeserializerTests
 {
@@ -38,7 +38,7 @@ public class RemoteDesktopConnectionDeserializerTests
     [OneTimeSetUp]
     public void OnetimeSetup()
     {
-        var connectionFileContents = Resources.test_remotedesktopconnection_rdp;
+        var connectionFileContents = Properties.Resources.test_remotedesktopconnection_rdp;
         _deserializer = new RemoteDesktopConnectionDeserializer();
         _connectionTreeModel = _deserializer.Deserialize(connectionFileContents);
     }

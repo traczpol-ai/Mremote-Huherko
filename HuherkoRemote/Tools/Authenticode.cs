@@ -15,7 +15,7 @@ using System.Windows.Forms;
 #pragma warning disable 169
 
 
-namespace mRemoteNG.Tools
+namespace HuherkoRemote.Tools
 {
     [SupportedOSPlatform("windows")]
     public class Authenticode(string filePath)

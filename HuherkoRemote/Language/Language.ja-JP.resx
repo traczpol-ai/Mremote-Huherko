@@ -546,11 +546,11 @@
   <data name="FilterApplication" xml:space="preserve">
     <value>実行ファイル(*.exe)</value>
   </data>
-  <data name="FiltermRemoteCSV" xml:space="preserve">
-    <value>mRemote CSVファイル(*.csv)</value>
+  <data name="FilterConnectionsCsv" xml:space="preserve">
+    <value>Huherko Remote CSVファイル(*.csv)</value>
   </data>
-  <data name="FiltermRemoteXML" xml:space="preserve">
-    <value>mRemote XMLファイル(*.xml)</value>
+  <data name="FilterConnectionsXml" xml:space="preserve">
+    <value>Huherko Remote XMLファイル(*.xml)</value>
   </data>
   <data name="FilterPuttyConnectionManager" xml:space="preserve">
     <value>PuTTY Connection Manager ファイル</value>
@@ -862,11 +862,11 @@
   <data name="MoveUp" xml:space="preserve">
     <value>上へ移動</value>
   </data>
-  <data name="MremoteNgCsv" xml:space="preserve">
-    <value>mRemoteNG CSVフォーマット</value>
+  <data name="NativeCsv" xml:space="preserve">
+    <value>Huherko Remote CSVフォーマット</value>
   </data>
-  <data name="MremoteNgXml" xml:space="preserve">
-    <value>mRemoteNG XMLフォーマット</value>
+  <data name="NativeXml" xml:space="preserve">
+    <value>Huherko Remote XMLフォーマット</value>
   </data>
   <data name="MyCurrentWindowsCreds" xml:space="preserve">
     <value>現在の Windows ログオン情報を使用</value>
@@ -2005,7 +2005,7 @@ Huherko Remoteを終了してインストールを開始します</value>
   <data name="ErrorPlatformNotSupported" xml:space="preserve">
     <value>プラットフォームエラー: {0}</value>
   </data>
-  <data name="ExceptionForcesmRemoteNGToClose" xml:space="preserve">
+  <data name="ExceptionForcesApplicationToClose" xml:space="preserve">
     <value>例外により Huherko Remote が強制終了されます</value>
   </data>
   <data name="ExceptionMessage" xml:space="preserve">
@@ -2035,7 +2035,7 @@ Huherko Remoteを終了してインストールを開始します</value>
   <data name="FilterSecureCRT" xml:space="preserve">
     <value>SecureCRT ファイル</value>
   </data>
-  <data name="FiltermRemoteRemoteDesktopManagerCSV" xml:space="preserve">
+  <data name="FilterRemoteDesktopManagerCsv" xml:space="preserve">
     <value>Remote Desktop Manager CSV ファイル</value>
   </data>
   <data name="FrameColorBlue" xml:space="preserve">
@@ -2602,7 +2602,7 @@ Huherko Remoteを終了してインストールを開始します</value>
   <data name="lblConnectionsBackupPath" xml:space="preserve">
     <value>接続バックアップのパス</value>
   </data>
-  <data name="mRemoteNGUnhandledException" xml:space="preserve">
+  <data name="ApplicationUnhandledException" xml:space="preserve">
     <value>Huherko Remote で未処理の例外が発生しました</value>
   </data>
   <data name="strBackup" xml:space="preserve">

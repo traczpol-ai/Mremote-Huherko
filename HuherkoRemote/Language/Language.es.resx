@@ -480,11 +480,11 @@ Arrancando con un nuevo archivo de conexiones.</value>
   <data name="FilterApplication" xml:space="preserve">
     <value>Archivos de aplicación (*.exe)</value>
   </data>
-  <data name="FiltermRemoteCSV" xml:space="preserve">
-    <value>Archivos CSV de mRemote (*.csv)</value>
+  <data name="FilterConnectionsCsv" xml:space="preserve">
+    <value>Archivos CSV de Huherko Remote (*.csv)</value>
   </data>
-  <data name="FiltermRemoteXML" xml:space="preserve">
-    <value>Archivos XML de mRemote (*.xml)</value>
+  <data name="FilterConnectionsXml" xml:space="preserve">
+    <value>Archivos XML de Huherko Remote (*.xml)</value>
   </data>
   <data name="FilterRDP" xml:space="preserve">
     <value>Archivos RDP (*.rdp)</value>

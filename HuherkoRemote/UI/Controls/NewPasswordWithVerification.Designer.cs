@@ -1,4 +1,4 @@
-﻿namespace mRemoteNG.UI.Controls
+﻿namespace HuherkoRemote.UI.Controls
 {
     partial class NewPasswordWithVerification
     {
@@ -28,12 +28,12 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.labelFirstPasswordBox = new mRemoteNG.UI.Controls.MrngLabel();
-            this.labelSecondPasswordBox = new mRemoteNG.UI.Controls.MrngLabel();
-            this.labelPasswordsDontMatch = new mRemoteNG.UI.Controls.MrngLabel();
+            this.labelFirstPasswordBox = new HuherkoRemote.UI.Controls.HuherkoLabel();
+            this.labelSecondPasswordBox = new HuherkoRemote.UI.Controls.HuherkoLabel();
+            this.labelPasswordsDontMatch = new HuherkoRemote.UI.Controls.HuherkoLabel();
             this.imgError = new System.Windows.Forms.PictureBox();
-            this.secureTextBox2 = new mRemoteNG.UI.Controls.SecureTextBox();
-            this.secureTextBox1 = new mRemoteNG.UI.Controls.SecureTextBox();
+            this.secureTextBox2 = new HuherkoRemote.UI.Controls.SecureTextBox();
+            this.secureTextBox1 = new HuherkoRemote.UI.Controls.SecureTextBox();
             ((System.ComponentModel.ISupportInitialize)(this.imgError)).BeginInit();
             this.SuspendLayout();
             // 
@@ -67,7 +67,7 @@
             // 
             // imgError
             // 
-            this.imgError.Image = global::mRemoteNG.Properties.Resources.LogError_16x;
+            this.imgError.Image = global::HuherkoRemote.Properties.Resources.LogError_16x;
             this.imgError.Location = new System.Drawing.Point(3, 81);
             this.imgError.Name = "imgError";
             this.imgError.Size = new System.Drawing.Size(16, 16);
@@ -117,9 +117,9 @@
 
         private SecureTextBox secureTextBox1;
         private SecureTextBox secureTextBox2;
-        private Controls.MrngLabel labelFirstPasswordBox;
-        private Controls.MrngLabel labelSecondPasswordBox;
-        private Controls.MrngLabel labelPasswordsDontMatch;
+        private Controls.HuherkoLabel labelFirstPasswordBox;
+        private Controls.HuherkoLabel labelSecondPasswordBox;
+        private Controls.HuherkoLabel labelPasswordsDontMatch;
         private System.Windows.Forms.PictureBox imgError;
     }
 }

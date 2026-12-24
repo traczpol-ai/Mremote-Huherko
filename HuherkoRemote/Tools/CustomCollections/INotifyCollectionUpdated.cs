@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace mRemoteNG.Tools.CustomCollections
+namespace HuherkoRemote.Tools.CustomCollections
 {
     public interface INotifyCollectionUpdated<T>
     {

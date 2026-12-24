@@ -2,12 +2,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Windows.Forms;
-using mRemoteNG.Plugins;
-using mRemoteNG.Properties;
-using mRemoteNG.UI.Forms.OptionsPages;
+using HuherkoRemote.Plugins;
+using HuherkoRemote.Properties;
+using HuherkoRemote.UI.Forms.OptionsPages;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.UI.Forms.OptionsPages;
+namespace HuherkoRemote.Tests.UI.Forms.OptionsPages;
 
 [TestFixture]
 [Apartment(ApartmentState.STA)]

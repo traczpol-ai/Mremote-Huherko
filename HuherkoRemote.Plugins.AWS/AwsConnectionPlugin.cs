@@ -2,9 +2,9 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using ExternalConnectors.AWS;
-using mRemoteNG.PluginContracts;
+using HuherkoRemote.PluginContracts;
 
-namespace mRemoteNG.Plugins.AWS;
+namespace HuherkoRemote.Plugins.AWS;
 
 public sealed class AwsConnectionPlugin : IConnectionPropertyProviderPlugin, IConnectionAddressResolverPlugin
 {

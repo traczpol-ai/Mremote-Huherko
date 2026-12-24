@@ -1,7 +1,7 @@
 ﻿using System.Drawing;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Resources
+namespace HuherkoRemote.Resources
 {
     [SupportedOSPlatform("windows")]
     class ImageConverter

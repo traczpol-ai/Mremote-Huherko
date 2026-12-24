@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using System.Security;
 using System.Text.RegularExpressions;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Resources.Language;
 
 
-namespace mRemoteNG.Security.PasswordCreation
+namespace HuherkoRemote.Security.PasswordCreation
 {
     public class PasswordIncludesSpecialCharactersConstraint : IPasswordConstraint
     {

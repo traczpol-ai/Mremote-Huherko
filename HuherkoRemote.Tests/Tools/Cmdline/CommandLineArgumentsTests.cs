@@ -1,10 +1,10 @@
 using System;
 using System.ComponentModel;
 using System.Runtime.InteropServices;
-using mRemoteNG.Tools.Cmdline;
+using HuherkoRemote.Tools.Cmdline;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Tools.Cmdline
+namespace HuherkoRemote.Tests.Tools.Cmdline
 {
     /// <summary>
     /// A space and a tab both separate arguments on a Windows command line (the C runtime, CommandLineToArgvW

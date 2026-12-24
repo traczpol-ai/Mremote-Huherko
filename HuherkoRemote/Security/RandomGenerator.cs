@@ -2,7 +2,7 @@
 using System.Text;
 using Org.BouncyCastle.Security;
 
-namespace mRemoteNG.Security
+namespace HuherkoRemote.Security
 {
     public class RandomGenerator
     {

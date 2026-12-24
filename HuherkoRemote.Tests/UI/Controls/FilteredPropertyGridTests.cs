@@ -4,10 +4,10 @@ using System.Drawing;
 using System.Linq;
 using System.Threading;
 using System.Windows.Forms;
-using mRemoteNG.UI.Controls.FilteredPropertyGrid;
+using HuherkoRemote.UI.Controls.FilteredPropertyGrid;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.UI.Controls
+namespace HuherkoRemote.Tests.UI.Controls
 {
 	[Apartment(ApartmentState.STA)]
 	public class FilteredPropertyGridTests

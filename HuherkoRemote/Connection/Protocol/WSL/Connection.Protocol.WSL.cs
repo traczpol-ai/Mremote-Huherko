@@ -3,11 +3,11 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Runtime.Versioning;
-using mRemoteNG.App;
-using mRemoteNG.Messages;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.App;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Resources.Language;
 
-namespace mRemoteNG.Connection.Protocol.WSL
+namespace HuherkoRemote.Connection.Protocol.WSL
 {
     [SupportedOSPlatform("windows")]
     public class ProtocolWSL(ConnectionInfo connectionInfo) : ConsoleProtocolBase

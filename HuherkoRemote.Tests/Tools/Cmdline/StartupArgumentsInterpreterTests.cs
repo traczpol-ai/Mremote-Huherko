@@ -1,12 +1,12 @@
 using System;
 using System.IO;
-using mRemoteNG.App;
-using mRemoteNG.Messages;
-using mRemoteNG.Properties;
-using mRemoteNG.Tools.Cmdline;
+using HuherkoRemote.App;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Tools.Cmdline;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Tools.Cmdline
+namespace HuherkoRemote.Tests.Tools.Cmdline
 {
     public class StartupArgumentsInterpreterTests
     {
@@ -25,7 +25,7 @@ namespace mRemoteNGTests.Tools.Cmdline
             _originalLoadConsFromCustomLocation = OptionsBackupPage.Default.LoadConsFromCustomLocation;
             _originalNoReconnect = OptionsAdvancedPage.Default.NoReconnect;
             _originalNoReconnectToPreviousSessions = Runtime.NoReconnectToPreviousSessions;
-            _testDirectory = Path.Combine(Path.GetTempPath(), $"mRemoteNG command line {Guid.NewGuid()}");
+            _testDirectory = Path.Combine(Path.GetTempPath(), $"Huherko Remote command line {Guid.NewGuid()}");
             Directory.CreateDirectory(_testDirectory);
         }
 
@@ -48,7 +48,7 @@ namespace mRemoteNGTests.Tools.Cmdline
             OptionsConnectionsPage.Default.ConnectionFilePath = "previous-connections.xml";
 
             StartupArgumentsInterpreter interpreter = new(new MessageCollector());
-            interpreter.ParseArguments(new[] { "mRemoteNG.exe", $"/c:\"{customConnectionFile}\"" });
+            interpreter.ParseArguments(new[] { "HuherkoRemote.exe", $"/c:\"{customConnectionFile}\"" });
 
             Assert.That(OptionsConnectionsPage.Default.ConnectionFilePath, Is.EqualTo(customConnectionFile));
             Assert.That(OptionsBackupPage.Default.BackupLocation, Is.EqualTo(customConnectionFile));
@@ -62,7 +62,7 @@ namespace mRemoteNGTests.Tools.Cmdline
             Runtime.NoReconnectToPreviousSessions = false;
 
             StartupArgumentsInterpreter interpreter = new(new MessageCollector());
-            interpreter.ParseArguments(new[] { "mRemoteNG.exe", argument });
+            interpreter.ParseArguments(new[] { "HuherkoRemote.exe", argument });
 
             Assert.That(Runtime.NoReconnectToPreviousSessions, Is.True);
             // The saved option is the "reconnect automatically when disconnected" checkbox (#3178)
@@ -74,7 +74,7 @@ namespace mRemoteNGTests.Tools.Cmdline
         {
             const string uncPath = @"\\fileserver\Shared Folder\confCons.xml";
 
-            CmdArgumentsInterpreter arguments = new(new[] { "mRemoteNG.exe", $"/c:\"{uncPath}\"" });
+            CmdArgumentsInterpreter arguments = new(new[] { "HuherkoRemote.exe", $"/c:\"{uncPath}\"" });
 
             Assert.That(arguments["c"], Is.EqualTo(uncPath));
         }

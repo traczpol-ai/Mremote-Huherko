@@ -21,7 +21,7 @@
     </PackageReference>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\mRemoteNG.PluginContracts\mRemoteNG.PluginContracts.csproj" />
-    <ProjectReference Include="..\mRemoteNG.Plugins.SshTransfer\mRemoteNG.Plugins.SshTransfer.csproj" />
+    <ProjectReference Include="..\HuherkoRemote.PluginContracts\HuherkoRemote.PluginContracts.csproj" />
+    <ProjectReference Include="..\HuherkoRemote.Plugins.SshTransfer\HuherkoRemote.Plugins.SshTransfer.csproj" />
   </ItemGroup>
 </Project>

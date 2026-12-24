@@ -1,8 +1,8 @@
 ﻿
 
-using mRemoteNG.UI.Controls;
+using HuherkoRemote.UI.Controls;
 
-namespace mRemoteNG.UI.Forms.OptionsPages
+namespace HuherkoRemote.UI.Forms.OptionsPages
 {
 
     public sealed partial class StartupExitPage : OptionsPage
@@ -31,12 +31,12 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         [System.Diagnostics.DebuggerStepThrough()]
         private void InitializeComponent()
         {
-            chkReconnectOnStart = new MrngCheckBox();
-            chkSingleInstance = new MrngCheckBox();
-            chkStartMinimized = new MrngCheckBox();
-            chkStartFullScreen = new MrngCheckBox();
-            chkDisableRefocus = new MrngCheckBox();
-            chkAskProfilePassword = new MrngCheckBox();
+            chkReconnectOnStart = new HuherkoCheckBox();
+            chkSingleInstance = new HuherkoCheckBox();
+            chkStartMinimized = new HuherkoCheckBox();
+            chkStartFullScreen = new HuherkoCheckBox();
+            chkDisableRefocus = new HuherkoCheckBox();
+            chkAskProfilePassword = new HuherkoCheckBox();
             pnlOptions = new System.Windows.Forms.Panel();
             lblRegistrySettingsUsedInfo = new System.Windows.Forms.Label();
             pnlOptions.SuspendLayout();
@@ -44,7 +44,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkReconnectOnStart
             // 
-            chkReconnectOnStart._mice = MrngCheckBox.MouseState.OUT;
+            chkReconnectOnStart._mice = HuherkoCheckBox.MouseState.OUT;
             chkReconnectOnStart.AutoSize = true;
             chkReconnectOnStart.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkReconnectOnStart.Location = new System.Drawing.Point(6, 4);
@@ -56,7 +56,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkSingleInstance
             // 
-            chkSingleInstance._mice = MrngCheckBox.MouseState.OUT;
+            chkSingleInstance._mice = HuherkoCheckBox.MouseState.OUT;
             chkSingleInstance.AutoSize = true;
             chkSingleInstance.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkSingleInstance.Location = new System.Drawing.Point(6, 27);
@@ -68,7 +68,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkStartMinimized
             // 
-            chkStartMinimized._mice = MrngCheckBox.MouseState.OUT;
+            chkStartMinimized._mice = HuherkoCheckBox.MouseState.OUT;
             chkStartMinimized.AutoSize = true;
             chkStartMinimized.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkStartMinimized.Location = new System.Drawing.Point(6, 50);
@@ -81,7 +81,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkStartFullScreen
             // 
-            chkStartFullScreen._mice = MrngCheckBox.MouseState.OUT;
+            chkStartFullScreen._mice = HuherkoCheckBox.MouseState.OUT;
             chkStartFullScreen.AutoSize = true;
             chkStartFullScreen.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkStartFullScreen.Location = new System.Drawing.Point(6, 73);
@@ -94,7 +94,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkDisableRefocus
             // 
-            chkDisableRefocus._mice = MrngCheckBox.MouseState.OUT;
+            chkDisableRefocus._mice = HuherkoCheckBox.MouseState.OUT;
             chkDisableRefocus.AutoSize = true;
             chkDisableRefocus.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkDisableRefocus.Location = new System.Drawing.Point(6, 96);
@@ -106,7 +106,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             //
             // chkAskProfilePassword
             //
-            chkAskProfilePassword._mice = MrngCheckBox.MouseState.OUT;
+            chkAskProfilePassword._mice = HuherkoCheckBox.MouseState.OUT;
             chkAskProfilePassword.AutoSize = true;
             chkAskProfilePassword.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkAskProfilePassword.Location = new System.Drawing.Point(6, 119);
@@ -156,12 +156,12 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             ResumeLayout(false);
         }
 
-        internal MrngCheckBox chkReconnectOnStart;
-        internal MrngCheckBox chkSingleInstance;
-        internal MrngCheckBox chkStartMinimized;
-        internal MrngCheckBox chkStartFullScreen;
-        internal MrngCheckBox chkDisableRefocus;
-        internal MrngCheckBox chkAskProfilePassword;
+        internal HuherkoCheckBox chkReconnectOnStart;
+        internal HuherkoCheckBox chkSingleInstance;
+        internal HuherkoCheckBox chkStartMinimized;
+        internal HuherkoCheckBox chkStartFullScreen;
+        internal HuherkoCheckBox chkDisableRefocus;
+        internal HuherkoCheckBox chkAskProfilePassword;
         internal System.Windows.Forms.Label lblRegistrySettingsUsedInfo;
         internal System.Windows.Forms.Panel pnlOptions;
         //Required by the Windows Form Designer

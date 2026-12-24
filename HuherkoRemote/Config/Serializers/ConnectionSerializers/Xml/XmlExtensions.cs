@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Xml;
 
-namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Xml
+namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml
 {
     public static class XmlExtensions
     {

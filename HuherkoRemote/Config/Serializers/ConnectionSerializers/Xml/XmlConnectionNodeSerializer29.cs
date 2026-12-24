@@ -2,10 +2,10 @@ using System;
 using System.Runtime.Versioning;
 using System.Security;
 using System.Xml.Linq;
-using mRemoteNG.Connection;
-using mRemoteNG.Security;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Security;
 
-namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Xml
+namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml
 {
     // ReSharper disable once InconsistentNaming
     [SupportedOSPlatform("windows")]

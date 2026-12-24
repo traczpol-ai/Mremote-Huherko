@@ -1,9 +1,9 @@
 using System.Runtime.Versioning;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Connection.Protocol.VNC;
-using mRemoteNG.PluginContracts;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Connection.Protocol.VNC;
+using HuherkoRemote.PluginContracts;
 
-namespace mRemoteNG.Plugins.ARD;
+namespace HuherkoRemote.Plugins.ARD;
 
 [SupportedOSPlatform("windows")]
 public sealed class ArdProtocolPlugin : IProtocolProviderPlugin

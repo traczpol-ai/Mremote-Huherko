@@ -1,6 +1,6 @@
-﻿using mRemoteNG.UI.Controls;
+﻿using HuherkoRemote.UI.Controls;
 
-namespace mRemoteNG.UI.Forms
+namespace HuherkoRemote.UI.Forms
 {
     sealed partial class FrmInputBox
     {
@@ -31,10 +31,10 @@ namespace mRemoteNG.UI.Forms
         private void InitializeComponent()
         {
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
-            this._Ok = new MrngButton();
-            this.buttonCancel = new MrngButton();
-            this.textBox = new mRemoteNG.UI.Controls.MrngTextBox();
-            this.label = new mRemoteNG.UI.Controls.MrngLabel();
+            this._Ok = new HuherkoButton();
+            this.buttonCancel = new HuherkoButton();
+            this.textBox = new HuherkoRemote.UI.Controls.HuherkoTextBox();
+            this.label = new HuherkoRemote.UI.Controls.HuherkoLabel();
             this.tableLayoutPanel1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -63,7 +63,7 @@ namespace mRemoteNG.UI.Forms
             // 
             // _Ok
             // 
-            this._Ok._mice = MrngButton.MouseState.HOVER;
+            this._Ok._mice = HuherkoButton.MouseState.HOVER;
             this._Ok.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this._Ok.Location = new System.Drawing.Point(125, 55);
             this._Ok.Name = "_Ok";
@@ -75,7 +75,7 @@ namespace mRemoteNG.UI.Forms
             // 
             // buttonCancel
             // 
-            this.buttonCancel._mice = MrngButton.MouseState.HOVER;
+            this.buttonCancel._mice = HuherkoButton.MouseState.HOVER;
             this.buttonCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.buttonCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.buttonCancel.Location = new System.Drawing.Point(206, 55);
@@ -136,9 +136,9 @@ namespace mRemoteNG.UI.Forms
         #endregion
 
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
-        private MrngButton _Ok;
-        private MrngButton buttonCancel;
-        private Controls.MrngTextBox textBox;
-        private Controls.MrngLabel label;
+        private HuherkoButton _Ok;
+        private HuherkoButton buttonCancel;
+        private Controls.HuherkoTextBox textBox;
+        private Controls.HuherkoLabel label;
     }
 }

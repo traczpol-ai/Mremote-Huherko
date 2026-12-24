@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace mRemoteNG.Config.Settings
+namespace HuherkoRemote.Config.Settings
 {
     /// <summary>
     /// Represents a dev-only option that can be managed at runtime.

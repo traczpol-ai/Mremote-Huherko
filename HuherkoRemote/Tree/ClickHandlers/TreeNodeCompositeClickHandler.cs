@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Runtime.Versioning;
-using mRemoteNG.Connection;
+using HuherkoRemote.Connection;
 
-namespace mRemoteNG.Tree.ClickHandlers
+namespace HuherkoRemote.Tree.ClickHandlers
 {
     [SupportedOSPlatform("windows")]
     public class TreeNodeCompositeClickHandler : ITreeNodeClickHandler<ConnectionInfo>

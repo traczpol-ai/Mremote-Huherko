@@ -1,12 +1,12 @@
 ﻿using System.Collections;
 using System.Linq;
 using System.Reflection;
-using mRemoteNG.Connection;
-using mRemoteNG.Container;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Container;
+using HuherkoRemote.Tree.Root;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Connection;
+namespace HuherkoRemote.Tests.Connection;
 
 [TestFixture]
 public class ConnectionInfoInheritanceTests

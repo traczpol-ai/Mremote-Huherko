@@ -1,13 +1,13 @@
 ﻿using System.IO;
-using mRemoteNG.App;
-using mRemoteNG.Config.Putty;
-using mRemoteNG.Connection;
-using mRemoteNG.Container;
-using mRemoteNGTests.Properties;
-using mRemoteNGTests.TestHelpers;
+using HuherkoRemote.App;
+using HuherkoRemote.Config.Putty;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Container;
+using HuherkoRemote.Tests.Properties;
+using HuherkoRemote.Tests.TestHelpers;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.App;
+namespace HuherkoRemote.Tests.App;
 
 public class ImportTests
 {
@@ -32,7 +32,7 @@ public class ImportTests
         using (FileTestHelpers.DisposableTempFile(out var badFile, ".blah"))
         using (FileTestHelpers.DisposableTempFile(out var rdpFile, ".rdp"))
         {
-            File.AppendAllText(rdpFile, Resources.test_remotedesktopconnection_rdp);
+            File.AppendAllText(rdpFile, Properties.Resources.test_remotedesktopconnection_rdp);
             var conService = new ConnectionsService(PuttySessionsManager.Instance);
             var container = new ContainerInfo();
             var exceptionCount = 0;

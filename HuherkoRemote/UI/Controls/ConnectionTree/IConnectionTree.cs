@@ -1,9 +1,9 @@
 ﻿using System.Collections;
-using mRemoteNG.Connection;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
 
-namespace mRemoteNG.UI.Controls.ConnectionTree
+namespace HuherkoRemote.UI.Controls.ConnectionTree
 {
     public interface IConnectionTree
     {

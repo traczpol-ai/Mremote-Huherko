@@ -3,14 +3,14 @@ using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
 using AxMSTSCLib;
-using mRemoteNG.App;
-using mRemoteNG.Messages;
+using HuherkoRemote.App;
+using HuherkoRemote.Messages;
 using MSTSCLib;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 using Microsoft.Win32;
 
-namespace mRemoteNG.Connection.Protocol.RDP
+namespace HuherkoRemote.Connection.Protocol.RDP
 {
     [SupportedOSPlatform("windows")]
     /* RDP v8 requires Windows 7 with:

@@ -8,28 +8,28 @@ using System.Drawing;
 using System.Linq;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
-using mRemoteNG.App;
-using mRemoteNG.Resources.Language;
-using mRemoteNG.Tools;
+using HuherkoRemote.App;
+using HuherkoRemote.Resources.Language;
+using HuherkoRemote.Tools;
 
-namespace mRemoteNG.UI.Controls
+namespace HuherkoRemote.UI.Controls
 {
     /// <summary>
     /// Lets the user choose a container of an Active Directory domain. The content of a container is read when it is
     /// expanded for the first time.
     /// </summary>
     [SupportedOSPlatform("windows")]
-    public class MrngAdTree : UserControl
+    public class HuherkoAdTree : UserControl
     {
         private readonly IDirectoryContainerReader _reader;
         private readonly ImageList _images = new() { ColorDepth = ColorDepth.Depth32Bit };
         private readonly TreeView _tree;
 
-        public MrngAdTree() : this(new ActiveDirectoryContainerReader())
+        public HuherkoAdTree() : this(new ActiveDirectoryContainerReader())
         {
         }
 
-        internal MrngAdTree(IDirectoryContainerReader reader)
+        internal HuherkoAdTree(IDirectoryContainerReader reader)
         {
             _reader = reader;
             _images.ImageSize = new DisplayProperties().ScaleSize(new Size(16, 16));

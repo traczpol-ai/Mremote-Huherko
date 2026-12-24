@@ -4,10 +4,10 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using NUnit.Framework;
-using mRemoteNG.Config.Settings;
-using mRemoteNG.Config.Settings.Store;
+using HuherkoRemote.Config.Settings;
+using HuherkoRemote.Config.Settings.Store;
 
-namespace mRemoteNGTests.Config.Settings
+namespace HuherkoRemote.Tests.Config.Settings
 {
     [TestFixture]
     public class OptionsRepositoryTests

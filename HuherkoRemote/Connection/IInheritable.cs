@@ -1,4 +1,4 @@
-﻿namespace mRemoteNG.Connection
+﻿namespace HuherkoRemote.Connection
 {
     public interface IInheritable
     {

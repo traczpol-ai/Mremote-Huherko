@@ -1,19 +1,19 @@
 ﻿#region  Usings
-using mRemoteNG.App;
-using mRemoteNG.UI.Forms.OptionsPages;
+using HuherkoRemote.App;
+using HuherkoRemote.UI.Forms.OptionsPages;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Windows.Forms;
-using mRemoteNG.Themes;
+using HuherkoRemote.Themes;
 using System.Configuration;
-using mRemoteNG.Properties;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 #endregion
 
-namespace mRemoteNG.UI.Forms
+namespace HuherkoRemote.UI.Forms
 {
     [SupportedOSPlatform("windows")]
     public partial class FrmOptions : Form

@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Threading;
 
-namespace mRemoteNG.Plugins.SshTransfer;
+namespace HuherkoRemote.Plugins.SshTransfer;
 
 /// <summary>One file transfer, as <see cref="TransferSession"/> drives it.</summary>
 internal interface ITransferService : IDisposable

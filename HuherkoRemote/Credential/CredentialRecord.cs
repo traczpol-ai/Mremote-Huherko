@@ -3,7 +3,7 @@ using System.ComponentModel;
 using System.Security;
 
 
-namespace mRemoteNG.Credential
+namespace HuherkoRemote.Credential
 {
     public class CredentialRecord : ICredentialRecord
     {

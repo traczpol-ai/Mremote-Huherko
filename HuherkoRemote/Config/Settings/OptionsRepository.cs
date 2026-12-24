@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using mRemoteNG.Config.Settings.Store;
+using HuherkoRemote.Config.Settings.Store;
 
-namespace mRemoteNG.Config.Settings
+namespace HuherkoRemote.Config.Settings
 {
     /// <summary>
     /// Business logic layer for managing development-only options.

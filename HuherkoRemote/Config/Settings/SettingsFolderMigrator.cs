@@ -3,9 +3,9 @@ using System.Configuration;
 using System.IO;
 using System.Linq;
 using System.Runtime.Versioning;
-using mRemoteNG.Messages;
+using HuherkoRemote.Messages;
 
-namespace mRemoteNG.Config.Settings
+namespace HuherkoRemote.Config.Settings
 {
     /// <summary>
     /// Finds the options of mRemoteNG 1.77 and later on the first start of Huherko Remote. .NET keeps them in

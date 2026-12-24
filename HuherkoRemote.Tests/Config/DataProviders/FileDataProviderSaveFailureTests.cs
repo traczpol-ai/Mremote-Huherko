@@ -1,16 +1,16 @@
 using System;
 using System.IO;
-using mRemoteNG.Config.DataProviders;
+using HuherkoRemote.Config.DataProviders;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.DataProviders;
+namespace HuherkoRemote.Tests.Config.DataProviders;
 
 public class FileDataProviderSaveFailureTests
 {
     [Test]
     public void PlainProviderReportsFailedWriteWithoutThrowing()
     {
-        string directory = Path.Combine(Path.GetTempPath(), "mrng-provider-failure-" + Guid.NewGuid().ToString("N"));
+        string directory = Path.Combine(Path.GetTempPath(), "huherko-provider-failure-" + Guid.NewGuid().ToString("N"));
         string destination = Path.Combine(directory, "pnlLayout.xml");
         Directory.CreateDirectory(destination); // A directory cannot be replaced by the saved file.
         try
@@ -28,7 +28,7 @@ public class FileDataProviderSaveFailureTests
     [Test]
     public void RollingBackupProviderPropagatesFailedWrite()
     {
-        string directory = Path.Combine(Path.GetTempPath(), "mrng-provider-failure-" + Guid.NewGuid().ToString("N"));
+        string directory = Path.Combine(Path.GetTempPath(), "huherko-provider-failure-" + Guid.NewGuid().ToString("N"));
         string destination = Path.Combine(directory, "confCons.xml");
         Directory.CreateDirectory(destination);
         try

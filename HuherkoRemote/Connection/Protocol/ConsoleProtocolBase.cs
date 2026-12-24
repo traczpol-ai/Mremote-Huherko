@@ -3,9 +3,9 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
 using System.Runtime.Versioning;
-using mRemoteNG.App;
+using HuherkoRemote.App;
 
-namespace mRemoteNG.Connection.Protocol
+namespace HuherkoRemote.Connection.Protocol
 {
     /// <summary>
     /// A protocol which shows a local process, such as a shell or ssh, in a ConsoleControl.

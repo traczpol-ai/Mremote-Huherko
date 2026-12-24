@@ -1,14 +1,14 @@
 using System.Linq;
 using System.Threading;
 using System.Windows.Forms;
-using mRemoteNG.Config;
-using mRemoteNG.UI.Forms;
-using mRemoteNG.UI.Tabs;
-using mRemoteNG.UI.Window;
+using HuherkoRemote.Config;
+using HuherkoRemote.UI.Forms;
+using HuherkoRemote.UI.Tabs;
+using HuherkoRemote.UI.Window;
 using NUnit.Framework;
 using WeifenLuo.WinFormsUI.Docking;
 
-namespace mRemoteNGTests.UI.Forms
+namespace HuherkoRemote.Tests.UI.Forms
 {
     /// <summary>
     /// Exiting asks "Do you want to close all open connections?" only when connections are open.

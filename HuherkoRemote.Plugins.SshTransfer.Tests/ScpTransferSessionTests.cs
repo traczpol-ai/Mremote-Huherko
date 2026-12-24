@@ -2,10 +2,10 @@
 using System.IO;
 using System.Linq;
 using System.Threading;
-using mRemoteNG.Plugins.SshTransfer.Tests.Support;
+using HuherkoRemote.Plugins.SshTransfer.Tests.Support;
 using NUnit.Framework;
 
-namespace mRemoteNG.Plugins.SshTransfer.Tests;
+namespace HuherkoRemote.Plugins.SshTransfer.Tests;
 
 /// <summary>An SCP upload from connecting to the final message.</summary>
 [TestFixture]

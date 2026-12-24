@@ -1,7 +1,7 @@
-﻿using mRemoteNG.UI.Controls;
-using mRemoteNG.Resources.Language;
+﻿using HuherkoRemote.UI.Controls;
+using HuherkoRemote.Resources.Language;
 
-namespace mRemoteNG.UI.Forms.OptionsPages
+namespace HuherkoRemote.UI.Forms.OptionsPages
 {
 
     public sealed partial class TabsPanelsPage : OptionsPage
@@ -30,19 +30,19 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         [System.Diagnostics.DebuggerStepThrough()]
         private void InitializeComponent()
         {
-            chkAlwaysShowPanelTabs = new MrngCheckBox();
-            chkAlwaysShowConnectionTabs = new MrngCheckBox();
-            chkIdentifyQuickConnectTabs = new MrngCheckBox();
-            chkOpenNewTabRightOfSelected = new MrngCheckBox();
-            chkAlwaysShowPanelSelectionDlg = new MrngCheckBox();
-            chkShowLogonInfoOnTabs = new MrngCheckBox();
-            chkDoubleClickClosesTab = new MrngCheckBox();
-            chkShowProtocolOnTabs = new MrngCheckBox();
-            chkCreateEmptyPanelOnStart = new MrngCheckBox();
-            chkBindConnectionsAndConfigPanels = new MrngCheckBox();
-            chkSendToScreenRdpFullscreen = new MrngCheckBox();
-            txtBoxPanelName = new MrngTextBox();
-            lblPanelName = new MrngLabel();
+            chkAlwaysShowPanelTabs = new HuherkoCheckBox();
+            chkAlwaysShowConnectionTabs = new HuherkoCheckBox();
+            chkIdentifyQuickConnectTabs = new HuherkoCheckBox();
+            chkOpenNewTabRightOfSelected = new HuherkoCheckBox();
+            chkAlwaysShowPanelSelectionDlg = new HuherkoCheckBox();
+            chkShowLogonInfoOnTabs = new HuherkoCheckBox();
+            chkDoubleClickClosesTab = new HuherkoCheckBox();
+            chkShowProtocolOnTabs = new HuherkoCheckBox();
+            chkCreateEmptyPanelOnStart = new HuherkoCheckBox();
+            chkBindConnectionsAndConfigPanels = new HuherkoCheckBox();
+            chkSendToScreenRdpFullscreen = new HuherkoCheckBox();
+            txtBoxPanelName = new HuherkoTextBox();
+            lblPanelName = new HuherkoLabel();
             pnlOptions = new System.Windows.Forms.Panel();
             lblRegistrySettingsUsedInfo = new System.Windows.Forms.Label();
             pnlOptions.SuspendLayout();
@@ -50,7 +50,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkAlwaysShowPanelTabs
             // 
-            chkAlwaysShowPanelTabs._mice = MrngCheckBox.MouseState.OUT;
+            chkAlwaysShowPanelTabs._mice = HuherkoCheckBox.MouseState.OUT;
             chkAlwaysShowPanelTabs.AutoSize = true;
             chkAlwaysShowPanelTabs.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkAlwaysShowPanelTabs.Location = new System.Drawing.Point(3, 3);
@@ -62,7 +62,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkAlwaysShowConnectionTabs
             // 
-            chkAlwaysShowConnectionTabs._mice = MrngCheckBox.MouseState.OUT;
+            chkAlwaysShowConnectionTabs._mice = HuherkoCheckBox.MouseState.OUT;
             chkAlwaysShowConnectionTabs.AutoSize = true;
             chkAlwaysShowConnectionTabs.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkAlwaysShowConnectionTabs.Location = new System.Drawing.Point(3, 26);
@@ -75,7 +75,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkIdentifyQuickConnectTabs
             // 
-            chkIdentifyQuickConnectTabs._mice = MrngCheckBox.MouseState.OUT;
+            chkIdentifyQuickConnectTabs._mice = HuherkoCheckBox.MouseState.OUT;
             chkIdentifyQuickConnectTabs.AutoSize = true;
             chkIdentifyQuickConnectTabs.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkIdentifyQuickConnectTabs.Location = new System.Drawing.Point(3, 72);
@@ -87,7 +87,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkOpenNewTabRightOfSelected
             // 
-            chkOpenNewTabRightOfSelected._mice = MrngCheckBox.MouseState.OUT;
+            chkOpenNewTabRightOfSelected._mice = HuherkoCheckBox.MouseState.OUT;
             chkOpenNewTabRightOfSelected.AutoSize = true;
             chkOpenNewTabRightOfSelected.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkOpenNewTabRightOfSelected.Location = new System.Drawing.Point(3, 49);
@@ -99,7 +99,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkAlwaysShowPanelSelectionDlg
             // 
-            chkAlwaysShowPanelSelectionDlg._mice = MrngCheckBox.MouseState.OUT;
+            chkAlwaysShowPanelSelectionDlg._mice = HuherkoCheckBox.MouseState.OUT;
             chkAlwaysShowPanelSelectionDlg.AutoSize = true;
             chkAlwaysShowPanelSelectionDlg.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkAlwaysShowPanelSelectionDlg.Location = new System.Drawing.Point(3, 118);
@@ -111,7 +111,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkShowLogonInfoOnTabs
             // 
-            chkShowLogonInfoOnTabs._mice = MrngCheckBox.MouseState.OUT;
+            chkShowLogonInfoOnTabs._mice = HuherkoCheckBox.MouseState.OUT;
             chkShowLogonInfoOnTabs.AutoSize = true;
             chkShowLogonInfoOnTabs.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkShowLogonInfoOnTabs.Location = new System.Drawing.Point(3, 26);
@@ -123,7 +123,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkDoubleClickClosesTab
             // 
-            chkDoubleClickClosesTab._mice = MrngCheckBox.MouseState.OUT;
+            chkDoubleClickClosesTab._mice = HuherkoCheckBox.MouseState.OUT;
             chkDoubleClickClosesTab.AutoSize = true;
             chkDoubleClickClosesTab.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkDoubleClickClosesTab.Location = new System.Drawing.Point(3, 95);
@@ -135,7 +135,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkShowProtocolOnTabs
             // 
-            chkShowProtocolOnTabs._mice = MrngCheckBox.MouseState.OUT;
+            chkShowProtocolOnTabs._mice = HuherkoCheckBox.MouseState.OUT;
             chkShowProtocolOnTabs.AutoSize = true;
             chkShowProtocolOnTabs.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkShowProtocolOnTabs.Location = new System.Drawing.Point(3, 49);
@@ -147,7 +147,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkCreateEmptyPanelOnStart
             // 
-            chkCreateEmptyPanelOnStart._mice = MrngCheckBox.MouseState.OUT;
+            chkCreateEmptyPanelOnStart._mice = HuherkoCheckBox.MouseState.OUT;
             chkCreateEmptyPanelOnStart.AutoSize = true;
             chkCreateEmptyPanelOnStart.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkCreateEmptyPanelOnStart.Location = new System.Drawing.Point(3, 141);
@@ -160,7 +160,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkBindConnectionsAndConfigPanels
             // 
-            chkBindConnectionsAndConfigPanels._mice = MrngCheckBox.MouseState.OUT;
+            chkBindConnectionsAndConfigPanels._mice = HuherkoCheckBox.MouseState.OUT;
             chkBindConnectionsAndConfigPanels.AutoSize = true;
             chkBindConnectionsAndConfigPanels.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkBindConnectionsAndConfigPanels.Location = new System.Drawing.Point(3, 210);
@@ -172,7 +172,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkSendToScreenRdpFullscreen
             // 
-            chkSendToScreenRdpFullscreen._mice = MrngCheckBox.MouseState.OUT;
+            chkSendToScreenRdpFullscreen._mice = HuherkoCheckBox.MouseState.OUT;
             chkSendToScreenRdpFullscreen.AutoSize = true;
             chkSendToScreenRdpFullscreen.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkSendToScreenRdpFullscreen.Location = new System.Drawing.Point(3, 233);
@@ -246,19 +246,19 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             ResumeLayout(false);
         }
 
-        internal MrngCheckBox chkAlwaysShowPanelTabs;
-        internal MrngCheckBox chkAlwaysShowConnectionTabs;
-        internal MrngCheckBox chkIdentifyQuickConnectTabs;
-        internal MrngCheckBox chkOpenNewTabRightOfSelected;
-        internal MrngCheckBox chkAlwaysShowPanelSelectionDlg;
-        internal MrngCheckBox chkShowLogonInfoOnTabs;
-        internal MrngCheckBox chkDoubleClickClosesTab;
-        internal MrngCheckBox chkShowProtocolOnTabs;
-        private MrngCheckBox chkCreateEmptyPanelOnStart;
-        private MrngCheckBox chkBindConnectionsAndConfigPanels;
-        private MrngCheckBox chkSendToScreenRdpFullscreen;
-        private Controls.MrngTextBox txtBoxPanelName;
-        private Controls.MrngLabel lblPanelName;
+        internal HuherkoCheckBox chkAlwaysShowPanelTabs;
+        internal HuherkoCheckBox chkAlwaysShowConnectionTabs;
+        internal HuherkoCheckBox chkIdentifyQuickConnectTabs;
+        internal HuherkoCheckBox chkOpenNewTabRightOfSelected;
+        internal HuherkoCheckBox chkAlwaysShowPanelSelectionDlg;
+        internal HuherkoCheckBox chkShowLogonInfoOnTabs;
+        internal HuherkoCheckBox chkDoubleClickClosesTab;
+        internal HuherkoCheckBox chkShowProtocolOnTabs;
+        private HuherkoCheckBox chkCreateEmptyPanelOnStart;
+        private HuherkoCheckBox chkBindConnectionsAndConfigPanels;
+        private HuherkoCheckBox chkSendToScreenRdpFullscreen;
+        private Controls.HuherkoTextBox txtBoxPanelName;
+        private Controls.HuherkoLabel lblPanelName;
         private System.Windows.Forms.Panel pnlOptions;
         internal System.Windows.Forms.Label lblRegistrySettingsUsedInfo;
         //Required by the Windows Form Designer

@@ -1,8 +1,8 @@
 ﻿
 
-using mRemoteNG.UI.Controls;
+using HuherkoRemote.UI.Controls;
 
-namespace mRemoteNG.UI.Forms.OptionsPages
+namespace HuherkoRemote.UI.Forms.OptionsPages
 {
 
     public sealed partial class NotificationsPage : OptionsPage
@@ -31,43 +31,43 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         [System.Diagnostics.DebuggerStepThrough()]
         private void InitializeComponent()
         {
-            labelSwitchToErrorsAndInfos = new MrngLabel();
-            chkSwitchToMCInformation = new MrngCheckBox();
-            chkSwitchToMCErrors = new MrngCheckBox();
-            chkSwitchToMCWarnings = new MrngCheckBox();
-            groupBoxNotifications = new MrngGroupBox();
-            labelNotificationsShowTypes = new MrngLabel();
-            chkShowErrorInMC = new MrngCheckBox();
-            chkShowWarningInMC = new MrngCheckBox();
-            chkShowInfoInMC = new MrngCheckBox();
-            chkShowDebugInMC = new MrngCheckBox();
-            groupBoxLogging = new MrngGroupBox();
+            labelSwitchToErrorsAndInfos = new HuherkoLabel();
+            chkSwitchToMCInformation = new HuherkoCheckBox();
+            chkSwitchToMCErrors = new HuherkoCheckBox();
+            chkSwitchToMCWarnings = new HuherkoCheckBox();
+            groupBoxNotifications = new HuherkoGroupBox();
+            labelNotificationsShowTypes = new HuherkoLabel();
+            chkShowErrorInMC = new HuherkoCheckBox();
+            chkShowWarningInMC = new HuherkoCheckBox();
+            chkShowInfoInMC = new HuherkoCheckBox();
+            chkShowDebugInMC = new HuherkoCheckBox();
+            groupBoxLogging = new HuherkoGroupBox();
             tblLogging = new System.Windows.Forms.TableLayoutPanel();
-            chkLogDebugMsgs = new MrngCheckBox();
-            chkLogInfoMsgs = new MrngCheckBox();
-            chkLogWarningMsgs = new MrngCheckBox();
-            chkLogErrorMsgs = new MrngCheckBox();
-            chkLogToCurrentDir = new MrngCheckBox();
-            buttonRestoreDefaultLogPath = new MrngButton();
-            buttonOpenLogFile = new MrngButton();
-            buttonSelectLogPath = new MrngButton();
-            labelLogTheseMsgTypes = new MrngLabel();
-            labelLogFilePath = new MrngLabel();
-            textBoxLogPath = new MrngTextBox();
+            chkLogDebugMsgs = new HuherkoCheckBox();
+            chkLogInfoMsgs = new HuherkoCheckBox();
+            chkLogWarningMsgs = new HuherkoCheckBox();
+            chkLogErrorMsgs = new HuherkoCheckBox();
+            chkLogToCurrentDir = new HuherkoCheckBox();
+            buttonRestoreDefaultLogPath = new HuherkoButton();
+            buttonOpenLogFile = new HuherkoButton();
+            buttonSelectLogPath = new HuherkoButton();
+            labelLogTheseMsgTypes = new HuherkoLabel();
+            labelLogFilePath = new HuherkoLabel();
+            textBoxLogPath = new HuherkoTextBox();
             saveFileDialogLogging = new System.Windows.Forms.SaveFileDialog();
-            groupBoxSyslog = new MrngGroupBox();
-            chkLogToSyslog = new MrngCheckBox();
-            labelSyslogServer = new MrngLabel();
-            textBoxSyslogServer = new MrngTextBox();
-            labelSyslogPort = new MrngLabel();
+            groupBoxSyslog = new HuherkoGroupBox();
+            chkLogToSyslog = new HuherkoCheckBox();
+            labelSyslogServer = new HuherkoLabel();
+            textBoxSyslogServer = new HuherkoTextBox();
+            labelSyslogPort = new HuherkoLabel();
             numericSyslogPort = new System.Windows.Forms.NumericUpDown();
-            groupBoxPopups = new MrngGroupBox();
+            groupBoxPopups = new HuherkoGroupBox();
             tblPopups = new System.Windows.Forms.TableLayoutPanel();
-            chkPopupDebug = new MrngCheckBox();
-            chkPopupError = new MrngCheckBox();
-            chkPopupInfo = new MrngCheckBox();
-            chkPopupWarning = new MrngCheckBox();
-            labelPopupShowTypes = new MrngLabel();
+            chkPopupDebug = new HuherkoCheckBox();
+            chkPopupError = new HuherkoCheckBox();
+            chkPopupInfo = new HuherkoCheckBox();
+            chkPopupWarning = new HuherkoCheckBox();
+            labelPopupShowTypes = new HuherkoLabel();
             lblRegistrySettingsUsedInfo = new System.Windows.Forms.Label();
             groupBoxNotifications.SuspendLayout();
             groupBoxLogging.SuspendLayout();
@@ -88,7 +88,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkSwitchToMCInformation
             // 
-            chkSwitchToMCInformation._mice = MrngCheckBox.MouseState.OUT;
+            chkSwitchToMCInformation._mice = HuherkoCheckBox.MouseState.OUT;
             chkSwitchToMCInformation.AutoSize = true;
             chkSwitchToMCInformation.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkSwitchToMCInformation.Location = new System.Drawing.Point(195, 64);
@@ -100,7 +100,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkSwitchToMCErrors
             // 
-            chkSwitchToMCErrors._mice = MrngCheckBox.MouseState.OUT;
+            chkSwitchToMCErrors._mice = HuherkoCheckBox.MouseState.OUT;
             chkSwitchToMCErrors.AutoSize = true;
             chkSwitchToMCErrors.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkSwitchToMCErrors.Location = new System.Drawing.Point(195, 110);
@@ -112,7 +112,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkSwitchToMCWarnings
             // 
-            chkSwitchToMCWarnings._mice = MrngCheckBox.MouseState.OUT;
+            chkSwitchToMCWarnings._mice = HuherkoCheckBox.MouseState.OUT;
             chkSwitchToMCWarnings.AutoSize = true;
             chkSwitchToMCWarnings.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkSwitchToMCWarnings.Location = new System.Drawing.Point(195, 87);
@@ -152,7 +152,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkShowErrorInMC
             // 
-            chkShowErrorInMC._mice = MrngCheckBox.MouseState.OUT;
+            chkShowErrorInMC._mice = HuherkoCheckBox.MouseState.OUT;
             chkShowErrorInMC.AutoSize = true;
             chkShowErrorInMC.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkShowErrorInMC.Location = new System.Drawing.Point(20, 110);
@@ -164,7 +164,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkShowWarningInMC
             // 
-            chkShowWarningInMC._mice = MrngCheckBox.MouseState.OUT;
+            chkShowWarningInMC._mice = HuherkoCheckBox.MouseState.OUT;
             chkShowWarningInMC.AutoSize = true;
             chkShowWarningInMC.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkShowWarningInMC.Location = new System.Drawing.Point(20, 87);
@@ -176,7 +176,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkShowInfoInMC
             // 
-            chkShowInfoInMC._mice = MrngCheckBox.MouseState.OUT;
+            chkShowInfoInMC._mice = HuherkoCheckBox.MouseState.OUT;
             chkShowInfoInMC.AutoSize = true;
             chkShowInfoInMC.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkShowInfoInMC.Location = new System.Drawing.Point(20, 64);
@@ -188,7 +188,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkShowDebugInMC
             // 
-            chkShowDebugInMC._mice = MrngCheckBox.MouseState.OUT;
+            chkShowDebugInMC._mice = HuherkoCheckBox.MouseState.OUT;
             chkShowDebugInMC.AutoSize = true;
             chkShowDebugInMC.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkShowDebugInMC.Location = new System.Drawing.Point(20, 41);
@@ -237,7 +237,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkLogDebugMsgs
             // 
-            chkLogDebugMsgs._mice = MrngCheckBox.MouseState.OUT;
+            chkLogDebugMsgs._mice = HuherkoCheckBox.MouseState.OUT;
             chkLogDebugMsgs.AutoSize = true;
             chkLogDebugMsgs.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkLogDebugMsgs.Location = new System.Drawing.Point(3, 3);
@@ -249,7 +249,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkLogInfoMsgs
             // 
-            chkLogInfoMsgs._mice = MrngCheckBox.MouseState.OUT;
+            chkLogInfoMsgs._mice = HuherkoCheckBox.MouseState.OUT;
             chkLogInfoMsgs.AutoSize = true;
             chkLogInfoMsgs.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkLogInfoMsgs.Location = new System.Drawing.Point(149, 3);
@@ -261,7 +261,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkLogWarningMsgs
             // 
-            chkLogWarningMsgs._mice = MrngCheckBox.MouseState.OUT;
+            chkLogWarningMsgs._mice = HuherkoCheckBox.MouseState.OUT;
             chkLogWarningMsgs.AutoSize = true;
             chkLogWarningMsgs.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkLogWarningMsgs.Location = new System.Drawing.Point(295, 3);
@@ -273,7 +273,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkLogErrorMsgs
             // 
-            chkLogErrorMsgs._mice = MrngCheckBox.MouseState.OUT;
+            chkLogErrorMsgs._mice = HuherkoCheckBox.MouseState.OUT;
             chkLogErrorMsgs.AutoSize = true;
             chkLogErrorMsgs.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkLogErrorMsgs.Location = new System.Drawing.Point(441, 3);
@@ -285,7 +285,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkLogToCurrentDir
             // 
-            chkLogToCurrentDir._mice = MrngCheckBox.MouseState.OUT;
+            chkLogToCurrentDir._mice = HuherkoCheckBox.MouseState.OUT;
             chkLogToCurrentDir.AutoSize = true;
             chkLogToCurrentDir.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkLogToCurrentDir.Location = new System.Drawing.Point(9, 18);
@@ -298,7 +298,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // buttonRestoreDefaultLogPath
             // 
-            buttonRestoreDefaultLogPath._mice = MrngButton.MouseState.OUT;
+            buttonRestoreDefaultLogPath._mice = HuherkoButton.MouseState.OUT;
             buttonRestoreDefaultLogPath.Location = new System.Drawing.Point(9, 85);
             buttonRestoreDefaultLogPath.Name = "buttonRestoreDefaultLogPath";
             buttonRestoreDefaultLogPath.Size = new System.Drawing.Size(179, 25);
@@ -309,7 +309,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // buttonOpenLogFile
             // 
-            buttonOpenLogFile._mice = MrngButton.MouseState.OUT;
+            buttonOpenLogFile._mice = HuherkoButton.MouseState.OUT;
             buttonOpenLogFile.Location = new System.Drawing.Point(378, 85);
             buttonOpenLogFile.Name = "buttonOpenLogFile";
             buttonOpenLogFile.Size = new System.Drawing.Size(105, 25);
@@ -320,7 +320,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // buttonSelectLogPath
             // 
-            buttonSelectLogPath._mice = MrngButton.MouseState.OUT;
+            buttonSelectLogPath._mice = HuherkoButton.MouseState.OUT;
             buttonSelectLogPath.Location = new System.Drawing.Point(489, 85);
             buttonSelectLogPath.Name = "buttonSelectLogPath";
             buttonSelectLogPath.Size = new System.Drawing.Size(105, 25);
@@ -374,7 +374,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             //
             // chkLogToSyslog
             //
-            chkLogToSyslog._mice = MrngCheckBox.MouseState.OUT;
+            chkLogToSyslog._mice = HuherkoCheckBox.MouseState.OUT;
             chkLogToSyslog.AutoSize = true;
             chkLogToSyslog.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkLogToSyslog.Location = new System.Drawing.Point(9, 18);
@@ -455,7 +455,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkPopupDebug
             // 
-            chkPopupDebug._mice = MrngCheckBox.MouseState.OUT;
+            chkPopupDebug._mice = HuherkoCheckBox.MouseState.OUT;
             chkPopupDebug.AutoSize = true;
             chkPopupDebug.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkPopupDebug.Location = new System.Drawing.Point(3, 3);
@@ -467,7 +467,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkPopupError
             // 
-            chkPopupError._mice = MrngCheckBox.MouseState.OUT;
+            chkPopupError._mice = HuherkoCheckBox.MouseState.OUT;
             chkPopupError.AutoSize = true;
             chkPopupError.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkPopupError.Location = new System.Drawing.Point(441, 3);
@@ -479,7 +479,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkPopupInfo
             // 
-            chkPopupInfo._mice = MrngCheckBox.MouseState.OUT;
+            chkPopupInfo._mice = HuherkoCheckBox.MouseState.OUT;
             chkPopupInfo.AutoSize = true;
             chkPopupInfo.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkPopupInfo.Location = new System.Drawing.Point(149, 3);
@@ -491,7 +491,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // chkPopupWarning
             // 
-            chkPopupWarning._mice = MrngCheckBox.MouseState.OUT;
+            chkPopupWarning._mice = HuherkoCheckBox.MouseState.OUT;
             chkPopupWarning.AutoSize = true;
             chkPopupWarning.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             chkPopupWarning.Location = new System.Drawing.Point(295, 3);
@@ -550,43 +550,43 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             ResumeLayout(false);
         }
 
-        internal Controls.MrngLabel labelSwitchToErrorsAndInfos;
-        internal MrngCheckBox chkSwitchToMCInformation;
-        internal MrngCheckBox chkSwitchToMCErrors;
-        internal MrngCheckBox chkSwitchToMCWarnings;
-        private Controls.MrngLabel labelNotificationsShowTypes;
-        private MrngCheckBox chkShowErrorInMC;
-        private MrngCheckBox chkShowWarningInMC;
-        private MrngCheckBox chkShowInfoInMC;
-        private MrngCheckBox chkShowDebugInMC;
+        internal Controls.HuherkoLabel labelSwitchToErrorsAndInfos;
+        internal HuherkoCheckBox chkSwitchToMCInformation;
+        internal HuherkoCheckBox chkSwitchToMCErrors;
+        internal HuherkoCheckBox chkSwitchToMCWarnings;
+        private Controls.HuherkoLabel labelNotificationsShowTypes;
+        private HuherkoCheckBox chkShowErrorInMC;
+        private HuherkoCheckBox chkShowWarningInMC;
+        private HuherkoCheckBox chkShowInfoInMC;
+        private HuherkoCheckBox chkShowDebugInMC;
         private System.Windows.Forms.SaveFileDialog saveFileDialogLogging;
-        private Controls.MrngLabel labelLogFilePath;
-        private Controls.MrngTextBox textBoxLogPath;
-        private MrngButton buttonSelectLogPath;
-        private Controls.MrngLabel labelLogTheseMsgTypes;
-        private MrngCheckBox chkLogErrorMsgs;
-        private MrngCheckBox chkLogWarningMsgs;
-        private MrngCheckBox chkLogInfoMsgs;
-        private MrngCheckBox chkLogDebugMsgs;
-        private MrngButton buttonOpenLogFile;
-        private MrngButton buttonRestoreDefaultLogPath;
-        private MrngCheckBox chkPopupError;
-        private Controls.MrngLabel labelPopupShowTypes;
-        private MrngCheckBox chkPopupWarning;
-        private MrngCheckBox chkPopupDebug;
-        private MrngCheckBox chkPopupInfo;
-        private MrngCheckBox chkLogToCurrentDir;
+        private Controls.HuherkoLabel labelLogFilePath;
+        private Controls.HuherkoTextBox textBoxLogPath;
+        private HuherkoButton buttonSelectLogPath;
+        private Controls.HuherkoLabel labelLogTheseMsgTypes;
+        private HuherkoCheckBox chkLogErrorMsgs;
+        private HuherkoCheckBox chkLogWarningMsgs;
+        private HuherkoCheckBox chkLogInfoMsgs;
+        private HuherkoCheckBox chkLogDebugMsgs;
+        private HuherkoButton buttonOpenLogFile;
+        private HuherkoButton buttonRestoreDefaultLogPath;
+        private HuherkoCheckBox chkPopupError;
+        private Controls.HuherkoLabel labelPopupShowTypes;
+        private HuherkoCheckBox chkPopupWarning;
+        private HuherkoCheckBox chkPopupDebug;
+        private HuherkoCheckBox chkPopupInfo;
+        private HuherkoCheckBox chkLogToCurrentDir;
         private System.Windows.Forms.TableLayoutPanel tblLogging;
         private System.Windows.Forms.TableLayoutPanel tblPopups;
-        private MrngGroupBox groupBoxSyslog;
-        private MrngCheckBox chkLogToSyslog;
-        private Controls.MrngLabel labelSyslogServer;
-        private MrngTextBox textBoxSyslogServer;
-        private Controls.MrngLabel labelSyslogPort;
+        private HuherkoGroupBox groupBoxSyslog;
+        private HuherkoCheckBox chkLogToSyslog;
+        private Controls.HuherkoLabel labelSyslogServer;
+        private HuherkoTextBox textBoxSyslogServer;
+        private Controls.HuherkoLabel labelSyslogPort;
         private System.Windows.Forms.NumericUpDown numericSyslogPort;
-        private MrngGroupBox groupBoxNotifications;
-        private MrngGroupBox groupBoxLogging;
-        private MrngGroupBox groupBoxPopups;
+        private HuherkoGroupBox groupBoxNotifications;
+        private HuherkoGroupBox groupBoxLogging;
+        private HuherkoGroupBox groupBoxPopups;
         internal System.Windows.Forms.Label lblRegistrySettingsUsedInfo;
         //Required by the Windows Form Designer
         private System.ComponentModel.Container components = null;

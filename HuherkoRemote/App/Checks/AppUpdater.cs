@@ -3,15 +3,15 @@ using System.IO;
 using System.Net;
 using System.Net.Http;
 using System.Threading;
-using mRemoteNG.App.Info;
+using HuherkoRemote.App.Info;
 using System.Security.Cryptography;
 using System.Threading.Tasks;
-using mRemoteNG.Properties;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
-using mRemoteNG.Security;
+using HuherkoRemote.Security;
 #if !PORTABLE
-using mRemoteNG.Tools;
+using HuherkoRemote.Tools;
 
 #else
 using System.Windows.Forms;
@@ -19,7 +19,7 @@ using System.Windows.Forms;
 #endif
 // ReSharper disable ArrangeAccessorOwnerBody
 
-namespace mRemoteNG.App.Update
+namespace HuherkoRemote.App.Update
 {
     [SupportedOSPlatform("windows")]
     public class AppUpdater
@@ -96,7 +96,7 @@ namespace mRemoteNG.App.Update
             Version? appVersion = GeneralAppInfo.GetApplicationVersion();
             // CurrentUpdateInfo.IsValid (checked above) guarantees Version and DownloadAddress are non-null
             return appVersion != null && CurrentUpdateInfo.Version! > appVersion
-                   && !UpdateChannelInfo.IsMRemoteNG(CurrentUpdateInfo.DownloadAddress!);
+                   && !UpdateChannelInfo.IsOriginalProject(CurrentUpdateInfo.DownloadAddress!);
         }
         
         public async Task DownloadUpdateAsync(IProgress<int> progress)

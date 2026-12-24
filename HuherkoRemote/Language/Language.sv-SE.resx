@@ -545,11 +545,11 @@ Se Microsofts supportartikel på http://support.microsoft.com/kb/811833 för mer
   <data name="FilterApplication" xml:space="preserve">
     <value>Programfiler (*.exe)</value>
   </data>
-  <data name="FiltermRemoteCSV" xml:space="preserve">
-    <value>mRemote CSV-filer (*.csv)</value>
+  <data name="FilterConnectionsCsv" xml:space="preserve">
+    <value>Huherko Remote CSV-filer (*.csv)</value>
   </data>
-  <data name="FiltermRemoteXML" xml:space="preserve">
-    <value>mRemote XML-filer (*.xml)</value>
+  <data name="FilterConnectionsXml" xml:space="preserve">
+    <value>Huherko Remote XML-filer (*.xml)</value>
   </data>
   <data name="FilterPuttyConnectionManager" xml:space="preserve">
     <value>PuTTY Anslutningshanterare-filer</value>
@@ -1919,13 +1919,13 @@ Huherko Remote kommer nu att avsluta och börja med installationen.</value>
   <data name="ExceptionMessage" xml:space="preserve">
     <value>Felmeddelande</value>
   </data>
-  <data name="mRemoteNGUnhandledException" xml:space="preserve">
+  <data name="ApplicationUnhandledException" xml:space="preserve">
     <value>Huherko Remote ohanterat undantag</value>
   </data>
   <data name="UnhandledExceptionOccured" xml:space="preserve">
     <value>Ett ohanterat undantag har inträffat</value>
   </data>
-  <data name="ExceptionForcesmRemoteNGToClose" xml:space="preserve">
+  <data name="ExceptionForcesApplicationToClose" xml:space="preserve">
     <value>Detta undantag kommer att tvinga Huherko Remote att stängas</value>
   </data>
   <data name="CopyHostname" xml:space="preserve">
@@ -2166,7 +2166,7 @@ Nattliga kanalen inkluderar Alfa, Betor &amp; Utgåvokandidater.</value>
   <data name="ShowForUser" xml:space="preserve">
     <value>Visa för användare</value>
   </data>
-  <data name="FiltermRemoteRemoteDesktopManagerCSV" xml:space="preserve">
+  <data name="FilterRemoteDesktopManagerCsv" xml:space="preserve">
     <value>Remote Desktop Manager-filer (*.csv)</value>
   </data>
   <data name="Gateway" xml:space="preserve">
@@ -2253,11 +2253,11 @@ Nattliga kanalen inkluderar Alfa, Betor &amp; Utgåvokandidater.</value>
   <data name="SmartSize" xml:space="preserve">
     <value>Smart storleksändring (RDP/VNC) </value>
   </data>
-  <data name="MremoteNgCsv" xml:space="preserve">
-    <value>mRemoteNG CSV</value>
+  <data name="NativeCsv" xml:space="preserve">
+    <value>Huherko Remote CSV</value>
   </data>
-  <data name="MremoteNgXml" xml:space="preserve">
-    <value>mRemoteNG XML</value>
+  <data name="NativeXml" xml:space="preserve">
+    <value>Huherko Remote XML</value>
   </data>
   <data name="Normal" xml:space="preserve">
     <value>Normal</value>

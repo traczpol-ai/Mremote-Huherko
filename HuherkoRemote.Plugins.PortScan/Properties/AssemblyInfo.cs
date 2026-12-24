@@ -1,4 +1,4 @@
 using System.Runtime.CompilerServices;
 
-[assembly: InternalsVisibleTo("mRemoteNGTests")]
-[assembly: InternalsVisibleTo("mRemoteNG.Plugins.PortScan.Tests")]
+[assembly: InternalsVisibleTo("HuherkoRemote.Tests")]
+[assembly: InternalsVisibleTo("HuherkoRemote.Plugins.PortScan.Tests")]

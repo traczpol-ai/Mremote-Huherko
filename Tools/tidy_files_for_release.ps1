@@ -27,7 +27,7 @@ if ($ConfigurationName -match "Release") {
         "*vshost*",
         "*.tmp"
     ) -Exclude @(
-        "mRemoteNG.VisualElementsManifest.xml"
+        "HuherkoRemote.VisualElementsManifest.xml"
 	)
 
 	if ($filesToDelete) 

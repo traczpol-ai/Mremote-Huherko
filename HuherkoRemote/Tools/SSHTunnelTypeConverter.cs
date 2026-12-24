@@ -1,12 +1,12 @@
-﻿using mRemoteNG.App;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Container;
+﻿using HuherkoRemote.App;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Container;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Tools
+namespace HuherkoRemote.Tools
 {
     [SupportedOSPlatform("windows")]
     public class SshTunnelTypeConverter : StringConverter

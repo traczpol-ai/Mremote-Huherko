@@ -3,21 +3,21 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Runtime.Versioning;
 using System.Threading.Tasks;
-using mRemoteNG.App.Info;
-using mRemoteNG.App.Initialization;
-using mRemoteNG.App.Update;
-using mRemoteNG.Config.Connections.Multiuser;
-using mRemoteNG.Config.Settings.Registry;
-using mRemoteNG.Connection;
-using mRemoteNG.Messages;
-using mRemoteNG.Properties;
-using mRemoteNG.Tools;
-using mRemoteNG.Tools.Cmdline;
-using mRemoteNG.UI;
-using mRemoteNG.UI.Forms;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.App.Initialization;
+using HuherkoRemote.App.Update;
+using HuherkoRemote.Config.Connections.Multiuser;
+using HuherkoRemote.Config.Settings.Registry;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Tools;
+using HuherkoRemote.Tools.Cmdline;
+using HuherkoRemote.UI;
+using HuherkoRemote.UI.Forms;
 
 
-namespace mRemoteNG.App
+namespace HuherkoRemote.App
 {
     [SupportedOSPlatform("windows")]
     public class Startup

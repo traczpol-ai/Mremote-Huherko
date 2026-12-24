@@ -1,9 +1,9 @@
 ﻿using System;
 using System.IO;
 using System.Threading;
-using mRemoteNG.PluginContracts;
+using HuherkoRemote.PluginContracts;
 
-namespace mRemoteNG.Plugins.SshTransfer;
+namespace HuherkoRemote.Plugins.SshTransfer;
 
 internal enum TransferState
 {

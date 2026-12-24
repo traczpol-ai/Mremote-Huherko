@@ -4,14 +4,14 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Text;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
-using mRemoteNG.Themes;
+using HuherkoRemote.Themes;
 
-namespace mRemoteNG.UI.Controls
+namespace HuherkoRemote.UI.Controls
 {
     [SupportedOSPlatform("windows")]
     [ToolboxBitmap(typeof(Button))]
     //Extended button class, the button onPaint completely repaint the control
-    public class MrngButton : Button
+    public class HuherkoButton : Button
     {
         private ThemeManager _themeManager;
 
@@ -25,7 +25,7 @@ namespace mRemoteNG.UI.Controls
             OUT
         }
 
-        public MrngButton()
+        public HuherkoButton()
         {
             ThemeManager.getInstance().SubscribeUntilDisposed(this, OnCreateControl);
         }

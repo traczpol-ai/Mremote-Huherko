@@ -1,7 +1,7 @@
-﻿using mRemoteNG.Tools;
+﻿using HuherkoRemote.Tools;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Tools
+namespace HuherkoRemote.Tests.Tools
 {
 	public class OptionalTests
 	{

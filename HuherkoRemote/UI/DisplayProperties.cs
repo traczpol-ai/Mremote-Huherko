@@ -3,10 +3,10 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.Runtime.Versioning;
-using mRemoteNG.Tools;
-using mRemoteNG.UI.GraphicsUtilities;
+using HuherkoRemote.Tools;
+using HuherkoRemote.UI.GraphicsUtilities;
 
-namespace mRemoteNG.UI
+namespace HuherkoRemote.UI
 {
     /// <summary>
     /// Creates a new <see cref="DisplayProperties"/> instance with the given

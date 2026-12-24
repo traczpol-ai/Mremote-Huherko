@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace mRemoteNG.Messages
+namespace HuherkoRemote.Messages
 {
     public interface IMessage
     {

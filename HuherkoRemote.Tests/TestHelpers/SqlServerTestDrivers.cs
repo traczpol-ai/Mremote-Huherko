@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using mRemoteNG.Config.DatabaseConnectors;
+using HuherkoRemote.Config.DatabaseConnectors;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.TestHelpers;
+namespace HuherkoRemote.Tests.TestHelpers;
 
 /// <summary>The ODBC drivers for SQL Server on this computer: the tests run once with each of them.</summary>
 internal static class SqlServerTestDrivers

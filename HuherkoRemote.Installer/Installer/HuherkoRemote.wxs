@@ -49,7 +49,7 @@
     <WixVariable Id="WixUIDialogBmp" Value="Resources\Installer_Side.png" />
     <WixVariable Id="WixUIBannerBmp" Value="Resources\Installer_Header.png" />
 
-    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="!(loc.FinishPage_LaunchMremoteNow)" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="!(loc.FinishPage_LaunchApplication)" />
     <Property Id="WixShellExecTarget" Value="[#MainExeFile]" />
     <CustomAction Id="LaunchApplication" DllEntry="WixShellExec" Impersonate="yes" BinaryRef="Wix4UtilCA_X86" />
   </Package>

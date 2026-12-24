@@ -5,10 +5,10 @@ using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
 
-namespace mRemoteNG.Connection.Protocol.RDP
+namespace HuherkoRemote.Connection.Protocol.RDP
 {
     /// <summary>
-    /// Keeps full screen RDP windows in front when another mRemoteNG window is activated.
+    /// Keeps full screen RDP windows in front when another Huherko Remote window is activated.
     /// </summary>
     /// <remarks>
     /// In full screen mode the RDP ActiveX control shows the session in its own top-level window.

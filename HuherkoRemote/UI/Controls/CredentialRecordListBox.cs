@@ -1,10 +1,10 @@
 ﻿using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows.Forms;
-using mRemoteNG.Credential;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Credential;
+using HuherkoRemote.Resources.Language;
 
-namespace mRemoteNG.UI.Controls
+namespace HuherkoRemote.UI.Controls
 {
     public partial class CredentialRecordListBox : ListBox
     {

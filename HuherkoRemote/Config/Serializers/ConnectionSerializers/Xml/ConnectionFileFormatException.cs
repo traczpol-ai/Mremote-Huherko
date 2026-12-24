@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Xml
+namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml
 {
     /// <summary>
     /// A connections file whose structure or encryption settings are not valid. It is deliberately

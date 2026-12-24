@@ -5,7 +5,7 @@ using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace mRemoteNG.App.Update
+namespace HuherkoRemote.App.Update
 {
     public class InternetConnection
     {

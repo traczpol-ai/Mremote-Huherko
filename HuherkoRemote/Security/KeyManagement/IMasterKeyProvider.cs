@@ -1,7 +1,7 @@
 ﻿using System.Security;
 using System.Threading.Tasks;
 
-namespace mRemoteNG.Security.KeyManagement
+namespace HuherkoRemote.Security.KeyManagement
 {
     /// <summary>
     /// Provides a master key that can be used to unwrap a Data Encryption Key (DEK).

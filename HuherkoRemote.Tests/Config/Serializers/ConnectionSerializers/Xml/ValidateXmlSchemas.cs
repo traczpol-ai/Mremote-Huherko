@@ -1,9 +1,9 @@
-﻿using mRemoteNG.Connection;
-using mRemoteNG.Container;
-using mRemoteNG.Security;
-using mRemoteNG.Security.SymmetricEncryption;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
+﻿using HuherkoRemote.Connection;
+using HuherkoRemote.Container;
+using HuherkoRemote.Security;
+using HuherkoRemote.Security.SymmetricEncryption;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
 using NUnit.Framework;
 using System.IO;
 using System.Linq;
@@ -11,9 +11,9 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Xml;
 using System.Xml.Schema;
-using mRemoteNG.Config.Serializers.ConnectionSerializers.Xml;
+using HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml;
 
-namespace mRemoteNGTests.Config.Serializers.ConnectionSerializers.Xml;
+namespace HuherkoRemote.Tests.Config.Serializers.ConnectionSerializers.Xml;
 
 public class ValidateXmlSchemas
 {
@@ -102,7 +102,7 @@ public class ValidateXmlSchemas
     private void AssertSerializedXmlMatchesSchema(string xml)
     {
         var sb = new StringBuilder();
-        var schemaFileName = $"mremoteng_confcons_v{_serializer.Version.Major}_{_serializer.Version.Minor}.xsd";
+        var schemaFileName = $"confcons_v{_serializer.Version.Major}_{_serializer.Version.Minor}.xsd";
         var schemaFile = GetTargetPath(schemaFileName);
         _xmlReaderSettings.Schemas.Add("http://mremoteng.org", schemaFile);
         _xmlReaderSettings.ValidationEventHandler += (sender, args) =>
@@ -122,7 +122,7 @@ public class ValidateXmlSchemas
     public string GetTargetPath(string fileName, [CallerFilePath] string sourceFilePath = "")
     {
         var path = Path.GetDirectoryName(sourceFilePath);
-        var filePath = $@"{path}\..\..\..\..\..\mRemoteNG\Schemas\{fileName}";
+        var filePath = $@"{path}\..\..\..\..\..\HuherkoRemote\Schemas\{fileName}";
 
         return filePath;
     }

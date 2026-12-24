@@ -2,9 +2,9 @@
 using System.Runtime.Versioning;
 using System.Text;
 using System.Windows.Forms;
-using mRemoteNG.App;
+using HuherkoRemote.App;
 
-namespace mRemoteNG.UI
+namespace HuherkoRemote.UI
 {
     [SupportedOSPlatform("windows")]
     public static class TextBoxExtensions

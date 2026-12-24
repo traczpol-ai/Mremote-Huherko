@@ -4,14 +4,14 @@ using NUnit.Framework.Internal;
 using System;
 using System.Runtime.Versioning;
 using NUnit.Framework;
-using mRemoteNG.Tools.WindowsRegistry;
+using HuherkoRemote.Tools.WindowsRegistry;
 
-namespace mRemoteNGTests.Tools.Registry.RegistryEntryTest
+namespace HuherkoRemote.Tests.Tools.Registry.RegistryEntryTest
 {
     [SupportedOSPlatform("windows")]
     internal class IntegerEntryTest
     {
-        private const string TestRoot = @"Software\mRemoteNGTest";
+        private const string TestRoot = @"Software\HuherkoRemoteTest";
         private const RegistryHive TestHive = RegistryHive.CurrentUser;
         private const string TestPath = $"{TestRoot}\\IntegerEntryTest";
 

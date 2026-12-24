@@ -1,21 +1,21 @@
-﻿using mRemoteNG.Connection.Protocol.Http;
-using mRemoteNG.Connection.Protocol.RAW;
-using mRemoteNG.Connection.Protocol.RDP;
-using mRemoteNG.Connection.Protocol.Rlogin;
-using mRemoteNG.Connection.Protocol.SSH;
-using mRemoteNG.Connection.Protocol.Telnet;
-using mRemoteNG.Connection.Protocol.VNC;
+﻿using HuherkoRemote.Connection.Protocol.Http;
+using HuherkoRemote.Connection.Protocol.RAW;
+using HuherkoRemote.Connection.Protocol.RDP;
+using HuherkoRemote.Connection.Protocol.Rlogin;
+using HuherkoRemote.Connection.Protocol.SSH;
+using HuherkoRemote.Connection.Protocol.Telnet;
+using HuherkoRemote.Connection.Protocol.VNC;
 using System;
-using mRemoteNG.App;
-using mRemoteNG.Plugins;
-using mRemoteNG.Connection.Protocol.PowerShell;
-using mRemoteNG.Connection.Protocol.WSL;
-using mRemoteNG.Connection.Protocol.Terminal;
-using mRemoteNG.Connection.Protocol.AnyDesk;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.App;
+using HuherkoRemote.Plugins;
+using HuherkoRemote.Connection.Protocol.PowerShell;
+using HuherkoRemote.Connection.Protocol.WSL;
+using HuherkoRemote.Connection.Protocol.Terminal;
+using HuherkoRemote.Connection.Protocol.AnyDesk;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Connection.Protocol
+namespace HuherkoRemote.Connection.Protocol
 {
     [SupportedOSPlatform("windows")]
     public class ProtocolFactory

@@ -1,17 +1,17 @@
-﻿using mRemoteNG.Config;
+﻿using HuherkoRemote.Config;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows.Forms;
-using mRemoteNG.App;
-using mRemoteNG.Config.Connections;
-using mRemoteNG.Config.ACL;
-using mRemoteNG.Security;
-using mRemoteNG.Resources.Language;
-using mRemoteNG.Themes;
+using HuherkoRemote.App;
+using HuherkoRemote.Config.Connections;
+using HuherkoRemote.Config.ACL;
+using HuherkoRemote.Security;
+using HuherkoRemote.Resources.Language;
+using HuherkoRemote.Themes;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.UI.Forms.OptionsPages
+namespace HuherkoRemote.UI.Forms.OptionsPages
 {
     [SupportedOSPlatform("windows")]
     public sealed partial class BackupPage

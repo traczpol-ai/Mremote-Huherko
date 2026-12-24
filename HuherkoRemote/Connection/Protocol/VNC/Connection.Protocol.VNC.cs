@@ -3,17 +3,17 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.ComponentModel;
 using System.Net.Sockets;
-using mRemoteNG.App;
-using mRemoteNG.Tools;
-using mRemoteNG.UI.Forms;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.App;
+using HuherkoRemote.Tools;
+using HuherkoRemote.UI.Forms;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
-using mRemoteNG.Security;
+using HuherkoRemote.Security;
 
 // ReSharper disable ArrangeAccessorOwnerBody
 
 
-namespace mRemoteNG.Connection.Protocol.VNC
+namespace HuherkoRemote.Connection.Protocol.VNC
 {
     [SupportedOSPlatform("windows")]
     public class ProtocolVNC : ProtocolBase

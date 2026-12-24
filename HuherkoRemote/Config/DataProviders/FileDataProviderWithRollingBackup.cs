@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Runtime.Versioning;
-using mRemoteNG.App;
+using HuherkoRemote.App;
 
-namespace mRemoteNG.Config.DataProviders
+namespace HuherkoRemote.Config.DataProviders
 {
     [SupportedOSPlatform("windows")]
     public class FileDataProviderWithRollingBackup(string filePath) : FileDataProvider(filePath)

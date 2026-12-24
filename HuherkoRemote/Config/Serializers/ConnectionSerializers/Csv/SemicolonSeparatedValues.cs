@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Text;
 
-namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Csv
+namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv
 {
     /// <summary>
     /// The CSV dialect of the mRemoteNG connection export: RFC 4180 with ';' as the separator.

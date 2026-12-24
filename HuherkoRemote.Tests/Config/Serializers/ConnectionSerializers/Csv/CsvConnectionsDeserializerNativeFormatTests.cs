@@ -1,32 +1,32 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using mRemoteNG.Config.Serializers.ConnectionSerializers.Csv;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Connection.Protocol.Http;
-using mRemoteNG.Connection.Protocol.RDP;
-using mRemoteNG.Connection.Protocol.Terminal;
-using mRemoteNG.Connection.Protocol.VNC;
-using mRemoteNG.Credential;
-using mRemoteNG.Security;
-using mRemoteNGTests.TestHelpers;
+using HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Connection.Protocol.Http;
+using HuherkoRemote.Connection.Protocol.RDP;
+using HuherkoRemote.Connection.Protocol.Terminal;
+using HuherkoRemote.Connection.Protocol.VNC;
+using HuherkoRemote.Credential;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tests.TestHelpers;
 using NSubstitute;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Serializers.ConnectionSerializers.Csv
+namespace HuherkoRemote.Tests.Config.Serializers.ConnectionSerializers.Csv
 {
-    public class CsvConnectionsDeserializerMremotengFormatTests
+    public class CsvConnectionsDeserializerNativeFormatTests
     {
-        private CsvConnectionsDeserializerMremotengFormat _deserializer;
-        private CsvConnectionsSerializerMremotengFormat _serializer;
+        private CsvConnectionsDeserializerNativeFormat _deserializer;
+        private CsvConnectionsSerializerNativeFormat _serializer;
 
         [SetUp]
         public void Setup()
         {
-            _deserializer = new CsvConnectionsDeserializerMremotengFormat();
+            _deserializer = new CsvConnectionsDeserializerNativeFormat();
             var credentialRepositoryList = Substitute.For<ICredentialRepositoryList>();
-            _serializer = new CsvConnectionsSerializerMremotengFormat(new SaveFilter(), credentialRepositoryList);
+            _serializer = new CsvConnectionsSerializerNativeFormat(new SaveFilter(), credentialRepositoryList);
         }
 
         [TestCaseSource(typeof(DeserializationTestSource), nameof(DeserializationTestSource.ConnectionPropertyTestCases))]

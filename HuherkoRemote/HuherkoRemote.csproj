@@ -13,7 +13,7 @@
     <TransformOnBuild>true</TransformOnBuild>
     <TransformOutOfDateOnly>false</TransformOutOfDateOnly>
     <OverwriteReadOnlyOutputFiles>true</OverwriteReadOnlyOutputFiles>
-    <ApplicationIcon>Icons\mRemoteNG.ico</ApplicationIcon>
+    <ApplicationIcon>Resources\HuherkoRemote_Icon.ico</ApplicationIcon>
     <Version>1.78.3-dev</Version>
     <Description>Multi-protocol remote connections manager, based on mRemoteNG</Description>
     <Copyright>$([System.DateTime]::Now.Year) mRemoteNG Dev Team, 2010-2013 Riley McArdle, 2007-2009 Felix Deimel</Copyright>
@@ -31,7 +31,7 @@
     <Title>Huherko Remote</Title>
     <RepositoryUrl>https://github.com/traczpol-ai/Mremote-Huherko.git</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <StartupObject>mRemoteNG.App.ProgramRoot</StartupObject>
+    <StartupObject>HuherkoRemote.App.ProgramRoot</StartupObject>
     <ProduceReferenceAssembly>True</ProduceReferenceAssembly>
     <NeutralLanguage>en</NeutralLanguage>
   </PropertyGroup>
@@ -460,7 +460,7 @@
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
-    <None Update="mRemoteNG.VisualElementsManifest.xml">
+    <None Update="HuherkoRemote.VisualElementsManifest.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="Properties\AppUI.settings">
@@ -485,25 +485,25 @@
     <None Update="Resources\PuTTYNG.exe">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="Schemas\mremoteng_confcons_v2_5.xsd">
+    <None Update="Schemas\confcons_v2_5.xsd">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </None>
-    <None Update="Schemas\mremoteng_confcons_v2_6.xsd">
+    <None Update="Schemas\confcons_v2_6.xsd">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </None>
-    <None Update="Schemas\mremoteng_confcons_v2_8.xsd">
+    <None Update="Schemas\confcons_v2_8.xsd">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="Schemas\mremoteng_confcons_v2_7.xsd">
+    <None Update="Schemas\confcons_v2_7.xsd">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </None>
-    <None Update="Schemas\mremoteng_credrepo_list_v1_0.xsd">
+    <None Update="Schemas\credrepo_list_v1_0.xsd">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="Schemas\mremoteng_creds_v1_0.xsd">
+    <None Update="Schemas\creds_v1_0.xsd">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="Schemas\mremoteng_default_settings_v1_0.json">
+    <None Update="Schemas\default_settings_v1_0.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="Themes\darcula.vstheme">
@@ -531,18 +531,14 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\ExternalConnectors\ExternalConnectors.csproj" />
-    <ProjectReference Include="..\mRemoteNG.PluginContracts\mRemoteNG.PluginContracts.csproj" />
+    <ProjectReference Include="..\HuherkoRemote.PluginContracts\HuherkoRemote.PluginContracts.csproj" />
     <ProjectReference Include="..\ObjectListView\ObjectListView.NetCore.csproj" />
   </ItemGroup>
   <Import Project="..\licenses\Licenses.targets" />
   <ItemGroup>
-    <XliffResource Include="MultilingualResources\mRemoteNG.ru-RU.xlf" />
-    <XliffResource Include="MultilingualResources\mRemoteNG.ru.xlf" />
-  </ItemGroup>
-  <ItemGroup>
     <EmbeddedResource Update="Language\Language.resx">
       <Generator>ResXFileCodeGenerator</Generator>
-      <CustomToolNamespace>mRemoteNG.Resources.Language</CustomToolNamespace>
+      <CustomToolNamespace>HuherkoRemote.Resources.Language</CustomToolNamespace>
       <LastGenOutput>Language.Designer.cs</LastGenOutput>
     </EmbeddedResource>
   </ItemGroup>
@@ -566,7 +562,7 @@
   <Target Name="CopyPackageAssembliesToSubFolder" AfterTargets="ResolveReferences">
     <ItemGroup>
       <ReferenceCopyLocalPaths Condition=" '%(ReferenceCopyLocalPaths.NuGetPackageId)' != '' and '%(ReferenceCopyLocalPaths.Filename)' != 'e_sqlite3' and '%(ReferenceCopyLocalPaths.Filename)' != 'libe_sqlite3' and !$([System.String]::Copy('%(ReferenceCopyLocalPaths.FullPath)').Contains('\runtimes\')) " Update="%(ReferenceCopyLocalPaths)" DestinationSubDirectory="Assemblies\" />
-      <ReferenceCopyLocalPaths Condition=" '%(ReferenceCopyLocalPaths.Filename)' == 'mRp.Contracts' " Update="%(ReferenceCopyLocalPaths)" DestinationSubDirectory="Assemblies\" />
+      <ReferenceCopyLocalPaths Condition=" '%(ReferenceCopyLocalPaths.Filename)' == 'HuherkoRemote.PluginContracts' " Update="%(ReferenceCopyLocalPaths)" DestinationSubDirectory="Assemblies\" />
     </ItemGroup>
   </Target>
   <!--
@@ -574,7 +570,7 @@
     for the build output. During publish (self-contained in particular) files flow through
     ResolvedFileToPublish, whose RelativePath metadata is what decides the layout under
     $(PublishDir). Mirror the same rules on ResolvedFileToPublish so NuGet DLLs end up in
-    Assemblies\ and plugin assemblies (mRp.* other than mRp.Contracts) end up in Plugins\
+    Assemblies\ and plugin assemblies (HuherkoRemote.Plugins.*) end up in Plugins\
     in the self-contained publish, matching the framework-dependent build.
   -->
   <Target Name="RelocatePublishedPackageAssembliesToSubFolder" AfterTargets="ComputeResolvedFilesToPublishList" BeforeTargets="CopyFilesToPublishDirectory">
@@ -588,8 +584,8 @@
            apphost in a self-contained publish so coreclr.dll / hostfxr.dll resolve, so they
            are excluded from the move. -->
       <ResolvedFileToPublish Condition=" '%(ResolvedFileToPublish.NuGetPackageId)' != '' and '%(ResolvedFileToPublish.Extension)' == '.dll' and '%(ResolvedFileToPublish.AssetType)' != 'native' and '%(ResolvedFileToPublish.Filename)' != 'e_sqlite3' and '%(ResolvedFileToPublish.Filename)' != 'libe_sqlite3' and !$([System.String]::Copy('%(ResolvedFileToPublish.NuGetPackageId)').StartsWith('Microsoft.NETCore.App')) and !$([System.String]::Copy('%(ResolvedFileToPublish.NuGetPackageId)').StartsWith('Microsoft.WindowsDesktop.App')) and !$([System.String]::Copy('%(ResolvedFileToPublish.NuGetPackageId)').StartsWith('Microsoft.AspNetCore.App')) and !$([System.String]::Copy('%(ResolvedFileToPublish.RelativePath)').Contains('\')) and !$([System.String]::Copy('%(ResolvedFileToPublish.RelativePath)').Contains('/')) " Update="%(ResolvedFileToPublish.Identity)" RelativePath="Assemblies\%(ResolvedFileToPublish.RelativePath)" />
-      <ResolvedFileToPublish Condition=" '%(ResolvedFileToPublish.Filename)' == 'mRp.Contracts' and '%(ResolvedFileToPublish.Extension)' == '.dll' " Update="%(ResolvedFileToPublish.Identity)" RelativePath="Assemblies\%(ResolvedFileToPublish.Filename)%(ResolvedFileToPublish.Extension)" />
-      <ResolvedFileToPublish Condition=" $([System.String]::Copy('%(ResolvedFileToPublish.Filename)').StartsWith('mRp.')) and '%(ResolvedFileToPublish.Filename)' != 'mRp.Contracts' and '%(ResolvedFileToPublish.Extension)' == '.dll' " Update="%(ResolvedFileToPublish.Identity)" RelativePath="Plugins\%(ResolvedFileToPublish.Filename)%(ResolvedFileToPublish.Extension)" />
+      <ResolvedFileToPublish Condition=" '%(ResolvedFileToPublish.Filename)' == 'HuherkoRemote.PluginContracts' and '%(ResolvedFileToPublish.Extension)' == '.dll' " Update="%(ResolvedFileToPublish.Identity)" RelativePath="Assemblies\%(ResolvedFileToPublish.Filename)%(ResolvedFileToPublish.Extension)" />
+      <ResolvedFileToPublish Condition=" $([System.String]::Copy('%(ResolvedFileToPublish.Filename)').StartsWith('HuherkoRemote.Plugins.')) and '%(ResolvedFileToPublish.Extension)' == '.dll' " Update="%(ResolvedFileToPublish.Identity)" RelativePath="Plugins\%(ResolvedFileToPublish.Filename)%(ResolvedFileToPublish.Extension)" />
     </ItemGroup>
   </Target>
   <PropertyGroup>
@@ -672,21 +668,21 @@
   </ItemGroup>
   <Target Name="RelocateBuiltSatelliteAssembliesToLanguagesFolder" AfterTargets="Build">
     <ItemGroup>
-      <BuiltSatelliteResourceAssemblies Include="@(AppSatelliteResourceAssemblies->'$(OutDir)%(Culture)\mRemoteNG.resources.dll')" />
+      <BuiltSatelliteResourceAssemblies Include="@(AppSatelliteResourceAssemblies->'$(OutDir)%(Culture)\HuherkoRemote.resources.dll')" />
       <BuiltSatelliteCultureDirectories Include="@(AppSatelliteResourceAssemblies->'$(OutDir)%(Culture)')" />
     </ItemGroup>
 
-    <Copy SourceFiles="@(BuiltSatelliteResourceAssemblies)" DestinationFiles="@(AppSatelliteResourceAssemblies->'$(OutDir)Languages\%(Culture)\mRemoteNG.resources.dll')" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(BuiltSatelliteResourceAssemblies)" DestinationFiles="@(AppSatelliteResourceAssemblies->'$(OutDir)Languages\%(Culture)\HuherkoRemote.resources.dll')" SkipUnchangedFiles="true" />
     <Delete Files="@(BuiltSatelliteResourceAssemblies)" />
     <RemoveDir Directories="@(BuiltSatelliteCultureDirectories)" />
   </Target>
   <Target Name="RelocatePublishedSatelliteAssembliesToLanguagesFolder" AfterTargets="Publish">
     <ItemGroup>
-      <PublishedSatelliteResourceAssemblies Include="@(AppSatelliteResourceAssemblies->'$(PublishDir)%(Culture)\mRemoteNG.resources.dll')" />
+      <PublishedSatelliteResourceAssemblies Include="@(AppSatelliteResourceAssemblies->'$(PublishDir)%(Culture)\HuherkoRemote.resources.dll')" />
       <PublishedSatelliteCultureDirectories Include="@(AppSatelliteResourceAssemblies->'$(PublishDir)%(Culture)')" />
     </ItemGroup>
 
-    <Copy SourceFiles="@(PublishedSatelliteResourceAssemblies)" DestinationFiles="@(AppSatelliteResourceAssemblies->'$(PublishDir)Languages\%(Culture)\mRemoteNG.resources.dll')" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(PublishedSatelliteResourceAssemblies)" DestinationFiles="@(AppSatelliteResourceAssemblies->'$(PublishDir)Languages\%(Culture)\HuherkoRemote.resources.dll')" SkipUnchangedFiles="true" />
     <Delete Files="@(PublishedSatelliteResourceAssemblies)" />
     <RemoveDir Directories="@(PublishedSatelliteCultureDirectories)" />
   </Target>

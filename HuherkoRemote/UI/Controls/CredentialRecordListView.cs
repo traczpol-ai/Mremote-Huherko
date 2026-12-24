@@ -2,13 +2,13 @@
 using System.Collections.Generic;
 using System.Linq;
 using BrightIdeasSoftware;
-using mRemoteNG.Credential;
-using mRemoteNG.Credential.Repositories;
-using mRemoteNG.Tools.CustomCollections;
-using mRemoteNG.UI.Controls.PageSequence;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Credential;
+using HuherkoRemote.Credential.Repositories;
+using HuherkoRemote.Tools.CustomCollections;
+using HuherkoRemote.UI.Controls.PageSequence;
+using HuherkoRemote.Resources.Language;
 
-namespace mRemoteNG.UI.Controls
+namespace HuherkoRemote.UI.Controls
 {
     public partial class CredentialRecordListView : SequencedControl
     {

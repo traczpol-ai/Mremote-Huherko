@@ -5,14 +5,14 @@ using System.IO;
 using System.Reflection;
 using System.Linq;
 using System.Xml.Linq;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol.RDP;
-using mRemoteNG.Properties;
-using mRemoteNGTests.TestHelpers;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol.RDP;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Tests.TestHelpers;
 using NUnit.Framework;
 
 
-namespace mRemoteNGTests.Connection
+namespace HuherkoRemote.Tests.Connection
 {
 	public class DefaultConnectionInfoTests
 	{

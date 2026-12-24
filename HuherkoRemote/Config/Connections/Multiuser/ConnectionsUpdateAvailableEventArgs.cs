@@ -1,7 +1,7 @@
 ﻿using System;
-using mRemoteNG.Config.DatabaseConnectors;
+using HuherkoRemote.Config.DatabaseConnectors;
 
-namespace mRemoteNG.Config.Connections.Multiuser
+namespace HuherkoRemote.Config.Connections.Multiuser
 {
     public delegate void
         ConnectionsUpdateAvailableEventHandler(object sender, ConnectionsUpdateAvailableEventArgs args);

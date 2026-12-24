@@ -1,8 +1,8 @@
 ﻿using System.Security;
 using System.Xml.Linq;
-using mRemoteNG.Security;
+using HuherkoRemote.Security;
 
-namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Xml
+namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml
 {
     public class XmlConnectionsDocumentEncryptor(ICryptographyProvider cryptographyProvider)
     {

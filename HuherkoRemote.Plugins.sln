@@ -3,33 +3,33 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31912.275
 MinimumVisualStudioVersion = 14.0.25420.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "mRemoteNG.PluginContracts", "mRemoteNG.PluginContracts\mRemoteNG.PluginContracts.csproj", "{F1B8B500-3A25-4DCA-95C8-30E46F0687F2}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "HuherkoRemote.PluginContracts", "HuherkoRemote.PluginContracts\HuherkoRemote.PluginContracts.csproj", "{F1B8B500-3A25-4DCA-95C8-30E46F0687F2}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "mRemoteNG.Plugins.PortScan", "mRemoteNG.Plugins.PortScan\mRemoteNG.Plugins.PortScan.csproj", "{D5E56431-7D54-4A3F-9A5C-13A4E2BBA5E1}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "HuherkoRemote.Plugins.PortScan", "HuherkoRemote.Plugins.PortScan\HuherkoRemote.Plugins.PortScan.csproj", "{D5E56431-7D54-4A3F-9A5C-13A4E2BBA5E1}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "mRemoteNG.Plugins.AWS", "mRemoteNG.Plugins.AWS\mRemoteNG.Plugins.AWS.csproj", "{B6FC4667-3E17-4FB0-9615-F4B33C1BB757}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "HuherkoRemote.Plugins.AWS", "HuherkoRemote.Plugins.AWS\HuherkoRemote.Plugins.AWS.csproj", "{B6FC4667-3E17-4FB0-9615-F4B33C1BB757}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "mRemoteNG.Plugins.SshTransfer", "mRemoteNG.Plugins.SshTransfer\mRemoteNG.Plugins.SshTransfer.csproj", "{9C653643-0E51-4BD4-8D3A-8B8397D6D1F3}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "HuherkoRemote.Plugins.SshTransfer", "HuherkoRemote.Plugins.SshTransfer\HuherkoRemote.Plugins.SshTransfer.csproj", "{9C653643-0E51-4BD4-8D3A-8B8397D6D1F3}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "mRemoteNG.Plugins.MultiAddress", "mRemoteNG.Plugins.MultiAddress\mRemoteNG.Plugins.MultiAddress.csproj", "{12D89956-4538-4799-BB26-529259E392B6}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "HuherkoRemote.Plugins.MultiAddress", "HuherkoRemote.Plugins.MultiAddress\HuherkoRemote.Plugins.MultiAddress.csproj", "{12D89956-4538-4799-BB26-529259E392B6}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "mRemoteNG.Plugins.PortScan.Tests", "mRemoteNG.Plugins.PortScan.Tests\mRemoteNG.Plugins.PortScan.Tests.csproj", "{75CFBF02-B320-4600-ABDF-47581CDD8239}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HuherkoRemote.Plugins.PortScan.Tests", "HuherkoRemote.Plugins.PortScan.Tests\HuherkoRemote.Plugins.PortScan.Tests.csproj", "{75CFBF02-B320-4600-ABDF-47581CDD8239}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "mRemoteNG.Plugins.MultiAddress.Tests", "mRemoteNG.Plugins.MultiAddress.Tests\mRemoteNG.Plugins.MultiAddress.Tests.csproj", "{660A4FD6-0DF5-40B8-9F22-AE383844C588}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HuherkoRemote.Plugins.MultiAddress.Tests", "HuherkoRemote.Plugins.MultiAddress.Tests\HuherkoRemote.Plugins.MultiAddress.Tests.csproj", "{660A4FD6-0DF5-40B8-9F22-AE383844C588}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "mRemoteNG.Plugins.SshTransfer.Tests", "mRemoteNG.Plugins.SshTransfer.Tests\mRemoteNG.Plugins.SshTransfer.Tests.csproj", "{B8F714C1-3B05-4CF9-84B3-1ACB1A51CDDB}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HuherkoRemote.Plugins.SshTransfer.Tests", "HuherkoRemote.Plugins.SshTransfer.Tests\HuherkoRemote.Plugins.SshTransfer.Tests.csproj", "{B8F714C1-3B05-4CF9-84B3-1ACB1A51CDDB}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Plugins", "Plugins", "{07D57EEB-2F50-60C4-C011-FE4FA775C9A8}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "mRemoteNG.Plugins.ARD", "mRemoteNG.Plugins.ARD\mRemoteNG.Plugins.ARD.csproj", "{0F634898-A4CA-4D98-82AC-A8AD6DBE003D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HuherkoRemote.Plugins.ARD", "HuherkoRemote.Plugins.ARD\HuherkoRemote.Plugins.ARD.csproj", "{0F634898-A4CA-4D98-82AC-A8AD6DBE003D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "mRemoteNG", "mRemoteNG\mRemoteNG.csproj", "{A1B49BC6-7AA9-4D42-871F-CD0957A98B04}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HuherkoRemote", "HuherkoRemote\HuherkoRemote.csproj", "{A1B49BC6-7AA9-4D42-871F-CD0957A98B04}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ExternalConnectors", "ExternalConnectors\ExternalConnectors.csproj", "{38CF824C-3789-41B3-8906-59A6EB5F19DB}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ObjectListView.NetCore", "ObjectListView\ObjectListView.NetCore.csproj", "{BB76BF13-FDD3-45EE-B0C6-3F2D82F22003}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "mRemoteNG.Plugins.ARD.Tests", "mRemoteNG.Plugins.ARD.Tests\mRemoteNG.Plugins.ARD.Tests.csproj", "{D01DB609-02B4-4523-BB92-4A8F2E8DE934}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HuherkoRemote.Plugins.ARD.Tests", "HuherkoRemote.Plugins.ARD.Tests\HuherkoRemote.Plugins.ARD.Tests.csproj", "{D01DB609-02B4-4523-BB92-4A8F2E8DE934}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

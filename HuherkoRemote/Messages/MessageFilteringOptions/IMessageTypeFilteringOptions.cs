@@ -1,4 +1,4 @@
-﻿namespace mRemoteNG.Messages.MessageFilteringOptions
+﻿namespace HuherkoRemote.Messages.MessageFilteringOptions
 {
     public interface IMessageTypeFilteringOptions
     {

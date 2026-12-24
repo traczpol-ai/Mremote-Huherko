@@ -1,6 +1,6 @@
 ﻿using System.Runtime.Versioning;
 
-namespace mRemoteNG.Connection.Protocol.Rlogin
+namespace HuherkoRemote.Connection.Protocol.Rlogin
 {
     [SupportedOSPlatform("windows")]
     public class ProtocolRlogin : PuttyBase

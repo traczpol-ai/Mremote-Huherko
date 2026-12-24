@@ -4,9 +4,9 @@ using System.Runtime.Versioning;
 using System.Security;
 using System.Security.Cryptography;
 using Microsoft.Data.Sqlite;
-using mRemoteNG.Security;
+using HuherkoRemote.Security;
 
-namespace mRemoteNG.Config.UserProfiles
+namespace HuherkoRemote.Config.UserProfiles
 {
     [SupportedOSPlatform("windows")]
     public sealed class EncryptedSqliteConnectionProfileProvider : IConnectionProfileDataProvider, IDisposable

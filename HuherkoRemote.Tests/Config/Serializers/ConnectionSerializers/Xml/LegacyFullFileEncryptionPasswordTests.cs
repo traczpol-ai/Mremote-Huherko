@@ -1,15 +1,15 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Security;
-using mRemoteNG.App;
-using mRemoteNG.Config.Serializers.ConnectionSerializers.Xml;
-using mRemoteNG.Security;
-using mRemoteNG.Tools;
-using mRemoteNG.Tree;
-using mRemoteNGTests.Properties;
+using HuherkoRemote.App;
+using HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tools;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tests.Properties;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Serializers.ConnectionSerializers.Xml;
+namespace HuherkoRemote.Tests.Config.Serializers.ConnectionSerializers.Xml;
 
 // A file up to 2.5 that is encrypted whole has no XML to read until the password is right. Without
 // it the load ends like the load of a later format: with nothing, and with the open file untouched.
@@ -71,7 +71,7 @@ public class LegacyFullFileEncryptionPasswordTests
     public void TheCorrectPasswordAfterAWrongOneLoadsTheFile()
     {
         ConnectionTreeModel loaded = Deserializer(WrongPassword, CorrectPassword)
-            .Deserialize(Resources.confCons_v2_5_passwordis_Password_fullencryption);
+            .Deserialize(Properties.Resources.confCons_v2_5_passwordis_Password_fullencryption);
 
         Assert.That(loaded.RootNodes.Single().Children, Has.Count.EqualTo(3));
         Assert.That(_prompts, Is.EqualTo(2));
@@ -79,7 +79,7 @@ public class LegacyFullFileEncryptionPasswordTests
 
     private static void AssertLoadsNothing(XmlConnectionsDeserializer deserializer)
     {
-        ConnectionTreeModel loaded = deserializer.Deserialize(Resources.confCons_v2_5_passwordis_Password_fullencryption);
+        ConnectionTreeModel loaded = deserializer.Deserialize(Properties.Resources.confCons_v2_5_passwordis_Password_fullencryption);
 
         Assert.That(loaded, Is.Null);
         Assert.That(Runtime.ConnectionsService.IsConnectionsFileLoaded, Is.True);

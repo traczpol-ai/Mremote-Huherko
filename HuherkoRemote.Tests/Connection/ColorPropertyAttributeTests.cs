@@ -2,11 +2,11 @@ using System;
 using System.ComponentModel;
 using System.Linq;
 using System.Reflection;
-using mRemoteNG.Connection;
-using mRemoteNG.Tools;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Tools;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Connection
+namespace HuherkoRemote.Tests.Connection
 {
     [TestFixture]
     public class ColorPropertyAttributeTests

@@ -1,7 +1,7 @@
 ﻿using System;
 using System.IO;
 
-namespace mRemoteNG.Plugins.SshTransfer;
+namespace HuherkoRemote.Plugins.SshTransfer;
 
 /// <summary>The part of an SCP client which <see cref="ScpUpload"/> needs.</summary>
 internal interface IScpUploadClient

@@ -1,18 +1,18 @@
 ﻿using System;
-using mRemoteNG.App;
-using mRemoteNG.Config.Connections.Multiuser;
-using mRemoteNG.Config.DatabaseConnectors;
-using mRemoteNG.Properties;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.App;
+using HuherkoRemote.Config.Connections.Multiuser;
+using HuherkoRemote.Config.DatabaseConnectors;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
-using mRemoteNG.Config.Settings.Registry;
-using mRemoteNG.Security;
+using HuherkoRemote.Config.Settings.Registry;
+using HuherkoRemote.Security;
 using System.IO;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using System.Linq;
 
-namespace mRemoteNG.UI.Forms.OptionsPages
+namespace HuherkoRemote.UI.Forms.OptionsPages
 {
     [SupportedOSPlatform("windows")]
     public sealed partial class SqlServerPage
@@ -37,9 +37,9 @@ namespace mRemoteNG.UI.Forms.OptionsPages
 
             // The simple view and the advanced tabs show the same values; keep them equal so
             // that saving stores what the user typed in either of them (#3249)
-            LinkTextBoxes(mrngTextBox2, txtSQLServer);
-            LinkTextBoxes(mrngTextBox1, txtSQLDatabaseName);
-            LinkTextBoxes(mrngTextBox4, txtSQLUsername);
+            LinkTextBoxes(huherkoTextBox2, txtSQLServer);
+            LinkTextBoxes(huherkoTextBox1, txtSQLDatabaseName);
+            LinkTextBoxes(huherkoTextBox4, txtSQLUsername);
         }
 
         private static void LinkTextBoxes(TextBox first, TextBox second)
@@ -74,21 +74,21 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             lblSQLAuthType.Text = Language.SqlAuthentication;
             lblSQLType.Text = Language.DatabasePlatform;
             tabPage2.Text = Language.ConnectionProperties;
-            mrngLabel19.Text = Language.NetworkPacketSize;
-            mrngLabel18.Text = Language.NetworkProtocol;
-            mrngLabel1.Text = Language.ConnectionTimeoutSeconds;
-            mrngLabel9.Text = Language.ExecutionTimeoutSeconds;
+            huherkoLabel19.Text = Language.NetworkPacketSize;
+            huherkoLabel18.Text = Language.NetworkProtocol;
+            huherkoLabel1.Text = Language.ConnectionTimeoutSeconds;
+            huherkoLabel9.Text = Language.ExecutionTimeoutSeconds;
             tabPage3.Text = Language.TabSecurity;
-            mrngLabel7.Text = Language.TrustServerCertificate;
+            huherkoLabel7.Text = Language.TrustServerCertificate;
             chkSQLTrustServerCertificate.Text = Language.SqlTrustServerCertificateOption;
-            mrngLabel3.Text = Language.HostNameInCertificate;
-            mrngLabel11.Text = Language.ProtocolLabel;
-            mrngLabel12.Text = Language.EncryptionLabel;
-            mrngLabel13.Text = Language.EnableAlwaysEncrypted;
-            mrngLabel14.Text = Language.EnableSecureEnclaves;
-            mrngLabel15.Text = Language.EnclaveAttestation;
-            mrngLabel16.Text = Language.UrlLabel;
-            mrngLabel17.Text = Language.EnableMARS;
+            huherkoLabel3.Text = Language.HostNameInCertificate;
+            huherkoLabel11.Text = Language.ProtocolLabel;
+            huherkoLabel12.Text = Language.EncryptionLabel;
+            huherkoLabel13.Text = Language.EnableAlwaysEncrypted;
+            huherkoLabel14.Text = Language.EnableSecureEnclaves;
+            huherkoLabel15.Text = Language.EnclaveAttestation;
+            huherkoLabel16.Text = Language.UrlLabel;
+            huherkoLabel17.Text = Language.EnableMARS;
             tabPage4.Text = Language.TabSetup;
             DCMSetupRdBtnC.Text = Language.CreateTableStructure;
             DCMSetupRdBtnV.Text = Language.VerifyTableStructure;
@@ -99,9 +99,9 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             DCMSetuplbldbname.Text = Language.DatabaseName;
             DCMSetuplbladminpwd.Text = Language.DbAdminPassword;
             btnExpandOptions.Text = Language.AdvancedExpand;
-            mrngLabel4.Text = Language.ServerNameOrIp;
-            mrngLabel5.Text = Language.DatabaseName;
-            mrngLabel6.Text = Language.UsernameLabel;
+            huherkoLabel4.Text = Language.ServerNameOrIp;
+            huherkoLabel5.Text = Language.DatabaseName;
+            huherkoLabel6.Text = Language.UsernameLabel;
 
             lblRegistrySettingsUsedInfo.Text = Language.OptionsCompanyPolicyMessage;
         }
@@ -418,21 +418,21 @@ namespace mRemoteNG.UI.Forms.OptionsPages
 
             _useCurrentWindowsIdentity = useCurrentWindowsIdentity;
             lblSQLUsername.Text = usernameLabel;
-            mrngLabel6.Text = usernameLabel;
+            huherkoLabel6.Text = usernameLabel;
             lblSQLUsername.Enabled = allowUsernameEdit;
             txtSQLUsername.Enabled = allowUsernameEdit;
-            mrngTextBox4.Enabled = allowUsernameEdit;
+            huherkoTextBox4.Enabled = allowUsernameEdit;
 
             if (useCurrentWindowsIdentity)
             {
                 string currentUser = System.Security.Principal.WindowsIdentity.GetCurrent().Name;
                 txtSQLUsername.Text = currentUser;
-                mrngTextBox4.Text = currentUser;
+                huherkoTextBox4.Text = currentUser;
             }
             else if (!allowUsernameEdit)
             {
                 txtSQLUsername.Text = string.Empty;
-                mrngTextBox4.Text = string.Empty;
+                huherkoTextBox4.Text = string.Empty;
             }
 
             lblSQLPassword.Visible = showPassword;
@@ -496,7 +496,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
                 }
 
                 // Get all files matching the pattern
-                var schemaFiles = Directory.GetFiles(schemasFolder, "mremoteng_confcons_*.xsd");
+                var schemaFiles = Directory.GetFiles(schemasFolder, "confcons_*.xsd");
 
                 if (schemaFiles.Length == 0)
                 {
@@ -553,7 +553,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         private Version ExtractVersionNumber(string filePath)
         {
             string fileName = Path.GetFileNameWithoutExtension(filePath);
-            var match = Regex.Match(fileName, @"mremoteng_confcons_v(\d+)_(\d+)");
+            var match = Regex.Match(fileName, @"confcons_v(\d+)_(\d+)");
 
             if (match.Success && match.Groups.Count == 3)
             {

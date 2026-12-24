@@ -1,8 +1,8 @@
 ﻿using System.Collections.Generic;
 using System.Windows.Forms;
-using mRemoteNG.Credential;
+using HuherkoRemote.Credential;
 
-namespace mRemoteNG.UI.Controls
+namespace HuherkoRemote.UI.Controls
 {
     public partial class CredentialRecordComboBox : ComboBox
     {

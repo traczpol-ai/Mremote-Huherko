@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using System.Runtime.Versioning;
 using System.Xml.Linq;
-using mRemoteNG.Config;
-using mRemoteNG.Config.DataProviders;
-using mRemoteNG.Config.Serializers;
+using HuherkoRemote.Config;
+using HuherkoRemote.Config.DataProviders;
+using HuherkoRemote.Config.Serializers;
 
-namespace mRemoteNG.Credential.Repositories
+namespace HuherkoRemote.Credential.Repositories
 {
     [SupportedOSPlatform("windows")]
     public class XmlCredentialRepositoryFactory

@@ -1,11 +1,11 @@
 using System;
 using System.IO;
 using System.Security;
-using mRemoteNG.Security;
-using mRemoteNG.Security.KeyManagement;
+using HuherkoRemote.Security;
+using HuherkoRemote.Security.KeyManagement;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Security.KeyManagement
+namespace HuherkoRemote.Tests.Security.KeyManagement
 {
     public class KeystoreManagerTests
     {
@@ -16,7 +16,7 @@ namespace mRemoteNGTests.Security.KeyManagement
         [SetUp]
         public void Setup()
         {
-            _keystorePath = Path.Combine(Path.GetTempPath(), $"mremoteng_keystore_test_{Guid.NewGuid()}.json");
+            _keystorePath = Path.Combine(Path.GetTempPath(), $"huherko_keystore_test_{Guid.NewGuid()}.json");
             _manager = new KeystoreManager(_keystorePath);
             _password = "TestPassword123!".ConvertToSecureString();
         }

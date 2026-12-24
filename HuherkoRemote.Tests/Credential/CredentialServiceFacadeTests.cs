@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
-using mRemoteNG.Config;
-using mRemoteNG.Credential;
+using HuherkoRemote.Config;
+using HuherkoRemote.Credential;
 using NSubstitute;
 using NUnit.Framework;
 // ReSharper disable ObjectCreationAsStatement
 
-namespace mRemoteNGTests.Credential
+namespace HuherkoRemote.Tests.Credential
 {
     public class CredentialServiceFacadeTests
     {

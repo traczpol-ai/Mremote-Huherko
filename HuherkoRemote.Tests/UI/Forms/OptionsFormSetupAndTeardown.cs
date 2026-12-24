@@ -1,7 +1,7 @@
 ﻿using NUnit.Framework;
-using mRemoteNG.UI.Forms;
+using HuherkoRemote.UI.Forms;
 
-namespace mRemoteNGTests.UI.Forms
+namespace HuherkoRemote.Tests.UI.Forms
 {
     public class OptionsFormSetupAndTeardown
     {

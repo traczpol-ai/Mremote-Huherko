@@ -4,11 +4,11 @@ using System.Linq;
 using System.Runtime.Versioning;
 using System.Security;
 using System.Xml.Linq;
-using mRemoteNG.Credential;
-using mRemoteNG.Security;
-using mRemoteNG.Security.Factories;
+using HuherkoRemote.Credential;
+using HuherkoRemote.Security;
+using HuherkoRemote.Security.Factories;
 
-namespace mRemoteNG.Config
+namespace HuherkoRemote.Config
 {
     [SupportedOSPlatform("windows")]
     public class CredentialHarvester

@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
 using BrightIdeasSoftware;
-using mRemoteNG.Credential;
-using mRemoteNG.Credential.Repositories;
-using mRemoteNG.Tools.CustomCollections;
+using HuherkoRemote.Credential;
+using HuherkoRemote.Credential.Repositories;
+using HuherkoRemote.Tools.CustomCollections;
 
-namespace mRemoteNG.UI.Controls
+namespace HuherkoRemote.UI.Controls
 {
     public partial class CredentialRepositoryListView : UserControl
     {

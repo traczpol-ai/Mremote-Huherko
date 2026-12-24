@@ -572,11 +572,11 @@ Daha fazla bilgi için http://support.microsoft.com/kb/811833 adresindeki Micros
   <data name="FilterApplication" xml:space="preserve">
     <value>Uygulama Dosyaları (*.exe)</value>
   </data>
-  <data name="FiltermRemoteCSV" xml:space="preserve">
-    <value>mRemote CSV Dosyaları (*.csv)</value>
+  <data name="FilterConnectionsCsv" xml:space="preserve">
+    <value>Huherko Remote CSV Dosyaları (*.csv)</value>
   </data>
-  <data name="FiltermRemoteXML" xml:space="preserve">
-    <value>mRemote XML Dosyaları (*.xml)</value>
+  <data name="FilterConnectionsXml" xml:space="preserve">
+    <value>Huherko Remote XML Dosyaları (*.xml)</value>
   </data>
   <data name="FilterPuttyConnectionManager" xml:space="preserve">
     <value>PuTTY Bağlantı Yöneticisi dosyaları</value>
@@ -884,11 +884,11 @@ Daha fazla bilgi için http://support.microsoft.com/kb/811833 adresindeki Micros
   <data name="MoveUp" xml:space="preserve">
     <value>Yukarı çık</value>
   </data>
-  <data name="MremoteNgCsv" xml:space="preserve">
-    <value>mRemoteNG CSV</value>
+  <data name="NativeCsv" xml:space="preserve">
+    <value>Huherko Remote CSV</value>
   </data>
-  <data name="MremoteNgXml" xml:space="preserve">
-    <value>mRemoteNG XML</value>
+  <data name="NativeXml" xml:space="preserve">
+    <value>Huherko Remote XML</value>
   </data>
   <data name="MyCurrentWindowsCreds" xml:space="preserve">
     <value>Şimdiki kimlik bilgilerim (Windows oturum açma bilgileri)</value>
@@ -2066,13 +2066,13 @@ Huherko Remote şimdi kapanacak ve kurulum başlayacak.</value>
   <data name="ExceptionMessage" xml:space="preserve">
     <value>Özel Durum İletisi</value>
   </data>
-  <data name="mRemoteNGUnhandledException" xml:space="preserve">
+  <data name="ApplicationUnhandledException" xml:space="preserve">
     <value>Huherko Remote İşlenmeyen Özel Durum</value>
   </data>
   <data name="UnhandledExceptionOccured" xml:space="preserve">
     <value>İşlenmeyen bir özel durum oluştu</value>
   </data>
-  <data name="ExceptionForcesmRemoteNGToClose" xml:space="preserve">
+  <data name="ExceptionForcesApplicationToClose" xml:space="preserve">
     <value>Bu özel durum, Huherko Remote'nin kapanmasına neden olacaktır</value>
   </data>
   <data name="CopyHostname" xml:space="preserve">
@@ -2338,7 +2338,7 @@ Nightly kanalı Alfa, Beta ve Sürüm Adaylarını içerir.</value>
   <data name="ShowForUser" xml:space="preserve">
     <value>Kullanıcı için göster</value>
   </data>
-  <data name="FiltermRemoteRemoteDesktopManagerCSV" xml:space="preserve">
+  <data name="FilterRemoteDesktopManagerCsv" xml:space="preserve">
     <value>Remote Desktop Manager Dosyaları (*.csv)</value>
   </data>
   <data name="FileMenu" xml:space="preserve">

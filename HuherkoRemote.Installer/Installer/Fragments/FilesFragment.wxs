@@ -4,25 +4,25 @@
         without editing a list. Every file gets its own component with a GUID derived from the
         installation path, so GUIDs stay stable between versions and only installed files are removed.
         Build from a clean output folder: whatever is in it is installed.
-        The "Verify installer payload" step in Validate_mRemoteNG.yml repeats the exclusions below.
+        The "Verify installer payload" step in Validate.yml repeats the exclusions below.
     -->
     <Fragment>
         <ComponentGroup Id="MandatoryComponents" Directory="INSTALLDIR">
             <Files Include="$(var.HarvestPath)\**">
                 <!-- Installed by MainExeFragment.wxs -->
-                <Exclude Files="$(var.HarvestPath)\mRemoteNG.exe" />
+                <Exclude Files="$(var.HarvestPath)\HuherkoRemote.exe" />
                 <Exclude Files="$(var.HarvestPath)\**\*.pdb" />
                 <!-- The build output has native assets for every platform; x64 ones are added below -->
                 <Exclude Files="$(var.HarvestPath)\runtimes\**" />
             </Files>
-            <Files Include="$(var.HarvestPath)\mRemoteNG.pdb;$(var.HarvestPath)\ObjectListView.pdb" />
+            <Files Include="$(var.HarvestPath)\HuherkoRemote.pdb;$(var.HarvestPath)\ObjectListView.pdb" />
             <Files Subdirectory="runtimes\win" Include="$(var.HarvestPath)\runtimes\win\**" />
             <Files Subdirectory="runtimes\win-x64" Include="$(var.HarvestPath)\runtimes\win-x64\**">
                 <Exclude Files="$(var.HarvestPath)\runtimes\win-x64\native\e_sqlite3.dll" />
             </Files>
             <!--
                 This DLL has a version but no language, which Windows Installer cannot compare (ICE60).
-                As a companion file it is replaced whenever mRemoteNG.exe is.
+                As a companion file it is replaced whenever HuherkoRemote.exe is.
             -->
             <Component Id="SqliteNativeLibrary" Subdirectory="runtimes\win-x64\native" Guid="516f0b31-6998-4b11-9d59-05c2b091fc09" KeyPath="yes">
                 <CreateFolder />

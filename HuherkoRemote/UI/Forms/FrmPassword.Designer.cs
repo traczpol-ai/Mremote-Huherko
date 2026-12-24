@@ -1,7 +1,7 @@
-﻿using mRemoteNG.UI.Controls;
-using mRemoteNG.Resources.Language;
+﻿using HuherkoRemote.UI.Controls;
+using HuherkoRemote.Resources.Language;
 
-namespace mRemoteNG.UI.Forms
+namespace HuherkoRemote.UI.Forms
 {
 	public 
 	partial class FrmPassword : System.Windows.Forms.Form
@@ -34,14 +34,14 @@ namespace mRemoteNG.UI.Forms
 		[System.Diagnostics.DebuggerStepThrough()]
         private void InitializeComponent()
 		{
-            this.lblPassword = new mRemoteNG.UI.Controls.MrngLabel();
-            this.lblVerify = new mRemoteNG.UI.Controls.MrngLabel();
-            this.btnOK = new MrngButton();
-            this.btnCancel = new MrngButton();
+            this.lblPassword = new HuherkoRemote.UI.Controls.HuherkoLabel();
+            this.lblVerify = new HuherkoRemote.UI.Controls.HuherkoLabel();
+            this.btnOK = new HuherkoButton();
+            this.btnCancel = new HuherkoButton();
             this.lblStatus = new System.Windows.Forms.Label();
             this.pbLock = new System.Windows.Forms.PictureBox();
-            this.txtVerify = new mRemoteNG.UI.Controls.MrngTextBox();
-            this.txtPassword = new mRemoteNG.UI.Controls.MrngTextBox();
+            this.txtVerify = new HuherkoRemote.UI.Controls.HuherkoTextBox();
+            this.txtPassword = new HuherkoRemote.UI.Controls.HuherkoTextBox();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.tlpPasswordHeader = new System.Windows.Forms.TableLayoutPanel();
             ((System.ComponentModel.ISupportInitialize)(this.pbLock)).BeginInit();
@@ -87,7 +87,7 @@ namespace mRemoteNG.UI.Forms
             // 
             // btnOK
             // 
-            this.btnOK._mice = MrngButton.MouseState.HOVER;
+            this.btnOK._mice = HuherkoButton.MouseState.HOVER;
             this.btnOK.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.btnOK.Location = new System.Drawing.Point(215, 124);
             this.btnOK.Name = "btnOK";
@@ -99,7 +99,7 @@ namespace mRemoteNG.UI.Forms
             // 
             // btnCancel
             // 
-            this.btnCancel._mice = MrngButton.MouseState.HOVER;
+            this.btnCancel._mice = HuherkoButton.MouseState.HOVER;
             this.btnCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnCancel.Location = new System.Drawing.Point(296, 124);
@@ -125,7 +125,7 @@ namespace mRemoteNG.UI.Forms
             // 
             // pbLock
             // 
-            this.pbLock.Image = global::mRemoteNG.Properties.Resources.ASPWebSite_16x;
+            this.pbLock.Image = global::HuherkoRemote.Properties.Resources.ASPWebSite_16x;
             this.pbLock.Location = new System.Drawing.Point(3, 12);
             this.pbLock.Name = "pbLock";
             this.tableLayoutPanel1.SetRowSpan(this.pbLock, 6);
@@ -213,12 +213,12 @@ namespace mRemoteNG.UI.Forms
             this.ResumeLayout(false);
 
 		}
-        private Controls.MrngTextBox txtPassword;
-		private Controls.MrngTextBox txtVerify;
-		private Controls.MrngLabel lblPassword;
-		private Controls.MrngLabel lblVerify;
-		private MrngButton btnOK;
-		private MrngButton btnCancel;
+        private Controls.HuherkoTextBox txtPassword;
+		private Controls.HuherkoTextBox txtVerify;
+		private Controls.HuherkoLabel lblPassword;
+		private Controls.HuherkoLabel lblVerify;
+		private HuherkoButton btnOK;
+		private HuherkoButton btnCancel;
 		private System.Windows.Forms.Label lblStatus;
 		private System.Windows.Forms.PictureBox pbLock;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;

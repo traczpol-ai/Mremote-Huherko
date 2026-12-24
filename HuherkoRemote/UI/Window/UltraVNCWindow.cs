@@ -1,11 +1,11 @@
 ﻿using System;
-using mRemoteNG.App;
+using HuherkoRemote.App;
 using WeifenLuo.WinFormsUI.Docking;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 
 
-namespace mRemoteNG.UI.Window
+namespace HuherkoRemote.UI.Window
 {
     [SupportedOSPlatform("windows")]
     public class UltraVNCWindow : BaseWindow

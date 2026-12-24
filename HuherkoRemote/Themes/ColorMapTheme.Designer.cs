@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace mRemoteNG {
+namespace HuherkoRemote {
     using System;
     
     
@@ -39,7 +39,7 @@ namespace mRemoteNG {
         internal static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
-                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("mRemoteNG.Themes.ColorMapTheme", typeof(ColorMapTheme).Assembly);
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("HuherkoRemote.Themes.ColorMapTheme", typeof(ColorMapTheme).Assembly);
                     resourceMan = temp;
                 }
                 return resourceMan;

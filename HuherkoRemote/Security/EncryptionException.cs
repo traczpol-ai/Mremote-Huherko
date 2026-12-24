@@ -1,7 +1,7 @@
 ﻿using System;
 
 
-namespace mRemoteNG.Security
+namespace HuherkoRemote.Security
 {
     [Serializable]
     public class EncryptionException : Org.BouncyCastle.OpenSsl.EncryptionException

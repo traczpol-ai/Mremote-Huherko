@@ -4,15 +4,15 @@ using System.Data;
 using System.Linq;
 using System.Runtime.Versioning;
 using System.Security;
-using mRemoteNG.Connection;
-using mRemoteNG.Container;
-using mRemoteNG.Plugins;
-using mRemoteNG.Security;
-using mRemoteNG.Tools;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Container;
+using HuherkoRemote.Plugins;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tools;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
 
-namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Sql
+namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
 {
     [SupportedOSPlatform("windows")]
     public class DataTableSerializer(SaveFilter saveFilter, ICryptographyProvider cryptographyProvider, SecureString encryptionKey) : ISerializer<ConnectionInfo, DataTable>

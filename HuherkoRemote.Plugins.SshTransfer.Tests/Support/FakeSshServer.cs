@@ -14,7 +14,7 @@ using Org.BouncyCastle.Crypto.Signers;
 using Org.BouncyCastle.Security;
 using BcBigInteger = Org.BouncyCastle.Math.BigInteger;
 
-namespace mRemoteNG.Plugins.SshTransfer.Tests.Support;
+namespace HuherkoRemote.Plugins.SshTransfer.Tests.Support;
 
 /// <summary>
 /// The part of an SSH server which is needed to observe a client up to user authentication:

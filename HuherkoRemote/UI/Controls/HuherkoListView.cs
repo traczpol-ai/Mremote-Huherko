@@ -2,21 +2,21 @@
 using System.Drawing;
 using System.Runtime.Versioning;
 using BrightIdeasSoftware;
-using mRemoteNG.Themes;
+using HuherkoRemote.Themes;
 
-namespace mRemoteNG.UI.Controls
+namespace HuherkoRemote.UI.Controls
 {
     [SupportedOSPlatform("windows")]
     //Simple coloring of ObjectListView
     //This is subclassed to avoid repeating the code in multiple places
-    internal class MrngListView : ObjectListView
+    internal class HuherkoListView : ObjectListView
     {
         private CellBorderDecoration deco;
 
         //Control if the gridlines are styled, must be set before the OnCreateControl is fired
         public bool DecorateLines { get; set; } = true;
 
-        public MrngListView()
+        public HuherkoListView()
         {
             InitializeComponent();
             ThemeManager.getInstance().SubscribeUntilDisposed(this, OnCreateControl);

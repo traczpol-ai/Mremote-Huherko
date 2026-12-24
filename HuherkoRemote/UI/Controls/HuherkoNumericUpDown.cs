@@ -2,22 +2,22 @@
 using System.Drawing;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
-using mRemoteNG.Themes;
+using HuherkoRemote.Themes;
 
 // ReSharper disable LocalizableElement
 
-namespace mRemoteNG.UI.Controls
+namespace HuherkoRemote.UI.Controls
 {
     [SupportedOSPlatform("windows")]
     //Repaint of the NumericUpDown, the composite control buttons are replaced because the
     //original ones cannot be themed due to protected inheritance
-    internal class MrngNumericUpDown : NumericUpDown
+    internal class HuherkoNumericUpDown : NumericUpDown
     {
         private readonly ThemeManager _themeManager;
-        private MrngButton Up;
-        private MrngButton Down;
+        private HuherkoButton Up;
+        private HuherkoButton Down;
 
-        public MrngNumericUpDown()
+        public HuherkoNumericUpDown()
         {
             _themeManager = ThemeManager.getInstance();
             ThemeManager.getInstance().SubscribeUntilDisposed(this, OnCreateControl);
@@ -45,7 +45,7 @@ namespace mRemoteNG.UI.Controls
                      * OptionsPages are an example where the control is potentially created twice:
                      * AddOptionsPagesToListView and then LstOptionPages_SelectedIndexChanged
                      */
-                    if (!(Controls[i] is MrngButton)) continue;
+                    if (!(Controls[i] is HuherkoButton)) continue;
                     if (!Controls[i].Text.Equals("\u25B2") && !Controls[i].Text.Equals("\u25BC")) continue;
                     Invalidate();
                     return;
@@ -53,14 +53,14 @@ namespace mRemoteNG.UI.Controls
             }
 
             //Add new themable buttons
-            Up = new MrngButton
+            Up = new HuherkoButton
             {
                 Text = "\u25B2",
                 Font = new Font(Font.FontFamily, 5f)
             };
             Up.SetBounds(Controls.Owner.Width - 17, 2, 16, Controls.Owner.Height / 2 - 1);
             Up.Click += Up_Click;
-            Down = new MrngButton
+            Down = new HuherkoButton
             {
                 Text = "\u25BC",
                 Font = new Font(Font.FontFamily, 5f)

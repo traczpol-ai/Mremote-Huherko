@@ -3,27 +3,27 @@ using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Xml;
-using mRemoteNG.Security;
-using mRemoteNG.Themes;
+using HuherkoRemote.Security;
+using HuherkoRemote.Themes;
 
-namespace mRemoteNG.Themes
+namespace HuherkoRemote.Themes
 {
-    //Class to extract the rest of the required theme colors for MremoteNG from the vstheme file
-    public class MremoteNGPaletteManipulator
+    //Class to extract the rest of the required theme colors for Huherko Remote from the vstheme file
+    public class HuherkoPaletteManipulator
     {
         private XmlDocument _xml;
         private ExtendedColorPalette _defaultPalette;
 
 
         //warning, defaultpalette should always contain all the values, because when is loaded there is no default palette (parameter is null
-        public MremoteNGPaletteManipulator(byte[] file, ExtendedColorPalette? defaultPalette = null)
+        public HuherkoPaletteManipulator(byte[] file, ExtendedColorPalette? defaultPalette = null)
         {
             _xml = SecureXmlHelper.LoadXmlFromString(new StreamReader(new MemoryStream(file)).ReadToEnd());
             _defaultPalette = defaultPalette ?? new ExtendedColorPalette();
         }
 
 
-        //Load the colors for the mRemoteNG own components as Dockpanel only have a menus and docks palette
+        //Load the colors for the Huherko Remote own components as Dockpanel only have a menus and docks palette
         public ExtendedColorPalette getColors()
         {
             ExtendedColorPalette newPalette = new();

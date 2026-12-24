@@ -1,10 +1,10 @@
 ﻿using System;
 using System.IO;
 using System.Runtime.Versioning;
-using mRemoteNG.Config.Settings.Store;
-using mRemoteNG.Security.KeyManagement;
+using HuherkoRemote.Config.Settings.Store;
+using HuherkoRemote.Security.KeyManagement;
 
-namespace mRemoteNG.Config.Settings
+namespace HuherkoRemote.Config.Settings
 {
     /// <summary>
     /// Manages the initialization and lifecycle of the dev-only options repository.
@@ -84,11 +84,11 @@ namespace mRemoteNG.Config.Settings
         {
             try
             {
-                string keystorePath = Path.Combine(settingsPath, "mremoteng.keystore.json");
+                string keystorePath = Path.Combine(settingsPath, "HuherkoRemote.keystore.json");
                 if (!File.Exists(keystorePath))
                     return null;
 
-                string dpapiFilePath = Path.Combine(settingsPath, "mremoteng.dpapi.bin");
+                string dpapiFilePath = Path.Combine(settingsPath, "HuherkoRemote.dpapi.bin");
                 DpapiMasterKeyProvider dpapiProvider = new(dpapiFilePath);
                 if (!dpapiProvider.IsAvailable)
                     return null;

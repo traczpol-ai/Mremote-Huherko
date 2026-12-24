@@ -1,21 +1,21 @@
 ﻿using System.ComponentModel;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
-using mRemoteNG.Themes;
+using HuherkoRemote.Themes;
 
-namespace mRemoteNG.UI.Controls
+namespace HuherkoRemote.UI.Controls
 {
     [SupportedOSPlatform("windows")]
-    public partial class MrngPictureBox : PictureBox
+    public partial class HuherkoPictureBox : PictureBox
     {
         private ThemeManager _themeManager;
 
-        public MrngPictureBox()
+        public HuherkoPictureBox()
         {
             ThemeManager.getInstance().SubscribeUntilDisposed(this, OnCreateControl);
         }
 
-        public MrngPictureBox(IContainer container)
+        public HuherkoPictureBox(IContainer container)
         {
             container.Add(this);
 

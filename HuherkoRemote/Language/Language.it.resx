@@ -475,11 +475,11 @@ Creazione di un nuovo file delle connessioni.</value>
   <data name="FilterApplication" xml:space="preserve">
     <value>Applicazioni (*.exe)</value>
   </data>
-  <data name="FiltermRemoteCSV" xml:space="preserve">
-    <value>File CSV mRemote (*.csv)</value>
+  <data name="FilterConnectionsCsv" xml:space="preserve">
+    <value>File CSV Huherko Remote (*.csv)</value>
   </data>
-  <data name="FiltermRemoteXML" xml:space="preserve">
-    <value>File XML mRemote (*.xml)</value>
+  <data name="FilterConnectionsXml" xml:space="preserve">
+    <value>File XML Huherko Remote (*.xml)</value>
   </data>
   <data name="FilterRDP" xml:space="preserve">
     <value>File RDP (*.rdp)</value>

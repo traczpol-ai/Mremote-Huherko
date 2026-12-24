@@ -1,13 +1,13 @@
 using System;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Connection.Protocol.RAW;
-using mRemoteNG.Connection.Protocol.Rlogin;
-using mRemoteNG.Connection.Protocol.Serial;
-using mRemoteNG.Connection.Protocol.SSH;
-using mRemoteNG.Connection.Protocol.Telnet;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Connection.Protocol.RAW;
+using HuherkoRemote.Connection.Protocol.Rlogin;
+using HuherkoRemote.Connection.Protocol.Serial;
+using HuherkoRemote.Connection.Protocol.SSH;
+using HuherkoRemote.Connection.Protocol.Telnet;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Connection.Protocol
+namespace HuherkoRemote.Tests.Connection.Protocol
 {
     [TestFixture]
     public class PuttyLogOffTests

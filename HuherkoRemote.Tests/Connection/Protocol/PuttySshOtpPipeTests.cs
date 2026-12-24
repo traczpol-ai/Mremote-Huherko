@@ -5,12 +5,12 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using mRemoteNG.App;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Messages;
+using HuherkoRemote.App;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Messages;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Connection.Protocol
+namespace HuherkoRemote.Tests.Connection.Protocol
 {
     /// <summary>
     /// The pipe which hands the SSH one-time password to PuTTY's authentication plugin. The tests play the part of

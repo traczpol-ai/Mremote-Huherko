@@ -1,4 +1,4 @@
-﻿namespace mRemoteNG.Plugins;
+﻿namespace HuherkoRemote.Plugins;
 
 public sealed record PluginCatalogEntry(
     string PluginId,

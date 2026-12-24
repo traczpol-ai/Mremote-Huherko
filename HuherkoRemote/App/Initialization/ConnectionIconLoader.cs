@@ -1,10 +1,10 @@
 ﻿using System;
 using System.IO;
 using System.Runtime.Versioning;
-using mRemoteNG.Connection;
+using HuherkoRemote.Connection;
 
 
-namespace mRemoteNG.App.Initialization
+namespace HuherkoRemote.App.Initialization
 {
     [SupportedOSPlatform("windows")]
     public class ConnectionIconLoader

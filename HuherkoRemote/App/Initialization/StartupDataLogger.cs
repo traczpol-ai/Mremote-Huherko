@@ -3,10 +3,10 @@ using System.Management;
 using System.Runtime.Versioning;
 using System.Threading;
 using System.Windows.Forms;
-using mRemoteNG.Messages;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Resources.Language;
 
-namespace mRemoteNG.App.Initialization
+namespace HuherkoRemote.App.Initialization
 {
     [SupportedOSPlatform("windows")]
     public class StartupDataLogger(MessageCollector messageCollector)

@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Runtime.Versioning;
-using mRemoteNG.Config.DataProviders;
-using mRemoteNG.Config.Serializers.CredentialProviderSerializer;
-using mRemoteNG.Credential;
+using HuherkoRemote.Config.DataProviders;
+using HuherkoRemote.Config.Serializers.CredentialProviderSerializer;
+using HuherkoRemote.Credential;
 
-namespace mRemoteNG.Config
+namespace HuherkoRemote.Config
 {
     public class CredentialRepositoryListLoader : ILoader<IEnumerable<ICredentialRepository>>
     {

@@ -4,14 +4,14 @@ using System.Linq;
 using System.Reflection;
 using System.Threading;
 using System.Windows.Forms;
-using mRemoteNG.App;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Messages;
+using HuherkoRemote.App;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Messages;
 using NSubstitute;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Connection
+namespace HuherkoRemote.Tests.Connection
 {
     [TestFixture]
     public class ConnectionInitiatorTests

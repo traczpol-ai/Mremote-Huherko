@@ -3,7 +3,7 @@ using System.Runtime.InteropServices;
 using System.Security;
 using System.Text.RegularExpressions;
 
-namespace mRemoteNG.Security
+namespace HuherkoRemote.Security
 {
     public static class SecureStringExtensions
     {

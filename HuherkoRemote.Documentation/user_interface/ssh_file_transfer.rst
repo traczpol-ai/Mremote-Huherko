@@ -7,7 +7,7 @@ SSH File Transfer
 SSH File Transfer uploads a file to a remote host over SSH, using either
 **SFTP** or **SCP**. It only uploads, and one file at a time.
 
-SSH File Transfer is a plugin, ``mRp.SshTransfer.dll``. It comes with Huherko Remote. See `Turning the plugin off`_.
+SSH File Transfer is a plugin, ``HuherkoRemote.Plugins.SshTransfer.dll``. It comes with Huherko Remote. See `Turning the plugin off`_.
 
 Prerequisites
 =============

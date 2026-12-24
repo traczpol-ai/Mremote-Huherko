@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace mRemoteNG.UI.Menu.msMultiSSH
+namespace HuherkoRemote.UI.Menu.msMultiSSH
 {
     public partial class multiSsh : ToolStripMenuItem
     {

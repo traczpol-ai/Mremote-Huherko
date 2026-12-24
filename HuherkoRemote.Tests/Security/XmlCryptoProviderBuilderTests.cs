@@ -1,13 +1,13 @@
 ﻿using System;
 using System.Xml.Linq;
-using mRemoteNG.Config.Serializers.ConnectionSerializers.Xml;
-using mRemoteNG.Security;
-using mRemoteNG.Security.Factories;
-using mRemoteNG.Security.SymmetricEncryption;
+using HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml;
+using HuherkoRemote.Security;
+using HuherkoRemote.Security.Factories;
+using HuherkoRemote.Security.SymmetricEncryption;
 using NUnit.Framework;
 
 
-namespace mRemoteNGTests.Security
+namespace HuherkoRemote.Tests.Security
 {
     public class XmlCryptoProviderBuilderTests
     {
@@ -92,7 +92,7 @@ namespace mRemoteNGTests.Security
         [Test]
         public void AConnectionsFileWithAnEndlessKeyDerivationIsRefused()
         {
-            string xml = mRemoteNGTests.Properties.Resources.confCons_v2_6.Replace("KdfIterations=\"1000\"", "KdfIterations=\"2147483647\"");
+            string xml = HuherkoRemote.Tests.Properties.Resources.confCons_v2_6.Replace("KdfIterations=\"1000\"", "KdfIterations=\"2147483647\"");
             Assume.That(xml, Does.Contain("2147483647"));
             XmlConnectionsDeserializer deserializer = new();
 

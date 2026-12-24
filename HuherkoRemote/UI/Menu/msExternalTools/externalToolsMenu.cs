@@ -6,11 +6,11 @@ using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using mRemoteNG.UI.Window;
-using mRemoteNG.UI.Forms;
-using mRemoteNG.UI.Panels;
+using HuherkoRemote.UI.Window;
+using HuherkoRemote.UI.Forms;
+using HuherkoRemote.UI.Panels;
 
-namespace mRemoteNG.UI.Menu.msExternalTools
+namespace HuherkoRemote.UI.Menu.msExternalTools
 {
     public partial class externalToolsMenu : ToolStripMenuItem
     {

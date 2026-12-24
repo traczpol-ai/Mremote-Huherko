@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace mRemoteNG.PluginContracts;
+namespace HuherkoRemote.PluginContracts;
 
 public interface IConnectionImportService
 {

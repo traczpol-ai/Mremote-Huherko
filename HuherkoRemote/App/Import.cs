@@ -2,15 +2,15 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Windows.Forms;
-using mRemoteNG.Config.Import;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Container;
-using mRemoteNG.Tools;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Config.Import;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Container;
+using HuherkoRemote.Tools;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.App
+namespace HuherkoRemote.App
 {
     [SupportedOSPlatform("windows")]
     public static class Import
@@ -27,8 +27,8 @@ namespace mRemoteNG.App
 
                     List<string> fileTypes = new();
                     fileTypes.AddRange(new[] {Language.FilterAllImportable, "*.xml;*.rdp;*.rdg;*.dat;*.csv;*.rtsz"});
-                    fileTypes.AddRange(new[] {Language.FiltermRemoteXML, "*.xml"});
-                    fileTypes.AddRange(new[] {Language.FiltermRemoteCSV, "*.csv"});
+                    fileTypes.AddRange(new[] {Language.FilterConnectionsXml, "*.xml"});
+                    fileTypes.AddRange(new[] {Language.FilterConnectionsCsv, "*.csv"});
                     fileTypes.AddRange(new[] {Language.FilterRDP, "*.rdp"});
                     fileTypes.AddRange(new[] {Language.FilterRdgFiles, "*.rdg"});
                     fileTypes.AddRange(new[] {Language.FilterPuttyConnectionManager, "*.dat"});
@@ -68,7 +68,7 @@ namespace mRemoteNG.App
                         openFileDialog.Multiselect = false;
 
                         List<string> fileTypes = new();
-                        fileTypes.AddRange(new[] {Language.FiltermRemoteRemoteDesktopManagerCSV, "*.csv"});
+                        fileTypes.AddRange(new[] {Language.FilterRemoteDesktopManagerCsv, "*.csv"});
 
                         openFileDialog.Filter = string.Join("|", fileTypes.ToArray());
 
@@ -167,9 +167,9 @@ namespace mRemoteNG.App
             switch (extension.ToLowerInvariant())
             {
                 case ".xml":
-                    return new MRemoteNGXmlImporter();
+                    return new NativeXmlImporter();
                 case ".csv":
-                    return new MRemoteNGCsvImporter();
+                    return new NativeCsvImporter();
                 case ".rdp":
                     return new RemoteDesktopConnectionImporter();
                 case ".rdg":

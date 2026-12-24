@@ -3,14 +3,14 @@ using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Threading;
-using mRemoteNG.Plugins.SshTransfer.Tests.Support;
+using HuherkoRemote.Plugins.SshTransfer.Tests.Support;
 using NUnit.Framework;
 using Renci.SshNet;
 
-namespace mRemoteNG.Plugins.SshTransfer.Tests;
+namespace HuherkoRemote.Plugins.SshTransfer.Tests;
 
 /// <summary>
-/// Uploads to a real test server, set by the MRNG_SFTP_* environment variables. Without them every
+/// Uploads to a real test server, set by the HUHERKO_SFTP_* environment variables. Without them every
 /// test is ignored. Use a test account only. Nothing is deleted on the server: the names of the files
 /// created there start with "prnew13-" and are written to the test output.
 /// </summary>
@@ -27,7 +27,7 @@ public class SftpRealServerTests
     private RecordingMessages _messages;
     private RecordingView _view;
 
-    private static string Setting(string name) => Environment.GetEnvironmentVariable("MRNG_SFTP_" + name);
+    private static string Setting(string name) => Environment.GetEnvironmentVariable("HUHERKO_SFTP_" + name);
 
     private static int LargeFileBytes =>
         (int.TryParse(Setting("LARGE_MB"), out int megabytes) && megabytes > 0 ? megabytes : 100) * 1024 * 1024;
@@ -42,7 +42,7 @@ public class SftpRealServerTests
         _port = int.TryParse(Setting("PORT"), out int port) ? port : 22;
         if (string.IsNullOrEmpty(_host) || string.IsNullOrEmpty(_user) || string.IsNullOrEmpty(_password) || string.IsNullOrEmpty(_directory))
         {
-            Assert.Ignore("No test server: set MRNG_SFTP_HOST, MRNG_SFTP_USER, MRNG_SFTP_PASSWORD and MRNG_SFTP_DIR.");
+            Assert.Ignore("No test server: set HUHERKO_SFTP_HOST, HUHERKO_SFTP_USER, HUHERKO_SFTP_PASSWORD and HUHERKO_SFTP_DIR.");
         }
 
         _log = new EventLog();
@@ -160,7 +160,7 @@ public class SftpRealServerTests
         string denied = Setting("DENIED_DIR")?.TrimEnd('/');
         if (string.IsNullOrEmpty(denied))
         {
-            Assert.Ignore("Set MRNG_SFTP_DENIED_DIR to a directory the test account cannot write to.");
+            Assert.Ignore("Set HUHERKO_SFTP_DENIED_DIR to a directory the test account cannot write to.");
         }
 
         using TemporaryFile file = new(1024);

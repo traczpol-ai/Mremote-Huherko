@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace mRemoteNG.Tools
+namespace HuherkoRemote.Tools
 {
 	/// <summary>
 	/// Represents an action that will be executed when the <see cref="Dispose"/>

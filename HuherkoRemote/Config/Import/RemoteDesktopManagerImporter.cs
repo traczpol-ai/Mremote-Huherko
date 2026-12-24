@@ -2,15 +2,15 @@
 
 using System.IO;
 using System.Runtime.Versioning;
-using mRemoteNG.App;
-using mRemoteNG.Config.DataProviders;
-using mRemoteNG.Config.Serializers.ConnectionSerializers.Csv.RemoteDesktopManager;
-using mRemoteNG.Container;
-using mRemoteNG.Messages;
+using HuherkoRemote.App;
+using HuherkoRemote.Config.DataProviders;
+using HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv.RemoteDesktopManager;
+using HuherkoRemote.Container;
+using HuherkoRemote.Messages;
 
 #endregion
 
-namespace mRemoteNG.Config.Import
+namespace HuherkoRemote.Config.Import
 {
     [SupportedOSPlatform("windows")]
     public class RemoteDesktopManagerImporter : IConnectionImporter<string>

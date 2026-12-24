@@ -5,20 +5,20 @@ using System.Drawing;
 using System.Net.NetworkInformation;
 using System.Threading;
 using System.Windows.Forms;
-using mRemoteNG.App;
-using mRemoteNG.Connection;
-using mRemoteNG.Container;
-using mRemoteNG.Messages;
-using mRemoteNG.Properties;
-using mRemoteNG.Themes;
-using mRemoteNG.Tree.Root;
-using mRemoteNG.UI.Controls.ConnectionInfoPropertyGrid;
+using HuherkoRemote.App;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Container;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Themes;
+using HuherkoRemote.Tree.Root;
+using HuherkoRemote.UI.Controls.ConnectionInfoPropertyGrid;
 using WeifenLuo.WinFormsUI.Docking;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 
 
-namespace mRemoteNG.UI.Window
+namespace HuherkoRemote.UI.Window
 {
     [SupportedOSPlatform("windows")]
     public class ConfigWindow : BaseWindow
@@ -641,7 +641,7 @@ namespace mRemoteNG.UI.Window
             try
             {
                 _btnHostStatus.Image = Properties.Resources.HostStatus_Check;
-                // To check status, ConnectionInfo must be an mRemoteNG.Connection.Info that is not a container
+                // To check status, ConnectionInfo must be an HuherkoRemote.Connection.Info that is not a container
                 if (connectionInfo is not ConnectionInfo info) return;
                 if (info.IsContainer) return;
 

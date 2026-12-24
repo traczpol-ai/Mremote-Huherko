@@ -1,7 +1,7 @@
-﻿using mRemoteNG.Tools;
-using mRemoteNG.Resources.Language;
+﻿using HuherkoRemote.Tools;
+using HuherkoRemote.Resources.Language;
 
-namespace mRemoteNG.Connection.Protocol
+namespace HuherkoRemote.Connection.Protocol
 {
     public enum ProtocolType
     {

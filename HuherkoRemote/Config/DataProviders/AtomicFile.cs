@@ -2,7 +2,7 @@
 using System.IO;
 using System.Text;
 
-namespace mRemoteNG.Config.DataProviders
+namespace HuherkoRemote.Config.DataProviders
 {
     /// <summary>Replaces a file only after its complete new contents have reached the filesystem.</summary>
     public static class AtomicFile

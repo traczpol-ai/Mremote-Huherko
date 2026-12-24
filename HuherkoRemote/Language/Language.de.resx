@@ -533,11 +533,11 @@ Starte mit neuer Datei.</value>
   <data name="FilterApplication" xml:space="preserve">
     <value>Application Dateien (*.exe)</value>
   </data>
-  <data name="FiltermRemoteCSV" xml:space="preserve">
-    <value>mRemote-CSV-Dateien (*.csv)</value>
+  <data name="FilterConnectionsCsv" xml:space="preserve">
+    <value>Huherko Remote-CSV-Dateien (*.csv)</value>
   </data>
-  <data name="FiltermRemoteXML" xml:space="preserve">
-    <value>mRemote-XML-Dateien (*.xml)</value>
+  <data name="FilterConnectionsXml" xml:space="preserve">
+    <value>Huherko Remote-XML-Dateien (*.xml)</value>
   </data>
   <data name="FilterRDP" xml:space="preserve">
     <value>RDP-Dateien (*.rdp)</value>

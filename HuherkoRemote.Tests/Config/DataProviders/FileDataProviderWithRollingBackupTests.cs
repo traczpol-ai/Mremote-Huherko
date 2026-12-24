@@ -1,10 +1,10 @@
 ﻿using System.IO;
 using System.Threading;
-using mRemoteNG.Config.DataProviders;
-using mRemoteNGTests.TestHelpers;
+using HuherkoRemote.Config.DataProviders;
+using HuherkoRemote.Tests.TestHelpers;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.DataProviders;
+namespace HuherkoRemote.Tests.Config.DataProviders;
 
 public class FileDataProviderWithRollingBackupTests
 {

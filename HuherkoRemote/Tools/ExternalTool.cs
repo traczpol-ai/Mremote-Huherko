@@ -5,16 +5,16 @@ using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Runtime.Versioning;
-using mRemoteNG.App;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Container;
-using mRemoteNG.Messages;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.App;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Container;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Resources.Language;
 
 // ReSharper disable ArrangeAccessorOwnerBody
 
-namespace mRemoteNG.Tools
+namespace HuherkoRemote.Tools
 {
     [SupportedOSPlatform("windows")]
     public class ExternalTool : INotifyPropertyChanged
@@ -99,9 +99,9 @@ namespace mRemoteNG.Tools
 
         public ConnectionInfo ConnectionInfo { get; set; } = new ConnectionInfo(); // Initialize to avoid CS8618
 
-        public Icon Icon => File.Exists(FileName) ? MiscTools.GetIconFromFile(FileName) ?? Properties.Resources.mRemoteNG_Icon : Properties.Resources.mRemoteNG_Icon;
+        public Icon Icon => File.Exists(FileName) ? MiscTools.GetIconFromFile(FileName) ?? Properties.Resources.HuherkoRemote_Icon : Properties.Resources.HuherkoRemote_Icon;
 
-        public Image Image => Icon?.ToBitmap() ?? Properties.Resources.mRemoteNG_Icon.ToBitmap();
+        public Image Image => Icon?.ToBitmap() ?? Properties.Resources.HuherkoRemote_Icon.ToBitmap();
 
         #endregion
 

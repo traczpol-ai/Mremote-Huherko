@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using System.Security;
 using System.Xml.Linq;
-using mRemoteNG.Credential;
-using mRemoteNG.Security;
+using HuherkoRemote.Credential;
+using HuherkoRemote.Security;
 
-namespace mRemoteNG.Config.Serializers.CredentialSerializer
+namespace HuherkoRemote.Config.Serializers.CredentialSerializer
 {
     public class XmlCredentialPasswordEncryptorDecorator : ISecureSerializer<IEnumerable<ICredentialRecord>, string>
     {

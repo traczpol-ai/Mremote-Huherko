@@ -1,10 +1,10 @@
 ﻿using System;
 using System.IO;
-using mRemoteNG.Themes;
+using HuherkoRemote.Themes;
 using NUnit.Framework;
 using WeifenLuo.WinFormsUI.Docking;
 
-namespace mRemoteNGTests.Themes;
+namespace HuherkoRemote.Tests.Themes;
 
 [TestFixture]
 public class ThemeSerializerTests
@@ -39,7 +39,7 @@ public class ThemeSerializerTests
     [Test]
     public void SaveToXmlFile_WithValidBaseThemeUri_CopiesThemeToSameDirectory()
     {
-        string testDirectory = Path.Combine(Path.GetTempPath(), "mRemoteNGTests", Guid.NewGuid().ToString("N"));
+        string testDirectory = Path.Combine(Path.GetTempPath(), "HuherkoRemote.Tests", Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(testDirectory);
         string baseThemePath = Path.Combine(testDirectory, "base.vstheme");
         string expectedPath = Path.Combine(testDirectory, "newTheme.vstheme");

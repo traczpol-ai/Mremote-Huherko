@@ -2,9 +2,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using mRemoteNG.Tools.CustomCollections;
+using HuherkoRemote.Tools.CustomCollections;
 
-namespace mRemoteNG.Credential.Repositories
+namespace HuherkoRemote.Credential.Repositories
 {
     public class CredentialRepositoryList : ICredentialRepositoryList
     {

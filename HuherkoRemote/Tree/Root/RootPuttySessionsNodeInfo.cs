@@ -1,9 +1,9 @@
-﻿using mRemoteNG.Properties;
-using mRemoteNG.Tools;
-using mRemoteNG.Resources.Language;
+﻿using HuherkoRemote.Properties;
+using HuherkoRemote.Tools;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Tree.Root
+namespace HuherkoRemote.Tree.Root
 {
     [SupportedOSPlatform("windows")]
     public class RootPuttySessionsNodeInfo : RootNodeInfo

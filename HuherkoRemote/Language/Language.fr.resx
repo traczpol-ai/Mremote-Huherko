@@ -545,11 +545,11 @@ Voir l'article de support Microsoft http://support.microsoft.com/kb/811833 pour 
   <data name="FilterApplication" xml:space="preserve">
     <value>Applications (*.exe)</value>
   </data>
-  <data name="FiltermRemoteCSV" xml:space="preserve">
-    <value>Fichiers CSV mRemoteNG (*.csv)</value>
+  <data name="FilterConnectionsCsv" xml:space="preserve">
+    <value>Fichiers CSV Huherko Remote (*.csv)</value>
   </data>
-  <data name="FiltermRemoteXML" xml:space="preserve">
-    <value>Fichiers XML mRemoteNG (*.xml)</value>
+  <data name="FilterConnectionsXml" xml:space="preserve">
+    <value>Fichiers XML Huherko Remote (*.xml)</value>
   </data>
   <data name="FilterPuttyConnectionManager" xml:space="preserve">
     <value>Fichiers du gestionnaire de connexions PuTTY</value>
@@ -857,11 +857,11 @@ Voir l'article de support Microsoft http://support.microsoft.com/kb/811833 pour 
   <data name="MoveUp" xml:space="preserve">
     <value>Déplacer vers le haut</value>
   </data>
-  <data name="MremoteNgCsv" xml:space="preserve">
-    <value>CSV mRemoteNG</value>
+  <data name="NativeCsv" xml:space="preserve">
+    <value>CSV Huherko Remote</value>
   </data>
-  <data name="MremoteNgXml" xml:space="preserve">
-    <value>XML mRemoteNG</value>
+  <data name="NativeXml" xml:space="preserve">
+    <value>XML Huherko Remote</value>
   </data>
   <data name="MyCurrentWindowsCreds" xml:space="preserve">
     <value>Mes identifiants de connexion actuels (informations de connexion Windows)</value>
@@ -1959,13 +1959,13 @@ Huherko Remote va se fermer et l'installation va commencer.</value>
   <data name="ExceptionMessage" xml:space="preserve">
     <value>Message de l'exception</value>
   </data>
-  <data name="mRemoteNGUnhandledException" xml:space="preserve">
+  <data name="ApplicationUnhandledException" xml:space="preserve">
     <value>Exception non gérée Huherko Remote</value>
   </data>
   <data name="UnhandledExceptionOccured" xml:space="preserve">
     <value>Une exception non gérée s'est produite</value>
   </data>
-  <data name="ExceptionForcesmRemoteNGToClose" xml:space="preserve">
+  <data name="ExceptionForcesApplicationToClose" xml:space="preserve">
     <value>Cette exception va forcer la fermeture de Huherko Remote</value>
   </data>
   <data name="CopyHostname" xml:space="preserve">

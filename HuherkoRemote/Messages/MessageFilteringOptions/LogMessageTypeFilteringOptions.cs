@@ -1,6 +1,6 @@
-﻿using mRemoteNG.Properties;
+﻿using HuherkoRemote.Properties;
 
-namespace mRemoteNG.Messages.MessageFilteringOptions
+namespace HuherkoRemote.Messages.MessageFilteringOptions
 {
     public class LogMessageTypeFilteringOptions : IMessageTypeFilteringOptions
     {

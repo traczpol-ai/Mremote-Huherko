@@ -1,15 +1,15 @@
-﻿using mRemoteNG.App;
-using mRemoteNG.Tools;
+﻿using HuherkoRemote.App;
+using HuherkoRemote.Tools;
 using System;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using mRemoteNG.UI.Tabs;
+using HuherkoRemote.UI.Tabs;
 using System.Runtime.Versioning;
 
 // ReSharper disable UnusedMember.Local
 
-namespace mRemoteNG.Connection.Protocol
+namespace HuherkoRemote.Connection.Protocol
 {
     [SupportedOSPlatform("windows")]
     public abstract class ProtocolBase : IDisposable

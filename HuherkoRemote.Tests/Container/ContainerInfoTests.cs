@@ -1,13 +1,13 @@
 ﻿using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
-using mRemoteNG.Connection;
-using mRemoteNG.Container;
-using mRemoteNGTests.TestHelpers;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Container;
+using HuherkoRemote.Tests.TestHelpers;
 using NUnit.Framework;
 
 
-namespace mRemoteNGTests.Container
+namespace HuherkoRemote.Tests.Container
 {
 	public class ContainerInfoTests
     {

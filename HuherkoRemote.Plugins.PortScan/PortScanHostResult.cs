@@ -1,4 +1,4 @@
-namespace mRemoteNG.Plugins.PortScan;
+namespace HuherkoRemote.Plugins.PortScan;
 
 internal sealed class PortScanHostResult
 {

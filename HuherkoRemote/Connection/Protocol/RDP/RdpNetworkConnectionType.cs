@@ -1,7 +1,7 @@
-﻿using mRemoteNG.Resources.Language;
-using mRemoteNG.Tools;
+﻿using HuherkoRemote.Resources.Language;
+using HuherkoRemote.Tools;
 
-namespace mRemoteNG.Connection.Protocol.RDP
+namespace HuherkoRemote.Connection.Protocol.RDP
 {
     /// <summary>
     /// Indicates the speed of the connection between the

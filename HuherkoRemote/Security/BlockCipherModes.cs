@@ -1,6 +1,6 @@
 ﻿// ReSharper disable InconsistentNaming
 
-namespace mRemoteNG.Security
+namespace HuherkoRemote.Security
 {
     public enum BlockCipherModes
     {

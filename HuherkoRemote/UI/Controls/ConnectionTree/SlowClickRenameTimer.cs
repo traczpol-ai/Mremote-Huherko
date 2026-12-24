@@ -2,7 +2,7 @@
 using System.Windows.Forms;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.UI.Controls.ConnectionTree
+namespace HuherkoRemote.UI.Controls.ConnectionTree
 {
     /// <summary>
     /// Concrete <see cref="ISlowClickRenameTimer"/> backed by a <see cref="System.Windows.Forms.Timer"/>.

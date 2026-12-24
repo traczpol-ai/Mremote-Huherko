@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Runtime.Versioning;
-using mRemoteNG.App;
-using mRemoteNG.Config.DataProviders;
-using mRemoteNG.Config.Serializers.ConnectionSerializers.Csv;
-using mRemoteNG.Security;
-using mRemoteNG.Tree;
+using HuherkoRemote.App;
+using HuherkoRemote.Config.DataProviders;
+using HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tree;
 
-namespace mRemoteNG.Config.Connections
+namespace HuherkoRemote.Config.Connections
 {
     [SupportedOSPlatform("windows")]
     public class CsvConnectionsSaver : ISaver<ConnectionTreeModel>
@@ -27,7 +27,7 @@ namespace mRemoteNG.Config.Connections
 
         public void Save(ConnectionTreeModel connectionTreeModel, string propertyNameTrigger = "")
         {
-            CsvConnectionsSerializerMremotengFormat csvConnectionsSerializer =
+            CsvConnectionsSerializerNativeFormat csvConnectionsSerializer =
                 new(_saveFilter, Runtime.CredentialProviderCatalog);
             FileDataProvider dataProvider = new(_connectionFileName);
             string csvContent = csvConnectionsSerializer.Serialize(connectionTreeModel);

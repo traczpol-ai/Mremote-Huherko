@@ -1,20 +1,20 @@
 ﻿using System;
 using System.IO;
-using mRemoteNG.Config;
-using mRemoteNG.Config.Connections;
-using mRemoteNG.Security;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.Config;
+using HuherkoRemote.Config.Connections;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Connections;
+namespace HuherkoRemote.Tests.Config.Connections;
 
 public class XmlConnectionsSaveFailureTests
 {
     [Test]
     public void FailedDestinationWriteCannotBeReportedAsSuccessfulSave()
     {
-        string directory = Path.Combine(Path.GetTempPath(), "mrng-save-failure-" + Guid.NewGuid().ToString("N"));
+        string directory = Path.Combine(Path.GetTempPath(), "huherko-save-failure-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(directory);
         string destination = Path.Combine(directory, "connections.xml");
         Directory.CreateDirectory(destination); // A directory cannot be atomically replaced by the saved file.

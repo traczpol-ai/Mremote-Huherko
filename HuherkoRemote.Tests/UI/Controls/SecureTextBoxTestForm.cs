@@ -1,6 +1,6 @@
 ﻿using System.Windows.Forms;
 
-namespace mRemoteNGTests.UI.Controls
+namespace HuherkoRemote.Tests.UI.Controls
 {
     public partial class SecureTextBoxTestForm : Form
     {

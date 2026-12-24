@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using System.Threading;
 using System.Windows.Forms;
-using mRemoteNG.UI.Forms.OptionsPages;
-using mRemoteNGTests.TestHelpers;
+using HuherkoRemote.UI.Forms.OptionsPages;
+using HuherkoRemote.Tests.TestHelpers;
 using System.Linq;
 
-namespace mRemoteNGTests.UI.Forms
+namespace HuherkoRemote.Tests.UI.Forms
 {
     [TestFixture]
     [Apartment(ApartmentState.STA)]
@@ -59,7 +59,7 @@ namespace mRemoteNGTests.UI.Forms
 
             if (pnlMain.Controls.Count > 0)
             {
-                var optionsPage = pnlMain.Controls[0] as mRemoteNG.UI.Forms.OptionsPages.OptionsPage;
+                var optionsPage = pnlMain.Controls[0] as HuherkoRemote.UI.Forms.OptionsPages.OptionsPage;
                 Assert.That(optionsPage, Is.Not.Null);
 
                 // Find a checkbox in the options page (Controls.Find throws on an empty key)

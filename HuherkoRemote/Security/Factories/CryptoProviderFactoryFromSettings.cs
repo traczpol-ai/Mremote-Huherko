@@ -1,6 +1,6 @@
-﻿using mRemoteNG.Properties;
+﻿using HuherkoRemote.Properties;
 
-namespace mRemoteNG.Security.Factories
+namespace HuherkoRemote.Security.Factories
 {
     /// <summary>
     /// Builds a password-derived AES/Twofish/Serpent provider from the Options > Security

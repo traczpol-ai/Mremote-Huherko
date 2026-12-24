@@ -1,8 +1,8 @@
 ﻿using System.Collections.Generic;
-using mRemoteNG.Connection;
-using mRemoteNG.PluginContracts;
+using HuherkoRemote.Connection;
+using HuherkoRemote.PluginContracts;
 
-namespace mRemoteNG.Plugins;
+namespace HuherkoRemote.Plugins;
 
 internal sealed class PluginConnectionAdapter(ConnectionInfo connectionInfo) : IPluginConnection
 {

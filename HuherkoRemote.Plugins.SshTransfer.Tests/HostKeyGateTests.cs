@@ -1,10 +1,10 @@
-using mRemoteNG.Plugins.SshTransfer.HostKeys;
-using mRemoteNG.Plugins.SshTransfer.Tests.Support;
+using HuherkoRemote.Plugins.SshTransfer.HostKeys;
+using HuherkoRemote.Plugins.SshTransfer.Tests.Support;
 using NUnit.Framework;
 using Renci.SshNet;
 using Renci.SshNet.Common;
 
-namespace mRemoteNG.Plugins.SshTransfer.Tests;
+namespace HuherkoRemote.Plugins.SshTransfer.Tests;
 
 /// <summary>The verification policy and its adapter to the SSH.NET event, without a network.</summary>
 [TestFixture]

@@ -1,9 +1,9 @@
-using mRemoteNG.Connection;
-using mRemoteNG.Container;
-using mRemoteNG.UI.Controls;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Container;
+using HuherkoRemote.UI.Controls;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.UI.Controls
+namespace HuherkoRemote.Tests.UI.Controls
 {
     [TestFixture]
     public class ExternalToolsToolStripTests

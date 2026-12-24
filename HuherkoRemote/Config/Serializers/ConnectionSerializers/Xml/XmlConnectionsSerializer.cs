@@ -5,13 +5,13 @@ using System.Runtime.Versioning;
 using System.Text;
 using System.Xml;
 using System.Xml.Linq;
-using mRemoteNG.App;
-using mRemoteNG.Connection;
-using mRemoteNG.Security;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.App;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
 
-namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Xml
+namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml
 {
     [SupportedOSPlatform("windows")]
     public class XmlConnectionsSerializer(ICryptographyProvider cryptographyProvider,

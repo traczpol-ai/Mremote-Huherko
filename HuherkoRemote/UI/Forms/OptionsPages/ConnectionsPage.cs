@@ -1,14 +1,14 @@
 ﻿using System;
 using System.ComponentModel;
-using mRemoteNG.App;
-using mRemoteNG.Config;
-using mRemoteNG.Config.Connections;
-using mRemoteNG.Properties;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.App;
+using HuherkoRemote.Config;
+using HuherkoRemote.Config.Connections;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
-using mRemoteNG.Config.Settings.Registry;
+using HuherkoRemote.Config.Settings.Registry;
 
-namespace mRemoteNG.UI.Forms.OptionsPages
+namespace HuherkoRemote.UI.Forms.OptionsPages
 {
     [SupportedOSPlatform("windows")]
     public sealed partial class ConnectionsPage

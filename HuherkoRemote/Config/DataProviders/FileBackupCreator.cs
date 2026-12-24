@@ -1,12 +1,12 @@
 ﻿using System;
 using System.IO;
 using System.Runtime.Versioning;
-using mRemoteNG.App;
-using mRemoteNG.Messages;
-using mRemoteNG.Resources.Language;
-using mRemoteNG.Tools;
+using HuherkoRemote.App;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Resources.Language;
+using HuherkoRemote.Tools;
 
-namespace mRemoteNG.Config.DataProviders
+namespace HuherkoRemote.Config.DataProviders
 {
     public class FileBackupCreator
     {

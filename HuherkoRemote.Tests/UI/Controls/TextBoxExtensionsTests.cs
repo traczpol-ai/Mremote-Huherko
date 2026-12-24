@@ -1,8 +1,8 @@
 ﻿using System.Threading;
-using mRemoteNG.UI;
+using HuherkoRemote.UI;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.UI.Controls
+namespace HuherkoRemote.Tests.UI.Controls
 {
     [TestFixture]
     [Apartment(ApartmentState.STA)]

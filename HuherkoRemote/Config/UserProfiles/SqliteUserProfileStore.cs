@@ -8,14 +8,14 @@ using System.Runtime.Versioning;
 using System.Security;
 using System.Security.Cryptography;
 using Microsoft.Data.Sqlite;
-using mRemoteNG.Security;
+using HuherkoRemote.Security;
 
-namespace mRemoteNG.Config.UserProfiles
+namespace HuherkoRemote.Config.UserProfiles
 {
     [SupportedOSPlatform("windows")]
     public sealed class SqliteUserProfileStore : IUserProvider, IPasswordProvider, IConnectionProfileProvider, IDisposable
     {
-        public const string DatabaseFileName = "mremoteng.profiles.db";
+        public const string DatabaseFileName = "HuherkoRemote.profiles.db";
         private const int PasswordIterations = 210_000;
         private const int PasswordHashLength = 32;
         private const string UserNameParameter = "@name";

@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Tools.WindowsRegistry
+namespace HuherkoRemote.Tools.WindowsRegistry
 {
     [SupportedOSPlatform("windows")]
     public interface IRegistryRead

@@ -1,4 +1,4 @@
-name: Build_and_Release_mR-NB_MultiDeploy
+name: Build_and_Release_NB_MultiDeploy
 # Started by hand only. It creates a draft: nothing is public until someone publishes it.
 # Before publishing, see the open questions in LICENSE_COMPLIANCE.md.
 on:
@@ -112,8 +112,8 @@ jobs:
           dotnet tool install --global dotnet-t4
           # Refresh PATH to include global tools
           $env:PATH += ";$env:USERPROFILE\.dotnet\tools"
-          $ttFile = "$env:GITHUB_WORKSPACE\mRemoteNG\Properties\AssemblyInfo.tt"
-          $generatedFile = "$env:GITHUB_WORKSPACE\mRemoteNG\Properties\AssemblyInfo.cs"
+          $ttFile = "$env:GITHUB_WORKSPACE\HuherkoRemote\Properties\AssemblyInfo.tt"
+          $generatedFile = "$env:GITHUB_WORKSPACE\HuherkoRemote\Properties\AssemblyInfo.cs"
           Write-Host "Transforming T4 template"
           # Delete the committed file so that the check below only sees what t4 wrote
           Remove-Item $generatedFile -ErrorAction Ignore
@@ -137,7 +137,7 @@ jobs:
       - name: (06) Restore NuGet Packages
         shell: pwsh
         run: |
-          $projectPath = "$env:GITHUB_WORKSPACE\mRemoteNG\mRemoteNG.csproj"
+          $projectPath = "$env:GITHUB_WORKSPACE\HuherkoRemote\HuherkoRemote.csproj"
           if ('${{ matrix.deployment }}' -eq 'self-contained') {
             dotnet restore $projectPath -p:Configuration="Release Self-Contained" -p:Platform=${{ matrix.platform }} -p:SelfContained=true -p:RuntimeIdentifier=win-${{ matrix.arch }} -p:PublishReadyToRun=true
           } else {
@@ -148,29 +148,29 @@ jobs:
         if: matrix.deployment == 'framework-dependent'
         shell: pwsh
         run: |
-          & "$env:MSBUILD_EXE" "$Env:GITHUB_WORKSPACE\mRemoteNG\mRemoteNG.csproj" /p:Configuration="Release" /p:Platform=${{ matrix.platform }} /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
+          & "$env:MSBUILD_EXE" "$Env:GITHUB_WORKSPACE\HuherkoRemote\HuherkoRemote.csproj" /p:Configuration="Release" /p:Platform=${{ matrix.platform }} /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
 
       - name: (08) Build Self-Contained Release
         if: matrix.deployment == 'self-contained'
         shell: pwsh
         run: |
-          & "$env:MSBUILD_EXE" "$Env:GITHUB_WORKSPACE\mRemoteNG\mRemoteNG.csproj" /p:Configuration="Release Self-Contained" /p:Platform=${{ matrix.platform }} /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal /p:SelfContained=true /p:RuntimeIdentifier=win-${{ matrix.arch }} /p:PublishDir="$Env:GITHUB_WORKSPACE\mRemoteNG\bin\${{ matrix.platform }}\${{ matrix.arch }}\Release"
+          & "$env:MSBUILD_EXE" "$Env:GITHUB_WORKSPACE\HuherkoRemote\HuherkoRemote.csproj" /p:Configuration="Release Self-Contained" /p:Platform=${{ matrix.platform }} /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal /p:SelfContained=true /p:RuntimeIdentifier=win-${{ matrix.arch }} /p:PublishDir="$Env:GITHUB_WORKSPACE\HuherkoRemote\bin\${{ matrix.platform }}\${{ matrix.arch }}\Release"
 
       # The plugins are framework-dependent libraries in both deployments: the application hosts them.
       - name: (08b) Build plugins into the application
         shell: pwsh
         run: |
           if ('${{ matrix.deployment }}' -eq 'self-contained') {
-            $appOutput = "$Env:GITHUB_WORKSPACE\mRemoteNG\bin\${{ matrix.platform }}\${{ matrix.arch }}\Release"
+            $appOutput = "$Env:GITHUB_WORKSPACE\HuherkoRemote\bin\${{ matrix.platform }}\${{ matrix.arch }}\Release"
           } else {
-            $appOutput = "$Env:GITHUB_WORKSPACE\mRemoteNG\bin\${{ matrix.platform }}\Release"
+            $appOutput = "$Env:GITHUB_WORKSPACE\HuherkoRemote\bin\${{ matrix.platform }}\Release"
           }
 
-          & "$env:MSBUILD_EXE" "$Env:GITHUB_WORKSPACE\mRemoteNG.Plugins.proj" /restore /p:Configuration=Release /p:Platform=${{ matrix.platform }} /p:AppOutputDirectory="$appOutput" /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
+          & "$env:MSBUILD_EXE" "$Env:GITHUB_WORKSPACE\HuherkoRemote.Plugins.proj" /restore /p:Configuration=Release /p:Platform=${{ matrix.platform }} /p:AppOutputDirectory="$appOutput" /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
           if ($LASTEXITCODE -ne 0) { throw "Plugin build failed with exit code $LASTEXITCODE" }
 
           foreach ($plugin in 'ARD', 'AWS', 'MultiAddress', 'PortScan', 'SshTransfer') {
-            if (-not (Test-Path "$appOutput\Plugins\mRp.$plugin.dll")) { throw "The plugin mRp.$plugin is not in '$appOutput\Plugins'." }
+            if (-not (Test-Path "$appOutput\Plugins\HuherkoRemote.Plugins.$plugin.dll")) { throw "The plugin HuherkoRemote.Plugins.$plugin is not in '$appOutput\Plugins'." }
           }
 
       # SQL Server is reached through an ODBC driver that the user installs. The closed libraries of Microsoft
@@ -178,7 +178,7 @@ jobs:
       - name: (09) Validate that no closed SQL Server library is included
         shell: pwsh
         run: |
-          $outputDir = "$Env:GITHUB_WORKSPACE\mRemoteNG\bin\${{ matrix.platform }}"
+          $outputDir = "$Env:GITHUB_WORKSPACE\HuherkoRemote\bin\${{ matrix.platform }}"
           $closed = @(Get-ChildItem $outputDir -File -Recurse | Where-Object Name -match '^(Microsoft\.Data\.SqlClient|msodbcsql|sni\.dll)')
           if ($closed.Count -gt 0) { throw "The build contains a closed library for SQL Server: $($closed.FullName -join ', ')" }
 
@@ -186,7 +186,7 @@ jobs:
         if: matrix.deployment == 'self-contained'
         shell: pwsh
         run: |
-          $publishDir = "$Env:GITHUB_WORKSPACE\mRemoteNG\bin\${{ matrix.platform }}\${{ matrix.arch }}\Release"
+          $publishDir = "$Env:GITHUB_WORKSPACE\HuherkoRemote\bin\${{ matrix.platform }}\${{ matrix.arch }}\Release"
 
           # Third-party NuGet DLLs must be routed into Assemblies\, matching framework-dependent layout.
           $odbcPath = Join-Path $publishDir "Assemblies\System.Data.Odbc.dll"
@@ -210,19 +210,19 @@ jobs:
           }
 
           # Satellite assemblies must be relocated under Languages\<culture>\.
-          $sampleSatellitePath = Join-Path $publishDir "Languages\de\mRemoteNG.resources.dll"
+          $sampleSatellitePath = Join-Path $publishDir "Languages\de\HuherkoRemote.resources.dll"
           if (-not (Test-Path $sampleSatellitePath)) {
             throw "Expected satellite assembly at '$sampleSatellitePath' in self-contained publish."
           }
 
           # The shared plugin contracts assembly remains in Assemblies\, matching framework-dependent output.
-          $pluginContractsPath = Join-Path $publishDir "Assemblies\mRp.Contracts.dll"
+          $pluginContractsPath = Join-Path $publishDir "Assemblies\HuherkoRemote.PluginContracts.dll"
           if (-not (Test-Path $pluginContractsPath)) {
             throw "Expected plugin contracts assembly at '$pluginContractsPath' in self-contained publish."
           }
           $misplacedPluginContracts = @(
-            (Join-Path $publishDir "mRp.Contracts.dll"),
-            (Join-Path $publishDir "Plugins\mRp.Contracts.dll")
+            (Join-Path $publishDir "HuherkoRemote.PluginContracts.dll"),
+            (Join-Path $publishDir "Plugins\HuherkoRemote.PluginContracts.dll")
           )
           foreach ($misplaced in $misplacedPluginContracts) {
             if (Test-Path $misplaced) {
@@ -234,7 +234,7 @@ jobs:
         id: version
         shell: pwsh
         run: |
-          $assemblyInfoPath = "${{ github.workspace }}\mRemoteNG\Properties\AssemblyInfo.cs"
+          $assemblyInfoPath = "${{ github.workspace }}\HuherkoRemote\Properties\AssemblyInfo.cs"
           $line = Get-Content $assemblyInfoPath | Where-Object { $_ -match 'AssemblyVersion\("(.+?)"\)' }
           if ($line -match 'AssemblyVersion\("(?<ver>\d+\.\d+\.\d+)\.(?<build>\d+)"\)') {
             $version = $matches['ver']
@@ -289,9 +289,9 @@ jobs:
         shell: pwsh
         run: |
           if ('${{ matrix.deployment }}' -eq 'self-contained') {
-            $sourceDir = "$Env:GITHUB_WORKSPACE\mRemoteNG\bin\${{ matrix.platform }}\${{ matrix.arch }}\Release"
+            $sourceDir = "$Env:GITHUB_WORKSPACE\HuherkoRemote\bin\${{ matrix.platform }}\${{ matrix.arch }}\Release"
           } else {
-            $sourceDir = "$Env:GITHUB_WORKSPACE\mRemoteNG\bin\${{ matrix.platform }}\Release"
+            $sourceDir = "$Env:GITHUB_WORKSPACE\HuherkoRemote\bin\${{ matrix.platform }}\Release"
           }
           Compress-Archive -Path "$sourceDir\*" -DestinationPath ${{ steps.version.outputs.zipname }}
           echo "File: ${{ steps.version.outputs.zipname }}"
@@ -325,7 +325,7 @@ jobs:
         id: version
         shell: pwsh
         run: |
-          $assemblyInfoPath = "${{ github.workspace }}\mRemoteNG\Properties\AssemblyInfo.cs"
+          $assemblyInfoPath = "${{ github.workspace }}\HuherkoRemote\Properties\AssemblyInfo.cs"
           $line = Get-Content $assemblyInfoPath | Where-Object { $_ -match 'AssemblyVersion\("(.+?)"\)' }
           if ($line -match 'AssemblyVersion\("(?<ver>\d+\.\d+\.\d+)\.(?<build>\d+)"\)') {
             $version = $matches['ver']

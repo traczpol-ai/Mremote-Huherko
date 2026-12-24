@@ -6,23 +6,23 @@ using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
-using mRemoteNG.App;
-using mRemoteNG.Config.Connections;
-using mRemoteNG.Config.Connections.Multiuser;
-using mRemoteNG.Config.DatabaseConnectors;
-using mRemoteNG.Config.DataProviders;
-using mRemoteNG.Config.Serializers.ConnectionSerializers.Sql;
-using mRemoteNG.Config.Serializers.Versioning;
-using mRemoteNG.Connection;
-using mRemoteNG.Container;
-using mRemoteNG.Properties;
-using mRemoteNG.Security;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
-using mRemoteNGTests.TestHelpers;
+using HuherkoRemote.App;
+using HuherkoRemote.Config.Connections;
+using HuherkoRemote.Config.Connections.Multiuser;
+using HuherkoRemote.Config.DatabaseConnectors;
+using HuherkoRemote.Config.DataProviders;
+using HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql;
+using HuherkoRemote.Config.Serializers.Versioning;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Container;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
+using HuherkoRemote.Tests.TestHelpers;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Connections;
+namespace HuherkoRemote.Tests.Config.Connections;
 
 /// <summary>
 /// Saves and loads connections on a real Microsoft SQL Server, through the same settings, loader and
@@ -241,7 +241,7 @@ public class SqlServerIntegrationTests(string driver)
 
         using System.Security.SecureString key = SqlConnectionsLoader
             .GetDecryptionKey(metaData, () => "Główne hasło".ConvertToSecureString()).Single();
-        ConnectionTreeModel loaded = new DataTableDeserializer(new mRemoteNG.Security.SymmetricEncryption.LegacyRijndaelCryptographyProvider(), key).Deserialize(table);
+        ConnectionTreeModel loaded = new DataTableDeserializer(new HuherkoRemote.Security.SymmetricEncryption.LegacyRijndaelCryptographyProvider(), key).Deserialize(table);
 
         Assert.Multiple(() =>
         {
@@ -284,7 +284,7 @@ public class SqlServerIntegrationTests(string driver)
             Assert.That(metaData.ConfVersion, Is.EqualTo(new Version(version)));
             int before = Runtime.MessageCollector.Messages.Count();
             bool upgraded = new SqlDatabaseVersionVerifier(connector).VerifyDatabaseVersion(metaData.ConfVersion);
-            foreach (mRemoteNG.Messages.IMessage message in Runtime.MessageCollector.Messages.Skip(before))
+            foreach (HuherkoRemote.Messages.IMessage message in Runtime.MessageCollector.Messages.Skip(before))
                 TestContext.Out.WriteLine($"{message.Class}: {message.Text}");
             Assert.That(upgraded, Is.True);
         }

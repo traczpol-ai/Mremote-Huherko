@@ -1,7 +1,7 @@
 # Connection Frame Color Feature - Implementation Summary
 
 ## Overview
-This implementation adds a "Connection Frame Color" feature to mRemoteNG that allows users to visually distinguish between different connection environments (e.g., production, test, development) by displaying a colored border around connection panels.
+This implementation adds a "Connection Frame Color" feature to Huherko Remote that allows users to visually distinguish between different connection environments (e.g., production, test, development) by displaying a colored border around connection panels.
 
 ## Feature Request Context
 The feature was requested in issue to prevent accidental operations on production systems. The user cited DBeaver database management tool as an example, which uses a red frame to indicate production database connections.
@@ -37,7 +37,7 @@ Created an enum with the following values:
 - Backward compatible: old files without this attribute will default to None
 
 #### CSV Serialization (Config/Serializers/ConnectionSerializers/Csv/)
-- **CsvConnectionsSerializerMremotengFormat.cs**: Added ConnectionFrameColor to CSV export
+- **CsvConnectionsSerializerNativeFormat.cs**: Added ConnectionFrameColor to CSV export
 - Includes both value and inheritance columns
 - Maintains CSV column order consistency
 
@@ -63,7 +63,7 @@ Added language resources for:
 - FrameColorBlue: "Blue (Development)"
 - FrameColorPurple: "Purple (Custom)"
 
-### 7. Documentation (mRemoteNGDocumentation/howtos/connection_frame_color.rst)
+### 7. Documentation (HuherkoRemote.Documentation/howtos/connection_frame_color.rst)
 Created comprehensive documentation including:
 - Overview and purpose
 - Step-by-step usage instructions
@@ -133,16 +133,16 @@ Potential future improvements:
 
 ## Files Modified
 
-1. mRemoteNG/Connection/ConnectionFrameColor.cs (NEW)
-2. mRemoteNG/Connection/AbstractConnectionRecord.cs
-3. mRemoteNG/Connection/ConnectionInfo.cs
-4. mRemoteNG/Connection/ConnectionInfoInheritance.cs
-5. mRemoteNG/Connection/InterfaceControl.cs
-6. mRemoteNG/Config/Serializers/ConnectionSerializers/Xml/XmlConnectionNodeSerializer28.cs
-7. mRemoteNG/Config/Serializers/ConnectionSerializers/Xml/XmlConnectionsDeserializer.cs
-8. mRemoteNG/Config/Serializers/ConnectionSerializers/Csv/CsvConnectionsSerializerMremotengFormat.cs
-9. mRemoteNG/Language/Language.resx
-10. mRemoteNGDocumentation/howtos/connection_frame_color.rst (NEW)
+1. HuherkoRemote/Connection/ConnectionFrameColor.cs (NEW)
+2. HuherkoRemote/Connection/AbstractConnectionRecord.cs
+3. HuherkoRemote/Connection/ConnectionInfo.cs
+4. HuherkoRemote/Connection/ConnectionInfoInheritance.cs
+5. HuherkoRemote/Connection/InterfaceControl.cs
+6. HuherkoRemote/Config/Serializers/ConnectionSerializers/Xml/XmlConnectionNodeSerializer28.cs
+7. HuherkoRemote/Config/Serializers/ConnectionSerializers/Xml/XmlConnectionsDeserializer.cs
+8. HuherkoRemote/Config/Serializers/ConnectionSerializers/Csv/CsvConnectionsSerializerNativeFormat.cs
+9. HuherkoRemote/Language/Language.resx
+10. HuherkoRemote.Documentation/howtos/connection_frame_color.rst (NEW)
 
 ## Code Review Checklist
 

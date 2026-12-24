@@ -1,10 +1,10 @@
 ﻿using System.Linq;
 using System.Runtime.Versioning;
-using mRemoteNG.Container;
-using mRemoteNG.UI.Controls.ConnectionTree;
+using HuherkoRemote.Container;
+using HuherkoRemote.UI.Controls.ConnectionTree;
 
 
-namespace mRemoteNG.Tree
+namespace HuherkoRemote.Tree
 {
     [SupportedOSPlatform("windows")]
     public class PreviouslyOpenedFolderExpander : IConnectionTreeDelegate

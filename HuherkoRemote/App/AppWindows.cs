@@ -1,10 +1,10 @@
 ﻿#region Usings
 using System;
 using System.Runtime.Versioning;
-using mRemoteNG.Resources.Language;
-using mRemoteNG.UI;
-using mRemoteNG.UI.Forms;
-using mRemoteNG.UI.Window;
+using HuherkoRemote.Resources.Language;
+using HuherkoRemote.UI;
+using HuherkoRemote.UI.Forms;
+using HuherkoRemote.UI.Window;
 using WeifenLuo.WinFormsUI.Docking;
 #endregion
 
@@ -443,7 +443,7 @@ using WeifenLuo.WinFormsUI.Docking;
 
 
 
-namespace mRemoteNG.App
+namespace HuherkoRemote.App
 {
     [SupportedOSPlatform("windows")]
     public static class AppWindows

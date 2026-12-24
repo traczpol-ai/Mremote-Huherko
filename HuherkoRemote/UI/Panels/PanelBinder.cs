@@ -1,13 +1,13 @@
 ﻿using System;
 using System.Runtime.Versioning;
-using mRemoteNG.App;
-using mRemoteNG.Properties;
+using HuherkoRemote.App;
+using HuherkoRemote.Properties;
 using WeifenLuo.WinFormsUI.Docking;
-using mRemoteNG.UI;
+using HuherkoRemote.UI;
 using System.Windows.Forms;
 using System.ComponentModel;
 
-namespace mRemoteNG.UI.Panels
+namespace HuherkoRemote.UI.Panels
 {
     /// <summary>
     /// Manages the binding between Connections and Config panels so they show/hide together when in auto-hide state

@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 
 // ReSharper disable ArrangeAccessorOwnerBody
 
-namespace mRemoteNG.Config.DatabaseConnectors
+namespace HuherkoRemote.Config.DatabaseConnectors
 {
     public class OdbcDatabaseConnector : IDatabaseConnector
     {

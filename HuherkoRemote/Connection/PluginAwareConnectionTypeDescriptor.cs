@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.ComponentModel;
-using mRemoteNG.Plugins;
+using HuherkoRemote.Plugins;
 
-namespace mRemoteNG.Connection;
+namespace HuherkoRemote.Connection;
 
 internal sealed class PluginAwareConnectionTypeDescriptor(ICustomTypeDescriptor parent, ConnectionInfo connectionInfo)
     : CustomTypeDescriptor(parent)

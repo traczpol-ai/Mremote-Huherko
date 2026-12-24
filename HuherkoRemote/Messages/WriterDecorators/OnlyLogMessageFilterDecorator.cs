@@ -1,7 +1,7 @@
 ﻿using System;
-using mRemoteNG.Messages.MessageWriters;
+using HuherkoRemote.Messages.MessageWriters;
 
-namespace mRemoteNG.Messages.WriterDecorators
+namespace HuherkoRemote.Messages.WriterDecorators
 {
     public class OnlyLogMessageFilter : IMessageWriter
     {

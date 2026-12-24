@@ -1,17 +1,17 @@
-﻿using mRemoteNG.App.Info;
-using mRemoteNG.Config.DatabaseConnectors;
-using mRemoteNG.Config.Putty;
-using mRemoteNG.Connection;
-using mRemoteNG.Credential;
-using mRemoteNG.Credential.Repositories;
-using mRemoteNG.Messages;
-using mRemoteNG.Plugins;
-using mRemoteNG.Security;
-using mRemoteNG.Tools;
-using mRemoteNG.Tree.Root;
-using mRemoteNG.UI;
-using mRemoteNG.UI.Forms;
-using mRemoteNG.UI.Dialogs;
+﻿using HuherkoRemote.App.Info;
+using HuherkoRemote.Config.DatabaseConnectors;
+using HuherkoRemote.Config.Putty;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Credential;
+using HuherkoRemote.Credential.Repositories;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Plugins;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tools;
+using HuherkoRemote.Tree.Root;
+using HuherkoRemote.UI;
+using HuherkoRemote.UI.Forms;
+using HuherkoRemote.UI.Dialogs;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -19,14 +19,14 @@ using System.Security;
 using System.Threading;
 using System.Windows.Forms;
 using System.Linq;
-using mRemoteNG.Config.Settings;
-using mRemoteNG.Config.UserProfiles;
-using mRemoteNG.Security.Factories;
-using mRemoteNG.Properties;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Config.Settings;
+using HuherkoRemote.Config.UserProfiles;
+using HuherkoRemote.Security.Factories;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.App
+namespace HuherkoRemote.App
 {
     [SupportedOSPlatform("windows")]
     public static class Runtime

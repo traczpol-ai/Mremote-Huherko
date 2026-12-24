@@ -7,14 +7,14 @@ using System.Net.Sockets;
 using System.Runtime.Versioning;
 using System.Threading;
 using System.Windows.Forms;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol.VNC;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol.VNC;
 using NUnit.Framework;
 using VncSharpCore;
 using Encoding = System.Text.Encoding;
-using ProtocolType = mRemoteNG.Connection.Protocol.ProtocolType;
+using ProtocolType = HuherkoRemote.Connection.Protocol.ProtocolType;
 
-namespace mRemoteNGTests.Connection.Protocol;
+namespace HuherkoRemote.Tests.Connection.Protocol;
 
 // The VncSharpCore 1.2.1 package had no cursor resource, so every connection failed after the handshake with
 // "Value cannot be null. (Parameter 'stream')" (#3385). These tests connect to a small VNC server on the

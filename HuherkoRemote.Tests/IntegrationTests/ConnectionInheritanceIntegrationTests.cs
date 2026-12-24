@@ -1,11 +1,11 @@
-﻿using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Container;
-using mRemoteNG.Tree.Root;
+﻿using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Container;
+using HuherkoRemote.Tree.Root;
 using NUnit.Framework;
 
 
-namespace mRemoteNGTests.IntegrationTests
+namespace HuherkoRemote.Tests.IntegrationTests
 {
     public class ConnectionInheritanceIntegrationTests
     {

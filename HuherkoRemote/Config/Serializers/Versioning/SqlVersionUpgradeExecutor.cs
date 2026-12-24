@@ -1,10 +1,10 @@
 using System;
 using System.Data.Common;
-using mRemoteNG.App;
-using mRemoteNG.Config.DatabaseConnectors;
-using mRemoteNG.Messages;
+using HuherkoRemote.App;
+using HuherkoRemote.Config.DatabaseConnectors;
+using HuherkoRemote.Messages;
 
-namespace mRemoteNG.Config.Serializers.Versioning
+namespace HuherkoRemote.Config.Serializers.Versioning
 {
     internal static class SqlVersionUpgradeExecutor
     {

@@ -1,4 +1,4 @@
-﻿namespace mRemoteNGTests.TestHelpers
+﻿namespace HuherkoRemote.Tests.TestHelpers
 {
 	/// <summary>
 	/// A ConnectionInfo that has only the serializable properties as string types.

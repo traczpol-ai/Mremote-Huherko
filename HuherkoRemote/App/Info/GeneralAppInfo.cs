@@ -9,7 +9,7 @@ using System.Windows.Forms;
 using static System.Environment;
 
 
-namespace mRemoteNG.App.Info
+namespace HuherkoRemote.App.Info
 {
     [SupportedOSPlatform("windows")]
     public static class GeneralAppInfo
@@ -20,7 +20,7 @@ namespace mRemoteNG.App.Info
         private const string UrlRepository = "https://github.com/traczpol-ai/Mremote-Huherko";
         public const string UrlHome = UrlRepository;
         public const string UrlBugs = UrlRepository + "/issues/new";
-        public const string UrlDocumentation = UrlRepository + "/blob/master/mRemoteNGDocumentation/index.rst";
+        public const string UrlDocumentation = UrlRepository + "/blob/master/HuherkoRemote.Documentation/index.rst";
         public const string UrlLicense = UrlRepository + "/blob/master/COPYING.txt";
         public const string UrlChangelog = UrlRepository + "/blob/master/CHANGELOG.md";
         public const string UrlCredits = UrlRepository + "/blob/master/CREDITS.md";

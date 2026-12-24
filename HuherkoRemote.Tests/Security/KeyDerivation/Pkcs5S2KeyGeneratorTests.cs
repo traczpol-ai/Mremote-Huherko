@@ -1,9 +1,9 @@
 ﻿using System;
-using mRemoteNG.Security.KeyDerivation;
+using HuherkoRemote.Security.KeyDerivation;
 using NUnit.Framework;
 
 
-namespace mRemoteNGTests.Security.KeyDerivation
+namespace HuherkoRemote.Tests.Security.KeyDerivation
 {
     public class Pkcs5S2KeyGeneratorTests
     {

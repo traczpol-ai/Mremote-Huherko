@@ -1,9 +1,9 @@
 ﻿
 
 using System.Windows.Forms;
-using mRemoteNG.UI.Controls;
+using HuherkoRemote.UI.Controls;
 
-namespace mRemoteNG.UI.Forms.OptionsPages
+namespace HuherkoRemote.UI.Forms.OptionsPages
 {
 
     public sealed partial class ThemePage : OptionsPage
@@ -33,14 +33,14 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         [System.Diagnostics.DebuggerStepThrough()]
         private void InitializeComponent()
         {
-            btnThemeDelete = new MrngButton();
-            btnThemeNew = new MrngButton();
+            btnThemeDelete = new HuherkoButton();
+            btnThemeNew = new HuherkoButton();
             cboTheme = new ComboBox();
-            listPalette = new MrngListView();
+            listPalette = new HuherkoListView();
             keyCol = new BrightIdeasSoftware.OLVColumn();
             ColorCol = new BrightIdeasSoftware.OLVColumn();
             ColorNameCol = new BrightIdeasSoftware.OLVColumn();
-            labelRestart = new MrngLabel();
+            labelRestart = new HuherkoLabel();
             tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
             tlpMain = new System.Windows.Forms.TableLayoutPanel();
@@ -52,7 +52,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // btnThemeDelete
             // 
-            btnThemeDelete._mice = MrngButton.MouseState.OUT;
+            btnThemeDelete._mice = HuherkoButton.MouseState.OUT;
             btnThemeDelete.Dock = System.Windows.Forms.DockStyle.Fill;
             btnThemeDelete.Location = new System.Drawing.Point(507, 3);
             btnThemeDelete.Name = "btnThemeDelete";
@@ -64,7 +64,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // btnThemeNew
             // 
-            btnThemeNew._mice = MrngButton.MouseState.OUT;
+            btnThemeNew._mice = HuherkoButton.MouseState.OUT;
             btnThemeNew.Dock = System.Windows.Forms.DockStyle.Fill;
             btnThemeNew.Location = new System.Drawing.Point(407, 3);
             btnThemeNew.Name = "btnThemeNew";
@@ -200,11 +200,11 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             ResumeLayout(false);
         }
 
-        internal MrngButton btnThemeDelete;
-        internal MrngButton btnThemeNew;
+        internal HuherkoButton btnThemeDelete;
+        internal HuherkoButton btnThemeNew;
         internal ComboBox cboTheme;
-        private Controls.MrngListView listPalette;
-        private Controls.MrngLabel labelRestart;
+        private Controls.HuherkoListView listPalette;
+        private Controls.HuherkoLabel labelRestart;
         private BrightIdeasSoftware.OLVColumn keyCol;
         private BrightIdeasSoftware.OLVColumn ColorCol;
         private BrightIdeasSoftware.OLVColumn ColorNameCol;

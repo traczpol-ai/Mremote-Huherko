@@ -2,7 +2,7 @@
 using System.Xml.Linq;
 
 
-namespace mRemoteNG.Config.Serializers
+namespace HuherkoRemote.Config.Serializers
 {
     public class ConfConsEnsureConnectionsHaveIds
     {

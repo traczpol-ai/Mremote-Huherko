@@ -4,11 +4,11 @@ using System.Linq;
 using System.Runtime.Versioning;
 using System.Text;
 using System.Windows.Forms;
-using mRemoteNG.App;
-using mRemoteNG.App.Info;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.App;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.Resources.Language;
 
-namespace mRemoteNG.UI.Forms
+namespace HuherkoRemote.UI.Forms
 {
     [SupportedOSPlatform("windows")]
     public partial class FrmUnhandledException : Form
@@ -46,11 +46,11 @@ namespace mRemoteNG.UI.Forms
 
         private void SetLanguage()
         {
-            Text = Language.mRemoteNGUnhandledException;
+            Text = Language.ApplicationUnhandledException;
             labelExceptionCaught.Text = Language.UnhandledExceptionOccured;
 
             labelExceptionIsFatalHeader.Text = _isFatal
-                ? Language.ExceptionForcesmRemoteNGToClose
+                ? Language.ExceptionForcesApplicationToClose
                 : string.Empty;
 
             labelExceptionMessageHeader.Text = Language.ExceptionMessage;

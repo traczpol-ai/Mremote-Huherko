@@ -1,8 +1,8 @@
 ﻿using System.Threading;
-using mRemoteNG.Security;
+using HuherkoRemote.Security;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.UI.Controls
+namespace HuherkoRemote.Tests.UI.Controls
 {
     [Apartment(ApartmentState.STA)]
     public class SecureTextBoxTests

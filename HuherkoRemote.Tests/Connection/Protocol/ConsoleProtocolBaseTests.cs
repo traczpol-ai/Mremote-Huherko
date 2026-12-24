@@ -6,14 +6,14 @@ using System.IO;
 using System.Runtime.Versioning;
 using System.Threading;
 using System.Windows.Forms;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Connection.Protocol.PowerShell;
-using mRemoteNG.Connection.Protocol.Terminal;
-using mRemoteNG.Connection.Protocol.WSL;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Connection.Protocol.PowerShell;
+using HuherkoRemote.Connection.Protocol.Terminal;
+using HuherkoRemote.Connection.Protocol.WSL;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Connection.Protocol;
+namespace HuherkoRemote.Tests.Connection.Protocol;
 
 [TestFixture]
 [Apartment(ApartmentState.STA)]

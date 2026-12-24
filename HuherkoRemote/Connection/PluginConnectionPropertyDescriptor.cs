@@ -2,11 +2,11 @@
 using System.ComponentModel;
 using System.Globalization;
 using System.Collections.Generic;
-using mRemoteNG.PluginContracts;
-using mRemoteNG.Plugins;
-using mRemoteNG.Connection.Protocol;
+using HuherkoRemote.PluginContracts;
+using HuherkoRemote.Plugins;
+using HuherkoRemote.Connection.Protocol;
 
-namespace mRemoteNG.Connection;
+namespace HuherkoRemote.Connection;
 
 internal sealed class PluginConnectionPropertyDescriptor(ConnectionPropertyDefinition definition)
     : PropertyDescriptor(definition.Key, BuildAttributes(definition))

@@ -1,12 +1,12 @@
 using System;
-using mRemoteNG.Config.Putty;
-using mRemoteNG.Connection;
-using mRemoteNG.Tree.Root;
-using mRemoteNG.UI.Controls.ConnectionTree;
+using HuherkoRemote.Config.Putty;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Tree.Root;
+using HuherkoRemote.UI.Controls.ConnectionTree;
 using NSubstitute;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.UI.Controls.ConnectionTree
+namespace HuherkoRemote.Tests.UI.Controls.ConnectionTree
 {
     [TestFixture]
     public class SlowClickRenameHandlerTests

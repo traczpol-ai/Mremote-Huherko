@@ -1,17 +1,17 @@
 ﻿using System;
 using System.Windows.Forms;
-using mRemoteNG.App;
-using mRemoteNG.App.Info;
-using mRemoteNG.App.Update;
-using mRemoteNG.Properties;
-using mRemoteNG.Tools;
-using mRemoteNG.UI.Dialogs;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.App;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.App.Update;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Tools;
+using HuherkoRemote.UI.Dialogs;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
-using mRemoteNG.Config.Settings.Registry;
-using mRemoteNG.Security;
+using HuherkoRemote.Config.Settings.Registry;
+using HuherkoRemote.Security;
 
-namespace mRemoteNG.UI.Forms.OptionsPages
+namespace HuherkoRemote.UI.Forms.OptionsPages
 {
     [SupportedOSPlatform("windows")]
     public sealed partial class UpdatesPage

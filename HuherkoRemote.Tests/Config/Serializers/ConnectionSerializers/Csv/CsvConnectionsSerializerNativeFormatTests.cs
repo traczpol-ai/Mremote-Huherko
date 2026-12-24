@@ -1,18 +1,18 @@
 ﻿using System;
 using System.Linq;
-using mRemoteNG.Config.Serializers.ConnectionSerializers.Csv;
-using mRemoteNG.Connection;
-using mRemoteNG.Container;
-using mRemoteNG.Credential;
-using mRemoteNG.Security;
-using mRemoteNG.Tree;
-using mRemoteNGTests.TestHelpers;
+using HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Container;
+using HuherkoRemote.Credential;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tests.TestHelpers;
 using NSubstitute;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Serializers.ConnectionSerializers.Csv;
+namespace HuherkoRemote.Tests.Config.Serializers.ConnectionSerializers.Csv;
 
-public class CsvConnectionsSerializerMremotengFormatTests
+public class CsvConnectionsSerializerNativeFormatTests
 {
     private ICredentialRepositoryList _credentialRepositoryList;
     private const string ConnectionName = "myconnection";
@@ -34,7 +34,7 @@ public class CsvConnectionsSerializerMremotengFormatTests
     [Test]
     public void SerializesNodeId()
     {
-        var serializer = new CsvConnectionsSerializerMremotengFormat(new SaveFilter(), _credentialRepositoryList);
+        var serializer = new CsvConnectionsSerializerNativeFormat(new SaveFilter(), _credentialRepositoryList);
         var connectionInfo = BuildConnectionInfo();
         var csv = serializer.Serialize(connectionInfo);
         Assert.That(csv, Does.Match(connectionInfo.ConstantID));
@@ -43,7 +43,7 @@ public class CsvConnectionsSerializerMremotengFormatTests
     [Test]
     public void DoesntSerializeTheRootNode()
     {
-        var serializer = new CsvConnectionsSerializerMremotengFormat(new SaveFilter(), _credentialRepositoryList);
+        var serializer = new CsvConnectionsSerializerNativeFormat(new SaveFilter(), _credentialRepositoryList);
         var treeModel = new ConnectionTreeModelBuilder().Build();
         var csv = serializer.Serialize(treeModel);
         Assert.That(csv, Does.Not.Match($"{treeModel.RootNodes[0].ConstantID};.*;{TreeNodeType.Root}"));
@@ -55,7 +55,7 @@ public class CsvConnectionsSerializerMremotengFormatTests
     [TestCase("InheritColors")]
     public void CreatesCsv(string valueThatShouldExist)
     {
-        var serializer = new CsvConnectionsSerializerMremotengFormat(new SaveFilter(), _credentialRepositoryList);
+        var serializer = new CsvConnectionsSerializerNativeFormat(new SaveFilter(), _credentialRepositoryList);
         var connectionInfo = BuildConnectionInfo();
         var csv = serializer.Serialize(connectionInfo);
         Assert.That(csv, Does.Match(valueThatShouldExist));
@@ -68,7 +68,7 @@ public class CsvConnectionsSerializerMremotengFormatTests
     public void SerializerRespectsSaveFilterSettings(string valueThatShouldntExist)
     {
         var saveFilter = new SaveFilter(true);
-        var serializer = new CsvConnectionsSerializerMremotengFormat(saveFilter, _credentialRepositoryList);
+        var serializer = new CsvConnectionsSerializerNativeFormat(saveFilter, _credentialRepositoryList);
         var connectionInfo = BuildConnectionInfo();
         var csv = serializer.Serialize(connectionInfo);
         Assert.That(csv, Does.Not.Match(valueThatShouldntExist));
@@ -77,7 +77,7 @@ public class CsvConnectionsSerializerMremotengFormatTests
     [Test]
     public void CanSerializeEmptyConnectionInfo()
     {
-        var serializer = new CsvConnectionsSerializerMremotengFormat(new SaveFilter(), _credentialRepositoryList);
+        var serializer = new CsvConnectionsSerializerNativeFormat(new SaveFilter(), _credentialRepositoryList);
         var connectionInfo = new ConnectionInfo();
         var csv = serializer.Serialize(connectionInfo);
         Assert.That(csv, Is.Not.Empty);
@@ -87,27 +87,27 @@ public class CsvConnectionsSerializerMremotengFormatTests
     public void CantPassNullToConstructor()
     {
         Assert.Throws<ArgumentNullException>(() =>
-            new CsvConnectionsSerializerMremotengFormat(null, _credentialRepositoryList));
+            new CsvConnectionsSerializerNativeFormat(null, _credentialRepositoryList));
     }
 
     [Test]
     public void CantPassNullToSerializeConnectionInfo()
     {
-        var serializer = new CsvConnectionsSerializerMremotengFormat(new SaveFilter(), _credentialRepositoryList);
+        var serializer = new CsvConnectionsSerializerNativeFormat(new SaveFilter(), _credentialRepositoryList);
         Assert.Throws<ArgumentNullException>(() => serializer.Serialize((ConnectionInfo)null));
     }
 
     [Test]
     public void CantPassNullToSerializeConnectionTreeModel()
     {
-        var serializer = new CsvConnectionsSerializerMremotengFormat(new SaveFilter(), _credentialRepositoryList);
+        var serializer = new CsvConnectionsSerializerNativeFormat(new SaveFilter(), _credentialRepositoryList);
         Assert.Throws<ArgumentNullException>(() => serializer.Serialize((ConnectionTreeModel)null));
     }
 
     [Test]
     public void FoldersAreSerialized()
     {
-        var serializer = new CsvConnectionsSerializerMremotengFormat(new SaveFilter(), _credentialRepositoryList);
+        var serializer = new CsvConnectionsSerializerNativeFormat(new SaveFilter(), _credentialRepositoryList);
         var container = BuildContainer();
         var csv = serializer.Serialize(container);
         Assert.That(csv, Does.Match(container.Name));
@@ -121,7 +121,7 @@ public class CsvConnectionsSerializerMremotengFormatTests
     [Test]
     public void SerializationIncludesRawInheritedValuesIfObjectInheritsFromParentOutsideOfSerializationScope()
     {
-        var serializer = new CsvConnectionsSerializerMremotengFormat(new SaveFilter(), _credentialRepositoryList);
+        var serializer = new CsvConnectionsSerializerNativeFormat(new SaveFilter(), _credentialRepositoryList);
         var treeModel = new ConnectionTreeModelBuilder().Build();
         var serializationTarget = treeModel.GetRecursiveChildList().First(info => info.Name == "folder3");
         var csv = serializer.Serialize(serializationTarget);
@@ -136,7 +136,7 @@ public class CsvConnectionsSerializerMremotengFormatTests
     [Test]
     public void HeaderHasOneColumnForEveryValueInARow()
     {
-        var serializer = new CsvConnectionsSerializerMremotengFormat(new SaveFilter(), _credentialRepositoryList);
+        var serializer = new CsvConnectionsSerializerNativeFormat(new SaveFilter(), _credentialRepositoryList);
         var csv = serializer.Serialize(new ConnectionInfo { Name = "plain" });
         var lines = csv.Split(new[] { Environment.NewLine }, StringSplitOptions.RemoveEmptyEntries);
         var header = lines[0].Split(';');
@@ -169,7 +169,7 @@ public class CsvConnectionsSerializerMremotengFormatTests
             SavePassword = true,
             SaveUsername = true
         };
-        var serializer = new CsvConnectionsSerializerMremotengFormat(filter, _credentialRepositoryList);
+        var serializer = new CsvConnectionsSerializerNativeFormat(filter, _credentialRepositoryList);
         var connection = BuildConnectionInfo();
         connection.VNCProxyUsername = "synthetic-proxy-user";
         connection.VNCProxyPassword = "synthetic-proxy-secret";

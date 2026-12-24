@@ -5,7 +5,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace mRemoteNG.Plugins.SshTransfer.Tests.Support;
+namespace HuherkoRemote.Plugins.SshTransfer.Tests.Support;
 
 /// <summary>How the fake server answers an SFTP upload.</summary>
 public enum FakeSftpBehaviour

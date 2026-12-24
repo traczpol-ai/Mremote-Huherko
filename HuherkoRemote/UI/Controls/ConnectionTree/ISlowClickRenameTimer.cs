@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.UI.Controls.ConnectionTree
+namespace HuherkoRemote.UI.Controls.ConnectionTree
 {
     [SupportedOSPlatform("windows")]
     public interface ISlowClickRenameTimer : IDisposable

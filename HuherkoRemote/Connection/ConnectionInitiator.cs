@@ -2,20 +2,20 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
-using mRemoteNG.App;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Container;
-using mRemoteNG.Messages;
-using mRemoteNG.Properties;
-using mRemoteNG.UI.Forms;
-using mRemoteNG.UI.Panels;
-using mRemoteNG.UI.Tabs;
-using mRemoteNG.UI.Window;
+using HuherkoRemote.App;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Container;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Properties;
+using HuherkoRemote.UI.Forms;
+using HuherkoRemote.UI.Panels;
+using HuherkoRemote.UI.Tabs;
+using HuherkoRemote.UI.Window;
 using WeifenLuo.WinFormsUI.Docking;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Connection
+namespace HuherkoRemote.Connection
 {
     [SupportedOSPlatform("windows")]
     public class ConnectionInitiator : IConnectionInitiator

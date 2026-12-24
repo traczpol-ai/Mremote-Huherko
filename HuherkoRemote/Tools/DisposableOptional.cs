@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Linq;
 
-namespace mRemoteNG.Tools
+namespace HuherkoRemote.Tools
 {
     public class DisposableOptional<T>(T value) : Optional<T>(value), IDisposable
         where T : IDisposable

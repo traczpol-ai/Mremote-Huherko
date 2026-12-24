@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.App.Info
+namespace HuherkoRemote.App.Info
 {
     [SupportedOSPlatform("windows")]
     public static class ConnectionsFileInfo

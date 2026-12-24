@@ -1,14 +1,14 @@
 ﻿using System;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
-using mRemoteNG.App;
-using mRemoteNG.App.Info;
-using mRemoteNG.Config.DataProviders;
-using mRemoteNG.Tools;
-using mRemoteNG.UI.Controls;
-using mRemoteNG.UI.Forms;
+using HuherkoRemote.App;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.Config.DataProviders;
+using HuherkoRemote.Tools;
+using HuherkoRemote.UI.Controls;
+using HuherkoRemote.UI.Forms;
 
-namespace mRemoteNG.Config.Settings
+namespace HuherkoRemote.Config.Settings
 {
     [SupportedOSPlatform("windows")]
     public static class SettingsSaver

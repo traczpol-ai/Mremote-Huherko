@@ -1,15 +1,15 @@
-﻿using mRemoteNG.App;
-using mRemoteNG.Config.DataProviders;
-using mRemoteNG.Security;
-using mRemoteNG.Tools;
-using mRemoteNG.Tree;
+﻿using HuherkoRemote.App;
+using HuherkoRemote.Config.DataProviders;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tools;
+using HuherkoRemote.Tree;
 using System;
 using System.IO;
 using System.Security;
-using mRemoteNG.Config.Serializers.ConnectionSerializers.Xml;
+using HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Config.Connections
+namespace HuherkoRemote.Config.Connections
 {
     [SupportedOSPlatform("windows")]
     public class XmlConnectionsLoader : IConnectionsLoader

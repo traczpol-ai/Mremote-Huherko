@@ -1,17 +1,17 @@
 ﻿using System;
 using System.Windows.Forms;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Resources.Language;
 
-namespace mRemoteNG.UI.Controls
+namespace HuherkoRemote.UI.Controls
 {
-    public class MrngSearchBox : MrngTextBox
+    public class HuherkoSearchBox : HuherkoTextBox
     {
         private bool _showDefaultText = true;
         private bool _settingDefaultText;
         private readonly PictureBox _pbClear = new();
         private readonly ToolTip _btClearToolTip = new();
 
-        public MrngSearchBox()
+        public HuherkoSearchBox()
         {
             TextChanged += NGSearchBox_TextChanged;
             LostFocus += FocusLost;

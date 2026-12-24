@@ -8,9 +8,9 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using mRemoteNG.Connection;
+using HuherkoRemote.Connection;
 
-namespace mRemoteNG.Properties
+namespace HuherkoRemote.Properties
 {
 
 

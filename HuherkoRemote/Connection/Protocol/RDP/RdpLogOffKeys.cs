@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.Versioning;
-using mRemoteNG.App;
+using HuherkoRemote.App;
 
-namespace mRemoteNG.Connection.Protocol.RDP
+namespace HuherkoRemote.Connection.Protocol.RDP
 {
     /// <summary>
     /// The keystrokes that log a Windows RDP session off: Win+R opens the Run box, then
@@ -17,7 +17,7 @@ namespace mRemoteNG.Connection.Protocol.RDP
     ///
     /// Why forced: plain "logoff" lets open programs stop the log off to ask about unsaved work,
     /// which leaves the session hanging on a question nobody is looking at. "/f" closes them, like
-    /// the old Resource Kit logoff tool. mRemoteNG asks before sending it, and warns that unsaved
+    /// the old Resource Kit logoff tool. Huherko Remote asks before sending it, and warns that unsaved
     /// work is lost (see SessionLogOff).
     ///
     /// Keyboard layout: the control sends scan codes, i.e. physical keys, and the session turns them

@@ -3,19 +3,19 @@ using System.IO;
 using System.Linq;
 using System.Runtime.Versioning;
 using System.Security;
-using mRemoteNG.App;
-using mRemoteNG.Config.DataProviders;
-using mRemoteNG.Config.Serializers.ConnectionSerializers.Xml;
-using mRemoteNG.Container;
-using mRemoteNG.Messages;
-using mRemoteNG.Tools;
+using HuherkoRemote.App;
+using HuherkoRemote.Config.DataProviders;
+using HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml;
+using HuherkoRemote.Container;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Tools;
 
 
-namespace mRemoteNG.Config.Import
+namespace HuherkoRemote.Config.Import
 {
     [SupportedOSPlatform("windows")]
     // ReSharper disable once InconsistentNaming
-    public class MRemoteNGXmlImporter(Func<Optional<SecureString>>? authenticationRequestor = null) : IConnectionImporter<string>
+    public class NativeXmlImporter(Func<Optional<SecureString>>? authenticationRequestor = null) : IConnectionImporter<string>
     {
         public void Import(string fileName, ContainerInfo destinationContainer)
         {

@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Linq;
-using mRemoteNG.Connection.Protocol;
+using HuherkoRemote.Connection.Protocol;
 
-namespace mRemoteNG.Tools.Attributes
+namespace HuherkoRemote.Tools.Attributes
 {
     public class AttributeUsedInAllProtocolsExcept(params ProtocolType[] exceptions) : AttributeUsedInProtocol(Enum
                 .GetValues(typeof(ProtocolType))

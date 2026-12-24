@@ -1,4 +1,4 @@
-﻿namespace mRemoteNG.Config.Serializers
+﻿namespace HuherkoRemote.Config.Serializers
 {
     public interface IDeserializer<in TIn, out TOut>
     {

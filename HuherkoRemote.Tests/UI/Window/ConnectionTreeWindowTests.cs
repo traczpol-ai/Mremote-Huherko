@@ -3,16 +3,16 @@ using System.Globalization;
 using System.Linq;
 using System.Threading;
 using System.Windows.Forms;
-using mRemoteNG.App;
-using mRemoteNG.Properties;
-using mRemoteNG.Tree;
-using mRemoteNG.UI.Controls.ConnectionTree;
-using mRemoteNG.UI.Window;
+using HuherkoRemote.App;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Tree;
+using HuherkoRemote.UI.Controls.ConnectionTree;
+using HuherkoRemote.UI.Window;
 using NUnit.Framework;
 using WeifenLuo.WinFormsUI.Docking;
 
 
-namespace mRemoteNGTests.UI.Window
+namespace HuherkoRemote.Tests.UI.Window
 {
     [Apartment(ApartmentState.STA)]
     public class ConnectionTreeWindowTests

@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace mRemoteNG.Config.Connections.Multiuser
+namespace HuherkoRemote.Config.Connections.Multiuser
 {
     public interface IConnectionsUpdateChecker : IDisposable
     {

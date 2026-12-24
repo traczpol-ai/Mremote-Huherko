@@ -6,7 +6,7 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Windows.Forms;
 
-namespace mRemoteNGTests.TestHelpers
+namespace HuherkoRemote.Tests.TestHelpers
 {
     /// <summary>
     /// Describes a control and the <see cref="ToolTip"/> objects tied to its handle, for the report of a

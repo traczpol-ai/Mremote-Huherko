@@ -1,8 +1,8 @@
-﻿using mRemoteNG.Tree.ClickHandlers;
-using mRemoteNG.UI.Controls;
-using mRemoteNG.UI.Controls.ConnectionTree;
+﻿using HuherkoRemote.Tree.ClickHandlers;
+using HuherkoRemote.UI.Controls;
+using HuherkoRemote.UI.Controls.ConnectionTree;
 
-namespace mRemoteNG.UI.Window
+namespace HuherkoRemote.UI.Window
 {
     public partial class ConnectionTreeWindow : BaseWindow
 	{
@@ -10,9 +10,9 @@ namespace mRemoteNG.UI.Window
 		private void InitializeComponent()
 		{
             this.components = new System.ComponentModel.Container();
-            mRemoteNG.Tree.ConnectionTreeModel connectionTreeModel2 = new mRemoteNG.Tree.ConnectionTreeModel();
+            HuherkoRemote.Tree.ConnectionTreeModel connectionTreeModel2 = new HuherkoRemote.Tree.ConnectionTreeModel();
             TreeNodeCompositeClickHandler treeNodeCompositeClickHandler3 = new TreeNodeCompositeClickHandler();
-            mRemoteNG.Tree.AlwaysConfirmYes alwaysConfirmYes2 = new mRemoteNG.Tree.AlwaysConfirmYes();
+            HuherkoRemote.Tree.AlwaysConfirmYes alwaysConfirmYes2 = new HuherkoRemote.Tree.AlwaysConfirmYes();
             TreeNodeCompositeClickHandler treeNodeCompositeClickHandler4 = new TreeNodeCompositeClickHandler();
             this.ConnectionTree = new ConnectionTree();
             this.msMain = new System.Windows.Forms.MenuStrip();
@@ -24,8 +24,8 @@ namespace mRemoteNG.UI.Window
             this.mMenSort = new System.Windows.Forms.ToolStripMenuItem();
             this.mMenFavorites = new System.Windows.Forms.ToolStripMenuItem();
             this.vsToolStripExtender = new WeifenLuo.WinFormsUI.Docking.VisualStudioToolStripExtender(this.components);
-            this.pbSearch = new MrngPictureBox(this.components);
-            this.txtSearch = new mRemoteNG.UI.Controls.MrngSearchBox();
+            this.pbSearch = new HuherkoPictureBox(this.components);
+            this.txtSearch = new HuherkoRemote.UI.Controls.HuherkoSearchBox();
             this.searchBoxLayoutPanel = new System.Windows.Forms.TableLayoutPanel();
             ((System.ComponentModel.ISupportInitialize)(this.ConnectionTree)).BeginInit();
             this.msMain.SuspendLayout();
@@ -41,7 +41,7 @@ namespace mRemoteNG.UI.Window
             this.ConnectionTree.ConnectionTreeModel = connectionTreeModel2;
             this.ConnectionTree.Cursor = System.Windows.Forms.Cursors.Default;
             this.ConnectionTree.Dock = System.Windows.Forms.DockStyle.Fill;
-            treeNodeCompositeClickHandler3.ClickHandlers = new ITreeNodeClickHandler<mRemoteNG.Connection.ConnectionInfo>[0];
+            treeNodeCompositeClickHandler3.ClickHandlers = new ITreeNodeClickHandler<HuherkoRemote.Connection.ConnectionInfo>[0];
             this.ConnectionTree.DoubleClickHandler = treeNodeCompositeClickHandler3;
             this.ConnectionTree.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.ConnectionTree.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.None;
@@ -54,7 +54,7 @@ namespace mRemoteNG.UI.Window
             this.ConnectionTree.NodeDeletionConfirmer = alwaysConfirmYes2;
             this.ConnectionTree.PostSetupActions = new IConnectionTreeDelegate[0];
             this.ConnectionTree.ShowGroups = false;
-            treeNodeCompositeClickHandler4.ClickHandlers = new ITreeNodeClickHandler<mRemoteNG.Connection.ConnectionInfo>[0];
+            treeNodeCompositeClickHandler4.ClickHandlers = new ITreeNodeClickHandler<HuherkoRemote.Connection.ConnectionInfo>[0];
             this.ConnectionTree.SingleClickHandler = treeNodeCompositeClickHandler4;
             this.ConnectionTree.Size = new System.Drawing.Size(204, 366);
             this.ConnectionTree.TabIndex = 20;
@@ -85,7 +85,7 @@ namespace mRemoteNG.UI.Window
             // mMenAddConnection
             // 
             this.mMenAddConnection.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.mMenAddConnection.Image = global::mRemoteNG.Properties.Resources.AddItem_16x;
+            this.mMenAddConnection.Image = global::HuherkoRemote.Properties.Resources.AddItem_16x;
             this.mMenAddConnection.Name = "mMenAddConnection";
             this.mMenAddConnection.Padding = new System.Windows.Forms.Padding(0, 0, 4, 0);
             this.mMenAddConnection.Size = new System.Drawing.Size(24, 20);
@@ -94,7 +94,7 @@ namespace mRemoteNG.UI.Window
             // mMenAddFolder
             // 
             this.mMenAddFolder.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.mMenAddFolder.Image = global::mRemoteNG.Properties.Resources.AddFolder_16x;
+            this.mMenAddFolder.Image = global::HuherkoRemote.Properties.Resources.AddFolder_16x;
             this.mMenAddFolder.Name = "mMenAddFolder";
             this.mMenAddFolder.Size = new System.Drawing.Size(28, 20);
             this.mMenAddFolder.Click += new System.EventHandler(this.CMenTreeAddFolder_Click);
@@ -102,7 +102,7 @@ namespace mRemoteNG.UI.Window
             // mMenAddRoot
             // 
             this.mMenAddRoot.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.mMenAddRoot.Image = global::mRemoteNG.Properties.Resources.ASPWebSite_16x;
+            this.mMenAddRoot.Image = global::HuherkoRemote.Properties.Resources.ASPWebSite_16x;
             this.mMenAddRoot.Name = "mMenAddRoot";
             this.mMenAddRoot.Size = new System.Drawing.Size(28, 20);
             this.mMenAddRoot.Click += new System.EventHandler(this.CMenTreeAddRoot_Click);
@@ -110,7 +110,7 @@ namespace mRemoteNG.UI.Window
             // mMenViewExpandAllFolders
             // 
             this.mMenViewExpandAllFolders.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.mMenViewExpandAllFolders.Image = global::mRemoteNG.Properties.Resources.ExpandAll_16x;
+            this.mMenViewExpandAllFolders.Image = global::HuherkoRemote.Properties.Resources.ExpandAll_16x;
             this.mMenViewExpandAllFolders.Name = "mMenViewExpandAllFolders";
             this.mMenViewExpandAllFolders.Size = new System.Drawing.Size(28, 20);
             this.mMenViewExpandAllFolders.Text = "Expand all folders";
@@ -118,7 +118,7 @@ namespace mRemoteNG.UI.Window
             // mMenViewCollapseAllFolders
             // 
             this.mMenViewCollapseAllFolders.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.mMenViewCollapseAllFolders.Image = global::mRemoteNG.Properties.Resources.CollapseAll_16x;
+            this.mMenViewCollapseAllFolders.Image = global::HuherkoRemote.Properties.Resources.CollapseAll_16x;
             this.mMenViewCollapseAllFolders.Name = "mMenViewCollapseAllFolders";
             this.mMenViewCollapseAllFolders.Size = new System.Drawing.Size(28, 20);
             this.mMenViewCollapseAllFolders.Text = "Collapse all folders";
@@ -126,14 +126,14 @@ namespace mRemoteNG.UI.Window
             // mMenSortAscending
             // 
             this.mMenSort.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.mMenSort.Image = global::mRemoteNG.Properties.Resources.SortAscending_16x;
+            this.mMenSort.Image = global::HuherkoRemote.Properties.Resources.SortAscending_16x;
             this.mMenSort.Name = "mMenSort";
             this.mMenSort.Size = new System.Drawing.Size(28, 20);
             // 
             // mMenFavorites
             // 
             this.mMenFavorites.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.mMenFavorites.Image = global::mRemoteNG.Properties.Resources.Favorite_16x;
+            this.mMenFavorites.Image = global::HuherkoRemote.Properties.Resources.Favorite_16x;
             this.mMenFavorites.Name = "mMenFavorites";
             this.mMenFavorites.Size = new System.Drawing.Size(28, 20);
             this.mMenFavorites.Text = "Favorites";
@@ -145,7 +145,7 @@ namespace mRemoteNG.UI.Window
             // pbSearch
             // 
             this.pbSearch.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pbSearch.Image = global::mRemoteNG.Properties.Resources.Search_16x;
+            this.pbSearch.Image = global::HuherkoRemote.Properties.Resources.Search_16x;
             this.pbSearch.Location = new System.Drawing.Point(0, 0);
             this.pbSearch.Margin = new System.Windows.Forms.Padding(0);
             this.pbSearch.Name = "pbSearch";
@@ -213,8 +213,8 @@ namespace mRemoteNG.UI.Window
 
         private System.ComponentModel.IContainer components;
         private WeifenLuo.WinFormsUI.Docking.VisualStudioToolStripExtender vsToolStripExtender;
-        internal MrngPictureBox pbSearch;
-        internal Controls.MrngSearchBox txtSearch;
+        internal HuherkoPictureBox pbSearch;
+        internal Controls.HuherkoSearchBox txtSearch;
         public System.Windows.Forms.TableLayoutPanel searchBoxLayoutPanel;
         internal System.Windows.Forms.ToolStripMenuItem mMenFavorites;
 		internal System.Windows.Forms.MenuStrip msMain;

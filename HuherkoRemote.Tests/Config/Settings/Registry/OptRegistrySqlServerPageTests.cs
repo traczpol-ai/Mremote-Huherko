@@ -1,11 +1,11 @@
 ﻿using System.Runtime.Versioning;
 using Microsoft.Win32;
-using mRemoteNG.Config.Settings.Registry;
-using mRemoteNG.Properties;
-using mRemoteNG.Tools.WindowsRegistry;
+using HuherkoRemote.Config.Settings.Registry;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Tools.WindowsRegistry;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Settings.Registry;
+namespace HuherkoRemote.Tests.Config.Settings.Registry;
 
 /// <summary>
 /// Exercises <see cref="OptRegistrySqlServerPage"/> against a throwaway
@@ -16,7 +16,7 @@ namespace mRemoteNGTests.Config.Settings.Registry;
 public class OptRegistrySqlServerPageTests
 {
     private const RegistryHive TestHive = RegistryHive.CurrentUser;
-    private const string TestSubKey = @"Software\mRemoteNGTest\OptRegistrySqlServerPageTests";
+    private const string TestSubKey = @"Software\HuherkoRemoteTest\OptRegistrySqlServerPageTests";
 
     private bool _useSqlServer;
     private bool _trustServerCertificate;

@@ -1,18 +1,18 @@
 ﻿using System;
 using System.Diagnostics;
 using System.Windows.Forms;
-using mRemoteNG.App.Info;
-using mRemoteNG.Themes;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.Themes;
+using HuherkoRemote.Resources.Language;
 using System.Reflection;
-using mRemoteNG.Properties;
+using HuherkoRemote.Properties;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
-using mRemoteNG.UI.Window;
-using mRemoteNG.App;
-using mRemoteNG.Messages;
+using HuherkoRemote.UI.Window;
+using HuherkoRemote.App;
+using HuherkoRemote.Messages;
 
-namespace mRemoteNG.UI.Forms
+namespace HuherkoRemote.UI.Forms
 {
     [SupportedOSPlatform("windows")]
     public partial class frmAbout : BaseWindow

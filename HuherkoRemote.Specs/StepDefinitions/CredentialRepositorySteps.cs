@@ -1,11 +1,11 @@
 ﻿using System.Security;
-using mRemoteNG.Credential;
-using mRemoteNG.Security;
-using mRemoteNGSpecs.Utilities;
+using HuherkoRemote.Credential;
+using HuherkoRemote.Security;
+using HuherkoRemote.Specs.Utilities;
 using NUnit.Framework;
 using TechTalk.SpecFlow;
 
-namespace mRemoteNGSpecs.StepDefinitions
+namespace HuherkoRemote.Specs.StepDefinitions
 {
     [Binding]
     public class CredentialRepositorySteps

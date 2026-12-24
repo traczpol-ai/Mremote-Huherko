@@ -1,19 +1,19 @@
 ﻿using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Connection.Protocol.Http;
-using mRemoteNG.Connection.Protocol.RDP;
-using mRemoteNG.Connection.Protocol.Terminal;
-using mRemoteNG.Connection.Protocol.VNC;
-using mRemoteNG.Properties;
-using mRemoteNG.Tools;
-using mRemoteNG.Tools.Attributes;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Connection.Protocol.Http;
+using HuherkoRemote.Connection.Protocol.RDP;
+using HuherkoRemote.Connection.Protocol.Terminal;
+using HuherkoRemote.Connection.Protocol.VNC;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Tools;
+using HuherkoRemote.Tools.Attributes;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 using System.Security;
 
-namespace mRemoteNG.Connection
+namespace HuherkoRemote.Connection
 {
     [SupportedOSPlatform("windows")]
     public abstract class AbstractConnectionRecord(string uniqueId) : INotifyPropertyChanged

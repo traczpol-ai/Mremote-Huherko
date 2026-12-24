@@ -1,8 +1,8 @@
 ﻿using BrightIdeasSoftware;
-using mRemoteNG.Connection;
+using HuherkoRemote.Connection;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.UI.Controls.ConnectionTree
+namespace HuherkoRemote.UI.Controls.ConnectionTree
 {
     [SupportedOSPlatform("windows")]
     public class NameColumn : OLVColumn

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Runtime.Versioning;
 using Microsoft.Win32;
 
-namespace mRemoteNG.Tools.WindowsRegistry
+namespace HuherkoRemote.Tools.WindowsRegistry
 {
     [SupportedOSPlatform("windows")]
     /// <summary>

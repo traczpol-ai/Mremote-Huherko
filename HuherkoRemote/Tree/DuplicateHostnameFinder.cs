@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.Versioning;
-using mRemoteNG.Connection;
-using mRemoteNG.Container;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Container;
+using HuherkoRemote.Tree.Root;
 
-namespace mRemoteNG.Tree
+namespace HuherkoRemote.Tree
 {
     /// <summary>
     /// Finds other connections that point at the same host, so users can be

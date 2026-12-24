@@ -1,13 +1,13 @@
 ﻿using System;
 using System.IO;
 using System.Linq;
-using mRemoteNG.App;
-using mRemoteNG.Config.DataProviders;
-using mRemoteNG.Messages;
-using mRemoteNGTests.TestHelpers;
+using HuherkoRemote.App;
+using HuherkoRemote.Config.DataProviders;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Tests.TestHelpers;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.DataProviders;
+namespace HuherkoRemote.Tests.Config.DataProviders;
 
 public class FileDataProviderTests
 {
@@ -97,7 +97,7 @@ public class FileDataProviderTests
     /// throws <see cref="UnauthorizedAccessException"/> for that, the same way it would for a genuine
     /// out-of-space write. Confirms <see cref="FileDataProvider.Save"/> does not let that exception
     /// escape (it would crash the caller — e.g. the connections-save flow in
-    /// <see cref="mRemoteNG.Config.Connections.XmlConnectionsSaver"/>) and that it is reported via
+    /// <see cref="HuherkoRemote.Config.Connections.XmlConnectionsSaver"/>) and that it is reported via
     /// <see cref="Runtime.MessageCollector"/> instead of silently disappearing.
     /// </summary>
     [Test]

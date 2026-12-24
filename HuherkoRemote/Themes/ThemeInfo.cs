@@ -5,7 +5,7 @@ using System.Runtime.Versioning;
 using WeifenLuo.WinFormsUI.Docking;
 
 
-namespace mRemoteNG.Themes
+namespace HuherkoRemote.Themes
 {
     [SupportedOSPlatform("windows")]
     /// <inheritdoc />
@@ -162,11 +162,11 @@ namespace mRemoteNG.Themes
 
         #endregion
 
-        //Custom extenders for mremote customizations in DPS
+        //Custom extenders for the customizations of this application in DPS
         private void setCustomExtenders()
         {
-            _theme.Extender.DockPaneStripFactory = new MremoteDockPaneStripFactory();
-            _theme.Extender.FloatWindowFactory = new MremoteFloatWindowFactory();
+            _theme.Extender.DockPaneStripFactory = new HuherkoDockPaneStripFactory();
+            _theme.Extender.FloatWindowFactory = new HuherkoFloatWindowFactory();
         }
     }
 }

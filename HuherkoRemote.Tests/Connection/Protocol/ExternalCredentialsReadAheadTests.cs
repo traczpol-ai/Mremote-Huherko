@@ -1,12 +1,12 @@
 using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol.RDP;
-using mRemoteNG.Connection.Protocol.SSH;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol.RDP;
+using HuherkoRemote.Connection.Protocol.SSH;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Connection.Protocol
+namespace HuherkoRemote.Tests.Connection.Protocol
 {
     // OpenConnection reads the credentials before it attaches the protocol to its tab, so the read must not
     // need the protocol's InterfaceControl. An empty 1Password reference fails before op is started, and the

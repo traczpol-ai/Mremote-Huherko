@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Runtime.Versioning;
-using mRemoteNG.Messages;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Resources.Language;
 
-namespace mRemoteNG.Config.Settings
+namespace HuherkoRemote.Config.Settings
 {
     /// <summary>
     /// Earlier versions accepted any certificate of a Microsoft SQL Server they signed in to with a

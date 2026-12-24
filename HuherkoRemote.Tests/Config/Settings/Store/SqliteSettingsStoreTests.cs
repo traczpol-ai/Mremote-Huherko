@@ -1,10 +1,10 @@
 using System;
 using System.IO;
 using System.Runtime.Versioning;
-using mRemoteNG.Config.Settings.Store;
+using HuherkoRemote.Config.Settings.Store;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Settings.Store
+namespace HuherkoRemote.Tests.Config.Settings.Store
 {
     [SupportedOSPlatform("windows")]
     public class SqliteSettingsStoreTests
@@ -15,7 +15,7 @@ namespace mRemoteNGTests.Config.Settings.Store
         [SetUp]
         public void Setup()
         {
-            _dbPath = Path.Combine(Path.GetTempPath(), $"mremoteng_test_{Guid.NewGuid()}.db");
+            _dbPath = Path.Combine(Path.GetTempPath(), $"huherko_test_{Guid.NewGuid()}.db");
             _store = new SqliteSettingsStore(_dbPath);
             _store.Initialize();
         }

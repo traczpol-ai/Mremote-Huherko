@@ -1,9 +1,9 @@
 ﻿using System.Threading;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Connection.Protocol.RDP;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Connection.Protocol.RDP;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.UI.Window.ConfigWindowTests
+namespace HuherkoRemote.Tests.UI.Window.ConfigWindowTests
 {
     [Apartment(ApartmentState.STA)]
     public class ConfigWindowRdpSpecialTests : ConfigWindowSpecialTestsBase
@@ -14,7 +14,7 @@ namespace mRemoteNGTests.UI.Window.ConfigWindowTests
         public void PropertyShownWhenActive_RdpMinutesToIdleTimeout()
         {
             ConnectionInfo.RDPMinutesToIdleTimeout = 1;
-            ExpectedPropertyList.Add(nameof(mRemoteNG.Connection.ConnectionInfo.RDPAlertIdleTimeout));
+            ExpectedPropertyList.Add(nameof(HuherkoRemote.Connection.ConnectionInfo.RDPAlertIdleTimeout));
 
             RunVerification();
         }
@@ -27,11 +27,11 @@ namespace mRemoteNGTests.UI.Window.ConfigWindowTests
             ConnectionInfo.RDGatewayUseConnectionCredentials = RDGatewayUseConnectionCredentials.Yes;
             ExpectedPropertyList.AddRange(new[]
             {
-                nameof(mRemoteNG.Connection.ConnectionInfo.RDGatewayHostname),
-                nameof(mRemoteNG.Connection.ConnectionInfo.RDGatewayUseConnectionCredentials),
+                nameof(HuherkoRemote.Connection.ConnectionInfo.RDGatewayHostname),
+                nameof(HuherkoRemote.Connection.ConnectionInfo.RDGatewayUseConnectionCredentials),
             });
-            ExpectedPropertyList.Remove(nameof(mRemoteNG.Connection.ConnectionInfo.RDGatewayUserViaAPI));
-            ExpectedPropertyList.Remove(nameof(mRemoteNG.Connection.ConnectionInfo.RDGatewayExternalCredentialProvider));
+            ExpectedPropertyList.Remove(nameof(HuherkoRemote.Connection.ConnectionInfo.RDGatewayUserViaAPI));
+            ExpectedPropertyList.Remove(nameof(HuherkoRemote.Connection.ConnectionInfo.RDGatewayExternalCredentialProvider));
             
             RunVerification();
         }
@@ -47,21 +47,21 @@ namespace mRemoteNGTests.UI.Window.ConfigWindowTests
                 case RDGatewayUseConnectionCredentials.No:
                     ExpectedPropertyList.AddRange(new[]
                     {
-                        nameof(mRemoteNG.Connection.ConnectionInfo.RDGatewayHostname),
-                        nameof(mRemoteNG.Connection.ConnectionInfo.RDGatewayUsername),
-                        nameof(mRemoteNG.Connection.ConnectionInfo.RDGatewayPassword),
-                        nameof(mRemoteNG.Connection.ConnectionInfo.RDGatewayDomain),
-                        nameof(mRemoteNG.Connection.ConnectionInfo.RDGatewayUseConnectionCredentials)
+                        nameof(HuherkoRemote.Connection.ConnectionInfo.RDGatewayHostname),
+                        nameof(HuherkoRemote.Connection.ConnectionInfo.RDGatewayUsername),
+                        nameof(HuherkoRemote.Connection.ConnectionInfo.RDGatewayPassword),
+                        nameof(HuherkoRemote.Connection.ConnectionInfo.RDGatewayDomain),
+                        nameof(HuherkoRemote.Connection.ConnectionInfo.RDGatewayUseConnectionCredentials)
                     });
                     break;
                 case RDGatewayUseConnectionCredentials.SmartCard:
                     ExpectedPropertyList.AddRange(new[]
                     {
-                        nameof(mRemoteNG.Connection.ConnectionInfo.RDGatewayHostname),
-                        nameof(mRemoteNG.Connection.ConnectionInfo.RDGatewayUseConnectionCredentials)
+                        nameof(HuherkoRemote.Connection.ConnectionInfo.RDGatewayHostname),
+                        nameof(HuherkoRemote.Connection.ConnectionInfo.RDGatewayUseConnectionCredentials)
                     });
-                    ExpectedPropertyList.Remove(nameof(mRemoteNG.Connection.ConnectionInfo.RDGatewayUserViaAPI));
-                    ExpectedPropertyList.Remove(nameof(mRemoteNG.Connection.ConnectionInfo.RDGatewayExternalCredentialProvider));
+                    ExpectedPropertyList.Remove(nameof(HuherkoRemote.Connection.ConnectionInfo.RDGatewayUserViaAPI));
+                    ExpectedPropertyList.Remove(nameof(HuherkoRemote.Connection.ConnectionInfo.RDGatewayExternalCredentialProvider));
                     break;
             }
 
@@ -72,7 +72,7 @@ namespace mRemoteNGTests.UI.Window.ConfigWindowTests
         public void SoundQualityPropertyShown_WhenRdpSoundsSetToBringToThisComputer()
         {
             ConnectionInfo.RedirectSound = RDPSounds.BringToThisComputer;
-            ExpectedPropertyList.Add(nameof(mRemoteNG.Connection.ConnectionInfo.SoundQuality));
+            ExpectedPropertyList.Add(nameof(HuherkoRemote.Connection.ConnectionInfo.SoundQuality));
 
             RunVerification();
         }
@@ -82,7 +82,7 @@ namespace mRemoteNGTests.UI.Window.ConfigWindowTests
         public void AutomaticResizePropertyShown_WhenResolutionIsDynamic(RDPResolutions resolution)
         {
             ConnectionInfo.Resolution = resolution;
-            ExpectedPropertyList.Add(nameof(mRemoteNG.Connection.ConnectionInfo.AutomaticResize));
+            ExpectedPropertyList.Add(nameof(HuherkoRemote.Connection.ConnectionInfo.AutomaticResize));
 
             RunVerification();
         }
@@ -91,7 +91,7 @@ namespace mRemoteNGTests.UI.Window.ConfigWindowTests
         public void AutomaticResizePropertyHidden_WhenResolutionIsSmartSize()
         {
             ConnectionInfo.Resolution = RDPResolutions.SmartSize;
-            ExpectedPropertyList.Remove(nameof(mRemoteNG.Connection.ConnectionInfo.AutomaticResize));
+            ExpectedPropertyList.Remove(nameof(HuherkoRemote.Connection.ConnectionInfo.AutomaticResize));
 
             RunVerification();
         }

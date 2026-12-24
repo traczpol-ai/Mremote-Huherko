@@ -1,16 +1,16 @@
 ﻿using System;
-using mRemoteNG.App;
-using mRemoteNG.App.Info;
-using mRemoteNG.UI.Forms;
+using HuherkoRemote.App;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.UI.Forms;
 using System.IO;
 using System.Xml;
-using mRemoteNG.Messages;
-using mRemoteNG.Security;
-using mRemoteNG.Tools;
-using mRemoteNG.UI.Controls;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tools;
+using HuherkoRemote.UI.Controls;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Config.Settings
+namespace HuherkoRemote.Config.Settings
 {
     [SupportedOSPlatform("windows")]
     public class ExternalAppsLoader

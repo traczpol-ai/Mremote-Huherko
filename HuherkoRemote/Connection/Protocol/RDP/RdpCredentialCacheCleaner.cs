@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
-using mRemoteNG.App;
-using mRemoteNG.Messages;
+using HuherkoRemote.App;
+using HuherkoRemote.Messages;
 
-namespace mRemoteNG.Connection.Protocol.RDP
+namespace HuherkoRemote.Connection.Protocol.RDP
 {
     /// <summary>
     /// Helper to remove a cached RDP credential (TERMSRV/&lt;hostname&gt;) from the Windows
@@ -13,7 +13,7 @@ namespace mRemoteNG.Connection.Protocol.RDP
     /// Windows stores RDP credentials when the user ticks "Remember me" in the mstsc credential
     /// prompt. On subsequent RDP connections to the same host, Windows substitutes the cached
     /// credential for whatever the calling application supplies, which silently breaks
-    /// password rotation or credential changes made inside mRemoteNG.
+    /// password rotation or credential changes made inside Huherko Remote.
     /// </para>
     /// <para>
     /// Calling this helper before connecting removes the cached entry, so the credentials

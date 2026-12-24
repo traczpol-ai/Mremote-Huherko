@@ -1,7 +1,7 @@
-﻿using mRemoteNG.Resources.Language;
-using mRemoteNG.Tools;
+﻿using HuherkoRemote.Resources.Language;
+using HuherkoRemote.Tools;
 
-namespace mRemoteNG.Connection
+namespace HuherkoRemote.Connection
 {
     public enum ExternalAddressProvider
     {

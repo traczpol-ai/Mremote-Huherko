@@ -1,6 +1,6 @@
 name: Test ARD plugin
 
-# Pull requests build and test this plugin in Validate_mRemoteNG.yml.
+# Pull requests build and test this plugin in Validate.yml.
 on:
   workflow_dispatch:
 
@@ -36,10 +36,10 @@ jobs:
           "DOTNET_ROOT=$dotnetRoot" | Out-File -FilePath $env:GITHUB_ENV -Append
 
       - name: Restore test dependencies
-        run: dotnet restore mRemoteNG.Plugins.ARD.Tests/mRemoteNG.Plugins.ARD.Tests.csproj -p:Platform=x64
+        run: dotnet restore HuherkoRemote.Plugins.ARD.Tests/HuherkoRemote.Plugins.ARD.Tests.csproj -p:Platform=x64
 
       - name: Build tests and ARD plugin
-        run: msbuild mRemoteNG.Plugins.ARD.Tests/mRemoteNG.Plugins.ARD.Tests.csproj /p:Configuration=Debug /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
+        run: msbuild HuherkoRemote.Plugins.ARD.Tests/HuherkoRemote.Plugins.ARD.Tests.csproj /p:Configuration=Debug /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
 
       - name: Run tests
-        run: dotnet test mRemoteNG.Plugins.ARD.Tests/mRemoteNG.Plugins.ARD.Tests.csproj --no-build --no-restore --configuration Debug -p:Platform=x64 --verbosity minimal
+        run: dotnet test HuherkoRemote.Plugins.ARD.Tests/HuherkoRemote.Plugins.ARD.Tests.csproj --no-build --no-restore --configuration Debug -p:Platform=x64 --verbosity minimal

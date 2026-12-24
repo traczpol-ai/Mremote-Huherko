@@ -1,13 +1,13 @@
 ﻿using System.Collections;
 using System.Collections.Specialized;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Connection.Protocol.SSH;
-using mRemoteNG.Connection.Protocol.Telnet;
-using mRemoteNG.Connection.Protocol.VNC;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Connection.Protocol.SSH;
+using HuherkoRemote.Connection.Protocol.Telnet;
+using HuherkoRemote.Connection.Protocol.VNC;
 using NUnit.Framework;
 
 
-namespace mRemoteNGTests.Connection.Protocol;
+namespace HuherkoRemote.Tests.Connection.Protocol;
 
 public class ProtocolListTests
 {

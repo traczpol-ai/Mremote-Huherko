@@ -1,12 +1,12 @@
 ﻿using System;
 using System.IO;
 using System.Linq;
-using mRemoteNG.App;
-using mRemoteNG.Config.Connections;
-using mRemoteNG.Messages;
-using mRemoteNG.Tools;
+using HuherkoRemote.App;
+using HuherkoRemote.Config.Connections;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Tools;
 
-namespace mRemoteNG.Config.DataProviders
+namespace HuherkoRemote.Config.DataProviders
 {
     public class FileBackupPruner
     {

@@ -1,11 +1,11 @@
 ﻿using System.Runtime.Versioning;
 using Microsoft.Win32;
-using mRemoteNG.App;
-using mRemoteNG.App.Info;
-using mRemoteNG.Security;
-using mRemoteNG.Tools.WindowsRegistry;
+using HuherkoRemote.App;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tools.WindowsRegistry;
 
-namespace mRemoteNG.Config.Settings.Registry
+namespace HuherkoRemote.Config.Settings.Registry
 {
     [SupportedOSPlatform("windows")]
     public sealed partial class OptRegistryCredentialsPage

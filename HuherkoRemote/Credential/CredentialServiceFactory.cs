@@ -1,14 +1,14 @@
 ﻿using System.IO;
 using System.Runtime.Versioning;
-using mRemoteNG.App;
-using mRemoteNG.App.Info;
-using mRemoteNG.Config;
-using mRemoteNG.Config.DataProviders;
-using mRemoteNG.Config.Serializers.CredentialProviderSerializer;
-using mRemoteNG.Config.Serializers.CredentialSerializer;
-using mRemoteNG.Security.Factories;
+using HuherkoRemote.App;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.Config;
+using HuherkoRemote.Config.DataProviders;
+using HuherkoRemote.Config.Serializers.CredentialProviderSerializer;
+using HuherkoRemote.Config.Serializers.CredentialSerializer;
+using HuherkoRemote.Security.Factories;
 
-namespace mRemoteNG.Credential
+namespace HuherkoRemote.Credential
 {
     [SupportedOSPlatform("windows")]
     public class CredentialServiceFactory

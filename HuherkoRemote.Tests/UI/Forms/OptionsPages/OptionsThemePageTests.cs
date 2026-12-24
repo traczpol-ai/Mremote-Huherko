@@ -4,12 +4,12 @@ using System.Globalization;
 using System.Linq;
 using System.Threading;
 using System.Windows.Forms;
-using mRemoteNG.Resources.Language;
-using mRemoteNG.UI.Forms.OptionsPages;
-using mRemoteNGTests.TestHelpers;
+using HuherkoRemote.Resources.Language;
+using HuherkoRemote.UI.Forms.OptionsPages;
+using HuherkoRemote.Tests.TestHelpers;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.UI.Forms.OptionsPages
+namespace HuherkoRemote.Tests.UI.Forms.OptionsPages
 {
     [TestFixture]
     [Apartment(ApartmentState.STA)]
@@ -60,7 +60,7 @@ namespace mRemoteNGTests.UI.Forms.OptionsPages
         [Test]
         public void EveryColorOfATypicalThemeHasAName()
         {
-            IEnumerable<string> keys = mRemoteNG.ColorMapTheme.ResourceManager
+            IEnumerable<string> keys = HuherkoRemote.ColorMapTheme.ResourceManager
                 .GetResourceSet(CultureInfo.InvariantCulture, true, false)
                 .Cast<DictionaryEntry>()
                 .Select(entry => (string)entry.Key);

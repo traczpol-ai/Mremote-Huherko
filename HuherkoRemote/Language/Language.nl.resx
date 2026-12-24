@@ -484,11 +484,11 @@ Beginnen met nieuwe Connectie bestand.</value>
   <data name="FilterApplication" xml:space="preserve">
     <value>Applicatie Bestanden (*.exe)</value>
   </data>
-  <data name="FiltermRemoteCSV" xml:space="preserve">
-    <value>mRemote CSV Bestanden (*.csv)</value>
+  <data name="FilterConnectionsCsv" xml:space="preserve">
+    <value>Huherko Remote CSV Bestanden (*.csv)</value>
   </data>
-  <data name="FiltermRemoteXML" xml:space="preserve">
-    <value>mRemote XML Bestanden (*.xml)</value>
+  <data name="FilterConnectionsXml" xml:space="preserve">
+    <value>Huherko Remote XML Bestanden (*.xml)</value>
   </data>
   <data name="FilterRDP" xml:space="preserve">
     <value>RDP Bestanden (*.rdp)</value>

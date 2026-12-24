@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel;
 
-namespace mRemoteNG.Connection.Protocol.RDP
+namespace HuherkoRemote.Connection.Protocol.RDP
 {
     public enum RDPPerformanceFlags
     {

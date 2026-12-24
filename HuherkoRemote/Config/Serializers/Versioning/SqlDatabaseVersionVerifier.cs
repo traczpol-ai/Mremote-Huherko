@@ -1,12 +1,12 @@
-﻿using mRemoteNG.App;
-using mRemoteNG.App.Info;
-using mRemoteNG.Config.DatabaseConnectors;
-using mRemoteNG.Messages;
-using mRemoteNG.Resources.Language;
+﻿using HuherkoRemote.App;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.Config.DatabaseConnectors;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Resources.Language;
 using System;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Config.Serializers.Versioning
+namespace HuherkoRemote.Config.Serializers.Versioning
 {
     [SupportedOSPlatform("windows")]
     public class SqlDatabaseVersionVerifier(IDatabaseConnector databaseConnector)

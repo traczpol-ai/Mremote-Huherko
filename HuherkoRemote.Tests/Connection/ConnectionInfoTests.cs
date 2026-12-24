@@ -1,14 +1,14 @@
 ﻿using System.Collections.Generic;
 using System.Reflection;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Connection.Protocol.SSH;
-using mRemoteNG.Container;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Connection.Protocol.SSH;
+using HuherkoRemote.Container;
+using HuherkoRemote.Tree.Root;
 using NUnit.Framework;
 
 
-namespace mRemoteNGTests.Connection
+namespace HuherkoRemote.Tests.Connection
 {
 	public class ConnectionInfoTests
     {

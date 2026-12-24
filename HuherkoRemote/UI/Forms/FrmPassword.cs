@@ -2,16 +2,16 @@
 using System.ComponentModel;
 using System.Security;
 using System.Windows.Forms;
-using mRemoteNG.App;
-using mRemoteNG.App.Info;
-using mRemoteNG.Security;
-using mRemoteNG.Security.PasswordCreation;
-using mRemoteNG.Themes;
-using mRemoteNG.Tools;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.App;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.Security;
+using HuherkoRemote.Security.PasswordCreation;
+using HuherkoRemote.Themes;
+using HuherkoRemote.Tools;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.UI.Forms
+namespace HuherkoRemote.UI.Forms
 {
     [SupportedOSPlatform("windows")]
     public partial class FrmPassword : IKeyProvider

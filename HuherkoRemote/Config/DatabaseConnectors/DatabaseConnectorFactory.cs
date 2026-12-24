@@ -1,8 +1,8 @@
-﻿using mRemoteNG.Security;
+﻿using HuherkoRemote.Security;
 using System;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Config.DatabaseConnectors
+namespace HuherkoRemote.Config.DatabaseConnectors
 {
     [SupportedOSPlatform("windows")]
     public static class DatabaseConnectorFactory

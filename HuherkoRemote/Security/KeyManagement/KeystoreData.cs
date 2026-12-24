@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Text.Json.Serialization;
 
-namespace mRemoteNG.Security.KeyManagement
+namespace HuherkoRemote.Security.KeyManagement
 {
     /// <summary>
     /// Root data structure persisted in the keystore JSON file.

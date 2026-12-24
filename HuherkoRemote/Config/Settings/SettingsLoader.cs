@@ -2,18 +2,18 @@
 using System.Drawing;
 using System.Windows.Forms;
 using WeifenLuo.WinFormsUI.Docking;
-using mRemoteNG.App;
+using HuherkoRemote.App;
 using System.Threading;
 using System.Globalization;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.App.Info;
-using mRemoteNG.Messages;
-using mRemoteNG.Tools;
-using mRemoteNG.UI.Controls;
-using mRemoteNG.UI.Forms;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Tools;
+using HuherkoRemote.UI.Controls;
+using HuherkoRemote.UI.Forms;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Config.Settings
+namespace HuherkoRemote.Config.Settings
 {
     [SupportedOSPlatform("windows")]
     public class SettingsLoader

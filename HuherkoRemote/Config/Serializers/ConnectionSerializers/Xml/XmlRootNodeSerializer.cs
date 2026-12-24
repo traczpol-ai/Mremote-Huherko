@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Runtime.Versioning;
 using System.Xml.Linq;
-using mRemoteNG.Security;
-using mRemoteNG.Security.SymmetricEncryption;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.Security;
+using HuherkoRemote.Security.SymmetricEncryption;
+using HuherkoRemote.Tree.Root;
 
-namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Xml
+namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml
 {
     [SupportedOSPlatform("windows")]
     public class XmlRootNodeSerializer

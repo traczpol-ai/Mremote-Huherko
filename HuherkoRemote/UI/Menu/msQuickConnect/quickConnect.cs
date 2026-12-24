@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace mRemoteNG.UI.Menu.msQuickConnect
+namespace HuherkoRemote.UI.Menu.msQuickConnect
 {
     public partial class quickConnect : ToolStripMenuItem
     {

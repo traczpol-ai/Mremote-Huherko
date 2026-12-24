@@ -3,26 +3,26 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Reflection;
-using mRemoteNG.App;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Connection.Protocol.Http;
-using mRemoteNG.Connection.Protocol.PowerShell;
-using mRemoteNG.Connection.Protocol.Terminal;
-using mRemoteNG.Connection.Protocol.WSL;
-using mRemoteNG.Connection.Protocol.RAW;
-using mRemoteNG.Connection.Protocol.RDP;
-using mRemoteNG.Connection.Protocol.Rlogin;
-using mRemoteNG.Connection.Protocol.SSH;
-using mRemoteNG.Connection.Protocol.Telnet;
-using mRemoteNG.Connection.Protocol.VNC;
-using mRemoteNG.Container;
-using mRemoteNG.Properties;
-using mRemoteNG.Tree;
-using mRemoteNG.Resources.Language;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.App;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Connection.Protocol.Http;
+using HuherkoRemote.Connection.Protocol.PowerShell;
+using HuherkoRemote.Connection.Protocol.Terminal;
+using HuherkoRemote.Connection.Protocol.WSL;
+using HuherkoRemote.Connection.Protocol.RAW;
+using HuherkoRemote.Connection.Protocol.RDP;
+using HuherkoRemote.Connection.Protocol.Rlogin;
+using HuherkoRemote.Connection.Protocol.SSH;
+using HuherkoRemote.Connection.Protocol.Telnet;
+using HuherkoRemote.Connection.Protocol.VNC;
+using HuherkoRemote.Container;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Resources.Language;
+using HuherkoRemote.Tree.Root;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Connection
+namespace HuherkoRemote.Connection
 {
     [SupportedOSPlatform("windows")]
     [DefaultProperty("Name")]

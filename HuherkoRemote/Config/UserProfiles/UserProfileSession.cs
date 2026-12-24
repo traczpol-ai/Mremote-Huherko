@@ -1,6 +1,6 @@
 using System;
 
-namespace mRemoteNG.Config.UserProfiles
+namespace HuherkoRemote.Config.UserProfiles
 {
     public sealed class UserProfileSession
     {

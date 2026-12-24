@@ -1,15 +1,15 @@
-﻿using mRemoteNG.App;
-using mRemoteNG.Messages;
-using mRemoteNG.UI.Forms;
-using mRemoteNG.UI.Window;
+﻿using HuherkoRemote.App;
+using HuherkoRemote.Messages;
+using HuherkoRemote.UI.Forms;
+using HuherkoRemote.UI.Window;
 using System;
 using System.Linq;
 using System.Windows.Forms;
 using WeifenLuo.WinFormsUI.Docking;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.UI.Panels
+namespace HuherkoRemote.UI.Panels
 {
     [SupportedOSPlatform("windows")]
     public class PanelAdder

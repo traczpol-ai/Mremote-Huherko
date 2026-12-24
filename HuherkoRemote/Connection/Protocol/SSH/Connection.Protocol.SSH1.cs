@@ -1,6 +1,6 @@
 ﻿using System.Runtime.Versioning;
 
-namespace mRemoteNG.Connection.Protocol.SSH
+namespace HuherkoRemote.Connection.Protocol.SSH
 {
     [SupportedOSPlatform("windows")]
     public class ProtocolSSH1 : PuttyBase

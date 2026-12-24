@@ -2,7 +2,7 @@
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using mRemoteNGTests.TestHelpers;
+using HuherkoRemote.Tests.TestHelpers;
 using NUnit.Framework;
 
 // Outside any namespace, so it runs once before every test in the assembly.

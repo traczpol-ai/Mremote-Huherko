@@ -1,4 +1,4 @@
-﻿using mRemoteNG.App;
+﻿using HuherkoRemote.App;
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -6,7 +6,7 @@ using System.Diagnostics;
 using System.Runtime.Versioning;
 using System.Threading.Tasks;
 
-namespace mRemoteNG.Config.Settings.Registry
+namespace HuherkoRemote.Config.Settings.Registry
 {
     [SupportedOSPlatform("windows")]
     public class RegistryLoader : IDisposable

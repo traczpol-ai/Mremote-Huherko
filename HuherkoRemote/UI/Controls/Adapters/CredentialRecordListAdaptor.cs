@@ -4,9 +4,9 @@ using System.Diagnostics.CodeAnalysis;
 using System.Drawing.Design;
 using System.Runtime.Versioning;
 using System.Windows.Forms.Design;
-using mRemoteNG.App;
+using HuherkoRemote.App;
 
-namespace mRemoteNG.UI.Controls.Adapters
+namespace HuherkoRemote.UI.Controls.Adapters
 {
     [SupportedOSPlatform("windows")]
     public class CredentialRecordListAdaptor : UITypeEditor

@@ -1,4 +1,4 @@
-﻿namespace mRemoteNG.UI.Forms
+﻿namespace HuherkoRemote.UI.Forms
 {
     public partial class frmAbout
     {
@@ -11,11 +11,11 @@
             llChangelog = new System.Windows.Forms.LinkLabel();
             llLicense = new System.Windows.Forms.LinkLabel();
             llSource = new System.Windows.Forms.LinkLabel();
-            lblTitle = new Controls.MrngLabel();
-            lblVersion = new Controls.MrngLabel();
-            lblLicense = new Controls.MrngLabel();
-            lblCopyright = new Controls.MrngLabel();
-            lblOrigin = new Controls.MrngLabel();
+            lblTitle = new Controls.HuherkoLabel();
+            lblVersion = new Controls.HuherkoLabel();
+            lblLicense = new Controls.HuherkoLabel();
+            lblCopyright = new Controls.HuherkoLabel();
+            lblOrigin = new Controls.HuherkoLabel();
             ((System.ComponentModel.ISupportInitialize)pbLogo).BeginInit();
             pnlBottom.SuspendLayout();
             SuspendLayout();
@@ -181,11 +181,11 @@
         }
         #endregion
 
-        internal Controls.MrngLabel lblCopyright;
-        internal Controls.MrngLabel lblTitle;
-        internal Controls.MrngLabel lblVersion;
-        internal Controls.MrngLabel lblLicense;
-        internal Controls.MrngLabel lblOrigin;
+        internal Controls.HuherkoLabel lblCopyright;
+        internal Controls.HuherkoLabel lblTitle;
+        internal Controls.HuherkoLabel lblVersion;
+        internal Controls.HuherkoLabel lblLicense;
+        internal Controls.HuherkoLabel lblOrigin;
         internal System.Windows.Forms.Panel pnlBottom;
         internal System.Windows.Forms.PictureBox pbLogo;
         private System.Windows.Forms.LinkLabel llCredits;

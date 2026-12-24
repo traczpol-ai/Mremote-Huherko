@@ -1,4 +1,4 @@
-﻿namespace mRemoteNG.Security
+﻿namespace HuherkoRemote.Security
 {
     public interface ICryptoProviderFactory
     {

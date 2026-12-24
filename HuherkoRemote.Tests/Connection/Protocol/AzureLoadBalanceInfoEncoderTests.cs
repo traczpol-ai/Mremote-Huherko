@@ -1,8 +1,8 @@
 using System.Text;
-using mRemoteNG.Connection.Protocol.RDP;
+using HuherkoRemote.Connection.Protocol.RDP;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Connection.Protocol;
+namespace HuherkoRemote.Tests.Connection.Protocol;
 
 public class AzureLoadBalanceInfoEncoderTests
 {

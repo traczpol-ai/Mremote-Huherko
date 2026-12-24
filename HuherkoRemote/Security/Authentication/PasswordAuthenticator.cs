@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Linq;
 using System.Security;
-using mRemoteNG.Tools;
+using HuherkoRemote.Tools;
 
-namespace mRemoteNG.Security.Authentication
+namespace HuherkoRemote.Security.Authentication
 {
     /// <param name="cryptographyProvider">Decrypts the cipher text with the password being tried.</param>
     /// <param name="cipherText">A value encrypted with the password being looked for.</param>

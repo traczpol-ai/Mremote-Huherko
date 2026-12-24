@@ -1,4 +1,4 @@
-﻿namespace mRemoteNG.UI.Forms.OptionsPages
+﻿namespace HuherkoRemote.UI.Forms.OptionsPages
 {
     sealed partial class CredentialsPage
     {
@@ -30,23 +30,23 @@
         {
             pnlDefaultCredentials = new System.Windows.Forms.Panel();
             pnlCredentialsSettingsPanel = new System.Windows.Forms.Panel();
-            lblDefaultCredentials = new Controls.MrngLabel();
-            radCredentialsWindows = new Controls.MrngRadioButton();
+            lblDefaultCredentials = new Controls.HuherkoLabel();
+            radCredentialsWindows = new Controls.HuherkoRadioButton();
             tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
-            txtCredentialsUserViaAPI = new Controls.MrngTextBox();
-            txtCredentialsUsername = new Controls.MrngTextBox();
-            txtCredentialsPassword = new Controls.MrngTextBox();
-            txtCredentialsDomain = new Controls.MrngTextBox();
-            lblCredentialsUserViaAPI = new Controls.MrngLabel();
-            lblCredentialsUsername = new Controls.MrngLabel();
-            lblCredentialsPassword = new Controls.MrngLabel();
-            lblCredentialsDomain = new Controls.MrngLabel();
-            radCredentialsNoInfo = new Controls.MrngRadioButton();
-            radCredentialsCustom = new Controls.MrngRadioButton();
+            txtCredentialsUserViaAPI = new Controls.HuherkoTextBox();
+            txtCredentialsUsername = new Controls.HuherkoTextBox();
+            txtCredentialsPassword = new Controls.HuherkoTextBox();
+            txtCredentialsDomain = new Controls.HuherkoTextBox();
+            lblCredentialsUserViaAPI = new Controls.HuherkoLabel();
+            lblCredentialsUsername = new Controls.HuherkoLabel();
+            lblCredentialsPassword = new Controls.HuherkoLabel();
+            lblCredentialsDomain = new Controls.HuherkoLabel();
+            radCredentialsNoInfo = new Controls.HuherkoRadioButton();
+            radCredentialsCustom = new Controls.HuherkoRadioButton();
             lblRegistrySettingsUsedInfo = new System.Windows.Forms.Label();
-            lblCredentialsGeneratorHelp = new Controls.MrngLabel();
+            lblCredentialsGeneratorHelp = new Controls.HuherkoLabel();
             btnCredentialsGenerator = new System.Windows.Forms.Button();
-            lblCredentialsGenerator = new Controls.MrngLabel();
+            lblCredentialsGenerator = new Controls.HuherkoLabel();
             txtCredentialsGeneratorPsswd = new System.Windows.Forms.TextBox();
             pnlDefaultCredentials.SuspendLayout();
             pnlCredentialsSettingsPanel.SuspendLayout();
@@ -292,24 +292,24 @@
 
         #endregion
         internal System.Windows.Forms.Panel pnlDefaultCredentials;
-        internal Controls.MrngRadioButton radCredentialsCustom;
-        internal Controls.MrngLabel lblDefaultCredentials;
-        internal Controls.MrngRadioButton radCredentialsNoInfo;
-        internal Controls.MrngRadioButton radCredentialsWindows;
-        internal Controls.MrngTextBox txtCredentialsDomain;
-        internal Controls.MrngLabel lblCredentialsUserViaAPI;
-        internal Controls.MrngLabel lblCredentialsUsername;
-        internal Controls.MrngTextBox txtCredentialsPassword;
-        internal Controls.MrngLabel lblCredentialsPassword;
-        internal Controls.MrngTextBox txtCredentialsUserViaAPI;
-        internal Controls.MrngTextBox txtCredentialsUsername;
-        internal Controls.MrngLabel lblCredentialsDomain;
+        internal Controls.HuherkoRadioButton radCredentialsCustom;
+        internal Controls.HuherkoLabel lblDefaultCredentials;
+        internal Controls.HuherkoRadioButton radCredentialsNoInfo;
+        internal Controls.HuherkoRadioButton radCredentialsWindows;
+        internal Controls.HuherkoTextBox txtCredentialsDomain;
+        internal Controls.HuherkoLabel lblCredentialsUserViaAPI;
+        internal Controls.HuherkoLabel lblCredentialsUsername;
+        internal Controls.HuherkoTextBox txtCredentialsPassword;
+        internal Controls.HuherkoLabel lblCredentialsPassword;
+        internal Controls.HuherkoTextBox txtCredentialsUserViaAPI;
+        internal Controls.HuherkoTextBox txtCredentialsUsername;
+        internal Controls.HuherkoLabel lblCredentialsDomain;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
         internal System.Windows.Forms.Label lblRegistrySettingsUsedInfo;
         internal System.Windows.Forms.Panel pnlCredentialsSettingsPanel;
-        internal Controls.MrngLabel lblCredentialsGenerator;
+        internal Controls.HuherkoLabel lblCredentialsGenerator;
         internal System.Windows.Forms.TextBox txtCredentialsGeneratorPsswd;
         internal System.Windows.Forms.Button btnCredentialsGenerator;
-        internal Controls.MrngLabel lblCredentialsGeneratorHelp;
+        internal Controls.HuherkoLabel lblCredentialsGeneratorHelp;
     }
 }

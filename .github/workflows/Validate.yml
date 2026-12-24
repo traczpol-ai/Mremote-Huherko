@@ -47,7 +47,7 @@ jobs:
         with:
           msbuild-architecture: x64
 
-      # Same environment as the release workflow (Build_mR-NB.yml). The app has a
+      # Same environment as the release workflow (Build_NB.yml). The app has a
       # COM reference (MSTSCLib), so it is built with MSBuild.exe.
       - name: Resolve MSBuild environment
         id: msbuild_env
@@ -90,8 +90,8 @@ jobs:
       # The committed AssemblyInfo.cs is deleted so that the check only sees what t4 wrote.
       - name: Transform AssemblyInfo.tt
         run: |
-          $ttFile = Join-Path $env:GITHUB_WORKSPACE 'mRemoteNG\Properties\AssemblyInfo.tt'
-          $generatedFile = Join-Path $env:GITHUB_WORKSPACE 'mRemoteNG\Properties\AssemblyInfo.cs'
+          $ttFile = Join-Path $env:GITHUB_WORKSPACE 'HuherkoRemote\Properties\AssemblyInfo.tt'
+          $generatedFile = Join-Path $env:GITHUB_WORKSPACE 'HuherkoRemote\Properties\AssemblyInfo.cs'
 
           Remove-Item $generatedFile -ErrorAction Ignore
           & (Join-Path $env:RUNNER_TEMP 't4\t4.exe') $ttFile "-p:platformType=x64"
@@ -103,19 +103,19 @@ jobs:
 
       - name: Restore application and tests
         run: |
-          dotnet restore mRemoteNGTests\mRemoteNGTests.csproj -p:Configuration=Release -p:Platform=x64
+          dotnet restore HuherkoRemote.Tests\HuherkoRemote.Tests.csproj -p:Configuration=Release -p:Platform=x64
           if ($LASTEXITCODE -ne 0) { throw "Restore failed with exit code $LASTEXITCODE" }
 
       # The application is built first: the test project references the
       # Interop.MSTSCLib.dll generated in the application's output folder.
       - name: Build application
         run: |
-          & $env:MSBUILD_EXE mRemoteNG\mRemoteNG.csproj /p:Configuration=Release /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
+          & $env:MSBUILD_EXE HuherkoRemote\HuherkoRemote.csproj /p:Configuration=Release /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
           if ($LASTEXITCODE -ne 0) { throw "Application build failed with exit code $LASTEXITCODE" }
 
       - name: Build tests
         run: |
-          & $env:MSBUILD_EXE mRemoteNGTests\mRemoteNGTests.csproj /p:Configuration=Release /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
+          & $env:MSBUILD_EXE HuherkoRemote.Tests\HuherkoRemote.Tests.csproj /p:Configuration=Release /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
           if ($LASTEXITCODE -ne 0) { throw "Test project build failed with exit code $LASTEXITCODE" }
 
       # The SQL Server tests use the LocalDB and the ODBC driver of the runner image.
@@ -126,14 +126,14 @@ jobs:
           Get-OdbcDriver -Name 'ODBC Driver * for SQL Server' -Platform 64-bit | ForEach-Object { Write-Host "Found $($_.Name)" }
           sqllocaldb start MSSQLLocalDB
           if ($LASTEXITCODE -ne 0) { throw "Starting LocalDB failed with exit code $LASTEXITCODE" }
-          dotnet test mRemoteNGTests\mRemoteNGTests.csproj -c Release -p:Platform=x64 --no-build `
+          dotnet test HuherkoRemote.Tests\HuherkoRemote.Tests.csproj -c Release -p:Platform=x64 --no-build `
             --results-directory (Join-Path $env:RUNNER_TEMP 'test-results') `
-            --logger 'trx;LogFileName=mRemoteNGTests.trx' `
+            --logger 'trx;LogFileName=HuherkoRemote.Tests.trx' `
             --blame-hang-timeout 15m --blame-hang-dump-type none `
             '--' RunConfiguration.TreatNoTestsAsError=true
           if ($LASTEXITCODE -ne 0) { throw "Tests failed with exit code $LASTEXITCODE" }
 
-          $trx = [xml](Get-Content (Join-Path $env:RUNNER_TEMP 'test-results\mRemoteNGTests.trx') -Raw)
+          $trx = [xml](Get-Content (Join-Path $env:RUNNER_TEMP 'test-results\HuherkoRemote.Tests.trx') -Raw)
           $ids = @($trx.TestRun.TestDefinitions.UnitTest | Where-Object { $_.TestMethod.className -match '\.SqlServer(Integration|Wire)Tests' } | ForEach-Object id)
           $results = @($trx.TestRun.Results.UnitTestResult | Where-Object testId -in $ids)
           Write-Host "SQL Server tests: $($results.Count), passed: $(@($results | Where-Object outcome -eq 'Passed').Count)"
@@ -142,9 +142,9 @@ jobs:
       # The closed libraries of Microsoft for SQL Server must not come back, for example through another package.
       - name: Check that no closed SQL Server library is included
         run: |
-          $files = @(Get-ChildItem mRemoteNG\bin\x64\Release -File -Recurse)
+          $files = @(Get-ChildItem HuherkoRemote\bin\x64\Release -File -Recurse)
           $closed = @($files | Where-Object Name -match '^(Microsoft\.Data\.SqlClient|msodbcsql|sni\.dll)')
-          $closed += @(Select-String -Path mRemoteNG\obj\project.assets.json -SimpleMatch 'Microsoft.Data.SqlClient')
+          $closed += @(Select-String -Path HuherkoRemote\obj\project.assets.json -SimpleMatch 'Microsoft.Data.SqlClient')
           if ($closed.Count -gt 0) { $closed | ForEach-Object { Write-Host $_ }; throw 'The application contains a closed library for SQL Server' }
           # The library beside runtimes only throws PlatformNotSupportedException.
           if (!($files | Where-Object FullName -match '\\runtimes\\win\\lib\\[^\\]+\\System\.Data\.Odbc\.dll$')) { throw 'System.Data.Odbc for Windows is missing' }
@@ -156,18 +156,18 @@ jobs:
         id: build_plugins
         if: ${{ !cancelled() && steps.msbuild_env.outcome == 'success' }}
         run: |
-          dotnet restore mRemoteNG.Plugins.sln -p:Configuration=Release -p:Platform=x64
+          dotnet restore HuherkoRemote.Plugins.sln -p:Configuration=Release -p:Platform=x64
           if ($LASTEXITCODE -ne 0) { throw "Plugin restore failed with exit code $LASTEXITCODE" }
-          & $env:MSBUILD_EXE mRemoteNG.Plugins.sln /p:Configuration=Release /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
+          & $env:MSBUILD_EXE HuherkoRemote.Plugins.sln /p:Configuration=Release /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
           if ($LASTEXITCODE -ne 0) { throw "Plugin build failed with exit code $LASTEXITCODE" }
 
       - name: Run plugin tests
         if: ${{ !cancelled() && steps.build_plugins.outcome == 'success' }}
         run: |
-          $solutionProjects = & dotnet sln mRemoteNG.Plugins.sln list
+          $solutionProjects = & dotnet sln HuherkoRemote.Plugins.sln list
           if ($LASTEXITCODE -ne 0) { throw "Listing plugin projects failed with exit code $LASTEXITCODE" }
           $testProjects = @($solutionProjects | Where-Object { $_ -like '*.Tests.csproj' })
-          if ($testProjects.Count -eq 0) { throw "No test projects found in mRemoteNG.Plugins.sln" }
+          if ($testProjects.Count -eq 0) { throw "No test projects found in HuherkoRemote.Plugins.sln" }
 
           $failed = @()
           foreach ($project in $testProjects) {
@@ -186,12 +186,12 @@ jobs:
       # Checks the notices and the license of every package in the application and its plugins.
       - name: Check license compliance
         if: ${{ !cancelled() && steps.build_plugins.outcome == 'success' }}
-        run: .\Tools\Test-LicenseCompliance.ps1 -BuildDir mRemoteNG\bin\x64\Release -ReportPath (Join-Path $env:RUNNER_TEMP 'license-report.md')
+        run: .\Tools\Test-LicenseCompliance.ps1 -BuildDir HuherkoRemote\bin\x64\Release -ReportPath (Join-Path $env:RUNNER_TEMP 'license-report.md')
 
       - name: Check packages for known vulnerabilities
         if: ${{ !cancelled() && steps.build_plugins.outcome == 'success' }}
         run: |
-          foreach ($project in 'mRemoteNG\mRemoteNG.csproj', 'mRemoteNG.Plugins.sln') {
+          foreach ($project in 'HuherkoRemote\HuherkoRemote.csproj', 'HuherkoRemote.Plugins.sln') {
             $output = dotnet list $project package --vulnerable --include-transitive --format json
             if ($LASTEXITCODE -ne 0) { $output | Write-Host; throw "Listing the packages of $project failed with exit code $LASTEXITCODE" }
             $result = $output | Out-String | ConvertFrom-Json -AsHashtable
@@ -246,7 +246,7 @@ jobs:
         with:
           msbuild-architecture: x64
 
-      # Same environment as the release workflow (Build_mR-NB.yml). The app has a
+      # Same environment as the release workflow (Build_NB.yml). The app has a
       # COM reference (MSTSCLib), so it is built with MSBuild.exe.
       - name: Resolve MSBuild environment
         id: msbuild_env
@@ -289,8 +289,8 @@ jobs:
       # The committed AssemblyInfo.cs is deleted so that the check only sees what t4 wrote.
       - name: Transform AssemblyInfo.tt
         run: |
-          $ttFile = Join-Path $env:GITHUB_WORKSPACE 'mRemoteNG\Properties\AssemblyInfo.tt'
-          $generatedFile = Join-Path $env:GITHUB_WORKSPACE 'mRemoteNG\Properties\AssemblyInfo.cs'
+          $ttFile = Join-Path $env:GITHUB_WORKSPACE 'HuherkoRemote\Properties\AssemblyInfo.tt'
+          $generatedFile = Join-Path $env:GITHUB_WORKSPACE 'HuherkoRemote\Properties\AssemblyInfo.cs'
 
           Remove-Item $generatedFile -ErrorAction Ignore
           & (Join-Path $env:RUNNER_TEMP 't4\t4.exe') $ttFile "-p:platformType=x64"
@@ -300,22 +300,22 @@ jobs:
             throw "AssemblyInfo.cs does not declare the x64 configuration"
           }
 
-      # The same steps as in the release workflow (Build_mR-NB.yml). This version contains the .NET runtime, so it needs
+      # The same steps as in the release workflow (Build_NB.yml). This version contains the .NET runtime, so it needs
       # the notices of the runtime too.
       - name: Build application and plugins
         run: |
-          $output = Join-Path $env:GITHUB_WORKSPACE 'mRemoteNG\bin\x64\x64\Release'
+          $output = Join-Path $env:GITHUB_WORKSPACE 'HuherkoRemote\bin\x64\x64\Release'
           $options = '/p:Platform=x64', '/p:MSBuildEnableWorkloadResolver=false', '/verbosity:minimal'
-          dotnet restore mRemoteNG\mRemoteNG.csproj -p:Configuration="Release Self-Contained" -p:Platform=x64 -p:SelfContained=true -p:RuntimeIdentifier=win-x64 -p:PublishReadyToRun=true
+          dotnet restore HuherkoRemote\HuherkoRemote.csproj -p:Configuration="Release Self-Contained" -p:Platform=x64 -p:SelfContained=true -p:RuntimeIdentifier=win-x64 -p:PublishReadyToRun=true
           if ($LASTEXITCODE -ne 0) { throw "Restore failed with exit code $LASTEXITCODE" }
-          & $env:MSBUILD_EXE mRemoteNG\mRemoteNG.csproj /p:Configuration="Release Self-Contained" /p:SelfContained=true /p:RuntimeIdentifier=win-x64 "/p:PublishDir=$output" @options
+          & $env:MSBUILD_EXE HuherkoRemote\HuherkoRemote.csproj /p:Configuration="Release Self-Contained" /p:SelfContained=true /p:RuntimeIdentifier=win-x64 "/p:PublishDir=$output" @options
           if ($LASTEXITCODE -ne 0) { throw "Application build failed with exit code $LASTEXITCODE" }
-          & $env:MSBUILD_EXE mRemoteNG.Plugins.proj /restore /p:Configuration=Release "/p:AppOutputDirectory=$output" @options
+          & $env:MSBUILD_EXE HuherkoRemote.Plugins.proj /restore /p:Configuration=Release "/p:AppOutputDirectory=$output" @options
           if ($LASTEXITCODE -ne 0) { throw "Plugin build failed with exit code $LASTEXITCODE" }
           if (!(Test-Path "$output\coreclr.dll")) { throw 'The .NET runtime is not in the output' }
 
       - name: Check license compliance
-        run: .\Tools\Test-LicenseCompliance.ps1 -BuildDir mRemoteNG\bin\x64\x64\Release -ReportPath (Join-Path $env:RUNNER_TEMP 'license-report.md')
+        run: .\Tools\Test-LicenseCompliance.ps1 -BuildDir HuherkoRemote\bin\x64\x64\Release -ReportPath (Join-Path $env:RUNNER_TEMP 'license-report.md')
 
   wix:
     name: WiX
@@ -379,7 +379,7 @@ jobs:
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: wix-packages
-          path: mRemoteNGInstaller/WiX/packages
+          path: HuherkoRemote.Installer/WiX/packages
 
       - name: Install dotnet-t4
         run: |
@@ -388,8 +388,8 @@ jobs:
 
       - name: Transform AssemblyInfo.tt
         run: |
-          $ttFile = Join-Path $env:GITHUB_WORKSPACE 'mRemoteNG\Properties\AssemblyInfo.tt'
-          $generatedFile = Join-Path $env:GITHUB_WORKSPACE 'mRemoteNG\Properties\AssemblyInfo.cs'
+          $ttFile = Join-Path $env:GITHUB_WORKSPACE 'HuherkoRemote\Properties\AssemblyInfo.tt'
+          $generatedFile = Join-Path $env:GITHUB_WORKSPACE 'HuherkoRemote\Properties\AssemblyInfo.cs'
 
           Remove-Item $generatedFile -ErrorAction Ignore
           & (Join-Path $env:RUNNER_TEMP 't4\t4.exe') $ttFile "-p:platformType=x64"
@@ -399,25 +399,25 @@ jobs:
             throw "AssemblyInfo.cs does not declare the x64 configuration"
           }
 
-      # The installer harvests the files from mRemoteNG\bin\x64\Release.
+      # The installer harvests the files from HuherkoRemote\bin\x64\Release.
       - name: Build application
         run: |
-          dotnet restore mRemoteNG\mRemoteNG.csproj -p:Configuration=Release -p:Platform=x64
+          dotnet restore HuherkoRemote\HuherkoRemote.csproj -p:Configuration=Release -p:Platform=x64
           if ($LASTEXITCODE -ne 0) { throw "Restore failed with exit code $LASTEXITCODE" }
-          & $env:MSBUILD_EXE mRemoteNG\mRemoteNG.csproj /p:Configuration=Release /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
+          & $env:MSBUILD_EXE HuherkoRemote\HuherkoRemote.csproj /p:Configuration=Release /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
           if ($LASTEXITCODE -ne 0) { throw "Application build failed with exit code $LASTEXITCODE" }
 
       - name: Build plugins into the application
         run: |
-          & $env:MSBUILD_EXE mRemoteNG.Plugins.proj /restore /p:Configuration=Release /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
+          & $env:MSBUILD_EXE HuherkoRemote.Plugins.proj /restore /p:Configuration=Release /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
           if ($LASTEXITCODE -ne 0) { throw "Plugin build failed with exit code $LASTEXITCODE" }
 
       - name: Build installer
         run: |
-          & $env:MSBUILD_EXE mRemoteNGInstaller\Installer\Installer.wixproj /restore /p:Configuration=Release /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
+          & $env:MSBUILD_EXE HuherkoRemote.Installer\Installer\Installer.wixproj /restore /p:Configuration=Release /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
           if ($LASTEXITCODE -ne 0) { throw "Installer build failed with exit code $LASTEXITCODE" }
 
-          $msi = @(Get-ChildItem -Path mRemoteNGInstaller\Installer\bin\x64\Release -Filter *.msi -File -Recurse)
+          $msi = @(Get-ChildItem -Path HuherkoRemote.Installer\Installer\bin\x64\Release -Filter *.msi -File -Recurse)
           if ($msi.Count -eq 0) { throw "The installer build produced no MSI file" }
           $msi | ForEach-Object { Write-Host "Built $($_.Name) ($($_.Length) bytes)" }
 
@@ -427,17 +427,17 @@ jobs:
       # launch conditions nor the custom actions of the package.
       - name: Verify installer payload
         run: |
-          $buildDir = (Resolve-Path 'mRemoteNG\bin\x64\Release').Path
+          $buildDir = (Resolve-Path 'HuherkoRemote\bin\x64\Release').Path
 
           # Build output that the installer omits on purpose (relative paths).
           # Everything else has to be in the MSI.
           $allowedMissing = [ordered]@{
-            'symbols other than mRemoteNG.pdb and ObjectListView.pdb' = '^(?!(mRemoteNG|ObjectListView)\.pdb$).*\.pdb$'
+            'symbols other than HuherkoRemote.pdb and ObjectListView.pdb' = '^(?!(HuherkoRemote|ObjectListView)\.pdb$).*\.pdb$'
             'native assets of other operating systems'                = '^runtimes\\(?!win)[^\\]+\\'
             'native assets of other Windows architectures'            = '^runtimes\\win[^\\]*-(x86|arm|arm64)\\'
           }
 
-          $msi = @(Get-ChildItem -Path mRemoteNGInstaller\Installer\bin\x64\Release -Filter *.msi -File -Recurse)
+          $msi = @(Get-ChildItem -Path HuherkoRemote.Installer\Installer\bin\x64\Release -Filter *.msi -File -Recurse)
           if ($msi.Count -ne 1) { throw "Expected exactly one MSI file, found $($msi.Count)" }
 
           $extractDir = Join-Path $env:RUNNER_TEMP 'msi-payload'
@@ -451,8 +451,8 @@ jobs:
           }
 
           # INSTALLDIR is the extracted folder that holds the main executable.
-          $mainExe = @(Get-ChildItem -Path $extractDir -Filter mRemoteNG.exe -File -Recurse)
-          if ($mainExe.Count -ne 1) { throw "Expected exactly one mRemoteNG.exe in the MSI, found $($mainExe.Count)" }
+          $mainExe = @(Get-ChildItem -Path $extractDir -Filter HuherkoRemote.exe -File -Recurse)
+          if ($mainExe.Count -ne 1) { throw "Expected exactly one HuherkoRemote.exe in the MSI, found $($mainExe.Count)" }
           $installDir = $mainExe[0].DirectoryName
 
           function Get-RelativeFiles([string] $Root) {
@@ -462,7 +462,7 @@ jobs:
           }
           $built = @(Get-RelativeFiles $buildDir)
           $packaged = @(Get-RelativeFiles $installDir)
-          if ($built -notcontains 'mRemoteNG.dll') { throw "No application build found in $buildDir" }
+          if ($built -notcontains 'HuherkoRemote.dll') { throw "No application build found in $buildDir" }
 
           $missing = @($built | Where-Object { $packaged -notcontains $_ })
           foreach ($reason in $allowedMissing.Keys) {
@@ -501,10 +501,10 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Checking out $commit failed with exit code $LASTEXITCODE" }
 
           # That version used the released WiX packages. Here it gets the ones built from source as well.
-          $wixVersion = (Get-Content mRemoteNGInstaller\WiX\source.json -Raw | ConvertFrom-Json).version
+          $wixVersion = (Get-Content HuherkoRemote.Installer\WiX\source.json -Raw | ConvertFrom-Json).version
           Copy-Item NuGet.Config $source
-          Copy-Item mRemoteNGInstaller\WiX "$source\mRemoteNGInstaller" -Recurse
-          foreach ($file in "$source\mRemoteNGInstaller\Installer\Installer.wixproj", "$source\Directory.Packages.props") {
+          Copy-Item HuherkoRemote.Installer\WiX "$source\HuherkoRemote.Installer" -Recurse
+          foreach ($file in "$source\HuherkoRemote.Installer\Installer\Installer.wixproj", "$source\Directory.Packages.props") {
             $text = Get-Content $file -Raw
             $changed = $text -replace '(WixToolset\.[\w.]+(?:/|" Version="))[\w.-]+', "`${1}$wixVersion"
             if ($changed -eq $text) { throw "Found no WiX version in $file" }
@@ -512,14 +512,14 @@ jobs:
           }
 
           $options = '/p:Configuration=Release', '/p:Platform=x64', '/p:MSBuildEnableWorkloadResolver=false', '/verbosity:minimal'
-          dotnet restore "$source\mRemoteNG\mRemoteNG.csproj" -p:Configuration=Release -p:Platform=x64
+          dotnet restore "$source\HuherkoRemote\HuherkoRemote.csproj" -p:Configuration=Release -p:Platform=x64
           if ($LASTEXITCODE -ne 0) { throw "Restore failed with exit code $LASTEXITCODE" }
-          & $env:MSBUILD_EXE "$source\mRemoteNG\mRemoteNG.csproj" @options
+          & $env:MSBUILD_EXE "$source\HuherkoRemote\HuherkoRemote.csproj" @options
           if ($LASTEXITCODE -ne 0) { throw "Application build failed with exit code $LASTEXITCODE" }
-          & $env:MSBUILD_EXE "$source\mRemoteNG.Plugins.proj" /restore @options
+          & $env:MSBUILD_EXE "$source\HuherkoRemote.Plugins.proj" /restore @options
           if ($LASTEXITCODE -ne 0) { throw "Plugin build failed with exit code $LASTEXITCODE" }
 
-          $buildDir = "$source\mRemoteNG\bin\x64\Release"
+          $buildDir = "$source\HuherkoRemote\bin\x64\Release"
           $sameVersion = @(Get-ChildItem $buildDir -Filter log4net.dll -File -Recurse)[0].FullName
           $higherVersion = @(Get-ChildItem $buildDir -Filter Google.Protobuf.dll -File -Recurse)[0].FullName
           [System.IO.File]::WriteAllBytes($sameVersion, [System.IO.File]::ReadAllBytes($sameVersion) + [byte[]]::new(16))
@@ -531,18 +531,18 @@ jobs:
           [System.IO.File]::WriteAllBytes($higherVersion, $bytes)
           Set-Content (Join-Path $buildDir 'obsolete-in-test.txt') 'older build'
 
-          & $env:MSBUILD_EXE "$source\mRemoteNGInstaller\Installer\Installer.wixproj" /restore @options
+          & $env:MSBUILD_EXE "$source\HuherkoRemote.Installer\Installer\Installer.wixproj" /restore @options
           if ($LASTEXITCODE -ne 0) { throw "Installer build failed with exit code $LASTEXITCODE" }
-          Move-Item @(Get-ChildItem "$source\mRemoteNGInstaller\Installer\bin" -Filter *.msi -File -Recurse)[0].FullName (Join-Path $env:RUNNER_TEMP 'old.msi')
+          Move-Item @(Get-ChildItem "$source\HuherkoRemote.Installer\Installer\bin" -Filter *.msi -File -Recurse)[0].FullName (Join-Path $env:RUNNER_TEMP 'old.msi')
           $changed = $sameVersion, $higherVersion | ForEach-Object { [System.IO.Path]::GetRelativePath($buildDir, $_) }
           "CHANGED_FILES=$($changed -join ';')" | Out-File -FilePath $env:GITHUB_ENV -Append
 
       - name: Test upgrade from mRemoteNG, installation and removal
         run: |
-          $msi = @(Get-ChildItem 'mRemoteNGInstaller\Installer\bin\x64\Release' -Filter *.msi -File -Recurse)[0].FullName
+          $msi = @(Get-ChildItem 'HuherkoRemote.Installer\Installer\bin\x64\Release' -Filter *.msi -File -Recurse)[0].FullName
           .\Tools\Test-Installer.ps1 -OldMsi (Join-Path $env:RUNNER_TEMP 'old.msi') -NewMsi $msi `
-            -BuildDir (Resolve-Path 'mRemoteNG\bin\x64\Release').Path -ChangedFiles $env:CHANGED_FILES.Split(';') `
-            -ObsoleteFile 'obsolete-in-test.txt' -ConnectionsFile 'mRemoteNGTests\Resources\ConnectionsFile29\confCons_v2_9.xml'
+            -BuildDir (Resolve-Path 'HuherkoRemote\bin\x64\Release').Path -ChangedFiles $env:CHANGED_FILES.Split(';') `
+            -ObsoleteFile 'obsolete-in-test.txt' -ConnectionsFile 'HuherkoRemote.Tests\Resources\ConnectionsFile29\confCons_v2_9.xml'
 
       - name: Check that only WiX built from source was used
-        run: .\mRemoteNGInstaller\WiX\Test-WixPackages.ps1
+        run: .\HuherkoRemote.Installer\WiX\Test-WixPackages.ps1

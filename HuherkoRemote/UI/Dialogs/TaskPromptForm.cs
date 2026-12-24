@@ -6,18 +6,18 @@ using System.Drawing;
 using System.Media;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
-using mRemoteNG.Resources.Language;
-using mRemoteNG.Themes;
-using mRemoteNG.UI.Controls;
+using HuherkoRemote.Resources.Language;
+using HuherkoRemote.Themes;
+using HuherkoRemote.UI.Controls;
 
-namespace mRemoteNG.UI.Dialogs
+namespace HuherkoRemote.UI.Dialogs
 {
     [SupportedOSPlatform("windows")]
     internal sealed class TaskPromptForm : Form
     {
         private const int TextWidth = 400;
 
-        private readonly MrngCheckBox _checkBox;
+        private readonly HuherkoCheckBox _checkBox;
         private readonly TaskPrompt _prompt;
 
         public TaskPromptForm(TaskPrompt prompt)
@@ -49,7 +49,7 @@ namespace mRemoteNG.UI.Dialogs
                 AddDetails(texts);
             if (!string.IsNullOrEmpty(prompt.CheckBox))
             {
-                _checkBox = new MrngCheckBox { AutoSize = true, Margin = new Padding(3, 12, 3, 3), Text = prompt.CheckBox };
+                _checkBox = new HuherkoCheckBox { AutoSize = true, Margin = new Padding(3, 12, 3, 3), Text = prompt.CheckBox };
                 texts.Controls.Add(_checkBox);
             }
 
@@ -111,10 +111,10 @@ namespace mRemoteNG.UI.Dialogs
             UseMnemonic = false
         };
 
-        private MrngButton CreateCommand(string text, int index)
+        private HuherkoButton CreateCommand(string text, int index)
         {
             int width = Math.Max(TextWidth, TextRenderer.MeasureText(text, Font).Width + 24);
-            MrngButton button = new() { Margin = new Padding(3, 3, 3, 6), Size = new Size(width, 36), Text = text };
+            HuherkoButton button = new() { Margin = new Padding(3, 3, 3, 6), Size = new Size(width, 36), Text = text };
             button.Click += (_, _) => Choose(DialogResult.OK, index);
             AcceptButton ??= button;
             return button;
@@ -140,7 +140,7 @@ namespace mRemoteNG.UI.Dialogs
             };
             foreach ((string text, DialogResult result) in choices)
             {
-                MrngButton button = new() { Size = new Size(88, 26), Text = text };
+                HuherkoButton button = new() { Size = new Size(88, 26), Text = text };
                 button.Click += (_, _) => Choose(result, -1);
                 buttons.Controls.Add(button);
                 if (AcceptButton == null || (_prompt.IsNoDefault && result == DialogResult.No))
@@ -152,12 +152,12 @@ namespace mRemoteNG.UI.Dialogs
 
         private void AddDetails(FlowLayoutPanel texts)
         {
-            MrngTextBox details = new()
+            HuherkoTextBox details = new()
             {
                 AccessibleName = Language.Details, Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical,
                 Size = new Size(TextWidth, 110), Text = _prompt.Details, Visible = false
             };
-            MrngButton toggle = new() { Margin = new Padding(3, 6, 3, 3), Size = new Size(88, 26), Text = Language.Details };
+            HuherkoButton toggle = new() { Margin = new Padding(3, 6, 3, 3), Size = new Size(88, 26), Text = Language.Details };
             toggle.Click += (_, _) => details.Visible = !details.Visible;
             texts.Controls.Add(toggle);
             texts.Controls.Add(details);

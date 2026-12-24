@@ -16,8 +16,8 @@
     <PackageReference Include="NUnit3TestAdapter" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\mRemoteNG\mRemoteNG.csproj" />
-    <ProjectReference Include="..\mRemoteNG.PluginContracts\mRemoteNG.PluginContracts.csproj" />
-    <ProjectReference Include="..\mRemoteNG.Plugins.ARD\mRemoteNG.Plugins.ARD.csproj" />
+    <ProjectReference Include="..\HuherkoRemote\HuherkoRemote.csproj" />
+    <ProjectReference Include="..\HuherkoRemote.PluginContracts\HuherkoRemote.PluginContracts.csproj" />
+    <ProjectReference Include="..\HuherkoRemote.Plugins.ARD\HuherkoRemote.Plugins.ARD.csproj" />
   </ItemGroup>
 </Project>

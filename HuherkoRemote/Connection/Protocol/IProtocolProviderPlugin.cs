@@ -1,7 +1,7 @@
 using System.Runtime.Versioning;
-using mRemoteNG.PluginContracts;
+using HuherkoRemote.PluginContracts;
 
-namespace mRemoteNG.Connection.Protocol;
+namespace HuherkoRemote.Connection.Protocol;
 
 [SupportedOSPlatform("windows")]
 public interface IProtocolProviderPlugin : IPlugin

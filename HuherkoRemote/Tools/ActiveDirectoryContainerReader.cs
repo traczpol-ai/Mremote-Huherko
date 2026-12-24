@@ -7,7 +7,7 @@ using System.DirectoryServices;
 using System.Linq;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Tools
+namespace HuherkoRemote.Tools
 {
     /// <param name="Name">The name to show</param>
     /// <param name="Path">The ADSI path, such as LDAP://OU=Servers,DC=example,DC=com</param>

@@ -4,15 +4,15 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.Versioning;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Container;
-using mRemoteNG.Security;
-using mRemoteNG.Tree;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Container;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tree;
 
 #endregion
 
-namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Csv.RemoteDesktopManager
+namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv.RemoteDesktopManager
 {
     [SupportedOSPlatform("windows")]
     /// <summary>

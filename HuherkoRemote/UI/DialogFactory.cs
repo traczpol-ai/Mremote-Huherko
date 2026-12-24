@@ -2,14 +2,14 @@
 using System.IO;
 using System.Collections.Generic;
 using System.Windows.Forms;
-using mRemoteNG.App;
-using mRemoteNG.App.Info;
-using mRemoteNG.Messages;
-using mRemoteNG.UI.Dialogs;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.App;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.Messages;
+using HuherkoRemote.UI.Dialogs;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.UI
+namespace HuherkoRemote.UI
 {
     [SupportedOSPlatform("windows")]
     public class DialogFactory
@@ -21,7 +21,7 @@ namespace mRemoteNG.UI
                 Title = "",
                 CheckFileExists = true,
                 InitialDirectory = ConnectionsFileInfo.DefaultConnectionsPath,
-                Filter = Language.FiltermRemoteXML + @"|*.xml|" + Language.FilterAll + @"|*.*"
+                Filter = Language.FilterConnectionsXml + @"|*.xml|" + Language.FilterAll + @"|*.*"
             };
         }
 
@@ -80,7 +80,7 @@ namespace mRemoteNG.UI
         }
 
         /// <summary>
-        /// Creates a new dialog that allows the user to select an mRemoteNG
+        /// Creates a new dialog that allows the user to select a Huherko Remote
         /// connections file path. Don't forget to dispose the dialog when you
         /// are done!
         /// </summary>
@@ -92,7 +92,7 @@ namespace mRemoteNG.UI
                 InitialDirectory = ConnectionsFileInfo.DefaultConnectionsPath,
                 FileName = ConnectionsFileInfo.DefaultConnectionsFile,
                 OverwritePrompt = true,
-                Filter = Language.FiltermRemoteXML + @"|*.xml|" + Language.FilterAll + @"|*.*"
+                Filter = Language.FilterConnectionsXml + @"|*.xml|" + Language.FilterAll + @"|*.*"
             };
         }
 

@@ -1,9 +1,9 @@
 using System;
 using System.IO;
-using mRemoteNG.Config.Settings;
+using HuherkoRemote.Config.Settings;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Settings
+namespace HuherkoRemote.Tests.Config.Settings
 {
     [TestFixture]
     public class SettingsUpgraderTests
@@ -13,7 +13,7 @@ namespace mRemoteNGTests.Config.Settings
         [SetUp]
         public void Setup()
         {
-            _appFolder = Path.Combine(Path.GetTempPath(), $"mrngupgrade_{Guid.NewGuid():N}", "mRemoteNG_Url_abcd");
+            _appFolder = Path.Combine(Path.GetTempPath(), $"huherkoupgrade_{Guid.NewGuid():N}", "mRemoteNG_Url_abcd");
             Directory.CreateDirectory(_appFolder);
         }
 

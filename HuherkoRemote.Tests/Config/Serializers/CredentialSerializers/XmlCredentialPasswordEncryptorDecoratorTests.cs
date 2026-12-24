@@ -3,14 +3,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Security;
 using System.Xml.Linq;
-using mRemoteNG.Config.Serializers;
-using mRemoteNG.Config.Serializers.CredentialSerializer;
-using mRemoteNG.Credential;
-using mRemoteNG.Security;
+using HuherkoRemote.Config.Serializers;
+using HuherkoRemote.Config.Serializers.CredentialSerializer;
+using HuherkoRemote.Credential;
+using HuherkoRemote.Security;
 using NSubstitute;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Serializers.CredentialSerializers;
+namespace HuherkoRemote.Tests.Config.Serializers.CredentialSerializers;
 
 public class XmlCredentialPasswordEncryptorDecoratorTests
 {

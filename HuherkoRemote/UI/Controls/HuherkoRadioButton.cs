@@ -1,15 +1,15 @@
-﻿using mRemoteNG.Themes;
+﻿using HuherkoRemote.Themes;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
 
-namespace mRemoteNG.UI.Controls
+namespace HuherkoRemote.UI.Controls
 {
     [SupportedOSPlatform("windows")]
     // total replace of RadioButton to avoid disabled state inconsistency on the themes
     // and glyph color inconsistency
-    class MrngRadioButton : RadioButton
+    class HuherkoRadioButton : RadioButton
     {
         private ThemeManager _themeManager;
         private readonly Rectangle _circle;
@@ -17,7 +17,7 @@ namespace mRemoteNG.UI.Controls
         private readonly int _textXCoord;
 
         // Constructor
-        public MrngRadioButton()
+        public HuherkoRadioButton()
         {
             DisplayProperties display = new();
 

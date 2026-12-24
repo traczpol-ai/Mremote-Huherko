@@ -1,4 +1,4 @@
-﻿namespace mRemoteNG.UI
+﻿namespace HuherkoRemote.UI
 {
     public enum WindowType
     {

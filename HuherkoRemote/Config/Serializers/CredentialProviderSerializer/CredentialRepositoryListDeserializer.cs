@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.Versioning;
 using System.Xml.Linq;
-using mRemoteNG.Credential;
-using mRemoteNG.Credential.Repositories;
+using HuherkoRemote.Credential;
+using HuherkoRemote.Credential.Repositories;
 
-namespace mRemoteNG.Config.Serializers.CredentialProviderSerializer
+namespace HuherkoRemote.Config.Serializers.CredentialProviderSerializer
 {
     [SupportedOSPlatform("windows")]
     public class CredentialRepositoryListDeserializer

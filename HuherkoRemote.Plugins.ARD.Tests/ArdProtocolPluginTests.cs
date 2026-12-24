@@ -2,16 +2,16 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Connection.Protocol.VNC;
-using mRemoteNG.PluginContracts;
-using mRemoteNG.Plugins;
-using mRemoteNG.Plugins.ARD;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Connection.Protocol.VNC;
+using HuherkoRemote.PluginContracts;
+using HuherkoRemote.Plugins;
+using HuherkoRemote.Plugins.ARD;
 using NSubstitute;
 using NUnit.Framework;
 
-namespace mRemoteNG.Plugins.ARD.Tests;
+namespace HuherkoRemote.Plugins.ARD.Tests;
 
 [TestFixture]
 public sealed class ArdProtocolPluginTests

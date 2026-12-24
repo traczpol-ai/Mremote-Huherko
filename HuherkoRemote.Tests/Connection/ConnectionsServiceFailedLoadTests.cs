@@ -2,16 +2,16 @@ using System;
 using System.IO;
 using System.Linq;
 using System.Threading;
-using mRemoteNG.App;
-using mRemoteNG.Config.Connections;
-using mRemoteNG.Connection;
-using mRemoteNG.Properties;
-using mRemoteNG.Security;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.App;
+using HuherkoRemote.Config.Connections;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Connection;
+namespace HuherkoRemote.Tests.Connection;
 
 // Opening a file that cannot be read keeps the tree that is open. That tree has to stay saveable:
 // while no file counts as loaded, saving does nothing and says nothing.
@@ -42,7 +42,7 @@ public class ConnectionsServiceFailedLoadTests
         _customLocationSetting = OptionsBackupPage.Default.LoadConsFromCustomLocation;
         _backupLocationSetting = OptionsBackupPage.Default.BackupLocation;
 
-        _directory = Path.Combine(Path.GetTempPath(), "mrng-failed-load-" + Guid.NewGuid().ToString("N"));
+        _directory = Path.Combine(Path.GetTempPath(), "huherko-failed-load-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(_directory);
         _openFile = Path.Combine(_directory, "open.xml");
         RootNodeInfo root = new(RootNodeType.Connection);

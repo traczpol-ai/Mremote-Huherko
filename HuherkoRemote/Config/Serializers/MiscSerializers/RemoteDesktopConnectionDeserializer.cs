@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Runtime.Versioning;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol.RDP;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol.RDP;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
 
-namespace mRemoteNG.Config.Serializers.MiscSerializers
+namespace HuherkoRemote.Config.Serializers.MiscSerializers
 {
     [SupportedOSPlatform("windows")]
     public class RemoteDesktopConnectionDeserializer : IDeserializer<string, ConnectionTreeModel>

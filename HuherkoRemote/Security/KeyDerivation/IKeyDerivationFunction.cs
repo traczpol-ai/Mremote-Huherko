@@ -1,4 +1,4 @@
-﻿namespace mRemoteNG.Security.KeyDerivation
+﻿namespace HuherkoRemote.Security.KeyDerivation
 {
     public interface IKeyDerivationFunction
     {

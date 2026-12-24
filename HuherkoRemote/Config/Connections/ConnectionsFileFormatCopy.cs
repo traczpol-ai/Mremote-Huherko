@@ -3,9 +3,9 @@ using System.Globalization;
 using System.IO;
 using System.Runtime.Versioning;
 using System.Xml;
-using mRemoteNG.Tools;
+using HuherkoRemote.Tools;
 
-namespace mRemoteNG.Config.Connections
+namespace HuherkoRemote.Config.Connections
 {
     /// <summary>
     /// Keeps a copy of a connections file before it is saved in a newer format, which the versions

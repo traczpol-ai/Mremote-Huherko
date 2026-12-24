@@ -1,10 +1,10 @@
-﻿using mRemoteNG.Themes;
+﻿using HuherkoRemote.Themes;
 using WeifenLuo.WinFormsUI.Docking;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
 using System.ComponentModel;
 
-namespace mRemoteNG.UI.Window
+namespace HuherkoRemote.UI.Window
 {
     [SupportedOSPlatform("windows")]
     [DesignerCategory("Form")]

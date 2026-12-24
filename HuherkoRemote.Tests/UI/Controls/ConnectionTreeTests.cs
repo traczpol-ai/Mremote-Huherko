@@ -3,32 +3,32 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Windows.Forms;
-using mRemoteNG.Connection;
-using mRemoteNG.Container;
-using mRemoteNG.Tools.Clipboard;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
-using mRemoteNG.UI.Controls;
-using mRemoteNG.UI.Controls.ConnectionTree;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Container;
+using HuherkoRemote.Tools.Clipboard;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
+using HuherkoRemote.UI.Controls;
+using HuherkoRemote.UI.Controls.ConnectionTree;
 using NSubstitute;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.UI.Controls
+namespace HuherkoRemote.Tests.UI.Controls
 {
 	public class ConnectionTreeTests
 	{
 		private ConnectionTreeSearchTextFilter _filter;
-		private mRemoteNG.UI.Controls.ConnectionTree.ConnectionTree _connectionTree;
+		private HuherkoRemote.UI.Controls.ConnectionTree.ConnectionTree _connectionTree;
 
 		[SetUp]
 		public void Setup()
 		{
 			_filter = new ConnectionTreeSearchTextFilter();
-			_connectionTree = new mRemoteNG.UI.Controls.ConnectionTree.ConnectionTree
+			_connectionTree = new HuherkoRemote.UI.Controls.ConnectionTree.ConnectionTree
 			{
 				UseFiltering = true
 			};
-			mRemoteNG.Properties.OptionsAppearancePage.Default.EnableConnectionTreeAnimations = true;
+			HuherkoRemote.Properties.OptionsAppearancePage.Default.EnableConnectionTreeAnimations = true;
 		}
 
 		[Test]
@@ -99,7 +99,7 @@ namespace mRemoteNGTests.UI.Controls
 			// |- folder1
 			//		|- subfolder
 			//			|- sql01
-			mRemoteNG.Properties.OptionsAppearancePage.Default.EnableConnectionTreeAnimations = false;
+			HuherkoRemote.Properties.OptionsAppearancePage.Default.EnableConnectionTreeAnimations = false;
 			var connectionTreeModel = new ConnectionTreeModel();
 			var root = new RootNodeInfo(RootNodeType.Connection);
 			var folder1 = new ContainerInfo {Name = "folder1"};
@@ -123,7 +123,7 @@ namespace mRemoteNGTests.UI.Controls
 		[Apartment(ApartmentState.STA)]
 		public void RemoveFilterCollapsesFoldersThatTheFilterExpanded()
 		{
-			mRemoteNG.Properties.OptionsAppearancePage.Default.EnableConnectionTreeAnimations = false;
+			HuherkoRemote.Properties.OptionsAppearancePage.Default.EnableConnectionTreeAnimations = false;
 			var connectionTreeModel = new ConnectionTreeModel();
 			var root = new RootNodeInfo(RootNodeType.Connection);
 			var openFolder = new ContainerInfo {Name = "openFolder"};
@@ -152,7 +152,7 @@ namespace mRemoteNGTests.UI.Controls
 		{
 			// IsExpanded is persisted and changing it triggers save-on-edit,
 			// so a search must not raise PropertyChanged on any folder
-			mRemoteNG.Properties.OptionsAppearancePage.Default.EnableConnectionTreeAnimations = false;
+			HuherkoRemote.Properties.OptionsAppearancePage.Default.EnableConnectionTreeAnimations = false;
 			var connectionTreeModel = new ConnectionTreeModel();
 			var root = new RootNodeInfo(RootNodeType.Connection);
 			var folder = new ContainerInfo {Name = "folder"};
@@ -602,7 +602,7 @@ namespace mRemoteNGTests.UI.Controls
 		[Apartment(ApartmentState.STA)]
 		public void ExpandingLargeContainerCompletesAndShowsAllChildren()
 		{
-			mRemoteNG.Properties.OptionsAppearancePage.Default.EnableConnectionTreeAnimations = false;
+			HuherkoRemote.Properties.OptionsAppearancePage.Default.EnableConnectionTreeAnimations = false;
 			var (root, parent, children) = CreateTreeWithChildren(150);
 
 			Assert.That(_connectionTree.IsExpanded(parent), Is.False);
@@ -616,7 +616,7 @@ namespace mRemoteNGTests.UI.Controls
 		[Apartment(ApartmentState.STA)]
 		public void CollapseRequestDuringExpandCompletesCollapseWithoutStaleState()
 		{
-			mRemoteNG.Properties.OptionsAppearancePage.Default.EnableConnectionTreeAnimations = false;
+			HuherkoRemote.Properties.OptionsAppearancePage.Default.EnableConnectionTreeAnimations = false;
 			var (root, parent, children) = CreateTreeWithChildren(120);
 
 			_connectionTree.InvokeExpand(parent);
@@ -634,7 +634,7 @@ namespace mRemoteNGTests.UI.Controls
 		[Apartment(ApartmentState.STA)]
 		public void DisabledAnimationsExpandAndCollapseImmediately()
 		{
-			mRemoteNG.Properties.OptionsAppearancePage.Default.EnableConnectionTreeAnimations = false;
+			HuherkoRemote.Properties.OptionsAppearancePage.Default.EnableConnectionTreeAnimations = false;
 			var (root, parent, children) = CreateTreeWithChildren(40);
 
 			_connectionTree.InvokeExpand(parent);

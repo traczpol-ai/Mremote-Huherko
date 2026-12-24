@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace mRemoteNG.Properties {
+namespace HuherkoRemote.Properties {
     using System;
     
     
@@ -39,7 +39,7 @@ namespace mRemoteNG.Properties {
         internal static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
-                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("mRemoteNG.Properties.Resources", typeof(Resources).Assembly);
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("HuherkoRemote.Properties.Resources", typeof(Resources).Assembly);
                     resourceMan = temp;
                 }
                 return resourceMan;
@@ -454,9 +454,9 @@ namespace mRemoteNG.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Icon similar to (Icon).
         /// </summary>
-        internal static System.Drawing.Icon mRemoteNG_Icon {
+        internal static System.Drawing.Icon HuherkoRemote_Icon {
             get {
-                object obj = ResourceManager.GetObject("mRemoteNG_Icon", resourceCulture);
+                object obj = ResourceManager.GetObject("HuherkoRemote_Icon", resourceCulture);
                 return ((System.Drawing.Icon)(obj));
             }
         }
@@ -471,9 +471,9 @@ namespace mRemoteNG.Properties {
         ///        Square70x70Logo=&apos;VisualElements_70.png&apos; /&gt;
         ///&lt;/Application&gt;.
         /// </summary>
-        internal static string mRemoteNG_VisualElementsManifest {
+        internal static string HuherkoRemote_VisualElementsManifest {
             get {
-                return ResourceManager.GetString("mRemoteNG_VisualElementsManifest", resourceCulture);
+                return ResourceManager.GetString("HuherkoRemote_VisualElementsManifest", resourceCulture);
             }
         }
         

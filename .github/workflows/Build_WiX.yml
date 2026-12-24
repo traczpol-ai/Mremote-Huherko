@@ -1,4 +1,4 @@
-# Builds the WiX packages for the installer from the source code of WiX, see mRemoteNGInstaller/WiX/README.md.
+# Builds the WiX packages for the installer from the source code of WiX, see HuherkoRemote.Installer/WiX/README.md.
 # Other workflows call it and get the packages as the artifact "wix-packages" of the same run.
 name: Build WiX
 
@@ -28,7 +28,7 @@ jobs:
       - name: Determine the cache key
         id: key
         run: |
-          $source = Get-Content mRemoteNGInstaller\WiX\source.json -Raw | ConvertFrom-Json
+          $source = Get-Content HuherkoRemote.Installer\WiX\source.json -Raw | ConvertFrom-Json
           $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -version '[17,19)' -property installationPath -latest
           $cpp = (Get-Content "$vs\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt" -TotalCount 1).Trim()
           $msbuild = & "$vs\MSBuild\Current\Bin\MSBuild.exe" -version -nologo | Select-Object -Last 1
@@ -42,27 +42,27 @@ jobs:
         if: github.event_name == 'pull_request'
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: mRemoteNGInstaller/WiX/packages
-          key: ${{ steps.key.outputs.value }}-${{ hashFiles('mRemoteNGInstaller/WiX/Build-Wix.ps1', 'mRemoteNGInstaller/WiX/source.json') }}
+          path: HuherkoRemote.Installer/WiX/packages
+          key: ${{ steps.key.outputs.value }}-${{ hashFiles('HuherkoRemote.Installer/WiX/Build-Wix.ps1', 'HuherkoRemote.Installer/WiX/source.json') }}
 
       - name: Build WiX
         if: steps.cache.outputs.cache-hit != 'true'
-        run: .\mRemoteNGInstaller\WiX\Build-Wix.ps1 -WorkDir (Join-Path $env:RUNNER_TEMP 'wix-src')
+        run: .\HuherkoRemote.Installer\WiX\Build-Wix.ps1 -WorkDir (Join-Path $env:RUNNER_TEMP 'wix-src')
 
       - name: Save the packages for later runs
         if: steps.cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: mRemoteNGInstaller/WiX/packages
-          key: ${{ steps.key.outputs.value }}-${{ hashFiles('mRemoteNGInstaller/WiX/Build-Wix.ps1', 'mRemoteNGInstaller/WiX/source.json') }}
+          path: HuherkoRemote.Installer/WiX/packages
+          key: ${{ steps.key.outputs.value }}-${{ hashFiles('HuherkoRemote.Installer/WiX/Build-Wix.ps1', 'HuherkoRemote.Installer/WiX/source.json') }}
 
       - name: Show what was built
-        run: Get-Content mRemoteNGInstaller\WiX\packages\build.json
+        run: Get-Content HuherkoRemote.Installer\WiX\packages\build.json
 
       - name: Upload the packages
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: wix-packages
-          path: mRemoteNGInstaller/WiX/packages
+          path: HuherkoRemote.Installer/WiX/packages
           if-no-files-found: error
           retention-days: 3

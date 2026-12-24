@@ -4,17 +4,17 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
-using mRemoteNG.App;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Container;
-using mRemoteNG.Properties;
-using mRemoteNG.Themes;
-using mRemoteNG.Tools;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.App;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Container;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Themes;
+using HuherkoRemote.Tools;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.UI.Controls
+namespace HuherkoRemote.UI.Controls
 {
     [SupportedOSPlatform("windows")]
     public class QuickConnectToolStrip : ToolStrip
@@ -22,7 +22,7 @@ namespace mRemoteNG.UI.Controls
         private IContainer components;
         private ToolStripLabel _lblQuickConnect;
         private ToolStripDropDownButton _btnConnections;
-        private MrngToolStripSplitButton _btnQuickConnect;
+        private HuherkoToolStripSplitButton _btnQuickConnect;
         private ContextMenuStrip _mnuQuickConnectProtocol;
         private QuickConnectComboBox _cmbQuickConnect;
         private ContextMenuStrip _mnuConnections;
@@ -52,7 +52,7 @@ namespace mRemoteNG.UI.Controls
             components = new System.ComponentModel.Container();
             _lblQuickConnect = new ToolStripLabel();
             _cmbQuickConnect = new QuickConnectComboBox();
-            _btnQuickConnect = new MrngToolStripSplitButton();
+            _btnQuickConnect = new HuherkoToolStripSplitButton();
             _mnuQuickConnectProtocol = new ContextMenuStrip(components);
             _btnConnections = new ToolStripDropDownButton();
             _mnuConnections = new ContextMenuStrip(components);

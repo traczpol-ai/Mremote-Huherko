@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace mRemoteNG.Properties {
+namespace HuherkoRemote.Properties {
     
     
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
@@ -38,9 +38,9 @@ namespace mRemoteNG.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("AES")]
-        public global::mRemoteNG.Security.BlockCipherEngines EncryptionEngine {
+        public global::HuherkoRemote.Security.BlockCipherEngines EncryptionEngine {
             get {
-                return ((global::mRemoteNG.Security.BlockCipherEngines)(this["EncryptionEngine"]));
+                return ((global::HuherkoRemote.Security.BlockCipherEngines)(this["EncryptionEngine"]));
             }
             set {
                 this["EncryptionEngine"] = value;
@@ -50,9 +50,9 @@ namespace mRemoteNG.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("GCM")]
-        public global::mRemoteNG.Security.BlockCipherModes EncryptionBlockCipherMode {
+        public global::HuherkoRemote.Security.BlockCipherModes EncryptionBlockCipherMode {
             get {
-                return ((global::mRemoteNG.Security.BlockCipherModes)(this["EncryptionBlockCipherMode"]));
+                return ((global::HuherkoRemote.Security.BlockCipherModes)(this["EncryptionBlockCipherMode"]));
             }
             set {
                 this["EncryptionBlockCipherMode"] = value;

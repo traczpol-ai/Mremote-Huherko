@@ -3,11 +3,11 @@ using System.Net;
 using System.Net.Sockets;
 using System.Text;
 using System.Threading.Tasks;
-using mRemoteNG.Config.DatabaseConnectors;
-using mRemoteNGTests.TestHelpers;
+using HuherkoRemote.Config.DatabaseConnectors;
+using HuherkoRemote.Tests.TestHelpers;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.DatabaseConnectors;
+namespace HuherkoRemote.Tests.Config.DatabaseConnectors;
 
 /// <summary>
 /// What the ODBC driver makes of the connection string, seen from the server: LocalDB has neither a network port nor
@@ -65,7 +65,7 @@ public class SqlServerWireTests(string driver)
         // compared as a flag: a failure must not print the password
         Assert.That(server.ReceivedLogin.Password == Password, Is.True, "password");
         Assert.That(server.ReceivedLogin with { Password = "" },
-            Is.EqualTo(new FakeSqlServer.Login("użytkownik=x", "", "mRemoteNG", "baza ąę;}", readOnly)));
+            Is.EqualTo(new FakeSqlServer.Login("użytkownik=x", "", "Huherko Remote", "baza ąę;}", readOnly)));
     }
 
     [TestCase("127.0.0.1:{0}")]

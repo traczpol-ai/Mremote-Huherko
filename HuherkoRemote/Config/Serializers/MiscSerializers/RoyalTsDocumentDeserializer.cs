@@ -3,14 +3,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.Versioning;
 using System.Xml;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Container;
-using mRemoteNG.Security;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Container;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
 
-namespace mRemoteNG.Config.Serializers.MiscSerializers
+namespace HuherkoRemote.Config.Serializers.MiscSerializers
 {
     /// <summary>
     /// Reads a Royal TS / Royal TSX document (.rtsz). The root element holds a flat list of
@@ -35,7 +35,7 @@ namespace mRemoteNG.Config.Serializers.MiscSerializers
         /// <summary>The name of the Royal document, or an empty string when it has none.</summary>
         public string DocumentName { get; private set; } = string.Empty;
 
-        /// <summary>Royal object types left out because mRemoteNG has no equivalent, with their count.</summary>
+        /// <summary>Royal object types left out because Huherko Remote has no equivalent, with their count.</summary>
         public IReadOnlyDictionary<string, int> SkippedObjectTypes => _skippedObjectTypes;
 
         /// <summary>How many objects in the document carried a password that was not imported.</summary>
@@ -200,7 +200,7 @@ namespace mRemoteNG.Config.Serializers.MiscSerializers
 
         private void ApplyCredentials(ConnectionInfo node, XmlElement element)
         {
-            // Royal's "use the credentials of the parent folder" is what mRemoteNG's inheritance does.
+            // Royal's "use the credentials of the parent folder" is what Huherko Remote's inheritance does.
             if (Text(element, "CredentialFromParent") == "True")
             {
                 node.Inheritance.Username = true;
@@ -217,7 +217,7 @@ namespace mRemoteNG.Config.Serializers.MiscSerializers
                 username = shared;
             }
 
-            // Royal keeps DOMAIN\user in one field; mRemoteNG has the two separately.
+            // Royal keeps DOMAIN\user in one field; Huherko Remote has the two separately.
             int separator = username.IndexOf('\\');
             if (separator > 0)
             {

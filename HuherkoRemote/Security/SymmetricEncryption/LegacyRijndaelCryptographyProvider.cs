@@ -4,12 +4,12 @@ using System.Runtime.Versioning;
 using System.Security;
 using System.Security.Cryptography;
 using System.Text;
-using mRemoteNG.App;
-using mRemoteNG.Messages;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.App;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Resources.Language;
 
 
-namespace mRemoteNG.Security.SymmetricEncryption
+namespace HuherkoRemote.Security.SymmetricEncryption
 {
     [SupportedOSPlatform("windows")]
     public class LegacyRijndaelCryptographyProvider : ICryptographyProvider

@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace mRemoteNG.Plugins.SshTransfer;
+namespace HuherkoRemote.Plugins.SshTransfer;
 
 /// <summary>The progress bar value of a transfer, from 0 to <see cref="Complete"/>.</summary>
 internal static class TransferProgress

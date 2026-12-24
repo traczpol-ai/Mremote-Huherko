@@ -1,11 +1,11 @@
 ﻿using System.Collections.Generic;
 using System.Security;
-using mRemoteNG.Credential;
-using mRemoteNG.Credential.Repositories;
+using HuherkoRemote.Credential;
+using HuherkoRemote.Credential.Repositories;
 using NSubstitute;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Credential
+namespace HuherkoRemote.Tests.Credential
 {
     public class CompositeRepositoryUnlockerTests
     {

@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Windows.Forms;
-using mRemoteNG.PluginContracts;
-using mRemoteNG.Resources;
-using mRemoteNG.UI.Window;
+using HuherkoRemote.PluginContracts;
+using HuherkoRemote.Resources;
+using HuherkoRemote.UI.Window;
 
-namespace mRemoteNG.Plugins;
+namespace HuherkoRemote.Plugins;
 
 internal sealed class PluginToolWindow : BaseWindow
 {

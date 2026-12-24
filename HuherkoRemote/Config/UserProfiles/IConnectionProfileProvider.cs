@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Security;
-using mRemoteNG.Security;
+using HuherkoRemote.Security;
 
-namespace mRemoteNG.Config.UserProfiles
+namespace HuherkoRemote.Config.UserProfiles
 {
     public interface IConnectionProfileProvider
     {

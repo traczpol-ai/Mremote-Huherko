@@ -1,10 +1,10 @@
 ﻿using System.Reflection;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol.AnyDesk;
-using mRemoteNGTests.TestHelpers;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol.AnyDesk;
+using HuherkoRemote.Tests.TestHelpers;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Connection.Protocol;
+namespace HuherkoRemote.Tests.Connection.Protocol;
 
 /// <summary>
 /// The AnyDesk ID comes from the connections file and must not be read by AnyDesk as an option.

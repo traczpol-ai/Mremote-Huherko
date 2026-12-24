@@ -2,13 +2,13 @@
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using mRemoteNG.Connection;
-using mRemoteNG.Container;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Container;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Connections;
+namespace HuherkoRemote.Tests.Config.Connections;
 
 /// <summary>
 /// Made-up connections for the connections file format tests: no real hosts, users or passwords.

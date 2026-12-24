@@ -2,11 +2,11 @@ using System;
 using System.Drawing;
 using System.IO;
 using System.Runtime.Versioning;
-using mRemoteNG.App;
-using mRemoteNG.Messages;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.App;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Resources.Language;
 
-namespace mRemoteNG.Connection.Protocol.Terminal
+namespace HuherkoRemote.Connection.Protocol.Terminal
 {
     [SupportedOSPlatform("windows")]
     public class ProtocolTerminal(ConnectionInfo connectionInfo, bool forceSsh = false) : ConsoleProtocolBase

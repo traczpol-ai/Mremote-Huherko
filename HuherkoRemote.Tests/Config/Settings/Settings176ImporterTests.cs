@@ -2,10 +2,10 @@ using System;
 using System.Configuration;
 using System.Drawing;
 using System.IO;
-using mRemoteNG.Config.Settings;
+using HuherkoRemote.Config.Settings;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Settings
+namespace HuherkoRemote.Tests.Config.Settings
 {
     [TestFixture]
     public class Settings176ImporterTests
@@ -15,7 +15,7 @@ namespace mRemoteNGTests.Config.Settings
         [SetUp]
         public void Setup()
         {
-            _root = Path.Combine(Path.GetTempPath(), $"mrng176_{Guid.NewGuid():N}");
+            _root = Path.Combine(Path.GetTempPath(), $"huherko176_{Guid.NewGuid():N}");
             Directory.CreateDirectory(_root);
         }
 
@@ -198,7 +198,7 @@ namespace mRemoteNGTests.Config.Settings
         {
             string file = Path.Combine(_root, "user.config");
             File.WriteAllText(file, "<?xml version=\"1.0\" encoding=\"utf-8\"?><configuration><userSettings>"
-                + "<mRemoteNG.Properties.Settings>" + Setting("ThemeName", "darcula") + "</mRemoteNG.Properties.Settings>"
+                + "<HuherkoRemote.Properties.Settings>" + Setting("ThemeName", "darcula") + "</HuherkoRemote.Properties.Settings>"
                 + "</userSettings></configuration>");
             ThemeLikeSettings theme = new();
 

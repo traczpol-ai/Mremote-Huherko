@@ -1,12 +1,12 @@
 ﻿using System.Security;
-using mRemoteNG.Security;
-using mRemoteNG.Security.Authentication;
-using mRemoteNG.Security.SymmetricEncryption;
-using mRemoteNG.Tools;
+using HuherkoRemote.Security;
+using HuherkoRemote.Security.Authentication;
+using HuherkoRemote.Security.SymmetricEncryption;
+using HuherkoRemote.Tools;
 using NUnit.Framework;
 
 
-namespace mRemoteNGTests.Security.Authentication
+namespace HuherkoRemote.Tests.Security.Authentication
 {
     public class PasswordAuthenticatorTests
     {

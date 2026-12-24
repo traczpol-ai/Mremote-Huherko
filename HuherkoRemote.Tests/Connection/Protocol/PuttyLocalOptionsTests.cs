@@ -2,15 +2,15 @@
 using System.Collections.Generic;
 using System.Runtime.Versioning;
 using System.Threading;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Connection.Protocol.SSH;
-using mRemoteNG.UI.Window;
-using mRemoteNGTests.TestHelpers;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Connection.Protocol.SSH;
+using HuherkoRemote.UI.Window;
+using HuherkoRemote.Tests.TestHelpers;
 using NUnit.Framework;
 using WeifenLuo.WinFormsUI.Docking;
 
-namespace mRemoteNGTests.Connection.Protocol;
+namespace HuherkoRemote.Tests.Connection.Protocol;
 
 [TestFixture]
 [SupportedOSPlatform("windows")]

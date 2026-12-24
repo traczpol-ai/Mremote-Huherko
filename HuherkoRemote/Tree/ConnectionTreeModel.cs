@@ -2,13 +2,13 @@
 using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Runtime.Versioning;
-using mRemoteNG.Connection;
-using mRemoteNG.Container;
-using mRemoteNG.Properties;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Container;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Tree.Root;
 
 
-namespace mRemoteNG.Tree
+namespace HuherkoRemote.Tree
 {
     [SupportedOSPlatform("windows")]
     public sealed class ConnectionTreeModel : INotifyCollectionChanged, INotifyPropertyChanged

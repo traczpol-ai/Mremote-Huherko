@@ -1,10 +1,10 @@
 ﻿using System;
 using System.IO;
 using System.Runtime.Versioning;
-using mRemoteNG.App;
-using mRemoteNG.Tools;
+using HuherkoRemote.App;
+using HuherkoRemote.Tools;
 
-namespace mRemoteNG.Config.DataProviders
+namespace HuherkoRemote.Config.DataProviders
 {
     [SupportedOSPlatform("windows")]
     public class FileDataProvider : IDataProvider<string>

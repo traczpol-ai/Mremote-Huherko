@@ -1,14 +1,14 @@
 ﻿using System;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
-using mRemoteNG.App;
-using mRemoteNG.Properties;
-using mRemoteNG.Resources.Language;
-using mRemoteNG.UI.Forms;
-using mRemoteNG.UI.Panels;
-using mRemoteNG.UI.Window;
+using HuherkoRemote.App;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Resources.Language;
+using HuherkoRemote.UI.Forms;
+using HuherkoRemote.UI.Panels;
+using HuherkoRemote.UI.Window;
 
-namespace mRemoteNG.UI.Menu
+namespace HuherkoRemote.UI.Menu
 {
     [SupportedOSPlatform("windows")]
     public class ViewMenu : ToolStripMenuItem

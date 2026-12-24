@@ -2,12 +2,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Windows.Forms;
-using mRemoteNG.App.Info;
-using mRemoteNG.Resources.Language;
-using mRemoteNG.UI.Dialogs;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.Resources.Language;
+using HuherkoRemote.UI.Dialogs;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.UI.Dialogs;
+namespace HuherkoRemote.Tests.UI.Dialogs;
 
 [Apartment(ApartmentState.STA)]
 public class TaskPromptTests

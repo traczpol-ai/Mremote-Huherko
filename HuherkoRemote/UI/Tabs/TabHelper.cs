@@ -1,9 +1,9 @@
-﻿using mRemoteNG.App;
-using mRemoteNG.UI.Window;
+﻿using HuherkoRemote.App;
+using HuherkoRemote.UI.Window;
 using System;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.UI.Tabs
+namespace HuherkoRemote.UI.Tabs
 {
     [SupportedOSPlatform("windows")]
     class TabHelper

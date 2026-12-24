@@ -1,8 +1,8 @@
 ﻿using System;
-using mRemoteNG.Connection;
+using HuherkoRemote.Connection;
 
 
-namespace mRemoteNG.Config.Putty
+namespace HuherkoRemote.Config.Putty
 {
     public class PuttySessionChangedEventArgs(PuttySessionInfo? sessionChanged = null) : EventArgs
     {

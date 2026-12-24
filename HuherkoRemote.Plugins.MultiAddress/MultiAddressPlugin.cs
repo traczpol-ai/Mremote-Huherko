@@ -2,9 +2,9 @@ using System.Net;
 using System.Net.Sockets;
 using System.Threading;
 using System.Threading.Tasks;
-using mRemoteNG.PluginContracts;
+using HuherkoRemote.PluginContracts;
 
-namespace mRemoteNG.Plugins.MultiAddress;
+namespace HuherkoRemote.Plugins.MultiAddress;
 
 /// <summary>
 /// Adds separate hostname and IP address fields with primary-address selection and optional verification before connecting.

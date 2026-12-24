@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System;
 using System.Runtime.InteropServices;
 
-namespace mRemoteNG.Tools
+namespace HuherkoRemote.Tools
 {
     public class EnumWindows
     {

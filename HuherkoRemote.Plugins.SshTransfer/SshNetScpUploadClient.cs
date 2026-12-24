@@ -3,7 +3,7 @@ using System.IO;
 using Renci.SshNet;
 using Renci.SshNet.Common;
 
-namespace mRemoteNG.Plugins.SshTransfer;
+namespace HuherkoRemote.Plugins.SshTransfer;
 
 /// <summary><see cref="IScpUploadClient"/> on top of SSH.NET.</summary>
 internal sealed class SshNetScpUploadClient : IScpUploadClient

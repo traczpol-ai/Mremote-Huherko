@@ -1,7 +1,7 @@
 using System.IO;
 using System.Xml;
 
-namespace mRemoteNG.Security
+namespace HuherkoRemote.Security
 {
     /// <summary>
     /// Helper class for securely loading XML documents to prevent XXE (XML External Entity) attacks

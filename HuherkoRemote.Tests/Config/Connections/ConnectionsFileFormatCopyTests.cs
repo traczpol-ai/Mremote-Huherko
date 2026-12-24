@@ -1,15 +1,15 @@
 ﻿using System;
 using System.IO;
 using System.Linq;
-using mRemoteNG.Config.Connections;
-using mRemoteNG.Config.DataProviders;
-using mRemoteNG.Connection;
-using mRemoteNG.Security;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.Config.Connections;
+using HuherkoRemote.Config.DataProviders;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Config.Connections;
+namespace HuherkoRemote.Tests.Config.Connections;
 
 public class ConnectionsFileFormatCopyTests
 {
@@ -27,7 +27,7 @@ public class ConnectionsFileFormatCopyTests
     [SetUp]
     public void Setup()
     {
-        _directory = Path.Combine(Path.GetTempPath(), "mrng-format-copy-" + Guid.NewGuid().ToString("N"));
+        _directory = Path.Combine(Path.GetTempPath(), "huherko-format-copy-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(_directory);
         _filePath = Path.Combine(_directory, "confCons.xml");
         _copyPath = _filePath + ".v2.6.bak";
@@ -100,8 +100,8 @@ public class ConnectionsFileFormatCopyTests
     [Test]
     public void CopyIsMadeWhenRollingBackupsAreTurnedOff()
     {
-        int keepCount = mRemoteNG.Properties.OptionsBackupPage.Default.BackupFileKeepCount;
-        mRemoteNG.Properties.OptionsBackupPage.Default.BackupFileKeepCount = 0;
+        int keepCount = HuherkoRemote.Properties.OptionsBackupPage.Default.BackupFileKeepCount;
+        HuherkoRemote.Properties.OptionsBackupPage.Default.BackupFileKeepCount = 0;
         try
         {
             File.WriteAllText(_filePath, File26);
@@ -113,7 +113,7 @@ public class ConnectionsFileFormatCopyTests
         }
         finally
         {
-            mRemoteNG.Properties.OptionsBackupPage.Default.BackupFileKeepCount = keepCount;
+            HuherkoRemote.Properties.OptionsBackupPage.Default.BackupFileKeepCount = keepCount;
         }
     }
 
@@ -196,7 +196,7 @@ public class ConnectionsFileFormatCopyTests
     {
         File.WriteAllText(_filePath, File26);
         Save();
-        string rollingBackup = string.Format(mRemoteNG.Properties.OptionsBackupPage.Default.BackupFileNameFormat, _filePath, DateTime.Now.AddMinutes(1));
+        string rollingBackup = string.Format(HuherkoRemote.Properties.OptionsBackupPage.Default.BackupFileNameFormat, _filePath, DateTime.Now.AddMinutes(1));
         File.WriteAllText(rollingBackup, File26);
 
         new FileBackupPruner().PruneBackupFiles(_filePath, 0);
@@ -208,13 +208,13 @@ public class ConnectionsFileFormatCopyTests
     [Test]
     public void CopyIsKeptWhenTheRollingBackupsAlsoEndInBak()
     {
-        string format = mRemoteNG.Properties.OptionsBackupPage.Default.BackupFileNameFormat;
-        mRemoteNG.Properties.OptionsBackupPage.Default.BackupFileNameFormat = "{0}.{1:yyyyMMdd-HHmmssffff}.bak";
+        string format = HuherkoRemote.Properties.OptionsBackupPage.Default.BackupFileNameFormat;
+        HuherkoRemote.Properties.OptionsBackupPage.Default.BackupFileNameFormat = "{0}.{1:yyyyMMdd-HHmmssffff}.bak";
         try
         {
             File.WriteAllText(_filePath, File26);
             Save();
-            string rollingBackup = string.Format(mRemoteNG.Properties.OptionsBackupPage.Default.BackupFileNameFormat, _filePath, DateTime.Now.AddMinutes(1));
+            string rollingBackup = string.Format(HuherkoRemote.Properties.OptionsBackupPage.Default.BackupFileNameFormat, _filePath, DateTime.Now.AddMinutes(1));
             File.WriteAllText(rollingBackup, File26);
 
             new FileBackupPruner().PruneBackupFiles(_filePath, 0);
@@ -224,7 +224,7 @@ public class ConnectionsFileFormatCopyTests
         }
         finally
         {
-            mRemoteNG.Properties.OptionsBackupPage.Default.BackupFileNameFormat = format;
+            HuherkoRemote.Properties.OptionsBackupPage.Default.BackupFileNameFormat = format;
         }
     }
 

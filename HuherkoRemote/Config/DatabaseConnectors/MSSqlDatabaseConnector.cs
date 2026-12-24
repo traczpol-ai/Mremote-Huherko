@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 // ReSharper disable ArrangeAccessorOwnerBody
 
-namespace mRemoteNG.Config.DatabaseConnectors
+namespace HuherkoRemote.Config.DatabaseConnectors
 {
     /// <summary>
     /// Connects to Microsoft SQL Server through the ODBC driver of Microsoft, see <see cref="SqlServerOdbcDriver"/>.
@@ -82,7 +82,7 @@ namespace mRemoteNG.Config.DatabaseConnectors
             Append(connectionString, "TrustServerCertificate", _trustServerCertificate ? "yes" : "no");
             Append(connectionString, "ApplicationIntent", _readOnly ? "ReadOnly" : "ReadWrite");
             Append(connectionString, "MARS_Connection", "yes");
-            Append(connectionString, "APP", "mRemoteNG");
+            Append(connectionString, "APP", "Huherko Remote");
             Append(connectionString, "Server", Quote(UsesWindowsAuthentication ? NormalizeDataSource(_dbHost) : DataSourceWithDefaultPort(_dbHost)));
             Append(connectionString, "Database", Quote(_dbCatalog));
             if (UsesWindowsAuthentication)

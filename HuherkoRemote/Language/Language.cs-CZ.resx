@@ -538,11 +538,11 @@ Otevírám nový prázdný soubor seznamu spojení.</value>
   <data name="FilterApplication" xml:space="preserve">
     <value>Soubory aplikací (*.exe)</value>
   </data>
-  <data name="FiltermRemoteCSV" xml:space="preserve">
-    <value>Soubory mRemote CSV (*.csv)</value>
+  <data name="FilterConnectionsCsv" xml:space="preserve">
+    <value>Soubory Huherko Remote CSV (*.csv)</value>
   </data>
-  <data name="FiltermRemoteXML" xml:space="preserve">
-    <value>Soubory mRemote XML (*.xml)</value>
+  <data name="FilterConnectionsXml" xml:space="preserve">
+    <value>Soubory Huherko Remote XML (*.xml)</value>
   </data>
   <data name="FilterPuttyConnectionManager" xml:space="preserve">
     <value>Soubory PuTTY Connection Manager</value>
@@ -850,11 +850,11 @@ Otevírám nový prázdný soubor seznamu spojení.</value>
   <data name="MoveUp" xml:space="preserve">
     <value>Přesunout nahoru</value>
   </data>
-  <data name="MremoteNgCsv" xml:space="preserve">
-    <value>mRemoteNG CSV</value>
+  <data name="NativeCsv" xml:space="preserve">
+    <value>Huherko Remote CSV</value>
   </data>
-  <data name="MremoteNgXml" xml:space="preserve">
-    <value>mRemoteNG XML</value>
+  <data name="NativeXml" xml:space="preserve">
+    <value>Huherko Remote XML</value>
   </data>
   <data name="MyCurrentWindowsCreds" xml:space="preserve">
     <value>Aktivní přihl. údaje (z Windows logon)</value>

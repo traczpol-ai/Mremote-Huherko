@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace mRemoteNG.UI.Controls.PageSequence
+namespace HuherkoRemote.UI.Controls.PageSequence
 {
     public delegate void SequencedPageReplcementRequestHandler(object sender, SequencedPageReplcementRequestArgs args);
 

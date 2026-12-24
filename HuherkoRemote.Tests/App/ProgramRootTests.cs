@@ -1,9 +1,9 @@
 ﻿#nullable enable
 using System;
-using mRemoteNG.App;
+using HuherkoRemote.App;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.App;
+namespace HuherkoRemote.Tests.App;
 
 [TestFixture]
 public class ProgramRootTests
@@ -13,19 +13,19 @@ public class ProgramRootTests
     [SetUp]
     public void SetUp()
     {
-        _originalSkipRuntimeChecksValue = Environment.GetEnvironmentVariable("MREMOTENG_SKIP_RUNTIME_CHECKS");
+        _originalSkipRuntimeChecksValue = Environment.GetEnvironmentVariable("HUHERKO_SKIP_RUNTIME_CHECKS");
     }
 
     [TearDown]
     public void TearDown()
     {
-        Environment.SetEnvironmentVariable("MREMOTENG_SKIP_RUNTIME_CHECKS", _originalSkipRuntimeChecksValue);
+        Environment.SetEnvironmentVariable("HUHERKO_SKIP_RUNTIME_CHECKS", _originalSkipRuntimeChecksValue);
     }
 
     [Test]
     public void ShouldSkipNativeRuntimeChecks_WhenCliSwitchIsProvided_ReturnsTrue()
     {
-        Environment.SetEnvironmentVariable("MREMOTENG_SKIP_RUNTIME_CHECKS", null);
+        Environment.SetEnvironmentVariable("HUHERKO_SKIP_RUNTIME_CHECKS", null);
 
         bool shouldSkip = ProgramRoot.ShouldSkipNativeRuntimeChecks(new[] { "--skip-runtime-checks" });
 
@@ -37,7 +37,7 @@ public class ProgramRootTests
     [TestCase("TRUE")]
     public void ShouldSkipNativeRuntimeChecks_WhenEnvironmentRequestsBypass_ReturnsTrue(string envValue)
     {
-        Environment.SetEnvironmentVariable("MREMOTENG_SKIP_RUNTIME_CHECKS", envValue);
+        Environment.SetEnvironmentVariable("HUHERKO_SKIP_RUNTIME_CHECKS", envValue);
 
         bool shouldSkip = ProgramRoot.ShouldSkipNativeRuntimeChecks(Array.Empty<string>());
 
@@ -47,7 +47,7 @@ public class ProgramRootTests
     [Test]
     public void ShouldSkipNativeRuntimeChecks_WhenNoBypassConfigured_ReturnsExpectedValueForBuildType()
     {
-        Environment.SetEnvironmentVariable("MREMOTENG_SKIP_RUNTIME_CHECKS", null);
+        Environment.SetEnvironmentVariable("HUHERKO_SKIP_RUNTIME_CHECKS", null);
 
         bool shouldSkip = ProgramRoot.ShouldSkipNativeRuntimeChecks(Array.Empty<string>());
 

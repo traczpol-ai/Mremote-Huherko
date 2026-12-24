@@ -2,7 +2,7 @@
 using System.Threading;
 using NUnit.Framework;
 
-namespace mRemoteNG.Plugins.SshTransfer.Tests;
+namespace HuherkoRemote.Plugins.SshTransfer.Tests;
 
 /// <summary>The limits of a silent upload.</summary>
 [TestFixture]

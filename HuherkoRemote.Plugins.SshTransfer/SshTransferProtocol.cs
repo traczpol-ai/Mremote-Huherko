@@ -1,4 +1,4 @@
-﻿namespace mRemoteNG.Plugins.SshTransfer;
+﻿namespace HuherkoRemote.Plugins.SshTransfer;
 
 internal enum SshTransferProtocol
 {

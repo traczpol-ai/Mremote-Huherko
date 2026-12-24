@@ -2,12 +2,12 @@
 using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Runtime.Versioning;
-using mRemoteNG.Tools;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.Tools;
+using HuherkoRemote.Tree.Root;
 
 // ReSharper disable ArrangeAccessorOwnerBody
 
-namespace mRemoteNG.Config.Putty
+namespace HuherkoRemote.Config.Putty
 {
     [SupportedOSPlatform("windows")]
     public class PuttySessionsManager

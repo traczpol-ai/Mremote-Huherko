@@ -1,13 +1,13 @@
 ﻿using System.Windows.Forms;
 using BrightIdeasSoftware;
-using mRemoteNG.Connection;
-using mRemoteNG.Container;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Container;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
 using NUnit.Framework;
 
 
-namespace mRemoteNGTests.Tree
+namespace HuherkoRemote.Tests.Tree
 {
     public class ConnectionTreeDragAndDropHandlerTests
     {

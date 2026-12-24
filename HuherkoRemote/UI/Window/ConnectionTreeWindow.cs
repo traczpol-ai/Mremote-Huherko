@@ -4,25 +4,25 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
-using mRemoteNG.App;
-using mRemoteNG.Config.Connections;
-using mRemoteNG.Connection;
-using mRemoteNG.Container;
-using mRemoteNG.Properties;
-using mRemoteNG.Themes;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.ClickHandlers;
-using mRemoteNG.Tree.Root;
-using mRemoteNG.UI.Controls;
-using mRemoteNG.UI.Controls.ConnectionTree;
-using mRemoteNG.UI.Dialogs;
+using HuherkoRemote.App;
+using HuherkoRemote.Config.Connections;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Container;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Themes;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.ClickHandlers;
+using HuherkoRemote.Tree.Root;
+using HuherkoRemote.UI.Controls;
+using HuherkoRemote.UI.Controls.ConnectionTree;
+using HuherkoRemote.UI.Dialogs;
 using WeifenLuo.WinFormsUI.Docking;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 
 // ReSharper disable ArrangeAccessorOwnerBody
 
-namespace mRemoteNG.UI.Window
+namespace HuherkoRemote.UI.Window
 {
     [SupportedOSPlatform("windows")]
     public partial class ConnectionTreeWindow

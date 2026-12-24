@@ -9,7 +9,7 @@ using System.Security;
 using System.Text;
 using System.Threading;
 
-namespace mRemoteNG.Plugins.SshTransfer.HostKeys;
+namespace HuherkoRemote.Plugins.SshTransfer.HostKeys;
 
 /// <summary>
 /// The known-hosts file of the plugin. After a format header every entry is one line,

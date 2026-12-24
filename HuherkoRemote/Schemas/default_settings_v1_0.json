@@ -1,10 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft-07/schema#",
-  "title": "mRemoteNG Default Settings",
-  "description": "This schema defines the default settings for mRemoteNG.",
+  "title": "Huherko Remote Default Settings",
+  "description": "This schema defines the default settings for Huherko Remote.",
   "type": "object",
   "database": {
-    "filename": "mRemoteNG.appSettings",
+    "filename": "HuherkoRemote.appSettings",
     "autoCreatedb": true
   },
   "tables": [
@@ -15,7 +15,7 @@
           "name": "name",
           "description": "The name of the application.",
           "type": "string",
-          "value": "mRemoteNG",
+          "value": "Huherko Remote",
           "required": true
         },
         {
@@ -79,7 +79,7 @@
           "description": "The destination for the backup file.",
           "type": "string",
           "format": "file",
-          "value": "C:\\Users\\user\\Documents\\mRemoteNG\\backup",
+          "value": "C:\\Users\\user\\Documents\\Huherko Remote\\backup",
           "required": true
         }
       ]

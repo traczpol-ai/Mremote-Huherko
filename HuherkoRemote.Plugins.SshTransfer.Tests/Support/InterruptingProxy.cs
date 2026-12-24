@@ -6,7 +6,7 @@ using System.Net.Sockets;
 using System.Threading;
 using NUnit.Framework;
 
-namespace mRemoteNG.Plugins.SshTransfer.Tests.Support;
+namespace HuherkoRemote.Plugins.SshTransfer.Tests.Support;
 
 /// <summary>
 /// Forwards TCP connections from the loopback interface to a server. A connection whose client has

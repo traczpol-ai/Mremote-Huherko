@@ -7,16 +7,16 @@
     <Platforms>x64;arm64</Platforms>
     <Configurations>Debug;Release;Release Self-Contained;Deploy to github</Configurations>
     <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
-    <AssemblyName>mRp.SshTransfer</AssemblyName>
-    <RootNamespace>mRp.SshTransfer</RootNamespace>
+    <AssemblyName>HuherkoRemote.Plugins.SshTransfer</AssemblyName>
+    <RootNamespace>HuherkoRemote.Plugins.SshTransfer</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="SSH.NET" />
   </ItemGroup>
   <ItemGroup>
-    <InternalsVisibleTo Include="mRemoteNG.Plugins.SshTransfer.Tests" />
+    <InternalsVisibleTo Include="HuherkoRemote.Plugins.SshTransfer.Tests" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\mRemoteNG.PluginContracts\mRemoteNG.PluginContracts.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\HuherkoRemote.PluginContracts\HuherkoRemote.PluginContracts.csproj" PrivateAssets="all" />
   </ItemGroup>
 </Project>

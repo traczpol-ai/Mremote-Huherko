@@ -3,7 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.Versioning;
 
-namespace mRemoteNG.Tools
+namespace HuherkoRemote.Tools
 {
     /// <summary>
     /// Provides path validation to prevent path traversal attacks

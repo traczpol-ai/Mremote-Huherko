@@ -1,6 +1,6 @@
-using mRemoteNG.PluginContracts;
+using HuherkoRemote.PluginContracts;
 
-namespace mRemoteNG.Plugins.PortScan;
+namespace HuherkoRemote.Plugins.PortScan;
 
 internal static class PortScanConnectionRequestBuilder
 {

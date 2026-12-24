@@ -1,4 +1,4 @@
-﻿namespace mRemoteNG.Messages.MessageWriters
+﻿namespace HuherkoRemote.Messages.MessageWriters
 {
     public interface IMessageWriter
     {

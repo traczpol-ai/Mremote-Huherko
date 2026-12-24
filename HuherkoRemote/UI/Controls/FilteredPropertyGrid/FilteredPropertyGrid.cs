@@ -8,7 +8,7 @@ using System.Linq;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
 
-namespace mRemoteNG.UI.Controls.FilteredPropertyGrid
+namespace HuherkoRemote.UI.Controls.FilteredPropertyGrid
 {
     /// <summary>
     /// A property grid that shows a choice of the properties of an object, and whose rows can be walked through.

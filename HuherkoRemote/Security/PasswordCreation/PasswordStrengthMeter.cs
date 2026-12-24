@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 
-namespace mRemoteNG.Security.PasswordCreation
+namespace HuherkoRemote.Security.PasswordCreation
 {
     public enum PasswordStrength
     {

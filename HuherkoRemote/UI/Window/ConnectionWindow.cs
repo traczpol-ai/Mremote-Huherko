@@ -4,29 +4,29 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
-using mRemoteNG.App;
-using mRemoteNG.App.Info;
-using mRemoteNG.Config;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Connection.Protocol.RDP;
-using mRemoteNG.Connection.Protocol.VNC;
-using mRemoteNG.Messages;
-using mRemoteNG.Plugins;
-using mRemoteNG.Properties;
-using mRemoteNG.Themes;
-using mRemoteNG.Tools;
-using mRemoteNG.UI.Forms;
-using mRemoteNG.UI.Panels;
-using mRemoteNG.UI.Tabs;
-using mRemoteNG.UI.Dialogs;
-using mRemoteNG.UI.Controls;
+using HuherkoRemote.App;
+using HuherkoRemote.App.Info;
+using HuherkoRemote.Config;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Connection.Protocol.RDP;
+using HuherkoRemote.Connection.Protocol.VNC;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Plugins;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Themes;
+using HuherkoRemote.Tools;
+using HuherkoRemote.UI.Forms;
+using HuherkoRemote.UI.Panels;
+using HuherkoRemote.UI.Tabs;
+using HuherkoRemote.UI.Dialogs;
+using HuherkoRemote.UI.Controls;
 using WeifenLuo.WinFormsUI.Docking;
-using mRemoteNG.Resources.Language;
+using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
-using mRemoteNG.Security;
+using HuherkoRemote.Security;
 
-namespace mRemoteNG.UI.Window
+namespace HuherkoRemote.UI.Window
 {
     [SupportedOSPlatform("windows")]
     public partial class ConnectionWindow : BaseWindow

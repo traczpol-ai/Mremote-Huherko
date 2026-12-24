@@ -1,11 +1,11 @@
 using System;
 using System.Linq;
 using System.Windows.Forms;
-using mRemoteNG.Tools;
-using mRemoteNG.UI.Controls;
+using HuherkoRemote.Tools;
+using HuherkoRemote.UI.Controls;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.UI.Controls
+namespace HuherkoRemote.Tests.UI.Controls
 {
     [TestFixture]
     public class ExternalToolsMenuBuilderTests

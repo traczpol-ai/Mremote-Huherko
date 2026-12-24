@@ -1,9 +1,9 @@
 ﻿using System.Drawing;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
-using mRemoteNG.Themes;
+using HuherkoRemote.Themes;
 
-namespace mRemoteNG.UI.Controls
+namespace HuherkoRemote.UI.Controls
 {
     [SupportedOSPlatform("windows")]
     //Extended CheckBox class, the NGCheckBox onPaint completely repaint the control
@@ -13,14 +13,14 @@ namespace mRemoteNG.UI.Controls
     // CheckBoxRenderer:
     // https://docs.microsoft.com/en-us/dotnet/api/system.windows.forms.checkboxrenderer?view=netframework-4.6
     //
-    public class MrngCheckBox : CheckBox
+    public class HuherkoCheckBox : CheckBox
     {
         private ThemeManager _themeManager;
         private readonly Size _checkboxSize;
         private readonly int _checkboxYCoord;
         private readonly int _textXCoord;
 
-        public MrngCheckBox()
+        public HuherkoCheckBox()
         {
             InitializeComponent();
             ThemeManager.getInstance().SubscribeUntilDisposed(this, OnCreateControl);

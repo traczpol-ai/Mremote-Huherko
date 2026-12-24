@@ -551,10 +551,10 @@
   <data name="FilterApplication" xml:space="preserve">
     <value>பயன்பாட்டு கோப்புகள் (*.exe)</value>
   </data>
-  <data name="FiltermRemoteCSV" xml:space="preserve">
+  <data name="FilterConnectionsCsv" xml:space="preserve">
     <value>பலதொலை காபிம கோப்புகள் (*.csv)</value>
   </data>
-  <data name="FiltermRemoteXML" xml:space="preserve">
+  <data name="FilterConnectionsXml" xml:space="preserve">
     <value>பலதொலை நீகுமொ கோப்புகள் (*.xml)</value>
   </data>
   <data name="FilterPuttyConnectionManager" xml:space="preserve">
@@ -863,10 +863,10 @@
   <data name="MoveUp" xml:space="preserve">
     <value>மேலே செல்</value>
   </data>
-  <data name="MremoteNgCsv" xml:space="preserve">
+  <data name="NativeCsv" xml:space="preserve">
     <value>பலதொலைஅத காபிம</value>
   </data>
-  <data name="MremoteNgXml" xml:space="preserve">
+  <data name="NativeXml" xml:space="preserve">
     <value>பலதொலைஅத நீகுமொ</value>
   </data>
   <data name="MyCurrentWindowsCreds" xml:space="preserve">
@@ -2009,13 +2009,13 @@
   <data name="ExceptionMessage" xml:space="preserve">
     <value>விதிவிலக்கு செய்தி</value>
   </data>
-  <data name="mRemoteNGUnhandledException" xml:space="preserve">
+  <data name="ApplicationUnhandledException" xml:space="preserve">
     <value>பலதொலைஅத விதிவிலக்கு</value>
   </data>
   <data name="UnhandledExceptionOccured" xml:space="preserve">
     <value>தடையற்ற விதிவிலக்கு ஏற்பட்டுள்ளது</value>
   </data>
-  <data name="ExceptionForcesmRemoteNGToClose" xml:space="preserve">
+  <data name="ExceptionForcesApplicationToClose" xml:space="preserve">
     <value>இந்த விதிவிலக்கு பலதொலைஅதகை மூடுவதற்கு கட்டாயப்படுத்தும்</value>
   </data>
   <data name="CopyHostname" xml:space="preserve">
@@ -2280,7 +2280,7 @@
   <data name="ShowForUser" xml:space="preserve">
     <value>பயனருக்காக காட்டு</value>
   </data>
-  <data name="FiltermRemoteRemoteDesktopManagerCSV" xml:space="preserve">
+  <data name="FilterRemoteDesktopManagerCsv" xml:space="preserve">
     <value>தொலைநிலை பணிமேடை மேலாளர் கோப்புகள் (*.csv)</value>
   </data>
   <data name="FileMenu" xml:space="preserve">

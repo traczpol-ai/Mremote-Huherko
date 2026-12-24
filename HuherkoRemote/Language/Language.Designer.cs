@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace mRemoteNG.Resources.Language {
+namespace HuherkoRemote.Resources.Language {
     using System;
     
     
@@ -39,7 +39,7 @@ namespace mRemoteNG.Resources.Language {
         internal static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
-                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("mRemoteNG.Language.Language", typeof(Language).Assembly);
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("HuherkoRemote.Language.Language", typeof(Language).Assembly);
                     resourceMan = temp;
                 }
                 return resourceMan;
@@ -2534,9 +2534,9 @@ namespace mRemoteNG.Resources.Language {
         /// <summary>
         ///   Looks up a localized string similar to This exception will force Huherko Remote to close.
         /// </summary>
-        internal static string ExceptionForcesmRemoteNGToClose {
+        internal static string ExceptionForcesApplicationToClose {
             get {
-                return ResourceManager.GetString("ExceptionForcesmRemoteNGToClose", resourceCulture);
+                return ResourceManager.GetString("ExceptionForcesApplicationToClose", resourceCulture);
             }
         }
         
@@ -2829,29 +2829,29 @@ namespace mRemoteNG.Resources.Language {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to mRemote CSV Files (*.csv).
+        ///   Looks up a localized string similar to Huherko Remote CSV Files (*.csv).
         /// </summary>
-        internal static string FiltermRemoteCSV {
+        internal static string FilterConnectionsCsv {
             get {
-                return ResourceManager.GetString("FiltermRemoteCSV", resourceCulture);
+                return ResourceManager.GetString("FilterConnectionsCsv", resourceCulture);
             }
         }
         
         /// <summary>
         ///   Looks up a localized string similar to Remote Desktop Manager Files (*.csv).
         /// </summary>
-        internal static string FiltermRemoteRemoteDesktopManagerCSV {
+        internal static string FilterRemoteDesktopManagerCsv {
             get {
-                return ResourceManager.GetString("FiltermRemoteRemoteDesktopManagerCSV", resourceCulture);
+                return ResourceManager.GetString("FilterRemoteDesktopManagerCsv", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to mRemote XML Files (*.xml).
+        ///   Looks up a localized string similar to Huherko Remote XML Files (*.xml).
         /// </summary>
-        internal static string FiltermRemoteXML {
+        internal static string FilterConnectionsXml {
             get {
-                return ResourceManager.GetString("FiltermRemoteXML", resourceCulture);
+                return ResourceManager.GetString("FilterConnectionsXml", resourceCulture);
             }
         }
         
@@ -3855,29 +3855,29 @@ namespace mRemoteNG.Resources.Language {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to mRemoteNG CSV.
+        ///   Looks up a localized string similar to Huherko Remote CSV.
         /// </summary>
-        internal static string MremoteNgCsv {
+        internal static string NativeCsv {
             get {
-                return ResourceManager.GetString("MremoteNgCsv", resourceCulture);
+                return ResourceManager.GetString("NativeCsv", resourceCulture);
             }
         }
         
         /// <summary>
         ///   Looks up a localized string similar to Huherko Remote Unhandled Exception.
         /// </summary>
-        internal static string mRemoteNGUnhandledException {
+        internal static string ApplicationUnhandledException {
             get {
-                return ResourceManager.GetString("mRemoteNGUnhandledException", resourceCulture);
+                return ResourceManager.GetString("ApplicationUnhandledException", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to mRemoteNG XML.
+        ///   Looks up a localized string similar to Huherko Remote XML.
         /// </summary>
-        internal static string MremoteNgXml {
+        internal static string NativeXml {
             get {
-                return ResourceManager.GetString("MremoteNgXml", resourceCulture);
+                return ResourceManager.GetString("NativeXml", resourceCulture);
             }
         }
         

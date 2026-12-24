@@ -2,7 +2,7 @@
 using System.Linq;
 using System.Text;
 
-namespace mRemoteNG.Tools.Cmdline
+namespace HuherkoRemote.Tools.Cmdline
 {
     /// <summary>
     /// Builds a command line that Windows programs split into the same arguments again. They treat a backslash as

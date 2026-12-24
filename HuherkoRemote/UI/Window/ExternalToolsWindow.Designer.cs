@@ -1,8 +1,8 @@
 ﻿
-using mRemoteNG.Themes;
-using mRemoteNG.UI.Controls;
+using HuherkoRemote.Themes;
+using HuherkoRemote.UI.Controls;
 
-namespace mRemoteNG.UI.Window
+namespace HuherkoRemote.UI.Window
 {
 	public partial class ExternalToolsWindow : BaseWindow
 	{
@@ -12,7 +12,7 @@ namespace mRemoteNG.UI.Window
 		{
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ExternalToolsWindow));
-            this.ToolsListObjView = new mRemoteNG.UI.Controls.MrngListView();
+            this.ToolsListObjView = new HuherkoRemote.UI.Controls.HuherkoListView();
             this.DisplayNameColumnHeader = ((BrightIdeasSoftware.OLVColumn)(new BrightIdeasSoftware.OLVColumn()));
             this.CategoryColumnHeader = ((BrightIdeasSoftware.OLVColumn)(new BrightIdeasSoftware.OLVColumn()));
             this.FilenameColumnHeader = ((BrightIdeasSoftware.OLVColumn)(new BrightIdeasSoftware.OLVColumn()));
@@ -27,25 +27,25 @@ namespace mRemoteNG.UI.Window
             this.DeleteToolMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.ToolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
             this.LaunchToolMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.PropertiesGroupBox = new MrngGroupBox();
+            this.PropertiesGroupBox = new HuherkoGroupBox();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
-            this.DisplayNameLabel = new mRemoteNG.UI.Controls.MrngLabel();
-            this.CategoryLabel = new mRemoteNG.UI.Controls.MrngLabel();
-            this.ShowOnToolbarCheckBox = new MrngCheckBox();
-            this.WorkingDirTextBox = new mRemoteNG.UI.Controls.MrngTextBox();
-            this.DisplayNameTextBox = new mRemoteNG.UI.Controls.MrngTextBox();
-            this.CategoryTextBox = new mRemoteNG.UI.Controls.MrngTextBox();
-            this.FilenameTextBox = new mRemoteNG.UI.Controls.MrngTextBox();
-            this.ArgumentsCheckBox = new mRemoteNG.UI.Controls.MrngTextBox();
-            this.FilenameLabel = new mRemoteNG.UI.Controls.MrngLabel();
-            this.RunElevatedCheckBox = new MrngCheckBox();
-            this.ArgumentsLabel = new mRemoteNG.UI.Controls.MrngLabel();
-            this.TryToIntegrateCheckBox = new MrngCheckBox();
-            this.WorkingDirLabel = new mRemoteNG.UI.Controls.MrngLabel();
-            this.OptionsLabel = new mRemoteNG.UI.Controls.MrngLabel();
-            this.WaitForExitCheckBox = new MrngCheckBox();
-            this.BrowseButton = new MrngButton();
-            this.BrowseWorkingDir = new MrngButton();
+            this.DisplayNameLabel = new HuherkoRemote.UI.Controls.HuherkoLabel();
+            this.CategoryLabel = new HuherkoRemote.UI.Controls.HuherkoLabel();
+            this.ShowOnToolbarCheckBox = new HuherkoCheckBox();
+            this.WorkingDirTextBox = new HuherkoRemote.UI.Controls.HuherkoTextBox();
+            this.DisplayNameTextBox = new HuherkoRemote.UI.Controls.HuherkoTextBox();
+            this.CategoryTextBox = new HuherkoRemote.UI.Controls.HuherkoTextBox();
+            this.FilenameTextBox = new HuherkoRemote.UI.Controls.HuherkoTextBox();
+            this.ArgumentsCheckBox = new HuherkoRemote.UI.Controls.HuherkoTextBox();
+            this.FilenameLabel = new HuherkoRemote.UI.Controls.HuherkoLabel();
+            this.RunElevatedCheckBox = new HuherkoCheckBox();
+            this.ArgumentsLabel = new HuherkoRemote.UI.Controls.HuherkoLabel();
+            this.TryToIntegrateCheckBox = new HuherkoCheckBox();
+            this.WorkingDirLabel = new HuherkoRemote.UI.Controls.HuherkoLabel();
+            this.OptionsLabel = new HuherkoRemote.UI.Controls.HuherkoLabel();
+            this.WaitForExitCheckBox = new HuherkoCheckBox();
+            this.BrowseButton = new HuherkoButton();
+            this.BrowseWorkingDir = new HuherkoButton();
             this.ToolStripContainer = new System.Windows.Forms.ToolStripContainer();
             this.ToolStrip = new System.Windows.Forms.ToolStrip();
             this.NewToolToolstripButton = new System.Windows.Forms.ToolStripButton();
@@ -199,7 +199,7 @@ namespace mRemoteNG.UI.Window
             // 
             // NewToolMenuItem
             // 
-            this.NewToolMenuItem.Image = global::mRemoteNG.Properties.Resources.Add_16x;
+            this.NewToolMenuItem.Image = global::HuherkoRemote.Properties.Resources.Add_16x;
             this.NewToolMenuItem.Name = "NewToolMenuItem";
             this.NewToolMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.F4)));
             this.NewToolMenuItem.Size = new System.Drawing.Size(219, 22);
@@ -209,7 +209,7 @@ namespace mRemoteNG.UI.Window
             // DeleteToolMenuItem
             // 
             this.DeleteToolMenuItem.Enabled = false;
-            this.DeleteToolMenuItem.Image = global::mRemoteNG.Properties.Resources.Remove_16x;
+            this.DeleteToolMenuItem.Image = global::HuherkoRemote.Properties.Resources.Remove_16x;
             this.DeleteToolMenuItem.Name = "DeleteToolMenuItem";
             this.DeleteToolMenuItem.ShortcutKeys = System.Windows.Forms.Keys.Delete;
             this.DeleteToolMenuItem.Size = new System.Drawing.Size(219, 22);
@@ -224,7 +224,7 @@ namespace mRemoteNG.UI.Window
             // LaunchToolMenuItem
             // 
             this.LaunchToolMenuItem.Enabled = false;
-            this.LaunchToolMenuItem.Image = global::mRemoteNG.Properties.Resources.Run_16x;
+            this.LaunchToolMenuItem.Image = global::HuherkoRemote.Properties.Resources.Run_16x;
             this.LaunchToolMenuItem.Name = "LaunchToolMenuItem";
             this.LaunchToolMenuItem.Size = new System.Drawing.Size(219, 22);
             this.LaunchToolMenuItem.Text = "Launch External Tool";
@@ -319,7 +319,7 @@ namespace mRemoteNG.UI.Window
             // 
             // ShowOnToolbarCheckBox
             // 
-            this.ShowOnToolbarCheckBox._mice = MrngCheckBox.MouseState.HOVER;
+            this.ShowOnToolbarCheckBox._mice = HuherkoCheckBox.MouseState.HOVER;
             this.ShowOnToolbarCheckBox.AutoSize = true;
             this.ShowOnToolbarCheckBox.Dock = System.Windows.Forms.DockStyle.Fill;
             this.ShowOnToolbarCheckBox.Location = new System.Drawing.Point(239, 133);
@@ -392,7 +392,7 @@ namespace mRemoteNG.UI.Window
             // 
             // RunElevatedCheckBox
             // 
-            this.RunElevatedCheckBox._mice = MrngCheckBox.MouseState.HOVER;
+            this.RunElevatedCheckBox._mice = HuherkoCheckBox.MouseState.HOVER;
             this.RunElevatedCheckBox.AutoSize = true;
             this.RunElevatedCheckBox.Dock = System.Windows.Forms.DockStyle.Fill;
             this.RunElevatedCheckBox.Location = new System.Drawing.Point(113, 133);
@@ -417,7 +417,7 @@ namespace mRemoteNG.UI.Window
             // 
             // TryToIntegrateCheckBox
             // 
-            this.TryToIntegrateCheckBox._mice = MrngCheckBox.MouseState.HOVER;
+            this.TryToIntegrateCheckBox._mice = HuherkoCheckBox.MouseState.HOVER;
             this.TryToIntegrateCheckBox.AutoSize = true;
             this.TryToIntegrateCheckBox.Dock = System.Windows.Forms.DockStyle.Fill;
             this.TryToIntegrateCheckBox.Location = new System.Drawing.Point(239, 107);
@@ -453,7 +453,7 @@ namespace mRemoteNG.UI.Window
             // 
             // WaitForExitCheckBox
             // 
-            this.WaitForExitCheckBox._mice = MrngCheckBox.MouseState.HOVER;
+            this.WaitForExitCheckBox._mice = HuherkoCheckBox.MouseState.HOVER;
             this.WaitForExitCheckBox.AutoSize = true;
             this.WaitForExitCheckBox.Dock = System.Windows.Forms.DockStyle.Fill;
             this.WaitForExitCheckBox.Location = new System.Drawing.Point(113, 107);
@@ -468,7 +468,7 @@ namespace mRemoteNG.UI.Window
             // 
             // BrowseButton
             // 
-            this.BrowseButton._mice = MrngButton.MouseState.HOVER;
+            this.BrowseButton._mice = HuherkoButton.MouseState.HOVER;
             this.BrowseButton.Dock = System.Windows.Forms.DockStyle.Fill;
             this.BrowseButton.Location = new System.Drawing.Point(723, 29);
             this.BrowseButton.Name = "BrowseButton";
@@ -481,7 +481,7 @@ namespace mRemoteNG.UI.Window
             // 
             // BrowseWorkingDir
             // 
-            this.BrowseWorkingDir._mice = MrngButton.MouseState.HOVER;
+            this.BrowseWorkingDir._mice = HuherkoButton.MouseState.HOVER;
             this.BrowseWorkingDir.Dock = System.Windows.Forms.DockStyle.Fill;
             this.BrowseWorkingDir.Location = new System.Drawing.Point(723, 81);
             this.BrowseWorkingDir.Name = "BrowseWorkingDir";
@@ -527,7 +527,7 @@ namespace mRemoteNG.UI.Window
             // 
             // NewToolToolstripButton
             // 
-            this.NewToolToolstripButton.Image = global::mRemoteNG.Properties.Resources.Add_16x;
+            this.NewToolToolstripButton.Image = global::HuherkoRemote.Properties.Resources.Add_16x;
             this.NewToolToolstripButton.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.NewToolToolstripButton.Name = "NewToolToolstripButton";
             this.NewToolToolstripButton.Size = new System.Drawing.Size(51, 22);
@@ -537,7 +537,7 @@ namespace mRemoteNG.UI.Window
             // DeleteToolToolstripButton
             // 
             this.DeleteToolToolstripButton.Enabled = false;
-            this.DeleteToolToolstripButton.Image = global::mRemoteNG.Properties.Resources.Remove_16x;
+            this.DeleteToolToolstripButton.Image = global::HuherkoRemote.Properties.Resources.Remove_16x;
             this.DeleteToolToolstripButton.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.DeleteToolToolstripButton.Name = "DeleteToolToolstripButton";
             this.DeleteToolToolstripButton.Size = new System.Drawing.Size(60, 22);
@@ -552,7 +552,7 @@ namespace mRemoteNG.UI.Window
             // LaunchToolToolstripButton
             // 
             this.LaunchToolToolstripButton.Enabled = false;
-            this.LaunchToolToolstripButton.Image = global::mRemoteNG.Properties.Resources.Run_16x;
+            this.LaunchToolToolstripButton.Image = global::HuherkoRemote.Properties.Resources.Run_16x;
             this.LaunchToolToolstripButton.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.LaunchToolToolstripButton.Name = "LaunchToolToolstripButton";
             this.LaunchToolToolstripButton.Size = new System.Drawing.Size(66, 22);
@@ -600,7 +600,7 @@ namespace mRemoteNG.UI.Window
         #endregion
 
         private System.ComponentModel.IContainer components;
-        internal MrngGroupBox PropertiesGroupBox;
+        internal HuherkoGroupBox PropertiesGroupBox;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
 		internal BrightIdeasSoftware.OLVColumn FilenameColumnHeader;
         internal BrightIdeasSoftware.OLVColumn DisplayNameColumnHeader;
@@ -610,29 +610,29 @@ namespace mRemoteNG.UI.Window
         internal BrightIdeasSoftware.OLVColumn TryToIntegrateColumnHeader;
 	    internal BrightIdeasSoftware.OLVColumn WorkingDirColumnHeader;
 	    internal BrightIdeasSoftware.OLVColumn RunElevateHeader;
-		internal Controls.MrngTextBox DisplayNameTextBox;
-        internal Controls.MrngTextBox CategoryTextBox;
+		internal Controls.HuherkoTextBox DisplayNameTextBox;
+        internal Controls.HuherkoTextBox CategoryTextBox;
         internal BrightIdeasSoftware.OLVColumn ShowOnToolbarColumnHeader;
-		internal Controls.MrngLabel DisplayNameLabel;
-        internal Controls.MrngLabel CategoryLabel;
-		internal Controls.MrngTextBox ArgumentsCheckBox;
-		internal Controls.MrngTextBox FilenameTextBox;
-		internal Controls.MrngLabel ArgumentsLabel;
-		internal Controls.MrngLabel FilenameLabel;
-		internal MrngButton BrowseButton;
+		internal Controls.HuherkoLabel DisplayNameLabel;
+        internal Controls.HuherkoLabel CategoryLabel;
+		internal Controls.HuherkoTextBox ArgumentsCheckBox;
+		internal Controls.HuherkoTextBox FilenameTextBox;
+		internal Controls.HuherkoLabel ArgumentsLabel;
+		internal Controls.HuherkoLabel FilenameLabel;
+		internal HuherkoButton BrowseButton;
 		internal System.Windows.Forms.ContextMenuStrip ToolsContextMenuStrip;
 		internal System.Windows.Forms.ToolStripMenuItem NewToolMenuItem;
 		internal System.Windows.Forms.ToolStripMenuItem DeleteToolMenuItem;
 		internal System.Windows.Forms.ToolStripSeparator ToolStripSeparator1;
 		internal System.Windows.Forms.ToolStripMenuItem LaunchToolMenuItem;
-		internal MrngCheckBox WaitForExitCheckBox;
-		internal Controls.MrngLabel OptionsLabel;
-		internal MrngCheckBox TryToIntegrateCheckBox;
-        internal MrngCheckBox ShowOnToolbarCheckBox;
-        internal Controls.MrngListView ToolsListObjView;
-	    internal Controls.MrngLabel WorkingDirLabel;
-	    internal Controls.MrngTextBox WorkingDirTextBox;
-	    internal MrngButton BrowseWorkingDir;
-	    internal MrngCheckBox RunElevatedCheckBox;
+		internal HuherkoCheckBox WaitForExitCheckBox;
+		internal Controls.HuherkoLabel OptionsLabel;
+		internal HuherkoCheckBox TryToIntegrateCheckBox;
+        internal HuherkoCheckBox ShowOnToolbarCheckBox;
+        internal Controls.HuherkoListView ToolsListObjView;
+	    internal Controls.HuherkoLabel WorkingDirLabel;
+	    internal Controls.HuherkoTextBox WorkingDirTextBox;
+	    internal HuherkoButton BrowseWorkingDir;
+	    internal HuherkoCheckBox RunElevatedCheckBox;
     }
 }

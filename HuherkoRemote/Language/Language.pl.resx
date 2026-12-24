@@ -623,11 +623,11 @@ Więcj informacji w aktykule Wsparcia Windows na stronie https://support.microso
   <data name="FilterApplication" xml:space="preserve">
     <value>Pliki programów (*.exe)</value>
   </data>
-  <data name="FiltermRemoteCSV" xml:space="preserve">
-    <value>Pliki CSV mRemote (*.csv)</value>
+  <data name="FilterConnectionsCsv" xml:space="preserve">
+    <value>Pliki CSV Huherko Remote (*.csv)</value>
   </data>
-  <data name="FiltermRemoteXML" xml:space="preserve">
-    <value>Pliki XML mRemote (*.xml)</value>
+  <data name="FilterConnectionsXml" xml:space="preserve">
+    <value>Pliki XML Huherko Remote (*.xml)</value>
   </data>
   <data name="FilterPuttyConnectionManager" xml:space="preserve">
     <value>Pliki managera połączeń PuTTY</value>
@@ -985,11 +985,11 @@ Połączenia zapisane w profilu zostaną zachowane. Pytanie można ponownie wł�
   <data name="MoveUp" xml:space="preserve">
     <value>Przenieś w górę</value>
   </data>
-  <data name="MremoteNgCsv" xml:space="preserve">
-    <value>mRemoteNG CSV</value>
+  <data name="NativeCsv" xml:space="preserve">
+    <value>Huherko Remote CSV</value>
   </data>
-  <data name="MremoteNgXml" xml:space="preserve">
-    <value>mRemoteNG XML</value>
+  <data name="NativeXml" xml:space="preserve">
+    <value>Huherko Remote XML</value>
   </data>
   <data name="MyCurrentWindowsCreds" xml:space="preserve">
     <value>Moje bieżące poświadczenia (informacje logowania Windows)</value>
@@ -2286,13 +2286,13 @@ Ustawienia i połączenia nie zostały zmienione.</value>
   <data name="ExceptionMessage" xml:space="preserve">
     <value>Komunikat wyjątku</value>
   </data>
-  <data name="mRemoteNGUnhandledException" xml:space="preserve">
+  <data name="ApplicationUnhandledException" xml:space="preserve">
     <value>Nieobsługiwany wyjątek Huherko Remote</value>
   </data>
   <data name="UnhandledExceptionOccured" xml:space="preserve">
     <value>Wystąpił nieobsługiwany wyjątek</value>
   </data>
-  <data name="ExceptionForcesmRemoteNGToClose" xml:space="preserve">
+  <data name="ExceptionForcesApplicationToClose" xml:space="preserve">
     <value>Ten błąd wymusza zamknięcie Huherko Remote</value>
   </data>
   <data name="CopyHostname" xml:space="preserve">
@@ -2560,7 +2560,7 @@ Kanał nocny obejmuje wersje alfa, beta i RC (gotowe do wydania).</value>
   <data name="ShowForUser" xml:space="preserve">
     <value>Pokaż dla użytkownika</value>
   </data>
-  <data name="FiltermRemoteRemoteDesktopManagerCSV" xml:space="preserve">
+  <data name="FilterRemoteDesktopManagerCsv" xml:space="preserve">
     <value>Menedżer plików Zdalnego Pulpitu (*.csv)</value>
   </data>
   <data name="FileMenu" xml:space="preserve">

@@ -1,15 +1,15 @@
 using System;
 using System.Runtime.Versioning;
 using System.Security;
-using mRemoteNG.Config.Serializers.ConnectionSerializers.Xml;
-using mRemoteNG.Config.UserProfiles;
-using mRemoteNG.Resources.Language;
-using mRemoteNG.Security;
-using mRemoteNG.Tools;
-using mRemoteNG.Tree;
-using mRemoteNG.Tree.Root;
+using HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml;
+using HuherkoRemote.Config.UserProfiles;
+using HuherkoRemote.Resources.Language;
+using HuherkoRemote.Security;
+using HuherkoRemote.Tools;
+using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
 
-namespace mRemoteNG.Config.Connections
+namespace HuherkoRemote.Config.Connections
 {
     /// <param name="dataProvider">Reads the connections from the profile.</param>
     /// <param name="authenticationRequestor">

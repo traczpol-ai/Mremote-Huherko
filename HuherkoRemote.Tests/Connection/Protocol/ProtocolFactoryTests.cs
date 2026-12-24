@@ -1,10 +1,10 @@
 using System.Reflection;
-using mRemoteNG.Connection;
-using mRemoteNG.Connection.Protocol;
-using mRemoteNG.Connection.Protocol.Terminal;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Connection.Protocol.Terminal;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.Connection.Protocol;
+namespace HuherkoRemote.Tests.Connection.Protocol;
 
 // Coverage for the per-connection terminal backend switch: SSH connections keep the embedded
 // PuTTYNG terminal by default and embed the Windows console (ProtocolTerminal) when the user

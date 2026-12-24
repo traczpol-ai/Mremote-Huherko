@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Threading;
 using System.Windows.Forms;
-using mRemoteNGTests.TestHelpers;
+using HuherkoRemote.Tests.TestHelpers;
 using NUnit.Framework;
 
-namespace mRemoteNGTests.UI
+namespace HuherkoRemote.Tests.UI
 {
     /// <summary>
     /// The exceptions raised here are deliberate. Each test attaches its own guard, which takes the place

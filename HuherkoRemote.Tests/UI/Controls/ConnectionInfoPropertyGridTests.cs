@@ -1,12 +1,12 @@
 using System.Collections.Generic;
 using System.Threading;
 using System.Windows.Forms;
-using mRemoteNG.Connection;
-using mRemoteNG.UI.Controls.ConnectionInfoPropertyGrid;
+using HuherkoRemote.Connection;
+using HuherkoRemote.UI.Controls.ConnectionInfoPropertyGrid;
 using NUnit.Framework;
-using PropertyGridControl = mRemoteNG.UI.Controls.ConnectionInfoPropertyGrid.ConnectionInfoPropertyGrid;
+using PropertyGridControl = HuherkoRemote.UI.Controls.ConnectionInfoPropertyGrid.ConnectionInfoPropertyGrid;
 
-namespace mRemoteNGTests.UI.Controls;
+namespace HuherkoRemote.Tests.UI.Controls;
 
 [Apartment(ApartmentState.STA)]
 public class ConnectionInfoPropertyGridTests

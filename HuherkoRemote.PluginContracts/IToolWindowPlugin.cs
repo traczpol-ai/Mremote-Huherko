@@ -1,6 +1,6 @@
 ﻿using System.Windows.Forms;
 
-namespace mRemoteNG.PluginContracts;
+namespace HuherkoRemote.PluginContracts;
 
 public interface IToolWindowPlugin : IPlugin
 {

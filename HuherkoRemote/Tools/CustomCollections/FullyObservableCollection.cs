@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 
-namespace mRemoteNG.Tools.CustomCollections
+namespace HuherkoRemote.Tools.CustomCollections
 {
     public class FullyObservableCollection<T> : IFullyNotifiableList<T>
         where T : INotifyPropertyChanged
