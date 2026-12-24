@@ -13,7 +13,7 @@ $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 New-Item $OutDir -ItemType Directory -Force | Out-Null
 
 Add-Type -AssemblyName System.Drawing, System.Windows.Forms, UIAutomationClient, UIAutomationTypes
-Add-Type -ReferencedAssemblies System.Drawing.Common, System.Drawing.Primitives, System.Collections, System.Runtime.InteropServices, System.Windows.Extensions, System.Private.Windows.GdiPlus -IgnoreWarnings -WarningAction Ignore -TypeDefinition @'
+Add-Type -TypeDefinition @'
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
