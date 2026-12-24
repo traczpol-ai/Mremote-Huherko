@@ -1,6 +1,8 @@
 ﻿using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Threading;
+using System.Windows.Forms;
 using mRemoteNG.App;
 using mRemoteNG.Properties;
 using mRemoteNG.Tree;
@@ -34,6 +36,43 @@ namespace mRemoteNGTests.UI.Window
         {
             _connectionTreeWindow.Show();
             Assert.That(_connectionTreeWindow.Visible);
+        }
+
+        [TestCase("en-US", "Search")]
+        [TestCase("pl", "Szukaj")]
+        public void TheSearchBoxHasNoClearButtonWhileItShowsThePrompt(string culture, string prompt)
+        {
+            CultureInfo original = CultureInfo.CurrentUICulture;
+            try
+            {
+                CultureInfo.CurrentUICulture = new CultureInfo(culture);
+                using ConnectionTreeWindow window = new(new DockContent());
+                window.Show();
+                window.ConnectionTree.Focus();
+                PictureBox clearButton = window.txtSearch.Controls.OfType<PictureBox>().Single();
+
+                Assert.That(window.txtSearch.Text, Is.EqualTo(prompt));
+                Assert.That(clearButton.Visible, Is.False);
+
+                window.txtSearch.Text = "server";
+                Assert.That(clearButton.Visible, Is.True);
+
+                // Changing the language keeps what the user typed.
+                window.RefreshUiLanguage();
+                Assert.That(window.txtSearch.Text, Is.EqualTo("server"));
+            }
+            finally
+            {
+                CultureInfo.CurrentUICulture = original;
+            }
+        }
+
+        [Test]
+        public void AClosedWindowNoLongerFollowsTheSettings()
+        {
+            new ConnectionTreeWindow(new DockContent()).Dispose();
+
+            Assert.That(() => Settings.Default.UseFilterSearch = Settings.Default.UseFilterSearch, Throws.Nothing);
         }
 
         [Test, Apartment(ApartmentState.STA)]

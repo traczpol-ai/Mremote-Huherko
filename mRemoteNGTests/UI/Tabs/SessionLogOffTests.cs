@@ -1,7 +1,5 @@
-using System.Threading;
 using System.Windows.Forms;
 using mRemoteNG.Properties;
-using mRemoteNG.UI.TaskDialog;
 using mRemoteNG.UI.Tabs;
 using NUnit.Framework;
 
@@ -53,28 +51,6 @@ namespace mRemoteNGTests.UI.Tabs
 
             Assert.That(proceed, Is.False);
             Assert.That(OptionsAdvancedPage.Default.ConfirmSessionLogOff, Is.True);
-        }
-    }
-
-    [TestFixture]
-    [Apartment(ApartmentState.STA)]
-    public class TaskDialogDefaultToNoTests
-    {
-        [TestCase(false, DialogResult.Yes)]
-        [TestCase(true, DialogResult.No)]
-        public void YesNo_EnterPressesTheChosenDefault(bool defaultToNo, DialogResult expected)
-        {
-            using frmTaskDialog dialog = new()
-            {
-                MainInstruction = "Log off SERVER01?",
-                Buttons = ETaskDialogButtons.YesNo,
-                DefaultToNo = defaultToNo,
-            };
-            dialog.BuildForm();
-
-            Assert.That(((Button)dialog.AcceptButton).DialogResult, Is.EqualTo(expected));
-            // Escape still answers No either way.
-            Assert.That(((Button)dialog.CancelButton).DialogResult, Is.EqualTo(DialogResult.No));
         }
     }
 }

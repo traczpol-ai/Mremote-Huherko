@@ -1,10 +1,13 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using System.Text.RegularExpressions;
+using System.Text;
 
 namespace mRemoteNG.Tools.Cmdline
 {
-    // Adapted from http://qntm.org/cmd
+    /// <summary>
+    /// Builds a command line that Windows programs split into the same arguments again. They treat a backslash as
+    /// an ordinary character unless a double quote follows it, see CommandLineToArgvW in the Windows documentation.
+    /// </summary>
     public class CommandLineArguments
     {
         protected List<Argument> Arguments = [];
@@ -54,29 +57,35 @@ namespace mRemoteNG.Tools.Cmdline
             return argument;
         }
 
+        /// <summary>Makes every double quote in the argument a literal one.</summary>
         public static string EscapeBackslashes(string argument)
         {
             if (string.IsNullOrEmpty(argument))
-            {
                 return argument;
+
+            StringBuilder escaped = new(argument.Length);
+            int backslashes = 0;
+            foreach (char character in argument)
+            {
+                // The backslashes before the quote count twice, and one more belongs to the quote.
+                if (character == '"')
+                    escaped.Append('\\', backslashes + 1);
+
+                backslashes = character == '\\' ? backslashes + 1 : 0;
+                escaped.Append(character);
             }
 
-            // Sequence of backslashes followed by a double quote:
-            //     double up all the backslashes and escape the double quote
-            return Regex.Replace(argument, "(\\\\*)\"", "$1$1\\\"");
+            return escaped.ToString();
         }
 
+        /// <summary>Keeps backslashes at the end from acting on the double quote that is put after the argument.</summary>
         public static string EscapeBackslashesForTrailingQuote(string argument)
         {
             if (string.IsNullOrEmpty(argument))
-            {
                 return argument;
-            }
 
-            // Sequence of backslashes followed by the end of the string
-            // (which will become a double quote):
-            //     double up all the backslashes
-            return Regex.Replace(argument, "(\\\\*)$", "$1$1");
+            int backslashes = argument.Length - argument.TrimEnd('\\').Length;
+            return argument + new string('\\', backslashes);
         }
 
         public static string QuoteArgument(string argument, bool forceQuotes = false)
@@ -89,9 +98,13 @@ namespace mRemoteNG.Tools.Cmdline
             return "\"" + EscapeBackslashesForTrailingQuote(argument) + "\"";
         }
 
+        /// <summary>Puts a caret before the characters that mean something to cmd.exe.</summary>
         public static string EscapeShellMetacharacters(string argument)
         {
-            return string.IsNullOrEmpty(argument) ? argument : Regex.Replace(argument, "([()%!^\"<>&|])", "^$1");
+            return string.IsNullOrEmpty(argument)
+                ? argument
+                : string.Concat(argument.Select(character =>
+                    "()%!^\"<>&|".Contains(character) ? $"^{character}" : character.ToString()));
         }
 
         #endregion

@@ -36,9 +36,10 @@ namespace mRemoteNG.UI.Forms
             llChangelog.Text = Language.Changelog;
             llCredits.Text = Language.Credits;
             llLicense.Text = Language.License;
+            llSource.Text = string.Format(Language.SourceCode, GeneralAppInfo.SourceCommit[..Math.Min(8, GeneralAppInfo.SourceCommit.Length)]);
             lblCopyright.Text = GeneralAppInfo.Copyright;
             lblOrigin.Text = Language.AboutOrigin;
-            lblVersion.Text = $@"Version {GeneralAppInfo.ApplicationVersion}";
+            lblVersion.Text = string.Format(Language.AboutVersion, GeneralAppInfo.ApplicationVersion);
             AddPortableString();
         }
 
@@ -84,6 +85,12 @@ namespace mRemoteNG.UI.Forms
         private void llCredits_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             OpenUrl(GeneralAppInfo.UrlCredits);
+            Close();
+        }
+
+        private void llSource_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            OpenUrl(GeneralAppInfo.UrlSource);
             Close();
         }
 

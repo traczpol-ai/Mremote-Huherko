@@ -15,7 +15,7 @@ using mRemoteNG.Tree.ClickHandlers;
 using mRemoteNG.Tree.Root;
 using mRemoteNG.UI.Controls;
 using mRemoteNG.UI.Controls.ConnectionTree;
-using mRemoteNG.UI.TaskDialog;
+using mRemoteNG.UI.Dialogs;
 using WeifenLuo.WinFormsUI.Docking;
 using mRemoteNG.Resources.Language;
 using System.Runtime.Versioning;
@@ -48,7 +48,9 @@ namespace mRemoteNG.UI.Window
             PlaceSearchBar(Settings.Default.PlaceSearchBarAboveConnectionTree);
             SetMenuEventHandlers();
             SetConnectionTreeEventHandlers();
+            // The settings live as long as the program: without this, they still reach the tree of a closed window.
             Settings.Default.PropertyChanged += OnAppSettingsChanged;
+            Disposed += (_, _) => Settings.Default.PropertyChanged -= OnAppSettingsChanged;
             ApplyLanguage();
         }
 
@@ -101,7 +103,7 @@ namespace mRemoteNG.UI.Window
             mMenSort.ToolTipText = Language.Sort;
             mMenFavorites.ToolTipText = Language.Favorites;
 
-            txtSearch.Text = Language.SearchPrompt;
+            txtSearch.ShowPrompt();
         }
 
         internal void RefreshUiLanguage()
@@ -145,8 +147,8 @@ namespace mRemoteNG.UI.Window
         private void SetConnectionTreeEventHandlers()
         {
             ConnectionTree.NodeDeletionConfirmer =
-                new SelectedConnectionDeletionConfirmer(prompt => CTaskDialog.MessageBox(
-                    Application.ProductName, prompt, "", ETaskDialogButtons.YesNo, ESysIcons.Question));
+                new SelectedConnectionDeletionConfirmer(prompt =>
+                    new TaskPrompt(prompt) { Buttons = MessageBoxButtons.YesNo, Icon = MessageBoxIcon.Question }.Show().Button);
             ConnectionTree.KeyDown += TvConnections_KeyDown;
             ConnectionTree.KeyPress += TvConnections_KeyPress;
             SetTreePostSetupActions();

@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Windows.Forms;
 using BrightIdeasSoftware;
@@ -124,7 +126,21 @@ namespace mRemoteNG.UI.Controls.ConnectionTree
             SelectedForeColor = themePalette.getColor("Treeview_SelectedItem_Active_Foreground");
             UnfocusedSelectedBackColor = themePalette.getColor("Treeview_SelectedItem_Inactive_Background");
             UnfocusedSelectedForeColor = themePalette.getColor("Treeview_SelectedItem_Inactive_Foreground");
+            SetLineColor(HalfWay(BackColor, ForeColor));
         }
+
+        /// <summary>
+        /// The lines between the nodes are blue unless told otherwise, which is hard to see on a dark background.
+        /// </summary>
+        private void SetLineColor(Color color)
+        {
+            Pen previousPen = TreeColumnRenderer.LinePen;
+            TreeColumnRenderer.LinePen = new Pen(color) { DashStyle = DashStyle.Dot };
+            previousPen?.Dispose();
+        }
+
+        private static Color HalfWay(Color a, Color b) =>
+            Color.FromArgb((a.R + b.R) / 2, (a.G + b.G) / 2, (a.B + b.B) / 2);
 
         protected override void Dispose(bool disposing)
         {

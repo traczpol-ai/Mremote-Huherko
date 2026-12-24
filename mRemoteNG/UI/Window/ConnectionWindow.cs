@@ -19,7 +19,7 @@ using mRemoteNG.Tools;
 using mRemoteNG.UI.Forms;
 using mRemoteNG.UI.Panels;
 using mRemoteNG.UI.Tabs;
-using mRemoteNG.UI.TaskDialog;
+using mRemoteNG.UI.Dialogs;
 using mRemoteNG.UI.Controls;
 using WeifenLuo.WinFormsUI.Docking;
 using mRemoteNG.Resources.Language;
@@ -363,14 +363,19 @@ namespace mRemoteNG.UI.Window
                  Settings.Default.ConfirmCloseConnection == (int)ConfirmCloseEnum.Multiple &
                  connDock.Documents.Count() > 1))
             {
-                DialogResult result = CTaskDialog.MessageBox(this, GeneralAppInfo.ProductName, string.Format(Language.ConfirmCloseConnectionPanelMainInstruction, Text), "", "", "", Language.CheckboxDoNotShowThisMessageAgain, ETaskDialogButtons.YesNo, ESysIcons.Question, ESysIcons.Question);
-                if (CTaskDialog.VerificationChecked)
+                TaskAnswer answer = new TaskPrompt(string.Format(Language.ConfirmCloseConnectionPanelMainInstruction, Text))
+                {
+                    CheckBox = Language.CheckboxDoNotShowThisMessageAgain,
+                    Buttons = MessageBoxButtons.YesNo,
+                    Icon = MessageBoxIcon.Question
+                }.Show(this);
+                if (answer.IsChecked)
                 {
                     Settings.Default.ConfirmCloseConnection = (int)ConfirmCloseEnum.Never;
                     Settings.Default.Save();
                 }
 
-                if (result == DialogResult.No)
+                if (answer.Button == DialogResult.No)
                 {
                     e.Cancel = true;
                     return;
@@ -844,19 +849,19 @@ namespace mRemoteNG.UI.Window
             if (selectedTab == null) return;
             if (Settings.Default.ConfirmCloseConnection == (int)ConfirmCloseEnum.Multiple)
             {
-                DialogResult result = CTaskDialog.MessageBox(this, GeneralAppInfo.ProductName,
-                                                    string.Format(Language.ConfirmCloseConnectionOthersInstruction,
-                                                                  selectedTab.TabText), "", "", "",
-                                                    Language.CheckboxDoNotShowThisMessageAgain,
-                                                    ETaskDialogButtons.YesNo, ESysIcons.Question,
-                                                    ESysIcons.Question);
-                if (CTaskDialog.VerificationChecked)
+                TaskAnswer answer = new TaskPrompt(string.Format(Language.ConfirmCloseConnectionOthersInstruction, selectedTab.TabText))
+                {
+                    CheckBox = Language.CheckboxDoNotShowThisMessageAgain,
+                    Buttons = MessageBoxButtons.YesNo,
+                    Icon = MessageBoxIcon.Question
+                }.Show(this);
+                if (answer.IsChecked)
                 {
                     Settings.Default.ConfirmCloseConnection = (int)ConfirmCloseEnum.Never;
                     Settings.Default.Save();
                 }
 
-                if (result == DialogResult.No)
+                if (answer.Button == DialogResult.No)
                 {
                     return;
                 }

@@ -1,4 +1,5 @@
 ﻿using mRemoteNG.App.Info;
+using mRemoteNG.Config.DatabaseConnectors;
 using mRemoteNG.Config.Putty;
 using mRemoteNG.Connection;
 using mRemoteNG.Credential;
@@ -10,7 +11,7 @@ using mRemoteNG.Tools;
 using mRemoteNG.Tree.Root;
 using mRemoteNG.UI;
 using mRemoteNG.UI.Forms;
-using mRemoteNG.UI.TaskDialog;
+using mRemoteNG.UI.Dialogs;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -235,9 +236,15 @@ namespace mRemoteNG.App
                 if (Properties.OptionsDBsPage.Default.UseSQLServer)
                 {
                     MessageCollector.AddExceptionMessage(Language.LoadFromSqlFailed, ex);
-                    string commandButtons = string.Join("|", Language._TryAgain, Language.CommandOpenConnectionFile, string.Format(Language.CommandExitProgram, Application.ProductName));
-                    CTaskDialog.ShowCommandBox(Application.ProductName ?? string.Empty, Language.LoadFromSqlFailed, Language.LoadFromSqlFailedContent, MiscTools.GetExceptionMessageRecursive(ex), "", "", commandButtons, false, ESysIcons.Error, ESysIcons.Error);
-                    switch (CTaskDialog.CommandButtonResult)
+                    string content = ex is SqlServerOdbcDriverMissingException ? ex.Message : Language.LoadFromSqlFailedContent;
+                    TaskAnswer answer = new TaskPrompt(Language.LoadFromSqlFailed)
+                    {
+                        Content = content,
+                        Details = MiscTools.GetExceptionMessageRecursive(ex),
+                        Commands = [Language._TryAgain, Language.CommandOpenConnectionFile, string.Format(Language.CommandExitProgram, Application.ProductName)],
+                        Icon = MessageBoxIcon.Error
+                    }.Show();
+                    switch (answer.Command)
                     {
                         case 0:
                             LoadConnections(withDialog);
@@ -272,9 +279,9 @@ namespace mRemoteNG.App
                     {
                         try
                         {
-                            CTaskDialog.ShowTaskDialogBox(GeneralAppInfo.ProductName ?? string.Empty, Language.ConnectionFileNotFound, "", "", "", "", "", string.Join(" | ", commandButtons), ETaskDialogButtons.None, ESysIcons.Question, ESysIcons.Question);
+                            TaskAnswer answer = new TaskPrompt(Language.ConnectionFileNotFound) { Commands = commandButtons, Icon = MessageBoxIcon.Question }.Show();
 
-                            switch (CTaskDialog.CommandButtonResult)
+                            switch (answer.Command)
                             {
                                 case 0:
                                     ConnectionsService.NewConnectionsFile(connectionFileName);

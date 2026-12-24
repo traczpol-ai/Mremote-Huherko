@@ -51,14 +51,14 @@ ALTER TABLE tblRoot MODIFY COLUMN ConfVersion VARCHAR(15) NOT NULL;
 
             // MS-SQL
             const string msSqlAlter = @"
-ALTER TABLE tblCons ADD InheritUseRestrictedAdmin bit NOT NULL;
-ALTER TABLE tblCons ADD UseRCG bit NOT NULL;
-ALTER TABLE tblCons ADD UseRestrictedAdmin bit NOT NULL;
-ALTER TABLE tblCons ADD InheritUseRCG bit NOT NULL;
-ALTER TABLE tblCons ADD InheritRDGatewayExternalCredentialProvider bit NOT NULL;
-ALTER TABLE tblCons ADD InheritRDGatewayUserViaAPI bit NOT NULL;
-ALTER TABLE tblCons ADD InheritExternalCredentialProvider bit NOT NULL;
-ALTER TABLE tblCons ADD InheritUserViaAPI bit NOT NULL;
+ALTER TABLE tblCons ADD InheritUseRestrictedAdmin bit NOT NULL DEFAULT 0;
+ALTER TABLE tblCons ADD UseRCG bit NOT NULL DEFAULT 0;
+ALTER TABLE tblCons ADD UseRestrictedAdmin bit NOT NULL DEFAULT 0;
+ALTER TABLE tblCons ADD InheritUseRCG bit NOT NULL DEFAULT 0;
+ALTER TABLE tblCons ADD InheritRDGatewayExternalCredentialProvider bit NOT NULL DEFAULT 0;
+ALTER TABLE tblCons ADD InheritRDGatewayUserViaAPI bit NOT NULL DEFAULT 0;
+ALTER TABLE tblCons ADD InheritExternalCredentialProvider bit NOT NULL DEFAULT 0;
+ALTER TABLE tblCons ADD InheritUserViaAPI bit NOT NULL DEFAULT 0;
 ALTER TABLE tblCons ADD EC2Region varchar(32) NULL;
 ALTER TABLE tblCons ADD EC2InstanceId varchar(32) NULL;
 ALTER TABLE tblCons ADD ExternalCredentialProvider varchar(256) NULL;

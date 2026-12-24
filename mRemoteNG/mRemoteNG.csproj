@@ -33,7 +33,6 @@
     <RepositoryType>git</RepositoryType>
     <StartupObject>mRemoteNG.App.ProgramRoot</StartupObject>
     <ProduceReferenceAssembly>True</ProduceReferenceAssembly>
-    <UserSecretsId>1307e3e3-38d6-41ee-8301-0a9bae87038b</UserSecretsId>
     <NeutralLanguage>en</NeutralLanguage>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
@@ -132,13 +131,9 @@
     <PackageReference Include="log4net" />
     <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" />
     <PackageReference Include="Microsoft.Bcl.Cryptography" />
-    <PackageReference Include="Microsoft.Data.SqlClient" />
     <PackageReference Include="Microsoft.Data.Sqlite" />
-    <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" />
     <PackageReference Include="Microsoft.Web.WebView2" />
-    <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" />
     <PackageReference Include="MySql.Data" />
-    <PackageReference Include="OpenTelemetry.PersistentStorage.FileSystem" />
     <PackageReference Include="SQLite" />
     <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" />
     <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" />
@@ -148,7 +143,6 @@
     <PackageReference Include="SSH.NET" />
     <PackageReference Include="System.IdentityModel.Tokens.Jwt" />
     <PackageReference Include="System.Management" />
-    <PackageReference Include="System.Threading.RateLimiting" />
     <PackageReference Include="VncSharpCore" />
     <PackageReference Include="zxcvbn-core" />
   </ItemGroup>
@@ -540,13 +534,7 @@
     <ProjectReference Include="..\mRemoteNG.PluginContracts\mRemoteNG.PluginContracts.csproj" />
     <ProjectReference Include="..\ObjectListView\ObjectListView.NetCore.csproj" />
   </ItemGroup>
-  <!-- The licenses and notices have to go with every copy of the application: MSI and ZIP both take the build output. -->
-  <ItemGroup>
-    <None Include="..\COPYING.txt" Link="Licenses\COPYING.txt" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="..\CREDITS.md" Link="Licenses\CREDITS.md" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="..\THIRD_PARTY_NOTICES.md" Link="Licenses\THIRD_PARTY_NOTICES.md" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="..\licenses\*.txt" LinkBase="Licenses" CopyToOutputDirectory="PreserveNewest" />
-  </ItemGroup>
+  <Import Project="..\licenses\Licenses.targets" />
   <ItemGroup>
     <XliffResource Include="MultilingualResources\mRemoteNG.ru-RU.xlf" />
     <XliffResource Include="MultilingualResources\mRemoteNG.ru.xlf" />
@@ -594,7 +582,7 @@
       <!-- Reroute top-level third-party managed NuGet DLLs into Assemblies\. Native runtime
            assets stay at the publish root, as required by self-contained publishing. Items whose RelativePath
            already contains a path separator (e.g. runtimes\..., culture satellite folders)
-           are left untouched so the SQL Client SNI layout and satellite assemblies remain
+           are left untouched so the runtimes folder and satellite assemblies remain
            intact. The .NET shared-framework / runtime packs (Microsoft.NETCore.App.*,
            Microsoft.WindowsDesktop.App.*, Microsoft.AspNetCore.App.*) must stay next to the
            apphost in a self-contained publish so coreclr.dll / hostfxr.dll resolve, so they

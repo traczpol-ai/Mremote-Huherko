@@ -20,7 +20,7 @@ using mRemoteNG.Tools;
 using mRemoteNG.Tree;
 using mRemoteNG.Tree.Root;
 using mRemoteNG.UI.Forms;
-using mRemoteNG.UI.TaskDialog;
+using mRemoteNG.UI.Dialogs;
 using mRemoteNG.Resources.Language;
 using mRemoteNG.Security.SymmetricEncryption;
 using System.Runtime.Versioning;
@@ -152,9 +152,12 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Xml
 
         private void ShowIncompatibleVersionDialogBox()
         {
-            CTaskDialog.ShowTaskDialogBox(FrmMain.Default, Application.ProductName, "Incompatible connection file format", $"The format of this connection file is not supported. Please upgrade to a newer version of {Application.ProductName}.",
-                                          string .Format("{1}{0}File Format Version: {2}{0}Highest Supported Version: {3}", Environment.NewLine, ConnectionFileName, _confVersion, MaxSupportedConfVersion),
-                                          "", "", "", "", ETaskDialogButtons.Ok, ESysIcons.Error, ESysIcons.Error);
+            new TaskPrompt("Incompatible connection file format")
+            {
+                Content = $"The format of this connection file is not supported. Please upgrade to a newer version of {Application.ProductName}.",
+                Details = string.Join(Environment.NewLine, ConnectionFileName, $"File Format Version: {_confVersion}", $"Highest Supported Version: {MaxSupportedConfVersion}"),
+                Icon = MessageBoxIcon.Error
+            }.Show(FrmMain.Default);
         }
 
         private void InitializeRootNode(XmlElement connectionsRootElement)

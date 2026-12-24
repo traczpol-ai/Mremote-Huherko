@@ -439,17 +439,27 @@ namespace mRemoteNG.UI.Forms
                     return;
                 }
 
-                // Ensure the page has a valid window handle
-                if (!page.IsHandleCreated)
+                // A page can fill its lists when it is shown for the first time. That is not a change by the user.
+                bool wasLoading = _isLoading;
+                _isLoading = true;
+                try
                 {
-                    Logger.Instance.Log?.Debug($"[LstOptionPages_SelectedIndexChanged] Page '{page.PageName}' has no handle - creating handle");
-                    var handle = page.Handle; // This creates the handle
-                    Logger.Instance.Log?.Debug($"[LstOptionPages_SelectedIndexChanged] Handle created: {handle}");
-                }
+                    // Ensure the page has a valid window handle
+                    if (!page.IsHandleCreated)
+                    {
+                        Logger.Instance.Log?.Debug($"[LstOptionPages_SelectedIndexChanged] Page '{page.PageName}' has no handle - creating handle");
+                        var handle = page.Handle; // This creates the handle
+                        Logger.Instance.Log?.Debug($"[LstOptionPages_SelectedIndexChanged] Handle created: {handle}");
+                    }
 
-                Logger.Instance.Log?.Debug($"[LstOptionPages_SelectedIndexChanged] Adding page '{page.PageName}' to pnlMain");
-                pnlMain.Controls.Add(page);
-                pnlMain.ResumeLayout(true);
+                    Logger.Instance.Log?.Debug($"[LstOptionPages_SelectedIndexChanged] Adding page '{page.PageName}' to pnlMain");
+                    pnlMain.Controls.Add(page);
+                    pnlMain.ResumeLayout(true);
+                }
+                finally
+                {
+                    _isLoading = wasLoading;
+                }
                 Logger.Instance.Log?.Debug($"[LstOptionPages_SelectedIndexChanged] Page added successfully. pnlMain.Controls.Count: {pnlMain.Controls.Count}");
 
                 Logger.Instance.Log?.Debug($"[LstOptionPages_SelectedIndexChanged] END");

@@ -66,7 +66,7 @@ namespace mRemoteNG.UI.Window
             ChangeDomain();
         }
 
-        private void ActiveDirectoryTree_ADPathChanged(object sender)
+        private void ActiveDirectoryTree_ADPathChanged(object sender, EventArgs e)
         {
             EnableDisableImportButton();
         }
@@ -83,8 +83,7 @@ namespace mRemoteNG.UI.Window
         private void ChangeDomain()
         {
             _currentDomain = txtDomain.Text;
-            activeDirectoryTree.Domain = _currentDomain;
-            activeDirectoryTree.Refresh();
+            activeDirectoryTree.LoadDomain(_currentDomain);
         }
 
         private void EnableDisableImportButton()

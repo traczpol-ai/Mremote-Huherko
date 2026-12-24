@@ -135,11 +135,11 @@ ALTER TABLE tblCons MODIFY COLUMN `InheritVmId` tinyint NOT NULL;
 
             // MS-SQL
             const string msSqlAlter = @"
-ALTER TABLE tblCons ALTER COLUMN RenderingEngine varchar(32) DEFAULT NULL;
-ALTER TABLE tblCons ALTER COLUMN RedirectDiskDrives varchar(32) DEFAULT NULL;
-ALTER TABLE tblCons ADD RedirectDiskDrivesCustom varchar(32) DEFAULT NULL;
-ALTER TABLE tblCons ADD InheritRedirectDiskDrivesCustom bit NOT NULL;
-ALTER TABLE tblCons ADD `UserViaAPI` varchar(512) NOT NULL;
+ALTER TABLE tblCons ALTER COLUMN RenderingEngine varchar(32) NULL;
+ALTER TABLE tblCons ALTER COLUMN RedirectDiskDrives varchar(32) NULL;
+ALTER TABLE tblCons ADD RedirectDiskDrivesCustom varchar(32) NULL DEFAULT '' WITH VALUES;
+ALTER TABLE tblCons ADD InheritRedirectDiskDrivesCustom bit NOT NULL DEFAULT 0;
+ALTER TABLE tblCons ADD UserViaAPI varchar(512) NOT NULL DEFAULT '';
 ";
 
             return SqlVersionUpgradeExecutor.Upgrade(_databaseConnector, _version, msSqlAlter, mySqlAlter);

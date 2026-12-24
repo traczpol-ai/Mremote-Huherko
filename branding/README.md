@@ -16,3 +16,15 @@ distributed, not the font.
 
 The files `mRemoteNG.ico` and `mRemoteNG_Icon.ico` keep their names: connection files refer to the first one by
 name (`Icon="mRemoteNG"`).
+
+## Icons of toolbars, menus and connections
+
+`icons.py` makes them from the glyphs in `icons`:
+
+| Folder | Origin | License |
+|-|-|-|
+| `icons/fluent` | Fluent UI System Icons by Microsoft, unchanged | MIT, see `icons/fluent/LICENSE` |
+| `icons/own` | Drawn for this project | That of the project |
+
+The icons of connections keep their file names, because connection files refer to them (`Icon="Linux"`). Some names are
+those of products. The pictures show what the connection is for and use no logo of a company.

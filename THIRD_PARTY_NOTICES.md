@@ -3,13 +3,15 @@
 Huherko Remote is based on mRemoteNG and contains components of other projects. Their copyright notices and licenses follow.
 Nothing here changes these licenses. Open questions about them are in `LICENSE_COMPLIANCE.md` in the source code.
 
-The texts of the GPL version 2 (`COPYING.txt`), the GPL version 3 (`GPL-3.0.txt`) and the Apache License 2.0
-(`Apache-2.0.txt`) are in the folder `Licenses` of the application and in this repository.
+The folder `Licenses` of the application has the texts of the GPL version 2 (`COPYING.txt`), the GPL version 3 (`GPL-3.0.txt`)
+and the Apache License 2.0 (`Apache-2.0.txt`), the license and notice files of each package (`Packages`) and those of other
+components (`components`). `README.txt` there names the license of the program as a whole and the source code.
 
 ## Packages
 
 The build takes these packages from nuget.org, and VncSharpCore from the folder `packages`. The license is the one that the
-package declares. `Tools/Test-LicenseCompliance.ps1` checks this list in every build.
+package declares, the copyright is the one in its description. The exact notices are in `Licenses\Packages`. The self-contained version
+also contains the .NET runtime (MIT, .NET Foundation and contributors), whose notices are in the same place. `Tools/Test-LicenseCompliance.ps1` checks this list in every build.
 
 | Package | License | Copyright or authors | Source |
 |-|-|-|-|
@@ -28,29 +30,14 @@ package declares. `Tools/Test-LicenseCompliance.ps1` checks this list in every b
 | log4net | Apache-2.0 | Copyright © 2004 - 2026 The Apache Software Foundation | https://logging.apache.org/log4net/ |
 | Microsoft.Bcl.AsyncInterfaces | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | Microsoft.Bcl.Cryptography | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Data.SqlClient | MIT | © Microsoft Corporation. All rights reserved. | https://aka.ms/sqlclientproject |
-| Microsoft.Data.SqlClient.Extensions.Abstractions | MIT | © Microsoft Corporation. All rights reserved. | https://aka.ms/sqlclientproject |
-| Microsoft.Data.SqlClient.Internal.Logging | MIT | © Microsoft Corporation. All rights reserved. | https://aka.ms/sqlclientproject |
-| Microsoft.Data.SqlClient.SNI.runtime | Microsoft Software License Terms | © Microsoft Corporation. All rights reserved. | https://aka.ms/sqlclientproject |
 | Microsoft.Data.Sqlite.Core | MIT | © Microsoft Corporation. All rights reserved. | https://docs.microsoft.com/dotnet/standard/data/sqlite/ |
-| Microsoft.Extensions.Caching.Memory | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.Configuration | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.Configuration.FileExtensions | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.Configuration.Json | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.Configuration.UserSecrets | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.FileProviders.Physical | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.FileSystemGlobbing | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | Microsoft.IdentityModel.Abstractions | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet |
 | Microsoft.IdentityModel.JsonWebTokens | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet |
 | Microsoft.IdentityModel.Logging | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet |
 | Microsoft.IdentityModel.Tokens | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet |
-| Microsoft.SqlServer.Server | MIT | © Microsoft Corporation. All rights reserved. | https://aka.ms/sqlclientproject |
 | Microsoft.Web.WebView2 | BSD-3-Clause | © Microsoft Corporation. All rights reserved. | https://aka.ms/webview |
-| Microsoft.Xaml.Behaviors.Wpf | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/Microsoft/XamlBehaviorsWpf |
 | MySql.Data | GPL-2.0-only WITH Universal-FOSS-exception-1.0 | Copyright © 2004, 2026, Oracle and/or its affiliates. | https://dev.mysql.com/downloads/ |
 | Newtonsoft.Json | MIT | Copyright © James Newton-King 2008 | https://www.newtonsoft.com/json |
-| OpenTelemetry.PersistentStorage.Abstractions | Apache-2.0 | Copyright The OpenTelemetry Authors | https://opentelemetry.io/ |
-| OpenTelemetry.PersistentStorage.FileSystem | Apache-2.0 | Copyright The OpenTelemetry Authors | https://opentelemetry.io/ |
 | SQLite | Public domain | Copyright 2014-2026 SourceGear, LLC | https://sqlite.org/ |
 | SQLitePCLRaw.config.e_sqlite3 | Apache-2.0 | Copyright 2014-2026 SourceGear, LLC | - |
 | SQLitePCLRaw.core | Apache-2.0 | Copyright 2014-2025 SourceGear, LLC | - |
@@ -61,7 +48,6 @@ package declares. `Tools/Test-LicenseCompliance.ps1` checks this list in every b
 | System.IdentityModel.Tokens.Jwt | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet |
 | System.IO.Hashing | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | System.Management | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| System.Threading.RateLimiting | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | VaultSharp | Apache-2.0 | Copyright © 2024 Raja Nadar. All rights reserved. | https://github.com/rajanadar/VaultSharp |
 | VncSharpCore | GPL-2.0-only | The mRemoteNG Team, David Humphrey | https://github.com/mRemoteNG/VncSharpCore |
 | ZstdSharp.Port | MIT | Copyright Oleg Stepanischev 2026 | https://github.com/oleg-st/ZstdSharp |
@@ -76,14 +62,13 @@ package declares. `Tools/Test-LicenseCompliance.ps1` checks this list in every b
 | PuTTYNG.exe, PuTTY 0.85 changed by the mRemoteNG project | MIT | 1997-2026 Simon Tatham and others |
 | PortableSettingsProvider | MIT | crdx |
 | Command Line Arguments Parser | MIT | 2002 Richard Lopes |
-| FilteredPropertyGrid | not stated in this repository | 2006 Azuria |
-| InputBox | not stated in this repository | 2016 Jan Slama |
-| IP TextBox | not stated in this repository | 2005 mawnkay |
-| ADTree | not stated in this repository | 2004 Marc Merritt, 2008 Felix Deimel |
 | Modern Encryption of a String | public domain | James Tuley |
-| Silk Icon Set | Creative Commons Attribution 2.5 | 2005-2008 FAMFAMFAM, http://www.famfamfam.com/ |
+| DockPaneStripNG and MremoteNGAutoHideStrip, changed from DockPanel Suite | MIT | 2007 Weifen Luo and contributors |
+| Fluent UI System Icons, in the icons of the application | MIT | 2020 Microsoft Corporation |
+| Start program (apphost) of .NET, in `mRemoteNG.exe` | MIT | .NET Foundation and contributors |
+| ListViewTester of NUnitForms, only in the tests | BSD-3-Clause | 2003-2005 Luke T. Maxon |
 | zlib.NET in VncSharpCore | BSD-3-Clause | 2006-2007 ComponentAce |
-| Two dialogs of the installer, from the WiX Toolset | Microsoft Reciprocal License | .NET Foundation and contributors |
+| Parts of the WiX Toolset 7.0.1 in the MSI installer: dialogs, texts, pictures and the custom action library of the extension Util. Unchanged source code: https://github.com/wixtoolset/wix/tree/642f1a0f7c857ffa4fc9fa3f9d1433aab895dd29 | Microsoft Reciprocal License, see `MS-RL.txt` | .NET Foundation and contributors |
 
 ## MIT License
 

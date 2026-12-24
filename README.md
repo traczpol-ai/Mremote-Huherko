@@ -56,6 +56,7 @@ Huherko Remote does not check for updates. The update server of mRemoteNG offers
 Make sure you have the latest version installed:
 
 * [Microsoft .NET Desktop Runtime 11.0](https://dotnet.microsoft.com/download/dotnet/11.0)
+* For connections stored in Microsoft SQL Server only: [Microsoft ODBC Driver 18 for SQL Server](https://learn.microsoft.com/sql/connect/odbc/download-odbc-driver-for-sql-server), x64
 * Microsoft Visual C++ Redistributable 2015–2026: [x64](https://aka.ms/vs/18/release/vc_redist.x64.exe)
 * Microsoft Terminal Service Client 6.0 or later (needed if you use RDP with mstscax.dll and/or msrdp.ocx to be registered)
 
@@ -101,6 +102,13 @@ For local builds, prefer:
 ```
 
 If your installation path differs, locate the VS2026 MSBuild from `vswhere.exe` first and then call that `MSBuild.exe` explicitly.
+
+The solution contains the installer, which is built with WiX. WiX is built from its source code once before that, see
+[mRemoteNGInstaller/WiX/README.md](mRemoteNGInstaller/WiX/README.md). For the application alone, build `mRemoteNG\mRemoteNG.csproj` instead of the solution.
+
+```powershell
+.\mRemoteNGInstaller\WiX\Build-Wix.ps1
+```
 
 The plugins are built from a separate solution. After building the application, build them into its `Plugins` folder, then the installer, which stops if a plugin is missing there:
 
