@@ -9,6 +9,7 @@ using log4net.Config;
 using log4net.Layout;
 using log4net.Repository;
 using log4net.Repository.Hierarchy;
+using mRemoteNG.App.Info;
 
 namespace mRemoteNG.App
 {
@@ -144,7 +145,8 @@ namespace mRemoteNG.App
                 RemoteAddress = addresses[0],
                 RemotePort = port,
                 Facility = RemoteSyslogAppender.SyslogFacility.User,
-                Identity = new PatternLayout(Application.ProductName ?? "mRemoteNG"),
+                // Unchanged by the new product name: filters on the syslog server depend on it.
+                Identity = new PatternLayout(SettingsFileInfo.DataFolderName),
                 Layout = layout
             };
             appender.ActivateOptions();
@@ -156,18 +158,12 @@ namespace mRemoteNG.App
         {
             string logFilePath = Runtime.IsPortableEdition ? GetLogPathPortableEdition() : GetLogPathNormalEdition();
 
-            string? logFileName = Path.ChangeExtension(Application.ProductName, ".log");
-
-            if (logFileName == null) return "mRemoteNG.log";
-
-            string logFile = Path.Combine(logFilePath, logFileName);
-
-            return logFile;
+            return Path.Combine(logFilePath, SettingsFileInfo.DataFolderName + ".log");
         }
 
         private static string GetLogPathNormalEdition()
         {
-            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), Application.ProductName ?? "mRemoteNG");
+            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), SettingsFileInfo.DataFolderName);
         }
 
         private static string GetLogPathPortableEdition()

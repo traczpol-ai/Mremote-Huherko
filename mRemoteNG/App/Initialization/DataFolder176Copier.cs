@@ -11,8 +11,8 @@ namespace mRemoteNG.App.Initialization
 {
     /// <summary>
     /// mRemoteNG 1.76 kept its connections, external tools, panel layout and themes in
-    /// %APPDATA%\mRemoteNG. Later versions use %APPDATA%\&lt;product name&gt;, which is now
-    /// "mRemoteNG Connection Manager", and nothing looked in the old folder: after an upgrade
+    /// %APPDATA%\mRemoteNG. Later versions use %APPDATA%\mRemoteNG Connection Manager
+    /// (<see cref="SettingsFileInfo.DataFolderName"/>), and nothing looked in the old folder: after an upgrade
     /// the connection tree came up empty. On a start that finds no connections file in the
     /// new folder, the old folder's files are copied across. The old folder is left as it is,
     /// so 1.76 keeps working with its own copy.

@@ -39,7 +39,7 @@ namespace mRemoteNG.Config.Settings
 
 #if !PORTABLE
                 string oldPath =
- Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData) + "\\" + GeneralAppInfo.ProductName + "\\" + SettingsFileInfo.LayoutFileName;
+ Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData) + "\\" + SettingsFileInfo.DataFolderName + "\\" + SettingsFileInfo.LayoutFileName;
 #endif
                 string newPath = SettingsFileInfo.SettingsPath + "\\" + SettingsFileInfo.LayoutFileName;
                 if (File.Exists(newPath))

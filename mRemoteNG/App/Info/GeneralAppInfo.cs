@@ -13,13 +13,22 @@ namespace mRemoteNG.App.Info
     [SupportedOSPlatform("windows")]
     public static class GeneralAppInfo
     {
-        public const string UrlHome = "https://mremoteng.org";
+        /// <summary>The name shown to the user. AssemblyInfo.tt sets the same name as the product.</summary>
+        public const string DisplayName = "Huherko Remote";
+
+        private const string UrlRepository = "https://github.com/traczpol-ai/Mremote-Huherko";
+        public const string UrlHome = UrlRepository;
+        public const string UrlBugs = UrlRepository + "/issues/new";
+        public const string UrlDocumentation = UrlRepository + "/blob/master/mRemoteNGDocumentation/index.rst";
+        public const string UrlLicense = UrlRepository + "/blob/master/COPYING.txt";
+        public const string UrlChangelog = UrlRepository + "/blob/master/CHANGELOG.md";
+        public const string UrlCredits = UrlRepository + "/blob/master/CREDITS.md";
+
+        // Of mRemoteNG, the project this application is based on. The menu names it next to these.
         public const string UrlDonate = "https://mremoteng.org/contribute";
         public const string UrlForum = "https://github.com/orgs/mRemoteNG/discussions";
         public const string UrlChat = "https://app.element.io/#/room/#mremoteng:matrix.org";
         public const string UrlCommunity = "https://www.reddit.com/r/mRemoteNG";
-        public const string UrlBugs = "https://github.com/mRemoteNG/mRemoteNG/issues/new";
-        public const string UrlDocumentation = "https://mremoteng.readthedocs.io/en/latest/";
         public static readonly string ApplicationVersion = Application.ProductVersion;
         public static readonly string? ProductName = Application.ProductName;
         public static readonly string? Copyright = (Attribute.GetCustomAttribute(Assembly.GetExecutingAssembly(), typeof(AssemblyCopyrightAttribute), false) as AssemblyCopyrightAttribute)?.Copyright;
@@ -48,7 +57,7 @@ namespace mRemoteNG.App.Info
                 details.Add($".NET CLR {Environment.Version}");
                 string detailsString = string.Join("; ", [.. details]);
 
-                return $"Mozilla/5.0 ({detailsString}) {ProductName}/{ApplicationVersion}";
+                return $"Mozilla/5.0 ({detailsString}) {ProductName?.Replace(' ', '-')}/{ApplicationVersion}";
             }
         }
 
