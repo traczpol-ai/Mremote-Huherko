@@ -76,6 +76,8 @@ also contains the .NET runtime (MIT, .NET Foundation and contributors), whose no
 | ListViewTester of NUnitForms, only in the tests | BSD-3-Clause | 2003-2005 Luke T. Maxon |
 | zlib.NET in VncSharpCore | BSD-3-Clause | 2006-2007 ComponentAce |
 | WiX Toolset, only in the installer | Microsoft Reciprocal License (`MS-RL.txt`) | .NET Foundation and contributors |
+| Two dialogs of the installer, from the WiX Toolset | Microsoft Reciprocal License | .NET Foundation and contributors |
+| Parts of the WiX Toolset 7.0.1 in the MSI installer: other dialogs, texts, pictures and the custom action library of the extension Util. Unchanged source code: https://github.com/wixtoolset/wix/tree/642f1a0f7c857ffa4fc9fa3f9d1433aab895dd29 | Microsoft Reciprocal License, see `MS-RL.txt` | .NET Foundation and contributors |
 
 ## MIT License
 
