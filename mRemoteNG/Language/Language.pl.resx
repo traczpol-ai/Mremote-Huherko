@@ -120,6 +120,18 @@
   <data name="MenuItem_About" xml:space="preserve">
     <value>O programie</value>
   </data>
+  <data name="_Sessions" xml:space="preserve">
+    <value>&amp;Sesje</value>
+  </data>
+  <data name="NextSession" xml:space="preserve">
+    <value>Następna sesja</value>
+  </data>
+  <data name="PreviousSession" xml:space="preserve">
+    <value>Poprzednia sesja</value>
+  </data>
+  <data name="JumpToSession" xml:space="preserve">
+    <value>Przejdź do sesji {0}</value>
+  </data>
   <data name="ActiveDirectory" xml:space="preserve">
     <value>Active Directory</value>
   </data>
@@ -225,11 +237,56 @@
   <data name="Appearance" xml:space="preserve">
     <value>Wygląd</value>
   </data>
+  <data name="Plugins" xml:space="preserve">
+    <value>Wtyczki</value>
+  </data>
+  <data name="PluginsPageDescription" xml:space="preserve">
+    <value>Zarządzaj wtyczkami znalezionymi w folderze wtyczek. Wyłączone wtyczki zostaną pominięte, gdy Huherko Remote następnym razem wczyta wtyczki.</value>
+  </data>
+  <data name="PluginsPageFolder" xml:space="preserve">
+    <value>Folder wtyczek:</value>
+  </data>
+  <data name="PluginsPageFolderNotFound" xml:space="preserve">
+    <value>Wybrany folder wtyczek nie istnieje. Możesz go teraz zapisać i zadbać o to, aby ścieżka sieciowa lub lokalna była dostępna przed następnym wyszukiwaniem wtyczek.</value>
+  </data>
+  <data name="AddFolder" xml:space="preserve">
+    <value>Dodaj folder</value>
+  </data>
+  <data name="PluginEnabled" xml:space="preserve">
+    <value>Włączona</value>
+  </data>
+  <data name="Plugin" xml:space="preserve">
+    <value>Wtyczka</value>
+  </data>
+  <data name="PluginId" xml:space="preserve">
+    <value>Identyfikator</value>
+  </data>
+  <data name="PluginVersion" xml:space="preserve">
+    <value>Wersja</value>
+  </data>
+  <data name="PluginsPageTargetPanel" xml:space="preserve">
+    <value>Panel wybranej wtyczki:</value>
+  </data>
+  <data name="PluginsPagePanelDefault" xml:space="preserve">
+    <value>Domyślny (General)</value>
+  </data>
+  <data name="PluginsPageFolderMode" xml:space="preserve">
+    <value>Rodzaj folderu: {0}</value>
+  </data>
+  <data name="PluginsPageFolderModeDefault" xml:space="preserve">
+    <value>domyślny</value>
+  </data>
+  <data name="PluginsPageFolderModeCustom" xml:space="preserve">
+    <value>własny</value>
+  </data>
   <data name="Connection" xml:space="preserve">
     <value>Połączenie</value>
   </data>
   <data name="Display" xml:space="preserve">
     <value>Wyświetl</value>
+  </data>
+  <data name="RDPGateway" xml:space="preserve">
+    <value>Brama RDP</value>
   </data>
   <data name="Miscellaneous" xml:space="preserve">
     <value>Pozostałe</value>
@@ -341,6 +398,9 @@
   </data>
   <data name="ConfirmCloseConnectionPanelMainInstruction" xml:space="preserve">
     <value>Czy na pewno chcesz zamknąć panel, "{0}"? Wszystkie połączenia, które zawiera również zostaną zamknięte.</value>
+  </data>
+  <data name="ConfirmDisconnectConnection" xml:space="preserve">
+    <value>Czy na pewno chcesz rozłączyć „{0}”?</value>
   </data>
   <data name="ConfirmDeleteExternalTool" xml:space="preserve">
     <value>Czy na pewno chcesz usunąć zewnętrzne narzędzie, "{0}"?</value>
@@ -469,6 +529,9 @@ Utworzono nowy plik połączeń.</value>
   <data name="EncryptCompleteConnectionFile" xml:space="preserve">
     <value>Całkowicie szyfruj plik połączeń</value>
   </data>
+  <data name="UseDpapiProtection" xml:space="preserve">
+    <value>Chroń plik połączeń tym kontem użytkownika Windows (DPAPI) — bez hasła głównego, bez przenoszenia na inny komputer lub konto</value>
+  </data>
   <data name="LastIp" xml:space="preserve">
     <value>Końcowe IP</value>
   </data>
@@ -545,6 +608,9 @@ Więcj informacji w aktykule Wsparcia Windows na stronie https://support.microso
   <data name="ExternalToolDefaultName" xml:space="preserve">
     <value>Nowe narzędzie zewnętrzne</value>
   </data>
+  <data name="ExternalToolCategory" xml:space="preserve">
+    <value>Kategoria</value>
+  </data>
   <data name="FileFormat" xml:space="preserve">
     <value>&amp;Format pliku:</value>
   </data>
@@ -571,6 +637,9 @@ Więcj informacji w aktykule Wsparcia Windows na stronie https://support.microso
   </data>
   <data name="FilterRDP" xml:space="preserve">
     <value>Pliki RDP (*.rdp)</value>
+  </data>
+  <data name="FilterRoyalTs" xml:space="preserve">
+    <value>Dokumenty Royal TS (*.rtsz)</value>
   </data>
   <data name="FormatInherit" xml:space="preserve">
     <value>Dziedzicz {0}</value>
@@ -704,6 +773,41 @@ Więcj informacji w aktykule Wsparcia Windows na stronie https://support.microso
   <data name="Verify" xml:space="preserve">
     <value>Sprawdź:</value>
   </data>
+  <data name="ProfilePromptStopAsking" xml:space="preserve">
+    <value>Czy przestać pytać o hasło profilu podczas uruchamiania?
+
+Połączenia zapisane w profilu zostaną zachowane. Pytanie można ponownie włączyć w Opcje &gt; Uruchomienie/Wyjście.</value>
+  </data>
+  <data name="AskProfilePasswordAtStartup" xml:space="preserve">
+    <value>Pytaj o hasło profilu podczas uruchamiania</value>
+  </data>
+  <data name="ShowPassword" xml:space="preserve">
+    <value>Pokaż hasło</value>
+  </data>
+  <data name="HidePassword" xml:space="preserve">
+    <value>Ukryj hasło</value>
+  </data>
+  <data name="PasswordStrength" xml:space="preserve">
+    <value>Siła hasła: {0}</value>
+  </data>
+  <data name="PasswordStrengthWeak" xml:space="preserve">
+    <value>słabe</value>
+  </data>
+  <data name="PasswordStrengthFair" xml:space="preserve">
+    <value>średnie</value>
+  </data>
+  <data name="PasswordStrengthGood" xml:space="preserve">
+    <value>dobre</value>
+  </data>
+  <data name="PasswordStrengthStrong" xml:space="preserve">
+    <value>silne</value>
+  </data>
+  <data name="PasswordStrengthNotEstimated" xml:space="preserve">
+    <value>nie oceniono (ponad 256 znaków)</value>
+  </data>
+  <data name="PasswordStrengthUnavailable" xml:space="preserve">
+    <value>nie można ocenić</value>
+  </data>
   <data name="LanguageString" xml:space="preserve">
     <value>Język</value>
   </data>
@@ -809,6 +913,9 @@ Więcj informacji w aktykule Wsparcia Windows na stronie https://support.microso
   <data name="RefreshScreen" xml:space="preserve">
     <value>Odśwież ekran (VNC)</value>
   </data>
+  <data name="RefreshView" xml:space="preserve">
+    <value>Odśwież widok</value>
+  </data>
   <data name="RenameTab" xml:space="preserve">
     <value>Zmień nazwę karty</value>
   </data>
@@ -833,6 +940,9 @@ Więcj informacji w aktykule Wsparcia Windows na stronie https://support.microso
   <data name="ShowText" xml:space="preserve">
     <value>Pokaż tekst</value>
   </data>
+  <data name="ShowPuttySessionsInTree" xml:space="preserve">
+    <value>Pokaż zapisane sesje PuTTY w drzewie połączeń</value>
+  </data>
   <data name="SmartSize" xml:space="preserve">
     <value>Dopasuj (RDP/VNC)</value>
   </data>
@@ -848,6 +958,9 @@ Więcj informacji w aktykule Wsparcia Windows na stronie https://support.microso
   <data name="_Tools" xml:space="preserve">
     <value>&amp;Narzędzia</value>
   </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Akcje</value>
+  </data>
   <data name="TransferFile" xml:space="preserve">
     <value>Transfer pliku (SSH)</value>
   </data>
@@ -862,6 +975,9 @@ Więcj informacji w aktykule Wsparcia Windows na stronie https://support.microso
   </data>
   <data name="MinimizeToSysTray" xml:space="preserve">
     <value>Minimalizuj do obszaru powiadomień</value>
+  </data>
+  <data name="MinimizeTab" xml:space="preserve">
+    <value>Minimalizuj kartę</value>
   </data>
   <data name="MoveDown" xml:space="preserve">
     <value>Przenieś w dół</value>
@@ -883,6 +999,9 @@ Więcj informacji w aktykule Wsparcia Windows na stronie https://support.microso
   </data>
   <data name="NewConnection" xml:space="preserve">
     <value>Nowe połączenie</value>
+  </data>
+  <data name="AddRoot" xml:space="preserve">
+    <value>Dodaj węzeł główny</value>
   </data>
   <data name="NewFolder" xml:space="preserve">
     <value>Nowy folder</value>
@@ -957,6 +1076,24 @@ Jeśli napotkasz na taki błąd, należy utworzyć nowy plik połączenia!</valu
   <data name="PortScanCouldNotLoadPanel" xml:space="preserve">
     <value>Nie można załadować panelu skanowania portów!</value>
   </data>
+  <data name="PortScanAddressRange" xml:space="preserve">
+    <value>Cel skanowania</value>
+  </data>
+  <data name="PortScanAddressRangeHint" xml:space="preserve">
+    <value>Podaj pojedynczy adres, zakres (192.168.1.1 - 192.168.1.254) lub blok CIDR (192.168.1.0/24). Obsługiwane są IPv4 i IPv6.</value>
+  </data>
+  <data name="PortScanAllPorts" xml:space="preserve">
+    <value>Wszystkie porty</value>
+  </data>
+  <data name="PortScanCommonPorts" xml:space="preserve">
+    <value>Typowe porty</value>
+  </data>
+  <data name="PortScanCustomPorts" xml:space="preserve">
+    <value>Własne</value>
+  </data>
+  <data name="PortScanCustomPortsHint" xml:space="preserve">
+    <value>Podaj listę portów lub zakresów, np. 22, 80, 443, 3389, 8000-8100.</value>
+  </data>
   <data name="PropertyDescriptionHostnameIp" xml:space="preserve">
     <value>Wpisz nazwę hosta lub IP, do którego chcesz się połączyć.</value>
   </data>
@@ -1026,6 +1163,12 @@ Jeśli napotkasz na taki błąd, należy utworzyć nowy plik połączenia!</valu
   <data name="PropertyDescriptionPanel" xml:space="preserve">
     <value>Ustawienie panelu, w którym połączenie zostawnie otwarte.</value>
   </data>
+  <data name="PropertyDescriptionColor" xml:space="preserve">
+    <value>Ustawia kolor połączenia lub folderu w drzewie połączeń. Połączenia dziedziczą ten kolor po folderze nadrzędnym.</value>
+  </data>
+  <data name="PropertyDescriptionTabColor" xml:space="preserve">
+    <value>Ustawia kolor karty połączenia. Pozostaw puste, aby użyć domyślnego koloru motywu.</value>
+  </data>
   <data name="PropertyDescriptionPassword" xml:space="preserve">
     <value>Wpisz swoje hasło.</value>
   </data>
@@ -1071,6 +1214,9 @@ Jeśli napotkasz na taki błąd, należy utworzyć nowy plik połączenia!</valu
   <data name="PropertyDescriptionRedirectSmartCards" xml:space="preserve">
     <value>Wybierz, czy lokalne karty inteligentne powinny być dostępne na zdalnym hoście.</value>
   </data>
+  <data name="PropertyDescriptionRedirectWebAuthn" xml:space="preserve">
+    <value>Wybierz, czy żądania WebAuthn (klucze dostępu, Windows Hello, klucze zabezpieczeń FIDO2) z sesji zdalnej mają być przekierowywane na ten komputer. Wymaga systemu Windows 11 22H2 / Windows Server 2025 lub nowszego na komputerze zdalnym.</value>
+  </data>
   <data name="PropertyDescriptionRedirectSounds" xml:space="preserve">
     <value>Wybierz, jak dźwięk z zdalnego hosta powinien być przekierowany.</value>
   </data>
@@ -1079,6 +1225,12 @@ Jeśli napotkasz na taki błąd, należy utworzyć nowy plik połączenia!</valu
   </data>
   <data name="PropertyDescriptionRenderingEngine" xml:space="preserve">
     <value>Wybierz jeden z silników renderowania, który będzie używany do wyświetlania stron HTML.</value>
+  </data>
+  <data name="PropertyDescriptionTerminalBackend" xml:space="preserve">
+    <value>Wybiera terminal, w którym otwierane jest to połączenie SSH w panelu Huherko Remote. PuTTYNG używa osadzonego terminala PuTTYNG, a Windows Terminal osadza konsolę Windows z systemowym klientem OpenSSH.</value>
+  </data>
+  <data name="TerminalBackend" xml:space="preserve">
+    <value>Terminal połączenia</value>
   </data>
   <data name="PropertyDescriptionResolution" xml:space="preserve">
     <value>Wybierz rozdzielczość lub tryb, w którym otworzy się połączenie.</value>
@@ -1097,6 +1249,24 @@ Jeśli napotkasz na taki błąd, należy utworzyć nowy plik połączenia!</valu
   </data>
   <data name="PropertyDescriptionUseRCG" xml:space="preserve">
     <value>Użyj Zdalnej Ochrony Poświadczeń, aby tunelować autoryzację w miejscu docelowym z powrotem do źródła za pośrednictwem kanału RDP.</value>
+  </data>
+  <data name="PropertyDescriptionUseRedirectionServerName" xml:space="preserve">
+    <value>Użyj nazwy serwera przekierowania zamiast nazwy hosta połączenia dla połączeń RDP.</value>
+  </data>
+  <data name="PropertyDescriptionClearCachedRdpCredentials" xml:space="preserve">
+    <value>Jeśli połączenie RDP kończy się błędem uwierzytelniania, system Windows może podstawiać nieaktualne zapamiętane poświadczenia zamiast tych ustawionych w połączeniu. Ta akcja usuwa wpis TERMSRV/&lt;nazwa hosta&gt; z Menedżera poświadczeń systemu Windows, dzięki czemu przy następnej próbie poświadczenia połączenia zostaną wysłane bez zmian.</value>
+  </data>
+  <data name="ConfirmDeleteCachedRdpCredential" xml:space="preserve">
+    <value>Usunąć zapamiętane poświadczenia dla {0}?</value>
+  </data>
+  <data name="ClearedCachedRdpCredentials" xml:space="preserve">
+    <value>Usunięto zapamiętane poświadczenia RDP dla {0}.</value>
+  </data>
+  <data name="NoCachedRdpCredentialFound" xml:space="preserve">
+    <value>Nie znaleziono zapamiętanych poświadczeń RDP dla {0}. Nie ma czego usuwać.</value>
+  </data>
+  <data name="FailedToClearCachedRdpCredential" xml:space="preserve">
+    <value>Nie udało się usunąć zapamiętanych poświadczeń RDP dla {0}. Szczegóły znajdziesz w panelu powiadomień.</value>
   </data>
   <data name="PropertyDescriptionUser1" xml:space="preserve">
     <value>Tu możesz wpisać wszelkie informacje jakich potrzebujesz.</value>
@@ -1128,6 +1298,18 @@ Jeśli napotkasz na taki błąd, należy utworzyć nowy plik połączenia!</valu
   <data name="HostnameIp" xml:space="preserve">
     <value>Nazwa hosta/Adres IP</value>
   </data>
+  <data name="HostnameAlreadyExists" xml:space="preserve">
+    <value>„{0}” jest już używane przez te połączenia:{1}</value>
+  </data>
+  <data name="IpAddress" xml:space="preserve">
+    <value>Adres IP</value>
+  </data>
+  <data name="UseIpAddressForImport" xml:space="preserve">
+    <value>Użyj adresu IP dla importowanych połączeń</value>
+  </data>
+  <data name="ImportAllOpenPorts" xml:space="preserve">
+    <value>Importuj wszystkie otwarte porty jako wybrany protokół</value>
+  </data>
   <data name="All" xml:space="preserve">
     <value>Wszystkie</value>
   </data>
@@ -1142,6 +1324,9 @@ Jeśli napotkasz na taki błąd, należy utworzyć nowy plik połączenia!</valu
   </data>
   <data name="CacheBitmaps" xml:space="preserve">
     <value>Przechowuj bitmapy w pamięci podręcznej</value>
+  </data>
+  <data name="Color" xml:space="preserve">
+    <value>Kolor</value>
   </data>
   <data name="Colors" xml:space="preserve">
     <value>Kolory</value>
@@ -1187,6 +1372,9 @@ Jeśli napotkasz na taki błąd, należy utworzyć nowy plik połączenia!</valu
   </data>
   <data name="Panel" xml:space="preserve">
     <value>Panel</value>
+  </data>
+  <data name="TabColor" xml:space="preserve">
+    <value>Kolor karty</value>
   </data>
   <data name="Password" xml:space="preserve">
     <value>Hasło</value>
@@ -1257,8 +1445,38 @@ Jeśli napotkasz na taki błąd, należy utworzyć nowy plik połączenia!</valu
   <data name="UseRCG" xml:space="preserve">
     <value>Użyj Zdalnej Ochrony Poświadczeń</value>
   </data>
+  <data name="UseRedirectionServerName" xml:space="preserve">
+    <value>Użyj nazwy serwera przekierowania</value>
+  </data>
+  <data name="UseUserProfiles" xml:space="preserve">
+    <value>Przechowuj połączenia w profilach użytkowników (eksperymentalne, działa po ponownym uruchomieniu)</value>
+  </data>
+  <data name="ClearCachedRdpCredentials" xml:space="preserve">
+    <value>Usuń zapamiętane poświadczenia RDP</value>
+  </data>
+  <data name="WakeOnLan" xml:space="preserve">
+    <value>Wybudź (Wake-on-LAN)</value>
+  </data>
+  <data name="PropertyDescriptionWakeOnLan" xml:space="preserve">
+    <value>Wysyła pakiet Wake-on-LAN na adres MAC ustawiony w tym połączeniu, aby przed połączeniem wybudzić uśpiony lub wyłączony komputer. Komputer docelowy musi mieć włączoną funkcję Wake-on-LAN.</value>
+  </data>
+  <data name="WakeOnLanNoMacAddress" xml:space="preserve">
+    <value>To połączenie nie ma ustawionego adresu MAC. Aby użyć Wake-on-LAN, ustaw właściwość z adresem MAC.</value>
+  </data>
+  <data name="WakeOnLanSent" xml:space="preserve">
+    <value>Wysłano pakiet Wake-on-LAN na adres {0}.</value>
+  </data>
+  <data name="WakeOnLanFailed" xml:space="preserve">
+    <value>Nie udało się wysłać pakietu Wake-on-LAN na adres {0}.</value>
+  </data>
   <data name="UserField" xml:space="preserve">
     <value>Pole użytkownika</value>
+  </data>
+  <data name="EnvironmentTags" xml:space="preserve">
+    <value>Znaczniki środowiska</value>
+  </data>
+  <data name="PropertyDescriptionEnvironmentTags" xml:space="preserve">
+    <value>Znaczniki określające środowisko (np. #PROD, #UAT, #TEST, #BETA, #FINDEPARTMENT)</value>
   </data>
   <data name="ProxyAddress" xml:space="preserve">
     <value>Adres proxy</value>
@@ -1462,6 +1680,12 @@ Jeśli napotkasz na taki błąd, należy utworzyć nowy plik połączenia!</valu
   <data name="RdpSetRedirectionFailed" xml:space="preserve">
     <value>Ustawienie przekierowania RDP nieudane!</value>
   </data>
+  <data name="RdpWebAuthnPluginFailed" xml:space="preserve">
+    <value>Nie udało się włączyć przekierowania WebAuthn (PluginDlls)</value>
+  </data>
+  <data name="RdpWebAuthnPluginNotFound" xml:space="preserve">
+    <value>Nie znaleziono wtyczki przekierowania WebAuthn w '{0}'</value>
+  </data>
   <data name="RdpSetRedirectKeysFailed" xml:space="preserve">
     <value>Ustawienie przekierowania klawiszy RDP nieudane!</value>
   </data>
@@ -1506,6 +1730,9 @@ Jeśli napotkasz na taki błąd, należy utworzyć nowy plik połączenia!</valu
   </data>
   <data name="SaveConnectionsFileBeforeOpeningAnother" xml:space="preserve">
     <value>Czy chcesz zapisać bieżący plik połączeń przed załadowaniem kolejnego?</value>
+  </data>
+  <data name="SaveOptionsBeforeClosing" xml:space="preserve">
+    <value>Czy chcesz zapisać zmiany wprowadzone w opcjach?</value>
   </data>
   <data name="ConnectionsBackupFrequencyDaily" xml:space="preserve">
     <value>Dziennie</value>
@@ -1555,6 +1782,18 @@ Jeśli napotkasz na taki błąd, należy utworzyć nowy plik połączenia!</valu
   <data name="SendTo" xml:space="preserve">
     <value>Wyślij do...</value>
   </data>
+  <data name="SendToRightClickFullscreenHint" xml:space="preserve">
+    <value>Kliknij prawym przyciskiem, aby dodatkowo przełączyć RDP na pełny ekran</value>
+  </data>
+  <data name="SendToRightClickWindowedHint" xml:space="preserve">
+    <value>Kliknij prawym przyciskiem, aby wysłać bez przełączania RDP na pełny ekran</value>
+  </data>
+  <data name="SendToScreenUsesRdpFullscreen" xml:space="preserve">
+    <value>Wysłanie na inny ekran przełącza połączenia RDP na pełny ekran</value>
+  </data>
+  <data name="PrimaryScreen" xml:space="preserve">
+    <value>Podstawowy</value>
+  </data>
   <data name="SetHostnameLikeDisplayName" xml:space="preserve">
     <value>Ustaw nawę hosta taką samą jak wyświetlaną nazwę gdy tworzysz lub zmieniasz nazwę połączeń</value>
   </data>
@@ -1563,6 +1802,9 @@ Jeśli napotkasz na taki błąd, należy utworzyć nowy plik połączenia!</valu
   </data>
   <data name="ShowDescriptionTooltips" xml:space="preserve">
     <value>Pokaż opisy podpowiedzi w drzewie połączenia</value>
+  </data>
+  <data name="EnableConnectionTreeAnimations" xml:space="preserve">
+    <value>Włącz animacje rozwijania i zwijania drzewa połączeń</value>
   </data>
   <data name="ShowFullConsFilePath" xml:space="preserve">
     <value>Pokaż pełną ścieżkę pliku połączenia w tytule okna</value>
@@ -1757,6 +1999,9 @@ Huherko Remote zostanie teraz zamknięty i rozpocznie instalację.</value>
   <data name="Warnings" xml:space="preserve">
     <value>Ostrzeżenia</value>
   </data>
+  <data name="WarningDefaultKeyConnectionsFile" xml:space="preserve">
+    <value>Hasła w pliku połączeń są zaszyfrowane kluczem domyślnym, który jest publicznie znany: każdy, kto zdobędzie kopię pliku, może je odszyfrować. Aby je chronić, ustaw hasło w węźle głównym drzewa połączeń (Ochrona hasłem) lub włącz ochronę DPAPI w Opcje &gt; Bezpieczeństwo.</value>
+  </data>
   <data name="Yes" xml:space="preserve">
     <value>Tak</value>
   </data>
@@ -1776,10 +2021,10 @@ Huherko Remote zostanie teraz zamknięty i rozpocznie instalację.</value>
     <value>Nie można przeciągać tego węzła.</value>
   </data>
   <data name="EncryptionBlockCipherMode" xml:space="preserve">
-    <value>Blokada trybu szyfrowania</value>
+    <value>Tryb szyfru blokowego</value>
   </data>
   <data name="EncryptionEngine" xml:space="preserve">
-    <value>Sinik szyfrowania</value>
+    <value>Silnik szyfrowania</value>
   </data>
   <data name="TabSecurity" xml:space="preserve">
     <value>Bezpieczeństwo</value>
@@ -1813,6 +2058,9 @@ Huherko Remote zostanie teraz zamknięty i rozpocznie instalację.</value>
   </data>
   <data name="MinutesToIdleTimeout" xml:space="preserve">
     <value>Minut bezczynności</value>
+  </data>
+  <data name="AlertIdleTimeout" xml:space="preserve">
+    <value>Powiadom o rozłączeniu z powodu bezczynności</value>
   </data>
   <data name="Add" xml:space="preserve">
     <value>Dodaj</value>
@@ -1901,6 +2149,15 @@ Huherko Remote zostanie teraz zamknięty i rozpocznie instalację.</value>
   <data name="OptionsThemeChangeWarning" xml:space="preserve">
     <value>Uwaga: Wymagany jest restart, aby zatwierdzić zmiany konfiguracji motywu.</value>
   </data>
+  <data name="ThemeChangedTitle" xml:space="preserve">
+    <value>Zmieniono motyw</value>
+  </data>
+  <data name="ThemeChangedInstruction" xml:space="preserve">
+    <value>Wymagane ponowne uruchomienie.</value>
+  </data>
+  <data name="ThemeChangedContent" xml:space="preserve">
+    <value>Uruchom ponownie Huherko Remote, aby zastosować wybrany motyw.</value>
+  </data>
   <data name="CouldNotFindExternalTool" xml:space="preserve">
     <value>Nie można znaleźć zewnętrznego narzędzia o nazwie "{0}"</value>
   </data>
@@ -1946,6 +2203,9 @@ Huherko Remote zostanie teraz zamknięty i rozpocznie instalację.</value>
   <data name="LoadBalanceInfoUseUtf8" xml:space="preserve">
     <value>Użyj kodowania UTF-8 dla właściwości "Równoważnego obciążenia" dla RDP</value>
   </data>
+  <data name="RdpSendDesktopScaleFactor" xml:space="preserve">
+    <value>Wysyłaj skalowanie ekranu (DPI) do komputera zdalnego (wyłącz, jeśli pulpit zdalny jest zbyt powiększony, np. GNOME Remote Desktop w systemie Linux)</value>
+  </data>
   <data name="TimeoutInSeconds" xml:space="preserve">
     <value>Bezczynność [sekund]</value>
   </data>
@@ -1971,7 +2231,7 @@ Huherko Remote zostanie teraz zamknięty i rozpocznie instalację.</value>
     <value>Importuj podległe OU (jednostki)</value>
   </data>
   <data name="AdvancedSecurityOptions" xml:space="preserve">
-    <value>Zaawansowanie opcje bezpieczeństwa</value>
+    <value>Zaawansowane opcje bezpieczeństwa</value>
   </data>
   <data name="OptionsPageTitle" xml:space="preserve">
     <value>Opcje Huherko Remote</value>
@@ -2084,7 +2344,7 @@ Kanał nocny obejmuje wersje alfa, beta i RC (gotowe do wydania).</value>
     <value>Test szyfrowania</value>
   </data>
   <data name="TestSettings" xml:space="preserve">
-    <value>Ustawienia testu</value>
+    <value>Testuj ustawienia</value>
   </data>
   <data name="PropertyDescriptionRdpVersion" xml:space="preserve">
     <value>Ustawia werjsję protokołu RDP jaka będzie użyta przy połączeniu.</value>
@@ -2220,6 +2480,9 @@ Kanał nocny obejmuje wersje alfa, beta i RC (gotowe do wydania).</value>
   <data name="RedirectSmartCards" xml:space="preserve">
     <value>Karty inteligentne</value>
   </data>
+  <data name="RedirectWebAuthn" xml:space="preserve">
+    <value>WebAuthn (Windows Hello / klucze zabezpieczeń)</value>
+  </data>
   <data name="ApplyInheritanceToChildren" xml:space="preserve">
     <value>Zastosuj dziedziczenie do potomnych</value>
   </data>
@@ -2298,6 +2561,12 @@ Kanał nocny obejmuje wersje alfa, beta i RC (gotowe do wydania).</value>
   <data name="ECPDelineaSecretServer" xml:space="preserve">
     <value>Delinea Secret Server</value>
   </data>
+  <data name="ECPOnePasswordReadFailed" xml:space="preserve">
+    <value>Odczyt z 1Password nie powiódł się</value>
+  </data>
+  <data name="ECPOnePasswordCommandLine" xml:space="preserve">
+    <value>Wiersz polecenia 1Password</value>
+  </data>
   <data name="ECPNone" xml:space="preserve">
     <value>Brak</value>
   </data>
@@ -2368,8 +2637,32 @@ Kanał nocny obejmuje wersje alfa, beta i RC (gotowe do wydania).</value>
     <value>Maksymalna liczba prób została przekroczona. Proszę połączyć się ponownie.</value>
     <comment>Problem z transferem z C# do Powershell z możliwym kodowaniem</comment>
   </data>
+  <data name="OptionsCompanyPolicyMessage" xml:space="preserve">
+    <value>*Niektóre ustawienia określa Twoja firma. Aby uzyskać więcej informacji, skontaktuj się z administratorem</value>
+  </data>
   <data name="Gateway" xml:space="preserve">
     <value>Brama</value>
+  </data>
+  <data name="RdpReconnectionCount" xml:space="preserve">
+    <value>Liczba prób ponownego połączenia RDP:</value>
+  </data>
+  <data name="StartFullScreen" xml:space="preserve">
+    <value>Uruchom na pełnym ekranie</value>
+  </data>
+  <data name="MsgExit" xml:space="preserve">
+    <value>Aplikacja zostanie teraz zamknięta.</value>
+  </data>
+  <data name="MsgDownloadLatestRuntime" xml:space="preserve">
+    <value>Pobierz i zainstaluj najnowsze środowisko uruchomieniowe:</value>
+  </data>
+  <data name="MsgMissingRuntime" xml:space="preserve">
+    <value>Brak środowiska uruchomieniowego:</value>
+  </data>
+  <data name="MsgRuntimeIsRequired" xml:space="preserve">
+    <value>biblioteka środowiska uruchomieniowego jest wymagana</value>
+  </data>
+  <data name="VaultOpenbao" xml:space="preserve">
+    <value>Vault lub OpenBao</value>
   </data>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="VaultOpenbaoMount" xml:space="preserve">
@@ -2405,14 +2698,461 @@ Kanał nocny obejmuje wersje alfa, beta i RC (gotowe do wydania).</value>
   <data name="VaultOpenbaoSecretEngineLDAPStatic" xml:space="preserve">
     <value></value>
   </data>
+  <data name="MenuItem_Chat" xml:space="preserve">
+    <value>Czat mR</value>
+  </data>
+  <data name="MenuItem_Community" xml:space="preserve">
+    <value>Społeczność</value>
+  </data>
+  <data name="ConnectionFrameColor" xml:space="preserve">
+    <value>Kolor ramki połączenia</value>
+  </data>
+  <data name="PropertyDescriptionConnectionFrameColor" xml:space="preserve">
+    <value>Rysuje kolorową ramkę wokół panelu połączenia, aby wizualnie odróżnić środowiska (np. produkcyjne, testowe, deweloperskie).</value>
+  </data>
+  <data name="FrameColorNone" xml:space="preserve">
+    <value>Brak</value>
+  </data>
+  <data name="FrameColorRed" xml:space="preserve">
+    <value>Czerwony (produkcja)</value>
+  </data>
+  <data name="FrameColorYellow" xml:space="preserve">
+    <value>Żółty (przedprodukcja/UAT)</value>
+  </data>
+  <data name="FrameColorGreen" xml:space="preserve">
+    <value>Zielony (testy)</value>
+  </data>
+  <data name="FrameColorBlue" xml:space="preserve">
+    <value>Niebieski (rozwój)</value>
+  </data>
+  <data name="FrameColorPurple" xml:space="preserve">
+    <value>Fioletowy (własny)</value>
+  </data>
   <data name="Wsl" xml:space="preserve">
     <value>WSL</value>
   </data>
   <data name="VaultOpenbaoSecretEngineSSHOTP" xml:space="preserve">
     <value></value>
   </data>
+  <data name="MasterKeyProviderPassword" xml:space="preserve">
+    <value>Hasło</value>
+  </data>
+  <data name="SlowClickRenameEnabled" xml:space="preserve">
+    <value>Zmieniaj nazwy powolnym dwukrotnym kliknięciem (jak w Eksploratorze)</value>
+  </data>
+  <data name="DisableRefocus" xml:space="preserve">
+    <value>Wyłącz przywracanie fokusu</value>
+  </data>
+  <data name="CredentialsUserViaAPI" xml:space="preserve">
+    <value>Użytkownik przez identyfikator API:</value>
+  </data>
+  <data name="SecureKeyGenerator" xml:space="preserve">
+    <value>Bezpieczny generator kluczy</value>
+  </data>
+  <data name="CopyToClipboard" xml:space="preserve">
+    <value>Kopiuj do schowka</value>
+  </data>
+  <data name="PasswdGenDescription" xml:space="preserve">
+    <value>Generuje zaszyfrowane hasło do ustawień rejestru. Odczyta je tylko ten komputer, więc na każdym innym wygeneruj osobne.</value>
+  </data>
+  <data name="RegistryPasswordOldForm" xml:space="preserve">
+    <value>Wartość {0} w rejestrze jest zaszyfrowana kluczem domyślnym, który jest publicznie znany, więc każdy, kto ma jej kopię, może ją odszyfrować na dowolnym komputerze. Wygeneruj ją ponownie na tym komputerze w Opcje &gt; Bezpieczeństwo (Bezpieczny generator kluczy) lub skryptem z dokumentacji ustawień rejestru.</value>
+  </data>
+  <data name="RegistryPasswordOtherComputer" xml:space="preserve">
+    <value>Wartość {0} w rejestrze została zabezpieczona na innym komputerze i nie można jej odczytać na tym, dlatego nie jest używana. Wygeneruj ją na tym komputerze.</value>
+  </data>
+  <data name="MakeABackup" xml:space="preserve">
+    <value>Utwórz kopię zapasową</value>
+  </data>
+  <data name="Enable" xml:space="preserve">
+    <value>Włącz</value>
+  </data>
+  <data name="Disable" xml:space="preserve">
+    <value>Wyłącz</value>
+  </data>
+  <data name="BackupToDb" xml:space="preserve">
+    <value>do bazy danych</value>
+  </data>
+  <data name="BackupToFile" xml:space="preserve">
+    <value>do pliku</value>
+  </data>
+  <data name="BackupFolder" xml:space="preserve">
+    <value>Folder kopii zapasowych</value>
+  </data>
+  <data name="OnSave" xml:space="preserve">
+    <value>Przy zapisie</value>
+  </data>
+  <data name="OnEdit" xml:space="preserve">
+    <value>Przy edycji</value>
+  </data>
+  <data name="OnExit" xml:space="preserve">
+    <value>Przy wyjściu</value>
+  </data>
+  <data name="Element" xml:space="preserve">
+    <value>Element</value>
+  </data>
+  <data name="ColorName" xml:space="preserve">
+    <value>Nazwa koloru</value>
+  </data>
+  <data name="ThemeColor_Button_Background" xml:space="preserve">
+    <value>Przycisk: tło</value>
+  </data>
+  <data name="ThemeColor_Button_Border" xml:space="preserve">
+    <value>Przycisk: obramowanie</value>
+  </data>
+  <data name="ThemeColor_Button_Foreground" xml:space="preserve">
+    <value>Przycisk: tekst</value>
+  </data>
+  <data name="ThemeColor_Button_Hover_Background" xml:space="preserve">
+    <value>Przycisk (wskazanie): tło</value>
+  </data>
+  <data name="ThemeColor_Button_Hover_Border" xml:space="preserve">
+    <value>Przycisk (wskazanie): obramowanie</value>
+  </data>
+  <data name="ThemeColor_Button_Hover_Foreground" xml:space="preserve">
+    <value>Przycisk (wskazanie): tekst</value>
+  </data>
+  <data name="ThemeColor_Button_Pressed_Background" xml:space="preserve">
+    <value>Przycisk (wciśnięcie): tło</value>
+  </data>
+  <data name="ThemeColor_Button_Pressed_Border" xml:space="preserve">
+    <value>Przycisk (wciśnięcie): obramowanie</value>
+  </data>
+  <data name="ThemeColor_Button_Pressed_Foreground" xml:space="preserve">
+    <value>Przycisk (wciśnięcie): tekst</value>
+  </data>
+  <data name="ThemeColor_Button_Disabled_Background" xml:space="preserve">
+    <value>Przycisk (niedostępność): tło</value>
+  </data>
+  <data name="ThemeColor_Button_Disabled_Border" xml:space="preserve">
+    <value>Przycisk (niedostępność): obramowanie</value>
+  </data>
+  <data name="ThemeColor_Button_Disabled_Foreground" xml:space="preserve">
+    <value>Przycisk (niedostępność): tekst</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Background" xml:space="preserve">
+    <value>Pole wyboru: tło</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Border" xml:space="preserve">
+    <value>Pole wyboru: obramowanie</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Border_Hover" xml:space="preserve">
+    <value>Pole wyboru (wskazanie): obramowanie</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Border_Pressed" xml:space="preserve">
+    <value>Pole wyboru (wciśnięcie): obramowanie</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Border_Disabled" xml:space="preserve">
+    <value>Pole wyboru (niedostępność): obramowanie</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Glyph" xml:space="preserve">
+    <value>Pole wyboru: znacznik</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Glyph_Disabled" xml:space="preserve">
+    <value>Pole wyboru (niedostępność): znacznik</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Text" xml:space="preserve">
+    <value>Pole wyboru: tekst</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Text_Disabled" xml:space="preserve">
+    <value>Pole wyboru (niedostępność): tekst</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Background" xml:space="preserve">
+    <value>Lista rozwijana: tło</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Border" xml:space="preserve">
+    <value>Lista rozwijana: obramowanie</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Foreground" xml:space="preserve">
+    <value>Lista rozwijana: tekst</value>
+  </data>
+  <data name="ThemeColor_ComboBox_MouseOver_Border" xml:space="preserve">
+    <value>Lista rozwijana (wskazanie): obramowanie</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Disabled_Background" xml:space="preserve">
+    <value>Lista rozwijana (niedostępność): tło</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Disabled_Foreground" xml:space="preserve">
+    <value>Lista rozwijana (niedostępność): tekst</value>
+  </data>
+  <data name="ThemeColor_ComboBox_PopUp" xml:space="preserve">
+    <value>Lista rozwijana: okno listy</value>
+  </data>
+  <data name="ThemeColor_ComboBox_PopUp_Border" xml:space="preserve">
+    <value>Lista rozwijana: obramowanie okna listy</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Button_Background" xml:space="preserve">
+    <value>Lista rozwijana (przycisk): tło</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Button_Border" xml:space="preserve">
+    <value>Lista rozwijana (przycisk): obramowanie</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Button_Foreground" xml:space="preserve">
+    <value>Lista rozwijana (przycisk): tekst</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Button_MouseOver_Background" xml:space="preserve">
+    <value>Lista rozwijana (przycisk, wskazanie): tło</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Button_MouseOver_Border" xml:space="preserve">
+    <value>Lista rozwijana (przycisk, wskazanie): obramowanie</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Button_MouseOver_Foreground" xml:space="preserve">
+    <value>Lista rozwijana (przycisk, wskazanie): tekst</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Button_Pressed_Background" xml:space="preserve">
+    <value>Lista rozwijana (przycisk, wciśnięcie): tło</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Button_Pressed_Foreground" xml:space="preserve">
+    <value>Lista rozwijana (przycisk, wciśnięcie): tekst</value>
+  </data>
+  <data name="ThemeColor_CommandBarMenuDefault_Background" xml:space="preserve">
+    <value>Menu: tło</value>
+  </data>
+  <data name="ThemeColor_CommandBarMenuDefault_Foreground" xml:space="preserve">
+    <value>Menu: tekst</value>
+  </data>
+  <data name="ThemeColor_Dialog_Background" xml:space="preserve">
+    <value>Okno dialogowe: tło</value>
+  </data>
+  <data name="ThemeColor_Dialog_Foreground" xml:space="preserve">
+    <value>Okno dialogowe: tekst</value>
+  </data>
+  <data name="ThemeColor_ErrorText_Background" xml:space="preserve">
+    <value>Tekst błędu: tło</value>
+  </data>
+  <data name="ThemeColor_ErrorText_Foreground" xml:space="preserve">
+    <value>Tekst błędu: tekst</value>
+  </data>
+  <data name="ThemeColor_WarningText_Background" xml:space="preserve">
+    <value>Tekst ostrzeżenia: tło</value>
+  </data>
+  <data name="ThemeColor_WarningText_Foreground" xml:space="preserve">
+    <value>Tekst ostrzeżenia: tekst</value>
+  </data>
+  <data name="ThemeColor_GroupBox_Backgorund" xml:space="preserve">
+    <value>Ramka grupy: tło</value>
+  </data>
+  <data name="ThemeColor_GroupBox_Foreground" xml:space="preserve">
+    <value>Ramka grupy: tekst</value>
+  </data>
+  <data name="ThemeColor_GroupBox_Line" xml:space="preserve">
+    <value>Ramka grupy: linia</value>
+  </data>
+  <data name="ThemeColor_GroupBox_Disabled_Background" xml:space="preserve">
+    <value>Ramka grupy (niedostępność): tło</value>
+  </data>
+  <data name="ThemeColor_GroupBox_Disabled_Foreground" xml:space="preserve">
+    <value>Ramka grupy (niedostępność): tekst</value>
+  </data>
+  <data name="ThemeColor_GroupBox_Disabled_Line" xml:space="preserve">
+    <value>Ramka grupy (niedostępność): linia</value>
+  </data>
+  <data name="ThemeColor_List_Background" xml:space="preserve">
+    <value>Lista: tło</value>
+  </data>
+  <data name="ThemeColor_List_Header_Background" xml:space="preserve">
+    <value>Nagłówek listy: tło</value>
+  </data>
+  <data name="ThemeColor_List_Header_Foreground" xml:space="preserve">
+    <value>Nagłówek listy: tekst</value>
+  </data>
+  <data name="ThemeColor_List_Item_Background" xml:space="preserve">
+    <value>Element listy: tło</value>
+  </data>
+  <data name="ThemeColor_List_Item_Border" xml:space="preserve">
+    <value>Element listy: obramowanie</value>
+  </data>
+  <data name="ThemeColor_List_Item_Foreground" xml:space="preserve">
+    <value>Element listy: tekst</value>
+  </data>
+  <data name="ThemeColor_List_Item_Selected_Background" xml:space="preserve">
+    <value>Element listy (zaznaczenie): tło</value>
+  </data>
+  <data name="ThemeColor_List_Item_Selected_Border" xml:space="preserve">
+    <value>Element listy (zaznaczenie): obramowanie</value>
+  </data>
+  <data name="ThemeColor_List_Item_Selected_Foreground" xml:space="preserve">
+    <value>Element listy (zaznaczenie): tekst</value>
+  </data>
+  <data name="ThemeColor_List_Item_Disabled_Background" xml:space="preserve">
+    <value>Element listy (niedostępność): tło</value>
+  </data>
+  <data name="ThemeColor_List_Item_Disabled_Border" xml:space="preserve">
+    <value>Element listy (niedostępność): obramowanie</value>
+  </data>
+  <data name="ThemeColor_List_Item_Disabled_Foreground" xml:space="preserve">
+    <value>Element listy (niedostępność): tekst</value>
+  </data>
+  <data name="ThemeColor_ProgressBar_Background" xml:space="preserve">
+    <value>Pasek postępu: tło</value>
+  </data>
+  <data name="ThemeColor_ProgressBar_Fill" xml:space="preserve">
+    <value>Pasek postępu: wypełnienie</value>
+  </data>
+  <data name="ThemeColor_ProgressBar_Fill_Warning" xml:space="preserve">
+    <value>Pasek postępu: wypełnienie (ostrzeżenie)</value>
+  </data>
+  <data name="ThemeColor_ProgressBar_Fill_Critical" xml:space="preserve">
+    <value>Pasek postępu: wypełnienie (stan krytyczny)</value>
+  </data>
+  <data name="ThemeColor_Tab_Background" xml:space="preserve">
+    <value>Karta: tło</value>
+  </data>
+  <data name="ThemeColor_Tab_Item_Background" xml:space="preserve">
+    <value>Element karty: tło</value>
+  </data>
+  <data name="ThemeColor_Tab_Item_Foreground" xml:space="preserve">
+    <value>Element karty: tekst</value>
+  </data>
+  <data name="ThemeColor_Tab_Item_Disabled_Background" xml:space="preserve">
+    <value>Element karty (niedostępność): tło</value>
+  </data>
+  <data name="ThemeColor_Tab_Item_Disabled_Foreground" xml:space="preserve">
+    <value>Element karty (niedostępność): tekst</value>
+  </data>
+  <data name="ThemeColor_TextBox_Background" xml:space="preserve">
+    <value>Pole tekstowe: tło</value>
+  </data>
+  <data name="ThemeColor_TextBox_Border" xml:space="preserve">
+    <value>Pole tekstowe: obramowanie</value>
+  </data>
+  <data name="ThemeColor_TextBox_Foreground" xml:space="preserve">
+    <value>Pole tekstowe: tekst</value>
+  </data>
+  <data name="ThemeColor_TextBox_Border_Focused" xml:space="preserve">
+    <value>Pole tekstowe (fokus): obramowanie</value>
+  </data>
+  <data name="ThemeColor_TextBox_Focused_Background" xml:space="preserve">
+    <value>Pole tekstowe (fokus): tło</value>
+  </data>
+  <data name="ThemeColor_TextBox_Focused_Foreground" xml:space="preserve">
+    <value>Pole tekstowe (fokus): tekst</value>
+  </data>
+  <data name="ThemeColor_TextBox_Border_Disabled" xml:space="preserve">
+    <value>Pole tekstowe (niedostępność): obramowanie</value>
+  </data>
+  <data name="ThemeColor_TextBox_Disabled_Background" xml:space="preserve">
+    <value>Pole tekstowe (niedostępność): tło</value>
+  </data>
+  <data name="ThemeColor_TextBox_Disabled_Foreground" xml:space="preserve">
+    <value>Pole tekstowe (niedostępność): tekst</value>
+  </data>
+  <data name="ThemeColor_TreeView_Background" xml:space="preserve">
+    <value>Panel drzewa: tło</value>
+  </data>
+  <data name="ThemeColor_TreeView_Foreground" xml:space="preserve">
+    <value>Panel drzewa: tekst</value>
+  </data>
+  <data name="ThemeColor_Treeview_SelectedItem_Active_Background" xml:space="preserve">
+    <value>Panel drzewa, zaznaczony element (aktywny): tło</value>
+  </data>
+  <data name="ThemeColor_Treeview_SelectedItem_Active_Foreground" xml:space="preserve">
+    <value>Panel drzewa, zaznaczony element (aktywny): tekst</value>
+  </data>
+  <data name="ThemeColor_Treeview_SelectedItem_Inactive_Background" xml:space="preserve">
+    <value>Panel drzewa, zaznaczony element (nieaktywny): tło</value>
+  </data>
+  <data name="ThemeColor_Treeview_SelectedItem_Inactive_Foreground" xml:space="preserve">
+    <value>Panel drzewa, zaznaczony element (nieaktywny): tekst</value>
+  </data>
+  <data name="BindConnectionsAndConfigPanels" xml:space="preserve">
+    <value>Łącz panele Połączenia i Konfiguracja, gdy są automatycznie ukrywane</value>
+  </data>
+  <data name="DisplayReconnectionDialog" xml:space="preserve">
+    <value>Pokaż okno ponownego łączenia po rozłączeniu z serwerem (tylko RDP i ICA)</value>
+  </data>
+  <data name="MultiAddress" xml:space="preserve">
+    <value>Wiele adresów</value>
+  </data>
+  <data name="MultiAddressEnableSeparateHostnameIp" xml:space="preserve">
+    <value>Włącz osobną nazwę hosta i adres IP</value>
+  </data>
+  <data name="MultiAddressDescriptionEnableSeparateHostnameIp" xml:space="preserve">
+    <value>Przechowuj nazwę hosta i adres IP osobno i pozwól wtyczce wybrać adres połączenia.</value>
+  </data>
+  <data name="MultiAddressDescriptionHostname" xml:space="preserve">
+    <value>Zapisana nazwa hosta do sprawdzania w DNS lub jako cel połączenia, gdy adres IP nie jest główny.</value>
+  </data>
+  <data name="MultiAddressDescriptionIpAddress" xml:space="preserve">
+    <value>Zapisany adres IP używany, gdy jest główny lub gdy sprawdzenie nazwy hosta się nie powiedzie.</value>
+  </data>
+  <data name="MultiAddressUseIpAddressAsPrimary" xml:space="preserve">
+    <value>Użyj adresu IP jako głównego</value>
+  </data>
+  <data name="MultiAddressDescriptionUseIpAddressAsPrimary" xml:space="preserve">
+    <value>Łącz najpierw z zapisanym adresem IP, gdy ustawiono nazwę hosta i adres IP.</value>
+  </data>
+  <data name="MultiAddressVerifyHostnameMatchesIp" xml:space="preserve">
+    <value>Sprawdź zgodność nazwy hosta z IP</value>
+  </data>
+  <data name="MultiAddressDescriptionVerifyHostnameMatchesIp" xml:space="preserve">
+    <value>Przed połączeniem sprawdź zapisaną nazwę hosta w DNS i ostrzeż, gdy nie wskazuje na zapisany adres IP.</value>
+  </data>
+  <data name="MultiAddressInvalidSavedIpAddress" xml:space="preserve">
+    <value>Wtyczka wielu adresów: '{0}' ma nieprawidłowy zapisany adres IP.</value>
+  </data>
+  <data name="MultiAddressInvalidSavedHostname" xml:space="preserve">
+    <value>Wtyczka wielu adresów: '{0}' ma nieprawidłową zapisaną nazwę hosta. Zostanie użyty zapisany adres IP.</value>
+  </data>
+  <data name="MultiAddressInvalidSavedHostnameNoFallback" xml:space="preserve">
+    <value>Wtyczka wielu adresów: '{0}' ma nieprawidłową zapisaną nazwę hosta i nie ma prawidłowego zastępczego adresu IP.</value>
+  </data>
+  <data name="MultiAddressHostnameNotResolved" xml:space="preserve">
+    <value>Wtyczka wielu adresów: nie udało się znaleźć adresu dla zapisanej nazwy hosta połączenia '{0}'.</value>
+  </data>
+  <data name="MultiAddressHostnameNotResolvedUsingIp" xml:space="preserve">
+    <value>Wtyczka wielu adresów: nie udało się znaleźć adresu dla zapisanej nazwy hosta połączenia '{0}'. Zostanie użyty zapisany adres IP.</value>
+  </data>
+  <data name="MultiAddressHostnameDidNotMatchIp" xml:space="preserve">
+    <value>Wtyczka wielu adresów: zapisana nazwa hosta połączenia '{0}' nie zgadza się z zapisanym adresem IP. Zostanie użyty zapisany adres IP.</value>
+  </data>
+  <data name="LogOff" xml:space="preserve">
+    <value>Wyloguj</value>
+  </data>
+  <data name="LogOffTabIconToolTip" xml:space="preserve">
+    <value>Wyloguj tę sesję</value>
+  </data>
+  <data name="ConfirmLogOffInstruction" xml:space="preserve">
+    <value>Wylogować {0}?</value>
+  </data>
+  <data name="ConfirmLogOffContent" xml:space="preserve">
+    <value>Niezapisana praca w tej sesji zostanie utracona.</value>
+  </data>
+  <data name="AskBeforeLogOff" xml:space="preserve">
+    <value>Pytaj przed wylogowaniem sesji</value>
+  </data>
+  <data name="LogOffFailed" xml:space="preserve">
+    <value>Nie udało się wylogować {0}</value>
+  </data>
   <data name="PluginNotAvailable" xml:space="preserve">
     <value>Wtyczka „{0}” nie jest dostępna. Sprawdź w Opcje &gt; Plugins, czy jest zainstalowana i włączona.</value>
+  </data>
+  <data name="NetworkConnectionType" xml:space="preserve">
+    <value>Typ połączenia sieciowego</value>
+  </data>
+  <data name="PropertyDescriptionNetworkConnectionType" xml:space="preserve">
+    <value>Szybkość połączenia, którą klient RDP zgłasza serwerowi. Przy każdym stałym typie serwer używa ustawień wyglądu tego połączenia (kolory, tapeta, motywy, wygładzanie czcionek, kompozycja pulpitu i inne opcje wizualne). Przy ustawieniu „Automatycznie wykryj jakość połączenia” serwer mierzy sieć i sam dobiera wygląd, pomijając te ustawienia.</value>
+  </data>
+  <data name="RdpNetworkModem" xml:space="preserve">
+    <value>Modem (56 Kb/s)</value>
+  </data>
+  <data name="RdpNetworkBroadbandLow" xml:space="preserve">
+    <value>Wolne łącze szerokopasmowe (256 Kb/s – 2 Mb/s)</value>
+  </data>
+  <data name="RdpNetworkSatellite" xml:space="preserve">
+    <value>Łącze satelitarne (2 Mb/s – 16 Mb/s, duże opóźnienia)</value>
+  </data>
+  <data name="RdpNetworkBroadbandHigh" xml:space="preserve">
+    <value>Szybkie łącze szerokopasmowe (2 Mb/s – 10 Mb/s)</value>
+  </data>
+  <data name="RdpNetworkWan" xml:space="preserve">
+    <value>WAN (co najmniej 10 Mb/s, duże opóźnienia)</value>
+  </data>
+  <data name="RdpNetworkLan" xml:space="preserve">
+    <value>LAN (co najmniej 10 Mb/s)</value>
+  </data>
+  <data name="RdpNetworkAutoDetect" xml:space="preserve">
+    <value>Automatycznie wykryj jakość połączenia</value>
   </data>
   <data name="PuttyHostnameIsOption" xml:space="preserve">
     <value>Połączenie anulowane: nazwa hosta nie może zaczynać się od „-”, bo PuTTY odczytałby ją jako opcję.</value>
@@ -2422,6 +3162,12 @@ Kanał nocny obejmuje wersje alfa, beta i RC (gotowe do wydania).</value>
   </data>
   <data name="PuttyLocalOptionsRefused" xml:space="preserve">
     <value>Połączenie anulowane: nie zezwolono na opcje PuTTY uruchamiające program lub zapisujące plik ({0}).</value>
+  </data>
+  <data name="PuttyPasswordPipeFailed" xml:space="preserve">
+    <value>Błąd podczas przekazywania hasła do PuTTY przez potok</value>
+  </data>
+  <data name="PuttyPasswordPipeTimedOut" xml:space="preserve">
+    <value>PuTTY nie odczytał hasła z potoku na czas; hasło nie zostało wysłane.</value>
   </data>
   <data name="UpdateSourceNotConfigured" xml:space="preserve">
     <value>Huherko Remote nie ma jeszcze własnego serwera aktualizacji, dlatego nie sprawdza aktualizacji. Nowych wersji szukaj na stronie projektu w serwisie GitHub.</value>
@@ -2434,5 +3180,8 @@ Kanał nocny obejmuje wersje alfa, beta i RC (gotowe do wydania).</value>
   </data>
   <data name="SourceCode" xml:space="preserve">
     <value>Kod źródłowy ({0})</value>
+  </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>Wersja {0}</value>
   </data>
 </root>

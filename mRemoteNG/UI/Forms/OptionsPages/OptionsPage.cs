@@ -28,7 +28,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         /// Indicates whether the settings on this page have been modified.
         /// </summary>
         [Browsable(false)]
-        public bool HasChanges { get; set; }
+        public virtual bool HasChanges { get; set; }
 
         #endregion
 

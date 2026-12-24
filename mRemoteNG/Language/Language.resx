@@ -255,6 +255,36 @@
   <data name="PluginsPageFolderNotFound" xml:space="preserve">
     <value>The selected plugin folder does not exist. You can save it now and make sure the shared or local path is available before the next rescan.</value>
   </data>
+  <data name="AddFolder" xml:space="preserve">
+    <value>Add folder</value>
+  </data>
+  <data name="PluginEnabled" xml:space="preserve">
+    <value>Enabled</value>
+  </data>
+  <data name="Plugin" xml:space="preserve">
+    <value>Plugin</value>
+  </data>
+  <data name="PluginId" xml:space="preserve">
+    <value>Id</value>
+  </data>
+  <data name="PluginVersion" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="PluginsPageTargetPanel" xml:space="preserve">
+    <value>Panel for selected plugin:</value>
+  </data>
+  <data name="PluginsPagePanelDefault" xml:space="preserve">
+    <value>Default (General)</value>
+  </data>
+  <data name="PluginsPageFolderMode" xml:space="preserve">
+    <value>Current folder type: {0}</value>
+  </data>
+  <data name="PluginsPageFolderModeDefault" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="PluginsPageFolderModeCustom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
   <data name="Connection" xml:space="preserve">
     <value>Connection</value>
   </data>
@@ -504,6 +534,9 @@ Starting with new connections file.</value>
   </data>
   <data name="EncryptCompleteConnectionFile" xml:space="preserve">
     <value>Completely encrypt connection file</value>
+  </data>
+  <data name="UseDpapiProtection" xml:space="preserve">
+    <value>Protect connections file with this Windows user account (DPAPI) — no master password, not portable to another PC or account</value>
   </data>
   <data name="LastIp" xml:space="preserve">
     <value>Last IP</value>
@@ -2157,6 +2190,15 @@ Huherko Remote will now quit and begin with the installation.</value>
   <data name="OptionsThemeChangeWarning" xml:space="preserve">
     <value>Warning: Restart is required to commit any theme configuration change.</value>
   </data>
+  <data name="ThemeChangedTitle" xml:space="preserve">
+    <value>Theme Changed</value>
+  </data>
+  <data name="ThemeChangedInstruction" xml:space="preserve">
+    <value>Restart Required.</value>
+  </data>
+  <data name="ThemeChangedContent" xml:space="preserve">
+    <value>Please restart Huherko Remote to apply the selected theme.</value>
+  </data>
   <data name="CouldNotFindExternalTool" xml:space="preserve">
     <value>Could not find external tool with name "{0}"</value>
   </data>
@@ -2866,6 +2908,267 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
   <data name="ColorName" xml:space="preserve">
     <value>Color Name</value>
   </data>
+  <data name="ThemeColor_Button_Background" xml:space="preserve">
+    <value>Button: background</value>
+  </data>
+  <data name="ThemeColor_Button_Border" xml:space="preserve">
+    <value>Button: border</value>
+  </data>
+  <data name="ThemeColor_Button_Foreground" xml:space="preserve">
+    <value>Button: text</value>
+  </data>
+  <data name="ThemeColor_Button_Hover_Background" xml:space="preserve">
+    <value>Button (hover): background</value>
+  </data>
+  <data name="ThemeColor_Button_Hover_Border" xml:space="preserve">
+    <value>Button (hover): border</value>
+  </data>
+  <data name="ThemeColor_Button_Hover_Foreground" xml:space="preserve">
+    <value>Button (hover): text</value>
+  </data>
+  <data name="ThemeColor_Button_Pressed_Background" xml:space="preserve">
+    <value>Button (pressed): background</value>
+  </data>
+  <data name="ThemeColor_Button_Pressed_Border" xml:space="preserve">
+    <value>Button (pressed): border</value>
+  </data>
+  <data name="ThemeColor_Button_Pressed_Foreground" xml:space="preserve">
+    <value>Button (pressed): text</value>
+  </data>
+  <data name="ThemeColor_Button_Disabled_Background" xml:space="preserve">
+    <value>Button (disabled): background</value>
+  </data>
+  <data name="ThemeColor_Button_Disabled_Border" xml:space="preserve">
+    <value>Button (disabled): border</value>
+  </data>
+  <data name="ThemeColor_Button_Disabled_Foreground" xml:space="preserve">
+    <value>Button (disabled): text</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Background" xml:space="preserve">
+    <value>Check box: background</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Border" xml:space="preserve">
+    <value>Check box: border</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Border_Hover" xml:space="preserve">
+    <value>Check box (hover): border</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Border_Pressed" xml:space="preserve">
+    <value>Check box (pressed): border</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Border_Disabled" xml:space="preserve">
+    <value>Check box (disabled): border</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Glyph" xml:space="preserve">
+    <value>Check box: check mark</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Glyph_Disabled" xml:space="preserve">
+    <value>Check box (disabled): check mark</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Text" xml:space="preserve">
+    <value>Check box: text</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Text_Disabled" xml:space="preserve">
+    <value>Check box (disabled): text</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Background" xml:space="preserve">
+    <value>Drop-down list: background</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Border" xml:space="preserve">
+    <value>Drop-down list: border</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Foreground" xml:space="preserve">
+    <value>Drop-down list: text</value>
+  </data>
+  <data name="ThemeColor_ComboBox_MouseOver_Border" xml:space="preserve">
+    <value>Drop-down list (hover): border</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Disabled_Background" xml:space="preserve">
+    <value>Drop-down list (disabled): background</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Disabled_Foreground" xml:space="preserve">
+    <value>Drop-down list (disabled): text</value>
+  </data>
+  <data name="ThemeColor_ComboBox_PopUp" xml:space="preserve">
+    <value>Drop-down list: pop-up list</value>
+  </data>
+  <data name="ThemeColor_ComboBox_PopUp_Border" xml:space="preserve">
+    <value>Drop-down list: pop-up list border</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Button_Background" xml:space="preserve">
+    <value>Drop-down list (button): background</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Button_Border" xml:space="preserve">
+    <value>Drop-down list (button): border</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Button_Foreground" xml:space="preserve">
+    <value>Drop-down list (button): text</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Button_MouseOver_Background" xml:space="preserve">
+    <value>Drop-down list (button, hover): background</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Button_MouseOver_Border" xml:space="preserve">
+    <value>Drop-down list (button, hover): border</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Button_MouseOver_Foreground" xml:space="preserve">
+    <value>Drop-down list (button, hover): text</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Button_Pressed_Background" xml:space="preserve">
+    <value>Drop-down list (button, pressed): background</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Button_Pressed_Foreground" xml:space="preserve">
+    <value>Drop-down list (button, pressed): text</value>
+  </data>
+  <data name="ThemeColor_CommandBarMenuDefault_Background" xml:space="preserve">
+    <value>Menu: background</value>
+  </data>
+  <data name="ThemeColor_CommandBarMenuDefault_Foreground" xml:space="preserve">
+    <value>Menu: text</value>
+  </data>
+  <data name="ThemeColor_Dialog_Background" xml:space="preserve">
+    <value>Dialog: background</value>
+  </data>
+  <data name="ThemeColor_Dialog_Foreground" xml:space="preserve">
+    <value>Dialog: text</value>
+  </data>
+  <data name="ThemeColor_ErrorText_Background" xml:space="preserve">
+    <value>Error text: background</value>
+  </data>
+  <data name="ThemeColor_ErrorText_Foreground" xml:space="preserve">
+    <value>Error text: text</value>
+  </data>
+  <data name="ThemeColor_WarningText_Background" xml:space="preserve">
+    <value>Warning text: background</value>
+  </data>
+  <data name="ThemeColor_WarningText_Foreground" xml:space="preserve">
+    <value>Warning text: text</value>
+  </data>
+  <data name="ThemeColor_GroupBox_Backgorund" xml:space="preserve">
+    <value>Group box: background</value>
+  </data>
+  <data name="ThemeColor_GroupBox_Foreground" xml:space="preserve">
+    <value>Group box: text</value>
+  </data>
+  <data name="ThemeColor_GroupBox_Line" xml:space="preserve">
+    <value>Group box: line</value>
+  </data>
+  <data name="ThemeColor_GroupBox_Disabled_Background" xml:space="preserve">
+    <value>Group box (disabled): background</value>
+  </data>
+  <data name="ThemeColor_GroupBox_Disabled_Foreground" xml:space="preserve">
+    <value>Group box (disabled): text</value>
+  </data>
+  <data name="ThemeColor_GroupBox_Disabled_Line" xml:space="preserve">
+    <value>Group box (disabled): line</value>
+  </data>
+  <data name="ThemeColor_List_Background" xml:space="preserve">
+    <value>List: background</value>
+  </data>
+  <data name="ThemeColor_List_Header_Background" xml:space="preserve">
+    <value>List header: background</value>
+  </data>
+  <data name="ThemeColor_List_Header_Foreground" xml:space="preserve">
+    <value>List header: text</value>
+  </data>
+  <data name="ThemeColor_List_Item_Background" xml:space="preserve">
+    <value>List item: background</value>
+  </data>
+  <data name="ThemeColor_List_Item_Border" xml:space="preserve">
+    <value>List item: border</value>
+  </data>
+  <data name="ThemeColor_List_Item_Foreground" xml:space="preserve">
+    <value>List item: text</value>
+  </data>
+  <data name="ThemeColor_List_Item_Selected_Background" xml:space="preserve">
+    <value>List item (selected): background</value>
+  </data>
+  <data name="ThemeColor_List_Item_Selected_Border" xml:space="preserve">
+    <value>List item (selected): border</value>
+  </data>
+  <data name="ThemeColor_List_Item_Selected_Foreground" xml:space="preserve">
+    <value>List item (selected): text</value>
+  </data>
+  <data name="ThemeColor_List_Item_Disabled_Background" xml:space="preserve">
+    <value>List item (disabled): background</value>
+  </data>
+  <data name="ThemeColor_List_Item_Disabled_Border" xml:space="preserve">
+    <value>List item (disabled): border</value>
+  </data>
+  <data name="ThemeColor_List_Item_Disabled_Foreground" xml:space="preserve">
+    <value>List item (disabled): text</value>
+  </data>
+  <data name="ThemeColor_ProgressBar_Background" xml:space="preserve">
+    <value>Progress bar: background</value>
+  </data>
+  <data name="ThemeColor_ProgressBar_Fill" xml:space="preserve">
+    <value>Progress bar: fill</value>
+  </data>
+  <data name="ThemeColor_ProgressBar_Fill_Warning" xml:space="preserve">
+    <value>Progress bar: fill (warning)</value>
+  </data>
+  <data name="ThemeColor_ProgressBar_Fill_Critical" xml:space="preserve">
+    <value>Progress bar: fill (critical)</value>
+  </data>
+  <data name="ThemeColor_Tab_Background" xml:space="preserve">
+    <value>Tab: background</value>
+  </data>
+  <data name="ThemeColor_Tab_Item_Background" xml:space="preserve">
+    <value>Tab item: background</value>
+  </data>
+  <data name="ThemeColor_Tab_Item_Foreground" xml:space="preserve">
+    <value>Tab item: text</value>
+  </data>
+  <data name="ThemeColor_Tab_Item_Disabled_Background" xml:space="preserve">
+    <value>Tab item (disabled): background</value>
+  </data>
+  <data name="ThemeColor_Tab_Item_Disabled_Foreground" xml:space="preserve">
+    <value>Tab item (disabled): text</value>
+  </data>
+  <data name="ThemeColor_TextBox_Background" xml:space="preserve">
+    <value>Text box: background</value>
+  </data>
+  <data name="ThemeColor_TextBox_Border" xml:space="preserve">
+    <value>Text box: border</value>
+  </data>
+  <data name="ThemeColor_TextBox_Foreground" xml:space="preserve">
+    <value>Text box: text</value>
+  </data>
+  <data name="ThemeColor_TextBox_Border_Focused" xml:space="preserve">
+    <value>Text box (focused): border</value>
+  </data>
+  <data name="ThemeColor_TextBox_Focused_Background" xml:space="preserve">
+    <value>Text box (focused): background</value>
+  </data>
+  <data name="ThemeColor_TextBox_Focused_Foreground" xml:space="preserve">
+    <value>Text box (focused): text</value>
+  </data>
+  <data name="ThemeColor_TextBox_Border_Disabled" xml:space="preserve">
+    <value>Text box (disabled): border</value>
+  </data>
+  <data name="ThemeColor_TextBox_Disabled_Background" xml:space="preserve">
+    <value>Text box (disabled): background</value>
+  </data>
+  <data name="ThemeColor_TextBox_Disabled_Foreground" xml:space="preserve">
+    <value>Text box (disabled): text</value>
+  </data>
+  <data name="ThemeColor_TreeView_Background" xml:space="preserve">
+    <value>Tree panel: background</value>
+  </data>
+  <data name="ThemeColor_TreeView_Foreground" xml:space="preserve">
+    <value>Tree panel: text</value>
+  </data>
+  <data name="ThemeColor_Treeview_SelectedItem_Active_Background" xml:space="preserve">
+    <value>Tree panel, selected item (active): background</value>
+  </data>
+  <data name="ThemeColor_Treeview_SelectedItem_Active_Foreground" xml:space="preserve">
+    <value>Tree panel, selected item (active): text</value>
+  </data>
+  <data name="ThemeColor_Treeview_SelectedItem_Inactive_Background" xml:space="preserve">
+    <value>Tree panel, selected item (inactive): background</value>
+  </data>
+  <data name="ThemeColor_Treeview_SelectedItem_Inactive_Foreground" xml:space="preserve">
+    <value>Tree panel, selected item (inactive): text</value>
+  </data>
   <data name="DatabaseConnectionManager" xml:space="preserve">
     <value>Database Connection Manager</value>
   </data>
@@ -3147,5 +3450,8 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
   </data>
   <data name="SourceCode" xml:space="preserve">
     <value>Source code ({0})</value>
+  </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>Version {0}</value>
   </data>
 </root>

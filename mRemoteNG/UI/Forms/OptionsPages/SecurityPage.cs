@@ -47,6 +47,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         {
             base.ApplyLanguage();
             chkEncryptCompleteFile.Text = Language.EncryptCompleteConnectionFile;
+            chkUseDpapiProtection.Text = Language.UseDpapiProtection;
             labelBlockCipher.Text = Language.EncryptionBlockCipherMode;
             labelEncryptionEngine.Text = Language.EncryptionEngine;
             labelKdfIterations.Text = Language.EncryptionKeyDerivationIterations;

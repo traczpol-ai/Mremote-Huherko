@@ -63,4 +63,11 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
   </ItemGroup>
+  <!-- The application keeps its translations in the folder Languages; the test host looks for them next to the assembly. -->
+  <Target Name="CopyTranslationsOfTheApplication" AfterTargets="Build">
+    <ItemGroup>
+      <ApplicationTranslation Include="..\mRemoteNG\bin\$(Platform)\$(Configuration)\Languages\**\mRemoteNG.resources.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ApplicationTranslation)" DestinationFiles="@(ApplicationTranslation->'$(OutDir)%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
 </Project>

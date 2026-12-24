@@ -8,6 +8,7 @@ using mRemoteNG.Config.Connections;
 using mRemoteNG.Config.ACL;
 using mRemoteNG.Security;
 using mRemoteNG.Resources.Language;
+using mRemoteNG.Themes;
 using System.Runtime.Versioning;
 
 namespace mRemoteNG.UI.Forms.OptionsPages
@@ -30,6 +31,24 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         {
             get => Language.strBackup;
             set { }
+        }
+
+        protected override void ApplyTheme()
+        {
+            base.ApplyTheme();
+            if (!ThemeManager.getInstance().ActiveAndExtended) return;
+
+            // The row and the column for administrators stand out from the options themselves.
+            ExtendedColorPalette palette = ThemeManager.getInstance().ActiveTheme.ExtendedPalette;
+            foreach (Control control in new Control[]
+                     {
+                         lblACL, lblBacupPageShowInOptionsMenu, pnlShowForUser, panel1, plBackupEnable, plBackupType,
+                         plBackupFrequency, plBackupNumber, plBackupNameFormat, plBackupLocation
+                     })
+            {
+                control.BackColor = palette.getColor("List_Header_Background");
+                control.ForeColor = palette.getColor("List_Header_Foreground");
+            }
         }
 
         public void Check4ACL()

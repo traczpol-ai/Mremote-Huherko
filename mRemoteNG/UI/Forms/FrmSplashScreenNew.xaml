@@ -17,7 +17,7 @@
                 <Run Text="Huherko" Foreground="#2DD4BF"/><Run Text=" Remote" Foreground="#E8EBEE"/>
             </TextBlock>
             <Label Name="lblLogoPartC" Content="Based on mRemoteNG" HorizontalAlignment="Center" VerticalAlignment="Top" Height="30" Margin="0,81,0,0" Width="410" HorizontalContentAlignment="Center" FontFamily="Segoe UI" FontSize="14" Foreground="#E8EBEE"/>
-            <Label Name="lblLogoPartD" Content="v.?.??.?" HorizontalAlignment="Center" VerticalAlignment="Top" Height="28" Margin="0,50,0,0" Width="442" FontFamily="Segoe UI" FontSize="16" Foreground="#E8EBEE"/>
+            <Label Name="lblLogoPartD" Content="v.?.??.?" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,50,0,0" Padding="5,3" Width="442" FontFamily="Segoe UI" FontSize="16" Foreground="#E8EBEE"/>
         </Grid>
     </Border>
 </Window>

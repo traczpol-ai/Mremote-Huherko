@@ -2668,6 +2668,267 @@ Huherko Remoteを終了してインストールを開始します</value>
   <data name="ColorName" xml:space="preserve">
     <value>色名</value>
   </data>
+  <data name="ThemeColor_Button_Background" xml:space="preserve">
+    <value>ボタン: 背景</value>
+  </data>
+  <data name="ThemeColor_Button_Border" xml:space="preserve">
+    <value>ボタン: 枠線</value>
+  </data>
+  <data name="ThemeColor_Button_Foreground" xml:space="preserve">
+    <value>ボタン: 文字</value>
+  </data>
+  <data name="ThemeColor_Button_Hover_Background" xml:space="preserve">
+    <value>ボタン (ホバー): 背景</value>
+  </data>
+  <data name="ThemeColor_Button_Hover_Border" xml:space="preserve">
+    <value>ボタン (ホバー): 枠線</value>
+  </data>
+  <data name="ThemeColor_Button_Hover_Foreground" xml:space="preserve">
+    <value>ボタン (ホバー): 文字</value>
+  </data>
+  <data name="ThemeColor_Button_Pressed_Background" xml:space="preserve">
+    <value>ボタン (押下): 背景</value>
+  </data>
+  <data name="ThemeColor_Button_Pressed_Border" xml:space="preserve">
+    <value>ボタン (押下): 枠線</value>
+  </data>
+  <data name="ThemeColor_Button_Pressed_Foreground" xml:space="preserve">
+    <value>ボタン (押下): 文字</value>
+  </data>
+  <data name="ThemeColor_Button_Disabled_Background" xml:space="preserve">
+    <value>ボタン (無効): 背景</value>
+  </data>
+  <data name="ThemeColor_Button_Disabled_Border" xml:space="preserve">
+    <value>ボタン (無効): 枠線</value>
+  </data>
+  <data name="ThemeColor_Button_Disabled_Foreground" xml:space="preserve">
+    <value>ボタン (無効): 文字</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Background" xml:space="preserve">
+    <value>チェックボックス: 背景</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Border" xml:space="preserve">
+    <value>チェックボックス: 枠線</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Border_Hover" xml:space="preserve">
+    <value>チェックボックス (ホバー): 枠線</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Border_Pressed" xml:space="preserve">
+    <value>チェックボックス (押下): 枠線</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Border_Disabled" xml:space="preserve">
+    <value>チェックボックス (無効): 枠線</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Glyph" xml:space="preserve">
+    <value>チェックボックス: チェック印</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Glyph_Disabled" xml:space="preserve">
+    <value>チェックボックス (無効): チェック印</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Text" xml:space="preserve">
+    <value>チェックボックス: 文字</value>
+  </data>
+  <data name="ThemeColor_CheckBox_Text_Disabled" xml:space="preserve">
+    <value>チェックボックス (無効): 文字</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Background" xml:space="preserve">
+    <value>ドロップダウン: 背景</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Border" xml:space="preserve">
+    <value>ドロップダウン: 枠線</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Foreground" xml:space="preserve">
+    <value>ドロップダウン: 文字</value>
+  </data>
+  <data name="ThemeColor_ComboBox_MouseOver_Border" xml:space="preserve">
+    <value>ドロップダウン (ホバー): 枠線</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Disabled_Background" xml:space="preserve">
+    <value>ドロップダウン (無効): 背景</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Disabled_Foreground" xml:space="preserve">
+    <value>ドロップダウン (無効): 文字</value>
+  </data>
+  <data name="ThemeColor_ComboBox_PopUp" xml:space="preserve">
+    <value>ドロップダウン: ポップアップ</value>
+  </data>
+  <data name="ThemeColor_ComboBox_PopUp_Border" xml:space="preserve">
+    <value>ドロップダウン: ポップアップ枠線</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Button_Background" xml:space="preserve">
+    <value>ドロップダウン (ボタン): 背景</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Button_Border" xml:space="preserve">
+    <value>ドロップダウン (ボタン): 枠線</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Button_Foreground" xml:space="preserve">
+    <value>ドロップダウン (ボタン): 文字</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Button_MouseOver_Background" xml:space="preserve">
+    <value>ドロップダウン (ボタン, ホバー): 背景</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Button_MouseOver_Border" xml:space="preserve">
+    <value>ドロップダウン (ボタン, ホバー): 枠線</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Button_MouseOver_Foreground" xml:space="preserve">
+    <value>ドロップダウン (ボタン, ホバー): 文字</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Button_Pressed_Background" xml:space="preserve">
+    <value>ドロップダウン (ボタン, 押下): 背景</value>
+  </data>
+  <data name="ThemeColor_ComboBox_Button_Pressed_Foreground" xml:space="preserve">
+    <value>ドロップダウン (ボタン, 押下): 文字</value>
+  </data>
+  <data name="ThemeColor_CommandBarMenuDefault_Background" xml:space="preserve">
+    <value>メニュー: 背景</value>
+  </data>
+  <data name="ThemeColor_CommandBarMenuDefault_Foreground" xml:space="preserve">
+    <value>メニュー: 文字</value>
+  </data>
+  <data name="ThemeColor_Dialog_Background" xml:space="preserve">
+    <value>ダイアログ: 背景</value>
+  </data>
+  <data name="ThemeColor_Dialog_Foreground" xml:space="preserve">
+    <value>ダイアログ: 文字</value>
+  </data>
+  <data name="ThemeColor_ErrorText_Background" xml:space="preserve">
+    <value>エラー表示: 背景</value>
+  </data>
+  <data name="ThemeColor_ErrorText_Foreground" xml:space="preserve">
+    <value>エラー表示: 文字</value>
+  </data>
+  <data name="ThemeColor_WarningText_Background" xml:space="preserve">
+    <value>警告表示: 背景</value>
+  </data>
+  <data name="ThemeColor_WarningText_Foreground" xml:space="preserve">
+    <value>警告表示: 文字</value>
+  </data>
+  <data name="ThemeColor_GroupBox_Backgorund" xml:space="preserve">
+    <value>グループ枠: 背景</value>
+  </data>
+  <data name="ThemeColor_GroupBox_Foreground" xml:space="preserve">
+    <value>グループ枠: 文字</value>
+  </data>
+  <data name="ThemeColor_GroupBox_Line" xml:space="preserve">
+    <value>グループ枠: 線</value>
+  </data>
+  <data name="ThemeColor_GroupBox_Disabled_Background" xml:space="preserve">
+    <value>グループ枠 (無効): 背景</value>
+  </data>
+  <data name="ThemeColor_GroupBox_Disabled_Foreground" xml:space="preserve">
+    <value>グループ枠 (無効): 文字</value>
+  </data>
+  <data name="ThemeColor_GroupBox_Disabled_Line" xml:space="preserve">
+    <value>グループ枠 (無効): 線</value>
+  </data>
+  <data name="ThemeColor_List_Background" xml:space="preserve">
+    <value>リスト: 背景</value>
+  </data>
+  <data name="ThemeColor_List_Header_Background" xml:space="preserve">
+    <value>リスト ヘッダー: 背景</value>
+  </data>
+  <data name="ThemeColor_List_Header_Foreground" xml:space="preserve">
+    <value>リスト ヘッダー: 文字</value>
+  </data>
+  <data name="ThemeColor_List_Item_Background" xml:space="preserve">
+    <value>リスト項目: 背景</value>
+  </data>
+  <data name="ThemeColor_List_Item_Border" xml:space="preserve">
+    <value>リスト項目: 枠線</value>
+  </data>
+  <data name="ThemeColor_List_Item_Foreground" xml:space="preserve">
+    <value>リスト項目: 文字</value>
+  </data>
+  <data name="ThemeColor_List_Item_Selected_Background" xml:space="preserve">
+    <value>リスト項目 (選択): 背景</value>
+  </data>
+  <data name="ThemeColor_List_Item_Selected_Border" xml:space="preserve">
+    <value>リスト項目 (選択): 枠線</value>
+  </data>
+  <data name="ThemeColor_List_Item_Selected_Foreground" xml:space="preserve">
+    <value>リスト項目 (選択): 文字</value>
+  </data>
+  <data name="ThemeColor_List_Item_Disabled_Background" xml:space="preserve">
+    <value>リスト項目 (無効): 背景</value>
+  </data>
+  <data name="ThemeColor_List_Item_Disabled_Border" xml:space="preserve">
+    <value>リスト項目 (無効): 枠線</value>
+  </data>
+  <data name="ThemeColor_List_Item_Disabled_Foreground" xml:space="preserve">
+    <value>リスト項目 (無効): 文字</value>
+  </data>
+  <data name="ThemeColor_ProgressBar_Background" xml:space="preserve">
+    <value>進捗バー: 背景</value>
+  </data>
+  <data name="ThemeColor_ProgressBar_Fill" xml:space="preserve">
+    <value>進捗バー: 塗り</value>
+  </data>
+  <data name="ThemeColor_ProgressBar_Fill_Warning" xml:space="preserve">
+    <value>進捗バー: 塗り (警告)</value>
+  </data>
+  <data name="ThemeColor_ProgressBar_Fill_Critical" xml:space="preserve">
+    <value>進捗バー: 塗り (危険)</value>
+  </data>
+  <data name="ThemeColor_Tab_Background" xml:space="preserve">
+    <value>タブ: 背景</value>
+  </data>
+  <data name="ThemeColor_Tab_Item_Background" xml:space="preserve">
+    <value>タブ項目: 背景</value>
+  </data>
+  <data name="ThemeColor_Tab_Item_Foreground" xml:space="preserve">
+    <value>タブ項目: 文字</value>
+  </data>
+  <data name="ThemeColor_Tab_Item_Disabled_Background" xml:space="preserve">
+    <value>タブ項目 (無効): 背景</value>
+  </data>
+  <data name="ThemeColor_Tab_Item_Disabled_Foreground" xml:space="preserve">
+    <value>タブ項目 (無効): 文字</value>
+  </data>
+  <data name="ThemeColor_TextBox_Background" xml:space="preserve">
+    <value>入力欄: 背景</value>
+  </data>
+  <data name="ThemeColor_TextBox_Border" xml:space="preserve">
+    <value>入力欄: 枠線</value>
+  </data>
+  <data name="ThemeColor_TextBox_Foreground" xml:space="preserve">
+    <value>入力欄: 文字</value>
+  </data>
+  <data name="ThemeColor_TextBox_Border_Focused" xml:space="preserve">
+    <value>入力欄 (フォーカス): 枠線</value>
+  </data>
+  <data name="ThemeColor_TextBox_Focused_Background" xml:space="preserve">
+    <value>入力欄 (フォーカス): 背景</value>
+  </data>
+  <data name="ThemeColor_TextBox_Focused_Foreground" xml:space="preserve">
+    <value>入力欄 (フォーカス): 文字</value>
+  </data>
+  <data name="ThemeColor_TextBox_Border_Disabled" xml:space="preserve">
+    <value>入力欄 (無効): 枠線</value>
+  </data>
+  <data name="ThemeColor_TextBox_Disabled_Background" xml:space="preserve">
+    <value>入力欄 (無効): 背景</value>
+  </data>
+  <data name="ThemeColor_TextBox_Disabled_Foreground" xml:space="preserve">
+    <value>入力欄 (無効): 文字</value>
+  </data>
+  <data name="ThemeColor_TreeView_Background" xml:space="preserve">
+    <value>ツリーパネル: 背景</value>
+  </data>
+  <data name="ThemeColor_TreeView_Foreground" xml:space="preserve">
+    <value>ツリーパネル: 文字</value>
+  </data>
+  <data name="ThemeColor_Treeview_SelectedItem_Active_Background" xml:space="preserve">
+    <value>ツリーパネル 選択項目 (アクティブ): 背景</value>
+  </data>
+  <data name="ThemeColor_Treeview_SelectedItem_Active_Foreground" xml:space="preserve">
+    <value>ツリーパネル 選択項目 (アクティブ): 文字</value>
+  </data>
+  <data name="ThemeColor_Treeview_SelectedItem_Inactive_Background" xml:space="preserve">
+    <value>ツリーパネル 選択項目 (非アクティブ): 背景</value>
+  </data>
+  <data name="ThemeColor_Treeview_SelectedItem_Inactive_Foreground" xml:space="preserve">
+    <value>ツリーパネル 選択項目 (非アクティブ): 文字</value>
+  </data>
   <data name="DatabaseConnectionManager" xml:space="preserve">
     <value>データベース接続マネージャー</value>
   </data>

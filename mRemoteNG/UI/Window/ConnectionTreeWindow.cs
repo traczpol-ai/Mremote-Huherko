@@ -48,7 +48,9 @@ namespace mRemoteNG.UI.Window
             PlaceSearchBar(Settings.Default.PlaceSearchBarAboveConnectionTree);
             SetMenuEventHandlers();
             SetConnectionTreeEventHandlers();
+            // The settings live as long as the program: without this, they still reach the tree of a closed window.
             Settings.Default.PropertyChanged += OnAppSettingsChanged;
+            Disposed += (_, _) => Settings.Default.PropertyChanged -= OnAppSettingsChanged;
             ApplyLanguage();
         }
 
@@ -101,7 +103,7 @@ namespace mRemoteNG.UI.Window
             mMenSort.ToolTipText = Language.Sort;
             mMenFavorites.ToolTipText = Language.Favorites;
 
-            txtSearch.Text = Language.SearchPrompt;
+            txtSearch.ShowPrompt();
         }
 
         internal void RefreshUiLanguage()

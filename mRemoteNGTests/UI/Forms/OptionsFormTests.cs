@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Threading;
 using System.Windows.Forms;
+using mRemoteNG.UI.Forms.OptionsPages;
 using mRemoteNGTests.TestHelpers;
 using System.Linq;
 
@@ -75,6 +76,27 @@ namespace mRemoteNGTests.UI.Forms
                     Assert.That(optionsPage.HasChanges, Is.True);
                 }
             }
+        }
+
+        [Test]
+        public void LookingAtEveryPageIsNotAChange()
+        {
+            ListView pages = _optionsForm.FindControl<ListView>("lstOptionPages");
+            Panel pnlMain = _optionsForm.FindControl<Panel>("pnlMain");
+
+            Assert.Multiple(() =>
+            {
+                for (int i = 0; i < pages.Items.Count; i++)
+                {
+                    pages.SelectedIndices.Clear();
+                    pages.Items[i].Selected = true;
+                    Application.DoEvents();
+
+                    OptionsPage page = (OptionsPage)pnlMain.Controls[0];
+                    Assert.That(page.PageName, Is.EqualTo(pages.Items[i].Text));
+                    Assert.That(page.HasChanges, Is.False, page.PageName);
+                }
+            });
         }
 
         [Test]
