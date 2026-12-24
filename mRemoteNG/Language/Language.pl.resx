@@ -1922,6 +1922,17 @@ Huherko Remote zostanie teraz zamknięty i rozpocznie instalację.</value>
   <data name="ServerNotAccessible" xml:space="preserve">
     <value>Serwer '{0}' nie był dostępny.</value>
   </data>
+  <data name="SqlServerOdbcDriverMissing" xml:space="preserve">
+    <value>Na tym komputerze nie ma sterownika Microsoft ODBC Driver 18 for SQL Server. Jest potrzebny do połączenia z Microsoft SQL Server, ale nie jest częścią tego programu.
+
+Zainstaluj wersję x64 ze strony Microsoftu i spróbuj ponownie:
+{0}
+
+Ustawienia i połączenia nie zostały zmienione.</value>
+  </data>
+  <data name="SqlServerOdbcDriverMissingShort" xml:space="preserve">
+    <value>Brak sterownika Microsoft ODBC Driver 18 for SQL Server.</value>
+  </data>
   <data name="ConnectionSuccessful" xml:space="preserve">
     <value>Nawiązano połączenie</value>
   </data>
