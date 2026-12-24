@@ -1,7 +1,4 @@
-﻿using Amazon.EC2.Model;
-using System;
-
-namespace ExternalConnectors.AWS
+﻿namespace ExternalConnectors.AWS
 {
     public class InstanceInfo
     {
@@ -10,12 +7,12 @@ namespace ExternalConnectors.AWS
         public string Status { get; }
         public string PublicIP { get; }
         public string PrivateIP { get; }
-        public InstanceInfo(Instance instance, string name)
+        public InstanceInfo(string instanceId, string name, int? stateCode, string? publicIp, string? privateIp)
         {
-            InstanceId = instance.InstanceId;
+            InstanceId = instanceId;
             Name = name;
 
-            switch(instance.State.Code)
+            switch(stateCode)
             {
                 case 0: Status = "Pending"; break;
                 case 16: Status = "Running"; break;
@@ -26,8 +23,8 @@ namespace ExternalConnectors.AWS
                 default: Status = "Unknown"; break;
             };
 
-            PublicIP = instance.PublicIpAddress ?? "";
-            PrivateIP = instance.PrivateIpAddress ?? "";
+            PublicIP = publicIp ?? "";
+            PrivateIP = privateIp ?? "";
 
         }
     }

@@ -3,7 +3,7 @@ using System.IO;
 using System.Runtime.Versioning;
 using System.Security;
 using System.Security.Cryptography;
-using Microsoft.Data.Sqlite;
+using HuherkoRemote.Config.Sqlite;
 using HuherkoRemote.Security;
 
 namespace HuherkoRemote.Config.UserProfiles
@@ -37,14 +37,17 @@ namespace HuherkoRemote.Config.UserProfiles
             _encryptionKey = encryptionKey.Copy();
             _encryptionKey.MakeReadOnly();
             _accessLevel = accessLevel;
-            _connection = new SqliteConnection(new SqliteConnectionStringBuilder
+            _connection = new SqliteConnection(databasePath);
+            try
             {
-                DataSource = databasePath,
-                Mode = SqliteOpenMode.ReadWriteCreate,
-                Pooling = false
-            }.ToString());
-            _connection.Open();
-            Initialize();
+                _connection.Open();
+                Initialize();
+            }
+            catch
+            {
+                Dispose();
+                throw;
+            }
         }
 
         public string Load()

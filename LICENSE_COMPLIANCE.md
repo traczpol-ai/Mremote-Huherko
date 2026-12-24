@@ -69,7 +69,6 @@ version and claims nothing about the code of others.
 | License | Components |
 |-|-|
 | MIT, BSD-3-Clause, public domain | Most packages, PuTTY |
-| Apache-2.0 | AWSSDK, log4net, SQLitePCLRaw |
 | GPL-2.0-only as declared | VncSharpCore |
 | GPL-2.0-only with the Universal FOSS Exception | MySql.Data |
 | Microsoft Reciprocal License | WiX Toolset, only in the installer |
@@ -92,10 +91,9 @@ GPL 3, which needs:
   mistake. The mRemoteNG project can confirm that.
 - MySql.Data to allow it. Its Universal FOSS Exception may cover it; that needs a legal check.
 
-### R2. Apache License 2.0 (critical if the application is GPL 2 only)
-Both the [Free Software Foundation](https://www.gnu.org/l/license-list.html) and the
-[Apache Software Foundation](https://apache.org/licenses/GPL-compatibility.html) describe Apache 2.0 as usable together with GPL 3
-but not with GPL 2. If the application can be used under GPL 3, this question is settled too.
+### R2. Apache License 2.0 (settled in 1.78.3)
+Apache 2.0 does not fit GPL 2. The four components under it (VaultSharp, the AWS SDK, log4net and SQLitePCLRaw) were replaced, by code of
+this project or, for the log, by NLog (BSD-3-Clause).
 
 ### R3. Closed Microsoft library (settled in 1.78.3)
 Microsoft.Data.SqlClient.SNI.runtime, which came under the Microsoft Software License Terms without source code, is no longer part of
@@ -124,9 +122,14 @@ Nobody built the file again to compare it.
 GPL 2 asks for them in the changed files. mRemoteNG never had them, and Git shows the author and date of every change. GPL 3 only asks
 for a notice in the work, which `README.md` and `Licenses\README.txt` have.
 
+### SQLite (settled in 1.78.3)
+Microsoft.Data.Sqlite (MIT) needs SQLitePCLRaw (Apache 2.0). Both were replaced by code of this project in
+`HuherkoRemote/Config/Sqlite`, which calls the C interface of SQLite directly. The native library `e_sqlite3.dll` comes from the package
+`SQLite` on nuget.org, which was part of the application before, has no dependencies and declares SQLite as public domain. SourceGear
+builds it from the source code of SQLite; it is not the file that sqlite.org offers, so the checksums there do not apply to it.
+
 ### R7. Settled: NOTICE files of Apache packages
-The packages of log4net, the AWS SDK and SQLitePCLRaw contain neither their license nor their NOTICE. Both now come from their source
-repositories (`licenses/package-texts`).
+The packages that came without their license or NOTICE (log4net, the AWS SDK and SQLitePCLRaw) are no longer used.
 
 ### R8. WiX Toolset 7 (settled)
 The installer is built with WiX packages that the build makes from the source code of WiX, unchanged and under the Microsoft
@@ -172,6 +175,7 @@ files of WiX. It now uses the standard ones unchanged.
 - The logo of mRemoteNG was replaced everywhere in the application and the installer by one made for this project. The pictures in the
   documentation still show mRemoteNG.
 - VaultSharp (Apache 2.0) was replaced by code of this project that uses the public HTTP API of HashiCorp Vault and OpenBao.
+- The AWS SDK (Apache 2.0) was replaced by code of this project that uses the public Query API of Amazon EC2 and Signature Version 4.
 - The start menu entries License and Credits of the installer led to files that did not exist. They work now.
 
 ## Assessment

@@ -103,9 +103,9 @@ MIT License
 Copyright © 2018 @roken and @lextm (formerly Weifen Luo)  
 MIT License
 
-**[log4net](http://logging.apache.org/log4net/)**  
-Copyright © 2001-2015 The Apache Software Foundation  
-Apache License Version 2.0
+**[NLog](https://nlog-project.org/)**  
+Copyright © 2004-2024 Jaroslaw Kowalski, Kim Christensen, Julian Verdurmen  
+BSD 3-Clause License
 
 **[PuTTY](http://www.chiark.greenend.org.uk/~sgtatham/putty/)**  
 Copyright © 1997-2017 Simon Tatham  
