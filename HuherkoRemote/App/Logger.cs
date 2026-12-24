@@ -1,15 +1,16 @@
 ﻿using System;
+using System.Globalization;
 using System.IO;
 using System.Net;
 using System.Runtime.Versioning;
+using System.Threading;
 using System.Windows.Forms;
-using log4net;
-using log4net.Appender;
-using log4net.Config;
-using log4net.Layout;
-using log4net.Repository;
-using log4net.Repository.Hierarchy;
+using System.Xml;
 using HuherkoRemote.App.Info;
+using HuherkoRemote.App.Logging;
+using NLog;
+using NLog.Common;
+using NLog.Config;
 
 namespace HuherkoRemote.App
 {
@@ -18,11 +19,17 @@ namespace HuherkoRemote.App
     {
         public static readonly Logger Instance = new();
 
-        internal const string SyslogAppenderName = "SyslogAppender";
+        internal const string ConfigFileName = "nlog.config";
+        internal const string FileTargetName = "LogFile";
+        internal const string SyslogTargetName = "Syslog";
 
-        private IAppender? _fileAppender;
+        // Not the global one of NLog, which would look for configuration files in other folders by itself.
+        private readonly LogFactory _factory = new();
 
-        public ILog Log { get; private set; } = null!; // initialized via SetLogPath() called from the constructor
+        private LoggingConfiguration _configuration = new();
+        private RollingLogFileTarget _fileTarget;
+
+        public NLog.Logger Log { get; private set; }
 
         public static string DefaultLogPath => BuildLogFilePath();
 
@@ -33,7 +40,9 @@ namespace HuherkoRemote.App
 
         private void Initialize()
         {
-            XmlConfigurator.Configure(LogManager.CreateRepository("HuherkoRemote"));
+            _factory.Setup().SetupExtensions(extensions => extensions
+                .RegisterTarget<RollingLogFileTarget>("RollingLogFile")
+                .RegisterLayoutRenderer("log-thread", _ => GetThreadName()));
 
             if (string.IsNullOrEmpty(Properties.OptionsNotificationsPage.Default.LogFilePath))
             {
@@ -45,89 +54,93 @@ namespace HuherkoRemote.App
 
         public void SetLogPath(string path)
         {
-            ILoggerRepository repository = LogManager.GetRepository("HuherkoRemote");
-
             // Not the current directory, which is another one when the application is started by, for example,
             // the installer or a script. Without the configuration nothing is logged.
-            XmlConfigurator.Configure(repository, new FileInfo(Path.Combine(AppContext.BaseDirectory, "log4net.config")));
+            _configuration = LoadConfiguration(Path.Combine(AppContext.BaseDirectory, ConfigFileName));
 
-            IAppender[] appenders = repository.GetAppenders();
+            _fileTarget = _configuration.FindTargetByName<RollingLogFileTarget>(FileTargetName);
+            if (_fileTarget != null)
+                _fileTarget.FilePath = string.IsNullOrEmpty(path) ? null : Path.GetFullPath(path, AppContext.BaseDirectory);
 
-            foreach (IAppender appender in appenders)
-            {
-                if (appender is not RollingFileAppender fileAppender) continue;
-                if (fileAppender is not { Name: "LogFileAppender" }) continue;
-                _fileAppender = fileAppender;
-            }
-
-            if (_fileAppender is RollingFileAppender storedFileAppender)
-            {
-                storedFileAppender.File = path;
-                storedFileAppender.ActivateOptions();
-            }
+            _factory.Configuration = _configuration;
+            Log = _factory.GetLogger("Logger");
 
             ConfigureSyslog();
+        }
 
-            Log = LogManager.GetLogger("HuherkoRemote", "Logger");
+        /// <summary>Reads the configuration file. If that fails, the application runs without a log.</summary>
+        internal LoggingConfiguration LoadConfiguration(string file)
+        {
+            try
+            {
+                // NLog would read a changed file by itself, but not the path of the log, which is in the options.
+                return new XmlLoggingConfiguration(file, _factory) { AutoReload = false };
+            }
+            catch (Exception ex) when (ex is NLogConfigurationException or XmlException or IOException or UnauthorizedAccessException)
+            {
+                InternalLogger.Error(ex, "The log configuration {0} cannot be read", file);
+                return new LoggingConfiguration(_factory);
+            }
         }
 
         /// <summary>
-        /// Adds or removes the syslog appender on the "HuherkoRemote" repository based on the
-        /// current notification options. When enabled, log messages are forwarded to the
-        /// configured remote syslog server via UDP (RFC 3164).
+        /// Adds or removes the syslog target based on the current notification options. When enabled, log messages are
+        /// forwarded to the configured remote syslog server via UDP (RFC 3164) instead of being written to the log file.
         /// </summary>
         public void ConfigureSyslog()
         {
-            if (LogManager.GetRepository("HuherkoRemote") is not Hierarchy hierarchy)
-                return;
-
-            log4net.Repository.Hierarchy.Logger root = hierarchy.Root;
-
-            // Remove any previously attached syslog appender so settings changes take effect.
-            if (root.GetAppender(SyslogAppenderName) is IAppender existing)
-            {
-                root.RemoveAppender(existing);
-                if (existing is IDisposable disposable)
-                    disposable.Dispose();
-            }
+            // Remove any previously added syslog target so settings changes take effect.
+            if (_configuration.FindTargetByName(SyslogTargetName) != null)
+                _configuration.RemoveTarget(SyslogTargetName);
 
             bool enabled = Properties.OptionsNotificationsPage.Default.LogToSyslog;
             string host = Properties.OptionsNotificationsPage.Default.SyslogServerHost;
             int port = Properties.OptionsNotificationsPage.Default.SyslogServerPort;
 
-            if (!enabled)
+            Exception error = null;
+            if (enabled)
             {
-                RestoreFileAppender(root);
-                return;
+                try
+                {
+                    AddSyslogTarget(BuildSyslogTarget(host, port));
+                }
+                catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or System.Net.Sockets.SocketException)
+                {
+                    Properties.OptionsNotificationsPage.Default.LogToSyslog = false;
+                    enabled = false;
+                    error = ex;
+                }
             }
 
-            try
-            {
-                RemoteSyslogAppender appender = BuildSyslogAppender(host, port);
-                root.AddAppender(appender);
-                if (root.GetAppender("LogFileAppender") is IAppender fileAppender)
-                    root.RemoveAppender(fileAppender);
-            }
-            catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or System.Net.Sockets.SocketException)
-            {
-                Properties.OptionsNotificationsPage.Default.LogToSyslog = false;
-                RestoreFileAppender(root);
-                LogManager.GetLogger("HuherkoRemote", "Logger").Warn("Syslog has been disabled because its server endpoint is invalid.", ex);
-            }
+            if (_fileTarget != null)
+                _fileTarget.Suspended = enabled;
+            _factory.ReconfigExistingLoggers();
 
-            hierarchy.Configured = true;
+            if (error != null)
+                Log.Warn(error, "Syslog has been disabled because its server endpoint is invalid.");
         }
 
-        private void RestoreFileAppender(log4net.Repository.Hierarchy.Logger root)
+        /// <summary>Gives the target the messages of the log file, with the levels and filters set for it in the configuration file.</summary>
+        private void AddSyslogTarget(SyslogTarget target)
         {
-            if (_fileAppender != null && root.GetAppender("LogFileAppender") == null)
-                root.AddAppender(_fileAppender);
+            _configuration.AddTarget(target);
+
+            bool added = false;
+            foreach (LoggingRule rule in _configuration.LoggingRules)
+            {
+                if (_fileTarget == null || !rule.Targets.Contains(_fileTarget)) continue;
+                rule.Targets.Add(target);
+                added = true;
+            }
+
+            if (!added)
+                _configuration.AddRule(LogLevel.Debug, LogLevel.Fatal, target);
         }
 
         /// <summary>
-        /// Builds and activates a <see cref="RemoteSyslogAppender"/> targeting the given host and port.
+        /// Builds a <see cref="SyslogTarget"/> for the given host and port.
         /// </summary>
-        internal static RemoteSyslogAppender BuildSyslogAppender(string host, int port)
+        internal static SyslogTarget BuildSyslogTarget(string host, int port)
         {
             if (port is < 1 or > 65535)
                 throw new ArgumentOutOfRangeException(nameof(port), "Syslog port must be between 1 and 65535.");
@@ -136,22 +149,17 @@ namespace HuherkoRemote.App
             if (addresses.Length == 0)
                 throw new InvalidOperationException("The syslog server host did not resolve to an IP address.");
 
-            var layout = new PatternLayout("%-6level- %message");
-            layout.ActivateOptions();
-
-            var appender = new RemoteSyslogAppender
-            {
-                Name = SyslogAppenderName,
-                RemoteAddress = addresses[0],
-                RemotePort = port,
-                Facility = RemoteSyslogAppender.SyslogFacility.User,
-                Identity = new PatternLayout(SettingsFileInfo.DataFolderName),
-                Layout = layout
-            };
-            appender.ActivateOptions();
-            return appender;
+            return new SyslogTarget(SyslogTargetName, new IPEndPoint(addresses[0], port), SettingsFileInfo.DataFolderName);
         }
 
+        /// <summary>The name of the thread, or its number if it has none of its own: those of the thread pool share theirs.</summary>
+        private static string GetThreadName()
+        {
+            Thread thread = Thread.CurrentThread;
+            return string.IsNullOrEmpty(thread.Name) || thread.Name.StartsWith(".NET ", StringComparison.Ordinal)
+                ? thread.ManagedThreadId.ToString(CultureInfo.InvariantCulture)
+                : thread.Name;
+        }
 
         private static string BuildLogFilePath()
         {
