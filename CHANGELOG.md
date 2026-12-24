@@ -47,7 +47,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - fixed closed windows staying in memory and still following theme changes
 - fixed the MSI installer leaving out files that the application needs
 - fixed the MSI installer ending with error 1603 on computers with .NET Framework 3.5: the installer no longer contains or needs any .NET Framework code
-- the MSI installer now checks for Windows 10 version 1809 or newer, which mRemoteNG needs, instead of Windows 7 updates
+- the MSI installer no longer offers to install on Windows 7 and 8, where .NET 11 does not run
 - fixed upgrades with the MSI installer keeping libraries whose file version is the same or higher
 ### Added
 - Network Connection Type setting for RDP connections (Appearance). It defaults to Modem, the type every RDP connection has used since 1.77 so that the server applies the connection's colors, wallpaper, font smoothing and other visual options (#323). "Detect connection quality automatically" lets the server measure the network and choose those itself, as 1.76 did. Saved in connection files and CSV exports, read from "connection type" in imported .rdp files; not stored in SQL databases yet

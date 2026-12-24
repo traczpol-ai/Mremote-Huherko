@@ -14,10 +14,6 @@
     <Property Id="INSTALLDIR">
       <RegistrySearch Id="mRemoteNGRegistry" Type="raw" Root="HKLM" Key="Software\mRemoteNG" Name="InstallDir" />
     </Property>
-    <!-- Windows Installer itself reports every Windows since 8.1 as version 6.3. -->
-    <Property Id="WINDOWSBUILD" Secure="yes">
-      <RegistrySearch Id="WindowsBuildNumber" Type="raw" Root="HKLM" Key="SOFTWARE\Microsoft\Windows NT\CurrentVersion" Name="CurrentBuildNumber" />
-    </Property>
     <Icon Id="AppIcon.ico" SourceFile="Resources\AppIcon.ico" />
     <CustomActionRef Id="SaveCmdlineINSTALLDIR" />
 
@@ -29,8 +25,8 @@
     </UI>
 
     <Launch Condition="Privileged" Message="!(loc.Install_NeedToBeAdminToInstall)" />
-    <!-- The oldest Windows that the application is built for, see SupportedOSPlatformVersion in mRemoteNG.csproj. -->
-    <Launch Condition="Installed OR (IGNOREPREREQUISITES = 1) OR (WINDOWSBUILD &gt;= 17763)" Message="!(loc.Install_OSVersionRequirement)" />
+    <!-- The oldest Windows in README.md. Windows Installer reports every later one as version 6.3 too. -->
+    <Launch Condition="Installed OR (IGNOREPREREQUISITES = 1) OR (VersionNT64 &gt;= 603)" Message="!(loc.Install_OSVersionRequirement)" />
 
     <Feature Id="F.MinimalFeature" Title="$(var.ProductName)" ConfigurableDirectory="INSTALLDIR" Display="expand" Level="1" AllowAbsent="no">
       <ComponentGroupRef Id="MandatoryComponents" Primary="yes" />
