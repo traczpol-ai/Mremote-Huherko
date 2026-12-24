@@ -1,5 +1,4 @@
-﻿using System;
-using System.Runtime.Versioning;
+﻿using System.Runtime.Versioning;
 using mRemoteNG.App.Info;
 
 namespace mRemoteNG.UI.Forms
@@ -14,21 +13,14 @@ namespace mRemoteNG.UI.Forms
         public FrmSplashScreenNew()
         {
             InitializeComponent();
-            LoadFont();
             lblLogoPartD.HorizontalContentAlignment = System.Windows.HorizontalAlignment.Center;
-            lblLogoPartD.Content = $@"v. {GeneralAppInfo.ApplicationVersion} - 'Fructus temporum'";
+            lblLogoPartD.Content = $@"v. {GeneralAppInfo.ApplicationVersion}";
         }
         public static FrmSplashScreenNew GetInstance()
         {
             //instance == null
             instance ??= new FrmSplashScreenNew();
             return instance;
-        }
-
-        void LoadFont()
-        {
-            lblLogoPartA.FontFamily = new System.Windows.Media.FontFamily(new Uri("pack://application:,,,/"), "./UI/Font/#HandelGotDBol");
-            lblLogoPartB.FontFamily = new System.Windows.Media.FontFamily(new Uri("pack://application:,,,/"), "./UI/Font/#HandelGotDBol");
         }
     }
 }

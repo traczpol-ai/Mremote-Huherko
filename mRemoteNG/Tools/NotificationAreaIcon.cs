@@ -2,6 +2,7 @@
 using System.Linq;
 using System.Windows.Forms;
 using mRemoteNG.App;
+using mRemoteNG.App.Info;
 using mRemoteNG.Connection;
 using mRemoteNG.Container;
 using mRemoteNG.Properties;
@@ -47,8 +48,8 @@ namespace mRemoteNG.Tools
 
                 _nI = new NotifyIcon
                 {
-                    Text = @"mRemoteNG",
-                    BalloonTipText = @"mRemoteNG",
+                    Text = GeneralAppInfo.DisplayName,
+                    BalloonTipText = GeneralAppInfo.DisplayName,
                     Icon = Properties.Resources.mRemoteNG_Icon,
                     ContextMenuStrip = _cMen,
                     Visible = true
