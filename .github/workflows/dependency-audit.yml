@@ -23,7 +23,7 @@ jobs:
             dotnet restore $p -p:Platform=x64 | Select-Object -Last 3
             foreach ($k in '--vulnerable','--deprecated','--outdated') {
               Write-Host "@@@ $p $k"
-              if ($k -eq '--outdated') { dotnet list $p package $k } else { dotnet list $p package $k --include-transitive }
+              if ($k -eq '--outdated') { dotnet list $p package $k --include-transitive } else { dotnet list $p package $k --include-transitive }
             }
           }
           Write-Host '@@ bundled'
