@@ -159,7 +159,7 @@ namespace mRemoteNG.UI.Forms
             cboFileFormat.Items.Add(new ExportFormat(SaveFormat.mRCSV));
             cboFileFormat.SelectedIndex = 0;
             ApplyTheme();
-            ThemeManager.getInstance().ThemeChanged += ApplyTheme;
+            ThemeManager.getInstance().SubscribeUntilDisposed(this, ApplyTheme);
             ApplyLanguage();
         }
 

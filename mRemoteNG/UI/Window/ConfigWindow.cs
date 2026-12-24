@@ -460,7 +460,7 @@ namespace mRemoteNG.UI.Window
         private void Config_Load(object sender, EventArgs e)
         {
             _themeManager = ThemeManager.getInstance();
-            _themeManager.ThemeChanged += ApplyTheme;
+            _themeManager.SubscribeUntilDisposed(this, ApplyTheme);
             ApplyTheme();
             AddToolStripItems();
             _pGrid.HelpVisible = Settings.Default.ShowConfigHelpText;

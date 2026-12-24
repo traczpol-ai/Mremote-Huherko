@@ -30,7 +30,7 @@ namespace mRemoteNG.UI.Controls
         {
             InitializeComponent();
             _themeManager = ThemeManager.getInstance();
-            _themeManager.ThemeChanged += ApplyTheme;
+            _themeManager.SubscribeUntilDisposed(this, ApplyTheme);
             ApplyTheme();
         }
 

@@ -14,7 +14,6 @@
     <PackageReference Include="Azure.Core" />
     <PackageReference Include="BouncyCastle.Cryptography" />
     <PackageReference Include="ConsoleControl" />
-    <PackageReference Include="Microsoft.ApplicationInsights" />
     <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" />
     <PackageReference Include="Microsoft.Bcl.Cryptography" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Binder" />
@@ -24,9 +23,6 @@
     <PackageReference Include="Microsoft.Testing.Platform" />
     <PackageReference Include="NSubstitute" />
     <PackageReference Include="NUnit" />
-    <PackageReference Include="NUnit.Console" />
-    <PackageReference Include="NUnit.ConsoleRunner" />
-    <PackageReference Include="NUnit.Extension.TeamCityEventListener" />
     <PackageReference Include="NUnit.Runners" />
     <PackageReference Include="NUnit3TestAdapter" />
     <PackageReference Include="coverlet.collector">

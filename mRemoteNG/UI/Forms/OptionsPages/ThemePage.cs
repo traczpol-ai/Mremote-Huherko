@@ -32,7 +32,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             _themeManager = ThemeManager.getInstance();
             if (!_themeManager.ThemingActive) return;
             _themeManager = ThemeManager.getInstance();
-            _themeManager.ThemeChanged += ApplyTheme;
+            _themeManager.SubscribeUntilDisposed(this, ApplyTheme);
             _oriActiveTheming = _themeManager.ThemingActive;
         }
 

@@ -14,7 +14,7 @@ namespace mRemoteNG.UI.Controls.PageSequence
 
         public SequencedControl()
         {
-            ThemeManager.getInstance().ThemeChanged += ApplyTheme;
+            ThemeManager.getInstance().SubscribeUntilDisposed(this, ApplyTheme);
             InitializeComponent();
         }
 

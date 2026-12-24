@@ -79,7 +79,7 @@ namespace mRemoteNG.UI.Window
         {
             //work on the theme change
             _themeManager = ThemeManager.getInstance();
-            _themeManager.ThemeChanged += ApplyTheme;
+            _themeManager.SubscribeUntilDisposed(this, ApplyTheme);
             ApplyTheme();
 
             txtSearch.Multiline = true;
