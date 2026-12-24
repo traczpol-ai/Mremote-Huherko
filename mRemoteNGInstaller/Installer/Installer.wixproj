@@ -1,5 +1,7 @@
-<Project Sdk="WixToolset.Sdk/7.0.1">
+<!-- This version of WiX is built from source by ..\WiX\Build-Wix.ps1 and exists nowhere else. -->
+<Project Sdk="WixToolset.Sdk/7.0.1-src.1">
   <PropertyGroup>
+    <!-- The code of WiX stops without this value. The agreement itself is about the released binaries, see ..\WiX\README.md. -->
     <AcceptEula>wix7</AcceptEula>
     <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
     <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>

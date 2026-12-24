@@ -289,3 +289,4 @@ InstallerProjects/Installer/Resources/License.rtf
 /.cr/personal/FavoritesList
 
 !packages/VncSharpCore.2.0.0.nupkg
+!/mRemoteNGInstaller/WiX/packages/.gitkeep

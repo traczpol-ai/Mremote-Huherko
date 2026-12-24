@@ -61,8 +61,10 @@ Remove-Item env:Platform, env:MSBuildSDKsPath, env:DOTNET_MSBUILD_SDK_RESOLVER_C
 $env:NUGET_PACKAGES = Join-Path $WorkDir 'nuget'
 $env:NUGET_HTTP_CACHE_PATH = Join-Path $WorkDir 'http'
 
+# Warnings are errors, as in the build of WiX. Only a vulnerability that becomes known later in a library of WiX stays a warning.
 function Invoke-Build([string] $Project, [string[]] $Options) {
-    Invoke-Tool msbuild (@((Join-Path $root "src\$Project"), '-p:Configuration=Release', '-nologo', '-m', '-warnaserror', '-verbosity:minimal') + $Options)
+    Invoke-Tool msbuild (@((Join-Path $root "src\$Project"), '-p:Configuration=Release', '-nologo', '-m', '-warnaserror',
+        '-warnnotaserror:NU1901;NU1902;NU1903;NU1904', '-verbosity:minimal') + $Options)
 }
 function Invoke-Pack([string] $Project) { Invoke-Build $Project '-restore', '-t:Pack' }
 function Invoke-NativeBuild([string] $Project, [string] $PackageTarget) {
