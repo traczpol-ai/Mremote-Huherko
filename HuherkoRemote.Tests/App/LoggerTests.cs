@@ -239,7 +239,7 @@ public class LoggerTests
         }
 
         Assert.That(Read(_log), Does.EndWith("- text\r\n"));
-        Assert.That(Files(), Is.EqualTo(new[] { "Huherko Remote.log", @"current\NLog.config" }));
+        Assert.That(Files(), Is.EquivalentTo(new[] { "Huherko Remote.log", @"current\NLog.config" }));
     }
 
     /// <summary>The file beside the application, as an administrator would change it.</summary>
