@@ -39,6 +39,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - fixed commands failing in WSL sessions with "$'...\r': command not found", and an unhandled exception when Enter was pressed before the first output of a console
 - the right mouse button now copies the selection or pastes in WSL, PowerShell and Terminal consoles
 - fixed the MSI installer leaving out files that the application needs
+- fixed the MSI installer ending with error 1603 on computers with .NET Framework 3.5
+- fixed the MSI installer installing a newer build of the same version as a second product, and keeping libraries whose file version is the same or higher
 ### Added
 - Log off for connection tabs: click the tab's icon, or choose Log off in the tab's right-click menu, to end the remote session instead of only disconnecting. RDP types Win+R, `shutdown /l /f`, Enter into the Windows session, a forced log off that closes open programs (so not while it is locked; keys follow the client's keyboard layout); SSH, Telnet and rlogin type `exit`. It asks first, with No as the default; Options > Advanced > "Ask before logging off a session" turns the question back on after "Do not show this message again"
 - #3581: before a connection file is first saved in a newer format, which older versions of mRemoteNG cannot open, a copy of it is kept in its earlier format, named after that format (e.g. confCons.xml.v2.6.bak), and the pruning of rolling backups never deletes it

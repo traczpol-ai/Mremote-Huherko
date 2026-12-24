@@ -9,6 +9,8 @@
     <OutputType>Package</OutputType>
     <Cultures>en-US</Cultures>
     <SuppressPdbOutput>true</SuppressPdbOutput>
+    <!-- ICE61 objects to every upgrade of the same version, which MajorUpgrade in mRemoteNG.wxs allows on purpose. -->
+    <SuppressIces>ICE61</SuppressIces>
     <DefineConstants>InstallerSolutionDir=$(MSBuildProjectDirectory)\..\..\;HarvestPath=$(MSBuildProjectDirectory)\..\..\mRemoteNG\bin\x64\$(Configuration)</DefineConstants>
     <DefineConstants Condition="Exists('$(MSBuildProjectDirectory)\..\..\mRemoteNG\bin\x64\$(Configuration)\Plugins')">$(DefineConstants);HasPluginsFolder=yes</DefineConstants>
     <OutputPath>bin\$(Platform)\$(Configuration)\</OutputPath>
