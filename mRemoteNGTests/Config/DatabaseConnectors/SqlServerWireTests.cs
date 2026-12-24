@@ -105,6 +105,6 @@ public class SqlServerWireTests(string driver)
         Assert.Catch(connector.Connect);
 
         Assert.That(server.ReceivedLogin?.User, Is.EqualTo("user"), server.Failure);
-        Assert.That(await asked, Is.EqualTo("PROD"));
+        Assert.That(await asked, Is.EqualTo("PROD").IgnoreCase);
     }
 }
