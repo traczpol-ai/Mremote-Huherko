@@ -17,6 +17,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $installDir = Join-Path $env:ProgramFiles 'mRemoteNG'
+$plugins = 'mRp.ARD', 'mRp.AWS', 'mRp.MultiAddress', 'mRp.PortScan', 'mRp.SshTransfer'
 $problems = [System.Collections.Generic.List[string]]::new()
 
 function Invoke-Msi([string] $Action, [string] $Target) {
@@ -79,7 +80,7 @@ foreach ($file in Get-ChildItem $installDir -File -Recurse) {
     if ((Get-Hash $file.FullName) -ne (Get-Hash $built)) { $problems.Add("$relative differs from the build") }
 }
 Write-Host "Compared $compared installed files with the build"
-foreach ($required in @('mRemoteNG.exe', 'mRemoteNG.dll', 'PuTTYNG.exe') + $ChangedFiles) {
+foreach ($required in @('mRemoteNG.exe', 'mRemoteNG.dll', 'PuTTYNG.exe') + $ChangedFiles + $plugins.ForEach({ "Plugins\$_.dll" })) {
     if (!(Test-Path (Join-Path $installDir $required))) { $problems.Add("$required is missing after the upgrade") }
 }
 
@@ -93,6 +94,14 @@ else { Write-Host "Running, window title: '$($app.MainWindowTitle)'"; $app.Kill(
 $crashes = @(Get-WinEvent -FilterHashtable @{ LogName = 'Application'; ProviderName = '.NET Runtime', 'Application Error'; StartTime = $started } -ErrorAction Ignore |
     Where-Object { $_.Message -like '*mRemoteNG*' })
 if ($crashes.Count -gt 0) { $problems.Add("The application crashed: $($crashes[0].Message)") }
+
+$log = Get-ChildItem $env:LOCALAPPDATA, $env:APPDATA, $installDir -Filter 'mRemoteNG*.log' -File -Recurse -ErrorAction Ignore |
+    Where-Object LastWriteTime -ge $started | Select-Object -First 1
+$logLines = if ($log) { @(Get-Content $log.FullName) } else { @() }
+foreach ($plugin in $plugins) {
+    if (!($logLines -match "Loaded plugin '$([regex]::Escape($plugin))'")) { $problems.Add("The application did not load the plugin $plugin") }
+}
+$logLines | Where-Object { $_ -match 'plugin' -or $_ -match 'ERROR' } | Write-Host
 
 Write-Host '4. Uninstall'
 foreach ($product in $products) { Invoke-Msi '/x' $product.PSChildName }

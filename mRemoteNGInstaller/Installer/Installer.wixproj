@@ -10,7 +10,6 @@
     <Cultures>en-US</Cultures>
     <SuppressPdbOutput>true</SuppressPdbOutput>
     <DefineConstants>InstallerSolutionDir=$(MSBuildProjectDirectory)\..\..\;HarvestPath=$(MSBuildProjectDirectory)\..\..\mRemoteNG\bin\x64\$(Configuration)</DefineConstants>
-    <DefineConstants Condition="Exists('$(MSBuildProjectDirectory)\..\..\mRemoteNG\bin\x64\$(Configuration)\Plugins')">$(DefineConstants);HasPluginsFolder=yes</DefineConstants>
     <DefineConstants Condition="'$(TestProductVersion)' != ''">$(DefineConstants);ProductVersion=$(TestProductVersion)</DefineConstants>
     <OutputPath>bin\$(Platform)\$(Configuration)\</OutputPath>
     <IntermediateOutputPath>obj\$(Platform)\$(Configuration)\</IntermediateOutputPath>
@@ -28,6 +27,14 @@
     <Content Include="Resources\Installer_Header.png" />
     <Content Include="Resources\Installer_Side.png" />
   </ItemGroup>
+
+  <!-- WiX packs whatever is in the build output, so a plugin that was not built would be left out without a word. -->
+  <ItemGroup>
+    <BundledPlugin Include="mRp.ARD;mRp.AWS;mRp.MultiAddress;mRp.PortScan;mRp.SshTransfer" />
+  </ItemGroup>
+  <Target Name="CheckBundledPlugins" BeforeTargets="BeforeBuild">
+    <Error Condition="!Exists('$(MSBuildProjectDirectory)\..\..\mRemoteNG\bin\x64\$(Configuration)\Plugins\%(BundledPlugin.Identity).dll')" Text="The plugin %(BundledPlugin.Identity) is not in the application output. Build mRemoteNG.Plugins.proj after mRemoteNG.csproj." />
+  </Target>
 
   <Target Name="RunInstallerPostBuild" AfterTargets="Build" Condition="'$(APPVEYOR_BUILD_FOLDER)' != ''">
     <Exec Command='powershell.exe -ExecutionPolicy Bypass -File "$(InstallerSolutionDir)Tools\postbuild_installer.ps1" -SolutionDir "$(InstallerSolutionDir)\\" -TargetDir "$(TargetDir)" -TargetFileName "mRemoteNG.exe" -ConfigurationName "$(Configuration)" -CertificatePath "$(CertPath)" -CertificatePassword "$(CertPassword)" -ExcludeFromSigning "PuTTYNG.exe"' />
