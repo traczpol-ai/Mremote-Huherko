@@ -15,9 +15,6 @@ also contains the .NET runtime (MIT, .NET Foundation and contributors), whose no
 
 | Package | License | Copyright or authors | Source |
 |-|-|-|-|
-| AWSSDK.Core | Apache-2.0 | Amazon Web Services | https://github.com/aws/aws-sdk-net/ |
-| AWSSDK.EC2 | Apache-2.0 | Amazon Web Services | https://github.com/aws/aws-sdk-net/ |
-| AWSSDK.Extensions.Numerics | Apache-2.0 | Amazon Web Services | https://github.com/aws/aws-sdk-net/ |
 | BouncyCastle.Cryptography | MIT | Copyright © Legion of the Bouncy Castle Inc. 2000-2026 | https://www.bouncycastle.org/stable/nuget/csharp/website |
 | ConsoleControl | MIT | Copyright © Dave Kerr 2019 | https://github.com/dwmkerr/consolecontrol |
 | ConsoleControlAPI | MIT | Copyright © Dave Kerr 2019 | https://github.com/dwmkerr/consolecontrol |
@@ -46,7 +43,6 @@ also contains the .NET runtime (MIT, .NET Foundation and contributors), whose no
 | SSH.NET | MIT | Copyright © Renci 2010-2026 | - |
 | System.Data.Odbc | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | System.IdentityModel.Tokens.Jwt | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet |
-| System.IO.Hashing | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | System.Management | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | VncSharpCore | GPL-2.0-only | The mRemoteNG Team, David Humphrey | https://github.com/mRemoteNG/VncSharpCore |
 | ZstdSharp.Port | MIT | Copyright Oleg Stepanischev 2026 | https://github.com/oleg-st/ZstdSharp |

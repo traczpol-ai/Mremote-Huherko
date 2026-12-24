@@ -69,7 +69,7 @@ version and claims nothing about the code of others.
 | License | Components |
 |-|-|
 | MIT, BSD-3-Clause, public domain | Most packages, PuTTY |
-| Apache-2.0 | AWSSDK, log4net, SQLitePCLRaw |
+| Apache-2.0 | log4net, SQLitePCLRaw |
 | GPL-2.0-only as declared | VncSharpCore |
 | GPL-2.0-only with the Universal FOSS Exception | MySql.Data |
 | GPL-3.0-or-later | ObjectListView |
@@ -125,7 +125,7 @@ GPL 2 asks for them in the changed files. mRemoteNG never had them, and Git show
 for a notice in the work, which `README.md` and `Licenses\README.txt` have.
 
 ### R7. Settled: NOTICE files of Apache packages
-The packages of log4net, the AWS SDK and SQLitePCLRaw contain neither their license nor their NOTICE. Both now come from their source
+The packages of log4net and SQLitePCLRaw contain neither their license nor their NOTICE. Both now come from their source
 repositories (`licenses/package-texts`).
 
 ### R8. WiX Toolset 7 (settled)
@@ -170,6 +170,7 @@ files of WiX. It now uses the standard ones unchanged.
 - The logo of mRemoteNG was replaced everywhere in the application and the installer by one made for this project. The pictures in the
   documentation still show mRemoteNG.
 - VaultSharp (Apache 2.0) was replaced by code of this project that uses the public HTTP API of HashiCorp Vault and OpenBao.
+- The AWS SDK (Apache 2.0) was replaced by code of this project that uses the public Query API of Amazon EC2 and Signature Version 4.
 - The start menu entries License and Credits of the installer led to files that did not exist. They work now.
 
 ## Assessment

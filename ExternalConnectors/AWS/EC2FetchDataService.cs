@@ -1,7 +1,4 @@
-﻿using Amazon;
-using Amazon.EC2;
-using Amazon.EC2.Model;
-using Microsoft.Win32;
+﻿using Microsoft.Win32;
 
 namespace ExternalConnectors.AWS
 {
@@ -32,44 +29,9 @@ namespace ExternalConnectors.AWS
             if (timeSpan.TotalMinutes < 1 && lastData != null)
                 return lastData;
 
-            //AWSConfigs.AWSRegion = AWSConnectionData.region;
-            AWSConfigs.AWSRegion = region;
-            string awsAccessKeyId = AWSConnectionData.awsKeyID;
-            string awsSecretAccessKey = AWSConnectionData.awsKey;
-
-            var _client = new AmazonEC2Client(awsAccessKeyId, awsSecretAccessKey, RegionEndpoint.EUCentral1);
-            bool done = false;
-
-            List<InstanceInfo> instanceList = new();
-            var request = new DescribeInstancesRequest();
-            while (!done)
-            {
-                DescribeInstancesResponse response = await _client.DescribeInstancesAsync(request);
-
-                foreach (var reservation in response.Reservations)
-                {
-                    foreach (var instance in reservation.Instances)
-                    {
-                        string vmname = "";
-                        foreach (var tag in instance.Tags)
-                        {
-                            if (tag.Key == "Name")
-                            {
-                                vmname = tag.Value;
-                            }
-                        }
-                        InstanceInfo inf = new(instance, vmname);
-                        instanceList.Add(inf);
-                    }
-                }
-
-                request.NextToken = response.NextToken;
-
-                if (response.NextToken == null)
-                {
-                    done = true;
-                }
-            }
+            // The region of the connection has never had an effect here: the client was always made for this one.
+            using Ec2Client client = new(AWSConnectionData.awsKeyID, AWSConnectionData.awsKey, "eu-central-1");
+            List<InstanceInfo> instanceList = await client.DescribeInstancesAsync();
 
             lastData = instanceList.OrderBy(x => x.Name).ToList();
             lastFetch = DateTime.Now;
