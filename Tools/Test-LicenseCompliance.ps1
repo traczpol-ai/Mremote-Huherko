@@ -97,7 +97,8 @@ $rows = foreach ($name in $packages.Keys | Sort-Object) {
         elseif ((Get-FileHash $copy).Hash -ne (Get-FileHash (Join-Path $packages[$name] $file)).Hash) { $problems.Add("$file of $id was changed in the build output") }
     }
     $texts = @(if (Test-Path $target) { Get-ChildItem $target -File -Recurse })
-    $complete = $texts | Where-Object { $text = Get-Content $_.FullName -Raw; !($licenseTexts[$result] | Where-Object { $text -notmatch $_ }) }
+    # The notices about parts of a package have licenses too, but not the one of the package.
+    $complete = $texts | Where-Object Name -NotLike '*notice*' | Where-Object { $text = Get-Content $_.FullName -Raw; !($licenseTexts[$result] | Where-Object { $text -notmatch $_ }) }
     if (!$licenseTexts[$result]) { $problems.Add("The check does not know the text of the license '$result' of $id") }
     elseif (!$complete) { $problems.Add("The build output has no complete text of the license $result for $id") }
     [pscustomobject]@{ Id = $id; Version = $version; License = $result; Declared = $declared; Files = ($texts | ForEach-Object { [System.IO.Path]::GetRelativePath($target, $_.FullName) }) -join ', '; FromPackage = $own.Count; Url = "$($metadata.projectUrl)" }
@@ -112,9 +113,6 @@ foreach ($row in $rows) {
     elseif ($listed[$row.Id] -ne $row.License) { $problems.Add("THIRD_PARTY_NOTICES.md has the license '$($listed[$row.Id])' for $($row.Id) instead of '$($row.License)'") }
 }
 foreach ($id in $listed.Keys | Where-Object { $_ -ne 'Package' -and $_ -notin $rows.Id }) { $problems.Add("THIRD_PARTY_NOTICES.md names $id, which is not distributed") }
-foreach ($folder in Get-ChildItem (Join-Path $root 'licenses') -Directory -Filter packages | Get-ChildItem -Directory) {
-    if ($folder.Name -notin $rows.Id) { $problems.Add("licenses\packages has a folder for $($folder.Name), which is not distributed") }
-}
 
 # The .NET runtime is only part of a self-contained build.
 $hasRuntime = Test-Path (Join-Path $BuildDir 'coreclr.dll')

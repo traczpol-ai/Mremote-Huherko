@@ -44,7 +44,7 @@ namespace mRemoteNG.UI.Dialogs
                 form.StartPosition = FormStartPosition.CenterScreen;
 
             form.ShowDialog(owner);
-            return form.Answer;
+            return form.GetAnswer();
         }
     }
 

@@ -72,8 +72,8 @@ namespace mRemoteNG.UI.Dialogs
             PerformLayout();
         }
 
-        /// <summary>What closing the window means, until something is chosen</summary>
-        public TaskAnswer Answer => new(Button, Command, _checkBox?.Checked == true);
+        /// <summary>What was chosen. Until then, what closing the window means.</summary>
+        public TaskAnswer GetAnswer() => new(Button, Command, _checkBox?.Checked == true);
 
         private DialogResult Button { get; set; } = DialogResult.Cancel;
 

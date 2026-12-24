@@ -35,7 +35,7 @@ public class TaskPromptTests
 
         form.AcceptButton.PerformClick();
 
-        Assert.That(form.Answer, Is.EqualTo(new TaskAnswer(expected, -1, false)));
+        Assert.That(form.GetAnswer(), Is.EqualTo(new TaskAnswer(expected, -1, false)));
         Assert.That(form.Visible, Is.False);
     }
 
@@ -50,18 +50,18 @@ public class TaskPromptTests
 
         form.Close();
 
-        Assert.That(form.Answer.Button, Is.EqualTo(expected));
+        Assert.That(form.GetAnswer().Button, Is.EqualTo(expected));
     }
 
     [Test]
     public void ACommandIsReportedByItsPosition()
     {
         using TaskPromptForm form = Open(new TaskPrompt("No file") { Commands = ["Create", "Open", "Exit"] });
-        Assert.That(form.Answer.Command, Is.EqualTo(-1));
+        Assert.That(form.GetAnswer().Command, Is.EqualTo(-1));
 
         All<Button>(form).Single(button => button.Text == "Open").PerformClick();
 
-        Assert.That(form.Answer.Command, Is.EqualTo(1));
+        Assert.That(form.GetAnswer().Command, Is.EqualTo(1));
     }
 
     [Test]
@@ -72,7 +72,7 @@ public class TaskPromptTests
         All<CheckBox>(form).Single().Checked = true;
         form.AcceptButton.PerformClick();
 
-        Assert.That(form.Answer, Is.EqualTo(new TaskAnswer(DialogResult.Yes, -1, true)));
+        Assert.That(form.GetAnswer(), Is.EqualTo(new TaskAnswer(DialogResult.Yes, -1, true)));
     }
 
     [Test]

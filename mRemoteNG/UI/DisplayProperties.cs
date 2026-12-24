@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
+using System.Drawing.Imaging;
 using System.Runtime.Versioning;
 using mRemoteNG.Tools;
 using mRemoteNG.UI.GraphicsUtilities;
@@ -70,11 +71,13 @@ namespace mRemoteNG.UI
             Bitmap scaled = new(ScaleWidth(image.Width), ScaleHeight(image.Height));
             scaled.SetResolution(image.HorizontalResolution, image.VerticalResolution);
 
-            // Half a pixel of offset keeps the edges of the image from being mixed with the empty space around it.
+            // Mirrored at its edges, the image is not mixed with the empty space around it there.
+            using ImageAttributes mirrored = new();
+            mirrored.SetWrapMode(WrapMode.TileFlipXY);
             using Graphics canvas = Graphics.FromImage(scaled);
             canvas.PixelOffsetMode = PixelOffsetMode.Half;
             canvas.InterpolationMode = InterpolationMode.HighQualityBicubic;
-            canvas.DrawImage(image, new Rectangle(Point.Empty, scaled.Size));
+            canvas.DrawImage(image, new Rectangle(Point.Empty, scaled.Size), 0, 0, image.Width, image.Height, GraphicsUnit.Pixel, mirrored);
             return scaled;
         }
 
