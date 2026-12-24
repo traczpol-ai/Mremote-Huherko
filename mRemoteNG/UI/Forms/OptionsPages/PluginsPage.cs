@@ -175,14 +175,17 @@ namespace mRemoteNG.UI.Forms.OptionsPages
                 AutoSize = true,
                 Padding = new Padding(6)
             };
-            headerPanel.Controls.Add(_lblExplanation);
-            headerPanel.Controls.Add(folderLayout);
-            headerPanel.Controls.Add(_lblFolderMode);
-            headerPanel.Controls.Add(_lblFolderWarning);
+            // Docking starts with the control added last: that one gets the topmost place.
             headerPanel.Controls.Add(pluginOverrideLayout);
+            headerPanel.Controls.Add(_lblFolderWarning);
+            headerPanel.Controls.Add(_lblFolderMode);
+            headerPanel.Controls.Add(folderLayout);
+            headerPanel.Controls.Add(_lblExplanation);
 
-            Controls.Add(headerPanel);
+            // The list fills what the header leaves free. Added last, it would fill the whole page and
+            // the header would cover its column titles and first rows.
             Controls.Add(_lvPlugins);
+            Controls.Add(headerPanel);
 
             ApplyTheme();
         }
@@ -250,13 +253,15 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             HasChanges = false;
         }
 
-        private void LoadPluginEntries()
+        private void LoadPluginEntries() => ShowPluginEntries(Runtime.PluginService.GetPluginCatalog());
+
+        internal void ShowPluginEntries(IEnumerable<PluginCatalogEntry> entries)
         {
             _lvPlugins.BeginUpdate();
             try
             {
                 _lvPlugins.Items.Clear();
-                foreach (PluginCatalogEntry entry in Runtime.PluginService.GetPluginCatalog())
+                foreach (PluginCatalogEntry entry in entries)
                 {
                     string pluginPanel = Runtime.PluginService.GetPluginTargetPanel(entry.PluginId, string.Empty);
                     string displayPanel = string.IsNullOrWhiteSpace(pluginPanel) || string.Equals(pluginPanel, "General", StringComparison.OrdinalIgnoreCase)
