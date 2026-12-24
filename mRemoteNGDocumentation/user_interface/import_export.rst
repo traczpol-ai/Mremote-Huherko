@@ -2,7 +2,7 @@
 Import/Export
 *************
 
-You can import or export your connections to mRemoteNG. Imports can be done in various
+You can import or export your connections to Huherko Remote. Imports can be done in various
 different ways. See below for more information.
 
 Import
@@ -10,7 +10,7 @@ Import
 
 Import from File
 ----------------
-Opens a normal file load dialog to open a exported xml or csv file for mRemoteNG.
+Opens a normal file load dialog to open a exported xml or csv file for Huherko Remote.
 See Export to file further down this page for information on exporting your connections.
 
 The same dialog also reads files from other tools:

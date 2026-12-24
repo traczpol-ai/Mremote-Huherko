@@ -7,7 +7,7 @@ Why
 ---
 
 The connections file (``confCons.xml``) is normally encrypted with a password-derived AES key.
-If you never set a master password, mRemoteNG falls back to a **fixed, publicly-known default
+If you never set a master password, Huherko Remote falls back to a **fixed, publicly-known default
 password**. Anyone who gets a copy of your ``confCons.xml`` — backed up somewhere, copied,
 exfiltrated — can decrypt every stored connection password in it within seconds using publicly
 available tools.
@@ -30,7 +30,7 @@ Open **Options → Security** and check **"Protect connections file with this Wi
 
 The next time connections are saved, the file is re-written with DPAPI protection and a new
 ``KeyProtection="Dpapi"`` marker on the root ``<Connections>`` element. Opening it afterwards
-needs no master-password dialog at all — mRemoteNG detects the marker and unprotects the file
+needs no master-password dialog at all — Huherko Remote detects the marker and unprotects the file
 directly.
 
 What gets encrypted

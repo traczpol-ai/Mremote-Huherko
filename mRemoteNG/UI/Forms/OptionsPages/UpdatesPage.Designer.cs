@@ -72,7 +72,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             lblUpdatesExplanation.Padding = new System.Windows.Forms.Padding(3, 0, 0, 0);
             lblUpdatesExplanation.Size = new System.Drawing.Size(610, 38);
             lblUpdatesExplanation.TabIndex = 0;
-            lblUpdatesExplanation.Text = "mRemoteNG can periodically connect to the mRemoteNG website to check for updates.";
+            lblUpdatesExplanation.Text = "Huherko Remote can periodically connect to the Huherko Remote website to check for updates.";
             // 
             // pnlUpdateCheck
             // 

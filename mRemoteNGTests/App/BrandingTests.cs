@@ -1,0 +1,58 @@
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using mRemoteNG.App.Info;
+using mRemoteNG.Resources.Language;
+using NUnit.Framework;
+
+namespace mRemoteNGTests.App;
+
+public class BrandingTests
+{
+    private static readonly Assembly Application = typeof(GeneralAppInfo).Assembly;
+
+    [Test]
+    public void TheAssemblyHasTheNameThatIsShownToTheUser()
+    {
+        Assert.Multiple(() =>
+        {
+            Assert.That(Application.GetCustomAttribute<AssemblyProductAttribute>()!.Product, Is.EqualTo(GeneralAppInfo.DisplayName));
+            Assert.That(Application.GetCustomAttribute<AssemblyTitleAttribute>()!.Title, Is.EqualTo(GeneralAppInfo.DisplayName));
+        });
+    }
+
+    [Test]
+    public void TheOriginalAuthorsAreStillNamed()
+    {
+        Assert.Multiple(() =>
+        {
+            Assert.That(GeneralAppInfo.Copyright, Does.Contain("mRemoteNG Dev Team").And.Contain("Riley McArdle").And.Contain("Felix Deimel"));
+            Assert.That(Language.AboutOrigin, Does.Contain("mRemoteNG"));
+        });
+    }
+
+    // Plugins, scripts, satellite assemblies and user.config depend on it.
+    [Test]
+    public void TheAssemblyKeepsItsName() => Assert.That(Application.GetName().Name, Is.EqualTo("mRemoteNG"));
+
+    [TestCase(GeneralAppInfo.DisplayName)]
+    [TestCase("")]
+    [TestCase(null)]
+    public void TheDataStaysInTheFolderOfMRemoteNG(string productName) =>
+        Assert.That(SettingsFileInfo.GetDataFolderName(productName), Is.EqualTo("mRemoteNG Connection Manager"));
+
+    [Test]
+    public void AnotherProgramGetsAFolderOfItsOwn() =>
+        Assert.That(SettingsFileInfo.GetDataFolderName("Microsoft.TestHost"), Is.EqualTo("Microsoft.TestHost"));
+
+    [Test]
+    public void AdministratorPoliciesStayWhereTheyAre() =>
+        Assert.That(WindowsRegistryInfo.RootKey, Is.EqualTo(@"SOFTWARE\mRemoteNG"));
+
+    [Test]
+    public void TheIconThatConnectionFilesNameIsStillThere()
+    {
+        string icons = Path.Combine(Path.GetDirectoryName(Application.Location)!, "Icons");
+        Assert.That(Directory.EnumerateFiles(icons, "*.ico").Select(Path.GetFileNameWithoutExtension), Does.Contain("mRemoteNG"));
+    }
+}

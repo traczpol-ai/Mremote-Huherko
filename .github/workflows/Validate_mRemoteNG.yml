@@ -1,7 +1,7 @@
 # Build and test validation for every pull request, stacked ones included, and
 # for pushes to the main branches. Windows x64 only. The workflow needs no write permission and no
 # secrets, so it also works for pull requests opened from forks.
-name: Validate mRemoteNG
+name: Validate Huherko Remote
 
 on:
   pull_request:
@@ -162,6 +162,37 @@ jobs:
 
           if ($failed.Count -gt 0) { throw "Plugin tests failed: $($failed -join ', ')" }
 
+      # Checks the notices and the license of every package in the application and its plugins.
+      - name: Check license compliance
+        if: ${{ !cancelled() && steps.build_plugins.outcome == 'success' }}
+        run: .\Tools\Test-LicenseCompliance.ps1 -BuildDir mRemoteNG\bin\x64\Release -ReportPath (Join-Path $env:RUNNER_TEMP 'license-report.md')
+
+      - name: Check packages for known vulnerabilities
+        if: ${{ !cancelled() && steps.build_plugins.outcome == 'success' }}
+        run: |
+          foreach ($project in 'mRemoteNG\mRemoteNG.csproj', 'mRemoteNG.Plugins.sln') {
+            $output = dotnet list $project package --vulnerable --include-transitive --format json
+            if ($LASTEXITCODE -ne 0) { $output | Write-Host; throw "Listing the packages of $project failed with exit code $LASTEXITCODE" }
+            $result = $output | Out-String | ConvertFrom-Json -AsHashtable
+            $result.problems | ForEach-Object { Write-Host $_.text }
+            $frameworks = @($result.projects | Where-Object { $_.frameworks } | ForEach-Object { $_.frameworks })
+            $found = @($frameworks | ForEach-Object { $_.topLevelPackages; $_.transitivePackages } | Where-Object { $_.vulnerabilities })
+            Write-Host "$project`: $(@($result.projects).Count) projects, $($found.Count) vulnerable packages"
+            if ($found.Count -gt 0) {
+              $found | ForEach-Object { Write-Host "  $($_.id) $($_.resolvedVersion) $($_.vulnerabilities.advisoryurl -join ' ')" }
+              throw "$project uses packages with known vulnerabilities"
+            }
+          }
+
+      - name: Upload license report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: license-report
+          path: ${{ runner.temp }}/license-report.md
+          if-no-files-found: warn
+          retention-days: 90
+
       - name: Upload test results
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -174,7 +205,7 @@ jobs:
   installer:
     name: Installer (x64, non-blocking)
     runs-on: windows-2025
-    timeout-minutes: 30
+    timeout-minutes: 45
     # Non-blocking until the installer build has proven reliable on hosted
     # runners. Do not add this job to the required status checks meanwhile.
     continue-on-error: true
@@ -328,35 +359,46 @@ jobs:
           }
           Write-Host 'The MSI contains every required application file.'
 
-      # The second MSI stands for an older version: one library has other content under
-      # the same file version, one has a higher file
-      # version, and there is one file more.
-      - name: Test installation, upgrade and removal
+      # Builds the last version that was called mRemoteNG from its own source, for a real upgrade. In it one
+      # library has other content under the same file version, one has a higher file version, and there is one file more.
+      - name: Build the mRemoteNG version to upgrade from
         run: |
-          $output = 'mRemoteNGInstaller\Installer\bin\x64\Release'
-          $buildDir = (Resolve-Path 'mRemoteNG\bin\x64\Release').Path
-          $newMsi = Join-Path $env:RUNNER_TEMP 'new.msi'
-          $oldMsi = Join-Path $env:RUNNER_TEMP 'old.msi'
-          Move-Item @(Get-ChildItem $output -Filter *.msi -File -Recurse)[0].FullName $newMsi
+          $commit = '642e72bc57c551d1ad31cce99d3fef6820b1c7d5'
+          $source = Join-Path $env:RUNNER_TEMP 'mremoteng'
+          git fetch --quiet --depth=1 origin $commit
+          if ($LASTEXITCODE -ne 0) { throw "Fetching $commit failed with exit code $LASTEXITCODE" }
+          git worktree add --quiet --detach $source $commit
+          if ($LASTEXITCODE -ne 0) { throw "Checking out $commit failed with exit code $LASTEXITCODE" }
 
+          $options = '/p:Configuration=Release', '/p:Platform=x64', '/p:MSBuildEnableWorkloadResolver=false', '/verbosity:minimal'
+          dotnet restore "$source\mRemoteNG\mRemoteNG.csproj" -p:Configuration=Release -p:Platform=x64
+          if ($LASTEXITCODE -ne 0) { throw "Restore failed with exit code $LASTEXITCODE" }
+          & $env:MSBUILD_EXE "$source\mRemoteNG\mRemoteNG.csproj" @options
+          if ($LASTEXITCODE -ne 0) { throw "Application build failed with exit code $LASTEXITCODE" }
+          & $env:MSBUILD_EXE "$source\mRemoteNG.Plugins.proj" /restore @options
+          if ($LASTEXITCODE -ne 0) { throw "Plugin build failed with exit code $LASTEXITCODE" }
+
+          $buildDir = "$source\mRemoteNG\bin\x64\Release"
           $sameVersion = @(Get-ChildItem $buildDir -Filter log4net.dll -File -Recurse)[0].FullName
           $higherVersion = @(Get-ChildItem $buildDir -Filter Google.Protobuf.dll -File -Recurse)[0].FullName
-          $originals = @{}
-          foreach ($file in $sameVersion, $higherVersion) { $originals[$file] = [System.IO.File]::ReadAllBytes($file) }
-          [System.IO.File]::WriteAllBytes($sameVersion, $originals[$sameVersion] + [byte[]]::new(16))
+          [System.IO.File]::WriteAllBytes($sameVersion, [System.IO.File]::ReadAllBytes($sameVersion) + [byte[]]::new(16))
           # The major version stands 10 bytes after the signature of the version resource.
-          $bytes = [byte[]] $originals[$higherVersion].Clone()
+          $bytes = [System.IO.File]::ReadAllBytes($higherVersion)
           $signature = [Convert]::ToHexString($bytes).IndexOf('BD04EFFE')
           if ($signature -lt 0 -or $signature % 2) { throw "No version resource found in $higherVersion" }
           $bytes[$signature / 2 + 10] = 99
           [System.IO.File]::WriteAllBytes($higherVersion, $bytes)
-          $obsolete = Join-Path $buildDir 'obsolete-in-test.txt'
-          Set-Content $obsolete 'older build'
-          & $env:MSBUILD_EXE mRemoteNGInstaller\Installer\Installer.wixproj /t:Rebuild /p:TestProductVersion=1.78.1.0 /p:Configuration=Release /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
-          if ($LASTEXITCODE -ne 0) { throw "Building the older MSI failed with exit code $LASTEXITCODE" }
-          Move-Item @(Get-ChildItem $output -Filter *.msi -File -Recurse)[0].FullName $oldMsi
-          foreach ($file in $originals.Keys) { [System.IO.File]::WriteAllBytes($file, $originals[$file]) }
-          Remove-Item $obsolete
+          Set-Content (Join-Path $buildDir 'obsolete-in-test.txt') 'older build'
 
-          $changed = $originals.Keys | ForEach-Object { [System.IO.Path]::GetRelativePath($buildDir, $_) }
-          .\Tools\Test-Installer.ps1 -OldMsi $oldMsi -NewMsi $newMsi -BuildDir $buildDir -ChangedFiles $changed -ObsoleteFile 'obsolete-in-test.txt'
+          & $env:MSBUILD_EXE "$source\mRemoteNGInstaller\Installer\Installer.wixproj" /restore @options
+          if ($LASTEXITCODE -ne 0) { throw "Installer build failed with exit code $LASTEXITCODE" }
+          Move-Item @(Get-ChildItem "$source\mRemoteNGInstaller\Installer\bin" -Filter *.msi -File -Recurse)[0].FullName (Join-Path $env:RUNNER_TEMP 'old.msi')
+          $changed = $sameVersion, $higherVersion | ForEach-Object { [System.IO.Path]::GetRelativePath($buildDir, $_) }
+          "CHANGED_FILES=$($changed -join ';')" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Test upgrade from mRemoteNG, installation and removal
+        run: |
+          $msi = @(Get-ChildItem 'mRemoteNGInstaller\Installer\bin\x64\Release' -Filter *.msi -File -Recurse)[0].FullName
+          .\Tools\Test-Installer.ps1 -OldMsi (Join-Path $env:RUNNER_TEMP 'old.msi') -NewMsi $msi `
+            -BuildDir (Resolve-Path 'mRemoteNG\bin\x64\Release').Path -ChangedFiles $env:CHANGED_FILES.Split(';') `
+            -ObsoleteFile 'obsolete-in-test.txt' -ConnectionsFile 'mRemoteNGTests\Resources\ConnectionsFile29\confCons_v2_9.xml'

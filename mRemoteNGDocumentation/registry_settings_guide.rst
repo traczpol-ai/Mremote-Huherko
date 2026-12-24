@@ -10,8 +10,8 @@ Registry Settings Guide
     on :doc:`Registry Settings Infromation <registry/registry_settings_information>`.
     
 
-The following registry settings are used by mRemoteNG to configure various options and behavior. 
-Please note that incorrect modifications to these settings can impact the functionality of mRemoteNG. 
+The following registry settings are used by Huherko Remote to configure various options and behavior. 
+Please note that incorrect modifications to these settings can impact the functionality of Huherko Remote. 
 Make changes with caution and ensure that you have backups before making any adjustments.
 
 .. toctree::

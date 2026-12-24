@@ -1,15 +1,16 @@
 ﻿<Include xmlns="http://wixtoolset.org/schemas/v4/wxs">
-  <?define ProductName = "mRemoteNG" ?>
-  <?define Company = "Profi-Kom Ltd." ?>
+  <?define ProductName = "Huherko Remote" ?>
+  <?define Company = "Huherko" ?>
+  <!-- The code of the mRemoteNG installer. It has to stay: with it, an installation of mRemoteNG is upgraded instead of duplicated. -->
   <?define UpgradeCode = "dd678a54-ca75-4791-8dfe-d818095684f8" ?>
   <?define ProductCode = "*" ?>
   <!-- Installer.wixproj can set another version for the upgrade test. -->
   <?ifndef ProductVersion?>
-  <?define ProductVersion = "1.78.2.0" ?>
+  <?define ProductVersion = "1.78.3.0" ?>
   <?endif?>
-  <?define ProductVersionDisplay = "1.78.2-dev" ?>
+  <?define ProductVersionDisplay = "1.78.3-dev" ?>
   <?define ProductLanguage = 1033 ?>
-  <?define ExeProcessName = "$(var.ProductName).exe" ?>
+  <?define ExeProcessName = "mRemoteNG.exe" ?>
 
   <?define IGNOREPREREQUISITES = 0 ?>
 

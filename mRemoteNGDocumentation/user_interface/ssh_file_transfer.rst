@@ -7,7 +7,7 @@ SSH File Transfer
 SSH File Transfer uploads a file to a remote host over SSH, using either
 **SFTP** or **SCP**. It only uploads, and one file at a time.
 
-SSH File Transfer is a plugin, ``mRp.SshTransfer.dll``. It comes with mRemoteNG. See `Turning the plugin off`_.
+SSH File Transfer is a plugin, ``mRp.SshTransfer.dll``. It comes with Huherko Remote. See `Turning the plugin off`_.
 
 Prerequisites
 =============
@@ -21,7 +21,7 @@ Prerequisites
 Turning the plugin off
 ======================
 :menuselection:`File --> Options --> Plugins` lists the plugins that were found and lets you turn each of
-them off. After a change there, the :menuselection:`Tools` menu is updated the next time mRemoteNG starts.
+them off. After a change there, the :menuselection:`Tools` menu is updated the next time Huherko Remote starts.
 
 Using SSH File Transfer
 =======================
@@ -81,7 +81,7 @@ Saved host keys
 Trusted keys are saved in the file ``ssh-transfer-known-hosts``:
 
 - Normal version: :code:`%AppData%\mRemoteNG Connection Manager`
-- Portable version: the folder of mRemoteNG
+- Portable version: the folder of Huherko Remote
 
 The file is used by this plugin only. Keys that PuTTY or OpenSSH have saved are not used, and the
 file does not hold passwords. It is a text file: a header line, then one line for each host and port with the

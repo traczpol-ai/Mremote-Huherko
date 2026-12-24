@@ -1,6 +1,6 @@
 # Plugin build and install workflow
 
-The plugins come with mRemoteNG: the MSI installer and the ZIP files contain all of them. The app loads them from its `Plugins` folder at runtime.
+The plugins come with Huherko Remote: the MSI installer and the ZIP files contain all of them. The app loads them from its `Plugins` folder at runtime.
 
 ## Build the plugins
 
@@ -32,9 +32,9 @@ The app looks for plugin DLLs in:
 
 This folder is always used. Folders set in Options > Plugins are searched after it; separate several with `;`. DLLs in the app output folder itself are scanned last. Subfolders are not. If two folders have a DLL of the same name, the first one is used, so an old copy of a bundled plugin does no harm.
 
-Close mRemoteNG before you replace a plugin DLL. Plugins are loaded at startup, and again when the Plugins page is saved or refreshed, but the Tools menu shows a newly added plugin only after a restart.
+Close Huherko Remote before you replace a plugin DLL. Plugins are loaded at startup, and again when the Plugins page is saved or refreshed, but the Tools menu shows a newly added plugin only after a restart.
 
-A plugin is not loaded if its ID is in the list of disabled plugins, if it needs a newer version of mRemoteNG, or if another plugin with the same ID was loaded before it. The last two, and every error while loading, are written to the log.
+A plugin is not loaded if its ID is in the list of disabled plugins, if it needs a newer version of Huherko Remote, or if another plugin with the same ID was loaded before it. The last two, and every error while loading, are written to the log.
 
 ## SSH file transfer (`mRp.SshTransfer.dll`)
 

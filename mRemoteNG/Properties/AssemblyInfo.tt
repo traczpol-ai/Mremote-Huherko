@@ -26,7 +26,7 @@ using System.Resources;
 <#
     int major = 1;
     int minor = 78;
-    int revision = 2;
+    int revision = 3;
     string channel = "Nightly Build";
     DateTime lastReleaseDate = new DateTime(2019, 9, 2);
     TimeSpan elapsed = DateTime.UtcNow - lastReleaseDate;
@@ -35,14 +35,14 @@ using System.Resources;
 
 //Build nr: <#= build #>
 
-// General Information
-[assembly: AssemblyTitle("mRemoteNG")]
-[assembly: AssemblyDescription("Multi-Remote Next Generation Connection Manager")]
+// General Information. GeneralAppInfo.DisplayName repeats the product name. Changing the company moves
+// user.config to another folder: see SettingsFolderMigrator before doing that.
+[assembly: AssemblyTitle("Huherko Remote")]
+[assembly: AssemblyDescription("Multi-protocol remote connections manager, based on mRemoteNG")]
 [assembly: AssemblyConfiguration("<#= platformValue #>")]
-[assembly: AssemblyCompany("Profi-KOM Ltd.")]
-[assembly: AssemblyProduct("mRemoteNG Connection Manager")]
-[assembly: AssemblyCopyright("(c) <#= DateTime.UtcNow.Year #> mRemoteNG")]
-[assembly: AssemblyTrademark("Profi-KOM LTd.")]
+[assembly: AssemblyCompany("Huherko")]
+[assembly: AssemblyProduct("Huherko Remote")]
+[assembly: AssemblyCopyright("(c) <#= DateTime.UtcNow.Year #> mRemoteNG Dev Team, 2010-2013 Riley McArdle, 2007-2009 Felix Deimel")]
 [assembly: AssemblyCulture("")]
 
 // Version information

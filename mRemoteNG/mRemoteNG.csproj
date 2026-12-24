@@ -14,11 +14,11 @@
     <TransformOutOfDateOnly>false</TransformOutOfDateOnly>
     <OverwriteReadOnlyOutputFiles>true</OverwriteReadOnlyOutputFiles>
     <ApplicationIcon>Icons\mRemoteNG.ico</ApplicationIcon>
-    <Version>1.78.2-dev</Version>
-    <Description>Multi-protocol remote connections manager</Description>
+    <Version>1.78.3-dev</Version>
+    <Description>Multi-protocol remote connections manager, based on mRemoteNG</Description>
     <Copyright>$([System.DateTime]::Now.Year) mRemoteNG Dev Team, 2010-2013 Riley McArdle, 2007-2009 Felix Deimel</Copyright>
     <PackageLicenseFile>COPYING.TXT</PackageLicenseFile>
-    <PackageProjectUrl>https://mremoteng.org/</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/traczpol-ai/Mremote-Huherko</PackageProjectUrl>
     <Platforms>x64;arm64</Platforms>
     <Configurations>Debug;Release;Release Self-Contained;Deploy to github</Configurations>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
@@ -28,8 +28,8 @@
     <UseWPF>True</UseWPF>
     <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
     <SignAssembly>False</SignAssembly>
-    <Title>Multi-Remote Next Generation Connection Manager</Title>
-    <RepositoryUrl>https://github.com/mRemoteNG/mRemoteNG.git</RepositoryUrl>
+    <Title>Huherko Remote</Title>
+    <RepositoryUrl>https://github.com/traczpol-ai/Mremote-Huherko.git</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <StartupObject>mRemoteNG.App.ProgramRoot</StartupObject>
     <ProduceReferenceAssembly>True</ProduceReferenceAssembly>
@@ -111,7 +111,6 @@
   </PropertyGroup>
   <ItemGroup>
     <None Remove="buildenv.tmp" />
-    <None Remove="UI\Font\HandelGotDBol.ttf" />
   </ItemGroup>
   <ItemGroup>
     <COMReference Include="MSTSCLib">
@@ -131,7 +130,6 @@
     <PackageReference Include="DockPanelSuite.ThemeVS2015" />
     <PackageReference Include="Google.Protobuf" />
     <PackageReference Include="log4net" />
-    <PackageReference Include="Microsoft-WindowsAPICodePack-Shell" />
     <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" />
     <PackageReference Include="Microsoft.Bcl.Cryptography" />
     <PackageReference Include="Microsoft.Data.SqlClient" />
@@ -542,10 +540,12 @@
     <ProjectReference Include="..\mRemoteNG.PluginContracts\mRemoteNG.PluginContracts.csproj" />
     <ProjectReference Include="..\ObjectListView\ObjectListView.NetCore.csproj" />
   </ItemGroup>
+  <!-- The licenses and notices have to go with every copy of the application: MSI and ZIP both take the build output. -->
   <ItemGroup>
-    <Resource Include="UI\Font\HandelGotDBol.ttf">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-    </Resource>
+    <None Include="..\COPYING.txt" Link="Licenses\COPYING.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\CREDITS.md" Link="Licenses\CREDITS.md" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\THIRD_PARTY_NOTICES.md" Link="Licenses\THIRD_PARTY_NOTICES.md" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\licenses\*.txt" LinkBase="Licenses" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
     <XliffResource Include="MultilingualResources\mRemoteNG.ru-RU.xlf" />

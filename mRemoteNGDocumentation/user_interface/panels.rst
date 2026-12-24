@@ -2,7 +2,7 @@
 Panels
 ******
 
-mRemoteNG is using tabs and panels to stay organized but also to create
+Huherko Remote is using tabs and panels to stay organized but also to create
 a better view of all multitasking that is being done inside the application.
 
 
@@ -42,12 +42,12 @@ automatic when making connections. However you can also create panels manually.
 
    Menu items for panels under **View**
 
-Creating manual panels will make you able to organize tabs manually in mRemoteNG.
+Creating manual panels will make you able to organize tabs manually in Huherko Remote.
 To then open a connection to the new panel, right click on the connection and use
 :menuselection:`Connect (with options) --> Choose panel before connecting`
 
 The other option in the menu name **Connection Panels** will list all panels
-that are available in mRemoteNG window.
+that are available in Huherko Remote window.
 
 
 More Options
@@ -59,4 +59,4 @@ If you right click on the panel there are a few more options that can be set:
    Right click context menu for panel
 
 - **Rename** - Rename the panel
-- **Send to...** - Send the whole panel to monitor/screen *[number]*. Note this is not a real window but a detachable panel. If you double click the title then the panel will go back to mRemoteNG window and not fullscreen the window.
+- **Send to...** - Send the whole panel to monitor/screen *[number]*. Note this is not a real window but a detachable panel. If you double click the title then the panel will go back to Huherko Remote window and not fullscreen the window.

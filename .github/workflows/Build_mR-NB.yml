@@ -1,9 +1,7 @@
 name: Build_and_Release_mR-NB_MultiDeploy
+# Started by hand only. It creates a draft: nothing is public until someone publishes it.
+# Before publishing, see the open questions in LICENSE_COMPLIANCE.md.
 on:
-  push:
-    branches:
-      - v1.78.2-dev
-
   workflow_dispatch:
     inputs:
       release_flag:
@@ -47,12 +45,6 @@ jobs:
             deployment: self-contained
             deploy_suffix: SC
     runs-on: ${{ matrix.runner }}
-    # Only run if:
-    # - manual dispatch, OR
-    # - push event AND commit message contains "NB release"
-    if: >
-      github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'push' && contains(github.event.head_commit.message, 'NB release'))
 
     steps:
       - name: (01) Checkout Repository
@@ -278,7 +270,7 @@ jobs:
             throw "Could not extract version and build number"
           }
           $date = Get-Date -Format "yyyyMMdd"
-          $zipName = "mRemoteNG-$date-v$version-NB-$build-${{ matrix.arch }}-${{ matrix.deploy_suffix }}.zip"
+          $zipName = "HuherkoRemote-$date-v$version-NB-$build-${{ matrix.arch }}-${{ matrix.deploy_suffix }}.zip"
           $tag = "$date-v$version-NB-($build)"
           $message = git log -1 --pretty=%B
           echo "message=$message" >> $env:GITHUB_OUTPUT
@@ -422,10 +414,11 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tag_name: ${{ steps.version.outputs.tag }}
-          name: "mRemoteNG ${{ steps.version.outputs.version }} NB ${{ steps.version.outputs.build }}"
+          target_commitish: ${{ github.sha }}
+          name: "Huherko Remote ${{ steps.version.outputs.version }} NB ${{ steps.version.outputs.build }}"
           files: '*.zip'
           body: |
-            ## mRemoteNG ${{ steps.version.outputs.version }} NB Build ${{ steps.version.outputs.build }}
+            ## Huherko Remote ${{ steps.version.outputs.version }} NB Build ${{ steps.version.outputs.build }}
             
             ### 📦 Available Downloads
             
@@ -446,8 +439,13 @@ jobs:
             ### 📝 Changes in this Release
             ${{ steps.changelog.outputs.log }}
             
+            ### License
+            Huherko Remote is based on mRemoteNG and comes under the GNU General Public License. The archives
+            contain the license texts and notices in the folder `Licenses`. This is the source code of the
+            release: https://github.com/${{ github.repository }}/tree/${{ github.sha }}
+
             ### 💬 Last Commit Message
             ${{ steps.version.outputs.message }}
 
-          draft: false
+          draft: true
           prerelease: true

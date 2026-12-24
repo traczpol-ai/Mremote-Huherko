@@ -2,12 +2,12 @@
 AnyDesk Protocol
 ****************
 
-AnyDesk is a remote desktop application that provides a fast and secure connection to remote computers. mRemoteNG supports connecting to AnyDesk through its command-line interface.
+AnyDesk is a remote desktop application that provides a fast and secure connection to remote computers. Huherko Remote supports connecting to AnyDesk through its command-line interface.
 
 Prerequisites
 =============
 
-Before using the AnyDesk protocol in mRemoteNG, ensure that:
+Before using the AnyDesk protocol in Huherko Remote, ensure that:
 
 1. AnyDesk is installed on your local machine
 2. The AnyDesk executable is located in one of the default installation paths:
@@ -19,7 +19,7 @@ Before using the AnyDesk protocol in mRemoteNG, ensure that:
 Configuration
 =============
 
-To configure an AnyDesk connection in mRemoteNG:
+To configure an AnyDesk connection in Huherko Remote:
 
 Connection Properties
 ---------------------
@@ -75,8 +75,8 @@ If you have configured an alias in AnyDesk:
 Features
 ========
 
-- **Automatic Password Authentication**: When a password is provided, mRemoteNG uses PowerShell to pipe the password to AnyDesk as recommended by AnyDesk's CLI documentation
-- **Window Integration**: The AnyDesk window is embedded within mRemoteNG's interface for a seamless experience
+- **Automatic Password Authentication**: When a password is provided, Huherko Remote uses PowerShell to pipe the password to AnyDesk as recommended by AnyDesk's CLI documentation
+- **Window Integration**: The AnyDesk window is embedded within Huherko Remote's interface for a seamless experience
 - **Plain Mode**: AnyDesk is launched with the ``--plain`` flag to minimize the AnyDesk UI and provide a cleaner connection experience
 
 Troubleshooting
@@ -99,12 +99,12 @@ If the connection fails or the window doesn't appear:
 1. Verify that the AnyDesk ID is correct
 2. Check that the remote computer has AnyDesk running
 3. Ensure the password is correct (for unattended access)
-4. Check the message log in mRemoteNG for specific error messages
+4. Check the message log in Huherko Remote for specific error messages
 
 Window Not Embedding
 --------------------
 
-If the AnyDesk window doesn't appear embedded in mRemoteNG:
+If the AnyDesk window doesn't appear embedded in Huherko Remote:
 
 1. AnyDesk may take a few seconds to launch - wait up to 10 seconds
 2. Some AnyDesk versions may not support window embedding
@@ -114,9 +114,9 @@ Notes
 =====
 
 - The AnyDesk protocol works with the free version of AnyDesk
-- For security reasons, passwords are never stored in plain text - they are encrypted by mRemoteNG
+- For security reasons, passwords are never stored in plain text - they are encrypted by Huherko Remote
 - The Username field is reserved for future use and is currently not utilized by the AnyDesk CLI
-- AnyDesk connections are integrated into mRemoteNG's tabbed interface for easy management
+- AnyDesk connections are integrated into Huherko Remote's tabbed interface for easy management
 
 References
 ==========

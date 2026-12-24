@@ -4,7 +4,7 @@
 External Tools
 **************
 
-External Tools can help you get things done that can't be done in mRemoteNG.
+External Tools can help you get things done that can't be done in Huherko Remote.
 
 For example you can:
 
@@ -14,7 +14,7 @@ For example you can:
 This might not make much sense by itself because you can already launch your applications by using the Windows Start Menu,
 Quick Launch or whatever you prefer to start your apps.
 
-But from within mRemoteNG you can launch applications and tell them what to do with the use of arguments, parameters and variables
+But from within Huherko Remote you can launch applications and tell them what to do with the use of arguments, parameters and variables
 of the currently selected Connection. You can, for example, select your home router's SSH connection entry and do a traceroute (tracert)
 on that host. This is much quicker and more powerful than opening the console and typing ``tracert yourhost``.
 
@@ -86,7 +86,7 @@ Filename
 
 Arguments
    Sometimes also called switches and parameters. This is where you tell the application in the previous (filename) input what to run.
-   And also which variables from mRemoteNG to use for the arguments.
+   And also which variables from Huherko Remote to use for the arguments.
 
    **For Example:**
 

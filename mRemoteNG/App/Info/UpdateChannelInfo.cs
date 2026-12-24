@@ -22,6 +22,25 @@ namespace mRemoteNG.App.Info
         public const string NIGHTLY_MSI = "nightly-update.txt";
 
 
+        /// <summary>
+        /// False unless UpdateAddress in mRemoteNG.dll.config names a server of its own. Huherko Remote has
+        /// none, and the one of mRemoteNG offers mRemoteNG builds, which would replace this application.
+        /// </summary>
+        public static bool IsUpdateSourceConfigured => IsAllowedSource(Properties.OptionsUpdatesPage.Default.UpdateAddress);
+
+        internal static bool IsAllowedSource(string? address) =>
+            Uri.TryCreate(address, UriKind.Absolute, out Uri? uri) && uri.Scheme == Uri.UriSchemeHttps && !IsMRemoteNG(uri);
+
+        /// <summary>Whether the address belongs to the mRemoteNG project: its website or its GitHub organization.</summary>
+        internal static bool IsMRemoteNG(Uri uri)
+        {
+            string host = uri.IdnHost.TrimEnd('.').ToLowerInvariant();
+            return host is "mremoteng.org" or "mremoteng.github.io"
+                   || host.EndsWith(".mremoteng.org", StringComparison.Ordinal)
+                   || (host is "github.com" or "www.github.com" or "raw.githubusercontent.com" or "api.github.com"
+                       && (uri.AbsolutePath + "/").Contains("/mremoteng/", StringComparison.OrdinalIgnoreCase));
+        }
+
         public static Uri GetUpdateChannelInfo()
         {
             string channel = IsValidChannel(Properties.OptionsUpdatesPage.Default.UpdateChannel) ? Properties.OptionsUpdatesPage.Default.UpdateChannel : STABLE;

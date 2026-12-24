@@ -26,7 +26,7 @@ namespace mRemoteNG.Config.Import
 
             foreach ((string objectType, int count) in deserializer.SkippedObjectTypes)
                 Runtime.MessageCollector.AddMessage(MessageClass.WarningMsg,
-                    $"Royal TS import: {count} {objectType} object(s) skipped, mRemoteNG has no equivalent.");
+                    $"Royal TS import: {count} {objectType} object(s) skipped, Huherko Remote has no equivalent.");
             if (deserializer.PasswordsNotImported > 0)
                 Runtime.MessageCollector.AddMessage(MessageClass.InformationMsg,
                     $"Royal TS import: {deserializer.PasswordsNotImported} password(s) not imported. Royal TS stores them encrypted with the document's key.");

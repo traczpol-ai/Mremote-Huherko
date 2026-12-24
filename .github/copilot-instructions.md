@@ -1,8 +1,8 @@
-# GitHub Copilot Instructions for mRemoteNG
+# GitHub Copilot Instructions for Huherko Remote
 
 ## Project Overview
 
-mRemoteNG is an open-source, multi-protocol, tabbed remote connections manager for Windows. It's a fork of mRemote that allows users to view and manage all their remote connections (RDP, VNC, SSH, Telnet, HTTP/HTTPS, rlogin, Raw Socket, PowerShell remoting, AnyDesk) in a simple yet powerful interface.
+Huherko Remote is an open-source, multi-protocol, tabbed remote connections manager for Windows. It is based on mRemoteNG, a fork of mRemote, that allows users to view and manage all their remote connections (RDP, VNC, SSH, Telnet, HTTP/HTTPS, rlogin, Raw Socket, PowerShell remoting, AnyDesk) in a simple yet powerful interface.
 
 ## Technology Stack
 
@@ -49,7 +49,7 @@ dotnet test mRemoteNGTests/mRemoteNGTests.csproj
 - **ExternalConnectors**: External protocol connector implementations
 - **mRemoteNGDocumentation**: reStructuredText documentation
 
-### Key Directories in mRemoteNG Project
+### Key Directories in Huherko Remote Project
 - `App/`: Application startup and initialization
 - `Connection/`: Connection models, protocols, and management
 - `Config/`: Configuration and serialization (XML, CSV)
@@ -83,7 +83,7 @@ The project uses EditorConfig (`.editorconfig` in `mRemoteNG/` directory) with t
 ### Code Patterns
 
 #### Inheritance System
-mRemoteNG has a sophisticated property inheritance system for connection settings:
+Huherko Remote has a sophisticated property inheritance system for connection settings:
 
 1. Properties can be inherited from parent containers/folders
 2. Each inheritable property has a corresponding `Inherit<PropertyName>` boolean in `ConnectionInfoInheritance` class
@@ -133,7 +133,7 @@ All user-facing strings must be localized:
 7. **Update documentation** in `mRemoteNGDocumentation/` if user-facing
 
 #### UI Controls
-- Prefer existing mRemoteNG patterns for UI controls
+- Prefer existing Huherko Remote patterns for UI controls
 - Connection panels use `InterfaceControl` base class
 - Custom painting: Override `OnPaint` or handle `Paint` event
 - Follow Windows Forms best practices
@@ -218,21 +218,21 @@ Mirror the main project structure in `mRemoteNGTests/`:
 
 ## Version and Release
 
-- Current development version: 1.78.2-dev
+- Current development version: 1.78.3-dev
 - Version is set in `mRemoteNG.csproj`
 - Builds are automated via GitHub Actions (`.github/workflows/`)
 - Changelog maintained in `CHANGELOG.md`
 
 ## Getting Help
 
-- Project website: https://mremoteng.org
-- Documentation: https://mremoteng.readthedocs.io
+- Repository: https://github.com/traczpol-ai/Mremote-Huherko
+- Documentation: `mRemoteNGDocumentation/`
+- Names that have to stay mRemoteNG: `MIGRATION.md`
 - GitHub Issues: Report bugs and feature requests
-- Community: Reddit r/mRemoteNG, Matrix chat
 
 ## Summary
 
-When contributing to mRemoteNG:
+When contributing to Huherko Remote:
 1. Follow the existing code style (EditorConfig)
 2. Maintain backward compatibility with old connection files
 3. Localize all user-facing strings

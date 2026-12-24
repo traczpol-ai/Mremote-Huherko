@@ -5,7 +5,7 @@
     <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
     <Platform Condition="'$(Platform)' == ''">x64</Platform>
     <Configurations>Debug;Release;Release Self-Contained</Configurations>
-    <OutputName>mRemoteNG-Installer</OutputName>
+    <OutputName>HuherkoRemote-Installer</OutputName>
     <OutputType>Package</OutputType>
     <Cultures>en-US</Cultures>
     <SuppressPdbOutput>true</SuppressPdbOutput>

@@ -154,7 +154,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             chkCreateEmptyPanelOnStart.Name = "chkCreateEmptyPanelOnStart";
             chkCreateEmptyPanelOnStart.Size = new System.Drawing.Size(271, 17);
             chkCreateEmptyPanelOnStart.TabIndex = 7;
-            chkCreateEmptyPanelOnStart.Text = "Create an empty panel when mRemoteNG starts";
+            chkCreateEmptyPanelOnStart.Text = "Create an empty panel when Huherko Remote starts";
             chkCreateEmptyPanelOnStart.UseVisualStyleBackColor = true;
             chkCreateEmptyPanelOnStart.CheckedChanged += chkCreateEmptyPanelOnStart_CheckedChanged;
             // 

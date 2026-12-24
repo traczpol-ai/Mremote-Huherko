@@ -63,7 +63,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             chkSingleInstance.Name = "chkSingleInstance";
             chkSingleInstance.Size = new System.Drawing.Size(404, 17);
             chkSingleInstance.TabIndex = 2;
-            chkSingleInstance.Text = "Allow only a single instance of the application (mRemote restart required)";
+            chkSingleInstance.Text = "Allow only a single instance of the application (Huherko Remote restart required)";
             chkSingleInstance.UseVisualStyleBackColor = true;
             // 
             // chkStartMinimized

@@ -9,6 +9,10 @@ Updates Settings
     on :doc:`Registry Settings Infromation <registry_settings_information>`.
     
 
+.. note::
+    Huherko Remote has no update server and does not use the one of mRemoteNG, so it does not check for updates.
+    These settings take effect only if ``UpdateAddress`` in ``mRemoteNG.dll.config`` names an HTTPS server of your own.
+
 Common
 ======
 

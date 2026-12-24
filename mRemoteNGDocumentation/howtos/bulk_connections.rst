@@ -4,7 +4,7 @@
 Creating Bulk Connections
 *************************
 
-Currently, mRemoteNG does not have a feature to support editing or creating connections in bulk.
+Currently, Huherko Remote does not have a feature to support editing or creating connections in bulk.
 Since this is a common issue, it would be useful to have a work around while a more user-friendly feature is developed.
 The best way to create bulk connections is to generate XML with a PowerShell script.
 

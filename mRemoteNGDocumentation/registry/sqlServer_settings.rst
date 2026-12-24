@@ -91,7 +91,7 @@ Specifies whether the SQL connection is read-only.
 SQL Trust Server Certificate
 ----------------------------
 Specifies whether a Microsoft SQL Server certificate is accepted without verifying its chain and name.
-The connection is encrypted either way, but with this enabled mRemoteNG does not verify which server it
+The connection is encrypted either way, but with this enabled Huherko Remote does not verify which server it
 is talking to. Enable it only for a server whose certificate this computer cannot verify, such as a
 self-signed one.
 

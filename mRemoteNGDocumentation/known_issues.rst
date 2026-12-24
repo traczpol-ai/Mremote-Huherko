@@ -14,7 +14,7 @@ mRemoteNG bundles puttyNG, a customized fork to improve the interoperability bet
 PuttyNG can be updated manually with the following steps:
  
     1. Retrieve the newest PuttyNG version from `github.com/mRemoteNG/PuTTYNG/releases <https://github.com/mRemoteNG/PuTTYNG/releases>`_
-    2. Replace the local PuTTYNG.exe in the mRemoteNG installation directory
+    2. Replace the local PuTTYNG.exe in the Huherko Remote installation directory
 
 Problems connecting to servers using SSH with mRemoteNG version below 1.77.2
 ============================================================================
@@ -22,17 +22,17 @@ Problems connecting to servers using SSH with mRemoteNG version below 1.77.2
 mRemoteNG bundles puttyNG, a customized fork to improve the interoperability between Putty and mRemoteNG. Older Putty versions might cause connection issues, especially for Ubuntu 22 or other servers that expect PubkeyAcceptedAlgorithms. To fix this issue, either a mRemoteNG update to 1.77.2 or newer is required or the PuTTYNG.exe has to be replaced manually as follows:
 
     1. Retrieve the newest PuttyNG version from `github.com/mRemoteNG/PuTTYNG/releases <https://github.com/mRemoteNG/PuTTYNG/releases>`_
-    2. Replace the local PuTTYNG.exe in the mRemoteNG installation directory
+    2. Replace the local PuTTYNG.exe in the Huherko Remote installation directory
 
 CredSSP - CVE-2018-0886 - Authentication error
 ==============================================
 
-mRemoteNG uses the Microsoft Terminal Services Client (MSTSC) libraries
+Huherko Remote uses the Microsoft Terminal Services Client (MSTSC) libraries
 in order to make Remote Desktop connections.
 
 .. note::
 
-    mRemoteNG has no control over the functionality changes implemented by Microsoft.
+    Huherko Remote has no control over the functionality changes implemented by Microsoft.
 
 Please refer to `Microsoft's Documentation <https://support.microsoft.com/en-us/help/4093492/credssp-updates-for-cve-2018-0886-march-13-2018>`_ for full details regarding this problem.
 Patched clients attempting to connect to Unpatched servers will fail with the following error:
@@ -93,15 +93,15 @@ Try doing the following:
 
 ATI Tray Tools
 ==============
-mRemoteNG is not compatible with ATI Tray Tools. We are aware of the issue and
+Huherko Remote is not compatible with ATI Tray Tools. We are aware of the issue and
 hope to have it fixed in a future version. We recommend that you disable or
-uninstall ATI Tray Tools while using mRemoteNG.
+uninstall ATI Tray Tools while using Huherko Remote.
 
-mRemoteNG crashes with the error "Class not registered" when trying to connect using RDP
-========================================================================================
+Huherko Remote crashes with the error "Class not registered" when trying to connect using RDP
+=============================================================================================
 You may also see a message like "System.Runtime.InteropServices.COMException (0x80040154)"
 
-If you are running mRemoteNG on Windows 7 or Server 2008:
+If you are running Huherko Remote on Windows 7 or Server 2008:
 
 - You may be missing one or more required windows updates.
 - A common issue is that `KB2574819 <https://support.microsoft.com/en-us/kb/2574819>`_ is either missing or has been installed after `KB2592687 <https://support.microsoft.com/en-us/kb/2592687>`_. They must be installed in the correct order. If you do not have KB2574819, follow these instructions:
@@ -110,13 +110,13 @@ If you are running mRemoteNG on Windows 7 or Server 2008:
   - (Re)Install `KB2592687 <https://support.microsoft.com/en-us/kb/2592687>`_
   - Reboot your machine
 
-If you are running mRemoteNG on Windows 8/10 or Server 2012+:
+If you are running Huherko Remote on Windows 8/10 or Server 2012+:
 
-- Try to repair the mRemoteNG installation using the installer or uninstall/reinstall. Receiving this error on these OS's is just an install fluke (or you've fiddled with your registry).
+- Try to repair the Huherko Remote installation using the installer or uninstall/reinstall. Receiving this error on these OS's is just an install fluke (or you've fiddled with your registry).
 
 VNC connections fail with the error "The server is using an unsupported version of the RFB protocol. The server is using version 4.1 but only version 3.x is supported."
 ========================================================================================================================================================================
-RFB version 4.0 and higher is a proprietary version owned by `RealVNC Limited <https://www.realvnc.com/>`_. Building support for newer versions will likely result in licensing fees. Therefore, it is unlikely that mRemoteNG will have support for version 4.0+ anytime soon.
+RFB version 4.0 and higher is a proprietary version owned by `RealVNC Limited <https://www.realvnc.com/>`_. Building support for newer versions will likely result in licensing fees. Therefore, it is unlikely that Huherko Remote will have support for version 4.0+ anytime soon.
 
 Unfortunately, the only way around this limitation is to use an open source
 implementation of VNC server such as `TightVNC <http://tightvnc.com/>`_
@@ -148,7 +148,7 @@ extended ASCII characters (such as: €šœ£ÁØë).
 Typing the password into the SSH session directly works.
 
 Investigation suggests that there is an issue in character encoding
-when mRemoteNG passes the value to the cmd line, which then invokes PuTTY.
+when Huherko Remote passes the value to the cmd line, which then invokes PuTTY.
 This was investigated in issue `#186 <https://github.com/mRemoteNG/mRemoteNG/issues/186>`_
 
 The only resolution for this issue is to not use extended ASCII characters
@@ -156,7 +156,7 @@ in passwords that will be sent to PuTTY or similar tools.
 
 RDP tries to reconnect whenever I resize the window
 ===================================================
-Your RDP connection reconnects after resizing mRemoteNG or the connection panel.
+Your RDP connection reconnects after resizing Huherko Remote or the connection panel.
 
 This will occur anytime the connection window changes size and
 the following connection options are set:
@@ -177,7 +177,7 @@ AltGr key combinations stop working in other apps when connected to RDP
 =======================================================================
 When connected to an RDP session AltGr, keyboard combinations sometimes stop working.
 
-This is a known issue with The Microsoft RDP library that cannot be solved by mRemoteNG.
+This is a known issue with The Microsoft RDP library that cannot be solved by Huherko Remote.
 There are three known work arounds for this issue:
 
 - Disconnect the RDP session which caused the issue. Since it can be difficult to determine which connection is to blame, you may need to disconnect all RDP sessions. Once you have confirmed AltGr combinations are working again, you may reconnect your RDP session(s).

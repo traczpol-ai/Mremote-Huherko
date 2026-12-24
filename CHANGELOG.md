@@ -2,6 +2,28 @@
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+## [1.78.3]
+This is the first version under the name Huherko Remote. It is based on mRemoteNG 1.78.2 and is not an official mRemoteNG
+release. The entries below 1.78.3 are about mRemoteNG and about the changes made to it before the new name.
+### Changed
+- the application is now called Huherko Remote in its windows, menus, messages, installer, shortcuts and file properties, and has a logo of its own. The original authors stay named in the About window, the file properties and CREDITS.md
+- the names that data, scripts, plugins and policies depend on stay the same: `mRemoteNG.exe`, the folder `%APPDATA%\mRemoteNG Connection Manager`, the registry key `SOFTWARE\mRemoteNG`, the connections file and the database. MIGRATION.md lists them all
+- the MSI installer replaces an installed mRemoteNG in its folder; without one, Huherko Remote is installed in its own folder
+- options are now saved in `%LOCALAPPDATA%\Huherko`. The options of mRemoteNG 1.77 and later are copied from their old folder on the first start, and stay there for going back
+- Help > Website and Report an Issue lead to the project page of Huherko Remote; the entries that lead to the mRemoteNG project say so
+- License, Changelog and Credits in the About window open the files of this project
+### Fixed
+- fixed the start menu shortcuts License, Readme and Credits of the MSI installer, which led to files that were not installed
+### Security
+- Huherko Remote does not check for updates, because it has no update server of its own yet. It never uses the one of mRemoteNG and never offers a mRemoteNG build, which would replace it. An administrator can set an HTTPS server as `UpdateAddress` in `mRemoteNG.dll.config`
+- the nightly build workflow no longer publishes anything by itself: it is started by hand and creates a draft
+### Added
+- the MSI installer and the ZIP files now contain the licenses and notices of all components in the folder `Licenses`
+- every pull request is checked for packages with known vulnerabilities, for missing licenses and notices, and with CodeQL
+### Removed
+- the font Handel Gothic of the splash screen: it is a commercial font and nothing shows a right to distribute it
+- the package Windows API Code Pack, whose license does not fit the GPL. The folder dialogs in Options > Backup and Options > Plugins are now those of Windows Forms
+
 ## [1.78.2]
 ### Fixed
 - fixed text in new RDP connections being drawn without anti-aliasing: new connections now default to font smoothing on and 32-bit color. The RDP client is told it is on a modem link so that the performance options are applied as set, so the old defaults (font smoothing off, 16-bit color) were applied too; existing connections keep their settings

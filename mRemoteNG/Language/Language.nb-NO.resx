@@ -124,7 +124,7 @@
     <value>AddNodeFromXML mislyktes!</value>
   </data>
   <data name="AllowOnlySingleInstance" xml:space="preserve">
-    <value>Tillat bare én instans av programmet (omstart av mRemoteNG påkrevd)</value>
+    <value>Tillat bare én instans av programmet (omstart av Huherko Remote påkrevd)</value>
   </data>
   <data name="Always" xml:space="preserve">
     <value>Alltid</value>
@@ -748,7 +748,7 @@ Se Microsofts support-artikkel på http://support.microsoft.com/kb/811833 for me
     <value>&amp;Hjelp</value>
   </data>
   <data name="MenuItem_HelpContents" xml:space="preserve">
-    <value>mRemoteNG-hjelp</value>
+    <value>Huherko Remote-hjelp</value>
   </data>
   <data name="LaunchExternalTool" xml:space="preserve">
     <value>Kjør eksternt verktøy</value>
@@ -1000,7 +1000,7 @@ Se Microsofts support-artikkel på http://support.microsoft.com/kb/811833 for me
     <value>Angi porten den valgte protokollen lytter på.</value>
   </data>
   <data name="PropertyDescriptionProtocol" xml:space="preserve">
-    <value>Velg protokollen mRemoteNG skal bruke for å koble til verten.</value>
+    <value>Velg protokollen Huherko Remote skal bruke for å koble til verten.</value>
   </data>
   <data name="PropertyDescriptionPuttySession" xml:space="preserve">
     <value>Velg en PuTTY-sesjon som skal brukes ved tilkobling.</value>
@@ -1292,7 +1292,7 @@ Se Microsofts support-artikkel på http://support.microsoft.com/kb/811833 for me
     <value>&amp;Advar meg når tilkoblinger lukkes</value>
   </data>
   <data name="RadioCloseWarnExit" xml:space="preserve">
-    <value>Advar meg bare ved a&amp;vslutning av mRemoteNG</value>
+    <value>Advar meg bare ved a&amp;vslutning av Huherko Remote</value>
   </data>
   <data name="RadioCloseWarnMultiple" xml:space="preserve">
     <value>Advar meg bare ved lukking av &amp;mange tilkoblinger samtidig</value>
@@ -1322,7 +1322,7 @@ Se Microsofts support-artikkel på http://support.microsoft.com/kb/811833 for me
     <value>65536 farger (16-biters)</value>
   </data>
   <data name="RdpControlCreationFailed" xml:space="preserve">
-    <value>Kunne ikke opprette RDP-kontroll, vennligst kontroller mRemoteNGs systemkrav.</value>
+    <value>Kunne ikke opprette RDP-kontroll, vennligst kontroller Huherko Remotes systemkrav.</value>
   </data>
   <data name="DisableCursorBlinking" xml:space="preserve">
     <value>Deaktiver blinkende markør</value>
@@ -1598,17 +1598,17 @@ Se Microsofts support-artikkel på http://support.microsoft.com/kb/811833 for me
     <value>Fjern avkryssingen for egenskapene du ikke ønsker å lagre!</value>
   </data>
   <data name="UpdateAvailable" xml:space="preserve">
-    <value>mRemoteNG krever en oppdatering</value>
+    <value>Huherko Remote krever en oppdatering</value>
   </data>
   <data name="UpdateCheck" xml:space="preserve">
-    <value>mRemoteNG kan med jevne mellomrom koble til mRemoteNG-webområdet for å se etter oppdateringer og produktkunngjøringer.</value>
+    <value>Huherko Remote kan med jevne mellomrom koble til Huherko Remote-webområdet for å se etter oppdateringer og produktkunngjøringer.</value>
   </data>
   <data name="UpdateCheckCompleteFailed" xml:space="preserve">
     <value>Fullføring av sjekk for oppdatering mislyktes!</value>
   </data>
   <data name="UpdateDownloadComplete" xml:space="preserve">
     <value>Nedlastingen er fullført!
-mRemoteNG vil nå avslutte og starte installasjonen.</value>
+Huherko Remote vil nå avslutte og starte installasjonen.</value>
   </data>
   <data name="UpdateDownloadCompleteFailed" xml:space="preserve">
     <value>Nedlasting fullført mislyktes!</value>
@@ -1764,7 +1764,7 @@ mRemoteNG vil nå avslutte og starte installasjonen.</value>
     <value>Passordlengden må være mellom {0} og {1}</value>
   </data>
   <data name="ChooseLogPath" xml:space="preserve">
-    <value>Velg plassering for mRemoteNGs loggfil</value>
+    <value>Velg plassering for Huherko Remotes loggfil</value>
   </data>
   <data name="Debug" xml:space="preserve">
     <value>Feilsøking</value>
@@ -1896,10 +1896,10 @@ mRemoteNG vil nå avslutte og starte installasjonen.</value>
     <value>Avanserte sikkerhetsvalg</value>
   </data>
   <data name="OptionsPageTitle" xml:space="preserve">
-    <value>mRemoteNG-valg</value>
+    <value>Huherko Remote-valg</value>
   </data>
   <data name="CreateEmptyPanelOnStartUp" xml:space="preserve">
-    <value>Lag et tomt panel når mRemoteNG starter</value>
+    <value>Lag et tomt panel når Huherko Remote starter</value>
   </data>
   <data name="MustBeBetween0And255" xml:space="preserve">
     <value>Må være mellom 0 og 255</value>
@@ -1938,13 +1938,13 @@ mRemoteNG vil nå avslutte og starte installasjonen.</value>
     <value>Unntaksbeskjed</value>
   </data>
   <data name="mRemoteNGUnhandledException" xml:space="preserve">
-    <value>mRemoteNG ubehandlet unntak</value>
+    <value>Huherko Remote ubehandlet unntak</value>
   </data>
   <data name="UnhandledExceptionOccured" xml:space="preserve">
     <value>Et ubehandlet unntak har oppstått</value>
   </data>
   <data name="ExceptionForcesmRemoteNGToClose" xml:space="preserve">
-    <value>Dette unntaket gjør at mRemoteNG må lukkes</value>
+    <value>Dette unntaket gjør at Huherko Remote må lukkes</value>
   </data>
   <data name="CopyHostname" xml:space="preserve">
     <value>Kopier vertsnavn</value>

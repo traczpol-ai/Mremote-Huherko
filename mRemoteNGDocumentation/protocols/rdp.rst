@@ -8,7 +8,7 @@ Microsoft's Remote Desktop Protocol is a highly configurable remoting protocol.
 RDP Protocol Versions
 =====================
 
-There are several versions of the RDP protocol supported in mRemoteNG. Each newer protocol adds support for additional connection properties. By default, RDP connections will attempt to use the highest RDP protocol version supported by both mRemoteNG and your machine. You can manually select a protocol version using the ``RDP Protocol Version`` connection property.
+There are several versions of the RDP protocol supported in Huherko Remote. Each newer protocol adds support for additional connection properties. By default, RDP connections will attempt to use the highest RDP protocol version supported by both Huherko Remote and your machine. You can manually select a protocol version using the ``RDP Protocol Version`` connection property.
 
 .. note::
 	The ability to select the RDP protocol version was added in mRemoteNG v1.77.1. The RDP 8 protocol was used from mRemoteNG v1.74.0 to v1.77.0. RDP 5 was used in v1.73 and earlier.
@@ -153,4 +153,4 @@ Windows RDP client, keyboard layout, and local shortcut handlers. If right
 Shift/Ctrl combinations still behave differently on the latest build, compare
 the same shortcut in Microsoft's Remote Desktop client with the same keyboard
 redirection setting, and report the exact shortcut, local/remote Windows
-versions, keyboard layouts, and mRemoteNG version.
+versions, keyboard layouts, and Huherko Remote version.

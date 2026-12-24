@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="MenuItem_About" xml:space="preserve">
-    <value>mRemoteNGについて</value>
+    <value>Huherko Remoteについて</value>
   </data>
   <data name="ActiveDirectory" xml:space="preserve">
     <value>Active Directory</value>
@@ -127,8 +127,8 @@
     <value>AddNodeFromXMLが失敗しました</value>
   </data>
   <data name="AllowOnlySingleInstance" xml:space="preserve">
-    <value>アプリケーションの単一インスタンスのみを許可する（mRemoteNGを再起動する必要があります）</value>
-    <comment>Allow only a single instance of the application (mRemoteNG restart required)</comment>
+    <value>アプリケーションの単一インスタンスのみを許可する（Huherko Remoteを再起動する必要があります）</value>
+    <comment>Allow only a single instance of the application (Huherko Remote restart required)</comment>
   </data>
   <data name="Always" xml:space="preserve">
     <value>常時</value>
@@ -763,7 +763,7 @@
     <value>ヘルプ(&amp;H)</value>
   </data>
   <data name="MenuItem_HelpContents" xml:space="preserve">
-    <value>mRemoteNGヘルプ</value>
+    <value>Huherko Remoteヘルプ</value>
   </data>
   <data name="LaunchExternalTool" xml:space="preserve">
     <value>外部ツールを起動</value>
@@ -1031,7 +1031,7 @@ If you run into such an error, please create a new connection file!</comment>
     <comment>Enter the port the selected protocol is listening on.</comment>
   </data>
   <data name="PropertyDescriptionProtocol" xml:space="preserve">
-    <value>ホストへの接続に mRemoteNG が使用するプロトコルを選択します。</value>
+    <value>ホストへの接続に Huherko Remote が使用するプロトコルを選択します。</value>
   </data>
   <data name="PropertyDescriptionPuttySession" xml:space="preserve">
     <value>接続時に使用する PuTTY セッションを選択します。</value>
@@ -1339,7 +1339,7 @@ Message:
     <value>接続を閉じるときは常に警告(&amp;W)</value>
   </data>
   <data name="RadioCloseWarnExit" xml:space="preserve">
-    <value>mRemoteNG 終了時のみ警告(&amp;X)</value>
+    <value>Huherko Remote 終了時のみ警告(&amp;X)</value>
   </data>
   <data name="RadioCloseWarnMultiple" xml:space="preserve">
     <value>複数の接続を閉じる場合のみ警告(&amp;M)</value>
@@ -1369,7 +1369,7 @@ Message:
     <value>65536 色 (16 bit)</value>
   </data>
   <data name="RdpControlCreationFailed" xml:space="preserve">
-    <value>RDP コントロールを作成できませんでした。mRemoteNG の動作要件を確認してください。</value>
+    <value>RDP コントロールを作成できませんでした。Huherko Remote の動作要件を確認してください。</value>
   </data>
   <data name="DisableCursorBlinking" xml:space="preserve">
     <value>Disable Cursor blinking</value>
@@ -1616,16 +1616,16 @@ Message:
     <value>以下：</value>
   </data>
   <data name="TitleError" xml:space="preserve">
-    <value>mRemoteNG エラー ({0})</value>
+    <value>Huherko Remote エラー ({0})</value>
   </data>
   <data name="TitleInformation" xml:space="preserve">
     <value>情報 ({0})</value>
   </data>
   <data name="TitlePassword" xml:space="preserve">
-    <value>mRemoteNG パスワード</value>
+    <value>Huherko Remote パスワード</value>
   </data>
   <data name="TitlePasswordWithName" xml:space="preserve">
-    <value>{0} の mRemoteNG パスワード</value>
+    <value>{0} の Huherko Remote パスワード</value>
   </data>
   <data name="TitleSelectPanel" xml:space="preserve">
     <value>パネルを選択</value>
@@ -1649,17 +1649,17 @@ Message:
     <value>保存したくないプロパティのチェックを外してください！</value>
   </data>
   <data name="UpdateAvailable" xml:space="preserve">
-    <value>mRemoteNG の新しいバージョンが利用可能です</value>
+    <value>Huherko Remote の新しいバージョンが利用可能です</value>
   </data>
   <data name="UpdateCheck" xml:space="preserve">
-    <value>mRemoteNG は定期的に mRemoteNG の Web サイトに接続して更新を確認できます。</value>
+    <value>Huherko Remote は定期的に Huherko Remote の Web サイトに接続して更新を確認できます。</value>
   </data>
   <data name="UpdateCheckCompleteFailed" xml:space="preserve">
     <value>更新情報をダウンロードできませんでした。</value>
   </data>
   <data name="UpdateDownloadComplete" xml:space="preserve">
     <value>ダウンロードが終了しました
-mRemoteNGを終了してインストールを開始します</value>
+Huherko Remoteを終了してインストールを開始します</value>
   </data>
   <data name="UpdateDownloadCompleteFailed" xml:space="preserve">
     <value>更新をダウンロードできませんでした。</value>
@@ -1832,7 +1832,7 @@ mRemoteNGを終了してインストールを開始します</value>
     <value>サーバーから切断されたときに自動的に再接続を試みる（RDP &amp;&amp; ICA のみ）</value>
   </data>
   <data name="ChooseLogPath" xml:space="preserve">
-    <value>mRemoteNG ログファイルのパスを選択</value>
+    <value>Huherko Remote ログファイルのパスを選択</value>
   </data>
   <data name="ChoosePath" xml:space="preserve">
     <value>パスを選択</value>
@@ -1901,7 +1901,7 @@ mRemoteNGを終了してインストールを開始します</value>
     <value>"{0}" という名前の外部ツールが見つかりませんでした</value>
   </data>
   <data name="CreateEmptyPanelOnStartUp" xml:space="preserve">
-    <value>mRemoteNG 起動時に空のパネルを作成</value>
+    <value>Huherko Remote 起動時に空のパネルを作成</value>
   </data>
   <data name="CredentialUnavailable" xml:space="preserve">
     <value>資格情報が利用できません</value>
@@ -2006,7 +2006,7 @@ mRemoteNGを終了してインストールを開始します</value>
     <value>プラットフォームエラー: {0}</value>
   </data>
   <data name="ExceptionForcesmRemoteNGToClose" xml:space="preserve">
-    <value>例外により mRemoteNG が強制終了されます</value>
+    <value>例外により Huherko Remote が強制終了されます</value>
   </data>
   <data name="ExceptionMessage" xml:space="preserve">
     <value>例外メッセージ</value>
@@ -2165,7 +2165,7 @@ mRemoteNGを終了してインストールを開始します</value>
     <value>会社ポリシーメッセージ</value>
   </data>
   <data name="OptionsPageTitle" xml:space="preserve">
-    <value>mRemoteNG オプション</value>
+    <value>Huherko Remote オプション</value>
   </data>
   <data name="OptionsThemeChangeWarning" xml:space="preserve">
     <value>警告: テーマ設定の変更を反映するには再起動が必要です。</value>
@@ -2603,7 +2603,7 @@ mRemoteNGを終了してインストールを開始します</value>
     <value>接続バックアップのパス</value>
   </data>
   <data name="mRemoteNGUnhandledException" xml:space="preserve">
-    <value>mRemoteNG で未処理の例外が発生しました</value>
+    <value>Huherko Remote で未処理の例外が発生しました</value>
   </data>
   <data name="strBackup" xml:space="preserve">
     <value>バックアップ</value>

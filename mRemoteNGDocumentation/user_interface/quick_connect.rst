@@ -2,13 +2,13 @@
 Quick Connect
 *************
 
-The Quick Connect functionality of mRemoteNG allows you to quickly connect to a remote host using a variety of network protocols.
+The Quick Connect functionality of Huherko Remote allows you to quickly connect to a remote host using a variety of network protocols.
 
 Prerequisites
 =============
 - Knowledge of a DNS host name or IP address
 - Knowledge of an appropriate protocol to communicate with remote host
-- A predefined mRemoteNG connection
+- A predefined Huherko Remote connection
 
 Using QuickConnect
 ==================

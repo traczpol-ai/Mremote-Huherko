@@ -9,7 +9,7 @@ Variables (also called parameters) can be used with External Tools to dynamicall
 Available Variables
 ===================
 
-mRemoteNG supports the following variables:
+Huherko Remote supports the following variables:
 
 %NAME%
     The display name of the connection.
@@ -41,16 +41,16 @@ mRemoteNG supports the following variables:
 Environment Variables
 ======================
 
-mRemoteNG will also expand environment variables such as %PATH% and %USERPROFILE%. If you need to use an environment
-variable with the same name as an mRemoteNG variable, use \\% instead of %. The most common use of this is for the
+Huherko Remote will also expand environment variables such as %PATH% and %USERPROFILE%. If you need to use an environment
+variable with the same name as a Huherko Remote variable, use \\% instead of %. The most common use of this is for the
 USERNAME environment variable. %USERNAME% will be expanded to the username set in the currently selected connection.
 \\%USERNAME\\% will be expanded to the value set in the USERNAME environment variable.
 
 Preventing Variable Expansion
 ==============================
 
-If you need to send a variable name to a program without mRemoteNG expanding it, use ^% instead of %.
-mRemoteNG will remove the caret (^) and leave the rest unchanged.
+If you need to send a variable name to a program without Huherko Remote expanding it, use ^% instead of %.
+Huherko Remote will remove the caret (^) and leave the rest unchanged.
 For example, ^%USERNAME^% will be sent to the program as %USERNAME% and will not be expanded.
 
 Rules for Variables

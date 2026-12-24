@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Security;
 using System.Windows.Forms;
 using mRemoteNG.App;
+using mRemoteNG.App.Info;
 using mRemoteNG.Security;
 using mRemoteNG.Security.PasswordCreation;
 using mRemoteNG.Themes;
@@ -292,7 +293,7 @@ namespace mRemoteNG.UI.Forms
         private void StrengthWorker_DoWork(object sender, DoWorkEventArgs e)
         {
             StrengthEvaluationRequest request = (StrengthEvaluationRequest)e.Argument;
-            string[] userInputs = { Environment.UserName, Environment.MachineName, "mRemoteNG" };
+            string[] userInputs = { Environment.UserName, Environment.MachineName, "mRemoteNG", GeneralAppInfo.DisplayName };
             PasswordStrengthResult result = PasswordStrengthMeter.Evaluate(request.Password, userInputs);
             e.Result = new StrengthEvaluationResult(request.Version, result);
         }

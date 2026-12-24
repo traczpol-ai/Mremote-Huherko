@@ -2,7 +2,7 @@
 Connections
 ***********
 
-The connections dialog is the main collection of all connections that inside mRemoteNG.
+The connections dialog is the main collection of all connections that inside Huherko Remote.
 This document will explain the details of the connections dialog.
 
 Connection Tree
@@ -63,13 +63,13 @@ open files, until someone logs it off. **Log off** ends the session itself.
   is framed and its tooltip says "Log off this session" as the mouse moves over it.
 - Or right-click the tab and choose **Log off**.
 
-mRemoteNG asks first, with **No** as the default, because unsaved work in the session is lost.
+Huherko Remote asks first, with **No** as the default, because unsaved work in the session is lost.
 "Do not show this message again" stops the question; turn it back on in
 **Options > Advanced > Ask before logging off a session**.
 
 How it works, and its limits:
 
-- **RDP (Windows):** mRemoteNG types the keys a user would: :kbd:`Win+R`, ``shutdown /l /f`` and
+- **RDP (Windows):** Huherko Remote types the keys a user would: :kbd:`Win+R`, ``shutdown /l /f`` and
   :kbd:`Enter`. This is a **forced** log off: open programs are closed without asking, so it can't
   hang on a "save changes?" question nobody sees. Unsaved work in the session is lost.
   Because it types, the session has to accept keystrokes:
@@ -81,7 +81,7 @@ How it works, and its limits:
     by default. If the session uses a different layout, the command may be typed wrongly.
   - RDP to Linux (e.g. xrdp) is not supported.
 
-- **SSH, Telnet and rlogin:** mRemoteNG types ``exit`` and :kbd:`Enter` into the shell. Inside a
+- **SSH, Telnet and rlogin:** Huherko Remote types ``exit`` and :kbd:`Enter` into the shell. Inside a
   nested shell (``sudo -s``, ``su``) that only leaves the nested shell, and inside a program such
   as an editor it is typed as text, so return to the login shell first.
 
@@ -118,7 +118,7 @@ Icon
 
 .. note::
 
-    Don't forget that mRemoteNG will save the change on exit auto unless you have unchecked this setting in options.
+    Don't forget that Huherko Remote will save the change on exit auto unless you have unchecked this setting in options.
 
 The icon indicates the visual identifier for the connection.
 Clicking the icon will let you set a different icon for the connection.
@@ -191,7 +191,7 @@ Opening and Closing Connections
 
     If the connecting fails, the notifications panel will pop up and show an error message describing the problem.
 
-There are multiple ways to open a connection in mRemoteNG,
+There are multiple ways to open a connection in Huherko Remote,
 but the easiest way is to double click the connection in the Connections panel.
 If you double click the connection you will notice that the connection is going
 to try and open in a new panel called "General" and under a tab called "Test".
@@ -202,6 +202,6 @@ If all goes well you should see the remote desktop without any problems.
 To close the connection you can do any of the following:
 
 - Log off in the start menu (Closes the connection and logs you out completely from RDP)
-- Close the panel with the (Which leaves your session active on server but closes connection in mRemoteNG)
-- Close the connection tab with (Also keeps your login active on server but closes RDP connection in mRemoteNG)
-- Double click the connection tab (Same as above where the connection is active on server but closes RDP connection in mRemoteNG)
+- Close the panel with the (Which leaves your session active on server but closes connection in Huherko Remote)
+- Close the connection tab with (Also keeps your login active on server but closes RDP connection in Huherko Remote)
+- Double click the connection tab (Same as above where the connection is active on server but closes RDP connection in Huherko Remote)

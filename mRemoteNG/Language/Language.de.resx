@@ -124,7 +124,7 @@
     <value>Das Laden des Knotens über XML ist fehlgeschlagen!</value>
   </data>
   <data name="AllowOnlySingleInstance" xml:space="preserve">
-    <value>Nur eine Instanz zulassen (mRemoteNG-Neustart benötigt)</value>
+    <value>Nur eine Instanz zulassen (Huherko Remote-Neustart benötigt)</value>
   </data>
   <data name="Always" xml:space="preserve">
     <value>Immer</value>
@@ -1281,7 +1281,7 @@ Wenn Sie Fehler feststellen, dann sollten Sie eine neue Verbindungsdatei erstell
     <value>&amp;Warnen, wenn Verbindungen beendet werden</value>
   </data>
   <data name="RadioCloseWarnExit" xml:space="preserve">
-    <value>Warne mich nur beim B&amp;eenden von mRemoteNG</value>
+    <value>Warne mich nur beim B&amp;eenden von Huherko Remote</value>
   </data>
   <data name="RadioCloseWarnMultiple" xml:space="preserve">
     <value>Nur beim Beenden &amp;mehrerer Verbindungen warnen</value>
@@ -1311,7 +1311,7 @@ Wenn Sie Fehler feststellen, dann sollten Sie eine neue Verbindungsdatei erstell
     <value>65536 Farben (16Bit)</value>
   </data>
   <data name="RdpControlCreationFailed" xml:space="preserve">
-    <value>Konte das RDP-Plugin nicht einbinden, bitte prüfen Sie die mRemoteNG-Voraussetzungen.</value>
+    <value>Konte das RDP-Plugin nicht einbinden, bitte prüfen Sie die Huherko Remote-Voraussetzungen.</value>
   </data>
   <data name="DisableCursorBlinking" xml:space="preserve">
     <value>Cursor-Blinken abschalten</value>
@@ -1557,10 +1557,10 @@ Wenn Sie Fehler feststellen, dann sollten Sie eine neue Verbindungsdatei erstell
     <value>Informationen ({0})</value>
   </data>
   <data name="TitlePassword" xml:space="preserve">
-    <value>mRemoteNG Passwort</value>
+    <value>Huherko Remote Passwort</value>
   </data>
   <data name="TitlePasswordWithName" xml:space="preserve">
-    <value>mRemoteNG  Passwort für {0}</value>
+    <value>Huherko Remote Passwort für {0}</value>
   </data>
   <data name="TitleSelectPanel" xml:space="preserve">
     <value>Wähle Panel</value>
@@ -1587,17 +1587,17 @@ Wenn Sie Fehler feststellen, dann sollten Sie eine neue Verbindungsdatei erstell
     <value>Deaktivieren Sie alle Eigenschaften, die nicht gespeichert werden sollen.</value>
   </data>
   <data name="UpdateAvailable" xml:space="preserve">
-    <value>mRemoteNG-Update verfügbar!</value>
+    <value>Huherko Remote-Update verfügbar!</value>
   </data>
   <data name="UpdateCheck" xml:space="preserve">
-    <value>mRemoteNG kann periodisch auf der mRemoteNG-Webseite nach Aktualisierungen und Neuigkeiten suchen.</value>
+    <value>Huherko Remote kann periodisch auf der Huherko Remote-Webseite nach Aktualisierungen und Neuigkeiten suchen.</value>
   </data>
   <data name="UpdateCheckCompleteFailed" xml:space="preserve">
     <value>Abschliessen der Prüfung auf Aktualisierung ist fehlgeschlagen!</value>
   </data>
   <data name="UpdateDownloadComplete" xml:space="preserve">
     <value>Download fertiggestellt!
-mRemoteNG wird nun geschlossen und die Installation gestartet.</value>
+Huherko Remote wird nun geschlossen und die Installation gestartet.</value>
   </data>
   <data name="UpdateDownloadCompleteFailed" xml:space="preserve">
     <value>Abschluss des Downloads ist fehlgeschlagen!</value>
@@ -1754,7 +1754,7 @@ mRemoteNG wird nun geschlossen und die Installation gestartet.</value>
 Die Passwortlänge muss zwischen {0} und {1} liegen</value>
   </data>
   <data name="ChooseLogPath" xml:space="preserve">
-    <value>Wählen Sie einen Pfad für das mRemoteNG-Logfile</value>
+    <value>Wählen Sie einen Pfad für das Huherko Remote-Logfile</value>
   </data>
   <data name="ShowTheseMessageTypes" xml:space="preserve">
     <value>Zeige diese Nachrichtentypen</value>
@@ -1871,10 +1871,10 @@ Die Passwortlänge muss zwischen {0} und {1} liegen</value>
     <value>Erweiterte Sicherheitsoptionen</value>
   </data>
   <data name="OptionsPageTitle" xml:space="preserve">
-    <value>mRemoteNG Optionen</value>
+    <value>Huherko Remote Optionen</value>
   </data>
   <data name="CreateEmptyPanelOnStartUp" xml:space="preserve">
-    <value>Erstelle ein leeres Panel, wenn mRemoteNG gestartet wird</value>
+    <value>Erstelle ein leeres Panel, wenn Huherko Remote gestartet wird</value>
   </data>
   <data name="MustBeBetween0And255" xml:space="preserve">
     <value>Muss zwischen 0 und 255 liegen</value>
@@ -1990,7 +1990,7 @@ Nightly umfasst Alphas, Betas und Release Candidates.</value>
     <value>Minimiert starten</value>
   </data>
   <data name="PropertyDescriptionPasswordProtect" xml:space="preserve">
-    <value>Legen Sie ein Kennwort fest, mit dem die Verbindungsdatei verschlüsselt werden soll. Sie werden aufgefordert Ihr Passwort einzugeben, bevor Sie mRemoteNG starten.</value>
+    <value>Legen Sie ein Kennwort fest, mit dem die Verbindungsdatei verschlüsselt werden soll. Sie werden aufgefordert Ihr Passwort einzugeben, bevor Sie Huherko Remote starten.</value>
   </data>
   <data name="UseEnhancedMode" xml:space="preserve">
     <value>Erweiterten Modus verwenden</value>

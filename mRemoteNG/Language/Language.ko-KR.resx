@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="MenuItem_About" xml:space="preserve">
-    <value>mRemoteNG 정보</value>
+    <value>Huherko Remote 정보</value>
   </data>
   <data name="ActiveDirectory" xml:space="preserve">
     <value>Active Directory</value>
@@ -127,7 +127,7 @@
     <value>AddNodeFromXML 실패!</value>
   </data>
   <data name="AllowOnlySingleInstance" xml:space="preserve">
-    <value>어플리케이션에 단일 인스턴스만 허용(mRemoteNG 재시작 필요)</value>
+    <value>어플리케이션에 단일 인스턴스만 허용(Huherko Remote 재시작 필요)</value>
   </data>
   <data name="Always" xml:space="preserve">
     <value>항상</value>
@@ -752,7 +752,7 @@
     <value>도움말(&amp;H)</value>
   </data>
   <data name="MenuItem_HelpContents" xml:space="preserve">
-    <value>mRemoteNG 도움말</value>
+    <value>Huherko Remote 도움말</value>
   </data>
   <data name="LaunchExternalTool" xml:space="preserve">
     <value>외부 도구 실행</value>
@@ -1014,7 +1014,7 @@
     <value>선택한 프로토콜이 수신중인 포트를 입력.</value>
   </data>
   <data name="PropertyDescriptionProtocol" xml:space="preserve">
-    <value>mRemoteNG가 호스트에 연결하는 데 사용해야하는 프로토콜 선택.</value>
+    <value>Huherko Remote가 호스트에 연결하는 데 사용해야하는 프로토콜 선택.</value>
   </data>
   <data name="PropertyDescriptionPuttySession" xml:space="preserve">
     <value>연결시 사용할 PuTTY 세션 선택.</value>
@@ -1296,7 +1296,7 @@
     <value>연결 종료시 경고 (&amp;A)</value>
   </data>
   <data name="RadioCloseWarnExit" xml:space="preserve">
-    <value>mRemoteNG를 종료 할 때만 경고(&amp;X)</value>
+    <value>Huherko Remote를 종료 할 때만 경고(&amp;X)</value>
   </data>
   <data name="RadioCloseWarnMultiple" xml:space="preserve">
     <value>여러 연결을 닫을 때만 경고(&amp;M)</value>
@@ -1326,7 +1326,7 @@
     <value>65536 색 (16 비트)</value>
   </data>
   <data name="RdpControlCreationFailed" xml:space="preserve">
-    <value>RDP 컨트롤을 만들 수 없습니다. mRemoteNG 요구 사항을 확인하십시오.</value>
+    <value>RDP 컨트롤을 만들 수 없습니다. Huherko Remote 요구 사항을 확인하십시오.</value>
   </data>
   <data name="DisableCursorBlinking" xml:space="preserve">
     <value>커서 깜박임 해제</value>
@@ -1599,17 +1599,17 @@
     <value>저장하지 않으려는 속성을 선택 취소하십시오!</value>
   </data>
   <data name="UpdateAvailable" xml:space="preserve">
-    <value>mRemoteNG에는 업데이트가 필요합니다.</value>
+    <value>Huherko Remote에는 업데이트가 필요합니다.</value>
   </data>
   <data name="UpdateCheck" xml:space="preserve">
-    <value>mRemoteNG는 주기적으로 mRemoteNG 웹 사이트에 연결하여 업데이트를 확인합니다.</value>
+    <value>Huherko Remote는 주기적으로 Huherko Remote 웹 사이트에 연결하여 업데이트를 확인합니다.</value>
   </data>
   <data name="UpdateCheckCompleteFailed" xml:space="preserve">
     <value>업데이트 정보를 다운로드 할 수 없습니다.</value>
   </data>
   <data name="UpdateDownloadComplete" xml:space="preserve">
     <value>다운로드 완료!
-mRemoteNG는 이제 종료되고 설치로 시작됩니다.</value>
+Huherko Remote는 이제 종료되고 설치로 시작됩니다.</value>
   </data>
   <data name="UpdateDownloadCompleteFailed" xml:space="preserve">
     <value>업데이트를 다운로드 할 수 없습니다.</value>
@@ -1765,7 +1765,7 @@ mRemoteNG는 이제 종료되고 설치로 시작됩니다.</value>
     <value>암호 길이는 {0}에서 {1} 사이 여야합니다.</value>
   </data>
   <data name="ChooseLogPath" xml:space="preserve">
-    <value>mRemoteNG 로그 파일의 경로 선택</value>
+    <value>Huherko Remote 로그 파일의 경로 선택</value>
   </data>
   <data name="Debug" xml:space="preserve">
     <value>디버그</value>

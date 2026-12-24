@@ -2,7 +2,7 @@
 Credential Vault Connector
 **************************
 
-mRemote supports fetching credentials from external credential vaults. This allows providing credentials to the connection without storing sensitive information in the config file, which has numerous benefits (security, auditing, rotating passwords, etc).
+Huherko Remote supports fetching credentials from external credential vaults. This allows providing credentials to the connection without storing sensitive information in the config file, which has numerous benefits (security, auditing, rotating passwords, etc).
 Three password vaults are currently supported:
 
 - Delinea Secret Server
@@ -11,12 +11,12 @@ Three password vaults are currently supported:
 
 The feature is implemented for RDP, RDP Gateway and SSH connections.
 
-Before initiating a connection mRemote will access your Password Vault API and fetch the secret. For this to work the API endpoint URL and access credentials need to be specified. A popup will show up if this information has not yet been set.
+Before initiating a connection Huherko Remote will access your Password Vault API and fetch the secret. For this to work the API endpoint URL and access credentials need to be specified. A popup will show up if this information has not yet been set.
 
 .. figure:: /images/credvault02.png
 
 
-Instead of setting username/password/domain directly in mRemote, leave these fields empty and specify the secret id instead: 
+Instead of setting username/password/domain directly in Huherko Remote, leave these fields empty and specify the secret id instead: 
 
 .. figure:: /images/credvault01.png
 
@@ -47,7 +47,7 @@ Authentication works with WinAuth/SSO and list-based API-Keys. MFA via OTP is su
 1Password
 ---------
 
-The secret reference uses the 1Password URL format. Specify the secret in the mRemote ``UserViaAPI`` field using this format:
+The secret reference uses the 1Password URL format. Specify the secret in the Huherko Remote ``UserViaAPI`` field using this format:
 
     ``op://vault-name/item-name``
     ``op:///item-name``

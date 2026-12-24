@@ -2,7 +2,7 @@
 Command-Line Switches
 *********************
 
-The following commandlline switches are supported by mRemoteNG:
+The following commandlline switches are supported by Huherko Remote:
 
 ``/cons: PathToConnectionsFile``
 ``/c: PathToConnectionsFile``
@@ -10,8 +10,8 @@ The following commandlline switches are supported by mRemoteNG:
  Loads the connections file from the given path. This path can be a:
  - full file path
  - path relative to the current directory
- - path relative to the mRemoteNG application directory
- - path relative to the mRemoteNG default connection file directory
+ - path relative to the Huherko Remote application directory
+ - path relative to the Huherko Remote default connection file directory
 
 ``/reset``
 
@@ -36,5 +36,5 @@ The following commandlline switches are supported by mRemoteNG:
 ``/norc``
 
  Temporary disables reconnect to previously opened sessions.
- Use this if you have problems opening mRemoteNG after you
- enabled the setting and restarted mRemoteNG
+ Use this if you have problems opening Huherko Remote after you
+ enabled the setting and restarted Huherko Remote
