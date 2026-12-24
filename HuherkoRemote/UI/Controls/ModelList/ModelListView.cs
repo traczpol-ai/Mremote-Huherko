@@ -411,27 +411,16 @@ namespace HuherkoRemote.UI.Controls.ModelList
             graphics.FillPolygon(Brushes.SlateGray, new Point[] { new(x - 6, y - tip), new(x + 6, y - tip), new(x, y + tip) });
         }
 
-        protected override void DrawForeground(Graphics graphics)
+        protected override void DrawForeground(Graphics graphics, IReadOnlyList<Rectangle> drawnCells)
         {
-            base.DrawForeground(graphics);
+            base.DrawForeground(graphics, drawnCells);
             if (CellBorderColor.IsEmpty)
                 return;
 
             using Pen pen = new(CellBorderColor);
-            for (int row = FirstVisibleRow(); row < Items.Count; row++)
-            {
-                Rectangle bounds = GetItemRect(row);
-                if (bounds.Top > ClientSize.Height)
-                    break;
-                if (Items[row].Group?.CollapsedState == ListViewGroupCollapsedState.Collapsed)
-                    continue;
-                for (int column = 0; column < Columns.Count; column++)
-                    graphics.DrawRectangle(pen, GetCellBounds(row, column));
-            }
+            foreach (Rectangle cell in drawnCells)
+                graphics.DrawRectangle(pen, cell);
         }
-
-        // Windows does not tell the first visible row while there are groups.
-        private int FirstVisibleRow() => Groups.Count > 0 ? 0 : TopItem?.Index ?? 0;
 
         #endregion
 

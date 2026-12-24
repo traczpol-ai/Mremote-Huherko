@@ -552,6 +552,8 @@ namespace HuherkoRemote.UI.Controls.ModelList
 
             using (Pen pen = new(LineColor) { DashStyle = DashStyle.Dot })
             {
+                // Smoothing turns the dots into a fine, light line.
+                graphics.SmoothingMode = SmoothingMode.HighQuality;
                 graphics.DrawLine(pen, x, y, glyph.Right, y);
                 if (index > 0)
                     graphics.DrawLine(pen, x, bounds.Top, x, y);
@@ -564,6 +566,8 @@ namespace HuherkoRemote.UI.Controls.ModelList
                     if (ancestor.HasNextSibling)
                         graphics.DrawLine(pen, x, bounds.Top, x, bounds.Bottom);
                 }
+
+                graphics.SmoothingMode = SmoothingMode.Default;
             }
 
             if (row.CanExpand)
@@ -588,9 +592,9 @@ namespace HuherkoRemote.UI.Controls.ModelList
                 graphics.DrawLine(SystemPens.WindowText, box.X + 4, box.Y + 2, box.X + 4, box.Bottom - 2);
         }
 
-        protected override void DrawForeground(Graphics graphics)
+        protected override void DrawForeground(Graphics graphics, IReadOnlyList<Rectangle> drawnCells)
         {
-            base.DrawForeground(graphics);
+            base.DrawForeground(graphics, drawnCells);
             if (_dropTarget == null)
                 return;
 

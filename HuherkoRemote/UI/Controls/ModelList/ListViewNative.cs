@@ -41,7 +41,7 @@ namespace HuherkoRemote.UI.Controls.ModelList
         private const int HDF_SORTDOWN = 0x200;
         private const int HDF_SORTUP = 0x400;
         private const int ILD_TRANSPARENT = 1;
-        private const int ILD_BLEND25 = 2;
+        private const int ILD_BLEND50 = 4;
         private const int SB_VERT = 1;
 
         [StructLayout(LayoutKind.Sequential)]
@@ -153,7 +153,7 @@ namespace HuherkoRemote.UI.Controls.ModelList
             IntPtr hdc = graphics.GetHdc();
             try
             {
-                ImageList_Draw(images.Handle, index, hdc, location.X, location.Y, selected ? ILD_TRANSPARENT | ILD_BLEND25 : ILD_TRANSPARENT);
+                ImageList_Draw(images.Handle, index, hdc, location.X, location.Y, selected ? ILD_TRANSPARENT | ILD_BLEND50 : ILD_TRANSPARENT);
             }
             finally
             {

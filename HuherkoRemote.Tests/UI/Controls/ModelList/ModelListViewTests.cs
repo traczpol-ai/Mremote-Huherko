@@ -222,6 +222,25 @@ public class ModelListViewTests
     }
 
     [Test]
+    public void GroupedCellsHaveLinesInTheirColor()
+    {
+        _list.CellBorderColor = Color.Red;
+        _list.HeaderBackColor = Color.Blue;
+        _list.HeaderForeColor = Color.White;
+        _list.ShowGroups = true;
+        _list.AlwaysGroupByColumn = _kind;
+        _list.SetObjects(new[] { new Tool("a", "web"), new Tool("b", "admin"), new Tool("c", "") });
+        _list.Update();
+
+        using Bitmap picture = new(_list.Width, _list.Height);
+        _list.DrawToBitmap(picture, new Rectangle(Point.Empty, _list.Size));
+
+        Rectangle cell = _list.Items[2].SubItems[1].Bounds;
+        Assert.That(picture.GetPixel(cell.Left, cell.Top + 4).ToArgb(), Is.EqualTo(Color.Red.ToArgb()));
+        Assert.That(picture.GetPixel(cell.Left + 10, cell.Top).ToArgb(), Is.EqualTo(Color.Red.ToArgb()));
+    }
+
+    [Test]
     public void AColumnCanFillTheFreeSpace()
     {
         _active.FillsFreeSpace = true;

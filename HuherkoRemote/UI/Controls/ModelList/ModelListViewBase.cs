@@ -32,6 +32,8 @@ namespace HuherkoRemote.UI.Controls.ModelList
         private readonly ToolTip _toolTip = new();
         private (int Row, int Column) _toolTipCell = (-1, -1);
 
+        private readonly List<Rectangle> _drawnCells = [];
+
         private int _suspendedSelectionEvents;
         private bool _selectionChangedIsPending;
 
@@ -401,6 +403,7 @@ namespace HuherkoRemote.UI.Controls.ModelList
                 buffer.Graphics.FillRectangle(background, bounds);
             DrawCell(buffer.Graphics, item, e.ItemIndex, e.ColumnIndex, bounds, selected);
             buffer.Render();
+            _drawnCells.Add(bounds);
         }
 
         private Color GetCellBackColor(ListViewItem.ListViewSubItem subItem, bool selected)
@@ -463,7 +466,8 @@ namespace HuherkoRemote.UI.Controls.ModelList
         }
 
         /// <summary>Draws over the finished rows.</summary>
-        protected virtual void DrawForeground(Graphics graphics)
+        /// <param name="drawnCells">The places of the cells that were drawn this time.</param>
+        protected virtual void DrawForeground(Graphics graphics, IReadOnlyList<Rectangle> drawnCells)
         {
         }
 
@@ -473,10 +477,12 @@ namespace HuherkoRemote.UI.Controls.ModelList
             if (info.dwDrawStage == ListViewNative.CDDS_POSTPAINT)
             {
                 using Graphics graphics = Graphics.FromHdc(info.hdc);
-                DrawForeground(graphics);
+                DrawForeground(graphics, _drawnCells);
                 return;
             }
 
+            if (info.dwDrawStage == ListViewNative.CDDS_PREPAINT)
+                _drawnCells.Clear();
             base.WndProc(ref m);
             if (info.dwDrawStage == ListViewNative.CDDS_PREPAINT)
                 m.Result = (IntPtr)((long)m.Result | ListViewNative.CDRF_NOTIFYPOSTPAINT);
