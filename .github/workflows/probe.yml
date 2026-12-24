@@ -14,7 +14,7 @@ permissions:
 # (refs/pull/<number>/merge), so separate pull requests never cancel each other.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 defaults:
   run:
@@ -100,26 +100,292 @@ jobs:
             throw "AssemblyInfo.cs does not declare the x64 configuration"
           }
 
-      - name: Restore application and tests
+      - name: (06) Restore NuGet Packages
+        shell: pwsh
         run: |
-          dotnet restore mRemoteNGTests\mRemoteNGTests.csproj -p:Configuration=Release -p:Platform=x64
-          if ($LASTEXITCODE -ne 0) { throw "Restore failed with exit code $LASTEXITCODE" }
-
-      # The application is built first: the test project references the
-      # Interop.MSTSCLib.dll generated in the application's output folder.
-      - name: Build application
+          $projectPath = "$env:GITHUB_WORKSPACE\mRemoteNG\mRemoteNG.csproj"
+          if ('framework-dependent' -eq 'self-contained') {
+            dotnet restore $projectPath -p:Configuration="Release Self-Contained" -p:Platform=x64 -p:SelfContained=true -p:RuntimeIdentifier=win-x64 -p:PublishReadyToRun=true
+          } else {
+            dotnet restore $projectPath -p:Configuration=Release -p:Platform=x64
+          }
+        
+      - name: (07) Build Framework-Dependent Release
+        if: true
+        shell: pwsh
         run: |
-          & $env:MSBUILD_EXE mRemoteNG\mRemoteNG.csproj /p:Configuration=Release /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
-          if ($LASTEXITCODE -ne 0) { throw "Application build failed with exit code $LASTEXITCODE" }
+          & "$env:MSBUILD_EXE" "$Env:GITHUB_WORKSPACE\mRemoteNG\mRemoteNG.csproj" /p:Configuration="Release" /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
 
-      - name: Build tests
+      - name: (08) Build Self-Contained Release
+        if: false
+        shell: pwsh
         run: |
-          & $env:MSBUILD_EXE mRemoteNGTests\mRemoteNGTests.csproj /p:Configuration=Release /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
-          if ($LASTEXITCODE -ne 0) { throw "Test project build failed with exit code $LASTEXITCODE" }
+          & "$env:MSBUILD_EXE" "$Env:GITHUB_WORKSPACE\mRemoteNG\mRemoteNG.csproj" /p:Configuration="Release Self-Contained" /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal /p:SelfContained=true /p:RuntimeIdentifier=win-x64 /p:PublishDir="$Env:GITHUB_WORKSPACE\mRemoteNG\bin\x64\x64\Release"
 
-      - name: Run tests
-        env: { HUHERKO_TEST_SQLSERVER: '(localdb)\MSSQLLocalDB' }
+      # The plugins are framework-dependent libraries in both deployments: the application hosts them.
+      - name: (08b) Build plugins into the application
+        shell: pwsh
+        run: |
+          if ('framework-dependent' -eq 'self-contained') {
+            $appOutput = "$Env:GITHUB_WORKSPACE\mRemoteNG\bin\x64\x64\Release"
+          } else {
+            $appOutput = "$Env:GITHUB_WORKSPACE\mRemoteNG\bin\x64\Release"
+          }
+
+          & "$env:MSBUILD_EXE" "$Env:GITHUB_WORKSPACE\mRemoteNG.Plugins.proj" /restore /p:Configuration=Release /p:Platform=x64 /p:AppOutputDirectory="$appOutput" /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
+          if ($LASTEXITCODE -ne 0) { throw "Plugin build failed with exit code $LASTEXITCODE" }
+
+          foreach ($plugin in 'ARD', 'AWS', 'MultiAddress', 'PortScan', 'SshTransfer') {
+            if (-not (Test-Path "$appOutput\Plugins\mRp.$plugin.dll")) { throw "The plugin mRp.$plugin is not in '$appOutput\Plugins'." }
+          }
+
+      # SQL Server is reached through an ODBC driver that the user installs. The closed libraries of Microsoft
+      # do not fit the GPL and must not be part of a build.
+      - name: (09) Validate that no closed SQL Server library is included
+        shell: pwsh
+        run: |
+          $outputDir = "$Env:GITHUB_WORKSPACE\mRemoteNG\bin\x64"
+          $closed = @(Get-ChildItem $outputDir -File -Recurse | Where-Object Name -match '^(Microsoft\.Data\.SqlClient|msodbcsql|sni\.dll)')
+          if ($closed.Count -gt 0) { throw "The build contains a closed library for SQL Server: $($closed.FullName -join ', ')" }
+
+      - name: (09b) Validate Self-Contained publish layout
+        if: false
+        shell: pwsh
+        run: |
+          $publishDir = "$Env:GITHUB_WORKSPACE\mRemoteNG\bin\x64\x64\Release"
+
+          # Third-party NuGet DLLs must be routed into Assemblies\, matching framework-dependent layout.
+          $odbcPath = Join-Path $publishDir "Assemblies\System.Data.Odbc.dll"
+          if (-not (Test-Path $odbcPath)) {
+            throw "Expected the ODBC assembly at '$odbcPath' in self-contained publish."
+          }
+
+          # Flattened third-party DLLs in the publish root indicate the relocation target did not run.
+          $flattenedOdbcPath = Join-Path $publishDir "System.Data.Odbc.dll"
+          if (Test-Path $flattenedOdbcPath) {
+            throw "Third-party assembly '$flattenedOdbcPath' should live under Assemblies\ in self-contained publish."
+          }
+
+          # The .NET shared framework / apphost files MUST remain at the publish root so the
+          # self-contained host can resolve coreclr.dll / hostfxr.dll.
+          foreach ($runtimeFile in @('coreclr.dll', 'hostfxr.dll', 'hostpolicy.dll', 'System.Private.CoreLib.dll')) {
+            $runtimePath = Join-Path $publishDir $runtimeFile
+            if (-not (Test-Path $runtimePath)) {
+              throw "Expected .NET runtime file at '$runtimePath' in self-contained publish."
+            }
+          }
+
+          # Satellite assemblies must be relocated under Languages\<culture>\.
+          $sampleSatellitePath = Join-Path $publishDir "Languages\de\mRemoteNG.resources.dll"
+          if (-not (Test-Path $sampleSatellitePath)) {
+            throw "Expected satellite assembly at '$sampleSatellitePath' in self-contained publish."
+          }
+
+          # The shared plugin contracts assembly remains in Assemblies\, matching framework-dependent output.
+          $pluginContractsPath = Join-Path $publishDir "Assemblies\mRp.Contracts.dll"
+          if (-not (Test-Path $pluginContractsPath)) {
+            throw "Expected plugin contracts assembly at '$pluginContractsPath' in self-contained publish."
+          }
+          $misplacedPluginContracts = @(
+            (Join-Path $publishDir "mRp.Contracts.dll"),
+            (Join-Path $publishDir "Plugins\mRp.Contracts.dll")
+          )
+          foreach ($misplaced in $misplacedPluginContracts) {
+            if (Test-Path $misplaced) {
+              throw "Plugin contracts assembly should not be present at '$misplaced'; it must live under Assemblies\."
+            }
+          }
+                 
+
+      - name: smoke in the application folder
         run: |
           sqllocaldb start MSSQLLocalDB
-          dotnet test mRemoteNGTests\mRemoteNGTests.csproj -c Release -p:Platform=x64 --no-build --filter "FullyQualifiedName~SqlServer|FullyQualifiedName~MSSql" --logger 'console;verbosity=detailed'
-          exit 0
+          $app = "$env:GITHUB_WORKSPACE\mRemoteNG\bin\x64\Release"
+          mkdir smoke | Out-Null; cd smoke
+          Set-Content Directory.Build.props '<Project/>'; Set-Content Directory.Packages.props '<Project/>'
+          Set-Content smoke.csproj '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework></PropertyGroup></Project>'
+          Set-Content p.cs @'
+          var a = System.Reflection.Assembly.Load("System.Data.Odbc");
+          System.Console.WriteLine(a.Location);
+          var c = (System.Data.Common.DbConnection)System.Activator.CreateInstance(a.GetType("System.Data.Odbc.OdbcConnection"), "Driver={ODBC Driver 17 for SQL Server};Server=(localdb)\\MSSQLLocalDB;Trusted_Connection=yes;Encrypt=no");
+          c.Open(); System.Console.WriteLine("opened " + c.ServerVersion);
+          '@
+          Remove-Item Env:MSBuildSDKsPath
+          dotnet build -c Release -o out; Copy-Item out\smoke.dll $app
+          dotnet exec --depsfile "$app\mRemoteNG.deps.json" --runtimeconfig "$app\mRemoteNG.runtimeconfig.json" "$app\smoke.dll"
+          if ($LASTEXITCODE) { throw 'smoke failed' }
+  selfcontained:
+    name: Self-contained
+    # "windows-2025" provides Visual Studio 18.12+ and the .NET 11 SDK. The
+    # "windows-2025-vs2026" alias is scheduled for deprecation.
+    runs-on: windows-2025
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Set up MSBuild
+        uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3.0.0
+        with:
+          msbuild-architecture: x64
+
+      # Same environment as the release workflow (Build_mR-NB.yml). The app has a
+      # COM reference (MSTSCLib), so it is built with MSBuild.exe.
+      - name: Resolve MSBuild environment
+        id: msbuild_env
+        run: |
+          $msbuild = (Get-Command msbuild -ErrorAction Stop).Source
+          $dotnetRoot = Split-Path (Get-Command dotnet -ErrorAction Stop).Source -Parent
+
+          $dotnetInfo = & dotnet --info
+          if ($LASTEXITCODE -ne 0) { throw "dotnet --info failed with exit code $LASTEXITCODE" }
+          $basePathLine = $dotnetInfo | Select-String -Pattern '^\s*Base Path:\s*(.+)$' | Select-Object -First 1
+          if ($null -eq $basePathLine) { throw "Unable to determine the active .NET SDK base path" }
+
+          $msbuildSdksPath = Join-Path $basePathLine.Matches[0].Groups[1].Value.Trim() 'Sdks'
+          if (!(Test-Path $msbuildSdksPath)) { throw "MSBuild SDKs path was not found at $msbuildSdksPath" }
+
+          "MSBUILD_EXE=$msbuild" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "MSBuildSDKsPath=$msbuildSdksPath" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "DOTNET_MSBUILD_SDK_RESOLVER_CLI_DIR=$dotnetRoot" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "DOTNET_ROOT=$dotnetRoot" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+          dotnet --version
+          if ($LASTEXITCODE -ne 0) { throw "dotnet --version failed with exit code $LASTEXITCODE" }
+          & $msbuild -version
+          if ($LASTEXITCODE -ne 0) { throw "msbuild -version failed with exit code $LASTEXITCODE" }
+
+      - name: Cache NuGet packages
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.nuget/packages
+          key: ${{ runner.os }}-x64-validate-nuget-${{ hashFiles('**/*.csproj', 'Directory.Packages.props') }}
+          restore-keys: |
+            ${{ runner.os }}-x64-validate-nuget-
+
+      - name: Install dotnet-t4
+        run: |
+          dotnet tool install dotnet-t4 --version 3.0.0 --tool-path (Join-Path $env:RUNNER_TEMP 't4')
+          if ($LASTEXITCODE -ne 0) { throw "dotnet-t4 installation failed with exit code $LASTEXITCODE" }
+
+      # "-p" sets a template parameter; "-P" is another option, an assembly search path.
+      # The committed AssemblyInfo.cs is deleted so that the check only sees what t4 wrote.
+      - name: Transform AssemblyInfo.tt
+        run: |
+          $ttFile = Join-Path $env:GITHUB_WORKSPACE 'mRemoteNG\Properties\AssemblyInfo.tt'
+          $generatedFile = Join-Path $env:GITHUB_WORKSPACE 'mRemoteNG\Properties\AssemblyInfo.cs'
+          $interopDll = Join-Path $env:GITHUB_WORKSPACE 'mRemoteNG\libs\Microsoft.VisualStudio.Interop.dll'
+          if (!(Test-Path $interopDll)) { throw "Microsoft.VisualStudio.Interop.dll was not found at $interopDll" }
+
+          Remove-Item $generatedFile -ErrorAction Ignore
+          & (Join-Path $env:RUNNER_TEMP 't4\t4.exe') $ttFile "-p:platformType=x64" -r:"$interopDll"
+          if ($LASTEXITCODE -ne 0) { throw "T4 transformation failed with exit code $LASTEXITCODE" }
+
+          if (!(Test-Path $generatedFile) -or !(Select-String -Path $generatedFile -SimpleMatch 'AssemblyConfiguration("x64")' -Quiet)) {
+            throw "AssemblyInfo.cs does not declare the x64 configuration"
+          }
+
+      - name: (06) Restore NuGet Packages
+        shell: pwsh
+        run: |
+          $projectPath = "$env:GITHUB_WORKSPACE\mRemoteNG\mRemoteNG.csproj"
+          if ('self-contained' -eq 'self-contained') {
+            dotnet restore $projectPath -p:Configuration="Release Self-Contained" -p:Platform=x64 -p:SelfContained=true -p:RuntimeIdentifier=win-x64 -p:PublishReadyToRun=true
+          } else {
+            dotnet restore $projectPath -p:Configuration=Release -p:Platform=x64
+          }
+        
+      - name: (07) Build Framework-Dependent Release
+        if: false
+        shell: pwsh
+        run: |
+          & "$env:MSBUILD_EXE" "$Env:GITHUB_WORKSPACE\mRemoteNG\mRemoteNG.csproj" /p:Configuration="Release" /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
+
+      - name: (08) Build Self-Contained Release
+        if: true
+        shell: pwsh
+        run: |
+          & "$env:MSBUILD_EXE" "$Env:GITHUB_WORKSPACE\mRemoteNG\mRemoteNG.csproj" /p:Configuration="Release Self-Contained" /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal /p:SelfContained=true /p:RuntimeIdentifier=win-x64 /p:PublishDir="$Env:GITHUB_WORKSPACE\mRemoteNG\bin\x64\x64\Release"
+
+      # The plugins are framework-dependent libraries in both deployments: the application hosts them.
+      - name: (08b) Build plugins into the application
+        shell: pwsh
+        run: |
+          if ('self-contained' -eq 'self-contained') {
+            $appOutput = "$Env:GITHUB_WORKSPACE\mRemoteNG\bin\x64\x64\Release"
+          } else {
+            $appOutput = "$Env:GITHUB_WORKSPACE\mRemoteNG\bin\x64\Release"
+          }
+
+          & "$env:MSBUILD_EXE" "$Env:GITHUB_WORKSPACE\mRemoteNG.Plugins.proj" /restore /p:Configuration=Release /p:Platform=x64 /p:AppOutputDirectory="$appOutput" /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
+          if ($LASTEXITCODE -ne 0) { throw "Plugin build failed with exit code $LASTEXITCODE" }
+
+          foreach ($plugin in 'ARD', 'AWS', 'MultiAddress', 'PortScan', 'SshTransfer') {
+            if (-not (Test-Path "$appOutput\Plugins\mRp.$plugin.dll")) { throw "The plugin mRp.$plugin is not in '$appOutput\Plugins'." }
+          }
+
+      # SQL Server is reached through an ODBC driver that the user installs. The closed libraries of Microsoft
+      # do not fit the GPL and must not be part of a build.
+      - name: (09) Validate that no closed SQL Server library is included
+        shell: pwsh
+        run: |
+          $outputDir = "$Env:GITHUB_WORKSPACE\mRemoteNG\bin\x64"
+          $closed = @(Get-ChildItem $outputDir -File -Recurse | Where-Object Name -match '^(Microsoft\.Data\.SqlClient|msodbcsql|sni\.dll)')
+          if ($closed.Count -gt 0) { throw "The build contains a closed library for SQL Server: $($closed.FullName -join ', ')" }
+
+      - name: (09b) Validate Self-Contained publish layout
+        if: true
+        shell: pwsh
+        run: |
+          $publishDir = "$Env:GITHUB_WORKSPACE\mRemoteNG\bin\x64\x64\Release"
+
+          # Third-party NuGet DLLs must be routed into Assemblies\, matching framework-dependent layout.
+          $odbcPath = Join-Path $publishDir "Assemblies\System.Data.Odbc.dll"
+          if (-not (Test-Path $odbcPath)) {
+            throw "Expected the ODBC assembly at '$odbcPath' in self-contained publish."
+          }
+
+          # Flattened third-party DLLs in the publish root indicate the relocation target did not run.
+          $flattenedOdbcPath = Join-Path $publishDir "System.Data.Odbc.dll"
+          if (Test-Path $flattenedOdbcPath) {
+            throw "Third-party assembly '$flattenedOdbcPath' should live under Assemblies\ in self-contained publish."
+          }
+
+          # The .NET shared framework / apphost files MUST remain at the publish root so the
+          # self-contained host can resolve coreclr.dll / hostfxr.dll.
+          foreach ($runtimeFile in @('coreclr.dll', 'hostfxr.dll', 'hostpolicy.dll', 'System.Private.CoreLib.dll')) {
+            $runtimePath = Join-Path $publishDir $runtimeFile
+            if (-not (Test-Path $runtimePath)) {
+              throw "Expected .NET runtime file at '$runtimePath' in self-contained publish."
+            }
+          }
+
+          # Satellite assemblies must be relocated under Languages\<culture>\.
+          $sampleSatellitePath = Join-Path $publishDir "Languages\de\mRemoteNG.resources.dll"
+          if (-not (Test-Path $sampleSatellitePath)) {
+            throw "Expected satellite assembly at '$sampleSatellitePath' in self-contained publish."
+          }
+
+          # The shared plugin contracts assembly remains in Assemblies\, matching framework-dependent output.
+          $pluginContractsPath = Join-Path $publishDir "Assemblies\mRp.Contracts.dll"
+          if (-not (Test-Path $pluginContractsPath)) {
+            throw "Expected plugin contracts assembly at '$pluginContractsPath' in self-contained publish."
+          }
+          $misplacedPluginContracts = @(
+            (Join-Path $publishDir "mRp.Contracts.dll"),
+            (Join-Path $publishDir "Plugins\mRp.Contracts.dll")
+          )
+          foreach ($misplaced in $misplacedPluginContracts) {
+            if (Test-Path $misplaced) {
+              throw "Plugin contracts assembly should not be present at '$misplaced'; it must live under Assemblies\."
+            }
+          }
+                 
