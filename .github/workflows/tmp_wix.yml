@@ -1,16 +1,55 @@
-name: tmp wix build
+name: tmp wix compare
 on:
   push:
     branches: [tmp/wix-build]
 permissions:
   contents: read
+defaults:
+  run:
+    shell: pwsh
 jobs:
   wix:
-    runs-on: windows-2022
-    timeout-minutes: 90
+    uses: ./.github/workflows/Build_WiX.yml
+  compare:
+    needs: wix
+    runs-on: windows-2025
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - shell: pwsh
-        run: .\mRemoteNGInstaller\WiX\Build-Wix.ps1 -WorkDir (Join-Path $env:RUNNER_TEMP 'wix-src')
+          fetch-depth: 0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: wix-packages
+          path: mRemoteNGInstaller/WiX/packages
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3.0.0
+        with:
+          msbuild-architecture: x64
+      - run: |
+          $base = (dotnet --info | Select-String '^\s*Base Path:\s*(.+)$').Matches[0].Groups[1].Value.Trim()
+          "MSBuildSDKsPath=$base\Sdks" >> $env:GITHUB_ENV
+          "DOTNET_MSBUILD_SDK_RESOLVER_CLI_DIR=$(Split-Path (gcm dotnet).Source)" >> $env:GITHUB_ENV
+      - name: The released packages cannot be restored
+        run: |
+          $d = "$env:RUNNER_TEMP\neg"; mkdir $d | Out-Null
+          $cfg = (Get-Content NuGet.Config -Raw) -replace 'value="packages"', "value=`"$PWD\packages`"" -replace 'value="mRemoteNGInstaller/WiX/packages"', "value=`"$PWD\mRemoteNGInstaller\WiX\packages`""
+          Set-Content "$d\NuGet.Config" $cfg
+          Set-Content "$d\t.csproj" '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net11.0</TargetFramework></PropertyGroup><ItemGroup><PackageReference Include="WixToolset.Util.wixext" Version="[7.0.1]" /></ItemGroup></Project>'
+          dotnet restore "$d\t.csproj"
+          if ($LASTEXITCODE -eq 0) { throw 'the released package was restored' }
+          exit 0
+      - run: |
+          $o = '/restore', '/p:Configuration=Release', '/p:Platform=x64', '/p:MSBuildEnableWorkloadResolver=false', '/verbosity:minimal'
+          msbuild mRemoteNG\mRemoteNG.csproj @o; if ($LASTEXITCODE) { throw }
+          msbuild mRemoteNG.Plugins.proj @o; if ($LASTEXITCODE) { throw }
+          msbuild mRemoteNGInstaller\Installer\Installer.wixproj @o; if ($LASTEXITCODE) { throw }
+          Copy-Item (gci mRemoteNGInstaller\Installer\bin -Filter *.msi -Recurse)[0].FullName "$env:RUNNER_TEMP\new.msi"
+          Remove-Item mRemoteNGInstaller\Installer\bin, mRemoteNGInstaller\Installer\obj -Recurse -Force
+          git checkout -q 19005b2c2681d5513cc41487639d625565e54f98 -- NuGet.Config Directory.Packages.props mRemoteNGInstaller/Installer/Installer.wixproj
+          msbuild mRemoteNGInstaller\Installer\Installer.wixproj @o; if ($LASTEXITCODE) { throw }
+          Copy-Item (gci mRemoteNGInstaller\Installer\bin -Filter *.msi -Recurse)[0].FullName "$env:RUNNER_TEMP\old.msi"
+      - run: .\tmp-compare.ps1 "$env:RUNNER_TEMP\old.msi" "$env:RUNNER_TEMP\new.msi"
