@@ -1,0 +1,68 @@
+# Builds the WiX packages for the installer from the source code of WiX, see mRemoteNGInstaller/WiX/README.md.
+# Other workflows call it and get the packages as the artifact "wix-packages" of the same run.
+name: Build WiX
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: pwsh
+
+jobs:
+  build:
+    name: Build WiX from source
+    # The runner on which the WiX project builds this version. It has the C++ tools v143 and the .NET Framework 4.7.2 SDK.
+    runs-on: windows-2022
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Determine the cache key
+        id: key
+        run: |
+          $source = Get-Content mRemoteNGInstaller\WiX\source.json -Raw | ConvertFrom-Json
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -version '[17,19)' -property installationPath -latest
+          $cpp = (Get-Content "$vs\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt" -TotalCount 1).Trim()
+          $msbuild = & "$vs\MSBuild\Current\Bin\MSBuild.exe" -version -nologo | Select-Object -Last 1
+          $sdk = (dotnet --list-sdks | Where-Object { $_ -like '9.0.*' } | Select-Object -Last 1).Split(' ')[0]
+          "value=wix-$($source.version)-$($source.commit)-cpp$cpp-msbuild$msbuild-sdk$sdk" | Out-File $env:GITHUB_OUTPUT -Append
+
+      # Only pull requests read the cache. A push to a main branch and a release always build from source. GitHub gives
+      # the cache that a pull request writes to no other branch, so it cannot reach them either way.
+      - name: Restore the packages of an earlier build
+        id: cache
+        if: github.event_name == 'pull_request'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: mRemoteNGInstaller/WiX/packages
+          key: ${{ steps.key.outputs.value }}-${{ hashFiles('mRemoteNGInstaller/WiX/Build-Wix.ps1', 'mRemoteNGInstaller/WiX/source.json') }}
+
+      - name: Build WiX
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: .\mRemoteNGInstaller\WiX\Build-Wix.ps1 -WorkDir (Join-Path $env:RUNNER_TEMP 'wix-src')
+
+      - name: Save the packages for later runs
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: mRemoteNGInstaller/WiX/packages
+          key: ${{ steps.key.outputs.value }}-${{ hashFiles('mRemoteNGInstaller/WiX/Build-Wix.ps1', 'mRemoteNGInstaller/WiX/source.json') }}
+
+      - name: Show what was built
+        run: Get-Content mRemoteNGInstaller\WiX\packages\build.json
+
+      - name: Upload the packages
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wix-packages
+          path: mRemoteNGInstaller/WiX/packages
+          if-no-files-found: error
+          retention-days: 3
