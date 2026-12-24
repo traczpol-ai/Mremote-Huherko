@@ -26,8 +26,23 @@ The license is the GNU General Public License. The evidence about the version:
 - The help of mRemote 1.50 (`mRemoteV1/Help/Introduction.htm` in 1e65ee06) says "GPL" and, in another place, "GPL (V2)".
 - The About window says "GNU General Public License (GPL)" without a version.
 
-This leaves two readings: version 2 only, or, by section 9 of the license, any version because none is specified. This
-review does not choose one. The name change does not change the license: all code stays under the license it had.
+This leaves two readings. By section 9 of the license, recipients may choose any version if a program does not specify one;
+the license text itself does not specify one for the program. The help of 2009 speaks for version 2 only. It was written by the
+original author, but it is neither a notice in the source code nor in `COPYING.txt`, and later versions of the program did not
+repeat it. The name change does not change the license: all code stays under the license it had. `COPYING.txt`, the copyright
+notices and `CREDITS.md` are those of mRemoteNG.
+
+## The terms of the binaries
+
+The MSI and ZIP files contain a combined work: the application, ObjectListView (GPL 3 or later) and components under the Apache
+License 2.0. That combination is only possible under version 3 of the GPL. So this project distributes the binaries as a whole **on
+the terms of the GPL 3**, based on the first reading above. Each copy says so in `Licenses\README.txt` and contains both texts,
+`COPYING.txt` (GPL 2) and `GPL-3.0.txt`. The source code keeps its licenses.
+
+This is a choice of this project, not a confirmed fact. If the second reading is right, nobody but the authors of mRemote and
+mRemoteNG could allow the combination. The answer of the mRemoteNG project or a lawyer is still open (R1).
+
+New files that were written for this project from the ground up are marked `GPL-2.0-or-later`. They fit both readings.
 
 ## Obligations and what was done
 
@@ -35,12 +50,12 @@ review does not choose one. The name change does not change the license: all cod
 |-|-|-|
 | Keep copyright notices and the license text | GPL 2 section 1; MIT, BSD, Apache | Done. No notice was removed. `COPYING.txt` and `CREDITS.md` are unchanged |
 | Name the original authors | As above | Done: About window, file properties, `README.md`, `CREDITS.md` |
-| Say that the program was changed, and when | GPL 2 section 2 a | Done in `README.md` and `CHANGELOG.md`. The changed files have no notice of their own, as in mRemoteNG (R6) |
+| Say that the program was changed, and when | GPL 2 section 2 a, GPL 3 section 5 a | Done in `README.md` and `CHANGELOG.md`. The changed files have no notice of their own, as in mRemoteNG (R6) |
 | Whole work under the GPL | GPL 2 section 2 b | No new license was added. Open: R1 to R3 |
 | Show copyright and the missing warranty | GPL 2 section 2 c | Done in the About window |
-| License with every copy | GPL 2 section 1 | Done: folder `Licenses` in the MSI and ZIP files, checked by the build |
-| Source code for every binary | GPL 2 section 3 | The repository is public. The release workflow links the exact commit. PuTTYNG is open: R5 |
-| Notices of the components | MIT, BSD, Apache section 4 | Done: `THIRD_PARTY_NOTICES.md`. Packages with a NOTICE file: R7 |
+| License with every copy | GPL 2 section 1, GPL 3 section 4 | Done: folder `Licenses` in the MSI and ZIP files, checked by the build |
+| Source code for every binary | GPL 2 section 3, GPL 3 section 6 | `Licenses\README.txt` and the About window link the exact commit of this repository. The first also links the versions of VncSharpCore, MySql.Data, PuTTYNG and WiX. The build checks the commit and the versions of the GPL packages |
+| Notices of the components | MIT, BSD, Apache section 4 | Done: `THIRD_PARTY_NOTICES.md` and the folder `Licenses\Packages` with the license and notice files of every package, checked by the build |
 | No use of names of others | Trademark law, Apache section 6, BSD | The name and logo of mRemoteNG are used only to say where the program comes from. The trademark entry of Profi-KOM Ltd. was removed from the file properties, because that company did not make this version |
 
 The company in the file properties and the installer is "Huherko", the name of the project. It names who publishes this
@@ -48,23 +63,23 @@ version and claims nothing about the code of others.
 
 ## Components
 
-`THIRD_PARTY_NOTICES.md` lists the 53 packages and the other components. By license:
+`THIRD_PARTY_NOTICES.md` lists the packages and the other components. By license:
 
 | License | Components |
 |-|-|
 | MIT, BSD-3-Clause, public domain | Most packages, PuTTY |
-| Apache-2.0 | AWSSDK, log4net, OpenTelemetry, SQLitePCLRaw, VaultSharp |
+| Apache-2.0 | AWSSDK, log4net, SQLitePCLRaw, VaultSharp |
 | GPL-2.0-only as declared | VncSharpCore |
 | GPL-2.0-only with the Universal FOSS Exception | MySql.Data |
 | GPL-3.0-or-later | ObjectListView |
 | Microsoft Software License Terms | Microsoft.Data.SqlClient.SNI.runtime |
-| Microsoft Reciprocal License | Two dialog files of the installer |
+| Microsoft Reciprocal License | WiX Toolset, only in the installer |
 
 CREDITS.md also names CefSharp, which the application no longer contains. The entry was left as it is.
 
 ## Open questions
 
-All of them were in mRemoteNG before the name change and could not be settled from the repository.
+They were in mRemoteNG before the name change and could not be settled from the repository.
 
 ### R1. GPL 3 and GPL 2 in one program (critical)
 ObjectListView is under GPL 3 or later and is compiled into the application. The Free Software Foundation
@@ -88,31 +103,59 @@ it on Windows. The GPL has an exception for components of the operating system, 
 the application. The authors of the application could allow the combination, or the connector could be distributed separately.
 
 ### R4. Files whose origin or right of use is not documented
-- FilteredPropertyGrid, InputBox, IP TextBox and ADTree in `CREDITS.md` have an author but no license. Code Project articles
-  are often under the Code Project Open License, which would not fit the GPL.
-- The icons ending in `_16x` look like the Visual Studio Image Library, which has its own terms. The icons of connections show marks
-  of other companies, such as Apple and Windows, and the SQL options page shows the logo of SQL Server.
-- `Tools/exes` contains `link.exe`, `editbin.exe`, `dumpbin.exe` and `mspdbcore.dll` of Visual Studio and `sigcheck.exe` of
-  Sysinternals. They are not part of the application, but the public repository distributes them. The current builds do not use them.
-  Removing them is recommended; they would stay in the history.
+Replaced or removed, see below: the code in question of `CREDITS.md`, the icons and the programs of Microsoft. Still open:
+- `ExternalConnectors/DSS/SecretServerRestClient.cs` was generated from the interface description of Secret Server by Delinea. The
+  repository does not say under which terms that description may be used.
+- The themes `vs2015*.vstheme` contain color values of Visual Studio. DockPanel Suite (MIT) distributes such themes too.
+  The origin of `darcula.vstheme` is not documented.
+- `CmdArgumentsInterpreter.cs` comes from Code Project. `CREDITS.md` names the MIT License; the page of the article was not checked.
+- Three comments name an answer on Stack Overflow (HTTPBase, MessageFocusDecorator, PortScanner). The code next to them uses the idea
+  or a single call of an API, so nothing was replaced.
+- The source code was searched for named sources and known patterns. Copied code without any hint of its origin would not be found.
+- The removed files stay in the Git history, which was not rewritten.
 
 ### R5. Source code of PuTTYNG.exe
-The binary says "Release 0.85 mRemoteNG". Its license is MIT, so source code is not required. The changes are public in
-https://github.com/mRemoteNG/PuTTYNG, but no build that leads to exactly this file was checked.
+The binary says "Release 0.85 mRemoteNG". Its license is MIT, so source code is not required. The tag `v0.85.0.1x64` of
+https://github.com/mRemoteNG/PuTTYNG has the changes to PuTTY 0.85; it was made three minutes after the time stamp in the binary.
+Nobody built the file again to compare it.
 
 ### R6. Notices of change in every file
-GPL 2 asks for them in the changed files. mRemoteNG never had them, and Git shows the author and date of every change. Whether that is
-enough was not settled.
+GPL 2 asks for them in the changed files. mRemoteNG never had them, and Git shows the author and date of every change. GPL 3 only asks
+for a notice in the work, which `README.md` and `Licenses\README.txt` have.
 
-### R7. NOTICE files of Apache packages
-The license check reads the license that a package declares. It does not collect NOTICE files from packages. log4net and the AWS SDK are
-the ones to look at.
+### R7. Settled: NOTICE files of Apache packages
+The packages of log4net and the AWS SDK contain neither their license nor their NOTICE. Both now come from their source repositories
+(`licenses/packages`). SQLitePCLRaw and VaultSharp have no NOTICE file in their repositories.
 
 ### R8. WiX Toolset 7
 The build accepts its maintenance fee agreement (`AcceptEula` in `Installer.wixproj`). Organizations that earn money with the
 result may have to pay the fee.
 
+## The installer
+
+The MSI file is a program of its own. Windows Installer runs it; it copies and removes the files of the application and starts it at
+the end if the user wants. The application does not use it, and neither contains code of the other. The dialogs and the helper
+libraries in the MSI come from the WiX Toolset under the Microsoft Reciprocal License, which asks for its text and the source code of
+these files. `Licenses\MS-RL.txt` and the link in `Licenses\README.txt` provide both. The Free Software Foundation lists this
+license as incompatible with the GPL, so none of its code may go into the application. The installer had changed copies of two dialog
+files of WiX. It now uses the standard ones unchanged.
+
 ## Settled with this change
+
+- FilteredPropertyGrid (Code Project, no license) and ADTree (license not documented) were written anew, from what their callers, tests
+  and the documentation of .NET require and without taking over code. A few lines of both showed up in search results during the work.
+- The dialog with commands and check boxes was written anew. The old one resembled the PSTaskDialog library from Code Project and had
+  no notice.
+- The IP address box from Code Project was only used by a test and was removed, as was an unused helper for screen scaling.
+- InputBox: the code of 2016 was already replaced in mRemoteNG in 2018 (b976fe4b) by a form of its own. The entry in `CREDITS.md` stays.
+- Code from Stack Overflow (CC BY-SA), the Terminals project, blogs and a forum was replaced: scaling of images, the load balance
+  setting of RDP, reading protected strings, quoting of command lines, the settings of the Internet Explorer control and Tab in the
+  config window.
+- The icons that looked like the Visual Studio Image Library, the icons of connections with marks of other companies, the SQL Server
+  logo and the logos of two password managers were replaced. The new ones are made from Fluent UI System Icons (MIT) and own drawings.
+- The programs of Visual Studio and Sysinternals (`Tools/exes`) and `Microsoft.VisualStudio.Interop.dll` were removed.
+- Packages that nothing used were removed: OpenTelemetry, Microsoft.Xaml.Behaviors.Wpf and UserSecrets with their dependencies.
+- Files lifted from DockPanel Suite (`DockPaneStripNG.cs`, `MremoteNGAutoHideStrip.cs`) are now named in `THIRD_PARTY_NOTICES.md`.
 
 - The Windows API Code Pack was removed. Its license forbids distributing it so that it becomes subject to a license that requires
   source code or allows everyone to change it, which the GPL does. The two folder dialogs that used it are now those of Windows Forms.
@@ -127,7 +170,7 @@ result may have to pay the fee.
 | Requirement | Result |
 |-|-|
 | License files, copyright and authors kept | Met, checked by `Tools/Test-LicenseCompliance.ps1` in every build |
-| Every distributed package has a known license | Met, checked in every build |
-| Source code available | Met for this repository, not verified for PuTTYNG (R5) |
+| Every distributed package has a known license, and its text and notices are delivered | Met, checked in every build, also for the .NET runtime |
+| Source code available | Met for this repository and the GPL components; PuTTYNG linked, not rebuilt (R5) |
 | All licenses fit together in one distributed program | **Not confirmed**: R1, R2, R3 |
-| Right to use every file | **Not confirmed**: R4 |
+| Right to use every file | Known cases replaced. **Not confirmed** for the rest: R4 |
