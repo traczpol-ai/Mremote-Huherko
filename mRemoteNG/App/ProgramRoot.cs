@@ -99,8 +99,10 @@ namespace mRemoteNG.App
             // On a new version's first start, carry the options over before anything reads one.
             SettingsUpgrader.UpgradeIfNeeded(Runtime.MessageCollector);
 
-            // Decided once, from the saved options, before registry settings are applied.
-            SqlCertificateTrustMigration.RunIfNeeded(Properties.OptionsDBsPage.Default, Runtime.MessageCollector);
+            // Decided once, from the saved options, before registry settings are applied. It has to wait
+            // for the options of the earlier version if these could not be carried over.
+            if (!Properties.App.Default.DoUpgrade)
+                SqlCertificateTrustMigration.RunIfNeeded(Properties.OptionsDBsPage.Default, Runtime.MessageCollector);
 
             Lazy<bool> singleInstanceOption = new(() => Properties.OptionsStartupExitPage.Default.SingleInstance);
             if (singleInstanceOption.Value)

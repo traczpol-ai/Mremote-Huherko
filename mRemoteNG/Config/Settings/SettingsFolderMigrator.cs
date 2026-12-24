@@ -23,8 +23,14 @@ namespace mRemoteNG.Config.Settings
         /// </summary>
         internal static readonly string[] EarlierCompanyFolders = ["Profi-KOM_Ltd.", "mRemoteNG"];
 
-        public static void CopyIfNeeded(MessageCollector messageCollector)
+        /// <summary>
+        /// Called while the options still have to be carried over, so a user.config of the current version
+        /// is one that a start without them has written.
+        /// </summary>
+        /// <returns>False if options of mRemoteNG may be there but could not be copied.</returns>
+        public static bool CopyIfNeeded(MessageCollector messageCollector)
         {
+            bool succeeded = true;
             foreach (ConfigurationUserLevel level in new[] { ConfigurationUserLevel.PerUserRoamingAndLocal, ConfigurationUserLevel.PerUserRoaming })
             {
                 try
@@ -35,14 +41,17 @@ namespace mRemoteNG.Config.Settings
                 }
                 catch (Exception ex)
                 {
+                    succeeded = false;
                     messageCollector.AddExceptionMessage("Copying the options of mRemoteNG failed", ex);
                 }
             }
+
+            return succeeded;
         }
 
         /// <summary>
         /// Copies the newest earlier user.config of the old company folders into the application folder of
-        /// <paramref name="userConfigPath"/>, unless that has a file of the current or an earlier version.
+        /// <paramref name="userConfigPath"/>, unless that has a file of an earlier version.
         /// </summary>
         /// <returns>The file copied, or null.</returns>
         internal static string? Copy(string userConfigPath)
@@ -52,7 +61,7 @@ namespace mRemoteNG.Config.Settings
             DirectoryInfo? root = appFolder?.Parent?.Parent;
             if (versionFolder == null || appFolder == null || root == null
                 || !Version.TryParse(versionFolder.Name, out Version? current)
-                || File.Exists(userConfigPath) || SettingsUpgrader.HasEarlierVersion(userConfigPath))
+                || SettingsUpgrader.HasEarlierVersion(userConfigPath))
                 return null;
 
             // One folder per installation path. The same path comes first; another one is used when
@@ -75,7 +84,11 @@ namespace mRemoteNG.Config.Settings
 
             string target = Path.Combine(appFolder.FullName, newest.Version!.ToString(), "user.config");
             Directory.CreateDirectory(Path.GetDirectoryName(target)!);
-            newest.File.CopyTo(target);
+
+            // A copy that stops halfway must not look like the options of an earlier version.
+            string unfinished = target + ".tmp";
+            newest.File.CopyTo(unfinished, true);
+            File.Move(unfinished, target);
             return newest.File.FullName;
         }
     }

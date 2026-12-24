@@ -96,6 +96,41 @@ public class SettingsFolderMigratorTests
         Assert.That(SettingsFolderMigrator.Copy(_current), Is.Null);
     }
 
+    // The start after a failed copy: the one before has saved its default options.
+    [Test]
+    public void OptionsSavedByAStartWithoutTheOldOnesDoNotPreventTheCopy()
+    {
+        WriteOld(SamePath, "1.78.2.3784");
+        Write(_current);
+
+        Assert.That(SettingsFolderMigrator.Copy(_current), Does.Contain("1.78.2.3784"));
+    }
+
+    [Test]
+    public void ALockedFileLeavesNothingBehindAndIsCopiedLater()
+    {
+        string old = WriteOld(SamePath, "1.78.2.3784");
+
+        using (new FileStream(old, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+            Assert.That(() => SettingsFolderMigrator.Copy(_current), Throws.InstanceOf<IOException>());
+
+        Assert.That(SettingsUpgrader.HasEarlierVersion(_current), Is.False);
+        Assert.That(SettingsFolderMigrator.Copy(_current), Is.EqualTo(old));
+    }
+
+    [Test]
+    public void TheRestOfAnInterruptedCopyIsReplaced()
+    {
+        string old = WriteOld(SamePath, "1.78.2.3784");
+        string copy = Path.Combine(_root, "Huherko", SamePath, "1.78.2.3784", "user.config");
+        Write(copy + ".tmp");
+
+        SettingsFolderMigrator.Copy(_current);
+
+        Assert.That(File.ReadAllText(copy), Is.EqualTo(File.ReadAllText(old)));
+        Assert.That(File.Exists(copy + ".tmp"), Is.False);
+    }
+
     [Test]
     public void ALaterVersionIsNotUsed()
     {
