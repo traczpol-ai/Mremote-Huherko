@@ -249,7 +249,7 @@ public class ModelTreeViewTests
 
         Rectangle other = _tree.GetItemRect(4);
         Rectangle selected = _tree.GetItemRect(1);
-        List<int> selectedColors = Enumerable.Range(0, 299).Select(x => picture.GetPixel(x, selected.Top + 2).ToArgb()).ToList();
+        List<int> selectedColors = Enumerable.Range(0, 299).Select(x => picture.GetPixel(x, selected.Top + selected.Height / 2).ToArgb()).ToList();
         Assert.Multiple(() =>
         {
             Assert.That(picture.GetPixel(250, other.Top + 5).ToArgb(), Is.EqualTo(Color.Red.ToArgb()));

@@ -183,8 +183,6 @@ namespace HuherkoRemote.UI.Controls.ModelList
             set
             {
                 CreateHandleForSelection();
-                if (value >= 0 && value == SelectedIndex)
-                    return;
                 if (SelectedIndices.Count > 0)
                     SelectedIndices.Clear();
                 if (value >= 0 && value < GetItemCount())
@@ -202,7 +200,8 @@ namespace HuherkoRemote.UI.Controls.ModelList
             if (index < 0)
                 return;
 
-            SelectedIndex = index;
+            if (SelectedIndex != index)
+                SelectedIndex = index;
             if (setFocus)
                 Items[index].Focused = true;
         }
@@ -365,15 +364,15 @@ namespace HuherkoRemote.UI.Controls.ModelList
             return cellBounds;
         }
 
+        /// <summary>An image that is missing in the list leaves its place empty, so that the names stay in line.</summary>
         protected Size GetImageSize(object image)
         {
             if (image is Image picture)
                 return picture.Size;
-            return ImageIndexOf(image) >= 0 ? SmallImageList.ImageSize : Size.Empty;
+            return image is string { Length: > 0 } && SmallImageList != null ? SmallImageList.ImageSize : Size.Empty;
         }
 
-        private int ImageIndexOf(object image) =>
-            image is string { Length: > 0 } key && SmallImageList != null ? SmallImageList.Images.IndexOfKey(key) : -1;
+        private int ImageIndexOf(object image) => image is string key ? SmallImageList.Images.IndexOfKey(key) : -1;
 
         private static Rectangle GetCheckBoxBounds(Graphics graphics, Rectangle content)
         {
@@ -457,8 +456,8 @@ namespace HuherkoRemote.UI.Controls.ModelList
             Point location = new(content.X, content.Y + Math.Max(0, (content.Height - size.Height) / 2));
             if (image is Image picture)
                 graphics.DrawImage(picture, new Rectangle(location, size));
-            else
-                ListViewNative.DrawImage(graphics, SmallImageList, ImageIndexOf(image),
+            else if (ImageIndexOf(image) is int index and >= 0)
+                ListViewNative.DrawImage(graphics, SmallImageList, index,
                     new Point(location.X - origin.X, location.Y - origin.Y), selected);
             return size.Width;
         }

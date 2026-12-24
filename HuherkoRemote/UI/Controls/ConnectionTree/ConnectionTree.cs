@@ -453,6 +453,9 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
 
         private void PopulateTreeView(ConnectionTreeModel newModel)
         {
+            // Without a window, Invoke fails and changes from other threads are not noticed as such.
+            if (!IsHandleCreated)
+                CreateHandle();
             SetObjects(GetTreeRoots(newModel));
             RegisterModelUpdateHandlers(newModel);
             NodeSearcher = new NodeSearcher(newModel);
