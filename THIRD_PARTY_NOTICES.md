@@ -34,23 +34,14 @@ package declares. `Tools/Test-LicenseCompliance.ps1` checks this list in every b
 | Microsoft.Data.SqlClient.SNI.runtime | Microsoft Software License Terms | © Microsoft Corporation. All rights reserved. | https://aka.ms/sqlclientproject |
 | Microsoft.Data.Sqlite.Core | MIT | © Microsoft Corporation. All rights reserved. | https://docs.microsoft.com/dotnet/standard/data/sqlite/ |
 | Microsoft.Extensions.Caching.Memory | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.Configuration | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.Configuration.FileExtensions | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.Configuration.Json | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.Configuration.UserSecrets | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.FileProviders.Physical | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.FileSystemGlobbing | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | Microsoft.IdentityModel.Abstractions | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet |
 | Microsoft.IdentityModel.JsonWebTokens | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet |
 | Microsoft.IdentityModel.Logging | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet |
 | Microsoft.IdentityModel.Tokens | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet |
 | Microsoft.SqlServer.Server | MIT | © Microsoft Corporation. All rights reserved. | https://aka.ms/sqlclientproject |
 | Microsoft.Web.WebView2 | BSD-3-Clause | © Microsoft Corporation. All rights reserved. | https://aka.ms/webview |
-| Microsoft.Xaml.Behaviors.Wpf | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/Microsoft/XamlBehaviorsWpf |
 | MySql.Data | GPL-2.0-only WITH Universal-FOSS-exception-1.0 | Copyright © 2004, 2026, Oracle and/or its affiliates. | https://dev.mysql.com/downloads/ |
 | Newtonsoft.Json | MIT | Copyright © James Newton-King 2008 | https://www.newtonsoft.com/json |
-| OpenTelemetry.PersistentStorage.Abstractions | Apache-2.0 | Copyright The OpenTelemetry Authors | https://opentelemetry.io/ |
-| OpenTelemetry.PersistentStorage.FileSystem | Apache-2.0 | Copyright The OpenTelemetry Authors | https://opentelemetry.io/ |
 | SQLite | Public domain | Copyright 2014-2026 SourceGear, LLC | https://sqlite.org/ |
 | SQLitePCLRaw.config.e_sqlite3 | Apache-2.0 | Copyright 2014-2026 SourceGear, LLC | - |
 | SQLitePCLRaw.core | Apache-2.0 | Copyright 2014-2025 SourceGear, LLC | - |
@@ -61,7 +52,6 @@ package declares. `Tools/Test-LicenseCompliance.ps1` checks this list in every b
 | System.IdentityModel.Tokens.Jwt | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet |
 | System.IO.Hashing | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | System.Management | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| System.Threading.RateLimiting | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | VaultSharp | Apache-2.0 | Copyright © 2024 Raja Nadar. All rights reserved. | https://github.com/rajanadar/VaultSharp |
 | VncSharpCore | GPL-2.0-only | The mRemoteNG Team, David Humphrey | https://github.com/mRemoteNG/VncSharpCore |
 | ZstdSharp.Port | MIT | Copyright Oleg Stepanischev 2026 | https://github.com/oleg-st/ZstdSharp |
