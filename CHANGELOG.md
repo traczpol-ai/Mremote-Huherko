@@ -46,6 +46,7 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - the closed library Microsoft.Data.SqlClient.SNI.runtime and the package Microsoft.Data.SqlClient, whose license terms do not fit together with the GPL
 - the font Handel Gothic of the splash screen: it is a commercial font and nothing shows a right to distribute it
 - the package Windows API Code Pack, whose license does not fit the GPL. The folder dialogs in Options > Backup and Options > Plugins are now those of Windows Forms
+- the package VaultSharp, whose license (Apache 2.0) does not fit the GPL 2. Requests to HashiCorp Vault and OpenBao are now made by code of this project; the supported secrets engines, the settings and the messages stay the same
 
 ## [1.78.2]
 ### Fixed
