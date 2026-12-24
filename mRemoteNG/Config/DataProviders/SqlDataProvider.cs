@@ -102,7 +102,8 @@ namespace mRemoteNG.Config.DataProviders
         /// <summary>
         /// The columns are varchar, and .NET sends a varchar parameter as UTF-8, which the driver takes for the code page
         /// of Windows: every letter with an accent would be damaged. As Unicode, the server converts it to the
-        /// code page of the column.
+        /// code page of the column. Plain ASCII stays varchar, because it is the same in all of them and the server cannot
+        /// always use the primary key to look for a Unicode value.
         /// </summary>
         private static void SendTextAsUnicode(OdbcCommand command)
         {
@@ -114,8 +115,11 @@ namespace mRemoteNG.Config.DataProviders
                 if (parameter.OdbcType is not (OdbcType.VarChar or OdbcType.Char or OdbcType.Text or OdbcType.NVarChar or OdbcType.NText))
                     continue;
 
-                int length = (parameter.Value as string)?.Length ?? 0;
-                parameter.OdbcType = length > 4000 ? OdbcType.NText : OdbcType.NVarChar;
+                string text = parameter.Value as string ?? string.Empty;
+                int length = text.Length;
+                parameter.OdbcType = length > 4000 ? OdbcType.NText
+                    : System.Text.Ascii.IsValid(text) ? OdbcType.VarChar
+                    : OdbcType.NVarChar;
                 // The whole value, so that the server refuses one that is too long instead of getting it cut off.
                 parameter.Size = Math.Max(1, length);
             }

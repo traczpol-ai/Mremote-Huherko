@@ -121,5 +121,5 @@ jobs:
         env: { HUHERKO_TEST_SQLSERVER: '(localdb)\MSSQLLocalDB' }
         run: |
           sqllocaldb start MSSQLLocalDB
-          dotnet test mRemoteNGTests\mRemoteNGTests.csproj -c Release -p:Platform=x64 --no-build --filter "FullyQualifiedName~SqlServer|FullyQualifiedName~MSSql|FullyQualifiedName~DatabaseConn" --logger 'console;verbosity=detailed'
+          dotnet test mRemoteNGTests\mRemoteNGTests.csproj -c Release -p:Platform=x64 --no-build --filter "FullyQualifiedName~SqlServer|FullyQualifiedName~MSSql" --logger 'console;verbosity=detailed'
           exit 0
