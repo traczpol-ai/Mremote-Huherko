@@ -56,10 +56,6 @@ Format-Table -AutoSize -Wrap -InputObject @{
 # }
 ###
 
-# Currently targeting x64, shouldn't need to manually set LargeAddressAware...
-#& "$PSScriptRoot\set_LargeAddressAware.ps1" -TargetDir $TargetDir -TargetFileName $TargetFileName
-#& "$PSScriptRoot\verify_LargeAddressAware.ps1" -TargetDir $TargetDir -TargetFileName $TargetFileName
-
 if (!([string]::IsNullOrEmpty($Env:APPVEYOR_BUILD_FOLDER))) {
     $postbuild_installer_executed = Get-ItemPropertyValue -Path 'HKLM:\SOFTWARE\AppVeyor_mRemoteNG' -Name postbuild_installer_executed
 } else {

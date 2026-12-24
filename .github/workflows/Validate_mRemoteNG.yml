@@ -92,11 +92,9 @@ jobs:
         run: |
           $ttFile = Join-Path $env:GITHUB_WORKSPACE 'mRemoteNG\Properties\AssemblyInfo.tt'
           $generatedFile = Join-Path $env:GITHUB_WORKSPACE 'mRemoteNG\Properties\AssemblyInfo.cs'
-          $interopDll = Join-Path $env:GITHUB_WORKSPACE 'mRemoteNG\libs\Microsoft.VisualStudio.Interop.dll'
-          if (!(Test-Path $interopDll)) { throw "Microsoft.VisualStudio.Interop.dll was not found at $interopDll" }
 
           Remove-Item $generatedFile -ErrorAction Ignore
-          & (Join-Path $env:RUNNER_TEMP 't4\t4.exe') $ttFile "-p:platformType=x64" -r:"$interopDll"
+          & (Join-Path $env:RUNNER_TEMP 't4\t4.exe') $ttFile "-p:platformType=x64"
           if ($LASTEXITCODE -ne 0) { throw "T4 transformation failed with exit code $LASTEXITCODE" }
 
           if (!(Test-Path $generatedFile) -or !(Select-String -Path $generatedFile -SimpleMatch 'AssemblyConfiguration("x64")' -Quiet)) {
@@ -262,11 +260,9 @@ jobs:
         run: |
           $ttFile = Join-Path $env:GITHUB_WORKSPACE 'mRemoteNG\Properties\AssemblyInfo.tt'
           $generatedFile = Join-Path $env:GITHUB_WORKSPACE 'mRemoteNG\Properties\AssemblyInfo.cs'
-          $interopDll = Join-Path $env:GITHUB_WORKSPACE 'mRemoteNG\libs\Microsoft.VisualStudio.Interop.dll'
-          if (!(Test-Path $interopDll)) { throw "Microsoft.VisualStudio.Interop.dll was not found at $interopDll" }
 
           Remove-Item $generatedFile -ErrorAction Ignore
-          & (Join-Path $env:RUNNER_TEMP 't4\t4.exe') $ttFile "-p:platformType=x64" -r:"$interopDll"
+          & (Join-Path $env:RUNNER_TEMP 't4\t4.exe') $ttFile "-p:platformType=x64"
           if ($LASTEXITCODE -ne 0) { throw "T4 transformation failed with exit code $LASTEXITCODE" }
 
           if (!(Test-Path $generatedFile) -or !(Select-String -Path $generatedFile -SimpleMatch 'AssemblyConfiguration("x64")' -Quiet)) {
