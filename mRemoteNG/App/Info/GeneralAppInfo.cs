@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using System.Runtime.Versioning;
 using System.Threading;
@@ -23,6 +24,11 @@ namespace mRemoteNG.App.Info
         public const string UrlLicense = UrlRepository + "/blob/master/COPYING.txt";
         public const string UrlChangelog = UrlRepository + "/blob/master/CHANGELOG.md";
         public const string UrlCredits = UrlRepository + "/blob/master/CREDITS.md";
+
+        /// <summary>The commit this program was built from. licenses\Licenses.targets writes it into the assembly.</summary>
+        public static readonly string SourceCommit = Assembly.GetExecutingAssembly()
+            .GetCustomAttributes<AssemblyMetadataAttribute>().First(metadata => metadata.Key == "SourceCommit").Value!;
+        public static readonly string UrlSource = $"{UrlRepository}/tree/{SourceCommit}";
 
         // Of mRemoteNG, the project this application is based on. The menu names it next to these.
         public const string UrlDonate = "https://mremoteng.org/contribute";

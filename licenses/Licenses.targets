@@ -1,0 +1,56 @@
+<Project>
+  <!--
+    Puts the licenses and notices into the folder Licenses of the output, from where the MSI and the ZIP files take them.
+    Tools\Test-LicenseCompliance.ps1 checks the result.
+  -->
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)..\COPYING.txt" Link="Licenses\COPYING.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(MSBuildThisFileDirectory)..\CREDITS.md" Link="Licenses\CREDITS.md" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(MSBuildThisFileDirectory)..\THIRD_PARTY_NOTICES.md" Link="Licenses\THIRD_PARTY_NOTICES.md" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(MSBuildThisFileDirectory)*.txt" Exclude="$(MSBuildThisFileDirectory)README.template.txt" LinkBase="Licenses" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(MSBuildThisFileDirectory)components\*.txt" LinkBase="Licenses\components" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Of packages that come without the text of their license -->
+    <None Include="$(MSBuildThisFileDirectory)packages\**\*.*" LinkBase="Licenses\Packages" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- The license and notice files of every package with files in the output, and of the .NET runtime if it is included -->
+  <Target Name="CollectPackageLicenses" BeforeTargets="AssignTargetPaths" DependsOnTargets="ResolvePackageAssets;ResolveFrameworkReferences">
+    <ItemGroup>
+      <_DistributedFile Include="@(RuntimeCopyLocalItems);@(NativeCopyLocalItems);@(ResourceCopyLocalItems);@(RuntimeTargetsCopyLocalItems)" />
+      <_DistributedPackage Include="@(_DistributedFile->'%(NuGetPackageId)\%(NuGetPackageVersion)')" />
+      <_DistributedPackageOnce Include="@(_DistributedPackage->Distinct())">
+        <PackageId>$([System.IO.Path]::GetDirectoryName('%(Identity)'))</PackageId>
+        <PackageFolder>$(NuGetPackageRoot)$([System.String]::Copy('%(Identity)').ToLowerInvariant())\</PackageFolder>
+      </_DistributedPackageOnce>
+      <_DistributedPackageOnce Include="@(ResolvedRuntimePack)" Condition="'$(SelfContained)' == 'true'">
+        <PackageId>%(ResolvedRuntimePack.NuGetPackageId)</PackageId>
+        <PackageFolder>%(ResolvedRuntimePack.PackageDirectory)\</PackageFolder>
+      </_DistributedPackageOnce>
+      <_PackageLicense Include="%(_DistributedPackageOnce.PackageFolder)**\*licen?e*;%(_DistributedPackageOnce.PackageFolder)**\*notice*;%(_DistributedPackageOnce.PackageFolder)**\copying*"
+                       Exclude="%(_DistributedPackageOnce.PackageFolder)contentFiles\**;%(_DistributedPackageOnce.PackageFolder)**\*.dll;%(_DistributedPackageOnce.PackageFolder)**\*.xml">
+        <PackageId>%(_DistributedPackageOnce.PackageId)</PackageId>
+      </_PackageLicense>
+      <None Include="@(_PackageLicense)">
+        <Link>Licenses\Packages\%(_PackageLicense.PackageId)\%(RecursiveDir)%(Filename)%(Extension)</Link>
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+    </ItemGroup>
+  </Target>
+
+  <!-- Names the commit in the licenses and in the program, so that every copy leads to its source code. -->
+  <Target Name="NameSourceCommit" BeforeTargets="AssignTargetPaths;BeforeCompile;CoreCompile" DependsOnTargets="InitializeSourceControlInformation">
+    <PropertyGroup>
+      <_SourceCommit>$(SourceRevisionId)</_SourceCommit>
+      <_SourceCommit Condition="'$(_SourceCommit)' == ''">master</_SourceCommit>
+      <_LicenseReadme>$(MSBuildProjectDirectory)\$(IntermediateOutputPath)README.txt</_LicenseReadme>
+      <_SourceCommitCode>$(MSBuildProjectDirectory)\$(IntermediateOutputPath)SourceCommit.g.cs</_SourceCommitCode>
+      <_LicenseReadmeText>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)README.template.txt').Replace('{commit}', '$(_SourceCommit)'))</_LicenseReadmeText>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(_LicenseReadme)" Lines="$([MSBuild]::Escape($(_LicenseReadmeText)))" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <WriteLinesToFile File="$(_SourceCommitCode)" Lines="[assembly: System.Reflection.AssemblyMetadata(&quot;SourceCommit&quot;, &quot;$(_SourceCommit)&quot;)]" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <None Include="$(_LicenseReadme)" Link="Licenses\README.txt" CopyToOutputDirectory="PreserveNewest" />
+      <Compile Include="$(_SourceCommitCode)" />
+    </ItemGroup>
+  </Target>
+</Project>

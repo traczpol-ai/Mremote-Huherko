@@ -165,6 +165,15 @@ jobs:
         if: ${{ !cancelled() && steps.build_plugins.outcome == 'success' }}
         run: .\Tools\Test-LicenseCompliance.ps1 -BuildDir mRemoteNG\bin\x64\Release -ReportPath (Join-Path $env:RUNNER_TEMP 'license-report.md')
 
+      # Temporary: shows the texts of the packages
+      - name: Show license files
+        if: always()
+        run: |
+          Get-ChildItem mRemoteNG\bin\x64\Release\Licenses -File -Recurse | ForEach-Object {
+            Write-Host "@@@ $([System.IO.Path]::GetRelativePath((Resolve-Path mRemoteNG\bin\x64\Release\Licenses), $_.FullName)) $($_.Length)"
+            if ($_.FullName -like '*\Packages\*' -and $_.Length -lt 40000) { Get-Content $_.FullName | Select-Object -First 25 | Write-Host }
+          }
+
       - name: Check packages for known vulnerabilities
         if: ${{ !cancelled() && steps.build_plugins.outcome == 'success' }}
         run: |

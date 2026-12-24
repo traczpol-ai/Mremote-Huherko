@@ -535,13 +535,7 @@
     <ProjectReference Include="..\mRemoteNG.PluginContracts\mRemoteNG.PluginContracts.csproj" />
     <ProjectReference Include="..\ObjectListView\ObjectListView.NetCore.csproj" />
   </ItemGroup>
-  <!-- The licenses and notices have to go with every copy of the application: MSI and ZIP both take the build output. -->
-  <ItemGroup>
-    <None Include="..\COPYING.txt" Link="Licenses\COPYING.txt" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="..\CREDITS.md" Link="Licenses\CREDITS.md" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="..\THIRD_PARTY_NOTICES.md" Link="Licenses\THIRD_PARTY_NOTICES.md" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="..\licenses\*.txt" LinkBase="Licenses" CopyToOutputDirectory="PreserveNewest" />
-  </ItemGroup>
+  <Import Project="..\licenses\Licenses.targets" />
   <ItemGroup>
     <XliffResource Include="MultilingualResources\mRemoteNG.ru-RU.xlf" />
     <XliffResource Include="MultilingualResources\mRemoteNG.ru.xlf" />

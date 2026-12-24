@@ -31,6 +31,13 @@ public class BrandingTests
         });
     }
 
+    [Test]
+    public void TheProgramLeadsToItsOwnSourceCode()
+    {
+        Assert.That(GeneralAppInfo.SourceCommit, Does.Match("^[0-9a-f]{40}$"));
+        Assert.That(GeneralAppInfo.UrlSource, Does.EndWith("/tree/" + GeneralAppInfo.SourceCommit));
+    }
+
     // Plugins, scripts, satellite assemblies and user.config depend on it.
     [Test]
     public void TheAssemblyKeepsItsName() => Assert.That(Application.GetName().Name, Is.EqualTo("mRemoteNG"));
