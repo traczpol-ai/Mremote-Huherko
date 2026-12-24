@@ -48,7 +48,6 @@ also contains the .NET runtime (MIT, .NET Foundation and contributors), whose no
 | System.IdentityModel.Tokens.Jwt | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet |
 | System.IO.Hashing | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | System.Management | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| VaultSharp | Apache-2.0 | Copyright © 2024 Raja Nadar. All rights reserved. | https://github.com/rajanadar/VaultSharp |
 | VncSharpCore | GPL-2.0-only | The mRemoteNG Team, David Humphrey | https://github.com/mRemoteNG/VncSharpCore |
 | ZstdSharp.Port | MIT | Copyright Oleg Stepanischev 2026 | https://github.com/oleg-st/ZstdSharp |
 | zxcvbn-core | MIT | Copyright (c) 2012 Dropbox, Inc. Copyright (c) 2020-2021 Tony Richards | https://github.com/trichards57/zxcvbn-cs |
