@@ -409,6 +409,7 @@ public class SqlServerIntegrationTests(string driver)
     [Test]
     public void SavesAtTheSameTimeLeaveTheListOfOneOfThem()
     {
+        Save(Tree(Connection("start 0")));
         for (int round = 0; round < 10; round++)
         {
             Task.WaitAll(Enumerable.Range(0, 4).Select(user => Task.Run(() =>
@@ -484,14 +485,15 @@ public class SqlServerIntegrationTests(string driver)
 
     /// <summary>
     /// Runs the action while another client is in the middle of its transaction. The client does not know about our lock. It
-    /// holds the first row, so that a reader that goes from row to row stops there, and then puts all others before it.
+    /// holds a row in the middle, so that a reader that goes from row to row stops there, and then puts the later ones before
+    /// those that the reader has seen already.
     /// </summary>
     private void WhileAnEarlierVersionSaves(Action action)
     {
         Save(Tree(Enumerable.Range(0, 20).Select(i => Connection($"earlier {i}")).ToArray()));
         using IDatabaseConnector other = Admin(_database);
         using DbTransaction transaction = other.DbConnection().BeginTransaction();
-        Execute(other, transaction, "UPDATE tblCons SET Description = 'held' WHERE ConstantID = (SELECT MIN(ConstantID) FROM tblCons)");
+        Execute(other, transaction, "UPDATE tblCons SET Description = 'held' WHERE ConstantID = (SELECT MAX(ConstantID) FROM (SELECT TOP 10 ConstantID FROM tblCons ORDER BY ConstantID) first)");
 
         Task task = Task.Run(action);
         Stopwatch watch = Stopwatch.StartNew();
@@ -502,7 +504,7 @@ public class SqlServerIntegrationTests(string driver)
             System.Threading.Thread.Sleep(50);
         }
 
-        Execute(other, transaction, "UPDATE tblCons SET ConstantID = '!' + ConstantID WHERE Description IS NULL OR Description <> 'held'");
+        Execute(other, transaction, "UPDATE tblCons SET ConstantID = '!' + ConstantID WHERE ConstantID > (SELECT ConstantID FROM tblCons WHERE Description = 'held')");
         transaction.Commit();
         Assert.That(task.Wait(TimeSpan.FromSeconds(40)), Is.True);
     }

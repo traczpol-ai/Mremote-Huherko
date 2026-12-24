@@ -93,15 +93,15 @@ public class MySqlIntegrationTests
         }
     }
 
-    // As in the SQL Server tests: the client holds the first row and then puts all others before it.
+    // As in the SQL Server tests: the client holds a row in the middle and then puts the later ones first.
     [Test]
     public void ASaveReplacesAllRowsOfAnEarlierVersionThatIsStillSaving()
     {
         Save("earlier", 20);
         using IDatabaseConnector other = Connect(_database);
         using DbTransaction transaction = other.DbConnection().BeginTransaction();
-        string first = (string)Execute(other, transaction, "SELECT MIN(ConstantID) FROM tblCons");
-        Execute(other, transaction, $"UPDATE tblCons SET Description = 'held' WHERE ConstantID = '{first}'");
+        string held = (string)Execute(other, transaction, "SELECT ConstantID FROM tblCons ORDER BY ConstantID LIMIT 1 OFFSET 9");
+        Execute(other, transaction, $"UPDATE tblCons SET Description = 'held' WHERE ConstantID = '{held}'");
 
         Task task = Task.Run(() => Save("ours", 2));
         Stopwatch watch = Stopwatch.StartNew();
@@ -112,7 +112,7 @@ public class MySqlIntegrationTests
             Thread.Sleep(50);
         }
 
-        Execute(other, transaction, $"UPDATE tblCons SET ConstantID = CONCAT('!', ConstantID) WHERE ConstantID > '{first}'");
+        Execute(other, transaction, $"UPDATE tblCons SET ConstantID = CONCAT('!', ConstantID) WHERE ConstantID > '{held}'");
         transaction.Commit();
 
         Assert.That(task.Wait(TimeSpan.FromSeconds(40)), Is.True);

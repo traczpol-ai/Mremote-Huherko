@@ -134,9 +134,9 @@ namespace HuherkoRemote.Config.Connections
         private void UpdateUpdatesTable(IDatabaseConnector databaseConnector, DbTransaction transaction)
         {
             databaseConnector.ClearTable("tblUpdate", transaction);
-            // DBTimeStampNow() returns the database-specific .NET type: DateTime for MSSQL, MySqlDateTime for MySQL
+            // Not MiscTools.DBTimeStampNow(): the driver sends a MySqlDateTime as text in the format of Windows, which MySQL refuses.
             using DbCommand dbQuery = databaseConnector.ParameterizedCommand("INSERT INTO tblUpdate (LastUpdate) VALUES(@LastUpdate)",
-                ("@LastUpdate", MiscTools.DBTimeStampNow()));
+                ("@LastUpdate", DateTime.UtcNow));
             dbQuery.Transaction = transaction;
             dbQuery.ExecuteNonQuery();
         }

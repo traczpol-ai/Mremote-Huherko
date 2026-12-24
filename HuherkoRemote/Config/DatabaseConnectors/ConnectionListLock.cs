@@ -14,8 +14,8 @@ namespace HuherkoRemote.Config.DatabaseConnectors
     /// is one transaction, so a save is either complete or did not happen. Without the lock, a list that is read while another
     /// client saves can lack some of its rows, and these would stay in the table beside the new list.
     /// <para>
-    /// It locks the table itself, so that it also works against clients that do not know about it: earlier versions and
-    /// mRemoteNG. No permission beyond those for saving is needed.
+    /// It locks the table itself, so that it also works against earlier versions of the program, which do not know about it.
+    /// No permission beyond those for saving is needed.
     /// </para>
     /// </summary>
     internal sealed class ConnectionListLock : IDisposable
