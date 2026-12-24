@@ -45,6 +45,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - fixed SQL Server logins asking for a read-only connection, although the connections are saved over it; the "read only" option decides now
 - fixed the connections being saved after every import or drag and drop, even without a change, once one of them had saved
 - fixed closed windows staying in memory and still following theme changes
+- fixed nothing being written to the log when mRemoteNG was started from another folder than its own, for example by the installer
 - fixed the MSI installer leaving out files that the application needs
 ### Added
 - Network Connection Type setting for RDP connections (Appearance). It defaults to Modem, the type every RDP connection has used since 1.77 so that the server applies the connection's colors, wallpaper, font smoothing and other visual options (#323). "Detect connection quality automatically" lets the server measure the network and choose those itself, as 1.76 did. Saved in connection files and CSV exports, read from "connection type" in imported .rdp files; not stored in SQL databases yet
