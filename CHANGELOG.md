@@ -93,6 +93,7 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - fixed the MSI installer leaving out files that the application needs
 - fixed the MSI installer ending with error 1603 on computers with .NET Framework 3.5: the installer no longer contains or needs any .NET Framework code
 - the MSI installer no longer offers to install on Windows 7 and 8, where .NET 11 does not run
+- fixed the MSI installer installing a newer build of the same version as a second product
 - fixed upgrades with the MSI installer keeping libraries whose file version is the same or higher
 ### Added
 - all plugins (Apple Remote Desktop, AWS, Multi-address, Port Scan and SSH File Transfer) now come with the MSI installer and the ZIP files and are turned on; each can be turned off in Options > Plugins. The Plugins folder of mRemoteNG is now searched even if other folders are set there

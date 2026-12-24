@@ -535,9 +535,9 @@ jobs:
           }
           Write-Host 'The MSI contains every required application file.'
 
-      # An earlier version of Huherko Remote: the same build, in which one library has other content under the same file
+      # An earlier build of the same version of Huherko Remote: this build, in which one library has other content under the same file
       # version, one has a higher file version, and there is one file more.
-      - name: Build an earlier version to upgrade from
+      - name: Build an earlier package to upgrade from
         run: |
           $buildDir = Join-Path $env:RUNNER_TEMP 'earlier'
           Copy-Item HuherkoRemote\bin\x64\Release $buildDir -Recurse
@@ -553,7 +553,7 @@ jobs:
           Set-Content (Join-Path $buildDir 'obsolete-in-test.txt') 'earlier build'
 
           & $env:MSBUILD_EXE HuherkoRemote.Installer\Installer\Installer.wixproj /restore /p:Configuration=Release /p:Platform=x64 `
-            /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal "/p:HarvestPath=$buildDir" /p:TestProductVersion=1.78.2.0 `
+            /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal "/p:HarvestPath=$buildDir" `
             /p:OutputPath=bin\earlier\ /p:IntermediateOutputPath=obj\earlier\
           if ($LASTEXITCODE -ne 0) { throw "Installer build failed with exit code $LASTEXITCODE" }
           Move-Item @(Get-ChildItem HuherkoRemote.Installer\Installer\bin\earlier -Filter *.msi -File -Recurse)[0].FullName (Join-Path $env:RUNNER_TEMP 'earlier.msi')

@@ -4,7 +4,7 @@ Installs Huherko Remote beside mRemoteNG on this computer, upgrades it, starts b
 
 .DESCRIPTION
 For a disposable test machine only, such as a CI runner: it changes the installed programs and the data of the user.
-OriginalMsi is a build of mRemoteNG. NewMsi is the build to test, EarlierMsi the same with a lower version, in which the
+OriginalMsi is a build of mRemoteNG. NewMsi is the build to test, EarlierMsi an earlier one of the same version, in which the
 ChangedFiles have other content and ObsoleteFile is a file that NewMsi does not have. ConnectionsFile is a connections
 file with encrypted passwords and without a master password; TestProject has the test that decrypts the copy.
 #>
@@ -207,7 +207,7 @@ $state = Get-OriginalState
 
 Write-Host '2. Install an earlier version of Huherko Remote beside it'
 Invoke-Msi '/i' $EarlierMsi
-Test-Registered 'Installation beside mRemoteNG' $true '1.78.2.0'
+Test-Registered 'Installation beside mRemoteNG' $true '1.78.3.0'
 Compare-Files 'mRemoteNG after the installation of Huherko Remote' $state (Get-OriginalState)
 if (!(Test-Path (Join-Path $huherko.Dir $ObsoleteFile))) { throw "The earlier build did not install $ObsoleteFile" }
 

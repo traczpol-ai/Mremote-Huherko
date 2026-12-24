@@ -11,6 +11,8 @@
     <OutputType>Package</OutputType>
     <Cultures>en-US</Cultures>
     <SuppressPdbOutput>true</SuppressPdbOutput>
+    <!-- ICE61 objects to every upgrade of the same version, which MajorUpgrade in HuherkoRemote.wxs allows on purpose. -->
+    <SuppressIces>ICE61</SuppressIces>
     <!-- The build output to install. The installer test sets another folder and version for an earlier package. -->
     <HarvestPath Condition="'$(HarvestPath)' == ''">$(MSBuildProjectDirectory)\..\..\HuherkoRemote\bin\x64\$(Configuration)</HarvestPath>
     <DefineConstants>InstallerSolutionDir=$(MSBuildProjectDirectory)\..\..\;HarvestPath=$(HarvestPath)</DefineConstants>
