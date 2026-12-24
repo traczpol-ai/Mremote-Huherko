@@ -7,6 +7,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using HuherkoRemote.App;
+using HuherkoRemote.App.Info;
 using HuherkoRemote.App.Logging;
 using NLog;
 using NLog.Config;
@@ -331,10 +332,10 @@ public class LoggerTests
         Logger.Instance.Log.Warn("w");
         Logger.Instance.Log.Error("e");
 
-        Assert.That(Receive(server), Is.EqualTo("<15>Huherko Remote: DEBUG - d"));
-        Assert.That(Receive(server), Is.EqualTo("<14>Huherko Remote: INFO  - i"));
-        Assert.That(Receive(server), Is.EqualTo("<12>Huherko Remote: WARN  - w"));
-        Assert.That(Receive(server), Is.EqualTo("<11>Huherko Remote: ERROR - e"));
+        Assert.That(Receive(server), Is.EqualTo($"<15>{SettingsFileInfo.DataFolderName}: DEBUG - d"));
+        Assert.That(Receive(server), Is.EqualTo($"<14>{SettingsFileInfo.DataFolderName}: INFO  - i"));
+        Assert.That(Receive(server), Is.EqualTo($"<12>{SettingsFileInfo.DataFolderName}: WARN  - w"));
+        Assert.That(Receive(server), Is.EqualTo($"<11>{SettingsFileInfo.DataFolderName}: ERROR - e"));
         Assert.That(Read(_log), Is.Empty);
 
         Options.Default.LogToSyslog = false;
