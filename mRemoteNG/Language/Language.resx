@@ -255,6 +255,36 @@
   <data name="PluginsPageFolderNotFound" xml:space="preserve">
     <value>The selected plugin folder does not exist. You can save it now and make sure the shared or local path is available before the next rescan.</value>
   </data>
+  <data name="AddFolder" xml:space="preserve">
+    <value>Add folder</value>
+  </data>
+  <data name="PluginEnabled" xml:space="preserve">
+    <value>Enabled</value>
+  </data>
+  <data name="Plugin" xml:space="preserve">
+    <value>Plugin</value>
+  </data>
+  <data name="PluginId" xml:space="preserve">
+    <value>Id</value>
+  </data>
+  <data name="PluginVersion" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="PluginsPageTargetPanel" xml:space="preserve">
+    <value>Panel for selected plugin:</value>
+  </data>
+  <data name="PluginsPagePanelDefault" xml:space="preserve">
+    <value>Default (General)</value>
+  </data>
+  <data name="PluginsPageFolderMode" xml:space="preserve">
+    <value>Current folder type: {0}</value>
+  </data>
+  <data name="PluginsPageFolderModeDefault" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="PluginsPageFolderModeCustom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
   <data name="Connection" xml:space="preserve">
     <value>Connection</value>
   </data>
@@ -504,6 +534,9 @@ Starting with new connections file.</value>
   </data>
   <data name="EncryptCompleteConnectionFile" xml:space="preserve">
     <value>Completely encrypt connection file</value>
+  </data>
+  <data name="UseDpapiProtection" xml:space="preserve">
+    <value>Protect connections file with this Windows user account (DPAPI) — no master password, not portable to another PC or account</value>
   </data>
   <data name="LastIp" xml:space="preserve">
     <value>Last IP</value>
@@ -2157,6 +2190,15 @@ Huherko Remote will now quit and begin with the installation.</value>
   <data name="OptionsThemeChangeWarning" xml:space="preserve">
     <value>Warning: Restart is required to commit any theme configuration change.</value>
   </data>
+  <data name="ThemeChangedTitle" xml:space="preserve">
+    <value>Theme Changed</value>
+  </data>
+  <data name="ThemeChangedInstruction" xml:space="preserve">
+    <value>Restart Required.</value>
+  </data>
+  <data name="ThemeChangedContent" xml:space="preserve">
+    <value>Please restart Huherko Remote to apply the selected theme.</value>
+  </data>
   <data name="CouldNotFindExternalTool" xml:space="preserve">
     <value>Could not find external tool with name "{0}"</value>
   </data>
@@ -3402,5 +3444,8 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
   </data>
   <data name="AboutOrigin" xml:space="preserve">
     <value>Based on mRemoteNG. This is not an official mRemoteNG release. It comes without any warranty.</value>
+  </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>Version {0}</value>
   </data>
 </root>

@@ -225,11 +225,11 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             _lblFolder.Text = GetLanguageString("PluginsPageFolder", "Plugins folder:");
             _lblPanelOverride.Text = GetLanguageString("PluginsPageTargetPanel", "Panel for selected plugin:");
             _lblFolderMode.Text = string.Empty;
-            _colEnabled.Text = GetLanguageString("Enabled", "Enabled");
-            _colName.Text = GetLanguageString("Plugin", "Plugin");
-            _colId.Text = GetLanguageString("Id", "Id");
-            _colPanel.Text = GetLanguageString("PluginsPagePanelColumn", "Panel");
-            _colVersion.Text = Language.Version;
+            _colEnabled.Text = Language.PluginEnabled;
+            _colName.Text = Language.Plugin;
+            _colId.Text = Language.PluginId;
+            _colPanel.Text = Language.Panel;
+            _colVersion.Text = Language.PluginVersion;
             UpdateSelectedPluginPanelText();
         }
 

@@ -265,7 +265,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             pnlPasswordTxtAndBtn.RowCount = 1;
             pnlPasswordTxtAndBtn.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
             pnlPasswordTxtAndBtn.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            pnlPasswordTxtAndBtn.Size = new System.Drawing.Size(327, 31);
+            pnlPasswordTxtAndBtn.Size = new System.Drawing.Size(400, 31);
             pnlPasswordTxtAndBtn.TabIndex = 1;
             // 
             // txtPasswdGenerator

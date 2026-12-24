@@ -35,10 +35,10 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             lblMakeBackup = new MrngLabel();
             lblConnectionsBackupMaxCount = new MrngLabel();
             numMaxBackups = new System.Windows.Forms.NumericUpDown();
-            pnlBackupEnable = new System.Windows.Forms.Panel();
+            pnlBackupEnable = new System.Windows.Forms.FlowLayoutPanel();
             rbBackupEnableEnable = new MrngRadioButton();
             rbBackupEnableDisable = new MrngRadioButton();
-            pnlBackupType = new System.Windows.Forms.Panel();
+            pnlBackupType = new System.Windows.Forms.FlowLayoutPanel();
             radioButton2 = new MrngRadioButton();
             radioButton1 = new MrngRadioButton();
             lblConnectionsBackupPath = new MrngLabel();
@@ -62,7 +62,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             cbBackupNameFormatACL = new System.Windows.Forms.ComboBox();
             plBackupLocation = new System.Windows.Forms.Panel();
             cbBackupLocationACL = new System.Windows.Forms.ComboBox();
-            plMakeBackup = new System.Windows.Forms.Panel();
+            plMakeBackup = new System.Windows.Forms.FlowLayoutPanel();
             cbMakeBackupOnSave = new MrngCheckBox();
             cbMakeBackupOnEdit = new MrngCheckBox();
             cbMakeBackupOnExit = new MrngCheckBox();
@@ -181,6 +181,8 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // pnlBackupEnable
             // 
+            pnlBackupEnable.AutoSize = true;
+            pnlBackupEnable.WrapContents = false;
             pnlBackupEnable.Controls.Add(rbBackupEnableEnable);
             pnlBackupEnable.Controls.Add(rbBackupEnableDisable);
             pnlBackupEnable.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -194,6 +196,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             rbBackupEnableEnable.AutoSize = true;
             rbBackupEnableEnable.Checked = true;
             rbBackupEnableEnable.Location = new System.Drawing.Point(4, 3);
+            rbBackupEnableEnable.Margin = new System.Windows.Forms.Padding(4, 3, 6, 0);
             rbBackupEnableEnable.Name = "rbBackupEnableEnable";
             rbBackupEnableEnable.Size = new System.Drawing.Size(60, 17);
             rbBackupEnableEnable.TabIndex = 3;
@@ -205,6 +208,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             rbBackupEnableDisable.AutoSize = true;
             rbBackupEnableDisable.Location = new System.Drawing.Point(70, 3);
+            rbBackupEnableDisable.Margin = new System.Windows.Forms.Padding(4, 3, 6, 0);
             rbBackupEnableDisable.Name = "rbBackupEnableDisable";
             rbBackupEnableDisable.Size = new System.Drawing.Size(63, 17);
             rbBackupEnableDisable.TabIndex = 4;
@@ -214,8 +218,10 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // pnlBackupType
             // 
-            pnlBackupType.Controls.Add(radioButton2);
+            pnlBackupType.AutoSize = true;
+            pnlBackupType.WrapContents = false;
             pnlBackupType.Controls.Add(radioButton1);
+            pnlBackupType.Controls.Add(radioButton2);
             pnlBackupType.Dock = System.Windows.Forms.DockStyle.Fill;
             pnlBackupType.ImeMode = System.Windows.Forms.ImeMode.NoControl;
             pnlBackupType.Location = new System.Drawing.Point(274, 60);
@@ -228,6 +234,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             radioButton2.AutoSize = true;
             radioButton2.Enabled = false;
             radioButton2.Location = new System.Drawing.Point(70, 3);
+            radioButton2.Margin = new System.Windows.Forms.Padding(4, 3, 6, 0);
             radioButton2.Name = "radioButton2";
             radioButton2.Size = new System.Drawing.Size(53, 17);
             radioButton2.TabIndex = 1;
@@ -239,6 +246,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             radioButton1.AutoSize = true;
             radioButton1.Checked = true;
             radioButton1.Location = new System.Drawing.Point(4, 3);
+            radioButton1.Margin = new System.Windows.Forms.Padding(4, 3, 6, 0);
             radioButton1.Name = "radioButton1";
             radioButton1.Size = new System.Drawing.Size(57, 17);
             radioButton1.TabIndex = 0;
@@ -484,9 +492,11 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             // plMakeBackup
             // 
-            plMakeBackup.Controls.Add(cbMakeBackupOnSave);
-            plMakeBackup.Controls.Add(cbMakeBackupOnEdit);
+            plMakeBackup.AutoSize = true;
+            plMakeBackup.WrapContents = false;
             plMakeBackup.Controls.Add(cbMakeBackupOnExit);
+            plMakeBackup.Controls.Add(cbMakeBackupOnEdit);
+            plMakeBackup.Controls.Add(cbMakeBackupOnSave);
             plMakeBackup.Dock = System.Windows.Forms.DockStyle.Fill;
             plMakeBackup.Location = new System.Drawing.Point(274, 90);
             plMakeBackup.Name = "plMakeBackup";
@@ -497,6 +507,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             cbMakeBackupOnSave.AutoSize = true;
             cbMakeBackupOnSave.Location = new System.Drawing.Point(141, 3);
+            cbMakeBackupOnSave.Margin = new System.Windows.Forms.Padding(4, 3, 6, 0);
             cbMakeBackupOnSave.Name = "cbMakeBackupOnSave";
             cbMakeBackupOnSave.Size = new System.Drawing.Size(67, 17);
             cbMakeBackupOnSave.TabIndex = 2;
@@ -507,6 +518,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             cbMakeBackupOnEdit.AutoSize = true;
             cbMakeBackupOnEdit.Location = new System.Drawing.Point(70, 3);
+            cbMakeBackupOnEdit.Margin = new System.Windows.Forms.Padding(4, 3, 6, 0);
             cbMakeBackupOnEdit.Name = "cbMakeBackupOnEdit";
             cbMakeBackupOnEdit.Size = new System.Drawing.Size(65, 17);
             cbMakeBackupOnEdit.TabIndex = 1;
@@ -517,6 +529,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             // 
             cbMakeBackupOnExit.AutoSize = true;
             cbMakeBackupOnExit.Location = new System.Drawing.Point(4, 4);
+            cbMakeBackupOnExit.Margin = new System.Windows.Forms.Padding(4, 3, 6, 0);
             cbMakeBackupOnExit.Name = "cbMakeBackupOnExit";
             cbMakeBackupOnExit.Size = new System.Drawing.Size(63, 17);
             cbMakeBackupOnExit.TabIndex = 0;
@@ -570,10 +583,10 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         private MrngLabel lblBackupType;
         private MrngLabel lblBackupEnable;
         private System.Windows.Forms.ComboBox cbBackupEnableACL;
-        private System.Windows.Forms.Panel pnlBackupEnable;
+        private System.Windows.Forms.FlowLayoutPanel pnlBackupEnable;
         private MrngRadioButton rbBackupEnableEnable;
         private MrngRadioButton rbBackupEnableDisable;
-        private System.Windows.Forms.Panel pnlBackupType;
+        private System.Windows.Forms.FlowLayoutPanel pnlBackupType;
         private MrngRadioButton radioButton2;
         private MrngRadioButton radioButton1;
         private System.Windows.Forms.ComboBox cbBackupFrequencyACL;
@@ -592,7 +605,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         private System.Windows.Forms.Panel plBackupNumber;
         private System.Windows.Forms.Panel plBackupNameFormat;
         private System.Windows.Forms.Panel plBackupLocation;
-        private System.Windows.Forms.Panel plMakeBackup;
+        private System.Windows.Forms.FlowLayoutPanel plMakeBackup;
         private MrngCheckBox cbMakeBackupOnSave;
         private MrngCheckBox cbMakeBackupOnEdit;
         private MrngCheckBox cbMakeBackupOnExit;

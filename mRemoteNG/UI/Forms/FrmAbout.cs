@@ -38,7 +38,7 @@ namespace mRemoteNG.UI.Forms
             llLicense.Text = Language.License;
             lblCopyright.Text = GeneralAppInfo.Copyright;
             lblOrigin.Text = Language.AboutOrigin;
-            lblVersion.Text = $@"Version {GeneralAppInfo.ApplicationVersion}";
+            lblVersion.Text = string.Format(Language.AboutVersion, GeneralAppInfo.ApplicationVersion);
             AddPortableString();
         }
 

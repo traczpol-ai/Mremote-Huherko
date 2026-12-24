@@ -2312,6 +2312,15 @@ namespace mRemoteNG.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Protect connections file with this Windows user account (DPAPI) — no master password, not portable to another PC or account.
+        /// </summary>
+        internal static string UseDpapiProtection {
+            get {
+                return ResourceManager.GetString("UseDpapiProtection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Block Cipher Mode.
         /// </summary>
         internal static string EncryptionBlockCipherMode {
@@ -4302,6 +4311,33 @@ namespace mRemoteNG.Resources.Language {
         internal static string OptionsThemeChangeWarning {
             get {
                 return ResourceManager.GetString("OptionsThemeChangeWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Theme Changed.
+        /// </summary>
+        internal static string ThemeChangedTitle {
+            get {
+                return ResourceManager.GetString("ThemeChangedTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restart Required..
+        /// </summary>
+        internal static string ThemeChangedInstruction {
+            get {
+                return ResourceManager.GetString("ThemeChangedInstruction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please restart Huherko Remote to apply the selected theme..
+        /// </summary>
+        internal static string ThemeChangedContent {
+            get {
+                return ResourceManager.GetString("ThemeChangedContent", resourceCulture);
             }
         }
         
@@ -8643,6 +8679,105 @@ namespace mRemoteNG.Resources.Language {
         internal static string AboutOrigin {
             get {
                 return ResourceManager.GetString("AboutOrigin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Version {0}.
+        /// </summary>
+        internal static string AboutVersion {
+            get {
+                return ResourceManager.GetString("AboutVersion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add folder.
+        /// </summary>
+        internal static string AddFolder {
+            get {
+                return ResourceManager.GetString("AddFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enabled.
+        /// </summary>
+        internal static string PluginEnabled {
+            get {
+                return ResourceManager.GetString("PluginEnabled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Plugin.
+        /// </summary>
+        internal static string Plugin {
+            get {
+                return ResourceManager.GetString("Plugin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Id.
+        /// </summary>
+        internal static string PluginId {
+            get {
+                return ResourceManager.GetString("PluginId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Version.
+        /// </summary>
+        internal static string PluginVersion {
+            get {
+                return ResourceManager.GetString("PluginVersion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Panel for selected plugin:.
+        /// </summary>
+        internal static string PluginsPageTargetPanel {
+            get {
+                return ResourceManager.GetString("PluginsPageTargetPanel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Default (General).
+        /// </summary>
+        internal static string PluginsPagePanelDefault {
+            get {
+                return ResourceManager.GetString("PluginsPagePanelDefault", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Current folder type: {0}.
+        /// </summary>
+        internal static string PluginsPageFolderMode {
+            get {
+                return ResourceManager.GetString("PluginsPageFolderMode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Default.
+        /// </summary>
+        internal static string PluginsPageFolderModeDefault {
+            get {
+                return ResourceManager.GetString("PluginsPageFolderModeDefault", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Custom.
+        /// </summary>
+        internal static string PluginsPageFolderModeCustom {
+            get {
+                return ResourceManager.GetString("PluginsPageFolderModeCustom", resourceCulture);
             }
         }
         

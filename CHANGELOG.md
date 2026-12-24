@@ -14,6 +14,12 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - License, Changelog and Credits in the About window open the files of this project
 ### Fixed
 - fixed the start menu shortcuts License, Readme and Credits of the MSI installer, which led to files that were not installed
+- Options > Plugins shows the plugin list with its column titles again, and opening the page no longer makes the program ask to save options
+- the colors in Options > Theme are named in the language of the program instead of always in Japanese
+- the splash screen no longer cuts off the version
+- the dark theme shows a readable selection and visible lines in the connection tree, and themed controls in Options > Security and Options > Backup
+- the search box above the connection tree no longer shows the button that clears it while it is empty, in languages other than English
+- added missing Polish translations, among them the Sessions menu, colors, and the pages Plugins, Backup and Startup/Exit
 ### Security
 - Huherko Remote does not check for updates, because it has no update server of its own yet. It never uses the one of mRemoteNG and never offers a mRemoteNG build, which would replace it. An administrator can set an HTTPS server as `UpdateAddress` in `mRemoteNG.dll.config`
 - the nightly build workflow no longer publishes anything by itself: it is started by hand and creates a draft
