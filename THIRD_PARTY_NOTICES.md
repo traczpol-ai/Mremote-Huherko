@@ -3,8 +3,7 @@
 Huherko Remote is based on mRemoteNG and contains components of other projects. Their copyright notices and licenses follow.
 Nothing here changes these licenses. Open questions about them are in `LICENSE_COMPLIANCE.md` in the source code.
 
-The folder `Licenses` of the application has the texts of the GPL version 2 (`COPYING.txt`), the GPL version 3 (`GPL-3.0.txt`)
-and the Apache License 2.0 (`Apache-2.0.txt`), the license and notice files of each package (`Packages`) and those of other
+The folder `Licenses` of the application has the text of the GPL version 2 (`COPYING.txt`), the license and notice files of each package (`Packages`) and those of other
 components (`components`). `README.txt` there names the license of the program as a whole and the source code.
 
 ## Packages

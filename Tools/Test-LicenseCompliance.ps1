@@ -6,8 +6,9 @@ Checks that the licenses and notices are complete and lists the license of every
 Run it after the application and the plugins were built. It fails if a required file or an original
 author is missing, if a package has a license that licenses\packages.json does not know, if the output
 lacks the text of the license of a package or a notice that the package contains, or if the list in
-THIRD_PARTY_NOTICES.md differs from the distributed packages. It does not judge whether the licenses
-are compatible with each other: LICENSE_COMPLIANCE.md has the open questions.
+THIRD_PARTY_NOTICES.md differs from the distributed packages. It also fails if a package has a license
+that does not fit the GPL 2, such as Apache 2.0 or GPL 3, or if its texts mention one of these licenses
+and licenses\packages.json does not explain why. LICENSE_COMPLIANCE.md has the open questions.
 #>
 param(
     [Parameter(Mandatory)] [string] $BuildDir,
@@ -23,12 +24,18 @@ $licenseTexts = @{
     'MIT'                              = 'Permission is hereby granted, free of charge', 'copyright'
     'BSD-3-Clause'                     = 'Redistributions? of source code must retain|Redistribution and use in source and binary forms', 'copyright'
     'BSD-2-Clause'                     = 'Redistribution and use in source and binary forms', 'copyright'
-    'Apache-2.0'                       = 'Apache License', 'Version 2\.0, January 2004', 'END OF TERMS AND CONDITIONS'
     'GPL-2.0-only'                     = 'GNU GENERAL PUBLIC LICENSE', 'Version 2, June 1991', 'END OF TERMS AND CONDITIONS'
     'GPL-2.0-only WITH Universal-FOSS-exception-1.0' = 'GNU GENERAL PUBLIC LICENSE', 'Version 2, June 1991', 'Universal FOSS Exception'
     'Public domain'                    = 'public domain'
     'Microsoft Software License Terms' = 'MICROSOFT SOFTWARE LICENSE TERMS'
 }
+
+# The program is distributed under the GPL 2. This list stands here and not in licenses\packages.json, so that
+# a new entry there does not let in a license that nobody compared with the GPL 2.
+$fitsGpl2 = 'MIT', 'BSD-2-Clause', 'BSD-3-Clause', 'Public domain', 'GPL-2.0-only', 'GPL-2.0-or-later', 'GPL-2.0-only WITH Universal-FOSS-exception-1.0'
+$doesNotFit = 'Apache License|Apache-2\.0|GNU (Lesser |Affero )?General Public License,? \(?v(ersion )?3|\b[AL]?GPL[ -]?v?3'
+foreach ($text in 'Apache License, Version 2.0', 'GPL-3.0-or-later', 'GPLv3', 'GNU General Public License, version 3') { if ($text -notmatch $doesNotFit) { throw "The check does not recognize '$text'" } }
+foreach ($text in 'GPL-2.0-only', 'GNU General Public License, version 2', 'BSD 3-Clause') { if ($text -match $doesNotFit) { throw "The check mistakes '$text'" } }
 
 # The notices
 $copying = Get-Content (Join-Path $root 'COPYING.txt') -Raw
@@ -48,7 +55,7 @@ foreach ($file in $required.Keys) {
 
 $delivered = Join-Path $BuildDir 'Licenses'
 $components = Get-ChildItem (Join-Path $root 'licenses\components') -File | ForEach-Object { "components\$($_.Name)" }
-foreach ($file in @('README.txt', 'COPYING.txt', 'CREDITS.md', 'THIRD_PARTY_NOTICES.md', 'GPL-3.0.txt', 'Apache-2.0.txt', 'MS-RL.txt') + $components) {
+foreach ($file in @('README.txt', 'COPYING.txt', 'CREDITS.md', 'THIRD_PARTY_NOTICES.md', 'MS-RL.txt') + $components) {
     if (!(Test-Path (Join-Path $delivered $file))) { $problems.Add("The build output does not contain Licenses\$file") }
 }
 
@@ -86,6 +93,8 @@ $rows = foreach ($name in $packages.Keys | Sort-Object) {
     $result = if ($policy.known -contains $declared) { $declared }
         elseif ($reviewed -and $reviewed.declared -eq $declared) { $reviewed.license }
         else { $problems.Add("$id $version declares the license '$declared', which licenses\packages.json does not know"); 'UNKNOWN' }
+
+    if ($result -ne 'UNKNOWN' -and $result -notin $fitsGpl2) { $problems.Add("$id $version has the license '$result', which does not fit the GPL 2 of the program") }
 
     # Everything about the license that the package contains has to be delivered as it is.
     $target = Join-Path $delivered "Packages\$id"
@@ -128,6 +137,14 @@ if ($hasRuntime) {
     }
 }
 
+# The own license of a component can fit although parts of it are under another one.
+$mentions = @(foreach ($folder in Get-ChildItem (Join-Path $delivered 'Packages') -Directory) {
+    $files = @(Get-ChildItem $folder -File -Recurse | Where-Object { (Get-Content $_.FullName -Raw) -match $doesNotFit })
+    if (!$files) { continue }
+    if (!$policy.mentions[$folder.Name]) { $problems.Add("The texts of $($folder.Name) mention a license that does not fit the GPL 2: $($files.Name -join ', ')") }
+    "$($folder.Name): $($policy.mentions[$folder.Name])"
+})
+
 # The offer of the source code has to lead to this commit and to the versions that are distributed.
 $readmeFile = Join-Path $delivered 'README.txt'
 if (Test-Path $readmeFile) {
@@ -140,6 +157,7 @@ if (Test-Path $readmeFile) {
 
 $report = @("# Packages distributed with Huherko Remote", '', "Contains the .NET runtime: $hasRuntime", '', '| Package | Version | License | Declared in the package | License files in the output | Of them from the package | Project |', '|-|-|-|-|-|-|-|')
 $report += $rows | ForEach-Object { "| $($_.Id) | $($_.Version) | $($_.License) | $($_.Declared) | $($_.Files) | $($_.FromPackage) | $($_.Url) |" }
+$report += '', 'Texts that mention Apache 2.0 or GPL 3:', '' + @($mentions | ForEach-Object { "- $_" })
 $report += '', "Problems: $($problems.Count)"
 $report += $problems | ForEach-Object { "- $_" }
 Set-Content $ReportPath $report -Encoding utf8

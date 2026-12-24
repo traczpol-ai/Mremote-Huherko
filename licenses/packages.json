@@ -1,12 +1,20 @@
 {
   "known": [
     "MIT",
-    "Apache-2.0",
     "BSD-3-Clause",
     "BSD-2-Clause",
     "GPL-2.0-only",
     "GPL-2.0-only WITH Universal-FOSS-exception-1.0"
   ],
+  "mentions": {
+    "Microsoft.Bcl.AsyncInterfaces": "list of notices for the whole of .NET",
+    "Microsoft.Bcl.Cryptography": "list of notices for the whole of .NET",
+    "Microsoft.NETCore.App.Runtime.win-arm64": "small parts of the runtime, open question R2 in LICENSE_COMPLIANCE.md",
+    "Microsoft.NETCore.App.Runtime.win-x64": "small parts of the runtime, open question R2 in LICENSE_COMPLIANCE.md",
+    "MySql.Data": "license file for all products of MySQL; the package contains neither OpenSSL nor OpenTelemetry",
+    "System.Data.Odbc": "list of notices for the whole of .NET",
+    "System.Management": "list of notices for the whole of .NET"
+  },
   "reviewed": {
     "ConsoleControl": { "declared": "https://github.com/dwmkerr/consolecontrol/LICENSE.md", "license": "MIT" },
     "ConsoleControlAPI": { "declared": "https://github.com/dwmkerr/consolecontrol/LICENSE.md", "license": "MIT" },

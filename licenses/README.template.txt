@@ -8,9 +8,8 @@ License of this copy
 --------------------
 The program is a combined work of mRemoteNG, which is under the GNU General Public License without a stated version, and
 of components under the GPL 2 and other licenses. This copy as a whole is distributed under the terms of the
-GNU General Public License, version 3 (GPL-3.0.txt). Section 9 of version 2 (COPYING.txt) lets the recipient choose any
-version when a program does not specify one. The reasons, and what is still open about them, are in LICENSE_COMPLIANCE.md
-in the source code. Every part also stays under its own license:
+GNU General Public License, version 2 (COPYING.txt). The reasons, and what is still open about them, are in
+LICENSE_COMPLIANCE.md in the source code. Every part also stays under its own license:
 
   THIRD_PARTY_NOTICES.md   all components with their licenses
   Packages                 the license and notice files of each package

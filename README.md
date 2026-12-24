@@ -136,5 +136,5 @@ To support the project that this one is based on, see [mremoteng.org](https://mr
 ## License
 
 Huherko Remote is free software under the license of mRemoteNG, the [GNU General Public License](COPYING.txt), and comes without any warranty.
-Components of other projects have licenses of their own: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Whether all of them can be distributed
-together is not settled. [LICENSE_COMPLIANCE.md](LICENSE_COMPLIANCE.md) has the state and the open questions.
+Components of other projects have licenses of their own: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The program files as a whole are
+distributed under version 2 of the GPL. [LICENSE_COMPLIANCE.md](LICENSE_COMPLIANCE.md) has the reasons and the open questions.
