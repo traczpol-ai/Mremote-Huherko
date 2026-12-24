@@ -448,8 +448,18 @@ namespace mRemoteNG.UI.Forms
                 }
 
                 Logger.Instance.Log?.Debug($"[LstOptionPages_SelectedIndexChanged] Adding page '{page.PageName}' to pnlMain");
-                pnlMain.Controls.Add(page);
-                pnlMain.ResumeLayout(true);
+                // A page can fill its lists when it is shown for the first time. That is not a change by the user.
+                bool wasLoading = _isLoading;
+                _isLoading = true;
+                try
+                {
+                    pnlMain.Controls.Add(page);
+                    pnlMain.ResumeLayout(true);
+                }
+                finally
+                {
+                    _isLoading = wasLoading;
+                }
                 Logger.Instance.Log?.Debug($"[LstOptionPages_SelectedIndexChanged] Page added successfully. pnlMain.Controls.Count: {pnlMain.Controls.Count}");
 
                 Logger.Instance.Log?.Debug($"[LstOptionPages_SelectedIndexChanged] END");

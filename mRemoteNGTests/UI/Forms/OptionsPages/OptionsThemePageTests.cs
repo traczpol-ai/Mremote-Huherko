@@ -5,7 +5,6 @@ using System.Linq;
 using System.Threading;
 using System.Windows.Forms;
 using mRemoteNG.Resources.Language;
-using mRemoteNG.Themes;
 using mRemoteNG.UI.Forms.OptionsPages;
 using mRemoteNGTests.TestHelpers;
 using NUnit.Framework;
@@ -61,7 +60,7 @@ namespace mRemoteNGTests.UI.Forms.OptionsPages
         [Test]
         public void EveryColorOfATypicalThemeHasAName()
         {
-            IEnumerable<string> keys = ColorMapTheme.ResourceManager
+            IEnumerable<string> keys = mRemoteNG.ColorMapTheme.ResourceManager
                 .GetResourceSet(CultureInfo.InvariantCulture, true, false)
                 .Cast<DictionaryEntry>()
                 .Select(entry => (string)entry.Key);
