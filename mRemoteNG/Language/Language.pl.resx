@@ -2021,10 +2021,10 @@ Huherko Remote zostanie teraz zamknięty i rozpocznie instalację.</value>
     <value>Nie można przeciągać tego węzła.</value>
   </data>
   <data name="EncryptionBlockCipherMode" xml:space="preserve">
-    <value>Blokada trybu szyfrowania</value>
+    <value>Tryb szyfru blokowego</value>
   </data>
   <data name="EncryptionEngine" xml:space="preserve">
-    <value>Sinik szyfrowania</value>
+    <value>Silnik szyfrowania</value>
   </data>
   <data name="TabSecurity" xml:space="preserve">
     <value>Bezpieczeństwo</value>
@@ -2231,7 +2231,7 @@ Huherko Remote zostanie teraz zamknięty i rozpocznie instalację.</value>
     <value>Importuj podległe OU (jednostki)</value>
   </data>
   <data name="AdvancedSecurityOptions" xml:space="preserve">
-    <value>Zaawansowanie opcje bezpieczeństwa</value>
+    <value>Zaawansowane opcje bezpieczeństwa</value>
   </data>
   <data name="OptionsPageTitle" xml:space="preserve">
     <value>Opcje Huherko Remote</value>
@@ -2344,7 +2344,7 @@ Kanał nocny obejmuje wersje alfa, beta i RC (gotowe do wydania).</value>
     <value>Test szyfrowania</value>
   </data>
   <data name="TestSettings" xml:space="preserve">
-    <value>Ustawienia testu</value>
+    <value>Testuj ustawienia</value>
   </data>
   <data name="PropertyDescriptionRdpVersion" xml:space="preserve">
     <value>Ustawia werjsję protokołu RDP jaka będzie użyta przy połączeniu.</value>
@@ -2753,7 +2753,7 @@ Kanał nocny obejmuje wersje alfa, beta i RC (gotowe do wydania).</value>
     <value>Kopiuj do schowka</value>
   </data>
   <data name="PasswdGenDescription" xml:space="preserve">
-    <value>Generuje zaszyfrowane hasło do ustawień rejestru tego komputera. Odszyfrować może je tylko ten komputer, więc wygeneruj je na każdym komputerze, który go używa.</value>
+    <value>Generuje zaszyfrowane hasło do ustawień rejestru. Odczyta je tylko ten komputer, więc na każdym innym wygeneruj osobne.</value>
   </data>
   <data name="RegistryPasswordOldForm" xml:space="preserve">
     <value>Wartość {0} w rejestrze jest zaszyfrowana kluczem domyślnym, który jest publicznie znany, więc każdy, kto ma jej kopię, może ją odszyfrować na dowolnym komputerze. Wygeneruj ją ponownie na tym komputerze w Opcje &gt; Bezpieczeństwo (Bezpieczny generator kluczy) lub skryptem z dokumentacji ustawień rejestru.</value>
