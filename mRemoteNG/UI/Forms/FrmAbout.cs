@@ -23,7 +23,7 @@ namespace mRemoteNG.UI.Forms
         {
             InitializeComponent();
             Icon = Resources.ImageConverter.GetImageAsIcon(Properties.Resources.UIAboutBox_16x);
-            ThemeManager.getInstance().ThemeChanged += ApplyTheme;
+            ThemeManager.getInstance().SubscribeUntilDisposed(this, ApplyTheme);
             ApplyLanguage();
             ApplyTheme();
         }

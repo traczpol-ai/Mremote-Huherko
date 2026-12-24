@@ -20,7 +20,7 @@ namespace mRemoteNG.UI.Controls
         public MrngNumericUpDown()
         {
             _themeManager = ThemeManager.getInstance();
-            ThemeManager.getInstance().ThemeChanged += OnCreateControl;
+            ThemeManager.getInstance().SubscribeUntilDisposed(this, OnCreateControl);
         }
 
         protected override void OnCreateControl()

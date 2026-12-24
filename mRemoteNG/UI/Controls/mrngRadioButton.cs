@@ -26,7 +26,7 @@ namespace mRemoteNG.UI.Controls
             _circle = new Rectangle(display.ScaleWidth(1), display.ScaleHeight(1), display.ScaleWidth(12),
                                     display.ScaleHeight(12));
             _textXCoord = display.ScaleWidth(16);
-            ThemeManager.getInstance().ThemeChanged += OnCreateControl;
+            ThemeManager.getInstance().SubscribeUntilDisposed(this, OnCreateControl);
         }
 
 

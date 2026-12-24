@@ -405,7 +405,7 @@ namespace mRemoteNG.UI.TaskDialog
             _formBuilt = true;
             if (!_themeApplied)
             {
-                ThemeManager.getInstance().ThemeChanged += ApplyTheme;
+                ThemeManager.getInstance().SubscribeUntilDisposed(this, ApplyTheme);
                 _themeApplied = true;
             }
             ApplyTheme();

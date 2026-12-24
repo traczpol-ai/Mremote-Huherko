@@ -38,7 +38,7 @@ namespace mRemoteNG.UI.Window
             lblMsgDate.Width = _display.ScaleWidth(lblMsgDate.Width);
             _themeManager = ThemeManager.getInstance();
             ApplyTheme();
-            _themeManager.ThemeChanged += ApplyTheme;
+            _themeManager.SubscribeUntilDisposed(this, ApplyTheme);
             LayoutVertical();
             FillImageList();
             ApplyLanguage();
