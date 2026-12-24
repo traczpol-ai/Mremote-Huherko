@@ -349,7 +349,7 @@ namespace mRemoteNG.Resources.Language {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Allow only a single instance of the application (mRemoteNG restart required).
+        ///   Looks up a localized string similar to Allow only a single instance of the application (Huherko Remote restart required).
         /// </summary>
         internal static string AllowOnlySingleInstance {
             get {
@@ -835,7 +835,7 @@ namespace mRemoteNG.Resources.Language {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Choose a path for the mRemoteNG log file.
+        ///   Looks up a localized string similar to Choose a path for the Huherko Remote log file.
         /// </summary>
         internal static string ChooseLogPath {
             get {
@@ -1655,7 +1655,7 @@ namespace mRemoteNG.Resources.Language {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Create an empty panel when mRemoteNG starts.
+        ///   Looks up a localized string similar to Create an empty panel when Huherko Remote starts.
         /// </summary>
         internal static string CreateEmptyPanelOnStartUp {
             get {
@@ -2514,7 +2514,7 @@ namespace mRemoteNG.Resources.Language {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to This exception will force mRemoteNG to close.
+        ///   Looks up a localized string similar to This exception will force Huherko Remote to close.
         /// </summary>
         internal static string ExceptionForcesmRemoteNGToClose {
             get {
@@ -3720,7 +3720,7 @@ namespace mRemoteNG.Resources.Language {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to mRemoteNG Help.
+        ///   Looks up a localized string similar to Huherko Remote Help.
         /// </summary>
         internal static string MenuItem_HelpContents {
             get {
@@ -3846,7 +3846,7 @@ namespace mRemoteNG.Resources.Language {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to mRemoteNG Unhandled Exception.
+        ///   Looks up a localized string similar to Huherko Remote Unhandled Exception.
         /// </summary>
         internal static string mRemoteNGUnhandledException {
             get {
@@ -4279,7 +4279,7 @@ namespace mRemoteNG.Resources.Language {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to mRemoteNG Options.
+        ///   Looks up a localized string similar to Huherko Remote Options.
         /// </summary>
         internal static string OptionsPageTitle {
             get {
@@ -5035,7 +5035,7 @@ namespace mRemoteNG.Resources.Language {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Set a password needed to encrypt the connection file with. You will be prompted to enter your passcode before starting mRemoteNG..
+        ///   Looks up a localized string similar to Set a password needed to encrypt the connection file with. You will be prompted to enter your passcode before starting Huherko Remote..
         /// </summary>
         internal static string PropertyDescriptionPasswordProtect {
             get {
@@ -5053,7 +5053,7 @@ namespace mRemoteNG.Resources.Language {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Choose the protocol mRemoteNG should use to connect to the host..
+        ///   Looks up a localized string similar to Choose the protocol Huherko Remote should use to connect to the host..
         /// </summary>
         internal static string PropertyDescriptionProtocol {
             get {
@@ -5278,7 +5278,7 @@ namespace mRemoteNG.Resources.Language {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Selects the terminal backend used to open this SSH connection inside the mRemoteNG panel. PuTTYNG keeps the embedded PuTTYNG terminal, while Windows Terminal embeds the Windows console running the system OpenSSH client..
+        ///   Looks up a localized string similar to Selects the terminal backend used to open this SSH connection inside the Huherko Remote panel. PuTTYNG keeps the embedded PuTTYNG terminal, while Windows Terminal embeds the Windows console running the system OpenSSH client..
         /// </summary>
         internal static string PropertyDescriptionTerminalBackend {
             get {
@@ -5890,7 +5890,7 @@ namespace mRemoteNG.Resources.Language {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Warn me only when e&amp;xiting mRemoteNG.
+        ///   Looks up a localized string similar to Warn me only when e&amp;xiting Huherko Remote.
         /// </summary>
         internal static string RadioCloseWarnExit {
             get {
@@ -5989,7 +5989,7 @@ namespace mRemoteNG.Resources.Language {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Couldn&apos;t create RDP control, please check mRemoteNG requirements..
+        ///   Looks up a localized string similar to Couldn&apos;t create RDP control, please check Huherko Remote requirements..
         /// </summary>
         internal static string RdpControlCreationFailed {
             get {
@@ -7620,7 +7620,7 @@ namespace mRemoteNG.Resources.Language {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to mRemoteNG password.
+        ///   Looks up a localized string similar to Huherko Remote password.
         /// </summary>
         internal static string TitlePassword {
             get {
@@ -7629,7 +7629,7 @@ namespace mRemoteNG.Resources.Language {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to mRemoteNG password for {0}.
+        ///   Looks up a localized string similar to Huherko Remote password for {0}.
         /// </summary>
         internal static string TitlePasswordWithName {
             get {
@@ -7755,7 +7755,7 @@ namespace mRemoteNG.Resources.Language {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to mRemoteNG available.
+        ///   Looks up a localized string similar to Huherko Remote available.
         /// </summary>
         internal static string UpdateAvailable {
             get {
@@ -7764,7 +7764,7 @@ namespace mRemoteNG.Resources.Language {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to mRemoteNG can periodically connect to the mRemoteNG website to check for updates..
+        ///   Looks up a localized string similar to Huherko Remote can periodically connect to the Huherko Remote website to check for updates..
         /// </summary>
         internal static string UpdateCheck {
             get {
@@ -7783,7 +7783,7 @@ namespace mRemoteNG.Resources.Language {
         
         /// <summary>
         ///   Looks up a localized string similar to Download complete!
-        ///mRemoteNG will now quit and begin with the installation..
+        ///Huherko Remote will now quit and begin with the installation..
         /// </summary>
         internal static string UpdateDownloadComplete {
             get {
@@ -8634,6 +8634,24 @@ namespace mRemoteNG.Resources.Language {
         internal static string RdpNetworkAutoDetect {
             get {
                 return ResourceManager.GetString("RdpNetworkAutoDetect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Based on mRemoteNG. This is not an official mRemoteNG release. It comes without any warranty..
+        /// </summary>
+        internal static string AboutOrigin {
+            get {
+                return ResourceManager.GetString("AboutOrigin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Huherko Remote has no update server of its own yet, so it does not check for updates. See the project page on GitHub for new versions..
+        /// </summary>
+        internal static string UpdateSourceNotConfigured {
+            get {
+                return ResourceManager.GetString("UpdateSourceNotConfigured", resourceCulture);
             }
         }
     }

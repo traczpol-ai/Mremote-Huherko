@@ -37,6 +37,7 @@ namespace mRemoteNG.UI.Forms
             llCredits.Text = Language.Credits;
             llLicense.Text = Language.License;
             lblCopyright.Text = GeneralAppInfo.Copyright;
+            lblOrigin.Text = Language.AboutOrigin;
             lblVersion.Text = $@"Version {GeneralAppInfo.ApplicationVersion}";
             AddPortableString();
         }
@@ -70,37 +71,19 @@ namespace mRemoteNG.UI.Forms
 
         private void llLicense_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            var version = Assembly.GetExecutingAssembly().GetName().Version;
-            var updateChannel = Properties.OptionsUpdatesPage.Default.CurrentUpdateChannelType;
-            if (version != null && updateChannel != null)
-            {
-                var versionString = version.ToString();
-                OpenUrl("https://raw.githubusercontent.com/mRemoteNG/mRemoteNG/v" + versionString[..^2] + "-" + updateChannel + "/COPYING.txt");
-            }
+            OpenUrl(GeneralAppInfo.UrlLicense);
             Close();
         }
 
         private void llChangelog_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            var version = Assembly.GetExecutingAssembly().GetName().Version;
-            var updateChannel = Properties.OptionsUpdatesPage.Default.CurrentUpdateChannelType;
-            if (version != null && updateChannel != null)
-            {
-                var versionString = version.ToString();
-                OpenUrl("https://raw.githubusercontent.com/mRemoteNG/mRemoteNG/v" + versionString[..^2] + "-" + updateChannel + "/CHANGELOG.md");
-            }
+            OpenUrl(GeneralAppInfo.UrlChangelog);
             Close();
         }
 
         private void llCredits_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            var version = Assembly.GetExecutingAssembly().GetName().Version;
-            var updateChannel = Properties.OptionsUpdatesPage.Default.CurrentUpdateChannelType;
-            if (version != null && updateChannel != null)
-            {
-                var versionString = version.ToString();
-                OpenUrl("https://raw.githubusercontent.com/mRemoteNG/mRemoteNG/v" + versionString[..^2] + "-" + updateChannel + "/CREDITS.md");
-            }
+            OpenUrl(GeneralAppInfo.UrlCredits);
             Close();
         }
 

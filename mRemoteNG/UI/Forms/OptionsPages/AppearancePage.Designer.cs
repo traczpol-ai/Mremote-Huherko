@@ -57,7 +57,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             lblLanguageRestartRequired.Name = "lblLanguageRestartRequired";
             lblLanguageRestartRequired.Size = new System.Drawing.Size(571, 13);
             lblLanguageRestartRequired.TabIndex = 2;
-            lblLanguageRestartRequired.Text = "mRemoteNG must be restarted before changes to the language will take effect.";
+            lblLanguageRestartRequired.Text = "Huherko Remote must be restarted before changes to the language will take effect.";
             // 
             // cboLanguage
             // 

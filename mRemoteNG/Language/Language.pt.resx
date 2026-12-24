@@ -124,7 +124,7 @@
     <value>AddNodeFromXML falhou!</value>
   </data>
   <data name="AllowOnlySingleInstance" xml:space="preserve">
-    <value>Permitir apenas uma instância da aplicação (obriga a reiniciar o mRemoteNG)</value>
+    <value>Permitir apenas uma instância da aplicação (obriga a reiniciar o Huherko Remote)</value>
   </data>
   <data name="Always" xml:space="preserve">
     <value>Sempre</value>
@@ -667,7 +667,7 @@
     <value>&amp;Ajuda</value>
   </data>
   <data name="MenuItem_HelpContents" xml:space="preserve">
-    <value>Ajuda mRemoteNG</value>
+    <value>Ajuda Huherko Remote</value>
   </data>
   <data name="LaunchExternalTool" xml:space="preserve">
     <value>Executar Ferramenta Externa</value>
@@ -901,7 +901,7 @@
     <value>Insira a porta que o protocolo estará a escutar.</value>
   </data>
   <data name="PropertyDescriptionProtocol" xml:space="preserve">
-    <value>Escolha protocolo o mRemoteNG deve usar para se ligar ao host.</value>
+    <value>Escolha protocolo o Huherko Remote deve usar para se ligar ao host.</value>
   </data>
   <data name="PropertyDescriptionPuttySession" xml:space="preserve">
     <value>Selecione uma sessão PuTTY para ser usada na ligação.</value>
@@ -1171,7 +1171,7 @@
     <value>&amp;Avisar-me quando fechar ligações</value>
   </data>
   <data name="RadioCloseWarnExit" xml:space="preserve">
-    <value>Avisar-me apenas ao &amp;sair do mRemoteNG</value>
+    <value>Avisar-me apenas ao &amp;sair do Huherko Remote</value>
   </data>
   <data name="RadioCloseWarnMultiple" xml:space="preserve">
     <value>Avisar-me somente ao fechar ligações múltiplas</value>
@@ -1201,7 +1201,7 @@
     <value>65536 Cores (16 bits)</value>
   </data>
   <data name="RdpControlCreationFailed" xml:space="preserve">
-    <value>Impossível criar controlo RDP, por favor verifique os requisitos mRemoteNG.</value>
+    <value>Impossível criar controlo RDP, por favor verifique os requisitos Huherko Remote.</value>
   </data>
   <data name="DisableCursorBlinking" xml:space="preserve">
     <value>Desativar o piscar do Cursor</value>
@@ -1468,16 +1468,16 @@
     <value>Desmarcar as propriedades que não deseja salvar!</value>
   </data>
   <data name="UpdateAvailable" xml:space="preserve">
-    <value>mRemoteNG requer uma atualização</value>
+    <value>Huherko Remote requer uma atualização</value>
   </data>
   <data name="UpdateCheck" xml:space="preserve">
-    <value>mRemoteNG periodicamente pode se ligar  ao site mRemoteNG para verificar se há atualizações e anúncios de produtos.</value>
+    <value>Huherko Remote periodicamente pode se ligar  ao site Huherko Remote para verificar se há atualizações e anúncios de produtos.</value>
   </data>
   <data name="UpdateCheckCompleteFailed" xml:space="preserve">
     <value>Seleção de atualização falhou!</value>
   </data>
   <data name="UpdateDownloadComplete" xml:space="preserve">
-    <value>Download completo! mRemoteNG agora irá parar e começar com a instalação.</value>
+    <value>Download completo! Huherko Remote agora irá parar e começar com a instalação.</value>
   </data>
   <data name="UpdateDownloadCompleteFailed" xml:space="preserve">
     <value>Falha no download!</value>

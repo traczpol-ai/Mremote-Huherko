@@ -127,7 +127,7 @@
     <value>Operace přidání uzlu (AddNodeFromXML) selhala!</value>
   </data>
   <data name="AllowOnlySingleInstance" xml:space="preserve">
-    <value>Umožnit spuštění jen jedné instance aplikace (bude potřeba restartovat mRemoteNG)</value>
+    <value>Umožnit spuštění jen jedné instance aplikace (bude potřeba restartovat Huherko Remote)</value>
   </data>
   <data name="Always" xml:space="preserve">
     <value>Vždy</value>
@@ -752,7 +752,7 @@ Otevírám nový prázdný soubor seznamu spojení.</value>
     <value>&amp;Nápověda</value>
   </data>
   <data name="MenuItem_HelpContents" xml:space="preserve">
-    <value>Nápověda mRemoteNG</value>
+    <value>Nápověda Huherko Remote</value>
   </data>
   <data name="LaunchExternalTool" xml:space="preserve">
     <value>Spustit externí nástroj</value>
@@ -1014,7 +1014,7 @@ Pokud k takové chybě dojde, prosím vytvořte nový soubor se seznamem spojen�
     <value>Zadejte port typu protokolu, na kterém poslouchá server/hostitel, ke kterému se připojujete.</value>
   </data>
   <data name="PropertyDescriptionProtocol" xml:space="preserve">
-    <value>Vyberte jakým způsobem (typem spojení) se má mRemoteNG spojit s tímto hostitelem.</value>
+    <value>Vyberte jakým způsobem (typem spojení) se má Huherko Remote spojit s tímto hostitelem.</value>
   </data>
   <data name="PropertyDescriptionPuttySession" xml:space="preserve">
     <value>Vyberte uložené sezení PuTTY, které se použije pro toto spojení.</value>
@@ -1038,7 +1038,7 @@ Pokud k takové chybě dojde, prosím vytvořte nový soubor se seznamem spojen�
     <value>Specifikuje, zda mají být lokální disky na tomto počítači připojeny ke vzdálenému hostiteli.</value>
   </data>
   <data name="PropertyDescriptionRedirectKeys" xml:space="preserve">
-    <value>Vyberte, zda mají být složené stisky kláves (např. Alt-Tab) přesměrovány na vzdáleného hostitele, když je okno mRemote aktivní (má focus).</value>
+    <value>Vyberte, zda mají být složené stisky kláves (např. Alt-Tab) přesměrovány na vzdáleného hostitele, když je okno Huherko Remote aktivní (má focus).</value>
   </data>
   <data name="PropertyDescriptionRedirectPorts" xml:space="preserve">
     <value>Specifikuje, zda mají být lokální hardwarové porty (COM, LPT - paralelní) z tohoto počítače připojeny ke vzdálenému hostiteli.</value>
@@ -1296,7 +1296,7 @@ Zpráva:
     <value>&amp;Varuj mě, když zavírám spojení</value>
   </data>
   <data name="RadioCloseWarnExit" xml:space="preserve">
-    <value>Varuj mě jen, když u&amp;končuji mRemoteNG</value>
+    <value>Varuj mě jen, když u&amp;končuji Huherko Remote</value>
   </data>
   <data name="RadioCloseWarnMultiple" xml:space="preserve">
     <value>Varuj mě jen, když zavírám více&amp;násobná spojení</value>
@@ -1326,7 +1326,7 @@ Zpráva:
     <value>65536 barev (16-bit)</value>
   </data>
   <data name="RdpControlCreationFailed" xml:space="preserve">
-    <value>Nebylo možné aktivovat ovládací prvek okna RDP, prosím zkontrolujte požadavky mRemoteNG na prerekvizity.</value>
+    <value>Nebylo možné aktivovat ovládací prvek okna RDP, prosím zkontrolujte požadavky Huherko Remote na prerekvizity.</value>
   </data>
   <data name="DisableCursorBlinking" xml:space="preserve">
     <value>Vypnout blikání kurzoru</value>
@@ -1599,17 +1599,17 @@ Zpráva:
     <value>Nezaškrtávejte ty vlastnosti, které nechcete uložit!</value>
   </data>
   <data name="UpdateAvailable" xml:space="preserve">
-    <value>mRemoteNG vyžaduje aktualizaci</value>
+    <value>Huherko Remote vyžaduje aktualizaci</value>
   </data>
   <data name="UpdateCheck" xml:space="preserve">
-    <value>mRemoteNG se může pravidelně připojovat k webu mRemoteNG aby zkontroloval aktualizace.</value>
+    <value>Huherko Remote se může pravidelně připojovat k webu Huherko Remote aby zkontroloval aktualizace.</value>
   </data>
   <data name="UpdateCheckCompleteFailed" xml:space="preserve">
     <value>Informace o aktualizacích nemohly být staženy.</value>
   </data>
   <data name="UpdateDownloadComplete" xml:space="preserve">
     <value>Stahování ukončeno!
-mRemoteNG se nyní ukončí a zahájí instalaci.</value>
+Huherko Remote se nyní ukončí a zahájí instalaci.</value>
   </data>
   <data name="UpdateDownloadCompleteFailed" xml:space="preserve">
     <value>Aktualizaci se nepodařilo stáhnout.</value>
@@ -1765,7 +1765,7 @@ mRemoteNG se nyní ukončí a zahájí instalaci.</value>
     <value>Delká hesla musí být alespoň {0} a nejvýše {1} znaků.</value>
   </data>
   <data name="ChooseLogPath" xml:space="preserve">
-    <value>Vyberte cestu k souboru logu aplikace mRemoteNG.</value>
+    <value>Vyberte cestu k souboru logu aplikace Huherko Remote.</value>
   </data>
   <data name="Debug" xml:space="preserve">
     <value>Debugging</value>

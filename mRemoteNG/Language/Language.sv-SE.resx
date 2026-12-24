@@ -124,7 +124,7 @@
     <value>AddNodeFromXML misslyckades!</value>
   </data>
   <data name="AllowOnlySingleInstance" xml:space="preserve">
-    <value>Tillåt endast en enda instans av programmet (mRemoteNG omstart krävs)</value>
+    <value>Tillåt endast en enda instans av programmet (Huherko Remote omstart krävs)</value>
   </data>
   <data name="Always" xml:space="preserve">
     <value>Alltid</value>
@@ -744,7 +744,7 @@ Se Microsofts supportartikel på http://support.microsoft.com/kb/811833 för mer
     <value>&amp;Hjälp</value>
   </data>
   <data name="MenuItem_HelpContents" xml:space="preserve">
-    <value>mRemoteNG hjälp</value>
+    <value>Huherko Remote hjälp</value>
   </data>
   <data name="LaunchExternalTool" xml:space="preserve">
     <value>Starta externt verktyg</value>
@@ -994,7 +994,7 @@ Om du stöter på ett sådant fel, vänligen skapa en ny anslutningsfil!</value>
     <value>Ange den port som det valda protokollet lyssnar på.</value>
   </data>
   <data name="PropertyDescriptionProtocol" xml:space="preserve">
-    <value>Välj protokollet mRemoteNG bör använda för att ansluta till värden.</value>
+    <value>Välj protokollet Huherko Remote bör använda för att ansluta till värden.</value>
   </data>
   <data name="PropertyDescriptionPuttySession" xml:space="preserve">
     <value>Välj en PuTTY-session som ska användas när du ansluter.</value>
@@ -1295,7 +1295,7 @@ Om du stöter på ett sådant fel, vänligen skapa en ny anslutningsfil!</value>
     <value>Varna mig när anslutningar stängs</value>
   </data>
   <data name="RadioCloseWarnExit" xml:space="preserve">
-    <value>Varna mig endast när mRemoteNG a&amp;vslutas</value>
+    <value>Varna mig endast när Huherko Remote a&amp;vslutas</value>
   </data>
   <data name="RadioCloseWarnMultiple" xml:space="preserve">
     <value>Varna mig endast när &amp;flera anslutningar stängs</value>
@@ -1319,7 +1319,7 @@ Om du stöter på ett sådant fel, vänligen skapa en ny anslutningsfil!</value>
     <value>65536 färger (16 bitar)</value>
   </data>
   <data name="RdpControlCreationFailed" xml:space="preserve">
-    <value>Kunde inte skapa RDP-kontroll, kontrollera mRemoteNG-kraven.</value>
+    <value>Kunde inte skapa RDP-kontroll, kontrollera Huherko Remote-kraven.</value>
   </data>
   <data name="DisableCursorBlinking" xml:space="preserve">
     <value>Inaktivera blinkande pekare</value>
@@ -1568,10 +1568,10 @@ Om du stöter på ett sådant fel, vänligen skapa en ny anslutningsfil!</value>
     <value>Fel ({0})</value>
   </data>
   <data name="TitlePassword" xml:space="preserve">
-    <value>mRemoteNG lösenord</value>
+    <value>Huherko Remote lösenord</value>
   </data>
   <data name="TitlePasswordWithName" xml:space="preserve">
-    <value>mRemoteNG lösenord för {0}</value>
+    <value>Huherko Remote lösenord för {0}</value>
   </data>
   <data name="TitleSelectPanel" xml:space="preserve">
     <value>Välj panel</value>
@@ -1592,17 +1592,17 @@ Om du stöter på ett sådant fel, vänligen skapa en ny anslutningsfil!</value>
     <value>Avmarkera egenskaperna du inte vill spara!</value>
   </data>
   <data name="UpdateAvailable" xml:space="preserve">
-    <value>mRemoteNG kräver en uppdatering</value>
+    <value>Huherko Remote kräver en uppdatering</value>
   </data>
   <data name="UpdateCheck" xml:space="preserve">
-    <value>mRemoteNG kan regelbundet ansluta till mRemoteNG webbplats för att söka efter uppdateringar.</value>
+    <value>Huherko Remote kan regelbundet ansluta till Huherko Remote webbplats för att söka efter uppdateringar.</value>
   </data>
   <data name="UpdateCheckCompleteFailed" xml:space="preserve">
     <value>Uppdateringsinformationen kunde inte laddas ner.</value>
   </data>
   <data name="UpdateDownloadComplete" xml:space="preserve">
     <value>Nedladdning slutförd!
-mRemoteNG kommer nu att avsluta och börja med installationen.</value>
+Huherko Remote kommer nu att avsluta och börja med installationen.</value>
   </data>
   <data name="UpdateDownloadCompleteFailed" xml:space="preserve">
     <value>Uppdateringen kunde inte laddas ner.</value>
@@ -1752,7 +1752,7 @@ mRemoteNG kommer nu att avsluta och börja med installationen.</value>
     <value>Lösenordets längd måste vara mellan {0} och {1} tecken</value>
   </data>
   <data name="ChooseLogPath" xml:space="preserve">
-    <value>Välj en sökväg för mRemoteNG-loggfilen</value>
+    <value>Välj en sökväg för Huherko Remote-loggfilen</value>
   </data>
   <data name="Debug" xml:space="preserve">
     <value>Felsök</value>
@@ -1881,10 +1881,10 @@ mRemoteNG kommer nu att avsluta och börja med installationen.</value>
     <value>Avancerade säkerhetsinställningar</value>
   </data>
   <data name="OptionsPageTitle" xml:space="preserve">
-    <value>mRemoteNG-alternativ</value>
+    <value>Huherko Remote-alternativ</value>
   </data>
   <data name="CreateEmptyPanelOnStartUp" xml:space="preserve">
-    <value>Skapa en tom panel när mRemoteNG startar</value>
+    <value>Skapa en tom panel när Huherko Remote startar</value>
   </data>
   <data name="MustBeBetween0And255" xml:space="preserve">
     <value>Måste vara mellan 0 och 255</value>
@@ -1920,13 +1920,13 @@ mRemoteNG kommer nu att avsluta och börja med installationen.</value>
     <value>Felmeddelande</value>
   </data>
   <data name="mRemoteNGUnhandledException" xml:space="preserve">
-    <value>mRemoteNG ohanterat undantag</value>
+    <value>Huherko Remote ohanterat undantag</value>
   </data>
   <data name="UnhandledExceptionOccured" xml:space="preserve">
     <value>Ett ohanterat undantag har inträffat</value>
   </data>
   <data name="ExceptionForcesmRemoteNGToClose" xml:space="preserve">
-    <value>Detta undantag kommer att tvinga mRemoteNG att stängas</value>
+    <value>Detta undantag kommer att tvinga Huherko Remote att stängas</value>
   </data>
   <data name="CopyHostname" xml:space="preserve">
     <value>Kopiera värdnamn</value>
@@ -2036,7 +2036,7 @@ Nattliga kanalen inkluderar Alfa, Betor &amp; Utgåvokandidater.</value>
     <value>Starta minimerad</value>
   </data>
   <data name="PropertyDescriptionPasswordProtect" xml:space="preserve">
-    <value>Ange ett lösenord som behövs för att kryptera anslutningsfilen. Du kommer att bli ombedd att ange ditt lösenord innan du startar mRemoteNG.</value>
+    <value>Ange ett lösenord som behövs för att kryptera anslutningsfilen. Du kommer att bli ombedd att ange ditt lösenord innan du startar Huherko Remote.</value>
   </data>
   <data name="PropertyDescriptionUseEnhancedMode" xml:space="preserve">
     <value>Anslut till en Hyper-V-värd med förbättrat läge aktiverat.</value>

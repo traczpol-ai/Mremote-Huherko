@@ -124,7 +124,7 @@
     <value>Operazione AddNodeFromXML fallita!</value>
   </data>
   <data name="AllowOnlySingleInstance" xml:space="preserve">
-    <value>Consenti soltanto un'istanza dell'applicazione (richiede il riavvio di mRemoteNG)</value>
+    <value>Consenti soltanto un'istanza dell'applicazione (richiede il riavvio di Huherko Remote)</value>
   </data>
   <data name="Always" xml:space="preserve">
     <value>Sempre</value>
@@ -662,7 +662,7 @@ Creazione di un nuovo file delle connessioni.</value>
     <value>&amp;Aiuto</value>
   </data>
   <data name="MenuItem_HelpContents" xml:space="preserve">
-    <value>Guida di mRemoteNG</value>
+    <value>Guida di Huherko Remote</value>
   </data>
   <data name="LaunchExternalTool" xml:space="preserve">
     <value>Esegui applicazione esterna</value>
@@ -899,7 +899,7 @@ Creazione di un nuovo file delle connessioni.</value>
     <value>Inserisci la porta sulla quale il protocollo è in ascolto.</value>
   </data>
   <data name="PropertyDescriptionProtocol" xml:space="preserve">
-    <value>Seleziona il protocollo che mRemoteNG deve usare per connettersi all'host.</value>
+    <value>Seleziona il protocollo che Huherko Remote deve usare per connettersi all'host.</value>
   </data>
   <data name="PropertyDescriptionPuttySession" xml:space="preserve">
     <value>Seleziona una sessione PuTTY da utilizzare per la connessione.</value>
@@ -1172,7 +1172,7 @@ Messaggio:
     <value>&amp;Avvisami alla chiusura delle connessioni</value>
   </data>
   <data name="RadioCloseWarnExit" xml:space="preserve">
-    <value>Avvisami soltanto all'&amp;uscita da mRemoteNG</value>
+    <value>Avvisami soltanto all'&amp;uscita da Huherko Remote</value>
   </data>
   <data name="RadioCloseWarnMultiple" xml:space="preserve">
     <value>Avvisami soltanto alla chiusura di &amp;più connessioni</value>
@@ -1202,7 +1202,7 @@ Messaggio:
     <value>65536 colori (16-bit)</value>
   </data>
   <data name="RdpControlCreationFailed" xml:space="preserve">
-    <value>Impossibile creare il controllo RDP, per favore controlla i requisiti di mRemoteNG.</value>
+    <value>Impossibile creare il controllo RDP, per favore controlla i requisiti di Huherko Remote.</value>
   </data>
   <data name="DisableCursorBlinking" xml:space="preserve">
     <value>Disattiva il lampeggio del cursore</value>
@@ -1469,17 +1469,17 @@ Messaggio:
     <value>Deseleziona le proprietà che non vuoi salvare!</value>
   </data>
   <data name="UpdateAvailable" xml:space="preserve">
-    <value>mRemoteNG richiede un aggiornamento</value>
+    <value>Huherko Remote richiede un aggiornamento</value>
   </data>
   <data name="UpdateCheck" xml:space="preserve">
-    <value>mRemoteNG è in grado di connettersi periodicamente al sito web per controllare la presenza di aggiornamenti o comunicati.</value>
+    <value>Huherko Remote è in grado di connettersi periodicamente al sito web per controllare la presenza di aggiornamenti o comunicati.</value>
   </data>
   <data name="UpdateCheckCompleteFailed" xml:space="preserve">
     <value>Completamento del controllo aggiornamenti fallito!</value>
   </data>
   <data name="UpdateDownloadComplete" xml:space="preserve">
     <value>Scaricamento completato!
-mRemoteNG verrà chiuso e l'installazione avrà inizio.</value>
+Huherko Remote verrà chiuso e l'installazione avrà inizio.</value>
   </data>
   <data name="UpdateDownloadCompleteFailed" xml:space="preserve">
     <value>Completamento del download fallito!</value>

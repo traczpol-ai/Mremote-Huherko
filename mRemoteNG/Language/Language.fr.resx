@@ -127,7 +127,7 @@
     <value>AddNodeFromXML a échoué !</value>
   </data>
   <data name="AllowOnlySingleInstance" xml:space="preserve">
-    <value>Autoriser une seule instance de l'application (redémarrage de mRemoteNG nécessaire)</value>
+    <value>Autoriser une seule instance de l'application (redémarrage de Huherko Remote nécessaire)</value>
   </data>
   <data name="Always" xml:space="preserve">
     <value>Toujours</value>
@@ -759,7 +759,7 @@ Voir l'article de support Microsoft http://support.microsoft.com/kb/811833 pour 
     <value>&amp;Aide</value>
   </data>
   <data name="MenuItem_HelpContents" xml:space="preserve">
-    <value>Aide mRemoteNG</value>
+    <value>Aide Huherko Remote</value>
   </data>
   <data name="LaunchExternalTool" xml:space="preserve">
     <value>Lancer l'outil externe</value>
@@ -1022,7 +1022,7 @@ Nécessite RCD 8.0 ou postérieur.</value>
     <value>Entrer le port d'écoute du protocole choisi.</value>
   </data>
   <data name="PropertyDescriptionProtocol" xml:space="preserve">
-    <value>Choisir le protocole utilisé par mRemoteNG pour se connecter à l'hôte.</value>
+    <value>Choisir le protocole utilisé par Huherko Remote pour se connecter à l'hôte.</value>
   </data>
   <data name="PropertyDescriptionPuttySession" xml:space="preserve">
     <value>Sélectionner une session PuTTY à utiliser lors de la connexion.</value>
@@ -1314,7 +1314,7 @@ Nécessite RCD 8.0 ou postérieur.</value>
     <value>&amp;M'avertir lors de la fermeture des connexions</value>
   </data>
   <data name="RadioCloseWarnExit" xml:space="preserve">
-    <value>M'avertir uniquement à la f&amp;ermeture de mRemoteNG</value>
+    <value>M'avertir uniquement à la f&amp;ermeture de Huherko Remote</value>
   </data>
   <data name="RadioCloseWarnMultiple" xml:space="preserve">
     <value>M'avertir uniquement lors de la fermeture de connexions &amp;multiples</value>
@@ -1344,7 +1344,7 @@ Nécessite RCD 8.0 ou postérieur.</value>
     <value>65536 couleurs (16 bits)</value>
   </data>
   <data name="RdpControlCreationFailed" xml:space="preserve">
-    <value>Impossible de lancer une connexion RDP. Vérifiez les prérequis mRemoteNG.</value>
+    <value>Impossible de lancer une connexion RDP. Vérifiez les prérequis Huherko Remote.</value>
   </data>
   <data name="DisableCursorBlinking" xml:space="preserve">
     <value>Désactiver le clignotement du curseur</value>
@@ -1593,7 +1593,7 @@ Nécessite RCD 8.0 ou postérieur.</value>
     <value>Mot de passe</value>
   </data>
   <data name="TitlePasswordWithName" xml:space="preserve">
-    <value>Mot de passe mRemoteNG pour {0}</value>
+    <value>Mot de passe Huherko Remote pour {0}</value>
   </data>
   <data name="TitleSelectPanel" xml:space="preserve">
     <value>Choix du panneau</value>
@@ -1620,17 +1620,17 @@ Nécessite RCD 8.0 ou postérieur.</value>
     <value>Décocher les propriétés que vous ne souhaitez pas enregistrer !</value>
   </data>
   <data name="UpdateAvailable" xml:space="preserve">
-    <value>Une mise à jour est disponible pour mRemoteNG</value>
+    <value>Une mise à jour est disponible pour Huherko Remote</value>
   </data>
   <data name="UpdateCheck" xml:space="preserve">
-    <value>mRemoteNG peut se connecter périodiquement sur le site mRemoteNG pour vérifier les mises à jour.</value>
+    <value>Huherko Remote peut se connecter périodiquement sur le site Huherko Remote pour vérifier les mises à jour.</value>
   </data>
   <data name="UpdateCheckCompleteFailed" xml:space="preserve">
     <value>Le téléchargement des informations de mise à jour a échoué.</value>
   </data>
   <data name="UpdateDownloadComplete" xml:space="preserve">
     <value>Téléchargement terminé !
-mRemoteNG va se fermer et l'installation va commencer.</value>
+Huherko Remote va se fermer et l'installation va commencer.</value>
   </data>
   <data name="UpdateDownloadCompleteFailed" xml:space="preserve">
     <value>Le téléchargement de la mise à jour a échoué.</value>
@@ -1786,7 +1786,7 @@ mRemoteNG va se fermer et l'installation va commencer.</value>
     <value>La longueur du mot de passe doit être entre {0} et {1}</value>
   </data>
   <data name="ChooseLogPath" xml:space="preserve">
-    <value>Sélectionner un chemin pour le fichier de log de mRemoteNG</value>
+    <value>Sélectionner un chemin pour le fichier de log de Huherko Remote</value>
   </data>
   <data name="Debug" xml:space="preserve">
     <value>Débugage</value>
@@ -1918,10 +1918,10 @@ mRemoteNG va se fermer et l'installation va commencer.</value>
     <value>Options de sécurité avancées</value>
   </data>
   <data name="OptionsPageTitle" xml:space="preserve">
-    <value>Options mRemoteNG</value>
+    <value>Options Huherko Remote</value>
   </data>
   <data name="CreateEmptyPanelOnStartUp" xml:space="preserve">
-    <value>Créer un panneau vide au démarrage de mRemoteNG</value>
+    <value>Créer un panneau vide au démarrage de Huherko Remote</value>
   </data>
   <data name="MustBeBetween0And255" xml:space="preserve">
     <value>Doit être entre 0 et 255</value>
@@ -1960,13 +1960,13 @@ mRemoteNG va se fermer et l'installation va commencer.</value>
     <value>Message de l'exception</value>
   </data>
   <data name="mRemoteNGUnhandledException" xml:space="preserve">
-    <value>Exception non gérée mRemoteNG</value>
+    <value>Exception non gérée Huherko Remote</value>
   </data>
   <data name="UnhandledExceptionOccured" xml:space="preserve">
     <value>Une exception non gérée s'est produite</value>
   </data>
   <data name="ExceptionForcesmRemoteNGToClose" xml:space="preserve">
-    <value>Cette exception va forcer la fermeture de mRemoteNG</value>
+    <value>Cette exception va forcer la fermeture de Huherko Remote</value>
   </data>
   <data name="CopyHostname" xml:space="preserve">
     <value>Copier le nom d'hôte</value>
@@ -2085,7 +2085,7 @@ Le canal nightly inclut les versions alpha, beta et release candidates.</value>
     <value>Démarrer minimisé</value>
   </data>
   <data name="PropertyDescriptionPasswordProtect" xml:space="preserve">
-    <value>Spécifier un mot de passe pour chiffrer le fichier de connexions. Ce mot de passe vous sera demandé au démarrage de mRemoteNG.</value>
+    <value>Spécifier un mot de passe pour chiffrer le fichier de connexions. Ce mot de passe vous sera demandé au démarrage de Huherko Remote.</value>
   </data>
   <data name="PropertyDescriptionUseEnhancedMode" xml:space="preserve">
     <value>Se connecter à un hôte Hyper-V avec le mode amélioré activé.</value>

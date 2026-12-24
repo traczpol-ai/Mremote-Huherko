@@ -738,7 +738,7 @@
     <value>&amp;Довідка</value>
   </data>
   <data name="MenuItem_HelpContents" xml:space="preserve">
-    <value>Довідка mRemoteNG</value>
+    <value>Довідка Huherko Remote</value>
   </data>
   <data name="LaunchExternalTool" xml:space="preserve">
     <value>Запуск зовнішніх інструментів</value>
@@ -991,7 +991,7 @@
     <value>Введіть порт, на якому прослуховується вибраний протокол.</value>
   </data>
   <data name="PropertyDescriptionProtocol" xml:space="preserve">
-    <value>Виберіть протокол, який mRemoteNG повинен використовувати для з'єднання з хостом.</value>
+    <value>Виберіть протокол, який Huherko Remote повинен використовувати для з'єднання з хостом.</value>
   </data>
   <data name="PropertyDescriptionPuttySession" xml:space="preserve">
     <value>Виберіть сесію PuTTY, яка буде використовуватися під час з'єднання.</value>
@@ -1280,7 +1280,7 @@
     <value>&amp;Попередити мене при закритті з'єднань</value>
   </data>
   <data name="RadioCloseWarnExit" xml:space="preserve">
-    <value>Попередити мене лише при &amp;виході з mRemoteNG</value>
+    <value>Попередити мене лише при &amp;виході з Huherko Remote</value>
   </data>
   <data name="RadioCloseWarnMultiple" xml:space="preserve">
     <value>Попередити мене лише при закритті &amp;декількох з'єднань</value>
@@ -1304,7 +1304,7 @@
     <value>65 тис. кольорів (16-біт)</value>
   </data>
   <data name="RdpControlCreationFailed" xml:space="preserve">
-    <value>Неможливо створити управління RDP, перевірте вимоги mRemoteNG.</value>
+    <value>Неможливо створити управління RDP, перевірте вимоги Huherko Remote.</value>
   </data>
   <data name="DisableCursorBlinking" xml:space="preserve">
     <value>Вимкнути моргання курсору</value>
@@ -1565,17 +1565,17 @@
     <value>Зніміть параметри, які не хочете зберігати!</value>
   </data>
   <data name="UpdateAvailable" xml:space="preserve">
-    <value>mRemoteNG потребує оновлення</value>
+    <value>Huherko Remote потребує оновлення</value>
   </data>
   <data name="UpdateCheck" xml:space="preserve">
-    <value>mRemoteNG може періодично підключатися до сайту mRemoteNG для перевірки наявності оновлень.</value>
+    <value>Huherko Remote може періодично підключатися до сайту Huherko Remote для перевірки наявності оновлень.</value>
   </data>
   <data name="UpdateCheckCompleteFailed" xml:space="preserve">
     <value>Не вдалося завантажити інформацію про оновлення.</value>
   </data>
   <data name="UpdateDownloadComplete" xml:space="preserve">
     <value>Завантаження завершено!
-mRemoteNG зараз припинить роботу і почне процес встановлення оновлення.</value>
+Huherko Remote зараз припинить роботу і почне процес встановлення оновлення.</value>
   </data>
   <data name="UpdateDownloadCompleteFailed" xml:space="preserve">
     <value>Не вдалося завантажити оновлення.</value>
@@ -1728,7 +1728,7 @@ mRemoteNG зараз припинить роботу і почне процес 
     <value>Довжина пароля повинна бути від {0} до {1}</value>
   </data>
   <data name="ChooseLogPath" xml:space="preserve">
-    <value>Виберіть шлях для файлу журналу mRemoteNG</value>
+    <value>Виберіть шлях для файлу журналу Huherko Remote</value>
   </data>
   <data name="Debug" xml:space="preserve">
     <value>Відлагодження</value>
@@ -1860,10 +1860,10 @@ mRemoteNG зараз припинить роботу і почне процес 
     <value>Додаткові параметри безпеки</value>
   </data>
   <data name="OptionsPageTitle" xml:space="preserve">
-    <value>Параметри mRemoteNG</value>
+    <value>Параметри Huherko Remote</value>
   </data>
   <data name="CreateEmptyPanelOnStartUp" xml:space="preserve">
-    <value>Створювати порожню вкладку, при запуску mRemoteNG</value>
+    <value>Створювати порожню вкладку, при запуску Huherko Remote</value>
   </data>
   <data name="MustBeBetween0And255" xml:space="preserve">
     <value>Має бути між 0 і 255</value>
@@ -1899,7 +1899,7 @@ mRemoteNG зараз припинить роботу і почне процес 
     <value>Стався необроблений виняток</value>
   </data>
   <data name="ExceptionForcesmRemoteNGToClose" xml:space="preserve">
-    <value>Цей виняток змусить mRemoteNG закритися</value>
+    <value>Цей виняток змусить Huherko Remote закритися</value>
   </data>
   <data name="CopyHostname" xml:space="preserve">
     <value>Скопіювати ім'я хоста</value>
@@ -1982,7 +1982,7 @@ mRemoteNG зараз припинить роботу і почне процес 
     <value>Запускати згорнутим</value>
   </data>
   <data name="PropertyDescriptionPasswordProtect" xml:space="preserve">
-    <value>Встановіть пароль, що необхідний для шифрування файлу з'єднань. Перед запуском mRemoteNG вам буде пропонуватись ввести цей пароль.</value>
+    <value>Встановіть пароль, що необхідний для шифрування файлу з'єднань. Перед запуском Huherko Remote вам буде пропонуватись ввести цей пароль.</value>
   </data>
   <data name="PropertyDescriptionUseEnhancedMode" xml:space="preserve">
     <value>Підключатися до хоста Hyper-V із увімкненим розширеним режимом.</value>

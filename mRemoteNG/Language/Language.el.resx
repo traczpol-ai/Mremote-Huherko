@@ -124,7 +124,7 @@
     <value>AddNodeFromXML απέτυχε!</value>
   </data>
   <data name="AllowOnlySingleInstance" xml:space="preserve">
-    <value>Επιτρέπετε μόνο ένα μόνο παράδειγμα της εφαρμογής (απαιτείται επανεκκίνηση του mRemoteNG)</value>
+    <value>Επιτρέπετε μόνο ένα μόνο παράδειγμα της εφαρμογής (απαιτείται επανεκκίνηση του Huherko Remote)</value>
   </data>
   <data name="Always" xml:space="preserve">
     <value>Πάντα</value>

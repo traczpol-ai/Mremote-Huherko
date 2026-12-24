@@ -139,7 +139,7 @@
     <value>XML'den düğüm ekleme başarısız!</value>
   </data>
   <data name="AllowOnlySingleInstance" xml:space="preserve">
-    <value>Uygulamanın yalnızca bir örneğine izin ver (mRemoteNG yeniden başlatılmalı)</value>
+    <value>Uygulamanın yalnızca bir örneğine izin ver (Huherko Remote yeniden başlatılmalı)</value>
   </data>
   <data name="Always" xml:space="preserve">
     <value>Daima</value>
@@ -786,7 +786,7 @@ Daha fazla bilgi için http://support.microsoft.com/kb/811833 adresindeki Micros
     <value>&amp;Yardım</value>
   </data>
   <data name="MenuItem_HelpContents" xml:space="preserve">
-    <value>mRemoteNG Yardım</value>
+    <value>Huherko Remote Yardım</value>
   </data>
   <data name="LaunchExternalTool" xml:space="preserve">
     <value>Harici Aracı Çalıştır</value>
@@ -1054,7 +1054,7 @@ Böyle bir hatayla karşılaşırsanız, lütfen yeni bir bağlantı dosyası ol
     <value>Seçilen protokolün dinlediği portu girin.</value>
   </data>
   <data name="PropertyDescriptionProtocol" xml:space="preserve">
-    <value>Ana bilgisayara bağlanmak için mRemoteNG'nin kullanacağı protokolü seçin.</value>
+    <value>Ana bilgisayara bağlanmak için Huherko Remote'nin kullanacağı protokolü seçin.</value>
   </data>
   <data name="PropertyDescriptionPuttySession" xml:space="preserve">
     <value>Bağlanırken kullanılacak bir PuTTY oturumu seçin.</value>
@@ -1376,7 +1376,7 @@ Protokol: "{2}"
     <value>&amp;Bağlantılar kapatılırken beni uyar</value>
   </data>
   <data name="RadioCloseWarnExit" xml:space="preserve">
-    <value>Beni yalnızca mRemoteNG &amp;kapatılırken uyar</value>
+    <value>Beni yalnızca Huherko Remote &amp;kapatılırken uyar</value>
   </data>
   <data name="RadioCloseWarnMultiple" xml:space="preserve">
     <value>Beni yalnızca birden &amp;fazla bağlantı kapatılırken uyar</value>
@@ -1406,7 +1406,7 @@ Protokol: "{2}"
     <value>65536 Renk (16 bit)</value>
   </data>
   <data name="RdpControlCreationFailed" xml:space="preserve">
-    <value>RDP kontrolü oluşturulamadı, lütfen mRemoteNG gereksinimlerini kontrol edin.</value>
+    <value>RDP kontrolü oluşturulamadı, lütfen Huherko Remote gereksinimlerini kontrol edin.</value>
   </data>
   <data name="DisableCursorBlinking" xml:space="preserve">
     <value>İmleci yanıp sönme özelliğini devre dışı bırak</value>
@@ -1688,10 +1688,10 @@ Protokol: "{2}"
     <value>Bilgi ({0})</value>
   </data>
   <data name="TitlePassword" xml:space="preserve">
-    <value>mRemoteNG parolası</value>
+    <value>Huherko Remote parolası</value>
   </data>
   <data name="TitlePasswordWithName" xml:space="preserve">
-    <value>{0} için mRemoteNG parolası</value>
+    <value>{0} için Huherko Remote parolası</value>
   </data>
   <data name="TitleSelectPanel" xml:space="preserve">
     <value>Panel Seçin</value>
@@ -1718,17 +1718,17 @@ Protokol: "{2}"
     <value>Kaydedilmesini istemediğiniz özelliklerin işaretini kaldırın!</value>
   </data>
   <data name="UpdateAvailable" xml:space="preserve">
-    <value>mRemoteNG için güncelleme mevcut</value>
+    <value>Huherko Remote için güncelleme mevcut</value>
   </data>
   <data name="UpdateCheck" xml:space="preserve">
-    <value>MRemoteNG, düzenli olarak güncellemeleri kontrol etmek için mRemoteNG web sitesine bağlanabilir.</value>
+    <value>Huherko Remote, düzenli olarak güncellemeleri kontrol etmek için Huherko Remote web sitesine bağlanabilir.</value>
   </data>
   <data name="UpdateCheckCompleteFailed" xml:space="preserve">
     <value>Güncelleştirme bilgileri indirilemedi.</value>
   </data>
   <data name="UpdateDownloadComplete" xml:space="preserve">
     <value>İndirme tamamlandı!
-mRemoteNG şimdi kapanacak ve kurulum başlayacak.</value>
+Huherko Remote şimdi kapanacak ve kurulum başlayacak.</value>
   </data>
   <data name="UpdateDownloadCompleteFailed" xml:space="preserve">
     <value>Güncelleme indirilemedi.</value>
@@ -1884,7 +1884,7 @@ mRemoteNG şimdi kapanacak ve kurulum başlayacak.</value>
     <value>Parola uzunluğu {0} ile {1} arasında olmalıdır</value>
   </data>
   <data name="ChooseLogPath" xml:space="preserve">
-    <value>mRemoteNG günlük dosyası için bir yol seçin</value>
+    <value>Huherko Remote günlük dosyası için bir yol seçin</value>
   </data>
   <data name="Debug" xml:space="preserve">
     <value>Hata Ayıklama</value>
@@ -2025,10 +2025,10 @@ mRemoteNG şimdi kapanacak ve kurulum başlayacak.</value>
     <value>Gelişmiş güvenlik seçenekleri</value>
   </data>
   <data name="OptionsPageTitle" xml:space="preserve">
-    <value>mRemoteNG Seçenekleri</value>
+    <value>Huherko Remote Seçenekleri</value>
   </data>
   <data name="CreateEmptyPanelOnStartUp" xml:space="preserve">
-    <value>mRemoteNG başladığında boş bir panel oluştur</value>
+    <value>Huherko Remote başladığında boş bir panel oluştur</value>
   </data>
   <data name="MustBeBetween0And255" xml:space="preserve">
     <value>0 ile 255 arasında olmalıdır</value>
@@ -2067,13 +2067,13 @@ mRemoteNG şimdi kapanacak ve kurulum başlayacak.</value>
     <value>Özel Durum İletisi</value>
   </data>
   <data name="mRemoteNGUnhandledException" xml:space="preserve">
-    <value>mRemoteNG İşlenmeyen Özel Durum</value>
+    <value>Huherko Remote İşlenmeyen Özel Durum</value>
   </data>
   <data name="UnhandledExceptionOccured" xml:space="preserve">
     <value>İşlenmeyen bir özel durum oluştu</value>
   </data>
   <data name="ExceptionForcesmRemoteNGToClose" xml:space="preserve">
-    <value>Bu özel durum, mRemoteNG'nin kapanmasına neden olacaktır</value>
+    <value>Bu özel durum, Huherko Remote'nin kapanmasına neden olacaktır</value>
   </data>
   <data name="CopyHostname" xml:space="preserve">
     <value>Ana Bilgisayar Adını Kopyala</value>
@@ -2192,7 +2192,7 @@ Nightly kanalı Alfa, Beta ve Sürüm Adaylarını içerir.</value>
     <value>Simge durumunda başlat</value>
   </data>
   <data name="PropertyDescriptionPasswordProtect" xml:space="preserve">
-    <value>Bağlantı dosyasını şifrelemek için kullanılacak parolayı ayarlayın. mRemoteNG başlamadan önce bu parolayı girmeniz istenir.</value>
+    <value>Bağlantı dosyasını şifrelemek için kullanılacak parolayı ayarlayın. Huherko Remote başlamadan önce bu parolayı girmeniz istenir.</value>
   </data>
   <data name="PropertyDescriptionUseEnhancedMode" xml:space="preserve">
     <value>Gelişmiş mod etkin bir Hyper-V ana bilgisayarına bağlanın.</value>

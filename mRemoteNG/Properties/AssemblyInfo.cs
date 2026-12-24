@@ -12,18 +12,18 @@ using System.Resources;
 
 //Build nr: 3784
 
-// General Information
-[assembly: AssemblyTitle("mRemoteNG")]
-[assembly: AssemblyDescription("Multi-Remote Next Generation Connection Manager")]
+// General Information. GeneralAppInfo.DisplayName repeats the product name. Changing the company moves
+// user.config to another folder: see SettingsFolderMigrator before doing that.
+[assembly: AssemblyTitle("Huherko Remote")]
+[assembly: AssemblyDescription("Multi-protocol remote connections manager, based on mRemoteNG")]
 [assembly: AssemblyConfiguration("x64")]
-[assembly: AssemblyCompany("Profi-KOM Ltd.")]
-[assembly: AssemblyProduct("mRemoteNG Connection Manager")]
-[assembly: AssemblyCopyright("(c) 2026 mRemoteNG")]
-[assembly: AssemblyTrademark("Profi-KOM LTd.")]
+[assembly: AssemblyCompany("Huherko")]
+[assembly: AssemblyProduct("Huherko Remote")]
+[assembly: AssemblyCopyright("(c) 2026 mRemoteNG Dev Team, 2010-2013 Riley McArdle, 2007-2009 Felix Deimel")]
 [assembly: AssemblyCulture("")]
 
 // Version information
-[assembly: AssemblyVersion("1.78.2.3784")]
-[assembly: AssemblyFileVersion("1.78.2.3784")]
+[assembly: AssemblyVersion("1.78.3.3784")]
+[assembly: AssemblyFileVersion("1.78.3.3784")]
 [assembly: NeutralResourcesLanguageAttribute("en-US")]
-[assembly: AssemblyInformationalVersion("1.78.2 (Nightly Build 3784) x64")]
+[assembly: AssemblyInformationalVersion("1.78.3 (Nightly Build 3784) x64")]

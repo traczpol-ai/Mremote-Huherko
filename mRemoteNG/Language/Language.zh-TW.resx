@@ -124,7 +124,7 @@
     <value>AddNodeFromXML 失敗!</value>
   </data>
   <data name="AllowOnlySingleInstance" xml:space="preserve">
-    <value>只允許單一應用程式執行個體 (需要重新啟動 mRemoteNG)</value>
+    <value>只允許單一應用程式執行個體 (需要重新啟動 Huherko Remote)</value>
   </data>
   <data name="Always" xml:space="preserve">
     <value>始終</value>
@@ -674,7 +674,7 @@
     <value>說明(&amp;H)</value>
   </data>
   <data name="MenuItem_HelpContents" xml:space="preserve">
-    <value>mRemoteNG 說明</value>
+    <value>Huherko Remote 說明</value>
   </data>
   <data name="LaunchExternalTool" xml:space="preserve">
     <value>啟動外部工具</value>
@@ -912,7 +912,7 @@
     <value>輸入選取協定的接聽連接埠。</value>
   </data>
   <data name="PropertyDescriptionProtocol" xml:space="preserve">
-    <value>選擇連線到主機時 mRemoteNG 使用的協定。</value>
+    <value>選擇連線到主機時 Huherko Remote 使用的協定。</value>
   </data>
   <data name="PropertyDescriptionPuttySession" xml:space="preserve">
     <value>選取連線時所用的 PuTTY 工作階段。</value>
@@ -1188,7 +1188,7 @@
     <value>關閉連線時警告(&amp;W)</value>
   </data>
   <data name="RadioCloseWarnExit" xml:space="preserve">
-    <value>只在結束 mRemoteNG 時警告我(&amp;X)</value>
+    <value>只在結束 Huherko Remote 時警告我(&amp;X)</value>
   </data>
   <data name="RadioCloseWarnMultiple" xml:space="preserve">
     <value>只在關閉多重連線時警告我(&amp;M)</value>
@@ -1218,7 +1218,7 @@
     <value>65536 色 (16 位元)</value>
   </data>
   <data name="RdpControlCreationFailed" xml:space="preserve">
-    <value>無法建立 RDP 控制，請檢查 mRemoteNG 需求。</value>
+    <value>無法建立 RDP 控制，請檢查 Huherko Remote 需求。</value>
   </data>
   <data name="DisableCursorBlinking" xml:space="preserve">
     <value>停用游標閃爍</value>
@@ -1488,17 +1488,17 @@
     <value>取消勾選您不要儲存的內容!</value>
   </data>
   <data name="UpdateAvailable" xml:space="preserve">
-    <value>mRemoteNG 需要更新</value>
+    <value>Huherko Remote 需要更新</value>
   </data>
   <data name="UpdateCheck" xml:space="preserve">
-    <value>mRemoteNG 能定期連線到 mRemoteNG 網站檢查更新和產品發佈。</value>
+    <value>Huherko Remote 能定期連線到 Huherko Remote 網站檢查更新和產品發佈。</value>
   </data>
   <data name="UpdateCheckCompleteFailed" xml:space="preserve">
     <value>檢查更新完整性失敗!</value>
   </data>
   <data name="UpdateDownloadComplete" xml:space="preserve">
     <value>下載完成!
-mRemoteNG 將立即結束並開始安裝。</value>
+Huherko Remote 將立即結束並開始安裝。</value>
   </data>
   <data name="UpdateDownloadCompleteFailed" xml:space="preserve">
     <value>下載完成失敗!</value>

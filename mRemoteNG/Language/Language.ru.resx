@@ -127,7 +127,7 @@
     <value>AddNodeFromXML не удалось!</value>
   </data>
   <data name="AllowOnlySingleInstance" xml:space="preserve">
-    <value>Разрешить только один экземпляр приложения (требуется перезапуск mRemoteNG)</value>
+    <value>Разрешить только один экземпляр приложения (требуется перезапуск Huherko Remote)</value>
   </data>
   <data name="Always" xml:space="preserve">
     <value>Всегда</value>
@@ -759,7 +759,7 @@
     <value>&amp;Справка</value>
   </data>
   <data name="MenuItem_HelpContents" xml:space="preserve">
-    <value>Справка mRemoteNG</value>
+    <value>Справка Huherko Remote</value>
   </data>
   <data name="LaunchExternalTool" xml:space="preserve">
     <value>Запуск внешних инструментов</value>
@@ -1309,7 +1309,7 @@
     <value>Предупреждать при закрытии подключений</value>
   </data>
   <data name="RadioCloseWarnExit" xml:space="preserve">
-    <value>Предупреждать меня только при выходе из mRemoteNG</value>
+    <value>Предупреждать меня только при выходе из Huherko Remote</value>
   </data>
   <data name="RadioCloseWarnMultiple" xml:space="preserve">
     <value>Предупреждать меня только при закрытии нескольких подключений</value>
@@ -1339,7 +1339,7 @@
     <value>65536 цв. (16-бит)</value>
   </data>
   <data name="RdpControlCreationFailed" xml:space="preserve">
-    <value>Не удается создать RDP подключение, пожалуйста, проверьте настройки mRemoteNG.</value>
+    <value>Не удается создать RDP подключение, пожалуйста, проверьте настройки Huherko Remote.</value>
   </data>
   <data name="DisableCursorBlinking" xml:space="preserve">
     <value>Отключить мигание курсора </value>
@@ -1615,17 +1615,17 @@
     <value>Снимите свойства, которые не хотите сохранять!</value>
   </data>
   <data name="UpdateAvailable" xml:space="preserve">
-    <value>Требуется обновление mRemoteNG</value>
+    <value>Требуется обновление Huherko Remote</value>
   </data>
   <data name="UpdateCheck" xml:space="preserve">
-    <value>mRemoteNG может периодически подключаться к сайту mRemoteNG для проверки наличия обновлений.</value>
+    <value>Huherko Remote может периодически подключаться к сайту Huherko Remote для проверки наличия обновлений.</value>
   </data>
   <data name="UpdateCheckCompleteFailed" xml:space="preserve">
     <value>Не удалось завершить проверку обновлений!</value>
   </data>
   <data name="UpdateDownloadComplete" xml:space="preserve">
     <value>Загрузка завершена!
-mRemoteNG сейчас прекратит работу и начнет процесс установки обновлений.</value>
+Huherko Remote сейчас прекратит работу и начнет процесс установки обновлений.</value>
   </data>
   <data name="UpdateDownloadCompleteFailed" xml:space="preserve">
     <value>Не удалось завершить загрузку!</value>
@@ -1781,7 +1781,7 @@ mRemoteNG сейчас прекратит работу и начнет проц�
     <value>Длина пароля должна быть между {0} и {1}</value>
   </data>
   <data name="ChooseLogPath" xml:space="preserve">
-    <value>Выберите путь для файла журнала mRemoteNG</value>
+    <value>Выберите путь для файла журнала Huherko Remote</value>
   </data>
   <data name="Debug" xml:space="preserve">
     <value>Отладка</value>
@@ -1913,10 +1913,10 @@ mRemoteNG сейчас прекратит работу и начнет проц�
     <value>Расширенные параметры безопасности</value>
   </data>
   <data name="OptionsPageTitle" xml:space="preserve">
-    <value>Параметры mRemoteNG</value>
+    <value>Параметры Huherko Remote</value>
   </data>
   <data name="CreateEmptyPanelOnStartUp" xml:space="preserve">
-    <value>Создавать пустую панель при запуске mRemoteNG</value>
+    <value>Создавать пустую панель при запуске Huherko Remote</value>
   </data>
   <data name="MustBeBetween0And255" xml:space="preserve">
     <value>Должно быть от 0 до 255</value>
@@ -1955,13 +1955,13 @@ mRemoteNG сейчас прекратит работу и начнет проц�
     <value>Сообщение исключения</value>
   </data>
   <data name="mRemoteNGUnhandledException" xml:space="preserve">
-    <value>mRemoteNG необработанное исключение</value>
+    <value>Huherko Remote необработанное исключение</value>
   </data>
   <data name="UnhandledExceptionOccured" xml:space="preserve">
     <value>Произошло необработанное исключение</value>
   </data>
   <data name="ExceptionForcesmRemoteNGToClose" xml:space="preserve">
-    <value>Это исключение заставит mRemoteNG закрыться</value>
+    <value>Это исключение заставит Huherko Remote закрыться</value>
   </data>
   <data name="CopyHostname" xml:space="preserve">
     <value>Копировать имя хоста</value>

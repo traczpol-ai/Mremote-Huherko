@@ -127,7 +127,7 @@
     <value>Wykonanie fukcji AddNodeFromXML nie powiodło się!</value>
   </data>
   <data name="AllowOnlySingleInstance" xml:space="preserve">
-    <value>Pozwól uruchomić tylko jedną kopię programu (wymaga restartu mRemoteNG)</value>
+    <value>Pozwól uruchomić tylko jedną kopię programu (wymaga restartu Huherko Remote)</value>
   </data>
   <data name="Always" xml:space="preserve">
     <value>Zawsze</value>
@@ -404,7 +404,7 @@
 
 {0}
 
-Kopia zachowuje poprzednie, słabsze szyfrowanie i hasło, które plik połączeń miał dotychczas. Późniejsza zmiana tego hasła nie zmienia kopii, a mRemoteNG nigdy jej nie usuwa.
+Kopia zachowuje poprzednie, słabsze szyfrowanie i hasło, które plik połączeń miał dotychczas. Późniejsza zmiana tego hasła nie zmienia kopii, a Huherko Remote nigdy jej nie usuwa.
 
 Gdy połączenia otwierają się poprawnie w tej wersji, a starsza nie jest już potrzebna, usuń kopię samodzielnie.</value>
   </data>
@@ -771,7 +771,7 @@ Więcj informacji w aktykule Wsparcia Windows na stronie https://support.microso
     <value>&amp;Pomoc</value>
   </data>
   <data name="MenuItem_HelpContents" xml:space="preserve">
-    <value>Pomoc mRemoteNG</value>
+    <value>Pomoc Huherko Remote</value>
   </data>
   <data name="LaunchExternalTool" xml:space="preserve">
     <value>Uruchom narzędzie zewnętrzne</value>
@@ -1033,7 +1033,7 @@ Jeśli napotkasz na taki błąd, należy utworzyć nowy plik połączenia!</valu
     <value>Podaj port, na którym nasłuchuje wybrany protokół.</value>
   </data>
   <data name="PropertyDescriptionProtocol" xml:space="preserve">
-    <value>Wybierz protokół, którego mRemoteNG powinien użyć do połączenia z hostem.</value>
+    <value>Wybierz protokół, którego Huherko Remote powinien użyć do połączenia z hostem.</value>
   </data>
   <data name="PropertyDescriptionPuttySession" xml:space="preserve">
     <value>Wybierz sesję PuTTY, która ma być użyta podczas połączenia.</value>
@@ -1340,7 +1340,7 @@ Jeśli napotkasz na taki błąd, należy utworzyć nowy plik połączenia!</valu
     <value>&amp;Ostrzegaj przed zamknięciem połączenia</value>
   </data>
   <data name="RadioCloseWarnExit" xml:space="preserve">
-    <value>Ostrzegaj tylko przy zamykaniu mRemoteNG</value>
+    <value>Ostrzegaj tylko przy zamykaniu Huherko Remote</value>
   </data>
   <data name="RadioCloseWarnMultiple" xml:space="preserve">
     <value>Otrzegaj tylko przy zamykaniu wielu połączeń</value>
@@ -1370,7 +1370,7 @@ Jeśli napotkasz na taki błąd, należy utworzyć nowy plik połączenia!</valu
     <value>65536 kolorów (16-bitów)</value>
   </data>
   <data name="RdpControlCreationFailed" xml:space="preserve">
-    <value>Błąd tworzenia kontrolki RDP, proszę sprawdzić wymagania mRemoteNG.</value>
+    <value>Błąd tworzenia kontrolki RDP, proszę sprawdzić wymagania Huherko Remote.</value>
   </data>
   <data name="DisableCursorBlinking" xml:space="preserve">
     <value>Wyłącz miganie kursora</value>
@@ -1649,7 +1649,7 @@ Jeśli napotkasz na taki błąd, należy utworzyć nowy plik połączenia!</valu
     <value>Hasło</value>
   </data>
   <data name="TitlePasswordWithName" xml:space="preserve">
-    <value>Hasło mRemoteNG dla {0}</value>
+    <value>Hasło Huherko Remote dla {0}</value>
   </data>
   <data name="TitleSelectPanel" xml:space="preserve">
     <value>Wybierz panel</value>
@@ -1676,17 +1676,17 @@ Jeśli napotkasz na taki błąd, należy utworzyć nowy plik połączenia!</valu
     <value>Odznacz właściwości, których nie chcesz zapisać!</value>
   </data>
   <data name="UpdateAvailable" xml:space="preserve">
-    <value>mRemoteNG wymaga aktualizacji</value>
+    <value>Huherko Remote wymaga aktualizacji</value>
   </data>
   <data name="UpdateCheck" xml:space="preserve">
-    <value>mRemoteNG może okresowo łączyć się do strony mRemoteNG, aby sprawdzić dostępność aktualizacji.</value>
+    <value>Huherko Remote może okresowo łączyć się do strony Huherko Remote, aby sprawdzić dostępność aktualizacji.</value>
   </data>
   <data name="UpdateCheckCompleteFailed" xml:space="preserve">
     <value>Sprawdzenie aktualizacji nie powiodło się!</value>
   </data>
   <data name="UpdateDownloadComplete" xml:space="preserve">
     <value>Pobranie zakończone! 
-mRemoteNG zostanie teraz zamknięty i rozpocznie instalację.</value>
+Huherko Remote zostanie teraz zamknięty i rozpocznie instalację.</value>
   </data>
   <data name="UpdateDownloadCompleteFailed" xml:space="preserve">
     <value>Pobieranie nie powiodło się!</value>
@@ -1842,7 +1842,7 @@ mRemoteNG zostanie teraz zamknięty i rozpocznie instalację.</value>
     <value>Długość hasła musi być pomiędzy {0} a {1} znaków</value>
   </data>
   <data name="ChooseLogPath" xml:space="preserve">
-    <value>Wybierz ścieżkę do pliku dziennika mRemoteNG</value>
+    <value>Wybierz ścieżkę do pliku dziennika Huherko Remote</value>
   </data>
   <data name="Debug" xml:space="preserve">
     <value>Śledzenie błędów</value>
@@ -1974,10 +1974,10 @@ mRemoteNG zostanie teraz zamknięty i rozpocznie instalację.</value>
     <value>Zaawansowanie opcje bezpieczeństwa</value>
   </data>
   <data name="OptionsPageTitle" xml:space="preserve">
-    <value>Opcje mRemoteNG</value>
+    <value>Opcje Huherko Remote</value>
   </data>
   <data name="CreateEmptyPanelOnStartUp" xml:space="preserve">
-    <value>Stwórz pusty panel przy uruchamianiu mRemoteNG</value>
+    <value>Stwórz pusty panel przy uruchamianiu Huherko Remote</value>
   </data>
   <data name="MustBeBetween0And255" xml:space="preserve">
     <value>Musi być pomiędzy 0 a 255</value>
@@ -2016,13 +2016,13 @@ mRemoteNG zostanie teraz zamknięty i rozpocznie instalację.</value>
     <value>Komunikat wyjątku</value>
   </data>
   <data name="mRemoteNGUnhandledException" xml:space="preserve">
-    <value>Nieobsługiwany wyjątek mRemoteNG</value>
+    <value>Nieobsługiwany wyjątek Huherko Remote</value>
   </data>
   <data name="UnhandledExceptionOccured" xml:space="preserve">
     <value>Wystąpił nieobsługiwany wyjątek</value>
   </data>
   <data name="ExceptionForcesmRemoteNGToClose" xml:space="preserve">
-    <value>Ten błąd wymusza zamknięcie mRemoteNG</value>
+    <value>Ten błąd wymusza zamknięcie Huherko Remote</value>
   </data>
   <data name="CopyHostname" xml:space="preserve">
     <value>Kopiuj nazwę hosta</value>
@@ -2141,7 +2141,7 @@ Kanał nocny obejmuje wersje alfa, beta i RC (gotowe do wydania).</value>
     <value>Uruchom zminimalizowany</value>
   </data>
   <data name="PropertyDescriptionPasswordProtect" xml:space="preserve">
-    <value>Ustaw hasło wymagane do zaszyfrowania pliku połączenia. Zostaniesz poproszony o to hasło przed uruchomieniem mRemoteNG.</value>
+    <value>Ustaw hasło wymagane do zaszyfrowania pliku połączenia. Zostaniesz poproszony o to hasło przed uruchomieniem Huherko Remote.</value>
   </data>
   <data name="PropertyDescriptionUseEnhancedMode" xml:space="preserve">
     <value>Połącz z hostem Hyper-V z włączonym trybem rozszerzonym.</value>
@@ -2418,9 +2418,15 @@ Kanał nocny obejmuje wersje alfa, beta i RC (gotowe do wydania).</value>
     <value>Połączenie anulowane: nazwa hosta nie może zaczynać się od „-”, bo PuTTY odczytałby ją jako opcję.</value>
   </data>
   <data name="PuttyLocalOptionsQuestion" xml:space="preserve">
-    <value>Połączenie „{0}” ma opcje PuTTY, które uruchamiają program lub zapisują plik na tym komputerze:{1}{1}{2}{1}{1}Cudzy plik połączeń może w ten sposób uruchomić kod. Zezwolić na nie do zamknięcia mRemoteNG?</value>
+    <value>Połączenie „{0}” ma opcje PuTTY, które uruchamiają program lub zapisują plik na tym komputerze:{1}{1}{2}{1}{1}Cudzy plik połączeń może w ten sposób uruchomić kod. Zezwolić na nie do zamknięcia Huherko Remote?</value>
   </data>
   <data name="PuttyLocalOptionsRefused" xml:space="preserve">
     <value>Połączenie anulowane: nie zezwolono na opcje PuTTY uruchamiające program lub zapisujące plik ({0}).</value>
+  </data>
+  <data name="UpdateSourceNotConfigured" xml:space="preserve">
+    <value>Huherko Remote nie ma jeszcze własnego serwera aktualizacji, dlatego nie sprawdza aktualizacji. Nowych wersji szukaj na stronie projektu w serwisie GitHub.</value>
+  </data>
+  <data name="AboutOrigin" xml:space="preserve">
+    <value>Na podstawie mRemoteNG. To nie jest oficjalne wydanie mRemoteNG. Program nie jest objęty żadną gwarancją.</value>
   </data>
 </root>

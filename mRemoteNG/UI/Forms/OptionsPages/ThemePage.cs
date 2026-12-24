@@ -105,7 +105,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
                     // startup picks the right color mode without loading themes (the theme is
                     // only actually applied on restart).
                     Properties.OptionsThemePage.Default.IsActiveThemeDark = ThemeManager.IsThemeDark((ThemeInfo)cboTheme.SelectedItem);
-                    CTaskDialog.MessageBox("Theme Changed", "Restart Required.", "Please restart mRemoteNG to apply the selected theme.", ETaskDialogButtons.Ok, ESysIcons.Information);
+                    CTaskDialog.MessageBox("Theme Changed", "Restart Required.", "Please restart Huherko Remote to apply the selected theme.", ETaskDialogButtons.Ok, ESysIcons.Information);
                 }
             }
 

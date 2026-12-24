@@ -175,7 +175,7 @@ namespace mRemoteNG.UI.Forms
             this.Name = "FrmOptions";
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "mRemoteNG Options";
+            this.Text = "Huherko Remote Options";
             this.Load += new System.EventHandler(this.FrmOptions_Load);
             this.Shown += new System.EventHandler(this.FrmOptions_Shown);
             this.pnlBottom.ResumeLayout(false);

@@ -167,7 +167,7 @@
             this.labelExceptionIsFatalHeader.Name = "labelExceptionIsFatalHeader";
             this.labelExceptionIsFatalHeader.Size = new System.Drawing.Size(281, 16);
             this.labelExceptionIsFatalHeader.TabIndex = 8;
-            this.labelExceptionIsFatalHeader.Text = "This exception will force mRemoteNG to close";
+            this.labelExceptionIsFatalHeader.Text = "This exception will force Huherko Remote to close";
             // 
             // labelEnvironment
             // 
@@ -217,7 +217,7 @@
             this.ShowInTaskbar = false;
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "mRemoteNG Unhandled Exception";
+            this.Text = "Huherko Remote Unhandled Exception";
             this.tableLayoutPanel1.ResumeLayout(false);
             this.tableLayoutPanel1.PerformLayout();
             this.ResumeLayout(false);

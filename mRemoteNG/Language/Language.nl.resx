@@ -124,7 +124,7 @@
     <value>AddNodeFromXML mislukt!</value>
   </data>
   <data name="AllowOnlySingleInstance" xml:space="preserve">
-    <value>Laat slechts één exemplaar van de applicatie toe (mRemoteNG herstart vereist)</value>
+    <value>Laat slechts één exemplaar van de applicatie toe (Huherko Remote herstart vereist)</value>
   </data>
   <data name="Always" xml:space="preserve">
     <value>Altijd</value>
@@ -671,7 +671,7 @@ Beginnen met nieuwe Connectie bestand.</value>
     <value>&amp;Help</value>
   </data>
   <data name="MenuItem_HelpContents" xml:space="preserve">
-    <value>mRemoteNG Help</value>
+    <value>Huherko Remote Help</value>
   </data>
   <data name="LaunchExternalTool" xml:space="preserve">
     <value>Start Externe Applicatie</value>
@@ -909,7 +909,7 @@ Als dergelijke problemen voorkomen maak dan een nieuwe verbindings bestand aan!<
     <value>Voer de poortnummer in waar het geselecteerde protocol op luistert.</value>
   </data>
   <data name="PropertyDescriptionProtocol" xml:space="preserve">
-    <value>Kies het protocol dat mRemoteNG moet gebruiken om verbinding te maken met de host.</value>
+    <value>Kies het protocol dat Huherko Remote moet gebruiken om verbinding te maken met de host.</value>
   </data>
   <data name="PropertyDescriptionPuttySession" xml:space="preserve">
     <value>Selecteer een PuTTY sessie welke wordt gebruikt bij het verbinden.</value>
@@ -1185,7 +1185,7 @@ Bericht:
     <value>&amp;Waarschuw bij het sluiten van connecties</value>
   </data>
   <data name="RadioCloseWarnExit" xml:space="preserve">
-    <value>&amp;xWaarschuw alleen bij het sluiten van mRemoteNG</value>
+    <value>&amp;xWaarschuw alleen bij het sluiten van Huherko Remote</value>
   </data>
   <data name="RadioCloseWarnMultiple" xml:space="preserve">
     <value>Waarschuw alleen bij het sluiten van &amp;meerdere connecties</value>
@@ -1215,7 +1215,7 @@ Bericht:
     <value>65536 Kleuren (16-bit)</value>
   </data>
   <data name="RdpControlCreationFailed" xml:space="preserve">
-    <value>Kan geen RDP controle aanmaken, controleer mRemoteNG systeemeisen.</value>
+    <value>Kan geen RDP controle aanmaken, controleer Huherko Remote systeemeisen.</value>
   </data>
   <data name="DisableCursorBlinking" xml:space="preserve">
     <value>Cursor Knipperen Uitschakelen</value>
@@ -1485,17 +1485,17 @@ Bericht:
     <value>Verwijder het vinkje bij eigenschappen die u niet wil opslaan!</value>
   </data>
   <data name="UpdateAvailable" xml:space="preserve">
-    <value>Er is een update voor mRemoteNG beschikbaar</value>
+    <value>Er is een update voor Huherko Remote beschikbaar</value>
   </data>
   <data name="UpdateCheck" xml:space="preserve">
-    <value>mRemoteNG kan periodiek verbinding maken met de mRemoteNG website om te controleren op updates en product aankondigingen.</value>
+    <value>Huherko Remote kan periodiek verbinding maken met de Huherko Remote website om te controleren op updates en product aankondigingen.</value>
   </data>
   <data name="UpdateCheckCompleteFailed" xml:space="preserve">
     <value>Check voor de update voltooiing is mislukt!</value>
   </data>
   <data name="UpdateDownloadComplete" xml:space="preserve">
     <value>Download voltooid!
-mRemoteNG zal nu worden gesloten en beginnen met de installatie.</value>
+Huherko Remote zal nu worden gesloten en beginnen met de installatie.</value>
   </data>
   <data name="UpdateDownloadCompleteFailed" xml:space="preserve">
     <value>Download complete mislukt!</value>

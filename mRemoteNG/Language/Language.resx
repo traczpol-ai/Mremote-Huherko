@@ -139,7 +139,7 @@
     <value>AddNodeFromXML failed!</value>
   </data>
   <data name="AllowOnlySingleInstance" xml:space="preserve">
-    <value>Allow only a single instance of the application (mRemoteNG restart required)</value>
+    <value>Allow only a single instance of the application (Huherko Remote restart required)</value>
   </data>
   <data name="Always" xml:space="preserve">
     <value>Always</value>
@@ -247,7 +247,7 @@
     <value>Plugins</value>
   </data>
   <data name="PluginsPageDescription" xml:space="preserve">
-    <value>Manage plugins discovered in the Plugins folder. Disabled plugins are skipped the next time mRemoteNG loads plugins.</value>
+    <value>Manage plugins discovered in the Plugins folder. Disabled plugins are skipped the next time Huherko Remote loads plugins.</value>
   </data>
   <data name="PluginsPageFolder" xml:space="preserve">
     <value>Plugins folder:</value>
@@ -440,7 +440,7 @@
 
 {0}
 
-The copy keeps the earlier, weaker encryption and the password the connections file had until now. Changing that password later does not change the copy, and mRemoteNG never deletes it.
+The copy keeps the earlier, weaker encryption and the password the connections file had until now. Changing that password later does not change the copy, and Huherko Remote never deletes it.
 
 Once your connections open correctly in this version and you no longer need an older one, delete the copy yourself.</value>
   </data>
@@ -848,7 +848,7 @@ Connections saved in the profile are kept. You can turn the prompt back on in Op
     <value>&amp;Help</value>
   </data>
   <data name="MenuItem_HelpContents" xml:space="preserve">
-    <value>mRemoteNG Help</value>
+    <value>Huherko Remote Help</value>
   </data>
   <data name="LaunchExternalTool" xml:space="preserve">
     <value>Launch External Tool</value>
@@ -1158,7 +1158,7 @@ If you run into such an error, please create a new connection file!</value>
     <value>Enter the port the selected protocol is listening on.</value>
   </data>
   <data name="PropertyDescriptionProtocol" xml:space="preserve">
-    <value>Choose the protocol mRemoteNG should use to connect to the host.</value>
+    <value>Choose the protocol Huherko Remote should use to connect to the host.</value>
   </data>
   <data name="PropertyDescriptionPuttySession" xml:space="preserve">
     <value>Select a PuTTY session to be used when connecting.</value>
@@ -1209,7 +1209,7 @@ If you run into such an error, please create a new connection file!</value>
     <value>Select one of the available rendering engines that will be used to display HTML.</value>
   </data>
   <data name="PropertyDescriptionTerminalBackend" xml:space="preserve">
-    <value>Selects the terminal backend used to open this SSH connection inside the mRemoteNG panel. PuTTYNG keeps the embedded PuTTYNG terminal, while Windows Terminal embeds the Windows console running the system OpenSSH client.</value>
+    <value>Selects the terminal backend used to open this SSH connection inside the Huherko Remote panel. PuTTYNG keeps the embedded PuTTYNG terminal, while Windows Terminal embeds the Windows console running the system OpenSSH client.</value>
   </data>
   <data name="TerminalBackend" xml:space="preserve">
     <value>Terminal backend</value>
@@ -1512,7 +1512,7 @@ If you run into such an error, please create a new connection file!</value>
     <value>Connection cancelled: the host name must not start with "-", because PuTTY would read it as an option.</value>
   </data>
   <data name="PuttyLocalOptionsQuestion" xml:space="preserve">
-    <value>The connection "{0}" has PuTTY options that run a program or write a file on this computer:{1}{1}{2}{1}{1}A connections file from someone else can use them to run code. Allow them until mRemoteNG is closed?</value>
+    <value>The connection "{0}" has PuTTY options that run a program or write a file on this computer:{1}{1}{2}{1}{1}A connections file from someone else can use them to run code. Allow them until Huherko Remote is closed?</value>
   </data>
   <data name="PuttyLocalOptionsRefused" xml:space="preserve">
     <value>Connection cancelled: PuTTY options that run a program or write a file were not allowed ({0}).</value>
@@ -1560,7 +1560,7 @@ If you run into such an error, please create a new connection file!</value>
     <value>Warn me when closing connections</value>
   </data>
   <data name="RadioCloseWarnExit" xml:space="preserve">
-    <value>Warn me only when e&amp;xiting mRemoteNG</value>
+    <value>Warn me only when e&amp;xiting Huherko Remote</value>
   </data>
   <data name="RadioCloseWarnMultiple" xml:space="preserve">
     <value>Warn me only when closing &amp;multiple connections</value>
@@ -1590,7 +1590,7 @@ If you run into such an error, please create a new connection file!</value>
     <value>65536 Colors (16-bit)</value>
   </data>
   <data name="RdpControlCreationFailed" xml:space="preserve">
-    <value>Couldn't create RDP control, please check mRemoteNG requirements.</value>
+    <value>Couldn't create RDP control, please check Huherko Remote requirements.</value>
   </data>
   <data name="DisableCursorBlinking" xml:space="preserve">
     <value>Disable Cursor Blinking</value>
@@ -1893,10 +1893,10 @@ If you run into such an error, please create a new connection file!</value>
     <value>Information ({0})</value>
   </data>
   <data name="TitlePassword" xml:space="preserve">
-    <value>mRemoteNG password</value>
+    <value>Huherko Remote password</value>
   </data>
   <data name="TitlePasswordWithName" xml:space="preserve">
-    <value>mRemoteNG password for {0}</value>
+    <value>Huherko Remote password for {0}</value>
   </data>
   <data name="TitleSelectPanel" xml:space="preserve">
     <value>Select Panel</value>
@@ -1923,17 +1923,17 @@ If you run into such an error, please create a new connection file!</value>
     <value>Uncheck the properties you want not to be saved!</value>
   </data>
   <data name="UpdateAvailable" xml:space="preserve">
-    <value>mRemoteNG available</value>
+    <value>Huherko Remote available</value>
   </data>
   <data name="UpdateCheck" xml:space="preserve">
-    <value>mRemoteNG can periodically connect to the mRemoteNG website to check for updates.</value>
+    <value>Huherko Remote can periodically connect to the Huherko Remote website to check for updates.</value>
   </data>
   <data name="UpdateCheckCompleteFailed" xml:space="preserve">
     <value>The update information could not be downloaded.</value>
   </data>
   <data name="UpdateDownloadComplete" xml:space="preserve">
     <value>Download complete!
-mRemoteNG will now quit and begin with the installation.</value>
+Huherko Remote will now quit and begin with the installation.</value>
   </data>
   <data name="UpdateDownloadCompleteFailed" xml:space="preserve">
     <value>The update could not be downloaded.</value>
@@ -2098,7 +2098,7 @@ mRemoteNG will now quit and begin with the installation.</value>
     <value>Password length must be between {0} and {1}</value>
   </data>
   <data name="ChooseLogPath" xml:space="preserve">
-    <value>Choose a path for the mRemoteNG log file</value>
+    <value>Choose a path for the Huherko Remote log file</value>
   </data>
   <data name="Debug" xml:space="preserve">
     <value>Debug</value>
@@ -2245,10 +2245,10 @@ mRemoteNG will now quit and begin with the installation.</value>
     <value>Advanced security options</value>
   </data>
   <data name="OptionsPageTitle" xml:space="preserve">
-    <value>mRemoteNG Options</value>
+    <value>Huherko Remote Options</value>
   </data>
   <data name="CreateEmptyPanelOnStartUp" xml:space="preserve">
-    <value>Create an empty panel when mRemoteNG starts</value>
+    <value>Create an empty panel when Huherko Remote starts</value>
   </data>
   <data name="MustBeBetween0And255" xml:space="preserve">
     <value>Must Be Between 0 and 255</value>
@@ -2287,13 +2287,13 @@ mRemoteNG will now quit and begin with the installation.</value>
     <value>Exception Message</value>
   </data>
   <data name="mRemoteNGUnhandledException" xml:space="preserve">
-    <value>mRemoteNG Unhandled Exception</value>
+    <value>Huherko Remote Unhandled Exception</value>
   </data>
   <data name="UnhandledExceptionOccured" xml:space="preserve">
     <value>An unhandled exception has occurred</value>
   </data>
   <data name="ExceptionForcesmRemoteNGToClose" xml:space="preserve">
-    <value>This exception will force mRemoteNG to close</value>
+    <value>This exception will force Huherko Remote to close</value>
   </data>
   <data name="CopyHostname" xml:space="preserve">
     <value>Copy Hostname</value>
@@ -2412,7 +2412,7 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
     <value>Start minimized</value>
   </data>
   <data name="PropertyDescriptionPasswordProtect" xml:space="preserve">
-    <value>Set a password needed to encrypt the connection file with. You will be prompted to enter your passcode before starting mRemoteNG.</value>
+    <value>Set a password needed to encrypt the connection file with. You will be prompted to enter your passcode before starting Huherko Remote.</value>
   </data>
   <data name="PropertyDescriptionUseEnhancedMode" xml:space="preserve">
     <value>Connect to a Hyper-V host with enhanced mode enabled.</value>
@@ -3135,5 +3135,11 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
   </data>
   <data name="RdpNetworkAutoDetect" xml:space="preserve">
     <value>Detect connection quality automatically</value>
+  </data>
+  <data name="UpdateSourceNotConfigured" xml:space="preserve">
+    <value>Huherko Remote has no update server of its own yet, so it does not check for updates. See the project page on GitHub for new versions.</value>
+  </data>
+  <data name="AboutOrigin" xml:space="preserve">
+    <value>Based on mRemoteNG. This is not an official mRemoteNG release. It comes without any warranty.</value>
   </data>
 </root>

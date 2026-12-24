@@ -213,7 +213,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             radCloseWarnExit.Size = new System.Drawing.Size(233, 17);
             radCloseWarnExit.TabIndex = 3;
             radCloseWarnExit.TabStop = true;
-            radCloseWarnExit.Text = "Warn me only when exiting mRemoteNG";
+            radCloseWarnExit.Text = "Warn me only when exiting Huherko Remote";
             radCloseWarnExit.UseVisualStyleBackColor = false;
             // 
             // radCloseWarnNever

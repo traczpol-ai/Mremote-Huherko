@@ -127,7 +127,7 @@
     <value>AddNodeFromXML 函数执行失败！</value>
   </data>
   <data name="AllowOnlySingleInstance" xml:space="preserve">
-    <value>仅允许应用程序以单实例运行（需要重新启动mRemoteNG）</value>
+    <value>仅允许应用程序以单实例运行（需要重新启动Huherko Remote）</value>
   </data>
   <data name="Always" xml:space="preserve">
     <value>始终</value>
@@ -759,7 +759,7 @@
     <value>帮助(&amp;H)</value>
   </data>
   <data name="MenuItem_HelpContents" xml:space="preserve">
-    <value>mRemoteNG 帮助</value>
+    <value>Huherko Remote 帮助</value>
   </data>
   <data name="LaunchExternalTool" xml:space="preserve">
     <value>启动外部工具</value>
@@ -1021,7 +1021,7 @@
     <value>请输入所选协议对应的监听端口。</value>
   </data>
   <data name="PropertyDescriptionProtocol" xml:space="preserve">
-    <value>请选择 mRemoteNG 连接主机所使用的协议。</value>
+    <value>请选择 Huherko Remote 连接主机所使用的协议。</value>
   </data>
   <data name="PropertyDescriptionPuttySession" xml:space="preserve">
     <value>请选择连接时所使用的 PuTTY 会话。</value>
@@ -1313,7 +1313,7 @@
     <value>关闭连接时确认(&amp;W)</value>
   </data>
   <data name="RadioCloseWarnExit" xml:space="preserve">
-    <value>退出 mRemoteNG 时确认(&amp;X)</value>
+    <value>退出 Huherko Remote 时确认(&amp;X)</value>
   </data>
   <data name="RadioCloseWarnMultiple" xml:space="preserve">
     <value>关闭多个连接时确认(&amp;M)</value>
@@ -1343,7 +1343,7 @@
     <value>16位色</value>
   </data>
   <data name="RdpControlCreationFailed" xml:space="preserve">
-    <value>无法创建 RDP 控制，请检查 mRemoteNG 的安装需求是否满足。</value>
+    <value>无法创建 RDP 控制，请检查 Huherko Remote 的安装需求是否满足。</value>
   </data>
   <data name="DisableCursorBlinking" xml:space="preserve">
     <value>禁用光标闪烁</value>
@@ -1589,10 +1589,10 @@
     <value>信息 ({0})</value>
   </data>
   <data name="TitlePassword" xml:space="preserve">
-    <value>mRemoteNG 密码</value>
+    <value>Huherko Remote 密码</value>
   </data>
   <data name="TitlePasswordWithName" xml:space="preserve">
-    <value>{0} 的 mRemoteNG 密码</value>
+    <value>{0} 的 Huherko Remote 密码</value>
   </data>
   <data name="TitleSelectPanel" xml:space="preserve">
     <value>选择面板</value>
@@ -1619,17 +1619,17 @@
     <value>请勾去您不想保存的属性！</value>
   </data>
   <data name="UpdateAvailable" xml:space="preserve">
-    <value>mRemoteNG 需要更新</value>
+    <value>Huherko Remote 需要更新</value>
   </data>
   <data name="UpdateCheck" xml:space="preserve">
-    <value>mRemoteNG 会定期检查 mRemoteNG 网站更新和产品公告。</value>
+    <value>Huherko Remote 会定期检查 Huherko Remote 网站更新和产品公告。</value>
   </data>
   <data name="UpdateCheckCompleteFailed" xml:space="preserve">
     <value>升级检查未完成！</value>
   </data>
   <data name="UpdateDownloadComplete" xml:space="preserve">
     <value>下载完成！
-mRemoteNG 将退出并安装更新。</value>
+Huherko Remote 将退出并安装更新。</value>
   </data>
   <data name="UpdateDownloadCompleteFailed" xml:space="preserve">
     <value>下载未完成！</value>
@@ -1785,7 +1785,7 @@ mRemoteNG 将退出并安装更新。</value>
     <value>密码长度必须介于 {0} 和 {1} 之间</value>
   </data>
   <data name="ChooseLogPath" xml:space="preserve">
-    <value>为 mRemoteNG 日志文件选择一个路径</value>
+    <value>为 Huherko Remote 日志文件选择一个路径</value>
   </data>
   <data name="Debug" xml:space="preserve">
     <value>调试</value>
@@ -1917,10 +1917,10 @@ mRemoteNG 将退出并安装更新。</value>
     <value>高级安全选项</value>
   </data>
   <data name="OptionsPageTitle" xml:space="preserve">
-    <value>mRemoteNG 选项</value>
+    <value>Huherko Remote 选项</value>
   </data>
   <data name="CreateEmptyPanelOnStartUp" xml:space="preserve">
-    <value>在 mRemoteNG 启动时创建一个空面板</value>
+    <value>在 Huherko Remote 启动时创建一个空面板</value>
   </data>
   <data name="MustBeBetween0And255" xml:space="preserve">
     <value>必须介于 0 和 255 之间</value>
@@ -1959,13 +1959,13 @@ mRemoteNG 将退出并安装更新。</value>
     <value>异常消息:</value>
   </data>
   <data name="mRemoteNGUnhandledException" xml:space="preserve">
-    <value>mRemoteNG 未处理的异常</value>
+    <value>Huherko Remote 未处理的异常</value>
   </data>
   <data name="UnhandledExceptionOccured" xml:space="preserve">
     <value>出现未处理的异常情况。</value>
   </data>
   <data name="ExceptionForcesmRemoteNGToClose" xml:space="preserve">
-    <value>此异常将强制 mRemoteNG 关闭</value>
+    <value>此异常将强制 Huherko Remote 关闭</value>
   </data>
   <data name="CopyHostname" xml:space="preserve">
     <value>复制主机名</value>
@@ -2054,7 +2054,7 @@ mRemoteNG 将退出并安装更新。</value>
     <value>启动时最小化</value>
   </data>
   <data name="PropertyDescriptionPasswordProtect" xml:space="preserve">
-    <value>设置加密连接文件所需的密码。在开始 mRemoteNG 之前，系统将提示您输入密码。</value>
+    <value>设置加密连接文件所需的密码。在开始 Huherko Remote 之前，系统将提示您输入密码。</value>
   </data>
   <data name="PropertyDescriptionUseEnhancedMode" xml:space="preserve">
     <value>连接到启用了增强模式的 Hyper-V 主机。</value>

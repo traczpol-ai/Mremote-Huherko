@@ -194,13 +194,13 @@ See the Microsoft Support article at http://support.microsoft.com/kb/811833 for 
     <value>Exception Message</value>
   </data>
   <data name="mRemoteNGUnhandledException" xml:space="preserve">
-    <value>mRemoteNG Unhandled Exception</value>
+    <value>Huherko Remote Unhandled Exception</value>
   </data>
   <data name="UnhandledExceptionOccured" xml:space="preserve">
     <value>An unhandled exception has occurred</value>
   </data>
   <data name="ExceptionForcesmRemoteNGToClose" xml:space="preserve">
-    <value>This exception will force mRemoteNG to close</value>
+    <value>This exception will force Huherko Remote to close</value>
   </data>
   <data name="CopyHostname" xml:space="preserve">
     <value>Copy Hostname</value>

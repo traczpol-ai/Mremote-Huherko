@@ -66,7 +66,7 @@ namespace mRemoteNGTests.UI.Forms
 		[SetUICulture("en-US")]
         public void PasswordFormText()
         {
-            Assert.That(_passwordForm.Text, Does.Match("mRemoteNG password"));
+            Assert.That(_passwordForm.Text, Does.Match("Huherko Remote password"));
         }
 
         [Test]
