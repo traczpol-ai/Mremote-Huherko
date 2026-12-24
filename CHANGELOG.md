@@ -46,8 +46,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - fixed the connections being saved after every import or drag and drop, even without a change, once one of them had saved
 - fixed closed windows staying in memory and still following theme changes
 - fixed the MSI installer leaving out files that the application needs
-- fixed the MSI installer ending with error 1603 on computers with .NET Framework 3.5
-- fixed the MSI installer installing a newer build of the same version as a second product, and keeping libraries whose file version is the same or higher
+- fixed the MSI installer ending with error 1603 on computers with .NET Framework 3.5: the installer no longer contains or needs any .NET Framework code
+- the MSI installer now checks for Windows 10 version 1809 or newer, which mRemoteNG needs, instead of Windows 7 updates
+- fixed upgrades with the MSI installer keeping libraries whose file version is the same or higher
 ### Added
 - Network Connection Type setting for RDP connections (Appearance). It defaults to Modem, the type every RDP connection has used since 1.77 so that the server applies the connection's colors, wallpaper, font smoothing and other visual options (#323). "Detect connection quality automatically" lets the server measure the network and choose those itself, as 1.76 did. Saved in connection files and CSV exports, read from "connection type" in imported .rdp files; not stored in SQL databases yet
 - Log off for connection tabs: click the tab's icon, or choose Log off in the tab's right-click menu, to end the remote session instead of only disconnecting. RDP types Win+R, `shutdown /l /f`, Enter into the Windows session, a forced log off that closes open programs (so not while it is locked; keys follow the client's keyboard layout); SSH, Telnet and rlogin type `exit`. It asks first, with No as the default; Options > Advanced > "Ask before logging off a session" turns the question back on after "Do not show this message again"

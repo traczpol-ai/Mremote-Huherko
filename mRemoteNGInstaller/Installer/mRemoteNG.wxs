@@ -2,12 +2,10 @@
   <?include $(sys.CURRENTDIR)Includes\Config.wxi?>
   <Package Name="$(var.ProductNameWithPlatform)" Manufacturer="Profi-Kom Ltd." Version="$(var.ProductVersion)" UpgradeCode="$(var.UpgradeCode)" Language="1033" InstallerVersion="200" ProductCode="$(var.ProductCode)">
     
-    <!-- Development builds share one version: without AllowSameVersionUpgrades each is installed as a product of its own. -->
-    <MajorUpgrade DowngradeErrorMessage="!(loc.Upgrade_NewerVersionInstalled)" Schedule="afterInstallExecute" AllowSameVersionUpgrades="yes" />
+    <MajorUpgrade DowngradeErrorMessage="!(loc.Upgrade_NewerVersionInstalled)" Schedule="afterInstallExecute" />
     <!-- Replace every file in an upgrade. By default a library with the same or a higher file version stays. -->
     <SetProperty Id="REINSTALLMODE" Value="amus" Before="CostInitialize" Sequence="execute" Condition="WIX_UPGRADE_DETECTED" />
     <MediaTemplate EmbedCab="yes" />
-    <Binary Id="CustomActions.CA.dll" SourceFile="$(var.InstallerSolutionDir)mRemoteNGInstaller\CustomActions\bin\x64\$(var.Configuration)\net481\CustomActions.CA.dll" />
     <Property Id="MsiLogging" Value="v" />
     <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />
     <Property Id="ARPHELPLINK" Value="http://mremoteng.org" />
@@ -16,22 +14,14 @@
     <Property Id="INSTALLDIR">
       <RegistrySearch Id="mRemoteNGRegistry" Type="raw" Root="HKLM" Key="Software\mRemoteNG" Name="InstallDir" />
     </Property>
-    <Property Id="RDP_DTLS_KB" Value="$(var.RdpDtlsKb)" />
-    <Property Id="RDP_DTLS_UPDATE_INSTALLED" Value="0" Secure="yes" />
-    <Property Id="RDP80_KB" Value="$(var.Rdp80Kb)" />
-    <Property Id="RDP81_KB" Value="$(var.Rdp81Kb)" />
-    <Property Id="MINIMUM_RDP_VERSION_INSTALLED" Value="0" Secure="yes" />
-    <Property Id="REQUIREDDOTNETFRAMEWORKVERSION" Value="$(var.RequiredDotNetFrameworkVersion)" />
-    <Property Id="LEGACYVERSIONINSTALLED" Value="0" />
+    <!-- Windows Installer itself reports every Windows since 8.1 as version 6.3. -->
+    <Property Id="WINDOWSBUILD" Secure="yes">
+      <RegistrySearch Id="WindowsBuildNumber" Type="raw" Root="HKLM" Key="SOFTWARE\Microsoft\Windows NT\CurrentVersion" Name="CurrentBuildNumber" />
+    </Property>
     <Icon Id="AppIcon.ico" SourceFile="Resources\AppIcon.ico" />
     <CustomActionRef Id="SaveCmdlineINSTALLDIR" />
 
-    <InstallExecuteSequence>
-      <Custom Action="CheckIfRdpDtlsUpdateInstalled" After="AppSearch" Condition="(NOT Installed) AND (VersionNT = 601 OR VersionNT64 = 601)" />
-      <Custom Action="CheckIfMinimumRdpInstalled" After="CheckIfRdpDtlsUpdateInstalled" Condition="(NOT Installed) AND (VersionNT = 601 OR VersionNT64 = 601)" />
-      <Custom Action="CheckIfLegacyVersionInstalled" After="LaunchConditions" />
-      <Custom Action="UninstallLegacyVersion" After="CheckIfLegacyVersionInstalled" Condition="(NOT Installed) AND (LEGACYVERSIONINSTALLED = 1)" />
-    </InstallExecuteSequence>
+    <CustomActionRef Id="UninstallLegacyVersion" />
 
     <UI>
       <UIRef Id="WixUI_Common" />
@@ -39,10 +29,8 @@
     </UI>
 
     <Launch Condition="Privileged" Message="!(loc.Install_NeedToBeAdminToInstall)" />
-    <Launch Condition="Installed OR (IGNOREPREREQUISITES = 1) OR (VersionNT &gt;= 601) OR (VersionNT64 &gt;= 601)" Message="!(loc.Install_OSVersionRequirement)" />
-    <Launch Condition="Installed OR (IGNOREPREREQUISITES = 1) OR (VersionNT &gt;= 602 OR VersionNT64 &gt;= 602) OR ((VersionNT = 601 OR VersionNT64 = 601) AND ServicePackLevel &gt;= 1)" Message="!(loc.Install_Win7RequiresSP1)" />
-    <Launch Condition="Installed OR (IGNOREPREREQUISITES = 1) OR (VersionNT &gt;= 602 OR VersionNT64 &gt;= 602) OR ((VersionNT = 601 OR VersionNT64 = 601) AND (RDP_DTLS_UPDATE_INSTALLED = 1))" Message="!(loc.Install_RDPDtlsRequirement)" />
-    <Launch Condition="Installed OR (IGNOREPREREQUISITES = 1) OR (VersionNT &gt;= 602 OR VersionNT64 &gt;= 602) OR ((VersionNT = 601 OR VersionNT64 = 601) AND (MINIMUM_RDP_VERSION_INSTALLED = 1))" Message="!(loc.Install_RDP80Requirement)" />
+    <!-- The oldest Windows that the application is built for, see SupportedOSPlatformVersion in mRemoteNG.csproj. -->
+    <Launch Condition="Installed OR (IGNOREPREREQUISITES = 1) OR (WINDOWSBUILD &gt;= 17763)" Message="!(loc.Install_OSVersionRequirement)" />
 
     <Feature Id="F.MinimalFeature" Title="$(var.ProductName)" ConfigurableDirectory="INSTALLDIR" Display="expand" Level="1" AllowAbsent="no">
       <ComponentGroupRef Id="MandatoryComponents" Primary="yes" />

@@ -4,7 +4,7 @@ Installs, upgrades, starts and uninstalls the MSI on this computer.
 
 .DESCRIPTION
 For a disposable test machine only, such as a CI runner: it changes the installed programs.
-OldMsi and NewMsi are two builds of the same version. In OldMsi, the ChangedFiles have other content
+OldMsi and NewMsi are builds of two versions. In OldMsi, the ChangedFiles have other content
 under the same or a higher file version, and ObsoleteFile is a file that NewMsi does not have.
 #>
 param(
@@ -38,8 +38,25 @@ function Get-Hash([string] $Path) { (Get-FileHash $Path -Algorithm SHA256).Hash 
 
 if (Get-InstalledProduct) { throw 'mRemoteNG is already installed on this computer' }
 
+# Stands for a version that came with the NSIS installer: it only records how it was called.
+$legacyDir = Join-Path ${env:ProgramFiles(x86)} 'mRemoteNG'
+$legacyKey = 'HKLM:\SOFTWARE\WOW6432Node\mRemoteNG'
+$legacyCall = Join-Path $env:windir 'Temp\mRemoteNG-legacy-uninstall.txt'
+New-Item $legacyDir -ItemType Directory -Force | Out-Null
+$source = "class P { static void Main() { System.IO.File.WriteAllText(@`"$legacyCall`", System.Environment.UserName + `"|`" + System.Environment.CommandLine); } }"
+powershell.exe -NoProfile -Command "Add-Type -TypeDefinition '$source' -OutputAssembly '$legacyDir\Uninstall.exe' -OutputType ConsoleApplication"
+if (!(Test-Path "$legacyDir\Uninstall.exe")) { throw 'The stand-in for the legacy uninstaller was not built' }
+New-Item $legacyKey -Force | Out-Null
+Set-ItemProperty $legacyKey -Name InstallPath -Value $legacyDir
+
 Write-Host '1. Install the older build'
 Invoke-Msi '/i' $OldMsi
+$call = if (Test-Path $legacyCall) { (Get-Content $legacyCall -Raw).Trim() } else { '' }
+Write-Host "Legacy uninstaller: $call"
+if (!$call.EndsWith("/S _?=$legacyDir")) { $problems.Add("The uninstaller of a legacy version was not run as expected: '$call'") }
+Remove-Item $legacyDir -Recurse -Force
+Remove-Item $legacyKey -Recurse -Force
+Remove-Item $legacyCall -ErrorAction Ignore
 if (!(Test-Path (Join-Path $installDir $ObsoleteFile))) { throw "The older build did not install $ObsoleteFile" }
 $pluginDir = Join-Path $installDir 'Plugins'
 New-Item $pluginDir -ItemType Directory -Force | Out-Null
@@ -48,6 +65,7 @@ Set-Content $userFile 'keep'
 
 Write-Host '2. Install the newer build over it'
 Invoke-Msi '/i' $NewMsi
+if (Test-Path $legacyCall) { $problems.Add('The uninstaller of a legacy version was run without one being installed') }
 $products = @(Get-InstalledProduct)
 if ($products.Count -ne 1) { $problems.Add("$($products.Count) products are registered after the upgrade instead of 1") }
 if (Test-Path (Join-Path $installDir $ObsoleteFile)) { $problems.Add("$ObsoleteFile of the older build is still installed") }

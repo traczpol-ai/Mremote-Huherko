@@ -3,10 +3,7 @@
   <!-- Install Conditions -->
   <String Id="Upgrade_NewerVersionInstalled" Overridable="yes" Value="A newer version of [ProductName] is already installed." />
   <String Id="Install_NeedToBeAdminToInstall" Value="You need to be an administrator to install this product." />
-  <String Id="Install_OSVersionRequirement" Value="mRemoteNG requires Windows 7 SP1 or higher to run. Please update your operating system and try again." />
-  <String Id="Install_Win7RequiresSP1" Value="For mRemoteNG to run on Windows 7, it requires Service Pack 1 to be installed. Please install Service Pack 1 and try again." />
-  <String Id="Install_RDPDtlsRequirement" Value="mRemoteNG requires KB2574819 in order to create RDP connections. Windows 7 users will need to install this KB." />
-  <String Id="Install_RDP80Requirement" Value="mRemoteNG requires RDP 8.0 or higher to run. Windows 7 users will need to install either KB2592687 (RDP 8.0) or KB2830477 (RDP 8.1)" />
+  <String Id="Install_OSVersionRequirement" Value="mRemoteNG requires Windows 10 version 1809, Windows Server 2019 or newer. Please update your operating system and try again." />
 
   <!-- Features and install options -->
   <String Id="Feature_DesktopShortcut" Value="Desktop Shortcut" />
