@@ -8566,6 +8566,15 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} RDP connections in the file do not say how to check the server (RDPAuthenticationLevel or UseCredSsp is missing or not valid). They now warn if the identity of the server cannot be verified, and use CredSSP. You can change this in the properties of the connections..
+        /// </summary>
+        internal static string XmlRdpServerCheckMissing {
+            get {
+                return ResourceManager.GetString("XmlRdpServerCheckMissing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Yes.
         /// </summary>
         internal static string Yes {
