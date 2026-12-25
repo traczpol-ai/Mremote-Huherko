@@ -230,8 +230,27 @@ jobs:
 
       # Checks the notices and the license of every package in the application and its plugins.
       - name: Check license compliance
+        id: licenses
         if: ${{ !cancelled() && steps.build_plugins.outcome == 'success' }}
-        run: .\Tools\Test-LicenseCompliance.ps1 -BuildDir HuherkoRemote\bin\x64\Release -ReportPath (Join-Path $env:RUNNER_TEMP 'license-report.md')
+        run: .\Tools\Test-LicenseCompliance.ps1 -BuildDir HuherkoRemote\bin\x64\Release -ReportPath (Join-Path $env:RUNNER_TEMP 'license-report.md') -DataPath (Join-Path $env:RUNNER_TEMP 'packages.json')
+
+      # The MSI contains the same files and parts of WiX.
+      - name: Write the SBOM
+        if: ${{ !cancelled() && steps.licenses.outcome == 'success' }}
+        run: |
+          $data = Join-Path $env:RUNNER_TEMP 'packages.json'
+          .\Tools\New-Sbom.ps1 -BuildDir HuherkoRemote\bin\x64\Release -PackageData $data -OutputPath "$env:RUNNER_TEMP\sbom\HuherkoRemote-x64-FD.cdx.json"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          .\Tools\New-Sbom.ps1 -BuildDir HuherkoRemote\bin\x64\Release -PackageData $data -OutputPath "$env:RUNNER_TEMP\sbom\HuherkoRemote-x64-MSI.cdx.json" -Installer
+
+      - name: Upload the SBOM
+        if: ${{ !cancelled() && steps.licenses.outcome == 'success' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sbom
+          path: ${{ runner.temp }}/sbom
+          if-no-files-found: error
+          retention-days: 90
 
       - name: Check packages for known vulnerabilities
         if: ${{ !cancelled() && steps.build_plugins.outcome == 'success' }}
@@ -393,7 +412,18 @@ jobs:
           }
 
       - name: Check license compliance
-        run: .\Tools\Test-LicenseCompliance.ps1 -BuildDir HuherkoRemote\bin\x64\x64\Release -ReportPath (Join-Path $env:RUNNER_TEMP 'license-report.md')
+        run: .\Tools\Test-LicenseCompliance.ps1 -BuildDir HuherkoRemote\bin\x64\x64\Release -ReportPath (Join-Path $env:RUNNER_TEMP 'license-report.md') -DataPath (Join-Path $env:RUNNER_TEMP 'packages.json')
+
+      - name: Write the SBOM
+        run: .\Tools\New-Sbom.ps1 -BuildDir HuherkoRemote\bin\x64\x64\Release -PackageData (Join-Path $env:RUNNER_TEMP 'packages.json') -OutputPath "$env:RUNNER_TEMP\sbom\HuherkoRemote-x64-SC.cdx.json"
+
+      - name: Upload the SBOM
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sbom-self-contained
+          path: ${{ runner.temp }}/sbom
+          if-no-files-found: error
+          retention-days: 90
 
   wix:
     name: WiX
