@@ -95,31 +95,52 @@ public class MySqlIntegrationTests
         }
     }
 
-    // As in the SQL Server tests: the client holds a row in the middle and then puts the later ones first.
+    // As in the SQL Server tests: the client holds a row in the middle and then puts the later ones first. It must not become
+    // the victim of a deadlock because of our save, which waits meanwhile.
     [Test]
     public void ASaveReplacesAllRowsOfAnEarlierVersionThatIsStillSaving()
     {
-        Save("earlier", 20);
+        for (int round = 0; round < 10; round++)
+        {
+            Save("earlier", 20);
+            using IDatabaseConnector other = Connect(_database);
+            using DbTransaction transaction = other.DbConnection().BeginTransaction();
+            string held = (string)Execute(other, transaction, "SELECT ConstantID FROM tblCons ORDER BY ConstantID LIMIT 1 OFFSET 9");
+            Execute(other, transaction, $"UPDATE tblCons SET Description = 'held' WHERE ConstantID = '{held}'");
+
+            Task task = Task.Run(() => Save("ours", 2));
+            WaitForOurLock(task);
+            Execute(other, transaction, $"UPDATE tblCons SET ConstantID = CONCAT('!', ConstantID) WHERE ConstantID > '{held}'");
+            Assert.That(task.IsCompleted, Is.False, "The save does not wait for the other client.");
+            transaction.Commit();
+
+            Assert.That(task.Wait(TimeSpan.FromSeconds(40)), Is.True);
+            Assert.That(Owners(), Is.EqualTo(new[] { "ours" }), $"round {round}");
+        }
+    }
+
+    [Test]
+    public void ASaveIsDoneAgainAfterADeadlock()
+    {
+        Save("kept", 20);
         using IDatabaseConnector other = Connect(_database);
+        // The server ends the transaction that has changed less, which has to be ours.
+        Execute(_database, "CREATE TABLE ballast (n INT)");
         using DbTransaction transaction = other.DbConnection().BeginTransaction();
-        string held = (string)Execute(other, transaction, "SELECT ConstantID FROM tblCons ORDER BY ConstantID LIMIT 1 OFFSET 9");
-        Execute(other, transaction, $"UPDATE tblCons SET Description = 'held' WHERE ConstantID = '{held}'");
+        Execute(other, transaction, "INSERT INTO ballast SELECT 1 FROM information_schema.columns LIMIT 2000");
+        Execute(other, transaction, "UPDATE tblUpdate SET LastUpdate = NOW()");
+        int messages = DeadlockMessages();
 
         Task task = Task.Run(() => Save("ours", 2));
-        Stopwatch watch = Stopwatch.StartNew();
-        while (Convert.ToInt64(Execute("mysql", "SELECT COUNT(*) FROM information_schema.innodb_trx WHERE trx_state = 'LOCK WAIT'")) == 0)
-        {
-            Assert.That(task.IsFaulted, Is.False, () => task.Exception!.ToString());
-            Assert.That(watch.Elapsed, Is.LessThan(TimeSpan.FromSeconds(20)), "The save does not wait for the other client.");
-            // The server renews this table only if nobody has read it for a tenth of a second.
-            Thread.Sleep(300);
-        }
-
-        Execute(other, transaction, $"UPDATE tblCons SET ConstantID = CONCAT('!', ConstantID) WHERE ConstantID > '{held}'");
+        WaitForOurLock(task);
+        Thread.Sleep(2000); // Until it has replaced the list and waits for tblUpdate.
+        Execute(other, transaction, "UPDATE tblCons SET Description = 'other'");
         transaction.Commit();
 
         Assert.That(task.Wait(TimeSpan.FromSeconds(40)), Is.True);
+        Assert.That(DeadlockMessages(), Is.GreaterThan(messages), "There was no deadlock, or the other client was its victim.");
         Assert.That(Owners(), Is.EqualTo(new[] { "ours" }));
+        Assert.That(Count("tblCons"), Is.EqualTo(2));
     }
 
     [Test]
@@ -137,7 +158,7 @@ public class MySqlIntegrationTests
                 Assert.Throws<TimeoutException>(() => Save("lost", 2));
             }
 
-            using (ConnectionListLock.Acquire(other))
+            using (ConnectionListLock.Acquire(other, timeout))
                 Assert.Throws<TimeoutException>(() => Save("lost", 2));
 
             Assert.That(Owners(), Is.EqualTo(new[] { "kept" }));
@@ -149,6 +170,19 @@ public class MySqlIntegrationTests
             ConnectionListLock.Timeout = timeout;
         }
     }
+
+    private void WaitForOurLock(Task save)
+    {
+        Stopwatch watch = Stopwatch.StartNew();
+        while (Convert.ToInt64(Execute(_database, $"SELECT COALESCE(IS_USED_LOCK({ConnectionListLock.MySqlLockName}), 0)")) == 0)
+        {
+            Assert.That(save.IsFaulted, Is.False, () => save.Exception!.ToString());
+            Assert.That(watch.Elapsed, Is.LessThan(TimeSpan.FromSeconds(20)), "The save does not take its lock.");
+            Thread.Sleep(20);
+        }
+    }
+
+    private static int DeadlockMessages() => Runtime.MessageCollector.Messages.Count(message => message.Text.Contains("after a deadlock"));
 
     private static void Save(string owner, int count)
     {

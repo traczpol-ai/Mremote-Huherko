@@ -453,6 +453,30 @@ public class SqlServerIntegrationTests(string driver)
     }
 
     [Test]
+    public void ASaveIsDoneAgainAfterADeadlock()
+    {
+        Save(Tree(Connection("kept 1")));
+        using IDatabaseConnector other = Admin(_database);
+        int messages = DeadlockMessages();
+        using (DbTransaction transaction = other.DbConnection().BeginTransaction())
+        {
+            // so that the server ends our transaction
+            Execute(other, transaction, "SET DEADLOCK_PRIORITY HIGH");
+            Execute(other, transaction, "UPDATE tblUpdate SET LastUpdate = GETUTCDATE()");
+            Task task = Task.Run(() => Save(Tree(Connection("ours 1"), Connection("ours 2"))));
+            WaitUntilBlocked(task);
+            Execute(other, transaction, "UPDATE tblCons SET Description = 'other'");
+            transaction.Commit();
+            Assert.That(task.Wait(TimeSpan.FromSeconds(40)), Is.True);
+        }
+
+        Assert.That(DeadlockMessages(), Is.GreaterThan(messages), "There was no deadlock, or the other client was its victim.");
+        Assert.That(OwnersOfTheConnections(), Is.EqualTo(new[] { "ours" }));
+        Assert.That(Query("SELECT COUNT(*) FROM tblCons"), Is.EqualTo(2));
+        Assert.That(Query("SELECT COUNT(*) FROM tblRoot"), Is.EqualTo(1));
+    }
+
+    [Test]
     public void ASaveThatGetsNoLockSaysSoAndChangesNothing()
     {
         Save(Tree(Connection("kept 1")));
@@ -496,6 +520,16 @@ public class SqlServerIntegrationTests(string driver)
         Execute(other, transaction, "UPDATE tblCons SET Description = 'held' WHERE ConstantID = (SELECT MAX(ConstantID) FROM (SELECT TOP 10 ConstantID FROM tblCons ORDER BY ConstantID) first)");
 
         Task task = Task.Run(action);
+        WaitUntilBlocked(task);
+        Execute(other, transaction, "UPDATE tblCons SET ConstantID = '!' + ConstantID WHERE ConstantID > (SELECT ConstantID FROM tblCons WHERE Description = 'held')");
+        transaction.Commit();
+        Assert.That(task.Wait(TimeSpan.FromSeconds(40)), Is.True);
+    }
+
+    private static int DeadlockMessages() => Runtime.MessageCollector.Messages.Count(message => message.Text.Contains("after a deadlock"));
+
+    private void WaitUntilBlocked(Task task)
+    {
         Stopwatch watch = Stopwatch.StartNew();
         while ((int)Query($"SELECT COUNT(*) FROM sys.dm_tran_locks WHERE resource_database_id = DB_ID('{_database}') AND request_status = 'WAIT'") == 0)
         {
@@ -503,10 +537,6 @@ public class SqlServerIntegrationTests(string driver)
             Assert.That(watch.Elapsed, Is.LessThan(TimeSpan.FromSeconds(20)), "The action does not wait for the other client.");
             System.Threading.Thread.Sleep(50);
         }
-
-        Execute(other, transaction, "UPDATE tblCons SET ConstantID = '!' + ConstantID WHERE ConstantID > (SELECT ConstantID FROM tblCons WHERE Description = 'held')");
-        transaction.Commit();
-        Assert.That(task.Wait(TimeSpan.FromSeconds(40)), Is.True);
     }
 
     private static void Execute(IDatabaseConnector connector, DbTransaction transaction, string sql)

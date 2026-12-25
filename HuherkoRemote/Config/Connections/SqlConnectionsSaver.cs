@@ -75,12 +75,13 @@ namespace HuherkoRemote.Config.Connections
                     return;
                 }
 
-                using ConnectionListLock listLock = ConnectionListLock.Acquire(dbConnector);
-                UpdateConnectionsTable(rootTreeNode, dbConnector, listLock.Transaction);
-                // Last, because other clients cannot even look for a table that is being truncated until the commit.
-                metaDataRetriever.WriteDatabaseMetaData(rootTreeNode, dbConnector, listLock.Transaction);
-                UpdateUpdatesTable(dbConnector, listLock.Transaction);
-                listLock.Commit();
+                ConnectionListLock.Run(dbConnector, transaction =>
+                {
+                    UpdateConnectionsTable(rootTreeNode, dbConnector, transaction);
+                    // Last, because other clients cannot even look for a table that is being truncated until the commit.
+                    metaDataRetriever.WriteDatabaseMetaData(rootTreeNode, dbConnector, transaction);
+                    UpdateUpdatesTable(dbConnector, transaction);
+                });
             }
 
             Runtime.MessageCollector.AddMessage(MessageClass.DebugMsg, "Saved connections to database");
