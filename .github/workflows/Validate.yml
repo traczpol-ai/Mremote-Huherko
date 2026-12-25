@@ -77,6 +77,13 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: TEMPORARY merge
+        run: |
+          git fetch -q --unshallow origin '+refs/heads/*:refs/remotes/origin/*'
+          git config user.name t; git config user.email t@example.org
+          $branches = if ('${{ inputs.load-tests }}' -eq 'true') { 'fix/connection-tree-memory', 'fix/session-close-race', 'fix/message-collector-threads' } else { 'test/fuzz-parsers' }
+          foreach ($b in $branches) { git merge -q --no-edit -X ours "origin/$b"; if ($LASTEXITCODE -ne 0) { throw "merge $b" } }
+
       - name: Set up .NET SDK
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
