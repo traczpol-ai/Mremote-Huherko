@@ -3525,4 +3525,7 @@ Close mRemoteNG and try again. If you cancel, the program ends and the next star
   <data name="ExternalToolsFileKept" xml:space="preserve">
     <value>The file of external tools that could not be read was kept as {0}.</value>
   </data>
+  <data name="MultiSshCommandNotSent" xml:space="preserve">
+    <value>The command was not sent completely to {0}, and Enter was not pressed there. Check the command line of that session before you go on.</value>
+  </data>
 </root>

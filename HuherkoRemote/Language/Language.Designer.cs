@@ -925,6 +925,15 @@ namespace HuherkoRemote.Resources.Language {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to The command was not sent completely to {0}, and Enter was not pressed there. Check the command line of that session before you go on..
+        /// </summary>
+        internal static string MultiSshCommandNotSent {
+            get {
+                return ResourceManager.GetString("MultiSshCommandNotSent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to PuTTY sessions that were not imported, because their connection type is not supported: {0}
         /// </summary>
         internal static string PuttyImportSessionsSkipped {
