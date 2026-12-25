@@ -6,8 +6,8 @@ using System.Runtime.Versioning;
 using System.Security;
 using System.Threading;
 using HuherkoRemote.App;
-using HuherkoRemote.App.Info;
 using HuherkoRemote.Config.DatabaseConnectors;
+using HuherkoRemote.Config.Serializers.Versioning;
 using HuherkoRemote.Messages;
 using HuherkoRemote.Resources.Language;
 using HuherkoRemote.Security;
@@ -21,7 +21,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
     public class SqlDatabaseMetaDataRetriever
     {
         /// <summary>A column that only the current version of tblCons has. Change it together with the version of the tables.</summary>
-        private const string NewestColumn = "InheritRedirectWebAuthn";
+        private const string NewestColumn = "InheritVNCRedirectClipboard";
 
         /// <summary>
         /// How long to wait for the row of tblRoot if there are connections. Earlier versions delete it and add it again with
@@ -146,7 +146,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
                     "INSERT INTO tblRoot (Name, Export, Protected, ConfVersion) VALUES(@Name, 0, @Protected, @ConfVersion)",
                     ("@Name", rootTreeNode.Name),
                     ("@Protected", strProtected),
-                    ("@ConfVersion", ConnectionsFileInfo.ConnectionFileVersion.ToString()));
+                    ("@ConfVersion", SqlDatabaseVersionVerifier.CurrentVersion.ToString()));
                 cmd.Transaction = transaction;
                 cmd.ExecuteNonQuery();
             }
@@ -419,6 +419,27 @@ CREATE TABLE [dbo].[tblCons] (
     [ExternalAddressProvider] varchar(256) NULL,
     [UserViaAPI] varchar(512) NOT NULL,
     [PluginData] varchar(max) NULL,
+    [Color] varchar(32) NULL,
+    [TabColor] varchar(32) NULL,
+    [ConnectionFrameColor] varchar(32) NULL,
+    [VaultOpenbaoMount] varchar(512) NULL,
+    [VaultOpenbaoRole] varchar(512) NULL,
+    [VaultOpenbaoSecretEngine] varchar(32) NULL,
+    [UseRedirectionServerName] bit NULL,
+    [RDGatewayAccessToken] varchar(max) NULL,
+    [RDGatewayExternalCredentialProvider] varchar(256) NULL,
+    [RDGatewayUserViaAPI] varchar(512) NULL,
+    [NetworkConnectionType] varchar(32) NULL,
+    [EnvironmentTags] varchar(1024) NOT NULL DEFAULT '',
+    [VNCRedirectClipboard] bit NULL,
+    [InheritColor] bit NOT NULL DEFAULT 0,
+    [InheritTabColor] bit NOT NULL DEFAULT 0,
+    [InheritConnectionFrameColor] bit NOT NULL DEFAULT 0,
+    [InheritUseRedirectionServerName] bit NOT NULL DEFAULT 0,
+    [InheritRDGatewayAccessToken] bit NOT NULL DEFAULT 0,
+    [InheritNetworkConnectionType] bit NOT NULL DEFAULT 0,
+    [InheritEnvironmentTags] bit NOT NULL DEFAULT 0,
+    [InheritVNCRedirectClipboard] bit NULL,
 ) ON [PRIMARY]
 
 if object_id(N'[dbo].[tblRoot]') is null
@@ -635,6 +656,27 @@ CREATE TABLE IF NOT EXISTS `tblCons` (
     `ExternalCredentialProvider` varchar(256) DEFAULT NULL,
     `ExternalAddressProvider` varchar(256) DEFAULT NULL,
     `UserViaAPI` varchar(512) NOT NULL,
+    `Color` varchar(32) DEFAULT NULL,
+    `TabColor` varchar(32) DEFAULT NULL,
+    `ConnectionFrameColor` varchar(32) DEFAULT NULL,
+    `VaultOpenbaoMount` text,
+    `VaultOpenbaoRole` text,
+    `VaultOpenbaoSecretEngine` varchar(32) DEFAULT NULL,
+    `UseRedirectionServerName` tinyint DEFAULT NULL,
+    `RDGatewayAccessToken` longtext,
+    `RDGatewayExternalCredentialProvider` varchar(256) DEFAULT NULL,
+    `RDGatewayUserViaAPI` text,
+    `NetworkConnectionType` varchar(32) DEFAULT NULL,
+    `EnvironmentTags` varchar(1024) NOT NULL DEFAULT '',
+    `VNCRedirectClipboard` tinyint DEFAULT NULL,
+    `InheritColor` tinyint NOT NULL DEFAULT 0,
+    `InheritTabColor` tinyint NOT NULL DEFAULT 0,
+    `InheritConnectionFrameColor` tinyint NOT NULL DEFAULT 0,
+    `InheritUseRedirectionServerName` tinyint NOT NULL DEFAULT 0,
+    `InheritRDGatewayAccessToken` tinyint NOT NULL DEFAULT 0,
+    `InheritNetworkConnectionType` tinyint NOT NULL DEFAULT 0,
+    `InheritEnvironmentTags` tinyint NOT NULL DEFAULT 0,
+    `InheritVNCRedirectClipboard` tinyint DEFAULT NULL,
     PRIMARY KEY (`ConstantID`),
     UNIQUE KEY `ID_UNIQUE` (`ID`),
     UNIQUE KEY `ConstantID_UNIQUE` (`ConstantID`)
