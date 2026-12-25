@@ -100,8 +100,6 @@ namespace HuherkoRemote.Connection
                     }
                 }
 
-                StartPreConnectionExternalApp(connectionInfo);
-
                 if (!force.HasFlag(ConnectionInfo.Force.DoNotJump))
                 {
                     if (SwitchToOpenConnection(connectionInfo))
@@ -112,6 +110,9 @@ namespace HuherkoRemote.Connection
                 if (!VaultSecretConsent.Allow(connectionInfo, force, FindSshTunnel,
                                               () => Runtime.ConnectionsService.ConnectionTreeModel?.GetRecursiveChildList() ?? []))
                     return;
+
+                // Only for a new session: the tool can start a VPN client, for example.
+                StartPreConnectionExternalApp(connectionInfo);
 
                 ProtocolFactory protocolFactory = new();
                 string connectionPanel = SetConnectionPanel(connectionInfo, force);

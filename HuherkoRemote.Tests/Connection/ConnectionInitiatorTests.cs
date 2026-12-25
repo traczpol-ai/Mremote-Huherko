@@ -8,8 +8,12 @@ using HuherkoRemote.App;
 using HuherkoRemote.Connection;
 using HuherkoRemote.Connection.Protocol;
 using HuherkoRemote.Messages;
+using HuherkoRemote.Tools;
+using HuherkoRemote.UI.Tabs;
 using NSubstitute;
 using NUnit.Framework;
+using WeifenLuo.WinFormsUI.Docking;
+using WeifenLuo.WinFormsUI.ThemeVS2015;
 
 namespace HuherkoRemote.Tests.Connection
 {
@@ -124,6 +128,57 @@ namespace HuherkoRemote.Tests.Connection
 
             Assert.That(_connectionInitiator.ActiveConnections, Does.Not.Contain(connectionInfo.ConstantID));
             Assert.That(connectionInfo.OpenConnections.Count, Is.Zero);
+        }
+
+        // The tool has no file name, so starting it only reports that.
+        private const string ToolStarted = "ExternalApp.Start() failed: FileName cannot be blank.";
+
+        [Test]
+        [Apartment(ApartmentState.STA)]
+        public void SwitchingToAnOpenConnectionDoesNotStartTheToolBeforeConnecting()
+        {
+            var tool = new ExternalTool("tool before connecting");
+            var connectionInfo = new ConnectionInfo { Name = "Test Connection", Hostname = "server.example", PreExtApp = tool.DisplayName };
+            using var form = new Form { Width = 400, Height = 300 };
+            using var dockPanel = new DockPanel { Dock = DockStyle.Fill, DocumentStyle = DocumentStyle.DockingWindow, Theme = new VS2015LightTheme() };
+            form.Controls.Add(dockPanel);
+            form.Show();
+            using var tab = new ConnectionTab { protocolClose = true };
+            tab.Show(dockPanel, DockState.Document);
+            Runtime.ExternalToolsService.ExternalTools.Add(tool);
+            // As OpenConnection does as soon as the connection has a tab.
+            ((Dictionary<ConnectionTab, ConnectionInfo>)typeof(ConnectionInitiator)
+                .GetField("_openingTabs", BindingFlags.NonPublic | BindingFlags.Instance)!
+                .GetValue(_connectionInitiator))[tab] = connectionInfo;
+            try
+            {
+                _connectionInitiator.OpenConnection(connectionInfo);
+
+                Assert.That(_messageCollector.Messages.Select(message => message.Text), Does.Not.Contain(ToolStarted));
+            }
+            finally
+            {
+                Runtime.ExternalToolsService.ExternalTools.Remove(tool);
+            }
+        }
+
+        [Test]
+        public void ANewConnectionStartsTheToolBeforeConnecting()
+        {
+            var tool = new ExternalTool("tool before connecting");
+            // TEST-NET-1, as above.
+            var connectionInfo = new ConnectionInfo { Name = "Test Connection", Hostname = "192.0.2.1", Protocol = ProtocolType.RDP, PreExtApp = tool.DisplayName };
+            Runtime.ExternalToolsService.ExternalTools.Add(tool);
+            try
+            {
+                _connectionInitiator.OpenConnection(connectionInfo);
+
+                Assert.That(_messageCollector.Messages.Select(message => message.Text), Does.Contain(ToolStarted));
+            }
+            finally
+            {
+                Runtime.ExternalToolsService.ExternalTools.Remove(tool);
+            }
         }
 
         private static ProtocolBase NewProtocol(Control parent, ConnectionInfo connectionInfo)
