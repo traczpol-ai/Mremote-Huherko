@@ -4026,6 +4026,15 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Verification of the MySQL server certificate is off for the server already set up, as in earlier versions: any server is accepted. To verify it, clear &quot;Trust server certificate&quot; on the Security tab of the SQL Server options (under Advanced), and test the connection..
+        /// </summary>
+        internal static string MySqlTrustServerCertificateKept {
+            get {
+                return ResourceManager.GetString("MySqlTrustServerCertificateKept", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Name.
         /// </summary>
         internal static string Name {
