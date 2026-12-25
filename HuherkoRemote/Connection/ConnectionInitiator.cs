@@ -500,12 +500,12 @@ namespace HuherkoRemote.Connection
             Runtime.MessageCollector.AddMessage(MessageClass.InformationMsg, Language.ConnectionEventConnected,
                                                 true);
             Runtime.MessageCollector.AddMessage(MessageClass.InformationMsg,
-                                                string.Format(Language.ConnectionEventConnectedDetail,
-                                                              prot.InterfaceControl.OriginalInfo.Hostname,
-                                                              prot.InterfaceControl.Info.Protocol, Environment.UserName,
-                                                              prot.InterfaceControl.Info.Description,
-                                                              prot.InterfaceControl.Info.UserField));
+                                                ConnectedText(prot.InterfaceControl.OriginalInfo, prot.InterfaceControl.Info));
         }
+
+        // Without the description and the user field: passwords are kept there too, and this goes to the log and to syslog.
+        internal static string ConnectedText(ConnectionInfo original, ConnectionInfo used) =>
+            string.Format(Language.ConnectionEventConnectedDetail, original.Hostname, used.Protocol, Environment.UserName);
 
         private static void Prot_Event_ErrorOccured(object sender, string errorMessage, int? errorCode)
         {

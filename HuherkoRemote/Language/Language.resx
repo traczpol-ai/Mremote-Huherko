@@ -445,7 +445,7 @@
     <value>Protocol Event Connected</value>
   </data>
   <data name="ConnectionEventConnectedDetail" xml:space="preserve">
-    <value>Connection to "{0}" via "{1}" established by user "{2}" (Description: "{3}"; User Field: "{4}")</value>
+    <value>Connection to "{0}" via "{1}" established by user "{2}"</value>
   </data>
   <data name="ConnectionFailed" xml:space="preserve">
     <value>Connection failed!</value>

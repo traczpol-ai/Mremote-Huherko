@@ -352,7 +352,7 @@
     <value>Protocol Event Connected</value>
   </data>
   <data name="ConnectionEventConnectedDetail" xml:space="preserve">
-    <value>Connessione a "{0}" attraverso "{1}" stabilita dall'utente "{2}" (Descrizione: "{3}"; Campo utente: "{4}")</value>
+    <value>Connessione a "{0}" attraverso "{1}" stabilita dall'utente "{2}"</value>
   </data>
   <data name="ConnectionFailed" xml:space="preserve">
     <value>Connessione fallita!</value>
