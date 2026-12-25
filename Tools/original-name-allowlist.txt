@@ -17,6 +17,7 @@ Add-ons/* | .* | Add-ons that others made for mRemoteNG
 LICENSE_COMPLIANCE.md | .* | Origin and license of the code
 THIRD_PARTY_NOTICES.md | .* | Copyright notices
 licenses/README.template.txt | mRemoteNG | Origin of the code and of components
+licenses/sbom.json | mRemoteNG( and mRemote)? | Origin of the code
 HuherkoRemote.Installer/Installer/Resources/License.rtf | mRemoteNG | Origin of the license text
 HuherkoRemote/HuherkoRemote.csproj | mRemoteNG Dev Team | Copyright
 HuherkoRemote/Properties/AssemblyInfo.* | mRemoteNG Dev Team | Copyright

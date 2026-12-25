@@ -12,7 +12,9 @@ and licenses\packages.json does not explain why. LICENSE_COMPLIANCE.md has the o
 #>
 param(
     [Parameter(Mandatory)] [string] $BuildDir,
-    [Parameter(Mandatory)] [string] $ReportPath
+    [Parameter(Mandatory)] [string] $ReportPath,
+    # Writes the packages as JSON for Tools\New-Sbom.ps1
+    [string] $DataPath
 )
 
 $ErrorActionPreference = 'Stop'
@@ -62,6 +64,7 @@ foreach ($file in @('README.txt', 'COPYING.txt', 'CREDITS.md', 'THIRD_PARTY_NOTI
 # The packages
 $policy = Get-Content (Join-Path $root 'licenses\packages.json') -Raw | ConvertFrom-Json -AsHashtable
 $packages = [ordered]@{}
+$contents = @{}
 $projects = @('HuherkoRemote\HuherkoRemote.csproj') + @(Get-ChildItem $root -Filter 'HuherkoRemote.Plugins.*' -Directory | Where-Object Name -notlike '*.Tests' | ForEach-Object { "$($_.Name)\$($_.Name).csproj" })
 foreach ($project in $projects) {
     $assetsFile = Join-Path $root (Split-Path $project) 'obj\project.assets.json'
@@ -76,6 +79,7 @@ foreach ($project in $projects) {
             if (!$files) { continue }
             $folder = $assets.packageFolders.Keys | ForEach-Object { Join-Path $_ $assets.libraries[$name].path } | Where-Object { Test-Path $_ } | Select-Object -First 1
             $packages[$name] = $folder
+            $contents[$name] = @{ FileNames = @($files | Split-Path -Leaf | Sort-Object -Unique); DependsOn = @($library.dependencies.Keys | Where-Object { $_ }) }
         }
     }
 }
@@ -157,6 +161,16 @@ if (Test-Path $readmeFile) {
     if ($LASTEXITCODE -ne 0) { throw "Reading the commit failed with exit code $LASTEXITCODE" }
     $expected = @("/Mremote-Huherko/tree/$commit") + @($rows | Where-Object License -like 'GPL-*' | ForEach-Object { "$($_.Id) $($_.Version)" })
     foreach ($part in $expected) { if (!$readme.Contains($part)) { $problems.Add("Licenses\README.txt does not lead to the source code of '$part'") } }
+}
+
+if ($DataPath) {
+    $data = foreach ($row in $rows) {
+        $name = "$($row.Id)/$($row.Version)"
+        $hash = Get-ChildItem $packages[$name] -Filter *.nupkg.sha512 -File | Select-Object -First 1
+        $sha512 = if ($hash) { [Convert]::ToHexString([Convert]::FromBase64String((Get-Content $hash.FullName -Raw).Trim())).ToLowerInvariant() } else { '' }
+        [ordered]@{ Id = $row.Id; Version = $row.Version; License = $row.License; Url = $row.Url; Sha512 = $sha512; FileNames = $contents[$name].FileNames; DependsOn = $contents[$name].DependsOn }
+    }
+    ConvertTo-Json @($data) -Depth 4 | Set-Content $DataPath -Encoding utf8
 }
 
 $report = @("# Packages distributed with Huherko Remote", '', "Contains the .NET runtime: $hasRuntime", '', '| Package | Version | License | Declared in the package | License files in the output | Of them from the package | Project |', '|-|-|-|-|-|-|-|')
