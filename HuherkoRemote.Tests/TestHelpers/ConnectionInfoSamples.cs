@@ -41,7 +41,7 @@ internal static class ConnectionInfoSamples
             Assert.That(property.GetValue(connection), Is.Not.EqualTo(value), property.Name);
         }
 
-        connection.SetPluginProperty("mRp.Sample.Key", text);
+        connection.SetPluginProperty("Sample.Key", text);
         return connection;
     }
 

@@ -3,6 +3,7 @@ using System.Data;
 using System.Reflection;
 using System.Runtime.Versioning;
 using HuherkoRemote.Connection;
+using HuherkoRemote.Security;
 using HuherkoRemote.Tools;
 
 namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
