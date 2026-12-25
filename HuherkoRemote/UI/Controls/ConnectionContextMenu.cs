@@ -695,6 +695,8 @@ namespace HuherkoRemote.UI.Controls
             _cMenTreeDelete.ShortcutKeys = Keys.None;
             _cMenTreeMoveUp.ShortcutKeys = Keys.None;
             _cMenTreeMoveDown.ShortcutKeys = Keys.None;
+            _cMenTreeAddConnection.ShortcutKeys = Keys.None;
+            _cMenTreeAddFolder.ShortcutKeys = Keys.None;
         }
 
         internal void EnableShortcutKeys()
@@ -705,6 +707,8 @@ namespace HuherkoRemote.UI.Controls
             _cMenTreeDelete.ShortcutKeys = Keys.Delete;
             _cMenTreeMoveUp.ShortcutKeys = Keys.Control | Keys.Up;
             _cMenTreeMoveDown.ShortcutKeys = Keys.Control | Keys.Down;
+            _cMenTreeAddConnection.ShortcutKeys = Keys.Control | Keys.N;
+            _cMenTreeAddFolder.ShortcutKeys = Keys.Control | Keys.Shift | Keys.N;
         }
 
         private static void EnableMenuItemsRecursive(ToolStripItemCollection items, bool enable = true)
