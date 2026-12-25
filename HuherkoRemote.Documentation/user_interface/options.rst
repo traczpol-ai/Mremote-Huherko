@@ -116,8 +116,8 @@ Connections
      - 20
      - Value in seconds
    * - Auto save time in minutes (0 means disabled)
-     - 0
-     - Value in minutes
+     - 50
+     - Value in minutes. The connections are only saved when they were changed since the last save.
    * - When closing connections Warn me...
      - ... when any connection closes
      - Various options of how Huherko Remote should act when you close connections. The different options are listed below:

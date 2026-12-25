@@ -102,6 +102,7 @@ namespace HuherkoRemote.UI.Forms
         private readonly IList<IMessageWriter> _messageWriters = [];
         private readonly ThemeManager _themeManager;
         private readonly FileBackupPruner _backupPruner = new();
+        private readonly UnsavedConnectionChanges _unsavedChanges = new(Runtime.ConnectionsService);
         public static FrmOptions OptionsForm;
 
         /// <summary>
@@ -250,6 +251,8 @@ namespace HuherkoRemote.UI.Forms
             MessageCollectorSetup.WriteCollectedMessages(messageCollector, _messageWriters);
  
             Startup.Instance.InitializeProgram(messageCollector);
+            // Only now: creating Startup applies the options that administrators set.
+            AutoSaveTimer.ApplyOptions(tmrAutoSave);
             Runtime.PluginService.LoadPlugins();
  
             SetMenuDependencies();
@@ -678,6 +681,9 @@ namespace HuherkoRemote.UI.Forms
 
         private void TmrAutoSave_Tick(object sender, EventArgs e)
         {
+            if (!_unsavedChanges.Exist)
+                return;
+
             Runtime.MessageCollector.AddMessage(MessageClass.DebugMsg, "Doing AutoSave");
             Runtime.ConnectionsService.SaveConnectionsAsync();
         }
