@@ -343,7 +343,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             isFieldNotChange = isFieldNotChange &&
                                (!dataRow.Table.Columns.Contains("RDGatewayUserViaAPI")
                                    || dataRow["RDGatewayUserViaAPI"].Equals(connectionInfo.RDGatewayUserViaAPI));
-            isFieldNotChange = isFieldNotChange && dataRow["RDGatewayUsername"].Equals(connectionInfo.RDGatewayUsername);
+            isFieldNotChange = isFieldNotChange && dataRow["RDGatewayUsername"].Equals(_saveFilter.SaveUsername ? connectionInfo.RDGatewayUsername : "");
             isFieldNotChange = isFieldNotChange && dataRow["RDPAlertIdleTimeout"].Equals(connectionInfo.RDPAlertIdleTimeout);
             isFieldNotChange = isFieldNotChange && dataRow["RDPAuthenticationLevel"].Equals(connectionInfo.RDPAuthenticationLevel.ToString());
             isFieldNotChange = isFieldNotChange && dataRow["RDPMinutesToIdleTimeout"].Equals(connectionInfo.RDPMinutesToIdleTimeout);
@@ -378,7 +378,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             isFieldNotChange = isFieldNotChange && dataRow["VNCProxyIP"].Equals(connectionInfo.VNCProxyIP);
             isFieldNotChange = isFieldNotChange && dataRow["VNCProxyPort"].Equals(connectionInfo.VNCProxyPort);
             isFieldNotChange = isFieldNotChange && dataRow["VNCProxyType"].Equals(connectionInfo.VNCProxyType.ToString());
-            isFieldNotChange = isFieldNotChange && dataRow["VNCProxyUsername"].Equals(connectionInfo.VNCProxyUsername);
+            isFieldNotChange = isFieldNotChange && dataRow["VNCProxyUsername"].Equals(_saveFilter.SaveUsername ? connectionInfo.VNCProxyUsername : "");
             isFieldNotChange = isFieldNotChange && dataRow["VNCSmartSizeMode"].Equals(connectionInfo.VNCSmartSizeMode.ToString());
             isFieldNotChange = isFieldNotChange && dataRow["VNCViewOnly"].Equals(connectionInfo.VNCViewOnly);
             isFieldNotChange = isFieldNotChange && dataRow["VmId"].Equals(connectionInfo.VmId);
@@ -540,8 +540,8 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             //          dataRow["VNCProxyPassword"].Equals(_cryptographyProvider.Encrypt(connectionInfo.VNCProxyPassword, _encryptionKey)) &&
             //          dataRow["RDGatewayPassword"].Equals(_cryptographyProvider.Encrypt(connectionInfo.RDGatewayPassword, _encryptionKey));
             bool pwd = dataRow["Password"].Equals(_saveFilter.SavePassword ? _cryptographyProvider.Encrypt(connectionInfo.Password, _encryptionKey) : "") &&
-                      dataRow["VNCProxyPassword"].Equals(_cryptographyProvider.Encrypt(connectionInfo.VNCProxyPassword, _encryptionKey)) &&
-                      dataRow["RDGatewayPassword"].Equals(_cryptographyProvider.Encrypt(connectionInfo.RDGatewayPassword, _encryptionKey));
+                      dataRow["VNCProxyPassword"].Equals(_saveFilter.SavePassword ? _cryptographyProvider.Encrypt(connectionInfo.VNCProxyPassword, _encryptionKey) : "") &&
+                      dataRow["RDGatewayPassword"].Equals(_saveFilter.SavePassword ? _cryptographyProvider.Encrypt(connectionInfo.RDGatewayPassword, _encryptionKey) : "");
             return !(pwd && isFieldNotChange && isInheritanceFieldNotChange);
         }
 
@@ -607,10 +607,10 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             dataRow["PuttySession"] = connectionInfo.PuttySession;
             dataRow["RDGatewayDomain"] = connectionInfo.RDGatewayDomain;
             dataRow["RDGatewayHostname"] = connectionInfo.RDGatewayHostname;
-            dataRow["RDGatewayPassword"] = _cryptographyProvider.Encrypt(connectionInfo.RDGatewayPassword, _encryptionKey);
+            dataRow["RDGatewayPassword"] = _saveFilter.SavePassword ? _cryptographyProvider.Encrypt(connectionInfo.RDGatewayPassword, _encryptionKey) : "";
             dataRow["RDGatewayUsageMethod"] = connectionInfo.RDGatewayUsageMethod;
             dataRow["RDGatewayUseConnectionCredentials"] = connectionInfo.RDGatewayUseConnectionCredentials;
-            dataRow["RDGatewayUsername"] = connectionInfo.RDGatewayUsername;
+            dataRow["RDGatewayUsername"] = _saveFilter.SaveUsername ? connectionInfo.RDGatewayUsername : "";
             dataRow["RDPAlertIdleTimeout"] = connectionInfo.RDPAlertIdleTimeout;
             dataRow["RDPAuthenticationLevel"] = connectionInfo.RDPAuthenticationLevel;
             dataRow["RDPMinutesToIdleTimeout"] = connectionInfo.RDPMinutesToIdleTimeout;
@@ -646,10 +646,10 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             dataRow["VNCCompression"] = connectionInfo.VNCCompression;
             dataRow["VNCEncoding"] = connectionInfo.VNCEncoding;
             dataRow["VNCProxyIP"] = connectionInfo.VNCProxyIP;
-            dataRow["VNCProxyPassword"] = _cryptographyProvider.Encrypt(connectionInfo.VNCProxyPassword, _encryptionKey);
+            dataRow["VNCProxyPassword"] = _saveFilter.SavePassword ? _cryptographyProvider.Encrypt(connectionInfo.VNCProxyPassword, _encryptionKey) : "";
             dataRow["VNCProxyPort"] = connectionInfo.VNCProxyPort;
             dataRow["VNCProxyType"] = connectionInfo.VNCProxyType;
-            dataRow["VNCProxyUsername"] = connectionInfo.VNCProxyUsername;
+            dataRow["VNCProxyUsername"] = _saveFilter.SaveUsername ? connectionInfo.VNCProxyUsername : "";
             dataRow["VNCSmartSizeMode"] = connectionInfo.VNCSmartSizeMode;
             dataRow["VNCViewOnly"] = connectionInfo.VNCViewOnly; // TODO: this column can eventually be removed. we now save this property locally
             dataRow["VmId"] = connectionInfo.VmId;

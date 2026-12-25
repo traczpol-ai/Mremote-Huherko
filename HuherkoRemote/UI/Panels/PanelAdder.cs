@@ -75,6 +75,7 @@ namespace HuherkoRemote.UI.Panels
             }
 
             pnlcForm.TabPageContextMenuStrip = cMen;
+            pnlcForm.Disposed += (_, _) => cMen.Dispose();
         }
 
         private static ToolStripMenuItem CreateScreensMenuItem(DockContent pnlcForm)

@@ -205,6 +205,28 @@ public class MySqlIntegrationTests
         ConnectionInfoSamples.AssertSameProperties(saved, LoadConnections().Single());
     }
 
+    // Made by the scripts and programs that were released, see OldSchema.
+    [TestCaseSource(typeof(OldSchema), nameof(OldSchema.Names), new object[] { "mysql" })]
+    public void TablesOfAReleasedVersionAreUpgradedWithTheirConnections(string schema)
+    {
+        using (IDatabaseConnector connector = Connect(_database))
+            OldSchema.Create(connector, schema);
+        int before = Runtime.MessageCollector.Messages.Count();
+
+        ConnectionInfo loaded = LoadConnections().Single();
+
+        Assert.That(Runtime.MessageCollector.Messages.Skip(before).Where(message => message.Class == HuherkoRemote.Messages.MessageClass.ErrorMsg).Select(message => message.Text), Is.Empty);
+        Assert.That(Execute(_database, "SELECT ConfVersion FROM tblRoot"), Is.EqualTo(SqlDatabaseVersionVerifier.CurrentVersion.ToString()));
+        Assert.That((loaded.Name, loaded.Hostname, loaded.Domain), Is.EqualTo(("old", "host.example", "FIRMA")));
+        Assert.That(loaded.Password, Is.EqualTo("made-up password"));
+        Assert.That(loaded.RedirectDiskDrives, Is.EqualTo(HuherkoRemote.Connection.Protocol.RDP.RDPDiskDrives.Local));
+        Assert.That(loaded.RenderingEngine, Is.EqualTo(HuherkoRemote.Connection.Protocol.Http.HTTPBase.RenderingEngine.EdgeChromium));
+
+        ConnectionInfo saved = ConnectionInfoSamples.WithEveryProperty("value");
+        Save(saved);
+        ConnectionInfoSamples.AssertSameProperties(saved, LoadConnections().Single());
+    }
+
     // As in the SQL Server tests: the client holds a row in the middle and then puts the later ones first. It must not become
     // the victim of a deadlock because of our save, which waits meanwhile.
     [Test]

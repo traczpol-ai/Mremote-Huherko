@@ -23,7 +23,11 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - the program files as a whole are distributed under the GPL 2, because no component under the GPL 3 and no package under the Apache License 2.0 is left; LICENSE_COMPLIANCE.md gives the details and the open questions
 - the MSI installer is built with WiX built from its source code instead of the released packages, whose use is subject to a maintenance fee agreement
 - connections stored in Microsoft SQL Server now need the Microsoft ODBC Driver 18 for SQL Server (17 works too), which has to be installed from [Microsoft](https://learn.microsoft.com/sql/connect/odbc/download-odbc-driver-for-sql-server). It is not part of the installer, because its license does not fit the GPL. Without it a message says so, and settings and connections stay as they are. The SQL Server options, the database and MySQL do not change
+- the EC2 region of a connection had no effect before: the lookup always used eu-central-1. A connection with another region now uses that region. If its instance is in Frankfurt, choose eu-central-1
 ### Fixed
+- fixed the CSV export and import losing settings of a connection: the ID of a secret in an external credential provider, the Vault settings, the EC2 instance and region, the own list of drives, the access token of the RD Gateway (only if passwords are exported), sound quality and idle timeout, and mixing up three inheritance settings. Files of earlier exports are read with the right columns
+- fixed RSA keys in PKCS#8 format (`BEGIN PRIVATE KEY`, `BEGIN ENCRYPTED PRIVATE KEY`) from Passwordstate and Secret Server not being converted for PuTTY, so that the sign-in with the key failed
+- fixed SQL Server and MySQL databases of mRemoteNG 1.76 and 1.77 not being upgraded, so that their connections could not be loaded. Missing columns are now found by comparing the tables, and an upgrade of a MySQL database that was interrupted is completed
 - fixed the start menu shortcuts License, Readme and Credits of the MSI installer, which led to files that were not installed
 - fixed the RDP load balance info losing its end when it contains characters outside of ASCII
 - Options > Plugins shows the plugin list with its column titles again, and opening the page no longer makes the program ask to save options
@@ -61,6 +65,11 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - a connection list that was replaced by another one no longer stays in memory, for example every time a shared database is loaded again
 - closing a tab no longer writes an error about a disposed control into the log
 - messages of connections that close at the same time no longer get lost
+- saving a long list of connections is many times faster: the program no longer waits for the disk after every 4 KB. The new file is still complete on the disk before it replaces the old one
+- closed connection panels no longer stay in memory until the program ends
+- the registry policies for the startup mode and the log file apply as documented: `Minimized` and `FullScreen` replace the mode chosen by the user, and `LogFilePath` has no effect when `LogToApplicationDirectory` is `true`. The Connections page of the options also tells when only the policy for renaming is set
+- fixed the first start of several users on the same new SQL Server database failing for one of them with a deadlock error
+- fixed the self-contained version for ARM64 having the notices of Windows Forms and WPF in a folder named after x64
 ### Security
 - Huherko Remote does not check for updates, because it has no update server of its own yet. It never uses the one of mRemoteNG and never offers a mRemoteNG build. An administrator can set an HTTPS server as `UpdateAddress` in `HuherkoRemote.dll.config`
 - the nightly build workflow no longer publishes anything by itself: it is started by hand and creates a draft
@@ -78,10 +87,15 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - an update file that is not complete or fails the check of its signature or checksum is deleted
 - the 1Password CLI (`op.exe`) is only started from the folder of the program or a folder of `PATH`, Notepad and Explorer only from the Windows folder, and choosing a file no longer changes the current directory of the program
 - the release workflow pins its actions and tools and adds SHA-256 checksums to a release
+- with a SQL database, the policies that forbid to save passwords or user names also apply to those of the RD Gateway and the VNC proxy
+- a mistake in one registry policy no longer switches off the other policies of the same options page, and the program warns about the value it cannot use
+- the database settings of an administrator are shown and locked in both views of the SQL Server options page
 ### Added
 - the MSI installer and the ZIP files now contain the licenses and notices of all components in the folder `Licenses`, with the license files of every package and, in the self-contained version, of the .NET runtime
 - the About window and `Licenses\README.txt` lead to the source code of exactly this build
 - every pull request is checked for packages with known vulnerabilities, for missing licenses and notices, and with CodeQL
+- the AWS region of a connection is chosen from a list and used to look up the EC2 instance. The default region and your own regions are in Options > Connections. A saved region that is not on the list is kept and used
+- each release archive comes with a list of its components (SBOM, CycloneDX) and a file with checksums
 ### Removed
 - the programs of Visual Studio and Sysinternals in `Tools/exes`, and packages that nothing used, such as OpenTelemetry
 - the closed library Microsoft.Data.SqlClient.SNI.runtime and the package Microsoft.Data.SqlClient, whose license terms do not fit together with the GPL

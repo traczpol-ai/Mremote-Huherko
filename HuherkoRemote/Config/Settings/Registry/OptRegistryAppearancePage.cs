@@ -38,11 +38,11 @@ namespace HuherkoRemote.Config.Settings.Registry
             RegistryHive hive = WindowsRegistryInfo.Hive;
             string subKey = WindowsRegistryInfo.AppearanceOptions;
 
-            ShowDescriptionTooltipsInConTree = new WinRegistryEntry<bool>(hive, subKey, nameof(ShowDescriptionTooltipsInConTree)).Read();
-            ShowCompleteConFilePathInTitle = new WinRegistryEntry<bool>(hive, subKey, nameof(ShowCompleteConFilePathInTitle)).Read();
-            AlwaysShowSystemTrayIcon = new WinRegistryEntry<bool>(hive, subKey, nameof(AlwaysShowSystemTrayIcon)).Read();
-            MinimizeToTray = new WinRegistryEntry<bool>(hive, subKey, nameof(MinimizeToTray)).Read();
-            CloseToTray = new WinRegistryEntry<bool>(hive, subKey, nameof(CloseToTray)).Read();
+            ShowDescriptionTooltipsInConTree = new WinRegistryEntry<bool>(hive, subKey, nameof(ShowDescriptionTooltipsInConTree)).ReadPolicy();
+            ShowCompleteConFilePathInTitle = new WinRegistryEntry<bool>(hive, subKey, nameof(ShowCompleteConFilePathInTitle)).ReadPolicy();
+            AlwaysShowSystemTrayIcon = new WinRegistryEntry<bool>(hive, subKey, nameof(AlwaysShowSystemTrayIcon)).ReadPolicy();
+            MinimizeToTray = new WinRegistryEntry<bool>(hive, subKey, nameof(MinimizeToTray)).ReadPolicy();
+            CloseToTray = new WinRegistryEntry<bool>(hive, subKey, nameof(CloseToTray)).ReadPolicy();
 
             SetupValidation();
             Apply();

@@ -1,8 +1,13 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
+using System.Linq;
+using ExternalConnectors.AWS;
 using HuherkoRemote.App;
 using HuherkoRemote.Config;
 using HuherkoRemote.Config.Connections;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Plugins;
 using HuherkoRemote.Properties;
 using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
@@ -15,6 +20,8 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
     {
         #region Private Fields
         private OptRegistryConnectionsPage pageRegSettingsInstance;
+        private IReadOnlyList<(string Code, string Place)> _customAwsRegions = [];
+        private string[] _awsRegionCodes = [];
 
         #endregion
 
@@ -66,6 +73,8 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             lblRdpReconnectionCount.Text = Language.RdpReconnectCount;
             lblRDPConTimeout.Text = Language.RdpOverallConnectionTimeout;
             lblAutoSave1.Text = Language.AutoSaveEvery;
+            lblAwsRegion.Text = Language.Ec2DefaultRegionOption;
+            btnAwsRegions.Text = Language.Ec2CustomRegions;
 
             lblClosingConnections.Text = Language.ClosingConnections;
             radCloseWarnAll.Text = Language._CloseWarnAll;
@@ -91,6 +100,9 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             numRdpReconnectionCount.Value = Convert.ToDecimal(Settings.Default.RdpReconnectionCount);
             numRDPConTimeout.Value = Convert.ToDecimal(Settings.Default.ConRDPOverallConnectionTimeout);
             numAutoSave.Value = Convert.ToDecimal(Properties.OptionsBackupPage.Default.AutoSaveEveryMinutes);
+
+            _customAwsRegions = AwsRegions.ReadCustom(Settings.Default.CustomAwsRegions);
+            ShowAwsRegions(AwsRegions.Parse(Settings.Default.ConDefaultEC2Region) is { Length: > 0 } region ? region : AwsRegions.Fallback);
 
             // Load ConfirmCloseConnection setting
             switch (Settings.Default.ConfirmCloseConnection)
@@ -146,6 +158,14 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             Properties.OptionsBackupPage.Default.AutoSaveEveryMinutes = (int)numAutoSave.Value;
             AutoSaveTimer.ApplyOptions(FrmMain.Default.tmrAutoSave);
 
+            Settings.Default.CustomAwsRegions = AwsRegions.WriteCustom(_customAwsRegions);
+            if (SelectedAwsRegion is { } region)
+            {
+                Settings.Default.ConDefaultEC2Region = region;
+                // The default connection is written over the settings when one of its other properties is changed.
+                DefaultConnectionInfo.Instance.EC2Region = region;
+            }
+
             // Save ConfirmCloseConnection setting
             if (radCloseWarnNever.Checked)
             {
@@ -163,6 +183,35 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             {
                 Settings.Default.ConfirmCloseConnection = (int)ConfirmCloseEnum.All;
             }
+        }
+
+        /// <summary>Shows the dialog for the regions of the user and returns the new ones, or null. Replaced by tests.</summary>
+        internal Func<IReadOnlyList<(string Code, string Place)>, IReadOnlyList<(string Code, string Place)>> EditAwsRegions { get; set; } = regions =>
+        {
+            using FrmAwsRegions dialog = new(regions);
+            return dialog.ShowDialog() == System.Windows.Forms.DialogResult.OK ? dialog.Regions : null;
+        };
+
+        private string SelectedAwsRegion => cboAwsRegion.SelectedIndex < 0 ? null : _awsRegionCodes[cboAwsRegion.SelectedIndex];
+
+        private void ShowAwsRegions(string selected)
+        {
+            IEnumerable<string> codes = AwsRegions.Known.Concat(_customAwsRegions).Select(region => region.Code);
+            // A region that was removed or came from elsewhere stays the default one until another is chosen.
+            _awsRegionCodes = codes.Append(selected).Distinct().ToArray();
+
+            Func<string, string, string> translate = new PluginResources().GetString;
+            cboAwsRegion.Items.Clear();
+            cboAwsRegion.Items.AddRange(_awsRegionCodes.Select(code => (object)AwsRegions.Describe(code, translate, _customAwsRegions)).ToArray());
+            cboAwsRegion.SelectedIndex = Array.IndexOf(_awsRegionCodes, selected);
+        }
+
+        private void btnAwsRegions_Click(object sender, EventArgs e)
+        {
+            if (EditAwsRegions(_customAwsRegions) is not { } regions) return;
+            _customAwsRegions = regions;
+            ShowAwsRegions(SelectedAwsRegion ?? AwsRegions.Fallback);
+            HasChanges = true;
         }
 
         public override void LoadRegistrySettings()
@@ -229,6 +278,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
                 || pageRegSettingsInstance.SingleClickSwitchesToOpenConnection.IsSet
                 || pageRegSettingsInstance.TrackActiveConnectionInConnectionTree.IsSet
                 || pageRegSettingsInstance.SetHostnameLikeDisplayName.IsSet
+                || pageRegSettingsInstance.SlowClickRenameEnabled.IsSet
                 || pageRegSettingsInstance.UseFilterSearch.IsSet
                 || pageRegSettingsInstance.PlaceSearchBarAboveConnectionTree.IsSet
                 || pageRegSettingsInstance.DoNotTrimUsername.IsSet

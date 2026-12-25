@@ -38,22 +38,28 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
                 if (!databaseConnector.IsConnected)
                     databaseConnector.Connect();
 
-                if (!DoesDbTableExist(databaseConnector, "tblRoot"))
-                    CreateTables(databaseConnector);
-
-                Stopwatch watch = Stopwatch.StartNew();
-                while (true)
-                {
-                    SqlConnectionListMetaData metaData = ReadMetaData(databaseConnector);
-                    if (metaData != null || watch.Elapsed > RootRowTimeout || !HasRows(databaseConnector, "tblCons"))
-                        return metaData;
-                    Thread.Sleep(100);
-                }
+                // A save of another client locks tblCons before tblRoot, and the creation of the tables locks their description.
+                return ConnectionListLock.RetryAfterDeadlock(() => ReadOrCreate(databaseConnector));
             }
             catch (Exception ex)
             {
                 Runtime.MessageCollector.AddMessage(MessageClass.ErrorMsg, $"Retrieving database version failed. {ex}");
                 throw;
+            }
+        }
+
+        private SqlConnectionListMetaData ReadOrCreate(IDatabaseConnector databaseConnector)
+        {
+            if (!DoesDbTableExist(databaseConnector, "tblRoot"))
+                CreateTables(databaseConnector);
+
+            Stopwatch watch = Stopwatch.StartNew();
+            while (true)
+            {
+                SqlConnectionListMetaData metaData = ReadMetaData(databaseConnector);
+                if (metaData != null || watch.Elapsed > RootRowTimeout || !HasRows(databaseConnector, "tblCons"))
+                    return metaData;
+                Thread.Sleep(100);
             }
         }
 
@@ -75,7 +81,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
                     throw new InvalidOperationException(Language.ErrorDatabaseIncomplete);
                 WriteDatabaseMetaData(new RootNodeInfo(RootNodeType.Connection), databaseConnector, transaction);
             });
-            return ReadMetaData(databaseConnector);
+            return ConnectionListLock.RetryAfterDeadlock(() => ReadMetaData(databaseConnector));
         }
 
         /// <summary>Whether tblCons has the columns of the current version, for the case that tblRoot does not say it.</summary>
@@ -86,7 +92,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
                 ("@ColumnName", NewestColumn),
                 ("@TableName", "tblCons"),
                 ("@DatabaseName", ResolveDatabaseName(databaseConnector)));
-            return Convert.ToInt32(command.ExecuteScalar(), CultureInfo.InvariantCulture) == 1;
+            return Convert.ToInt32(ConnectionListLock.RetryAfterDeadlock(command.ExecuteScalar), CultureInfo.InvariantCulture) == 1;
         }
 
         internal static SqlConnectionListMetaData ReadMetaData(IDatabaseConnector databaseConnector)

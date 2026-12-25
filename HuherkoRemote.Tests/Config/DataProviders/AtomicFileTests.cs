@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 using System.IO;
 using HuherkoRemote.Config.DataProviders;
 using NUnit.Framework;
@@ -76,5 +77,23 @@ public class AtomicFileTests
             Assert.That(Directory.GetFiles(directory), Is.Empty);
         }
         finally { Directory.Delete(directory, recursive: true); }
+    }
+
+    // 20 MB are about 10,000 connections. Waiting for the disk after every 4 KB took 15 seconds or more.
+    [Test]
+    public void ALargeFileIsWrittenWithoutWaitingForEveryBlock()
+    {
+        string path = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+        string content = new('x', 20 * 1024 * 1024);
+        try
+        {
+            Stopwatch elapsed = Stopwatch.StartNew();
+            AtomicFile.WriteAllText(path, content);
+            elapsed.Stop();
+
+            Assert.That(new FileInfo(path).Length, Is.EqualTo(content.Length));
+            Assert.That(elapsed.Elapsed, Is.LessThan(TimeSpan.FromSeconds(7)));
+        }
+        finally { File.Delete(path); }
     }
 }

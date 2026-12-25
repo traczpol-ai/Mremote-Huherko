@@ -48,7 +48,7 @@ Uploads one file at a time over SCP or SFTP. The user documentation is in [ssh_f
 
 ### Tests against a real server
 
-`HuherkoRemote.Plugins.SshTransfer.Tests` runs without a server. The tests in the categories `RealScp` and `RealSftp` are ignored unless the environment variables `HUHERKO_SCP_HOST`, `HUHERKO_SCP_USER`, `HUHERKO_SCP_PASSWORD` and `HUHERKO_SCP_DIR` (`HUHERKO_SFTP_...` for SFTP) are set; `..._PORT` (default 22), `..._LARGE_MB` (default 100) and `..._DENIED_DIR` (a folder the account cannot write to) are optional. Use a test account: the uploaded files are not deleted from the server.
+`HuherkoRemote.Plugins.SshTransfer.Tests` runs without a server. The tests in the categories `RealScp` and `RealSftp` are ignored unless the environment variables `HUHERKO_SCP_HOST`, `HUHERKO_SCP_USER`, `HUHERKO_SCP_PASSWORD` and `HUHERKO_SCP_DIR` (`HUHERKO_SFTP_...` for SFTP) are set; `..._PORT` (default 22), `..._LARGE_MB` (default 100) and `..._DENIED_DIR` (a folder the account cannot write to) are optional. Use a test account: the uploaded files are not deleted from the server. `Tools/Test-SshTransferServer.ps1` sets up such a server for the workflow `SSH_Transfer.yml` and removes it afterwards; do not run it on a computer that you use.
 
 ## Important notes
 

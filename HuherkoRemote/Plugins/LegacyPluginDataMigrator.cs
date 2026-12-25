@@ -18,10 +18,13 @@ internal static class LegacyPluginDataMigrator
             return;
         }
 
-        if (!connectionInfo.TryGetPluginProperty(AwsEnabledKey, out _))
+        // Moved already. A property without a value was emptied by the user and must not come back.
+        if (connectionInfo.TryGetPluginProperty(AwsEnabledKey, out _))
         {
-            connectionInfo.SetPluginProperty(AwsEnabledKey, bool.TrueString);
+            return;
         }
+
+        connectionInfo.SetPluginProperty(AwsEnabledKey, bool.TrueString);
 
         if (!string.IsNullOrWhiteSpace(connectionInfo.EC2InstanceId) &&
             !connectionInfo.TryGetPluginProperty(AwsInstanceIdKey, out _))

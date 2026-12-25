@@ -22,8 +22,6 @@ public class SqlVersion33To331UpgraderTests
     {
         IVersionUpgrader[] earlier =
         [
-            new SqlVersion22To23Upgrader(Connector), new SqlVersion23To24Upgrader(Connector), new SqlVersion24To25Upgrader(Connector),
-            new SqlVersion25To26Upgrader(Connector), new SqlVersion26To27Upgrader(Connector), new SqlVersion27To28Upgrader(Connector),
             new SqlVersion28To29Upgrader(Connector), new SqlVersion29To30Upgrader(Connector), new SqlVersion30To31Upgrader(Connector),
             new SqlVersion31To32Upgrader(Connector), new SqlVersion32To33Upgrader(Connector)
         ];

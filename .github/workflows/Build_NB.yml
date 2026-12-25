@@ -301,11 +301,30 @@ jobs:
           $fileSize = (Get-Item ${{ steps.version.outputs.zipname }}).Length / 1MB
           echo "Size: $([math]::Round($fileSize, 2)) MB"
 
+      # The list of components for the release. It also checks the licenses of exactly these files.
+      - name: (12b) Write the SBOM
+        shell: pwsh
+        run: |
+          if ('${{ matrix.deployment }}' -eq 'self-contained') {
+            $sourceDir = "$Env:GITHUB_WORKSPACE\HuherkoRemote\bin\${{ matrix.platform }}\${{ matrix.arch }}\Release"
+          } else {
+            $sourceDir = "$Env:GITHUB_WORKSPACE\HuherkoRemote\bin\${{ matrix.platform }}\Release"
+          }
+          $data = Join-Path $env:RUNNER_TEMP 'packages.json'
+          .\Tools\Test-LicenseCompliance.ps1 -BuildDir $sourceDir -ReportPath (Join-Path $env:RUNNER_TEMP 'license-report.md') -DataPath $data
+          if ($LASTEXITCODE -ne 0) { throw 'The license check failed' }
+          $sbom = Join-Path $Env:GITHUB_WORKSPACE ('${{ steps.version.outputs.zipname }}' -replace '\.zip$', '.cdx.json')
+          .\Tools\New-Sbom.ps1 -BuildDir $sourceDir -PackageData $data -OutputPath $sbom -RuntimeIdentifier 'win-${{ matrix.arch }}'
+          if ($LASTEXITCODE -ne 0) { throw 'Writing the SBOM failed' }
+
       - name: (13) Upload artifacts for combination
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-${{ matrix.arch }}-${{ matrix.deploy_suffix }}
-          path: ${{ steps.version.outputs.zipname }}
+          path: |
+            ${{ steps.version.outputs.zipname }}
+            *.cdx.json
+          if-no-files-found: error
           retention-days: 1
 
   Create-Combined-Release:
@@ -377,7 +396,7 @@ jobs:
       - name: Collect all release files
         shell: pwsh
         run: |
-          Get-ChildItem -Path artifacts -Recurse -Filter "*.zip" | ForEach-Object {
+          Get-ChildItem -Path artifacts -Recurse -Include '*.zip', '*.cdx.json' | ForEach-Object {
             Copy-Item $_.FullName -Destination .
             echo "Found: $($_.Name)"
           }
@@ -388,7 +407,9 @@ jobs:
         run: |
           $zips = @(Get-ChildItem -Path . -Filter '*.zip' -File | Sort-Object Name)
           if ($zips.Count -ne 4) { throw "Expected 4 archives, found $($zips.Count)" }
-          $lines = $zips | ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant())  $($_.Name)" }
+          $sboms = @(Get-ChildItem -Path . -Filter '*.cdx.json' -File | Sort-Object Name)
+          if ($sboms.Count -ne 4) { throw "Expected 4 SBOM files, found $($sboms.Count)" }
+          $lines = $zips + $sboms | ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant())  $($_.Name)" }
           [IO.File]::WriteAllText("$PWD\SHA256SUMS.txt", ($lines -join "`n") + "`n")
           $lines | Write-Host
 
@@ -402,6 +423,7 @@ jobs:
           name: "Huherko Remote ${{ steps.version.outputs.version }} NB ${{ steps.version.outputs.build }}"
           files: |
             *.zip
+            *.cdx.json
             SHA256SUMS.txt
           fail_on_unmatched_files: true
           body: |
@@ -428,7 +450,7 @@ jobs:
             
             ### License
             Huherko Remote is based on mRemoteNG and comes under the GNU General Public License. The archives
-            contain the license texts and notices in the folder `Licenses`. This is the source code of the
+            contain the license texts and notices in the folder `Licenses`. The `.cdx.json` files list the components (SBOM, CycloneDX). This is the source code of the
             release: https://github.com/${{ github.repository }}/tree/${{ github.sha }}
 
             ### 💬 Last Commit Message

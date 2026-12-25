@@ -186,16 +186,8 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             Type settingsType = typeof(OptRegistrySqlServerPage);
             RegistryLoader.RegistrySettings.TryGetValue(settingsType, out var settings);
 
-            // Ensure settings is not null before assignment
-            if (settings is OptRegistrySqlServerPage registrySettings)
-            {
-                pageRegSettingsInstance = registrySettings;
-            }
-            else
-            {
-                pageRegSettingsInstance = new OptRegistrySqlServerPage(); // Initialize with a new instance instead of null
-                return; // Exit early if settings is null
-            }
+            // The settings read at the start are there only for the first page; a later one reads them again
+            pageRegSettingsInstance = settings as OptRegistrySqlServerPage ?? new OptRegistrySqlServerPage();
 
             RegistryLoader.Cleanup(settingsType);
 
@@ -218,13 +210,24 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
                 DisableControl(txtSQLType);
 
             if (pageRegSettingsInstance.SQLHost.IsSet)
+            {
                 DisableControl(txtSQLServer);
+                DisableControl(huherkoTextBox2);
+            }
 
             if (pageRegSettingsInstance.SQLDatabaseName.IsSet)
+            {
                 DisableControl(txtSQLDatabaseName);
+                DisableControl(huherkoTextBox1);
+            }
 
             if (pageRegSettingsInstance.SQLUser.IsSet)
+            {
+                // Another authentication type would replace the user name
+                DisableControl(txtSQLAuthType);
                 DisableControl(txtSQLUsername);
+                DisableControl(huherkoTextBox4);
+            }
 
             if (pageRegSettingsInstance.SQLPassword.IsSet)
                 DisableControl(txtSQLPassword);
@@ -264,15 +267,12 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
         }
 
         /// <summary>
-        /// Enable or disable SQL connection page controls based on SQL server settings availability.
-        /// Controls are enabled if corresponding registry settings are not set, allowing user interaction
-        /// when SQL server usage is enabled.
+        /// Shows the settings of the server when it is used, also when an administrator decided that it is. The
+        /// controls with a value from the administrator stay disabled on their own.
         /// </summary>
         /// <param name="useSQLServer">Flag indicating whether SQL server functionality is enabled.</param>
         private void toggleSQLPageControls(bool useSQLServer)
         {
-            if (!chkUseSQLServer.Enabled) return;
-
             pnlServerBlock.Visible = useSQLServer;
             tableLayoutPanel1.Enabled = useSQLServer;
             btnTestConnection.Enabled = useSQLServer;
@@ -416,12 +416,14 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
                     break;
             }
 
+            bool userNameIsPolicy = pageRegSettingsInstance?.UseSQLServer.IsSet == true && pageRegSettingsInstance.SQLUser.IsSet;
+
             _useCurrentWindowsIdentity = useCurrentWindowsIdentity;
             lblSQLUsername.Text = usernameLabel;
             huherkoLabel6.Text = usernameLabel;
             lblSQLUsername.Enabled = allowUsernameEdit;
-            txtSQLUsername.Enabled = allowUsernameEdit;
-            huherkoTextBox4.Enabled = allowUsernameEdit;
+            txtSQLUsername.Enabled = allowUsernameEdit && !userNameIsPolicy;
+            huherkoTextBox4.Enabled = allowUsernameEdit && !userNameIsPolicy;
 
             if (useCurrentWindowsIdentity)
             {

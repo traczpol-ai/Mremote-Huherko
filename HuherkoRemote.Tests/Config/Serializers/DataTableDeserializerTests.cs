@@ -56,6 +56,21 @@ public class DataTableDeserializerTests
     }
 
     [Test]
+    public void ProtocolsAndBrowsersThatWereRemovedAreReplaced()
+    {
+        var dataTable = CreateDataTable(new ConnectionInfo { Name = "old" });
+        dataTable.Rows[0]["Protocol"] = "ICA";
+        dataTable.Rows[0]["RenderingEngine"] = "Gecko";
+        _deserializer = new DataTableDeserializer(_cryptographyProvider, new SecureString());
+
+        ConnectionInfo connection = _deserializer.Deserialize(dataTable).GetRecursiveChildList().First();
+
+        Assert.That(connection.Name, Is.EqualTo("old"));
+        Assert.That(connection.Protocol, Is.EqualTo(HuherkoRemote.Connection.Protocol.ProtocolType.RDP));
+        Assert.That(connection.RenderingEngine, Is.EqualTo(HuherkoRemote.Connection.Protocol.Http.HTTPBase.RenderingEngine.EdgeChromium));
+    }
+
+    [Test]
     public void NullTerminalBackendUsesDefault()
     {
         var dataTable = CreateDataTable(new ConnectionInfo());

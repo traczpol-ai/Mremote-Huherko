@@ -60,14 +60,14 @@ namespace HuherkoRemote.Config.Settings.Registry
         /// </summary>
         internal OptRegistrySqlServerPage(RegistryHive hive, string subKey)
         {
-            UseSQLServer = new WinRegistryEntry<bool>(hive, subKey, nameof(UseSQLServer)).Read();
-            SQLServerType = new WinRegistryEntry<string>(hive, subKey, nameof(SQLServerType)).Read();
-            SQLHost = new WinRegistryEntry<string>(hive, subKey, nameof(SQLHost)).Read();
-            SQLDatabaseName = new WinRegistryEntry<string>(hive, subKey, nameof(SQLDatabaseName)).Read();
-            SQLUser = new WinRegistryEntry<string>(hive, subKey, nameof(SQLUser)).Read();
-            SQLPassword = new WinRegistryEntry<string>(hive, subKey, nameof(SQLPassword)).Read();
-            SQLReadOnly = new WinRegistryEntry<bool>(hive, subKey, nameof(SQLReadOnly)).Read();
-            SQLTrustServerCertificate = new WinRegistryEntry<bool>(hive, subKey, nameof(SQLTrustServerCertificate)).Read();
+            UseSQLServer = new WinRegistryEntry<bool>(hive, subKey, nameof(UseSQLServer)).ReadPolicy();
+            SQLServerType = new WinRegistryEntry<string>(hive, subKey, nameof(SQLServerType)).ReadPolicy();
+            SQLHost = new WinRegistryEntry<string>(hive, subKey, nameof(SQLHost)).ReadPolicy();
+            SQLDatabaseName = new WinRegistryEntry<string>(hive, subKey, nameof(SQLDatabaseName)).ReadPolicy();
+            SQLUser = new WinRegistryEntry<string>(hive, subKey, nameof(SQLUser)).ReadPolicy();
+            SQLPassword = new WinRegistryEntry<string>(hive, subKey, nameof(SQLPassword)).ReadPolicy();
+            SQLReadOnly = new WinRegistryEntry<bool>(hive, subKey, nameof(SQLReadOnly)).ReadPolicy();
+            SQLTrustServerCertificate = new WinRegistryEntry<bool>(hive, subKey, nameof(SQLTrustServerCertificate)).ReadPolicy();
 
             SetupValidation();
             Apply();

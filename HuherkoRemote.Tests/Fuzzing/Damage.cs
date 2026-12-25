@@ -47,7 +47,15 @@ internal static class Damage
         XmlDocument document = new() { XmlResolver = null };
         document.LoadXml(valid);
         for (int i = random.Next(1, 5); i > 0 && document.DocumentElement != null; i--) OneChange(random, document);
-        return document.OuterXml;
+        try
+        {
+            return document.OuterXml;
+        }
+        catch (ArgumentException)
+        {
+            // Some of these documents, for example with a prefix without a namespace, cannot be written as XML.
+            return Text(random, valid);
+        }
     }
 
     public static byte[] Bytes(Random random, byte[] valid)
