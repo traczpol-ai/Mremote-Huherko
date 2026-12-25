@@ -39,9 +39,42 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - fixed settings of a connection being lost in SQL Server and MySQL databases: the external credential provider and the ID of its secret, the Vault settings, the access token and the credential provider of the RD Gateway, colors, environment tags, network type and redirection server name. The database gets new columns when it is opened. After that, mRemoteNG and earlier builds can load the connections but no longer save them, so update all users of a shared database together, see MIGRATION.md
 - fixed connections in SQL Server and MySQL being deleted when the tables of the database could not be read, for example after a time-out or without permission, or when two users opened a new database at the same time. The program no longer deletes tables: it adds missing ones, and reports a database with connections whose table tblRoot is missing or empty. Only one user at a time creates or upgrades the tables
 - fixed saving to a MySQL database: a connection could not be added to a list that was there already, and every save ended with an error about the column LastUpdate, so that other users did not notice the change
+- after "Save Connection File As...", the next start opens the new file instead of the earlier one
+- backups of the connections file are made in the folder and at the times chosen in the options. In a chosen folder every connections file gets a folder of its own
+- a backup file name format without a date, or one that is not valid, no longer stops the connections from being saved
+- autosave works from the start of the program, every 50 minutes unless it was changed, and not only after the options were saved. It saves only when the connections were changed
+- a connections file that would lose entries when it is loaded is refused with a message, instead of being saved without them later; plugin settings on a folder no longer add an empty connection, and extremely deep nesting no longer ends the program
+- an external tools file that cannot be read is kept, instead of being replaced by an empty list at exit
+- Quick Connect: the user name can contain a domain (`user@domain@host` connects to `host`), IPv6 addresses work (`[2001:db8::1]:22`), and an unclear address is reported instead of guessed
+- HTTP and HTTPS connections: the port goes between the host and the path, and IPv6 addresses work
+- the command line options `/cons` and `/c` take the path after a space, as documented, and a missing file is reported
+- the Multi SSH toolbar sends every character, such as "ł", and no longer stops in the middle of a command; its arrow keys start at the last command
+- "Disconnect" on a folder also ends the sessions in its subfolders
+- "SmartSize" in the tab menu works for VNC
+- Ctrl+N adds a connection and Ctrl+Shift+N a folder in the connection tree, as documented
+- switching to a connection that is already open no longer starts its external tool before connecting again
+- two items of the View menu stayed in the earlier language after the language was changed
+- import from Remote Desktop Manager: groups of any depth, quoted fields with commas and line breaks, and a message that lists the entries that were not imported
+- import from PuTTY: sessions keep their port, their protocol (SSH, Telnet, Rlogin, Raw) and a readable name; sessions of another type are listed instead of becoming SSH
+- imports from Royal TS, SecureCRT, PuTTY Connection Manager, RDCMan and CSV: damaged or incomplete files no longer lose entries without a message
+- the lookup of EC2 instances ends when AWS repeats a page, and an unexpected answer of Passwordstate gives a clear message
 ### Security
 - Huherko Remote does not check for updates, because it has no update server of its own yet. It never uses the one of mRemoteNG and never offers a mRemoteNG build. An administrator can set an HTTPS server as `UpdateAddress` in `HuherkoRemote.dll.config`
 - the nightly build workflow no longer publishes anything by itself: it is started by hand and creates a draft
+- before a secret from a password vault is sent to a server for the first time, the program shows both and asks. All connections that are in the list can be allowed at once
+- only a short list of ordinary PuTTY options of a connection is used without asking; every other option needs consent once per program run
+- the connectors for HashiCorp Vault, OpenBao, Passwordstate and Delinea Secret Server no longer follow a redirect to another server, and ask once per server before they use an address that starts with `http://`
+- the certificate of a MySQL server is verified, and special characters in the user name or password can no longer change the connection. A MySQL server that was already set up keeps working as before, with a warning that says how to turn verification on
+- an RDP connection in an XML file that does not say how to check the server now warns if the identity of the server cannot be verified, and uses CredSSP, instead of accepting every server. The program says how many connections this concerns
+- the secret access key of AWS is encrypted by Windows for the current user instead of being stored in the registry as plain text, a key that is already stored is converted, and the window hides it
+- the connections of a user profile are encrypted with a key derived like the one of the connections file (PBKDF2-SHA256, 600,000 iterations). Existing profiles are read and converted at the next save; earlier versions cannot open them after that
+- the log no longer contains the description and the user field of a connection or the arguments of external tools, which can hold passwords
+- the cookies and cache of a web connection are deleted once its browser has ended, and at the next start if that was not possible
+- a private key from a password vault that a crash left in the temporary folder is deleted at the next start
+- a disabled plugin is no longer loaded at the start or when the options are opened
+- an update file that is not complete or fails the check of its signature or checksum is deleted
+- the 1Password CLI (`op.exe`) is only started from the folder of the program or a folder of `PATH`, Notepad and Explorer only from the Windows folder, and choosing a file no longer changes the current directory of the program
+- the release workflow pins its actions and tools and adds SHA-256 checksums to a release
 ### Added
 - the MSI installer and the ZIP files now contain the licenses and notices of all components in the folder `Licenses`, with the license files of every package and, in the self-contained version, of the .NET runtime
 - the About window and `Licenses\README.txt` lead to the source code of exactly this build
@@ -54,6 +87,7 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - the package VaultSharp, whose license (Apache 2.0) does not fit the GPL 2. Requests to HashiCorp Vault and OpenBao are now made by code of this project; the supported secrets engines, the settings and the messages stay the same
 - the packages Microsoft.Data.Sqlite and SQLitePCLRaw, because the license of the second (Apache 2.0) does not fit the GPL 2. Settings and profiles databases are now opened by code of this project with the same SQLite library; existing databases open without a conversion
 - the AWS SDK, for the same reason. The lookup of EC2 instances is now made by code of this project; it no longer fails for an account that has an instance without tags
+- "Start Chat" in the tab menu of VNC, which only gave an error
 
 ## [1.78.2]
 ### Fixed
