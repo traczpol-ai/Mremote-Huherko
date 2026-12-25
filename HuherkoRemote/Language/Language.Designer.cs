@@ -230,12 +230,17 @@ namespace HuherkoRemote.Resources.Language {
                 return ResourceManager.GetString("ExternalToolsFileUnreadable", resourceCulture);
             }
         }
-        
+
+        /// <summary>
         ///   Looks up a localized string similar to The connections file from the command line was not found: {0}
         /// </summary>
         internal static string CommandLineConnectionsFileNotFound {
             get {
                 return ResourceManager.GetString("CommandLineConnectionsFileNotFound", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Entry {0} of the CSV file has fewer fields than the header, or the file has no Parent column.
         /// </summary>
         internal static string CsvEntryIncomplete {
