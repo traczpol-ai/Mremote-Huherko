@@ -713,6 +713,24 @@ Więcj informacji w aktykule Wsparcia Windows na stronie https://support.microso
   <data name="ImportFromFile" xml:space="preserve">
     <value>Importuj z &amp;pliku...</value>
   </data>
+  <data name="RdmImportEntriesSkipped" xml:space="preserve">
+    <value>Wpisy z pliku Remote Desktop Manager, których nie zaimportowano: {0}</value>
+  </data>
+  <data name="RdmImportInvalidHost" xml:space="preserve">
+    <value>brak nazwy hosta lub jest nieprawidłowa: „{0}”</value>
+  </data>
+  <data name="RdmImportMissingColumn" xml:space="preserve">
+    <value>W pliku nie ma kolumny „{0}”. Wyeksportuj wpisy z Remote Desktop Manager jako CSV rozdzielany przecinkami.</value>
+  </data>
+  <data name="RdmImportUnclosedQuote" xml:space="preserve">
+    <value>W pliku CSV jest cudzysłów, który nie został zamknięty.</value>
+  </data>
+  <data name="RdmImportUnsupportedType" xml:space="preserve">
+    <value>typ połączenia „{0}” nie jest obsługiwany</value>
+  </data>
+  <data name="RdmImportWrongFieldCount" xml:space="preserve">
+    <value>liczba pól nie zgadza się z nagłówkiem</value>
+  </data>
   <data name="ImportPortScan" xml:space="preserve">
     <value>Import ze skanera portów</value>
   </data>

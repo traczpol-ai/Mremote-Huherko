@@ -10,6 +10,7 @@ using HuherkoRemote.Connection.Protocol.Terminal;
 using HuherkoRemote.Connection.Protocol.VNC;
 using HuherkoRemote.Container;
 using HuherkoRemote.Plugins;
+using HuherkoRemote.Resources.Language;
 using HuherkoRemote.Security;
 using HuherkoRemote.Tree;
 using HuherkoRemote.Tree.Root;
@@ -21,7 +22,10 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv
     {
         public ConnectionTreeModel Deserialize(string serializedData)
         {
-            List<string[]> lines = SemicolonSeparatedValues.Parse(serializedData);
+            List<string[]> lines = SemicolonSeparatedValues.Parse(serializedData, ';', out bool endsInQuotes);
+            // The rest of the file would be one long field, and its connections would be lost.
+            if (endsInQuotes) throw new FormatException(Language.RdmImportUnclosedQuote);
+
             List<string> csvHeaders = new();
             // used to map a connectioninfo to it's parent's GUID
             Dictionary<ConnectionInfo, string> parentMapping = new();
