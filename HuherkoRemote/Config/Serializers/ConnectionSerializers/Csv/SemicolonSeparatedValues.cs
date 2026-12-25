@@ -25,6 +25,20 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv
         /// </summary>
         public static List<string[]> Parse(string text)
         {
+            return Parse(text, ';', out _);
+        }
+
+        /// <summary>
+        /// As <see cref="Parse(string)"/>, for a file of another program that uses another separator.
+        /// </summary>
+        /// <param name="text">The content of the file</param>
+        /// <param name="separator">The character between two fields</param>
+        /// <param name="endsInQuotes">
+        /// True when the last quoted field is never closed, so that it holds the rest of the file.
+        /// </param>
+        public static List<string[]> Parse(string text, char separator, out bool endsInQuotes)
+        {
+            endsInQuotes = false;
             List<string[]> records = [];
             List<string> fields = [];
             StringBuilder field = new();
@@ -35,9 +49,10 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv
                 char current = text[index];
                 if (current == '"' && field.Length == 0)
                 {
-                    index = ReadQuotedField(text, index + 1, field);
+                    index = ReadQuotedField(text, index + 1, field, out bool closed);
+                    endsInQuotes = !closed;
                 }
-                else if (current == ';')
+                else if (current == separator)
                 {
                     fields.Add(field.ToString());
                     field.Clear();
@@ -61,8 +76,9 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv
 
         // Reads a quoted field from just after its opening quote and returns the index
         // after its closing quote.
-        private static int ReadQuotedField(string text, int index, StringBuilder field)
+        private static int ReadQuotedField(string text, int index, StringBuilder field, out bool closed)
         {
+            closed = true;
             while (index < text.Length)
             {
                 if (text[index] != '"')
@@ -81,6 +97,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv
                 }
             }
 
+            closed = false;
             return index;
         }
 

@@ -68,6 +68,33 @@ public class VncConnectionTests
         Assert.That(desktop.IsConnected, Is.True);
     }
 
+    [TestCase(ProtocolVNC.SmartSizeMode.SmartSNo, false)]
+    [TestCase(ProtocolVNC.SmartSizeMode.SmartSAspect, true)]
+    public void SmartSizeCanBeSwitchedDuringASession(ProtocolVNC.SmartSizeMode mode, bool scaledAtFirst)
+    {
+        using var form = new Form();
+        var tab = new Panel();
+        form.Controls.Add(tab);
+        var info = new ConnectionInfo { Protocol = ProtocolType.VNC, Hostname = "127.0.0.1", Port = _server.Port, VNCSmartSizeMode = mode };
+        var protocol = new ProtocolVNC();
+        protocol.InterfaceControl = new InterfaceControl(tab, protocol, info);
+        protocol.Initialize();
+        var desktop = (RemoteDesktop)protocol.InterfaceControl.Controls[0];
+        _ = desktop.Handle;
+        Assert.That(protocol.Connect(), Is.True);
+        Assert.That(protocol.SmartSize, Is.EqualTo(scaledAtFirst));
+
+        foreach (bool scaled in new[] { !scaledAtFirst, scaledAtFirst })
+        {
+            protocol.ToggleSmartSize();
+
+            Assert.That(protocol.SmartSize, Is.EqualTo(scaled));
+            Assert.That(desktop.Scaled, Is.EqualTo(scaled));
+            Assert.That(desktop.AutoScroll, Is.EqualTo(!scaled), "Only a desktop in its own size is scrolled.");
+            Assert.That(desktop.IsConnected, Is.True);
+        }
+    }
+
     [Test]
     public void AnAttemptThatTimedOutDoesNotAffectTheNextOne()
     {

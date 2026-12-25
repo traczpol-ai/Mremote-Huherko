@@ -90,7 +90,6 @@ namespace HuherkoRemote.UI.Window
             cmenTabFullscreen.Click += (sender, args) => ToggleFullscreen();
             cmenTabSmartSize.Click += (sender, args) => ToggleSmartSize();
             cmenTabViewOnly.Click += (sender, args) => ToggleViewOnly();
-            cmenTabStartChat.Click += (sender, args) => StartChat();
             cmenTabTransferFile.Click += (sender, args) => TransferFile();
             cmenTabRefreshScreen.Click += (sender, args) => RefreshScreen();
             cmenTabSendSpecialKeysCtrlAltDel.Click += (sender, args) => SendSpecialKeys(ProtocolVNC.SpecialKeys.CtrlAltDel);
@@ -323,7 +322,6 @@ namespace HuherkoRemote.UI.Window
             cmenTabFullscreen.Text = Language.Fullscreen;
             cmenTabSmartSize.Text = Language.SmartSize;
             cmenTabViewOnly.Text = Language.ViewOnly;
-            cmenTabStartChat.Text = Language.StartChat;
             cmenTabTransferFile.Text = Language.TransferFile;
             cmenTabRefreshScreen.Text = Language.RefreshScreen;
             cmenTabSendSpecialKeys.Text = Language.SendSpecialKeys;
@@ -564,13 +562,12 @@ namespace HuherkoRemote.UI.Window
                     ProtocolVNC vnc = (ProtocolVNC)interfaceControl.Protocol;
                     cmenTabSendSpecialKeys.Visible = true;
                     cmenTabSmartSize.Visible = true;
-                    cmenTabStartChat.Visible = true;
+                    cmenTabSmartSize.Checked = vnc.SmartSize;
                     cmenTabRefreshScreen.Visible = true;
                 }
                 else
                 {
                     cmenTabSendSpecialKeys.Visible = false;
-                    cmenTabStartChat.Visible = false;
                     cmenTabRefreshScreen.Visible = false;
                 }
 
@@ -606,6 +603,9 @@ namespace HuherkoRemote.UI.Window
                 {
                     case RdpProtocol rdp:
                         rdp.ToggleSmartSize();
+                        break;
+                    case ProtocolVNC vnc:
+                        vnc.ToggleSmartSize();
                         break;
                 }
             }
@@ -685,20 +685,6 @@ namespace HuherkoRemote.UI.Window
             catch (Exception ex)
             {
                 Runtime.MessageCollector.AddExceptionMessage("ToggleViewOnly (UI.Window.ConnectionWindow) failed", ex);
-            }
-        }
-
-        private void StartChat()
-        {
-            try
-            {
-                InterfaceControl interfaceControl = GetInterfaceControl();
-                ProtocolVNC vnc = interfaceControl?.Protocol as ProtocolVNC;
-                vnc?.StartChat();
-            }
-            catch (Exception ex)
-            {
-                Runtime.MessageCollector.AddExceptionMessage("StartChat (UI.Window.ConnectionWindow) failed", ex);
             }
         }
 

@@ -150,53 +150,6 @@ namespace HuherkoRemote.Connection.Protocol
             }
         }
 
-        private static string WriteTemporaryPrivateKeyFile(string privateKey)
-        {
-            for (int attempt = 0; attempt < 5; attempt++)
-            {
-                string candidatePath = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName() + ".ppk");
-                bool created = false;
-
-                try
-                {
-                    using (FileStream stream = new(candidatePath, FileMode.CreateNew, FileAccess.Write, FileShare.None))
-                    {
-                        created = true;
-                        using StreamWriter writer = new(stream);
-                        writer.Write(privateKey);
-                    }
-
-                    File.SetAttributes(candidatePath, FileAttributes.Temporary);
-                    return candidatePath;
-                }
-                catch (IOException) when (!created && File.Exists(candidatePath))
-                {
-                    // Candidate existed before we could create it; retry.
-                }
-                catch
-                {
-                    if (created)
-                    {
-                        try
-                        {
-                            if (File.Exists(candidatePath))
-                            {
-                                File.Delete(candidatePath);
-                            }
-                        }
-                        catch
-                        {
-                            // Preserve original exception.
-                        }
-                    }
-
-                    throw;
-                }
-            }
-
-            throw new IOException("Unable to create a unique temporary private-key file.");
-        }
-
         private void CleanupTemporaryPrivateKey()
         {
             if (string.IsNullOrEmpty(_temporaryPrivateKeyPath))
@@ -457,7 +410,7 @@ namespace HuherkoRemote.Connection.Protocol
 
                                 if (!string.IsNullOrEmpty(privatekey))
                                 {
-                                    optionalTemporaryPrivateKeyPath = WriteTemporaryPrivateKeyFile(privatekey);
+                                    optionalTemporaryPrivateKeyPath = TemporaryKeyFile.Write(privatekey);
                                     _temporaryPrivateKeyPath = optionalTemporaryPrivateKeyPath;
                                 }
                             }
@@ -474,7 +427,7 @@ namespace HuherkoRemote.Connection.Protocol
 
                                 if (!string.IsNullOrEmpty(privatekey))
                                 {
-                                    optionalTemporaryPrivateKeyPath = WriteTemporaryPrivateKeyFile(privatekey);
+                                    optionalTemporaryPrivateKeyPath = TemporaryKeyFile.Write(privatekey);
                                     _temporaryPrivateKeyPath = optionalTemporaryPrivateKeyPath;
                                 }
                             }

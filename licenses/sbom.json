@@ -1,0 +1,101 @@
+{
+  "//": "What Tools/New-Sbom.ps1 adds to the list of NuGet packages. 'notice' is the start of a row in the second table of THIRD_PARTY_NOTICES.md; every row needs an entry. 'in' says where the component is: application, installer, origin (the program was made from it) or tests (not distributed). With a cpe, scanners find the vulnerabilities of components that are not under their usual name.",
+  "packages": {
+    "SQLite": { "cpe": "cpe:2.3:a:sqlite:sqlite:{version}:*:*:*:*:*:*:*" }
+  },
+  "components": [
+    {
+      "notice": "mRemoteNG and mRemote",
+      "in": "origin",
+      "name": "mRemoteNG",
+      "license": { "id": "GPL-2.0-only" },
+      "source": "https://github.com/mRemoteNG/mRemoteNG"
+    },
+    {
+      "notice": "PuTTYNG.exe",
+      "in": "application",
+      "type": "application",
+      "name": "PuTTYNG",
+      "version": "0.85.0.1",
+      "license": { "id": "MIT" },
+      "cpe": "cpe:2.3:a:putty:putty:0.85:*:*:*:*:*:*:*",
+      "source": "https://github.com/mRemoteNG/PuTTYNG/tree/v0.85.0.1x64",
+      "file": "PuTTYNG.exe"
+    },
+    {
+      "notice": "PortableSettingsProvider",
+      "in": "application",
+      "name": "PortableSettingsProvider",
+      "license": { "id": "MIT" },
+      "description": "Source code, changed"
+    },
+    {
+      "notice": "Command Line Arguments Parser",
+      "in": "application",
+      "name": "Command Line Arguments Parser",
+      "license": { "id": "MIT" },
+      "description": "Source code, changed"
+    },
+    {
+      "notice": "Modern Encryption of a String",
+      "in": "application",
+      "name": "Modern Encryption of a String",
+      "license": { "name": "Public domain" },
+      "description": "Source code, changed"
+    },
+    {
+      "notice": "DockPaneStripNG and HuherkoAutoHideStrip",
+      "in": "application",
+      "name": "DockPanel Suite, parts",
+      "license": { "id": "MIT" },
+      "description": "Source code of two controls, changed. The library itself is the package DockPanelSuite",
+      "source": "https://github.com/dockpanelsuite/dockpanelsuite"
+    },
+    {
+      "notice": "Fluent UI System Icons",
+      "in": "application",
+      "type": "data",
+      "name": "Fluent UI System Icons",
+      "license": { "id": "MIT" },
+      "source": "https://github.com/microsoft/fluentui-system-icons"
+    },
+    {
+      "notice": "Start program (apphost)",
+      "in": "application",
+      "type": "application",
+      "name": "Microsoft.NETCore.App.Host",
+      "license": { "id": "MIT" },
+      "description": "The start program HuherkoRemote.exe, with the icon and version of this program",
+      "source": "https://github.com/dotnet/dotnet"
+    },
+    {
+      "notice": "Windows SDK projection for .NET",
+      "in": "application",
+      "name": "Microsoft.Windows.SDK.NET.Ref",
+      "package": "Microsoft.Windows.SDK.NET.Ref",
+      "license": { "name": "Windows SDK License Terms", "url": "https://aka.ms/WinSDKLicenseURL" },
+      "description": "Lets .NET code call Windows Runtime APIs. The .NET SDK adds it because of the target framework net11.0-windows10.0.26100.0",
+      "files": ["Microsoft.Windows.SDK.NET.dll", "WinRT.Runtime.dll"]
+    },
+    {
+      "notice": "ListViewTester",
+      "in": "tests"
+    },
+    {
+      "notice": "zlib.NET",
+      "in": "application",
+      "name": "zlib.NET",
+      "license": { "id": "BSD-3-Clause" },
+      "description": "Source code, compiled into VncSharpCore.dll"
+    },
+    {
+      "notice": "Parts of the WiX Toolset",
+      "in": "installer",
+      "name": "WiX Toolset, parts",
+      "version": "7.0.1",
+      "license": { "id": "MS-RL" },
+      "description": "Dialogs, texts, pictures and the custom action library of the extension Util, built from source",
+      "source": "https://github.com/wixtoolset/wix/tree/642f1a0f7c857ffa4fc9fa3f9d1433aab895dd29"
+    }
+  ]
+}

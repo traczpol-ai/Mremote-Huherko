@@ -10,9 +10,12 @@ internal static class ConnectorRegistryKey
 {
     private const string Root = @"SOFTWARE\HuherkoRemote\Connectors\";
 
+    /// <summary>The path below the hive of the current user.</summary>
+    internal static string Path(string name) => Root + name;
+
     /// <param name="name">The name of the connector.</param>
     /// <param name="earlierKey">The key of mRemoteNG for the same connector.</param>
-    internal static RegistryKey Open(string name, string earlierKey) => Open(Registry.CurrentUser, Root + name, earlierKey);
+    internal static RegistryKey Open(string name, string earlierKey) => Open(Registry.CurrentUser, Path(name), earlierKey);
 
     internal static RegistryKey Open(RegistryKey hive, string path, string earlierPath)
     {

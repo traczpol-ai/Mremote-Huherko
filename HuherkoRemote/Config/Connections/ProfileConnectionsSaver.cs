@@ -4,6 +4,7 @@ using HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml;
 using HuherkoRemote.Config.UserProfiles;
 using HuherkoRemote.Security;
 using HuherkoRemote.Security.Factories;
+using HuherkoRemote.Security.SymmetricEncryption;
 using HuherkoRemote.Tree;
 
 namespace HuherkoRemote.Config.Connections
@@ -17,7 +18,9 @@ namespace HuherkoRemote.Config.Connections
         {
             XmlConnectionSerializerFactory serializerFactory = new();
             string xml = serializerFactory.Build(
-                new CryptoProviderFactoryFromSettings().Build(),
+                // The current format of a connections file, but never DPAPI, which is an option for the file only.
+                new CryptoProviderFactory(Properties.OptionsSecurityPage.Default.EncryptionEngine, Properties.OptionsSecurityPage.Default.EncryptionBlockCipherMode)
+                    .BuildWithKeyDerivedOnce(DerivedKeyCryptographyProvider.NewSalt(), DerivedKeyCryptographyProvider.DefaultIterations),
                 connectionTreeModel,
                 saveFilter,
                 Properties.OptionsSecurityPage.Default.EncryptCompleteConnectionsFile)

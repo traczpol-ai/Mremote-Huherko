@@ -379,7 +379,7 @@
     <value>நெறிமுறை நிகழ்வு இணைக்கப்பட்டுள்ளது</value>
   </data>
   <data name="ConnectionEventConnectedDetail" xml:space="preserve">
-    <value>பயனரால் நிறுவப்பட்ட "{1}" வழியாக "{0}" உடன் இணைப்பு "{2}" (விளக்கம்: "{3}"; பயனர் புலம்: "{4}")</value>
+    <value>பயனரால் நிறுவப்பட்ட "{1}" வழியாக "{0}" உடன் இணைப்பு "{2}"</value>
   </data>
   <data name="ConnectionFailed" xml:space="preserve">
     <value>இணைப்பு தோல்வியடைந்தது!</value>

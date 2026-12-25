@@ -67,6 +67,17 @@ namespace HuherkoRemote.Container
             return Children.Count > 0;
         }
 
+        /// <summary>True when this folder is the node, or is anywhere below it.</summary>
+        internal bool IsInsideOrSame(ConnectionInfo node)
+        {
+            for (ConnectionInfo ancestor = this; ancestor != null; ancestor = ancestor.Parent)
+            {
+                if (ReferenceEquals(ancestor, node)) return true;
+            }
+
+            return false;
+        }
+
         public void AddChild(ConnectionInfo newChildItem)
         {
             AddChildAt(newChildItem, Children.Count);

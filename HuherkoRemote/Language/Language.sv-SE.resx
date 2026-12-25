@@ -373,7 +373,7 @@
     <value>Protokollhändelse ansluten</value>
   </data>
   <data name="ConnectionEventConnectedDetail" xml:space="preserve">
-    <value>Anslutning till "{0}" via "{1}" etablerad av användaren "{2}" (Beskrivning: "{3}"; Användarfält: "{4}")</value>
+    <value>Anslutning till "{0}" via "{1}" etablerad av användaren "{2}"</value>
   </data>
   <data name="ConnectionFailed" xml:space="preserve">
     <value>Anslutning misslyckades!</value>
