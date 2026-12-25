@@ -109,7 +109,8 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
                 connectionInfo.ReplacePluginProperties(PluginConnectionDataSerializer.Deserialize(dataRow["PluginData"] as string ?? string.Empty));
             connectionInfo.PostExtApp = (string)dataRow["PostExtApp"];
             connectionInfo.PreExtApp = (string)dataRow["PreExtApp"];
-            connectionInfo.Protocol = (ProtocolType)Enum.Parse(typeof(ProtocolType), (string)dataRow["Protocol"]);
+            // Protocols and browsers that were removed, such as ICA and Gecko, must not keep the whole list from being loaded.
+            connectionInfo.Protocol = Enum.TryParse((string)dataRow["Protocol"], out ProtocolType protocol) ? protocol : ProtocolType.RDP;
             connectionInfo.PuttySession = (string)dataRow["PuttySession"];
             connectionInfo.RDGatewayDomain = (string)dataRow["RDGatewayDomain"];
             connectionInfo.RDGatewayHostname = (string)dataRow["RDGatewayHostname"];
@@ -133,7 +134,9 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             if (dataRow.Table.Columns.Contains("RedirectWebAuthn"))
                 connectionInfo.RedirectWebAuthn = MiscTools.GetBooleanValue(dataRow["RedirectWebAuthn"]);
             connectionInfo.RedirectSound = (RDPSounds)Enum.Parse(typeof(RDPSounds), (string)dataRow["RedirectSound"]);
-            connectionInfo.RenderingEngine = (HTTPBase.RenderingEngine)Enum.Parse(typeof(HTTPBase.RenderingEngine), (string)dataRow["RenderingEngine"]);
+            connectionInfo.RenderingEngine = Enum.TryParse(dataRow["RenderingEngine"] as string, out HTTPBase.RenderingEngine engine)
+                ? engine
+                : HTTPBase.RenderingEngine.EdgeChromium;
             if (dataRow.Table.Columns.Contains("TerminalBackend") && Enum.TryParse(Convert.ToString(dataRow["TerminalBackend"]), out TerminalBackend terminalBackend))
                 connectionInfo.TerminalBackend = terminalBackend;
             connectionInfo.Resolution = Enum.TryParse<RDPResolutions>((string)dataRow["Resolution"], true, out var resolution)

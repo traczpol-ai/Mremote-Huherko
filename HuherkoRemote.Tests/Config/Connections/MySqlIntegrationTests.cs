@@ -220,6 +220,7 @@ public class MySqlIntegrationTests
         Assert.That((loaded.Name, loaded.Hostname, loaded.Domain), Is.EqualTo(("old", "host.example", "FIRMA")));
         Assert.That(loaded.Password, Is.EqualTo("made-up password"));
         Assert.That(loaded.RedirectDiskDrives, Is.EqualTo(HuherkoRemote.Connection.Protocol.RDP.RDPDiskDrives.Local));
+        Assert.That(loaded.RenderingEngine, Is.EqualTo(HuherkoRemote.Connection.Protocol.Http.HTTPBase.RenderingEngine.EdgeChromium));
 
         ConnectionInfo saved = ConnectionInfoSamples.WithEveryProperty("value");
         Save(saved);

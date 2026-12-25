@@ -28,7 +28,8 @@ internal static class OldSchema
     public static void Create(IDatabaseConnector connector, string name)
     {
         using StreamReader reader = new(typeof(OldSchema).Assembly.GetManifestResourceStream($"OldSchemas.{name}.sql")!);
-        foreach (string batch in Regex.Split(reader.ReadToEnd(), @"^\s*GO\s*$", RegexOptions.Multiline | RegexOptions.IgnoreCase))
+        // One script has a GO behind the closing bracket of a table, which its users had to correct.
+        foreach (string batch in Regex.Split(reader.ReadToEnd(), @"(?:^|(?<=\)))[ \t]*GO[ \t]*\r?$", RegexOptions.Multiline | RegexOptions.IgnoreCase))
             if (!string.IsNullOrWhiteSpace(batch)) Execute(connector, batch);
 
         LegacyRijndaelCryptographyProvider cryptography = new();
@@ -37,7 +38,7 @@ internal static class OldSchema
         Dictionary<string, object> values = new(StringComparer.OrdinalIgnoreCase)
         {
             ["ConstantID"] = Guid.NewGuid().ToString(), ["ParentID"] = "0", ["Name"] = "old", ["Type"] = "Connection", ["PositionID"] = 1, ["Hostname"] = "host.example",
-            ["DomainName"] = "FIRMA", ["Domain"] = "FIRMA", ["Password"] = password, ["RedirectDiskDrives"] = 1, ["LastChange"] = "20240102"
+            ["DomainName"] = "FIRMA", ["Domain"] = "FIRMA", ["Password"] = password, ["RedirectDiskDrives"] = 1, ["RenderingEngine"] = "Gecko", ["LastChange"] = "20240102"
         };
 
         List<string> names = [], literals = [];
