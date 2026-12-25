@@ -206,6 +206,11 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml
             {
                 BlockCipherEngines engine = connectionsRootElement.GetAttributeAsEnum<BlockCipherEngines>("EncryptionEngine");
                 BlockCipherModes mode = connectionsRootElement.GetAttributeAsEnum<BlockCipherModes>("BlockCipherMode");
+                // A number is accepted as a value even if no name belongs to it.
+                if (!Enum.IsDefined(engine))
+                    throw new ConnectionFileFormatException("The EncryptionEngine attribute of the connections file is not known.");
+                if (!Enum.IsDefined(mode))
+                    throw new ConnectionFileFormatException("The BlockCipherMode attribute of the connections file is not known.");
                 int keyDerivationIterations = connectionsRootElement.GetAttributeAsInt("KdfIterations");
                 if (keyDerivationIterations < Pkcs5S2KeyGenerator.MinimumIterations)
                     throw new ConnectionFileFormatException(
