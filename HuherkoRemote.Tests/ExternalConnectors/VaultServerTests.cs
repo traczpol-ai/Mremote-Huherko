@@ -69,9 +69,9 @@ public class VaultServerTests
     }
 
     [Test]
-    public void AKeyFromPasswordstateIsConvertedForPutty([Values(null, "made-up phrase")] string phrase)
+    public void AKeyFromPasswordstateIsConvertedForPutty([Values(null, "made-up phrase")] string phrase, [Values] bool pkcs8)
     {
-        using LocalWebServer server = PasswordstateServer(new { UserName = "anna", Password = "", GenericField1 = Pem(phrase), GenericField3 = phrase });
+        using LocalWebServer server = PasswordstateServer(new { UserName = "anna", Password = "", GenericField1 = Pem(phrase, pkcs8), GenericField3 = phrase });
         SetPasswordstate(server, windowsUser: false);
 
         PasswordstateInterface.FetchSecretFromServer("42", out _, out _, out _, out string key);
@@ -144,9 +144,9 @@ public class VaultServerTests
     }
 
     [Test]
-    public void AKeyFromSecretServerIsConvertedForPutty([Values(null, "made-up phrase")] string phrase)
+    public void AKeyFromSecretServerIsConvertedForPutty([Values(null, "made-up phrase")] string phrase, [Values] bool pkcs8)
     {
-        string pem = Pem(phrase);
+        string pem = Pem(phrase, pkcs8);
         using LocalWebServer server = SecretServerWith([("Private Key", "*** Not Valid For Display ***"), ("Private Key Passphrase", phrase ?? "")], keyFile: pem);
         SetSecretServer(server);
 
@@ -213,9 +213,16 @@ public class VaultServerTests
     private static void Set(Type data, string field, object value) =>
         (data.GetField(field) ?? throw new MissingFieldException(data.Name, field)).SetValue(null, value);
 
-    /// <summary>The key in the format of OpenSSL, encrypted if there is a phrase.</summary>
-    private static string Pem(string phrase)
+    /// <summary>The key in PKCS#8 or the older format of OpenSSL, encrypted if there is a phrase.</summary>
+    private static string Pem(string phrase, bool pkcs8)
     {
+        if (pkcs8)
+        {
+            return phrase == null
+                ? Key.ExportPkcs8PrivateKeyPem()
+                : Key.ExportEncryptedPkcs8PrivateKeyPem(phrase, new PbeParameters(PbeEncryptionAlgorithm.Aes256Cbc, HashAlgorithmName.SHA256, 10_000));
+        }
+
         using StringWriter text = new();
         using PemWriter writer = new(text);
         object privateKey = DotNetUtilities.GetRsaKeyPair(Key).Private;
