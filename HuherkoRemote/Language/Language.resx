@@ -713,6 +713,24 @@ See the Microsoft Support article at http://support.microsoft.com/kb/811833 for 
   <data name="ImportFromFile" xml:space="preserve">
     <value>Import from &amp;File...</value>
   </data>
+  <data name="RdmImportEntriesSkipped" xml:space="preserve">
+    <value>Entries of the Remote Desktop Manager file that were not imported: {0}</value>
+  </data>
+  <data name="RdmImportInvalidHost" xml:space="preserve">
+    <value>the host name "{0}" is missing or not valid</value>
+  </data>
+  <data name="RdmImportMissingColumn" xml:space="preserve">
+    <value>The file has no "{0}" column. Export the entries from Remote Desktop Manager as CSV, separated by commas.</value>
+  </data>
+  <data name="RdmImportUnclosedQuote" xml:space="preserve">
+    <value>The CSV file has a quotation mark that is never closed.</value>
+  </data>
+  <data name="RdmImportUnsupportedType" xml:space="preserve">
+    <value>the connection type "{0}" is not supported</value>
+  </data>
+  <data name="RdmImportWrongFieldCount" xml:space="preserve">
+    <value>the number of fields does not match the header</value>
+  </data>
   <data name="ImportPortScan" xml:space="preserve">
     <value>Import from Port Scan</value>
   </data>

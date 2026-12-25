@@ -898,6 +898,60 @@ namespace HuherkoRemote.Resources.Language {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Entries of the Remote Desktop Manager file that were not imported: {0}
+        /// </summary>
+        internal static string RdmImportEntriesSkipped {
+            get {
+                return ResourceManager.GetString("RdmImportEntriesSkipped", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to the host name "{0}" is missing or not valid
+        /// </summary>
+        internal static string RdmImportInvalidHost {
+            get {
+                return ResourceManager.GetString("RdmImportInvalidHost", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The file has no "{0}" column. Export the entries from Remote Desktop Manager as CSV, separated by commas.
+        /// </summary>
+        internal static string RdmImportMissingColumn {
+            get {
+                return ResourceManager.GetString("RdmImportMissingColumn", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The CSV file has a quotation mark that is never closed.
+        /// </summary>
+        internal static string RdmImportUnclosedQuote {
+            get {
+                return ResourceManager.GetString("RdmImportUnclosedQuote", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to the connection type "{0}" is not supported
+        /// </summary>
+        internal static string RdmImportUnsupportedType {
+            get {
+                return ResourceManager.GetString("RdmImportUnsupportedType", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to the number of fields does not match the header
+        /// </summary>
+        internal static string RdmImportWrongFieldCount {
+            get {
+                return ResourceManager.GetString("RdmImportWrongFieldCount", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Wake up (Wake-on-LAN).
         /// </summary>
         internal static string WakeOnLan {
