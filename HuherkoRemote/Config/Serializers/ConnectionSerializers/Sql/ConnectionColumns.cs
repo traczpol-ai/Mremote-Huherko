@@ -21,6 +21,9 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
         /// <summary>Encrypted with the same key as the passwords.</summary>
         private const string Secret = nameof(ConnectionInfo.RDGatewayAccessToken);
 
+        /// <summary>For the option of the clipboard in VNC connections. It stays NULL until there is a property for it.</summary>
+        private const string Reserved = "VNCRedirectClipboard";
+
         private static readonly PropertyInfo[] Values = Properties(typeof(ConnectionInfo),
             nameof(ConnectionInfo.Color),
             nameof(ConnectionInfo.TabColor),
@@ -61,6 +64,9 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
                 Add(property.Name, property.PropertyType == typeof(bool) ? typeof(bool) : typeof(string));
             foreach (PropertyInfo property in InheritanceFlags)
                 Add(InheritPrefix + property.Name, typeof(bool));
+            // Not used yet. The data adapter needs every column of the database here.
+            Add(Reserved, typeof(bool));
+            Add(InheritPrefix + Reserved, typeof(bool));
 
             void Add(string name, Type type)
             {
