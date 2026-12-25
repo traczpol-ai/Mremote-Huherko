@@ -2447,6 +2447,24 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The database has the table tblCons, but the table tblRoot, which says whether the connections have a password, is missing, empty or not accessible to this user. Nothing was changed. Check the permissions of the user, or restore the database from a backup..
+        /// </summary>
+        internal static string ErrorDatabaseIncomplete {
+            get {
+                return ResourceManager.GetString("ErrorDatabaseIncomplete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Another user or program is creating or upgrading the tables of the database. Try again in a moment..
+        /// </summary>
+        internal static string ErrorDatabaseSetupLocked {
+            get {
+                return ResourceManager.GetString("ErrorDatabaseSetupLocked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The connection list could not be saved..
         /// </summary>
         internal static string ErrorConnectionListSaveFailed {

@@ -550,6 +550,12 @@ Utworzono nowy plik połączeń.</value>
   <data name="ErrorConnectionListLocked" xml:space="preserve">
     <value>Lista połączeń nie została zapisana, ponieważ inny użytkownik lub program zmienia ją w bazie danych. Spróbuj ponownie za chwilę.</value>
   </data>
+  <data name="ErrorDatabaseIncomplete" xml:space="preserve">
+    <value>Baza danych zawiera tabelę tblCons, ale tabeli tblRoot, która mówi, czy połączenia mają hasło, brakuje, jest pusta lub ten użytkownik nie ma do niej dostępu. Niczego nie zmieniono. Sprawdź uprawnienia użytkownika lub przywróć bazę z kopii zapasowej.</value>
+  </data>
+  <data name="ErrorDatabaseSetupLocked" xml:space="preserve">
+    <value>Inny użytkownik lub program tworzy albo aktualizuje tabele bazy danych. Spróbuj ponownie za chwilę.</value>
+  </data>
   <data name="ErrorConnectionListSaveFailed" xml:space="preserve">
     <value>Nie można zapisać listy połączeń.</value>
   </data>

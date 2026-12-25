@@ -95,6 +95,79 @@ public class MySqlIntegrationTests
         }
     }
 
+    [Test]
+    public void FirstStartsAtTheSameTimeMakeOneDatabase()
+    {
+        for (int round = 0; round < 5; round++)
+        {
+            Task.WaitAll(Enumerable.Range(0, 6).Select(user => Task.Run(() =>
+            {
+                if (user < 2) Load();
+                else Save($"user{user}", 20);
+            })).ToArray());
+
+            Assert.That(Owners(), Has.Count.EqualTo(1), $"round {round}");
+            Assert.That(Count("tblCons"), Is.EqualTo(20), $"round {round}");
+            Assert.That(Count("tblRoot"), Is.EqualTo(1), $"round {round}");
+            Execute(_database, "DROP TABLE tblCons, tblRoot, tblUpdate");
+        }
+    }
+
+    [Test]
+    public void ConnectionsWithoutTheRootTableAreNeverDeleted()
+    {
+        Save("kept", 2);
+        Execute(_database, "DROP TABLE tblRoot");
+
+        Assert.Throws<InvalidOperationException>(() => Load());
+        Assert.Throws<InvalidOperationException>(() => Save("lost", 2));
+
+        Assert.That(Owners(), Is.EqualTo(new[] { "kept" }));
+    }
+
+    [Test]
+    public void ConnectionsWithoutTheRootRowAreOnlyReplacedByASave()
+    {
+        Save("kept", 2);
+        Execute(_database, "DELETE FROM tblRoot");
+
+        Assert.Throws<InvalidOperationException>(() => Load());
+        Assert.That(Count("tblRoot"), Is.Zero);
+        Assert.That(Owners(), Is.EqualTo(new[] { "kept" }));
+
+        Save("later", 1);
+        Assert.That(Load(), Is.EqualTo(new[] { "later 0" }));
+    }
+
+    [Test]
+    public void AnInterruptedCreationIsCompleted()
+    {
+        Load();
+        Execute(_database, "DROP TABLE tblRoot, tblUpdate");
+
+        Save("first", 1);
+
+        Assert.That(Load(), Is.EqualTo(new[] { "first 0" }));
+    }
+
+    [Test]
+    public void UpgradesAtTheSameTimeHappenOnce()
+    {
+        Save("kept", 1);
+        Execute(_database, "ALTER TABLE tblCons DROP COLUMN RedirectWebAuthn, DROP COLUMN InheritRedirectWebAuthn, DROP COLUMN TerminalBackend, DROP COLUMN InheritTerminalBackend, DROP COLUMN PluginData");
+        Execute(_database, "UPDATE tblRoot SET ConfVersion = '3.0'");
+        int before = Runtime.MessageCollector.Messages.Count();
+
+        Task<List<string>>[] clients = Enumerable.Range(0, 4).Select(_ => Task.Run(Load)).ToArray();
+        Task.WaitAll(clients);
+
+        Assert.That(clients.Select(client => client.Result.Single()), Is.All.EqualTo("kept 0"));
+        Assert.That(Runtime.MessageCollector.Messages.Skip(before).Where(message => message.Class == HuherkoRemote.Messages.MessageClass.ErrorMsg).Select(message => message.Text), Is.Empty);
+        Assert.That(Execute(_database, "SELECT ConfVersion FROM tblRoot"), Is.EqualTo("3.3"));
+        Save("later", 1);
+        Assert.That(Load(), Is.EqualTo(new[] { "later 0" }));
+    }
+
     // As in the SQL Server tests: the client holds a row in the middle and then puts the later ones first. It must not become
     // the victim of a deadlock because of our save, which waits meanwhile.
     [Test]

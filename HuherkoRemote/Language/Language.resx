@@ -556,6 +556,12 @@ Starting with new connections file.</value>
   <data name="ErrorConnectionListLocked" xml:space="preserve">
     <value>The connection list was not saved, because another user or program is changing it in the database. Try again in a moment.</value>
   </data>
+  <data name="ErrorDatabaseIncomplete" xml:space="preserve">
+    <value>The database has the table tblCons, but the table tblRoot, which says whether the connections have a password, is missing, empty or not accessible to this user. Nothing was changed. Check the permissions of the user, or restore the database from a backup.</value>
+  </data>
+  <data name="ErrorDatabaseSetupLocked" xml:space="preserve">
+    <value>Another user or program is creating or upgrading the tables of the database. Try again in a moment.</value>
+  </data>
   <data name="ErrorConnectionListSaveFailed" xml:space="preserve">
     <value>The connection list could not be saved.</value>
   </data>
