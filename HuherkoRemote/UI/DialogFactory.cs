@@ -20,6 +20,7 @@ namespace HuherkoRemote.UI
             {
                 Title = "",
                 CheckFileExists = true,
+                RestoreDirectory = true,
                 InitialDirectory = ConnectionsFileInfo.DefaultConnectionsPath,
                 Filter = Language.FilterConnectionsXml + @"|*.xml|" + Language.FilterAll + @"|*.*"
             };
@@ -89,6 +90,7 @@ namespace HuherkoRemote.UI
             return new SaveFileDialog
             {
                 CheckPathExists = true,
+                RestoreDirectory = true,
                 InitialDirectory = ConnectionsFileInfo.DefaultConnectionsPath,
                 FileName = ConnectionsFileInfo.DefaultConnectionsFile,
                 OverwritePrompt = true,
