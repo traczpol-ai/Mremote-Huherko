@@ -1,10 +1,13 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using HuherkoRemote.App;
 using HuherkoRemote.App.Info;
 using HuherkoRemote.UI.Forms;
 using System.IO;
 using System.Xml;
 using HuherkoRemote.Messages;
+using HuherkoRemote.Resources.Language;
 using HuherkoRemote.Security;
 using HuherkoRemote.Tools;
 using HuherkoRemote.UI.Controls;
@@ -41,74 +44,89 @@ namespace HuherkoRemote.Config.Settings
  Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), SettingsFileInfo.DataFolderName, SettingsFileInfo.ExtAppsFilesName);
 #endif
             string newPath = Path.Combine(SettingsFileInfo.SettingsPath, SettingsFileInfo.ExtAppsFilesName);
-            XmlDocument xDom;
-            if (File.Exists(newPath))
-            {
-                _messageCollector.AddMessage(MessageClass.InformationMsg, $"Loading External Apps from: {newPath}",
-                                             true);
-                xDom = SecureXmlHelper.LoadXmlFromFile(newPath);
-            }
+            string path = newPath;
 #if !PORTABLE
-			else if (File.Exists(oldPath))
-			{
-                _messageCollector.AddMessage(MessageClass.InformationMsg, $"Loading External Apps from: {oldPath}", true);
-                xDom = SecureXmlHelper.LoadXmlFromFile(oldPath);
-
-			}
+            if (!File.Exists(newPath) && File.Exists(oldPath))
+                path = oldPath;
 #endif
-            else
+            if (!File.Exists(path))
             {
                 _messageCollector.AddMessage(MessageClass.WarningMsg, "Loading External Apps failed: Could not FIND file!");
                 return;
             }
 
-            if (xDom.DocumentElement == null)
-            {
-                _messageCollector.AddMessage(MessageClass.WarningMsg, "Loading External Apps failed: Could not LOAD file!");
-                return;
-            }
-
-            foreach (XmlElement xEl in xDom.DocumentElement.ChildNodes)
-            {
-                ExternalTool extA = new()
-                {
-                    DisplayName = xEl.Attributes["DisplayName"].Value,
-                    FileName = xEl.Attributes["FileName"].Value,
-                    Arguments = xEl.Attributes["Arguments"].Value
-                };
-
-                if (xEl.HasAttribute("Category"))
-                    extA.Category = xEl.Attributes["Category"].Value;
-
-                // check before, since old save files won't have this set
-                if (xEl.HasAttribute("WorkingDir"))
-                    extA.WorkingDir = xEl.Attributes["WorkingDir"].Value;
-                if (xEl.HasAttribute("RunElevated"))
-                    extA.RunElevated = bool.Parse(xEl.Attributes["RunElevated"].Value);
-
-                if (xEl.HasAttribute("WaitForExit"))
-                {
-                    extA.WaitForExit = bool.Parse(xEl.Attributes["WaitForExit"].Value);
-                }
-
-                if (xEl.HasAttribute("TryToIntegrate"))
-                {
-                    extA.TryIntegrate = bool.Parse(xEl.Attributes["TryToIntegrate"].Value);
-                }
-
-                if (xEl.HasAttribute("ShowOnToolbar"))
-                {
-                    extA.ShowOnToolbar = bool.Parse(xEl.Attributes["ShowOnToolbar"].Value);
-                }
-
-                _messageCollector.AddMessage(MessageClass.InformationMsg,
-                                             $"Adding External App: {extA.DisplayName} {extA.FileName} {extA.Arguments}",
-                                             true);
-                Runtime.ExternalToolsService.ExternalTools.Add(extA);
-            }
+            _messageCollector.AddMessage(MessageClass.InformationMsg, $"Loading External Apps from: {path}", true);
+            Load(path, Runtime.ExternalToolsService, _messageCollector);
 
             _externalToolsToolStrip.SwitchToolBarText(Properties.Settings.Default.ExtAppsTBShowText);
             _externalToolsToolStrip.AddExternalToolsToToolBar();
         }
+
+        /// <summary>
+        /// Adds the tools in the file to the service: all of them, or none when the file cannot be read.
+        /// The service then remembers the file, so that saving does not replace it with an empty list.
+        /// </summary>
+        internal static void Load(string path, ExternalToolsService service, MessageCollector messageCollector)
+        {
+            List<ExternalTool> tools;
+            try
+            {
+                tools = Read(path);
+            }
+            catch (Exception ex) when (ex is XmlException or InvalidDataException or IOException or UnauthorizedAccessException)
+            {
+                service.UnreadableFile = path;
+                messageCollector.AddExceptionMessage(string.Format(Language.ExternalToolsFileUnreadable, path), ex, logOnly: false);
+                return;
+            }
+
+            service.UnreadableFile = null;
+            foreach (ExternalTool extA in tools)
+            {
+                messageCollector.AddMessage(MessageClass.InformationMsg,
+                                             $"Adding External App: {extA.DisplayName} {extA.FileName} {extA.Arguments}",
+                                             true);
+                service.ExternalTools.Add(extA);
+            }
+        }
+
+        private static List<ExternalTool> Read(string path)
+        {
+            List<ExternalTool> tools = [];
+            foreach (XmlElement xEl in SecureXmlHelper.LoadXmlFromFile(path).DocumentElement!.ChildNodes.OfType<XmlElement>())
+            {
+                ExternalTool extA = new()
+                {
+                    DisplayName = Required(xEl, "DisplayName"),
+                    FileName = Required(xEl, "FileName"),
+                    Arguments = Required(xEl, "Arguments")
+                };
+
+                if (xEl.HasAttribute("Category"))
+                    extA.Category = xEl.GetAttribute("Category");
+
+                // check before, since old save files won't have this set
+                if (xEl.HasAttribute("WorkingDir"))
+                    extA.WorkingDir = xEl.GetAttribute("WorkingDir");
+                if (xEl.HasAttribute("RunElevated"))
+                    extA.RunElevated = Flag(xEl, "RunElevated");
+                if (xEl.HasAttribute("WaitForExit"))
+                    extA.WaitForExit = Flag(xEl, "WaitForExit");
+                if (xEl.HasAttribute("TryToIntegrate"))
+                    extA.TryIntegrate = Flag(xEl, "TryToIntegrate");
+                if (xEl.HasAttribute("ShowOnToolbar"))
+                    extA.ShowOnToolbar = Flag(xEl, "ShowOnToolbar");
+
+                tools.Add(extA);
+            }
+
+            return tools;
+        }
+
+        private static string Required(XmlElement tool, string name) =>
+            tool.HasAttribute(name) ? tool.GetAttribute(name) : throw new InvalidDataException($"A tool has no {name}.");
+
+        private static bool Flag(XmlElement tool, string name) =>
+            bool.TryParse(tool.GetAttribute(name), out bool value) ? value : throw new InvalidDataException($"{name} of a tool is neither True nor False.");
     }
 }
