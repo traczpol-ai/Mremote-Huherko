@@ -109,7 +109,7 @@ public class SqlServerIntegrationTests(string driver)
             ConnectionInfoSamples.AssertSameProperties(plain, loaded[plain.ConstantID]);
             ConnectionInfoSamples.AssertSameInheritance(saved, loaded[saved.ConstantID]);
             ConnectionInfoSamples.AssertSameInheritance(inheriting, loaded[inheriting.ConstantID]);
-            Assert.That(Query("SELECT RDGatewayAccessToken FROM tblCons WHERE RDGatewayAccessToken <> ''"), Does.Not.Contain(saved.RDGatewayAccessToken));
+            Assert.That(Query("SELECT CAST(RDGatewayAccessToken AS varchar(4000)) FROM tblCons WHERE RDGatewayAccessToken <> ''"), Does.Not.Contain(saved.RDGatewayAccessToken));
         });
     }
 
