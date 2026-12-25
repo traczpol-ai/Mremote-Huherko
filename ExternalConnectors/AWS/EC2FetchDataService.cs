@@ -4,43 +4,20 @@ namespace ExternalConnectors.AWS
 {
     public class EC2FetchDataService
     {
-        private static DateTime lastFetch;
-        private static List<InstanceInfo>? lastData;
+        /// <summary>Replaced by tests.</summary>
+        internal static Ec2InstanceCache Instances { get; set; } = new((keyId, secret, region) => new Ec2Client(keyId, secret, region));
 
         /// <summary>Encrypts a secret key that an earlier version stored as plain text, even if it is not used any more.</summary>
         public static void ProtectStoredKey() => AWSConnectionData.ProtectStoredKey(Registry.CurrentUser, ConnectorRegistryKey.Path("AWS"));
 
-        // input must be in format "AWSAPI:instanceid" where instanceid is the ec2 instance id, e.g. i-066f750a76c97583d
-        public static async Task<string> GetEC2InstanceDataAsync(string input, string region)
+        /// <summary>Asks for the access key if necessary and looks up an instance, such as i-066f750a76c97583d.</summary>
+        /// <returns>Null if the region does not have the instance.</returns>
+        public static async Task<InstanceInfo?> FindInstanceAsync(string instanceId, string region)
         {
-            // get secret id
-            if (!input.StartsWith("AWSAPI:"))
-                throw new Exception("calling this function requires AWSAPI: input");
-            string InstanceID = input[7..];
-
-            // init connection credentials, display popup if necessary
             AWSConnectionData.Init();
-            var alldata = await GetEC2IPDataAsync(region);
-            var found = alldata.Where(x => x.InstanceId == InstanceID).SingleOrDefault();
-            return (found == null) ? "" : found.PublicIP;
+            List<InstanceInfo> instances = await Instances.GetAsync(AWSConnectionData.awsKeyID, AWSConnectionData.awsKey, region);
+            return instances.SingleOrDefault(instance => instance.InstanceId == instanceId);
         }
-
-        private static async Task<List<InstanceInfo>> GetEC2IPDataAsync(string region)
-        {
-            // caching
-            TimeSpan timeSpan = DateTime.Now - lastFetch;
-            if (timeSpan.TotalMinutes < 1 && lastData != null)
-                return lastData;
-
-            // The region of the connection has never had an effect here: the client was always made for this one.
-            using Ec2Client client = new(AWSConnectionData.awsKeyID, AWSConnectionData.awsKey, "eu-central-1");
-            List<InstanceInfo> instanceList = await client.DescribeInstancesAsync();
-
-            lastData = instanceList.OrderBy(x => x.Name).ToList();
-            lastFetch = DateTime.Now;
-            return lastData;
-        }
-
 
         public static class AWSConnectionData
         {
@@ -49,7 +26,6 @@ namespace ExternalConnectors.AWS
 
             public static string awsKeyID = "";
             public static string awsKey = "";
-            //public static string _region = "eu-central-1";
 
             public static void Init()
             {
@@ -59,9 +35,6 @@ namespace ExternalConnectors.AWS
                 using RegistryKey key = ConnectorRegistryKey.Open("AWS", @"SOFTWARE\mRemoteAWSInterface");
                 using AWSConnectionForm f = new();
                 (f.tbAccesKeyID.Text, f.tbAccesKey.Text) = Load(key);
-                //f.tbRegion.Text = "" + key.GetValue("Region");
-                //if (f.tbRegion.Text == null || f.tbRegion.Text.Length < 2)
-                //    f.tbRegion.Text = region;
                 _ = f.ShowDialog();
 
                 if (f.DialogResult != DialogResult.OK)
@@ -70,12 +43,10 @@ namespace ExternalConnectors.AWS
                 // store values to memory
                 awsKeyID = f.tbAccesKeyID.Text;
                 awsKey = f.tbAccesKey.Text;
-                //region = f.tbRegion.Text;
 
 
                 // write values to registry
                 Save(key, awsKeyID, awsKey);
-                //key.SetValue("Region", region);
             }
 
             internal static (string KeyId, string Secret) Load(RegistryKey key) =>

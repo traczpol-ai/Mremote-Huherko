@@ -21,6 +21,7 @@
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="HuherkoRemote.Tests" />
+    <InternalsVisibleTo Include="HuherkoRemote.Plugins.AWS.Tests" />
   </ItemGroup>
   <ItemGroup>
     <Compile Update="AWS\AWSConnectionForm.cs" />

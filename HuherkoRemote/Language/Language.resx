@@ -2650,6 +2650,174 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
   <data name="PropertyDescriptionEC2Region" xml:space="preserve">
     <value>fetch aws instance info from this region</value>
   </data>
+  <data name="Ec2DefaultRegionOption" xml:space="preserve">
+    <value>Default AWS region (EC2)</value>
+  </data>
+  <data name="Ec2RegionDefault" xml:space="preserve">
+    <value>Default: {0}</value>
+  </data>
+  <data name="Ec2RegionHelp" xml:space="preserve">
+    <value>The AWS region of the instance. The default region and your own regions are set in Options &gt; Connections.</value>
+  </data>
+  <data name="Ec2CustomRegions" xml:space="preserve">
+    <value>Own AWS regions...</value>
+  </data>
+  <data name="Ec2CustomRegionsHelp" xml:space="preserve">
+    <value>Add a region that is not on the list of the program. Removing one does not change the connections that use it.</value>
+  </data>
+  <data name="Ec2RegionCode" xml:space="preserve">
+    <value>Code, such as eu-central-1:</value>
+  </data>
+  <data name="Ec2RegionName" xml:space="preserve">
+    <value>Name (optional):</value>
+  </data>
+  <data name="Ec2RegionOther" xml:space="preserve">
+    <value>{0} – other</value>
+  </data>
+  <data name="Ec2RegionListed" xml:space="preserve">
+    <value>The region {0} is already on the list.</value>
+  </data>
+  <data name="Ec2RegionInvalid" xml:space="preserve">
+    <value>"{0}" is not the code of an AWS region, such as eu-central-1. Correct the EC2 region of the connection or the default one in Options &gt; Connections.</value>
+  </data>
+  <data name="Ec2RegionInvalidOption" xml:space="preserve">
+    <value>"{0}" is not the code of an AWS region, such as eu-central-1.</value>
+  </data>
+  <data name="Ec2RegionRefused" xml:space="preserve">
+    <value>AWS did not accept the access key in the region {0}. Either the region is not enabled for the account (AWS console, Account, AWS Regions), or the key is wrong. AWS says: {1}</value>
+  </data>
+  <data name="Ec2RegionNoServer" xml:space="preserve">
+    <value>The EC2 server of the region {0} was not found. Check the code of the region and the network connection.</value>
+  </data>
+  <data name="Ec2LookupFailed" xml:space="preserve">
+    <value>The address of the instance {0} could not be read from AWS: {1}</value>
+  </data>
+  <data name="Ec2InstanceNotInRegion" xml:space="preserve">
+    <value>The instance {0} was not found in the region {1}, so the address saved in the connection is used. Check the EC2 region of the connection.</value>
+  </data>
+  <data name="AwsRegion_us_east_1" xml:space="preserve">
+    <value>US East (N. Virginia)</value>
+  </data>
+  <data name="AwsRegion_us_east_2" xml:space="preserve">
+    <value>US East (Ohio)</value>
+  </data>
+  <data name="AwsRegion_us_west_1" xml:space="preserve">
+    <value>US West (N. California)</value>
+  </data>
+  <data name="AwsRegion_us_west_2" xml:space="preserve">
+    <value>US West (Oregon)</value>
+  </data>
+  <data name="AwsRegion_ca_central_1" xml:space="preserve">
+    <value>Canada (Central)</value>
+  </data>
+  <data name="AwsRegion_ca_west_1" xml:space="preserve">
+    <value>Canada West (Calgary)</value>
+  </data>
+  <data name="AwsRegion_mx_central_1" xml:space="preserve">
+    <value>Mexico (Central)</value>
+  </data>
+  <data name="AwsRegion_sa_east_1" xml:space="preserve">
+    <value>South America (São Paulo)</value>
+  </data>
+  <data name="AwsRegion_sa_west_1" xml:space="preserve">
+    <value>South America (Chile)</value>
+  </data>
+  <data name="AwsRegion_eu_central_1" xml:space="preserve">
+    <value>Europe (Frankfurt)</value>
+  </data>
+  <data name="AwsRegion_eu_central_2" xml:space="preserve">
+    <value>Europe (Zurich)</value>
+  </data>
+  <data name="AwsRegion_eu_west_1" xml:space="preserve">
+    <value>Europe (Ireland)</value>
+  </data>
+  <data name="AwsRegion_eu_west_2" xml:space="preserve">
+    <value>Europe (London)</value>
+  </data>
+  <data name="AwsRegion_eu_west_3" xml:space="preserve">
+    <value>Europe (Paris)</value>
+  </data>
+  <data name="AwsRegion_eu_north_1" xml:space="preserve">
+    <value>Europe (Stockholm)</value>
+  </data>
+  <data name="AwsRegion_eu_south_1" xml:space="preserve">
+    <value>Europe (Milan)</value>
+  </data>
+  <data name="AwsRegion_eu_south_2" xml:space="preserve">
+    <value>Europe (Spain)</value>
+  </data>
+  <data name="AwsRegion_il_central_1" xml:space="preserve">
+    <value>Israel (Tel Aviv)</value>
+  </data>
+  <data name="AwsRegion_me_south_1" xml:space="preserve">
+    <value>Middle East (Bahrain)</value>
+  </data>
+  <data name="AwsRegion_me_south_2" xml:space="preserve">
+    <value>Middle East (Saudi Arabia)</value>
+  </data>
+  <data name="AwsRegion_me_central_1" xml:space="preserve">
+    <value>Middle East (UAE)</value>
+  </data>
+  <data name="AwsRegion_af_south_1" xml:space="preserve">
+    <value>Africa (Cape Town)</value>
+  </data>
+  <data name="AwsRegion_ap_east_1" xml:space="preserve">
+    <value>Asia Pacific (Hong Kong)</value>
+  </data>
+  <data name="AwsRegion_ap_east_2" xml:space="preserve">
+    <value>Asia Pacific (Taipei)</value>
+  </data>
+  <data name="AwsRegion_ap_south_1" xml:space="preserve">
+    <value>Asia Pacific (Mumbai)</value>
+  </data>
+  <data name="AwsRegion_ap_south_2" xml:space="preserve">
+    <value>Asia Pacific (Hyderabad)</value>
+  </data>
+  <data name="AwsRegion_ap_southeast_1" xml:space="preserve">
+    <value>Asia Pacific (Singapore)</value>
+  </data>
+  <data name="AwsRegion_ap_southeast_2" xml:space="preserve">
+    <value>Asia Pacific (Sydney)</value>
+  </data>
+  <data name="AwsRegion_ap_southeast_3" xml:space="preserve">
+    <value>Asia Pacific (Jakarta)</value>
+  </data>
+  <data name="AwsRegion_ap_southeast_4" xml:space="preserve">
+    <value>Asia Pacific (Melbourne)</value>
+  </data>
+  <data name="AwsRegion_ap_southeast_5" xml:space="preserve">
+    <value>Asia Pacific (Malaysia)</value>
+  </data>
+  <data name="AwsRegion_ap_southeast_6" xml:space="preserve">
+    <value>Asia Pacific (New Zealand)</value>
+  </data>
+  <data name="AwsRegion_ap_southeast_7" xml:space="preserve">
+    <value>Asia Pacific (Thailand)</value>
+  </data>
+  <data name="AwsRegion_ap_northeast_1" xml:space="preserve">
+    <value>Asia Pacific (Tokyo)</value>
+  </data>
+  <data name="AwsRegion_ap_northeast_2" xml:space="preserve">
+    <value>Asia Pacific (Seoul)</value>
+  </data>
+  <data name="AwsRegion_ap_northeast_3" xml:space="preserve">
+    <value>Asia Pacific (Osaka)</value>
+  </data>
+  <data name="AwsRegion_cn_north_1" xml:space="preserve">
+    <value>China (Beijing)</value>
+  </data>
+  <data name="AwsRegion_cn_northwest_1" xml:space="preserve">
+    <value>China (Ningxia)</value>
+  </data>
+  <data name="AwsRegion_us_gov_east_1" xml:space="preserve">
+    <value>AWS GovCloud (US-East)</value>
+  </data>
+  <data name="AwsRegion_us_gov_west_1" xml:space="preserve">
+    <value>AWS GovCloud (US-West)</value>
+  </data>
+  <data name="AwsRegion_eusc_de_east_1" xml:space="preserve">
+    <value>AWS European Sovereign Cloud (Germany)</value>
+  </data>
   <data name="ACLPermissionsHidden" xml:space="preserve">
     <value>Hidden</value>
     <comment>Permission then option will be hide completly from user</comment>
