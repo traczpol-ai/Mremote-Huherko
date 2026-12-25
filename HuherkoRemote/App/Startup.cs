@@ -9,6 +9,7 @@ using HuherkoRemote.App.Update;
 using HuherkoRemote.Config.Connections.Multiuser;
 using HuherkoRemote.Config.Settings.Registry;
 using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol;
 using HuherkoRemote.Connection.Protocol.Http;
 using HuherkoRemote.Messages;
 using HuherkoRemote.Properties;
@@ -42,6 +43,7 @@ namespace HuherkoRemote.App
             Debug.Print("---------------------------" + Environment.NewLine + "[START] - " + Convert.ToString(DateTime.Now, CultureInfo.InvariantCulture));
             StartupDataLogger startupLogger = new(messageCollector);
             startupLogger.LogStartupData();
+            _ = Task.Run(TemporaryKeyFile.DeleteLeftovers);
             CompatibilityChecker.CheckCompatibility(messageCollector);
             ParseCommandLineArgs(messageCollector);
             IeBrowserEmulation.Register();
