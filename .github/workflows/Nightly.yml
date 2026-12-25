@@ -1,0 +1,25 @@
+# All tests with many more damaged inputs for the parsers, the packages with known vulnerabilities, the licenses, and
+# secrets in the history of all branches. New vulnerabilities and secrets appear without a change of the code.
+name: Nightly security checks
+
+on:
+  schedule:
+    - cron: '23 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A run that takes longer than expected is not joined by a second one.
+concurrency:
+  group: ${{ github.workflow }}-scheduled
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate
+    uses: ./.github/workflows/Validate.yml
+    with:
+      fuzz-iterations: '5000'
+      # Other inputs every night. The log names the seed, which repeats a failure.
+      fuzz-seed: ${{ format('{0}', github.run_number) }}
