@@ -632,7 +632,7 @@ namespace HuherkoRemote.UI.Controls
             _cMenTreeConnectWithOptionsConnectInFullscreen.Enabled = false;
             _cMenTreeConnectWithOptionsConnectToConsoleSession.Enabled = false;
 
-            bool hasOpenConnections = containerInfo.Children.Any(child => child.OpenConnections.Count > 0);
+            bool hasOpenConnections = containerInfo.GetRecursiveChildList().Any(child => child.OpenConnections.Count > 0);
             _cMenTreeDisconnect.Enabled = hasOpenConnections;
 
             _cMenTreeWakeOnLan.Enabled = false;
@@ -883,24 +883,14 @@ namespace HuherkoRemote.UI.Controls
                     }
                 }
                 
-                ContainerInfo nodeAsContainer = connectionInfo as ContainerInfo;
-                if (nodeAsContainer != null)
-                {
-                    foreach (ConnectionInfo child in nodeAsContainer.Children)
-                    {
-                        for (int i = 0; i <= child.OpenConnections.Count - 1; i++)
-                        {
-                            child.OpenConnections[i].Disconnect();
-                        }
-                    }
-                }
-                else
-                {
-                    for (int i = 0; i <= connectionInfo.OpenConnections.Count - 1; i++)
-                    {
-                        connectionInfo.OpenConnections[i].Disconnect();
-                    }
-                }
+                // A folder includes its subfolders, as when connecting.
+                IEnumerable<ConnectionInfo> connections = connectionInfo is ContainerInfo folder
+                    ? folder.GetRecursiveChildList()
+                    : [connectionInfo];
+
+                // Copied first, because a session that ends leaves the list.
+                foreach (ProtocolBase session in connections.SelectMany(connection => connection.OpenConnections.Cast<ProtocolBase>()).ToArray())
+                    session.Disconnect();
             }
             catch (Exception ex)
             {
