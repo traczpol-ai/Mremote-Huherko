@@ -27,7 +27,9 @@ public class PluginServiceTests
         CompatibleToolWindowPlugin.InitializeCount = 0;
         IncompatibleToolWindowPlugin.InitializeCount = 0;
         CompatibleConnectionPlugin.InitializeCount = 0;
+        CompatibleToolWindowPlugin.CreateCount = 0;
         Settings.Default.DisabledPlugins = string.Empty;
+        Settings.Default.DisabledPluginFiles = string.Empty;
         Settings.Default.PluginFolderPath = string.Empty;
         Settings.Default.PluginPanelAssignments = string.Empty;
     }
@@ -78,6 +80,81 @@ public class PluginServiceTests
         Assert.That(plugins.OfType<IConnectionAddressResolverPlugin>().Any(plugin => plugin.Id == CompatibleConnectionPlugin.PluginId), Is.True);
         Assert.That(plugins.OfType<ITreeContextActionPlugin>().Any(plugin => plugin.Id == CompatibleConnectionPlugin.PluginId), Is.True);
         Assert.That(CompatibleConnectionPlugin.InitializeCount, Is.EqualTo(1));
+    }
+
+    private static readonly string[] ThisFile = [Assembly.GetExecutingAssembly().Location];
+
+    [Test]
+    public void AFileWithNothingButDisabledPluginsIsNotUsedAgain()
+    {
+        PluginService first = new();
+        first.LoadPlugins(ThisFile);
+        string[] all = first.Plugins.Select(plugin => plugin.Id).ToArray();
+        Assert.That(all, Does.Contain(CompatibleToolWindowPlugin.PluginId));
+        Settings.Default.DisabledPlugins = string.Join(";", all);
+        CompatibleToolWindowPlugin.CreateCount = CompatibleToolWindowPlugin.InitializeCount = 0;
+
+        // The options of an earlier version do not know the file yet.
+        PluginService learning = new();
+        learning.LoadPlugins(ThisFile);
+        Assert.That(learning.Plugins, Is.Empty);
+        Assert.That(CompatibleToolWindowPlugin.InitializeCount, Is.Zero);
+        Assert.That(CompatibleToolWindowPlugin.CreateCount, Is.EqualTo(1));
+
+        PluginService next = new();
+        next.LoadPlugins(ThisFile);
+        Assert.That(next.Plugins, Is.Empty);
+        Assert.That(CompatibleToolWindowPlugin.CreateCount, Is.EqualTo(1));
+        // The options still show the plugins, so that they can be enabled again.
+        Assert.That(next.GetPluginCatalog().Select(entry => entry.PluginId), Is.EquivalentTo(all));
+        Assert.That(next.GetPluginCatalog().Select(entry => entry.IsEnabled), Has.None.True);
+        Assert.That(next.GetPluginCatalog().Single(entry => entry.PluginId == CompatibleToolWindowPlugin.PluginId).Version, Is.EqualTo("1.0.0"));
+
+        Settings.Default.DisabledPlugins = "";
+        next.LoadPlugins(ThisFile);
+        Assert.That(next.Plugins.Select(plugin => plugin.Id), Is.EquivalentTo(all));
+        Assert.That(Settings.Default.DisabledPluginFiles, Is.Empty);
+    }
+
+    [Test]
+    public void ADisabledFileIsNotEvenOpened()
+    {
+        string file = Path.Combine(Path.GetTempPath(), $"huherko-{Guid.NewGuid():N}.dll");
+        Settings.Default.DisabledPlugins = "Tests.Broken";
+        Settings.Default.DisabledPluginFiles = $$"""{"{{Path.GetFileName(file)}}":[{"PluginId":"Tests.Broken","DisplayName":"Tests.Broken","Version":"2.0","IsEnabled":false}]}""";
+        int before = Runtime.MessageCollector.Messages.Count();
+
+        // The file does not exist, so opening it would be an error.
+        PluginService service = new();
+        service.LoadPlugins([file]);
+
+        Assert.That(Runtime.MessageCollector.Messages.Skip(before).Select(message => message.Class), Is.All.EqualTo(MessageClass.InformationMsg));
+        Assert.That(service.GetPluginCatalog(), Is.EqualTo(new[] { new PluginCatalogEntry("Tests.Broken", "Tests.Broken", "2.0", false) }));
+    }
+
+    [Test]
+    public void ADisabledPluginBesideAnEnabledOneIsNotInitialized()
+    {
+        Settings.Default.DisabledPlugins = CompatibleToolWindowPlugin.PluginId;
+        PluginService service = new();
+
+        service.LoadPlugins(ThisFile);
+
+        Assert.That(service.Plugins.Select(plugin => plugin.Id), Does.Contain(CompatibleConnectionPlugin.PluginId).And.Not.Contain(CompatibleToolWindowPlugin.PluginId));
+        Assert.That(CompatibleToolWindowPlugin.InitializeCount, Is.Zero);
+        Assert.That(service.GetPluginCatalog().Single(entry => entry.PluginId == CompatibleToolWindowPlugin.PluginId).IsEnabled, Is.False);
+        Assert.That(Settings.Default.DisabledPluginFiles, Is.Empty);
+    }
+
+    [Test]
+    public void AnUnreadableListOfDisabledFilesIsIgnored()
+    {
+        Settings.Default.DisabledPluginFiles = "not json";
+        PluginService service = new();
+
+        service.LoadPlugins(ThisFile);
+
+        Assert.That(service.Plugins, Is.Not.Empty);
     }
 
     [Test]
@@ -284,6 +361,9 @@ public class PluginServiceTests
     {
         public const string PluginId = "Tests.Compatible";
         public static int InitializeCount { get; set; }
+        public static int CreateCount { get; set; }
+
+        public CompatibleToolWindowPlugin() => CreateCount++;
 
         public string Id => PluginId;
         public string DisplayName => "Compatible";
