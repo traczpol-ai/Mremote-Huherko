@@ -192,7 +192,7 @@ public class GeneralPolicyTests
         IMessageWriter writer = Substitute.For<IMessageWriter>();
         MessageTypeFilterDecorator filter = new(options, writer);
         foreach (MessageClass messageClass in Enum.GetValues<MessageClass>())
-            filter.Write(new Message(messageClass, "text"));
+            filter.Write(new HuherkoRemote.Messages.Message(messageClass, "text"));
         return writer.ReceivedCalls().Count();
     }
 
