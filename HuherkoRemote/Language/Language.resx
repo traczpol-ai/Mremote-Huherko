@@ -369,6 +369,9 @@
   <data name="CommandLineArgsCouldNotBeParsed" xml:space="preserve">
     <value>Couldn't parse command line args!</value>
   </data>
+  <data name="CommandLineConnectionsFileNotFound" xml:space="preserve">
+    <value>The connections file from the command line was not found: {0}</value>
+  </data>
   <data name="CommandOpenConnectionFile" xml:space="preserve">
     <value>&amp;Open a connection file</value>
   </data>

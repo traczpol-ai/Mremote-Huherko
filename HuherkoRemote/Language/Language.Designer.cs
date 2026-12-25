@@ -231,6 +231,14 @@ namespace HuherkoRemote.Resources.Language {
             }
         }
         
+        ///   Looks up a localized string similar to The connections file from the command line was not found: {0}
+        /// </summary>
+        internal static string CommandLineConnectionsFileNotFound {
+            get {
+                return ResourceManager.GetString("CommandLineConnectionsFileNotFound", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Minimise.
         /// </summary>
