@@ -179,9 +179,10 @@ public class ScpRealServerTests
         file.AssertReleased();
     }
 
-    // What the unchanged plugin relies on: it calls ScpClient.Upload and waits for it.
+    // Why the plugin watches the upload itself. Depending on the version and on the server, ScpClient.Upload either never returns
+    // or throws. It must not return as if the file had arrived.
     [Test]
-    public void TheLibraryUploadDoesNotReturnWhenTheConnectionBreaksBeforeTheConfirmation()
+    public void TheLibraryUploadDoesNotSucceedWhenTheConnectionBreaksBeforeTheConfirmation()
     {
         using TemporaryFile file = new(SmallFileBytes);
         using InterruptingProxy proxy = new(_host, _port, ForwardedOfSmallFile, stall: false);
@@ -206,11 +207,11 @@ public class ScpRealServerTests
 
         Assert.That(proxy.Interrupted.Wait(TimeSpan.FromMinutes(1)), Is.True);
         bool returned = thread.Join(TimeSpan.FromSeconds(30));
-        TestContext.Progress.WriteLine($"returned: {returned}, connected: {client.IsConnected}, error: {failure?.Message}");
-        Assert.That(returned, Is.False, "The library upload ended; the defect was not reproduced.");
-        Assert.That(file.CanBeOpenedExclusively(), Is.False, "The local file is not held open.");
+        TestContext.Out.WriteLine($"returned: {returned}, connected: {client.IsConnected}, error: {failure?.GetType().Name}: {failure?.Message}");
+        Assert.That(returned && failure == null, Is.False, "The library reported success for an upload that the server did not confirm.");
+        Assert.That(file.CanBeOpenedExclusively(), Is.EqualTo(returned), "The local file is held open as long as the upload runs.");
         client.Dispose();
-        Assert.That(thread.Join(TimeSpan.FromSeconds(10)), Is.False, "Disposing the client ended the upload.");
+        Assert.That(thread.Join(TimeSpan.FromSeconds(10)), Is.EqualTo(returned), "Disposing the client ended the upload.");
         ReportPartialFile(file, remote);
     }
 
