@@ -27,7 +27,6 @@ namespace HuherkoRemote.UI.Window
             this.pbSearch = new HuherkoPictureBox(this.components);
             this.txtSearch = new HuherkoRemote.UI.Controls.HuherkoSearchBox();
             this.searchBoxLayoutPanel = new System.Windows.Forms.TableLayoutPanel();
-            ((System.ComponentModel.ISupportInitialize)(this.ConnectionTree)).BeginInit();
             this.msMain.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbSearch)).BeginInit();
             this.searchBoxLayoutPanel.SuspendLayout();
@@ -37,7 +36,6 @@ namespace HuherkoRemote.UI.Window
             // 
             this.ConnectionTree.AllowDrop = true;
             this.ConnectionTree.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.ConnectionTree.CellEditUseWholeCell = false;
             this.ConnectionTree.ConnectionTreeModel = connectionTreeModel2;
             this.ConnectionTree.Cursor = System.Windows.Forms.Cursors.Default;
             this.ConnectionTree.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -46,7 +44,7 @@ namespace HuherkoRemote.UI.Window
             this.ConnectionTree.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.ConnectionTree.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.None;
             this.ConnectionTree.HideSelection = false;
-            this.ConnectionTree.IsSimpleDragSource = true;
+            this.ConnectionTree.AllowRowDrag = true;
             this.ConnectionTree.LabelEdit = false;
             this.ConnectionTree.Location = new System.Drawing.Point(0, 24);
             this.ConnectionTree.MultiSelect = true;
@@ -59,7 +57,6 @@ namespace HuherkoRemote.UI.Window
             this.ConnectionTree.Size = new System.Drawing.Size(204, 366);
             this.ConnectionTree.TabIndex = 20;
             this.ConnectionTree.UseCompatibleStateImageBehavior = false;
-            this.ConnectionTree.UseOverlays = false;
             this.ConnectionTree.View = System.Windows.Forms.View.Details;
             this.ConnectionTree.VirtualMode = true;
             // 
@@ -199,7 +196,6 @@ namespace HuherkoRemote.UI.Window
             this.TabText = "Connections";
             this.Text = "Connections";
             this.Load += new System.EventHandler(this.Tree_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.ConnectionTree)).EndInit();
             this.msMain.ResumeLayout(false);
             this.msMain.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbSearch)).EndInit();

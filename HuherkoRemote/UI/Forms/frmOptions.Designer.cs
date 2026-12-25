@@ -46,9 +46,8 @@ namespace HuherkoRemote.UI.Forms
             this.splitter2 = new System.Windows.Forms.Splitter();
             this.pnlMain = new System.Windows.Forms.Panel();
             this.lstOptionPages = new HuherkoRemote.UI.Controls.HuherkoListView();
-            this.PageName = new BrightIdeasSoftware.OLVColumn();
+            this.PageName = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
             this.pnlBottom.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.lstOptionPages)).BeginInit();
             this.SuspendLayout();
             // 
             // pnlBottom
@@ -128,7 +127,6 @@ namespace HuherkoRemote.UI.Forms
             // 
             this.lstOptionPages.AllColumns.Add(this.PageName);
             this.lstOptionPages.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.lstOptionPages.CellEditUseWholeCell = false;
             this.lstOptionPages.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.PageName});
             this.lstOptionPages.DecorateLines = true;
@@ -142,7 +140,6 @@ namespace HuherkoRemote.UI.Forms
             this.lstOptionPages.Name = "lstOptionPages";
             this.lstOptionPages.RowHeight = 25;
             this.lstOptionPages.ShowGroups = false;
-            this.lstOptionPages.ShowImagesOnSubItems = true;
             this.lstOptionPages.Size = new System.Drawing.Size(151, 491);
             this.lstOptionPages.TabIndex = 2;
             this.lstOptionPages.TileSize = new System.Drawing.Size(168, 40);
@@ -154,7 +151,6 @@ namespace HuherkoRemote.UI.Forms
             this.PageName.AspectName = "PageName";
             this.PageName.FillsFreeSpace = true;
             this.PageName.Groupable = false;
-            this.PageName.ImageAspectName = "IconImage";
             this.PageName.IsEditable = false;
             // 
             // FrmOptions
@@ -179,7 +175,6 @@ namespace HuherkoRemote.UI.Forms
             this.Load += new System.EventHandler(this.FrmOptions_Load);
             this.Shown += new System.EventHandler(this.FrmOptions_Shown);
             this.pnlBottom.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.lstOptionPages)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -193,7 +188,7 @@ namespace HuherkoRemote.UI.Forms
         private System.Windows.Forms.Panel pnlMain;
         private HuherkoButton btnOK;
         private HuherkoButton btnCancel;
-        private BrightIdeasSoftware.OLVColumn PageName;
+        private HuherkoRemote.UI.Controls.ModelList.ModelListColumn PageName;
         private HuherkoButton btnApply;
     }
 }

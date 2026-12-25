@@ -5,7 +5,7 @@ using System.Windows.Forms;
 using HuherkoRemote.Themes;
 using System.Linq;
 using System.Collections.Generic;
-using BrightIdeasSoftware;
+using HuherkoRemote.UI.Controls.ModelList;
 using HuherkoRemote.Properties;
 using HuherkoRemote.App.Info;
 using HuherkoRemote.UI.Dialogs;

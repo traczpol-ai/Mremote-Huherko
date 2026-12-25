@@ -3,8 +3,7 @@
 Huherko Remote is based on mRemoteNG and contains components of other projects. Their copyright notices and licenses follow.
 Nothing here changes these licenses. Open questions about them are in `LICENSE_COMPLIANCE.md` in the source code.
 
-The folder `Licenses` of the application has the texts of the GPL version 2 (`COPYING.txt`), the GPL version 3 (`GPL-3.0.txt`)
-and the Apache License 2.0 (`Apache-2.0.txt`), the license and notice files of each package (`Packages`) and those of other
+The folder `Licenses` of the application has the text of the GPL version 2 (`COPYING.txt`), the license and notice files of each package (`Packages`) and those of other
 components (`components`). `README.txt` there names the license of the program as a whole and the source code.
 
 ## Packages
@@ -48,7 +47,6 @@ also contains the .NET runtime (MIT, .NET Foundation and contributors), whose no
 | Component | License | Copyright |
 |-|-|-|
 | mRemoteNG and mRemote | GPL, see `COPYING.txt` | mRemoteNG Dev Team; 2010-2013 Riley McArdle; 2007-2009 Felix Deimel; contributors in `CREDITS.md` |
-| ObjectListView (folder `ObjectListView`) | GPL-3.0-or-later | 2006-2016 Phillip Piper |
 | PuTTYNG.exe, PuTTY 0.85 changed by the mRemoteNG project | MIT | 1997-2026 Simon Tatham and others |
 | PortableSettingsProvider | MIT | crdx |
 | Command Line Arguments Parser | MIT | 2002 Richard Lopes |

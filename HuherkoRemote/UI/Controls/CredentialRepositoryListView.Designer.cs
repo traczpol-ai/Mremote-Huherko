@@ -15,96 +15,90 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.objectListView1 = new HuherkoRemote.UI.Controls.HuherkoListView();
-            this.olvColumnTitle = ((BrightIdeasSoftware.OLVColumn)(new BrightIdeasSoftware.OLVColumn()));
-            this.olvColumnProvider = ((BrightIdeasSoftware.OLVColumn)(new BrightIdeasSoftware.OLVColumn()));
-            this.olvColumnIsLoaded = ((BrightIdeasSoftware.OLVColumn)(new BrightIdeasSoftware.OLVColumn()));
-            this.olvColumnSource = ((BrightIdeasSoftware.OLVColumn)(new BrightIdeasSoftware.OLVColumn()));
-            this.olvColumnId = ((BrightIdeasSoftware.OLVColumn)(new BrightIdeasSoftware.OLVColumn()));
-            ((System.ComponentModel.ISupportInitialize)(this.objectListView1)).BeginInit();
+            this.listView = new HuherkoRemote.UI.Controls.HuherkoListView();
+            this.columnTitle = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
+            this.columnProvider = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
+            this.columnIsLoaded = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
+            this.columnSource = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
+            this.columnId = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
             this.SuspendLayout();
             // 
-            // objectListView1
+            // listView
             // 
-            this.objectListView1.AllColumns.Add(this.olvColumnTitle);
-            this.objectListView1.AllColumns.Add(this.olvColumnProvider);
-            this.objectListView1.AllColumns.Add(this.olvColumnIsLoaded);
-            this.objectListView1.AllColumns.Add(this.olvColumnSource);
-            this.objectListView1.AllColumns.Add(this.olvColumnId);
-            this.objectListView1.CellEditUseWholeCell = false;
-            this.objectListView1.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
-            this.olvColumnTitle,
-            this.olvColumnProvider,
-            this.olvColumnIsLoaded,
-            this.olvColumnSource,
-            this.olvColumnId});
-            this.objectListView1.CopySelectionOnControlC = false;
-            this.objectListView1.CopySelectionOnControlCUsesDragSource = false;
-            this.objectListView1.Cursor = System.Windows.Forms.Cursors.Default;
-            this.objectListView1.DecorateLines = true;
-            this.objectListView1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.objectListView1.FullRowSelect = true;
-            this.objectListView1.HideSelection = false;
-            this.objectListView1.Location = new System.Drawing.Point(0, 0);
-            this.objectListView1.Name = "objectListView1";
-            this.objectListView1.SelectAllOnControlA = false;
-            this.objectListView1.ShowGroups = false;
-            this.objectListView1.Size = new System.Drawing.Size(308, 171);
-            this.objectListView1.TabIndex = 8;
-            this.objectListView1.UseCompatibleStateImageBehavior = false;
-            this.objectListView1.UseNotifyPropertyChanged = true;
-            this.objectListView1.View = System.Windows.Forms.View.Details;
+            this.listView.AllColumns.Add(this.columnTitle);
+            this.listView.AllColumns.Add(this.columnProvider);
+            this.listView.AllColumns.Add(this.columnIsLoaded);
+            this.listView.AllColumns.Add(this.columnSource);
+            this.listView.AllColumns.Add(this.columnId);
+            this.listView.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.columnTitle,
+            this.columnProvider,
+            this.columnIsLoaded,
+            this.columnSource,
+            this.columnId});
+            this.listView.CopySelectionOnControlC = false;
+            this.listView.Cursor = System.Windows.Forms.Cursors.Default;
+            this.listView.DecorateLines = true;
+            this.listView.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.listView.FullRowSelect = true;
+            this.listView.HideSelection = false;
+            this.listView.Location = new System.Drawing.Point(0, 0);
+            this.listView.Name = "listView";
+            this.listView.SelectAllOnControlA = false;
+            this.listView.ShowGroups = false;
+            this.listView.Size = new System.Drawing.Size(308, 171);
+            this.listView.TabIndex = 8;
+            this.listView.UseCompatibleStateImageBehavior = false;
+            this.listView.UseNotifyPropertyChanged = true;
+            this.listView.View = System.Windows.Forms.View.Details;
             // 
-            // olvColumnTitle
+            // columnTitle
             // 
-            this.olvColumnTitle.Groupable = false;
-            this.olvColumnTitle.Text = "Title";
+            this.columnTitle.Groupable = false;
+            this.columnTitle.Text = "Title";
             // 
-            // olvColumnProvider
+            // columnProvider
             // 
-            this.olvColumnProvider.AspectName = "";
-            this.olvColumnProvider.Groupable = false;
-            this.olvColumnProvider.Hideable = false;
-            this.olvColumnProvider.IsEditable = false;
-            this.olvColumnProvider.Searchable = false;
-            this.olvColumnProvider.Text = "Provider";
+            this.columnProvider.AspectName = "";
+            this.columnProvider.Groupable = false;
+            this.columnProvider.Hideable = false;
+            this.columnProvider.IsEditable = false;
+            this.columnProvider.Text = "Provider";
             // 
-            // olvColumnIsLoaded
+            // columnIsLoaded
             // 
-            this.olvColumnIsLoaded.IsEditable = false;
-            this.olvColumnIsLoaded.Text = "Loaded";
+            this.columnIsLoaded.IsEditable = false;
+            this.columnIsLoaded.Text = "Loaded";
             // 
-            // olvColumnSource
+            // columnSource
             // 
-            this.olvColumnSource.AspectName = "";
-            this.olvColumnSource.ButtonSizing = BrightIdeasSoftware.OLVColumn.ButtonSizingMode.FixedBounds;
-            this.olvColumnSource.Groupable = false;
-            this.olvColumnSource.Text = "Source";
+            this.columnSource.AspectName = "";
+            this.columnSource.Groupable = false;
+            this.columnSource.Text = "Source";
             // 
-            // olvColumnId
+            // columnId
             // 
-            this.olvColumnId.Text = "ID";
+            this.columnId.Text = "ID";
             // 
             // CredentialRepositoryListView
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.Controls.Add(this.objectListView1);
+            this.Controls.Add(this.listView);
             this.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Name = "CredentialRepositoryListView";
             this.Size = new System.Drawing.Size(308, 171);
-            ((System.ComponentModel.ISupportInitialize)(this.objectListView1)).EndInit();
             this.ResumeLayout(false);
 
         }
 
         #endregion
 
-        private HuherkoListView objectListView1;
-        private BrightIdeasSoftware.OLVColumn olvColumnProvider;
-        private BrightIdeasSoftware.OLVColumn olvColumnSource;
-        private BrightIdeasSoftware.OLVColumn olvColumnTitle;
-        private BrightIdeasSoftware.OLVColumn olvColumnId;
-        private BrightIdeasSoftware.OLVColumn olvColumnIsLoaded;
+        private HuherkoListView listView;
+        private HuherkoRemote.UI.Controls.ModelList.ModelListColumn columnProvider;
+        private HuherkoRemote.UI.Controls.ModelList.ModelListColumn columnSource;
+        private HuherkoRemote.UI.Controls.ModelList.ModelListColumn columnTitle;
+        private HuherkoRemote.UI.Controls.ModelList.ModelListColumn columnId;
+        private HuherkoRemote.UI.Controls.ModelList.ModelListColumn columnIsLoaded;
     }
 }

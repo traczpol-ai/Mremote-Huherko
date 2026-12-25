@@ -11,6 +11,7 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - on the first start, Huherko Remote copies the connections, passwords and options of mRemoteNG, also in the portable version. The files of mRemoteNG are not changed, and nothing is copied if Huherko Remote has data already
 - settings of an administrator are read from `SOFTWARE\HuherkoRemote` first; those under `SOFTWARE\mRemoteNG` go on applying where the new key has none
 - the MSI installer installs Huherko Remote beside mRemoteNG in a folder of its own. Neither installer replaces the other program
+- the connection tree and the lists in Options and External Tools are controls of this project now, instead of ObjectListView, whose GPL 3 does not fit version 2. They look and work as before
 - plugins have new file names and need `HuherkoRemote.PluginContracts.dll`; plugins made for mRemoteNG have to be built anew
 - SQL Server, syslog and Passwordstate servers see the new name of the program
 - Help > Website and Report an Issue lead to the project page of Huherko Remote; the entries that lead to the mRemoteNG project say so
@@ -19,7 +20,7 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - the property grid of the Config panel, the tree of the Active Directory import, and the dialogs with commands and check boxes were written anew, because the license of the old code was not documented. Closing a question with Yes and No now counts as No, and pressing Tab after the last property goes on with the first
 - the installer uses the standard dialogs of the WiX Toolset, which show the Disk Usage button again
 - the log is written with NLog (BSD) instead of log4net (Apache 2.0). Its path, lines, numbered backups and syslog messages stay the same. Beside the program, `nlog.config` takes the place of `log4net.config`, which is no longer read: whoever changed that file has to make the same change in `nlog.config`, in the format of NLog. Levels, layout, size and number of backups can be set there, and more targets can be added
-- the program files as a whole are distributed under the GPL 3; LICENSE_COMPLIANCE.md gives the reasons and the open questions
+- the program files as a whole are distributed under the GPL 2, because no component under the GPL 3 and no package under the Apache License 2.0 is left; LICENSE_COMPLIANCE.md gives the details and the open questions
 - the MSI installer is built with WiX built from its source code instead of the released packages, whose use is subject to a maintenance fee agreement
 - connections stored in Microsoft SQL Server now need the Microsoft ODBC Driver 18 for SQL Server (17 works too), which has to be installed from [Microsoft](https://learn.microsoft.com/sql/connect/odbc/download-odbc-driver-for-sql-server). It is not part of the installer, because its license does not fit the GPL. Without it a message says so, and settings and connections stay as they are. The SQL Server options, the database and MySQL do not change
 ### Fixed

@@ -368,7 +368,7 @@ namespace HuherkoRemote.Tests.UI.Controls
 	        Assert.DoesNotThrow(() => _connectionTree.RenameSelectedNode());
         }
 
-        // Rename uses ObjectListView's cell editor, which is placed over the text as the tree
+        // Rename uses the cell editor of the tree, which is placed over the text as the tree
         // draws it; the native label edit box was shifted and left the old name visible (#3247)
         private (Form host, ConnectionInfo connection) ShowTreeWithNestedConnection()
         {
@@ -479,8 +479,8 @@ namespace HuherkoRemote.Tests.UI.Controls
                 _connectionTree.RenameSelectedNode();
                 TextBox editor = CellEditor();
 
-                // the text is drawn PIXELS_PER_LEVEL per level in, then image and spacing
-                textOffsets.Add(editor.Left - indentCount * BrightIdeasSoftware.TreeListView.TreeRenderer.PIXELS_PER_LEVEL);
+                // the text is drawn PixelsPerLevel per level in, then image and spacing
+                textOffsets.Add(editor.Left - indentCount * HuherkoRemote.UI.Controls.ModelList.ModelTreeView.PixelsPerLevel);
                 Assert.That(editor.Right, Is.EqualTo(_connectionTree.ClientSize.Width), $"{node.Name}: the editor should fill the row");
                 _connectionTree.CancelCellEdit();
                 Application.DoEvents();
