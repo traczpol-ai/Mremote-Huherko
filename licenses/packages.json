@@ -13,7 +13,6 @@
     "K4os.Hash.xxHash": { "declared": "https://raw.githubusercontent.com/MiloszKrajewski/K4os.Hash.xxHash/master/LICENSE", "license": "MIT" },
     "Microsoft.Web.WebView2": { "declared": "file: LICENSE.txt", "license": "BSD-3-Clause" },
     "SQLite": { "declared": "file: LICENSE.txt", "license": "Public domain" },
-    "SQLitePCLRaw.lib.e_sqlite3": { "declared": "file: LICENSE.txt", "license": "Public domain" },
     "zxcvbn-core": { "declared": "file: LICENSE", "license": "MIT" }
   }
 }

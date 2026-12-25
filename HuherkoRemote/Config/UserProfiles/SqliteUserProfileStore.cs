@@ -7,7 +7,7 @@ using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Security;
 using System.Security.Cryptography;
-using Microsoft.Data.Sqlite;
+using HuherkoRemote.Config.Sqlite;
 using HuherkoRemote.Security;
 
 namespace HuherkoRemote.Config.UserProfiles
@@ -33,15 +33,18 @@ namespace HuherkoRemote.Config.UserProfiles
 
             Directory.CreateDirectory(settingsPath);
             bool databaseExists = File.Exists(Path.Combine(settingsPath, DatabaseFileName));
-            SqliteConnectionStringBuilder builder = new()
+            _connection = new SqliteConnection(Path.Combine(settingsPath, DatabaseFileName));
+            try
             {
-                DataSource = Path.Combine(settingsPath, DatabaseFileName),
-                Mode = SqliteOpenMode.ReadWriteCreate,
-                Pooling = false
-            };
-            _connection = new SqliteConnection(builder.ToString());
-            _connection.Open();
-            Initialize();
+                _connection.Open();
+                Initialize();
+            }
+            catch
+            {
+                _connection.Dispose();
+                throw;
+            }
+
             UserProfile administrator = GetUser(UserProfile.BuiltInAdministratorId);
             if (!administrator.HasPassword)
             {

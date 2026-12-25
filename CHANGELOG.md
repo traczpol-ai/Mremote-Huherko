@@ -18,6 +18,7 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - new icons for toolbars, menus and connections, made from Fluent UI System Icons (MIT). The names of the icons in connections files stay the same. The old ones looked like those of Visual Studio or showed logos of other companies
 - the property grid of the Config panel, the tree of the Active Directory import, and the dialogs with commands and check boxes were written anew, because the license of the old code was not documented. Closing a question with Yes and No now counts as No, and pressing Tab after the last property goes on with the first
 - the installer uses the standard dialogs of the WiX Toolset, which show the Disk Usage button again
+- the log is written with NLog (BSD) instead of log4net (Apache 2.0). Its path, lines, numbered backups and syslog messages stay the same. Beside the program, `nlog.config` takes the place of `log4net.config`, which is no longer read: whoever changed that file has to make the same change in `nlog.config`, in the format of NLog. Levels, layout, size and number of backups can be set there, and more targets can be added
 - the program files as a whole are distributed under the GPL 3; LICENSE_COMPLIANCE.md gives the reasons and the open questions
 - the MSI installer is built with WiX built from its source code instead of the released packages, whose use is subject to a maintenance fee agreement
 - connections stored in Microsoft SQL Server now need the Microsoft ODBC Driver 18 for SQL Server (17 works too), which has to be installed from [Microsoft](https://learn.microsoft.com/sql/connect/odbc/download-odbc-driver-for-sql-server). It is not part of the installer, because its license does not fit the GPL. Without it a message says so, and settings and connections stay as they are. The SQL Server options, the database and MySQL do not change
@@ -48,6 +49,7 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - the font Handel Gothic of the splash screen: it is a commercial font and nothing shows a right to distribute it
 - the package Windows API Code Pack, whose license does not fit the GPL. The folder dialogs in Options > Backup and Options > Plugins are now those of Windows Forms
 - the package VaultSharp, whose license (Apache 2.0) does not fit the GPL 2. Requests to HashiCorp Vault and OpenBao are now made by code of this project; the supported secrets engines, the settings and the messages stay the same
+- the packages Microsoft.Data.Sqlite and SQLitePCLRaw, because the license of the second (Apache 2.0) does not fit the GPL 2. Settings and profiles databases are now opened by code of this project with the same SQLite library; existing databases open without a conversion
 - the AWS SDK, for the same reason. The lookup of EC2 instances is now made by code of this project; it no longer fails for an account that has an instance without tags
 
 ## [1.78.2]

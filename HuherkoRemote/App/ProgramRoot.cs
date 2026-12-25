@@ -46,7 +46,6 @@ namespace HuherkoRemote.App
             Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
 
             AppDomain.CurrentDomain.AssemblyResolve += OnAssemblyResolve;
-            InitializeSqliteProvider();
 
             // Ensure the real entry point is definitely STA
             MainAsync(args).GetAwaiter().GetResult();
@@ -130,20 +129,6 @@ namespace HuherkoRemote.App
             }
 
             return true;
-        }
-
-        private static void InitializeSqliteProvider()
-        {
-            try
-            {
-                Type batteriesType = Type.GetType("SQLitePCL.Batteries_V2, SQLitePCLRaw.batteries_v2", throwOnError: false);
-                MethodInfo initMethod = batteriesType?.GetMethod("Init", BindingFlags.Public | BindingFlags.Static);
-                initMethod?.Invoke(null, null);
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"SQLite provider initialization failed: {ex}");
-            }
         }
 
         internal static bool IsPortableBuild

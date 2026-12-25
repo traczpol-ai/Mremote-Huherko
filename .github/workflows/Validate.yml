@@ -561,7 +561,7 @@ jobs:
         run: |
           $buildDir = Join-Path $env:RUNNER_TEMP 'earlier'
           Copy-Item HuherkoRemote\bin\x64\Release $buildDir -Recurse
-          $sameVersion = @(Get-ChildItem $buildDir -Filter log4net.dll -File -Recurse)[0].FullName
+          $sameVersion = @(Get-ChildItem $buildDir -Filter Newtonsoft.Json.dll -File -Recurse)[0].FullName
           $higherVersion = @(Get-ChildItem $buildDir -Filter Google.Protobuf.dll -File -Recurse)[0].FullName
           [System.IO.File]::WriteAllBytes($sameVersion, [System.IO.File]::ReadAllBytes($sameVersion) + [byte[]]::new(16))
           # The major version stands 10 bytes after the signature of the version resource.
