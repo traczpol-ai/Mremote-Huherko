@@ -4,6 +4,7 @@ using System.Runtime.Versioning;
 using System.Threading;
 using HuherkoRemote.Config.Settings.Registry;
 using HuherkoRemote.Messages;
+using HuherkoRemote.Security;
 using HuherkoRemote.Tools.WindowsRegistry;
 using Microsoft.Win32;
 using NUnit.Framework;
@@ -17,12 +18,16 @@ public class PolicyReaderTests
     private readonly string _key = @"Software\HuherkoRemoteTest\Policy-" + Guid.NewGuid().ToString("N");
     private bool _dpapi;
     private bool _encryptAll;
+    private BlockCipherEngines _engine;
+    private BlockCipherModes _mode;
 
     [SetUp]
     public void Setup()
     {
         _dpapi = HuherkoRemote.Properties.OptionsSecurityPage.Default.UseDpapiProtection;
         _encryptAll = HuherkoRemote.Properties.OptionsSecurityPage.Default.EncryptCompleteConnectionsFile;
+        _engine = HuherkoRemote.Properties.OptionsSecurityPage.Default.EncryptionEngine;
+        _mode = HuherkoRemote.Properties.OptionsSecurityPage.Default.EncryptionBlockCipherMode;
     }
 
     [TearDown]
@@ -30,6 +35,8 @@ public class PolicyReaderTests
     {
         HuherkoRemote.Properties.OptionsSecurityPage.Default.UseDpapiProtection = _dpapi;
         HuherkoRemote.Properties.OptionsSecurityPage.Default.EncryptCompleteConnectionsFile = _encryptAll;
+        HuherkoRemote.Properties.OptionsSecurityPage.Default.EncryptionEngine = _engine;
+        HuherkoRemote.Properties.OptionsSecurityPage.Default.EncryptionBlockCipherMode = _mode;
         Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree(_key, false);
     }
 
@@ -49,6 +56,21 @@ public class PolicyReaderTests
             Assert.That(HuherkoRemote.Properties.OptionsSecurityPage.Default.UseDpapiProtection, Is.True, "the user's choice stays");
             Assert.That(HuherkoRemote.Properties.OptionsSecurityPage.Default.EncryptCompleteConnectionsFile, Is.True);
         });
+    }
+
+    // Upper and lower case count as the same in the check of the value, so they must when it is applied.
+    [Test]
+    public void TheCaseOfTheEncryptionPoliciesDoesNotMatter()
+    {
+        HuherkoRemote.Properties.OptionsSecurityPage.Default.EncryptionEngine = BlockCipherEngines.Serpent;
+        HuherkoRemote.Properties.OptionsSecurityPage.Default.EncryptionBlockCipherMode = BlockCipherModes.CCM;
+        Set("EncryptionEngine", "aes", RegistryValueKind.String);
+        Set("EncryptionBlockCipherMode", "gcm", RegistryValueKind.String);
+
+        _ = new OptRegistrySecurityPage(RegistryHive.CurrentUser, _key);
+
+        Assert.That(HuherkoRemote.Properties.OptionsSecurityPage.Default.EncryptionEngine, Is.EqualTo(BlockCipherEngines.AES));
+        Assert.That(HuherkoRemote.Properties.OptionsSecurityPage.Default.EncryptionBlockCipherMode, Is.EqualTo(BlockCipherModes.GCM));
     }
 
     [TestCase("yes", RegistryValueKind.String)]

@@ -105,7 +105,7 @@ namespace HuherkoRemote.Config.Settings.Registry
         {
             if (EncryptionEngine.IsValid)
             {
-                BlockCipherEngines blockCipherEngines = (BlockCipherEngines)System.Enum.Parse(typeof(BlockCipherEngines), EncryptionEngine.Value);
+                BlockCipherEngines blockCipherEngines = (BlockCipherEngines)System.Enum.Parse(typeof(BlockCipherEngines), EncryptionEngine.Value, ignoreCase: true);
                 Properties.OptionsSecurityPage.Default.EncryptionEngine = blockCipherEngines;
             }
         }
@@ -114,7 +114,7 @@ namespace HuherkoRemote.Config.Settings.Registry
         {
             if (EncryptionBlockCipherMode.IsValid)
             {
-                BlockCipherModes blockCipherModes = (BlockCipherModes)System.Enum.Parse(typeof(BlockCipherModes), EncryptionBlockCipherMode.Value);
+                BlockCipherModes blockCipherModes = (BlockCipherModes)System.Enum.Parse(typeof(BlockCipherModes), EncryptionBlockCipherMode.Value, ignoreCase: true);
                 Properties.OptionsSecurityPage.Default.EncryptionBlockCipherMode = blockCipherModes;
             }
         }
