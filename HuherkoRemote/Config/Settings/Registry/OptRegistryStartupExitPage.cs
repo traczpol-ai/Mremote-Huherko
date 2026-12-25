@@ -74,8 +74,10 @@ namespace HuherkoRemote.Config.Settings.Registry
                         break;
                     case "Minimized":
                         Properties.OptionsStartupExitPage.Default.StartMinimized = true;
+                        Properties.OptionsStartupExitPage.Default.StartFullScreen = false;
                         break;
                     case "FullScreen":
+                        Properties.OptionsStartupExitPage.Default.StartMinimized = false;
                         Properties.OptionsStartupExitPage.Default.StartFullScreen = true;
                         break;
                 }
