@@ -299,6 +299,119 @@ public class SqlServerIntegrationTests(string driver)
         Assert.That(ConnectionsOf(Load()).Single().Description, Is.EqualTo("after the upgrade"));
     }
 
+    [Test]
+    public void FirstStartsAtTheSameTimeMakeOneDatabase()
+    {
+        for (int round = 0; round < 5; round++)
+        {
+            Task[] clients = Enumerable.Range(0, 6).Select(user => Task.Run(() =>
+            {
+                if (user < 2)
+                    new SqlConnectionsLoader(new LocalConnectionPropertiesXmlSerializer(), new MemoryDataProvider()).Load();
+                else
+                    Save(Tree(Enumerable.Range(0, 20).Select(i => Connection($"user {user} {i}")).ToArray()), new MemoryDataProvider());
+            })).ToArray();
+            Task.WaitAll(clients);
+
+            Assert.That(OwnersOfTheConnections(), Has.Count.EqualTo(1), $"round {round}");
+            Assert.That(Query("SELECT COUNT(*) FROM tblCons"), Is.EqualTo(20), $"round {round}");
+            Assert.That(Query("SELECT COUNT(*) FROM tblRoot"), Is.EqualTo(1), $"round {round}");
+            Execute(_database, "DROP TABLE tblCons, tblRoot, tblUpdate");
+        }
+    }
+
+    [Test]
+    public void ConnectionsWithoutTheRootTableAreNeverDeleted()
+    {
+        Save(Tree(Connection("kept 1")));
+        Execute(_database, "DROP TABLE tblRoot");
+
+        Assert.Throws<InvalidOperationException>(() => Load());
+        Assert.Throws<InvalidOperationException>(() => Save(Tree(Connection("lost 1"))));
+
+        Assert.That(OwnersOfTheConnections(), Is.EqualTo(new[] { "kept" }));
+        Assert.That(Query("SELECT COUNT(*) FROM sys.tables WHERE name = 'tblRoot'"), Is.EqualTo(0));
+    }
+
+    // The server hides the table from such a user, as if it did not exist.
+    [Test]
+    public void AUserWithoutPermissionForTheRootTableDeletesNothing()
+    {
+        Save(Tree(Connection("kept 1")));
+        CreateLogin("restricted", "Simple-Passw0rd");
+        Execute(_database, "DENY SELECT, INSERT, UPDATE, DELETE, REFERENCES, ALTER, CONTROL, VIEW DEFINITION ON tblRoot TO [restricted]");
+        OptionsDBsPage.Default.SQLUser = "restricted";
+        OptionsDBsPage.Default.SQLPass = OptionPasswords.Protect("Simple-Passw0rd");
+
+        Assert.Catch<Exception>(() => Load());
+        Assert.Catch<Exception>(() => Save(Tree(Connection("lost 1"))));
+
+        Assert.That(OwnersOfTheConnections(), Is.EqualTo(new[] { "kept" }));
+        Assert.That(Query("SELECT COUNT(*) FROM tblRoot"), Is.EqualTo(1));
+    }
+
+    [Test]
+    public void ConnectionsWithoutTheRootRowAreOnlyReplacedByASave()
+    {
+        Save(Tree(Connection("kept 1")));
+        Execute(_database, "DELETE FROM tblRoot");
+
+        Assert.Throws<InvalidOperationException>(() => Load());
+        Assert.That(Query("SELECT COUNT(*) FROM tblRoot"), Is.EqualTo(0));
+        Assert.That(OwnersOfTheConnections(), Is.EqualTo(new[] { "kept" }));
+
+        Save(Tree(Connection("later 1")));
+        Assert.That(ConnectionsOf(Load()).Single().Name, Is.EqualTo("later 1"));
+    }
+
+    [Test]
+    public void AFirstStartKeepsTheRootRowOfAnotherClient()
+    {
+        ConnectionTreeModel tree = Tree();
+        tree.RootNodes.OfType<RootNodeInfo>().Single().PasswordString = "secret";
+        tree.RootNodes.OfType<RootNodeInfo>().Single().Password = true;
+        Save(tree);
+        object marker = Query("SELECT Protected FROM tblRoot");
+
+        // As a client does that found no row just before the save.
+        using (IDatabaseConnector connector = Admin(_database))
+            new SqlDatabaseMetaDataRetriever().WriteFirstMetaData(connector);
+
+        Assert.That(Query("SELECT Protected FROM tblRoot"), Is.EqualTo(marker));
+    }
+
+    [Test]
+    public void AnInterruptedCreationIsCompleted()
+    {
+        Load();
+        string columns = Columns();
+        Execute(_database, "DROP TABLE tblRoot, tblUpdate");
+
+        Save(Tree(Connection("first 1")));
+
+        Assert.That(ConnectionsOf(Load()).Single().Name, Is.EqualTo("first 1"));
+        Assert.That(Columns(), Is.EqualTo(columns));
+    }
+
+    // Without the lock, the second client adds the same columns again or sets the version back.
+    [Test]
+    public void UpgradesAtTheSameTimeHappenOnce()
+    {
+        Save(Tree(Connection("kept 1")));
+        string columns = Columns();
+        Downgrade("2.8");
+        int before = Runtime.MessageCollector.Messages.Count();
+
+        Task<ConnectionTreeModel>[] clients = Enumerable.Range(0, 4).Select(_ => Task.Run(() =>
+            new SqlConnectionsLoader(new LocalConnectionPropertiesXmlSerializer(), new MemoryDataProvider()).Load())).ToArray();
+        Task.WaitAll(clients);
+
+        Assert.That(clients.Select(client => ConnectionsOf(client.Result).Single().Name), Is.All.EqualTo("kept 1"));
+        Assert.That(Runtime.MessageCollector.Messages.Skip(before).Where(message => message.Class == HuherkoRemote.Messages.MessageClass.ErrorMsg), Is.Empty);
+        Assert.That(Query("SELECT ConfVersion FROM tblRoot"), Is.EqualTo("3.3"));
+        Assert.That(Columns(), Is.EqualTo(columns));
+    }
+
     // The first statement succeeds: an error behind it must neither be missed nor leave half an upgrade.
     [Test]
     public void AFailingUpgradeIsReportedAndRolledBack()
@@ -474,6 +587,41 @@ public class SqlServerIntegrationTests(string driver)
         Assert.That(OwnersOfTheConnections(), Is.EqualTo(new[] { "ours" }));
         Assert.That(Query("SELECT COUNT(*) FROM tblCons"), Is.EqualTo(2));
         Assert.That(Query("SELECT COUNT(*) FROM tblRoot"), Is.EqualTo(1));
+    }
+
+    [Test]
+    public void ALoadIsDoneAgainAfterADeadlock()
+    {
+        Save(Tree(Connection("kept 1")));
+        int attempts = 0;
+
+        int result = ConnectionListLock.RetryAfterDeadlock(() =>
+        {
+            attempts++;
+            if (attempts > 1) return attempts;
+            // The error of the server, made in the way of ASaveIsDoneAgainAfterADeadlock but with the reader in a transaction
+            using IDatabaseConnector reader = Admin(_database);
+            using IDatabaseConnector other = Admin(_database);
+            using DbTransaction reading = reader.DbConnection().BeginTransaction(System.Data.IsolationLevel.Serializable);
+            using DbTransaction writing = other.DbConnection().BeginTransaction();
+            Execute(other, writing, "SET DEADLOCK_PRIORITY HIGH");
+            Execute(other, writing, "UPDATE tblUpdate SET LastUpdate = GETUTCDATE()");
+            Execute(reader, reading, "UPDATE tblCons SET Description = 'read'");
+            Task blocked = Task.Run(() => Execute(other, writing, "UPDATE tblCons SET Description = 'other'"));
+            WaitUntilBlocked(blocked);
+            try
+            {
+                Execute(reader, reading, "UPDATE tblUpdate SET LastUpdate = GETUTCDATE()");
+            }
+            finally
+            {
+                blocked.Wait(TimeSpan.FromSeconds(20));
+            }
+
+            return attempts;
+        });
+
+        Assert.That(result, Is.EqualTo(2));
     }
 
     [Test]

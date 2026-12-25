@@ -36,6 +36,7 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - fixed the options on other pages not being saved when the SQL Server set in Options could not be reached
 - Test connection now names the reason of a failed SQL Server connection also when Windows is not in English
 - fixed connections of an earlier list staying in the database, and an incomplete list being loaded, when several users saved to the same SQL Server or MySQL database at the same time. A save now locks the list, is written completely or not at all, and says so if another user keeps the list locked for more than 30 seconds
+- fixed connections in SQL Server and MySQL being deleted when the tables of the database could not be read, for example after a time-out or without permission, or when two users opened a new database at the same time. The program no longer deletes tables: it adds missing ones, and reports a database with connections whose table tblRoot is missing or empty. Only one user at a time creates or upgrades the tables
 - fixed saving to a MySQL database: a connection could not be added to a list that was there already, and every save ended with an error about the column LastUpdate, so that other users did not notice the change
 ### Security
 - Huherko Remote does not check for updates, because it has no update server of its own yet. It never uses the one of mRemoteNG and never offers a mRemoteNG build. An administrator can set an HTTPS server as `UpdateAddress` in `HuherkoRemote.dll.config`

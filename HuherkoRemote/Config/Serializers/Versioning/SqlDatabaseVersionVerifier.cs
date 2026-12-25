@@ -1,6 +1,7 @@
 ﻿using HuherkoRemote.App;
 using HuherkoRemote.App.Info;
 using HuherkoRemote.Config.DatabaseConnectors;
+using HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql;
 using HuherkoRemote.Messages;
 using HuherkoRemote.Resources.Language;
 using System;
@@ -15,11 +16,19 @@ namespace HuherkoRemote.Config.Serializers.Versioning
 
         private readonly IDatabaseConnector _databaseConnector = databaseConnector ?? throw new ArgumentNullException(nameof(databaseConnector));
 
+        /// <exception cref="TimeoutException">Another client is still upgrading the tables.</exception>
         public bool VerifyDatabaseVersion(Version dbVersion)
         {
+            if (dbVersion.Equals(_currentSupportedVersion))
+            {
+                return true;
+            }
+
+            using DatabaseSetupLock setupLock = new(_databaseConnector);
             try
             {
-                Version databaseVersion = dbVersion;
+                // Another client may have upgraded the tables before we got the lock. Doing it twice fails, or sets the version back.
+                Version databaseVersion = SqlDatabaseMetaDataRetriever.ReadMetaData(_databaseConnector)?.ConfVersion ?? dbVersion;
 
                 if (databaseVersion.Equals(_currentSupportedVersion))
                 {

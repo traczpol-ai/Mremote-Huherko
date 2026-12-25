@@ -1,12 +1,15 @@
 ﻿using System;
 using System.Data.Common;
+using System.Diagnostics;
 using System.Globalization;
 using System.Runtime.Versioning;
 using System.Security;
+using System.Threading;
 using HuherkoRemote.App;
 using HuherkoRemote.App.Info;
 using HuherkoRemote.Config.DatabaseConnectors;
 using HuherkoRemote.Messages;
+using HuherkoRemote.Resources.Language;
 using HuherkoRemote.Security;
 using HuherkoRemote.Security.SymmetricEncryption;
 using HuherkoRemote.Tools;
@@ -17,54 +20,97 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
     [SupportedOSPlatform("windows")]
     public class SqlDatabaseMetaDataRetriever
     {
+        /// <summary>A column that only the current version of tblCons has. Change it together with the version of the tables.</summary>
+        private const string NewestColumn = "InheritRedirectWebAuthn";
+
+        /// <summary>
+        /// How long to wait for the row of tblRoot if there are connections. Earlier versions delete it and add it again with
+        /// every save, without a transaction.
+        /// </summary>
+        private static readonly TimeSpan RootRowTimeout = TimeSpan.FromSeconds(3);
+
+        /// <summary>Creates the tables if the database has none. An error while looking for them is never taken for that.</summary>
+        /// <returns>Null if tblRoot has no row, as in a new database.</returns>
         public SqlConnectionListMetaData GetDatabaseMetaData(IDatabaseConnector databaseConnector)
         {
-            SqlConnectionListMetaData metaData;
-            DbDataReader dbDataReader = null;
-
             try
             {
                 if (!databaseConnector.IsConnected)
                     databaseConnector.Connect();
 
                 if (!DoesDbTableExist(databaseConnector, "tblRoot"))
-                {
-                    // database exists but is empty, initialize it with the schema
-                    InitializeDatabaseSchema(databaseConnector);
-                }
+                    CreateTables(databaseConnector);
 
-                DbCommand dbCommand = databaseConnector.DbCommand("SELECT * FROM tblRoot");
-                dbDataReader = dbCommand.ExecuteReader();
-                if (!dbDataReader.HasRows)
+                Stopwatch watch = Stopwatch.StartNew();
+                while (true)
                 {
-                    // assume new empty database
-                    return null;
+                    SqlConnectionListMetaData metaData = ReadMetaData(databaseConnector);
+                    if (metaData != null || watch.Elapsed > RootRowTimeout || !HasRows(databaseConnector, "tblCons"))
+                        return metaData;
+                    Thread.Sleep(100);
                 }
-                else
-                {
-                    dbDataReader.Read();
-                }
-
-                metaData = new SqlConnectionListMetaData
-                {
-                    Name = dbDataReader["Name"] as string ?? "",
-                    Protected = dbDataReader["Protected"] as string ?? "",
-                    Export = dbDataReader["Export"].Equals(1),
-                    ConfVersion = new Version(Convert.ToString(dbDataReader["confVersion"], CultureInfo.InvariantCulture) ?? string.Empty)
-                };
             }
             catch (Exception ex)
             {
                 Runtime.MessageCollector.AddMessage(MessageClass.ErrorMsg, $"Retrieving database version failed. {ex}");
                 throw;
             }
-            finally
-            {
-                if (dbDataReader != null && !dbDataReader.IsClosed)
-                    dbDataReader.Close();
-            }
+        }
 
-            return metaData;
+        /// <summary>
+        /// Writes the row of tblRoot for a new database. If another client has done so meanwhile, its row stays: it says
+        /// whether the list has a password.
+        /// </summary>
+        /// <exception cref="InvalidOperationException">
+        /// There are connections, so the row was lost. With a new one, their passwords could not be decrypted any more.
+        /// </exception>
+        public SqlConnectionListMetaData WriteFirstMetaData(IDatabaseConnector databaseConnector)
+        {
+            bool isCurrent = HasCurrentTables(databaseConnector);
+            ConnectionListLock.Run(databaseConnector, transaction =>
+            {
+                if (HasRows(databaseConnector, "tblRoot", transaction))
+                    return;
+                if (!isCurrent || HasRows(databaseConnector, "tblCons", transaction))
+                    throw new InvalidOperationException(Language.ErrorDatabaseIncomplete);
+                WriteDatabaseMetaData(new RootNodeInfo(RootNodeType.Connection), databaseConnector, transaction);
+            });
+            return ReadMetaData(databaseConnector);
+        }
+
+        /// <summary>Whether tblCons has the columns of the current version, for the case that tblRoot does not say it.</summary>
+        internal bool HasCurrentTables(IDatabaseConnector databaseConnector)
+        {
+            using DbCommand command = databaseConnector.ParameterizedCommand(
+                BuildTableExistsQuery(databaseConnector).Replace("information_schema.tables where", "information_schema.columns where column_name = @ColumnName and"),
+                ("@ColumnName", NewestColumn),
+                ("@TableName", "tblCons"),
+                ("@DatabaseName", ResolveDatabaseName(databaseConnector)));
+            return Convert.ToInt32(command.ExecuteScalar(), CultureInfo.InvariantCulture) == 1;
+        }
+
+        internal static SqlConnectionListMetaData ReadMetaData(IDatabaseConnector databaseConnector)
+        {
+            using DbCommand dbCommand = databaseConnector.DbCommand("SELECT * FROM tblRoot");
+            using DbDataReader dbDataReader = dbCommand.ExecuteReader();
+            if (!dbDataReader.Read())
+                return null;
+
+            return new SqlConnectionListMetaData
+            {
+                Name = dbDataReader["Name"] as string ?? "",
+                Protected = dbDataReader["Protected"] as string ?? "",
+                Export = dbDataReader["Export"].Equals(1),
+                ConfVersion = new Version(Convert.ToString(dbDataReader["confVersion"], CultureInfo.InvariantCulture) ?? string.Empty)
+            };
+        }
+
+        /// <param name="table">Our own name of a table, never a value from outside.</param>
+        private static bool HasRows(IDatabaseConnector databaseConnector, string table, DbTransaction transaction = null)
+        {
+            using DbCommand command = databaseConnector.DbCommand($"SELECT COUNT(*) FROM {table}");
+            command.Transaction = transaction;
+            return Convert.ToInt64(command.ExecuteScalar(), CultureInfo.InvariantCulture) > 0;
         }
 
         /// <param name="transaction">The transaction of the connection, if it has one.</param>
@@ -110,22 +156,6 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             }
         }
 
-        private bool IsValidTableName(string tableName)
-        {
-            // Table names should only contain alphanumeric characters and underscores
-            // This prevents SQL injection when table names must be used directly in queries
-            if (string.IsNullOrWhiteSpace(tableName))
-                return false;
-
-            foreach (char c in tableName)
-            {
-                if (!char.IsLetterOrDigit(c) && c != '_')
-                    return false;
-            }
-
-            return true;
-        }
-
         /// <summary>
         /// Builds the information_schema lookup used to decide whether one of our tables exists.
         /// </summary>
@@ -135,7 +165,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
         /// table_schema and reports table_catalog as the constant 'def'. Matching table_schema
         /// against the database name therefore never matched on SQL Server, so every load treated
         /// the tables as missing and re-initialized, dropping the user's connections. SQL Server
-        /// also has to pin the schema to the one <see cref="InitializeDatabaseSchema"/> creates,
+        /// also has to pin the schema to the one <see cref="CreateTablesSql"/> creates,
         /// otherwise a same-named table in another schema would be mistaken for ours.
         /// </remarks>
         /// <summary>
@@ -160,49 +190,50 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
                 : "select case when exists((select * from information_schema.tables where table_name = @TableName and table_schema = @DatabaseName)) then 1 else 0 end";
         }
 
-        private bool DoesDbTableExist(IDatabaseConnector databaseConnector, string tableName)
+        /// <summary>
+        /// Every error is passed on: a table that cannot be looked for is not a table that does not exist. The servers do not
+        /// show a table to a user without any permission for it, so even the answer "no" does not allow to delete anything.
+        /// </summary>
+        private static bool DoesDbTableExist(IDatabaseConnector databaseConnector, string tableName)
         {
-            bool exists;
+            using DbCommand cmd = databaseConnector.ParameterizedCommand(BuildTableExistsQuery(databaseConnector),
+                ("@TableName", tableName),
+                ("@DatabaseName", ResolveDatabaseName(databaseConnector)));
+            return Convert.ToInt32(cmd.ExecuteScalar(), CultureInfo.InvariantCulture) == 1;
+        }
+
+        private void CreateTables(IDatabaseConnector databaseConnector)
+        {
+            using DatabaseSetupLock setupLock = new(databaseConnector);
+            // The rows of tblCons are looked for before tblRoot: another client adds them only after tblRoot is there.
+            bool hasConnectionsTable = DoesDbTableExist(databaseConnector, "tblCons");
+            bool isIncomplete = hasConnectionsTable && (HasRows(databaseConnector, "tblCons") || !HasCurrentTables(databaseConnector));
+            if (DoesDbTableExist(databaseConnector, "tblRoot"))
+                return;
+            if (isIncomplete)
+                throw new InvalidOperationException(Language.ErrorDatabaseIncomplete);
 
             try
             {
-                // ANSI SQL way.  Works in PostgreSQL, MSSQL, MySQL.
-                string database_name = ResolveDatabaseName(databaseConnector);
-                DbCommand cmd = databaseConnector.ParameterizedCommand(BuildTableExistsQuery(databaseConnector),
-                    ("@TableName", tableName),
-                    ("@DatabaseName", database_name));
-
-                short cmdResult = Convert.ToInt16(cmd.ExecuteScalar());
-                exists = (cmdResult == 1);
+                // In SQL Server all tables or none. MySQL has no transactions for tables, so tblRoot comes last: an attempt that
+                // was interrupted is completed by the next one.
+                using DbTransaction transaction = databaseConnector.DbConnection().BeginTransaction();
+                using DbCommand command = databaseConnector.DbCommand(CreateTablesSql(databaseConnector));
+                command.Transaction = transaction;
+                command.ExecuteNonQuery();
+                transaction.Commit();
             }
-            catch
+            catch (DbException)
             {
-                try
-                {
-                    // Other RDBMS.  Graceful degradation
-                    // Note: Table names cannot be parameterized in standard SQL.
-                    // Validate tableName to prevent SQL injection
-                    if (!IsValidTableName(tableName))
-                    {
-                        exists = false;
-                    }
-                    else
-                    {
-                        exists = true;
-                        DbCommand cmdOthers = databaseConnector.DbCommand($"select 1 from {tableName} where 1 = 0");
-                        cmdOthers.ExecuteNonQuery();
-                    }
-                }
-                catch
-                {
-                    exists = false;
-                }
+                // Not an error if an earlier version, which does not know the lock, was faster. Not in a filter, which would
+                // run before the transaction has ended.
+                if (!databaseConnector.IsConnected || !DoesDbTableExist(databaseConnector, "tblRoot"))
+                    throw;
             }
-
-            return exists;
         }
 
-        private void InitializeDatabaseSchema(IDatabaseConnector databaseConnector)
+        /// <summary>Only ever adds tables that are missing.</summary>
+        internal static string CreateTablesSql(IDatabaseConnector databaseConnector)
         {
             string sql;
             
@@ -213,18 +244,12 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
                 // *********************************
 
                 sql = @"
-if exists (select * from dbo.sysobjects
-    where id = object_id(N'[dbo].[tblCons]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
-drop table [dbo].[tblCons]
+if object_id(N'[dbo].[tblUpdate]') is null
+CREATE TABLE [dbo].[tblUpdate] (
+        [LastUpdate] [datetime] NULL
+) ON [PRIMARY]
 
-if exists (select * from dbo.sysobjects
-    where id = object_id(N'[dbo].[tblRoot]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
-drop table [dbo].[tblRoot]
-
-if exists (select * from dbo.sysobjects
-    where id = object_id(N'[dbo].[tblUpdate]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
-drop table [dbo].[tblUpdate]
-
+if object_id(N'[dbo].[tblCons]') is null
 CREATE TABLE [dbo].[tblCons] (
     [ID] int NOT NULL IDENTITY(1,1),
     [ConstantID] varchar(128) NOT NULL PRIMARY KEY,
@@ -396,6 +421,7 @@ CREATE TABLE [dbo].[tblCons] (
     [PluginData] varchar(max) NULL,
 ) ON [PRIMARY]
 
+if object_id(N'[dbo].[tblRoot]') is null
 CREATE TABLE [dbo].[tblRoot] (
         [Name] [varchar] (2048) NOT NULL,
         [Export] [bit] NOT NULL,
@@ -403,9 +429,6 @@ CREATE TABLE [dbo].[tblRoot] (
         [ConfVersion] [varchar] (15) NOT NULL
 ) ON [PRIMARY]
 
-CREATE TABLE [dbo].[tblUpdate] (
-        [LastUpdate] [datetime] NULL
-) ON [PRIMARY]
 ";
             }
             else if (databaseConnector.GetType() == typeof(MySqlDatabaseConnector))
@@ -427,13 +450,23 @@ CREATE TABLE [dbo].[tblUpdate] (
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
 --
+-- Table structure for table `tblUpdate`
+--
+
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE IF NOT EXISTS `tblUpdate` (
+    `LastUpdate` datetime(3) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
 -- Table structure for table `tblCons`
 --
 
-DROP TABLE IF EXISTS `tblCons`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `tblCons` (
+CREATE TABLE IF NOT EXISTS `tblCons` (
     `ID` int NOT NULL AUTO_INCREMENT,
     `ConstantID` varchar(128) NOT NULL,
     `PositionID` int NOT NULL,
@@ -612,29 +645,15 @@ CREATE TABLE `tblCons` (
 -- Table structure for table `tblRoot`
 --
 
-DROP TABLE IF EXISTS `tblRoot`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `tblRoot` (
+CREATE TABLE IF NOT EXISTS `tblRoot` (
     `Name` varchar(2048) NOT NULL,
     `Export` tinyint NOT NULL,
     `Protected` varchar(4048) NOT NULL,
     `ConfVersion` varchar(15) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `tblUpdate`
---
-
-DROP TABLE IF EXISTS `tblUpdate`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `tblUpdate` (
-    `LastUpdate` datetime(3) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
-/*!40101 SET character_set_client = @saved_cs_client */;
-
 
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
@@ -652,8 +671,7 @@ CREATE TABLE `tblUpdate` (
                 throw new Exception("Unknown database backend");
             }
 
-            DbCommand cmd = databaseConnector.DbCommand(sql);
-            cmd.ExecuteNonQuery();
+            return sql;
         }
         
     }
