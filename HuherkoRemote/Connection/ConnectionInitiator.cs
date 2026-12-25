@@ -108,6 +108,11 @@ namespace HuherkoRemote.Connection
                         return;
                 }
 
+                // Before anything is read or connected
+                if (!VaultSecretConsent.Allow(connectionInfo, force, FindSshTunnel,
+                                              () => Runtime.ConnectionsService.ConnectionTreeModel?.GetRecursiveChildList() ?? []))
+                    return;
+
                 ProtocolFactory protocolFactory = new();
                 string connectionPanel = SetConnectionPanel(connectionInfo, force);
                 if (string.IsNullOrEmpty(connectionPanel)) return;
@@ -284,6 +289,10 @@ namespace HuherkoRemote.Connection
                     targetPanePlaceholder.Close();
             }
         }
+
+        private ConnectionInfo FindSshTunnel(ConnectionInfo connectionInfo) => string.IsNullOrEmpty(connectionInfo.SSHTunnelConnectionName)
+            ? null
+            : getSSHConnectionInfoByName(Runtime.ConnectionsService.ConnectionTreeModel.RootNodes, connectionInfo.SSHTunnelConnectionName);
 
         // recursively traverse the tree to find ConnectionInfo of a specific name
         private ConnectionInfo getSSHConnectionInfoByName(IEnumerable<ConnectionInfo> rootnodes, string SSHTunnelConnectionName)
