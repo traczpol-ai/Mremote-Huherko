@@ -145,6 +145,28 @@ public class PasswordstateInterface
         }
     }
 
+    /// <summary>The first secret of an answer, which is a list. Null if the server has none.</summary>
+    /// <exception cref="FormatException">The answer is something else. Its text is left out: it may hold a secret.</exception>
+    internal static JsonObject? ReadFirstSecret(string json)
+    {
+        JsonNode? answer;
+        try
+        {
+            answer = JsonNode.Parse(json);
+        }
+        catch (JsonException)
+        {
+            throw new FormatException("The answer of Passwordstate is not valid JSON.");
+        }
+
+        return answer switch
+        {
+            null or JsonArray { Count: 0 } => null,
+            JsonArray list when list[0] is JsonObject secret => secret,
+            _ => throw new FormatException("The answer of Passwordstate is not a list of secrets.")
+        };
+    }
+
     private static JsonNode? FetchDataWinAuth(int secretID)
     {
         string url = $"{CPSConnectionData.ssUrl}/winapi/passwords/{secretID}";
@@ -155,11 +177,7 @@ public class PasswordstateInterface
         client.DefaultRequestHeaders.Add("OTP", CPSConnectionData.ssOTP);
 
         var json = client.GetStringAsync(url).Result;
-        JsonNode? data = JsonSerializer.Deserialize<JsonNode>(json);
-        if (data == null)
-            return null;
-        JsonNode? element = data[0];
-        return element;
+        return ReadFirstSecret(json);
     }
     private static JsonNode? FetchDataAPIKeyAuth(int secretID)
     {
@@ -172,11 +190,7 @@ public class PasswordstateInterface
         client.DefaultRequestHeaders.Add("OTP", CPSConnectionData.ssOTP);
 
         var json = client.GetStringAsync(url).Result;
-        JsonNode? data = JsonSerializer.Deserialize<JsonNode>(json);
-        if (data == null)
-            return null;
-        JsonNode? element = data[0];
-        return element;
+        return ReadFirstSecret(json);
     }
 
     private static void FetchSecret(int secretID, out string secretUsername, out string secretPassword, out string secretDomain, out string privatekey)
