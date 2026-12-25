@@ -85,6 +85,8 @@ namespace HuherkoRemote.UI.Window
             {
                 StopFollowingMainWindow();
                 StopFollowingFloatWindow();
+                // The theme keeps every menu of a tab until the program ends, and the menu would keep this panel through its event.
+                cmenTab.Opening -= ShowHideMenuButtons;
                 // The menu of the tabs, among others
                 components?.Dispose();
             };
