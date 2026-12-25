@@ -69,6 +69,15 @@
       "source": "https://github.com/dotnet/dotnet"
     },
     {
+      "notice": "Windows SDK projection for .NET",
+      "in": "application",
+      "name": "Microsoft.Windows.SDK.NET.Ref",
+      "package": "Microsoft.Windows.SDK.NET.Ref",
+      "license": { "name": "Microsoft Software License Terms" },
+      "description": "Lets .NET code call Windows Runtime APIs. The .NET SDK adds it because of the target framework net11.0-windows10.0.26100.0",
+      "files": ["Microsoft.Windows.SDK.NET.dll", "WinRT.Runtime.dll"]
+    },
+    {
       "notice": "ListViewTester",
       "in": "tests"
     },

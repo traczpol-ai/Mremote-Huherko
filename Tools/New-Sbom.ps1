@@ -55,6 +55,19 @@ $places = @('application') + @(if ($Installer) { 'installer' })
 foreach ($entry in $extra.components | Where-Object { $_.in -in $places }) {
     $component = [ordered]@{ type = $entry.type ?? 'library'; 'bom-ref' = "component:$($entry.name)"; name = $entry.name }
     if ($entry.version) { $component.version = $entry.version }
+    if ($entry.package) {
+        # The SDK downloads this package itself, so it is not among the packages of the project.
+        $assets = Get-Content (Join-Path $root 'HuherkoRemote\obj\project.assets.json') -Raw | ConvertFrom-Json -AsHashtable
+        $download = @($assets.project.frameworks.Values | ForEach-Object { $_.downloadDependencies } | Where-Object { $_.name -eq $entry.package })
+        if ($download.Count -ne 1) { $problems.Add("The build uses $($download.Count) versions of $($entry.package) instead of 1"); continue }
+        $component.version = $download[0].version.Trim('[').Split(',')[0]
+        $component.purl = "pkg:nuget/$($entry.package)@$($component.version)"
+        Write-Host "TEMPORARY license of $($entry.package) $($component.version)"
+        $folder = Join-Path @($assets.packageFolders.Keys)[0] "$($entry.package.ToLowerInvariant())\$($component.version)"
+        Get-ChildItem $folder -File | ForEach-Object { Write-Host "TEMPORARY $($_.Name)" }
+        Get-Content (Get-ChildItem $folder -Filter *.nuspec)[0].FullName | ForEach-Object { Write-Host "TEMPORARY $_" }
+        Get-ChildItem $folder -Recurse -File | Where-Object Name -Match 'licen|notice' | ForEach-Object { Write-Host "TEMPORARY $($_.FullName)"; Get-Content $_.FullName -TotalCount 12 | ForEach-Object { Write-Host "TEMPORARY $_" } }
+    }
     if ($entry.description) { $component.description = $entry.description }
     if ($entry.file) {
         $file = Join-Path $BuildDir $entry.file
@@ -78,9 +91,9 @@ if (($frameworks.Count -gt 0) -ne (Test-Path (Join-Path $BuildDir 'coreclr.dll')
 
 # The runtime has hundreds of files, but the rest of the self-contained build is the same.
 if ($frameworks.Count -eq 0) {
-    $known = @($packages.FileNames) + @($extra.components.file | Where-Object { $_ })
+    $known = @($packages.FileNames) + @($extra.components.file | Where-Object { $_ }) + @($extra.components.files | Where-Object { $_ })
     $unknown = @(Get-ChildItem $BuildDir -File -Recurse -Include *.dll, *.exe |
-        Where-Object { $_.Name -notin $known -and $_.Name -notmatch '^(HuherkoRemote(\..+)?|ExternalConnectors(\.resources)?|Interop\..+)\.(dll|exe)$' })
+        Where-Object { $_.Name -notin $known -and $_.Name -notmatch '^(HuherkoRemote(\..+)?|ExternalConnectors(\.resources)?|(Ax)?Interop\..+)\.(dll|exe)$' })
     foreach ($file in $unknown) { $problems.Add("The SBOM does not cover $([System.IO.Path]::GetRelativePath($BuildDir, $file.FullName))") }
 }
 

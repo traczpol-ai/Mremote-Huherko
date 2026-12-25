@@ -79,7 +79,8 @@ foreach ($project in $projects) {
             if (!$files) { continue }
             $folder = $assets.packageFolders.Keys | ForEach-Object { Join-Path $_ $assets.libraries[$name].path } | Where-Object { Test-Path $_ } | Select-Object -First 1
             $packages[$name] = $folder
-            $contents[$name] = @{ FileNames = @($files | Split-Path -Leaf | Sort-Object -Unique); DependsOn = @($library.dependencies.Keys | Where-Object { $_ }) }
+            # All programs of the package: some packages, such as WebView2, copy their files with a build target.
+            $contents[$name] = @{ FileNames = @(Get-ChildItem $folder -Recurse -File -Include *.dll, *.exe | ForEach-Object Name | Sort-Object -Unique); DependsOn = @($library.dependencies.Keys | Where-Object { $_ }) }
         }
     }
 }
