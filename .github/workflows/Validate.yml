@@ -37,6 +37,15 @@ jobs:
       - name: Check that the old name is only in the places that need it
         run: ./Tools/Test-OriginalName.ps1
 
+      # A tag can be moved to other code, a commit cannot.
+      - name: Check that every action is pinned to a commit
+        run: |
+          $uses = @(Select-String -Path .github/workflows/*.yml -Pattern '^\s*(-\s+)?uses:\s*(?<action>\S+)')
+          if ($uses.Count -eq 0) { throw 'No actions were found' }
+          $loose = @($uses | Where-Object { $_.Matches[0].Groups['action'].Value -notmatch '^\./|@[0-9a-f]{40}$' })
+          $loose | ForEach-Object { Write-Host "$($_.Filename):$($_.LineNumber): $($_.Line.Trim())" }
+          if ($loose.Count -gt 0) { throw "$($loose.Count) actions are not pinned to a commit" }
+
   build-and-test:
     name: Build and test (x64)
     # "windows-2025" provides Visual Studio 18.12+ and the .NET 11 SDK. The
