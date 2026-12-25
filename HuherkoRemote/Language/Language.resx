@@ -3219,6 +3219,9 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
   <data name="SqlTrustServerCertificateKept" xml:space="preserve">
     <value>SQL Server certificate verification is off for the SQL Server login already set up, as in earlier versions: any server certificate is accepted. To verify it, clear "Trust server certificate" on the Security tab of the SQL Server options (under Advanced), and test the connection.</value>
   </data>
+  <data name="MySqlTrustServerCertificateKept" xml:space="preserve">
+    <value>Verification of the MySQL server certificate is off for the server already set up, as in earlier versions: any server is accepted. To verify it, clear "Trust server certificate" on the Security tab of the SQL Server options (under Advanced), and test the connection.</value>
+  </data>
   <data name="HostNameInCertificate" xml:space="preserve">
     <value>Host name in certificate:</value>
   </data>

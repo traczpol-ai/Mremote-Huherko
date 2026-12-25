@@ -33,6 +33,8 @@ namespace HuherkoRemote.Config.DatabaseConnectors
             "Certificate failed chain validation",
             "Certificate name mismatch",
             "Certificate not available while validating",
+            // A MySQL server without a certificate: the same choice lets the user go on.
+            "does not support SSL connections",
         ];
 
         /// <summary>
