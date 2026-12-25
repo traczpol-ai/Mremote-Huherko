@@ -16,7 +16,7 @@ import sys
 # Formats which are rarely something else. A general search for "password =" finds hundreds of settings and labels here.
 RULES = {
     "private-key": r"-----BEGIN (?:RSA |DSA |EC |OPENSSH |ENCRYPTED |PGP )?PRIVATE KEY(?: BLOCK)?-----",
-    "putty-private-key": r"PuTTY-User-Key-File-[23]: (?:ssh|ecdsa|rsa)-",
+    "putty-private-key": r"\bPrivate-Lines: \d",
     "aws-access-key": r"\b(?:AKIA|ASIA)(?!.{9}EXAMPLE)[A-Z2-7]{16}\b",
     "aws-secret-key": r"(?i:aws_?secret_?(?:access_?)?key)\W{1,6}[A-Za-z0-9/+]{40}\b",
     "github-token": r"\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{50,})",
