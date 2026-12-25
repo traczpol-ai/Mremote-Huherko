@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading;
 using System.Xml;
@@ -58,12 +59,16 @@ internal static class Fuzz
             {
                 Volatile.Write(ref started, Stopwatch.GetTimestamp());
                 Volatile.Write(ref current, number);
-                T input = create(RandomFor(seed, target, number));
+                bool isCreated = false;
+                T input = default;
                 try
                 {
+                    input = create(RandomFor(seed, target, number));
+                    isCreated = true;
                     check(input);
                 }
-                catch (Exception ex) when (ex is not FuzzFailure && isRefusal(ex))
+                // Nothing but the parser may refuse. Without the other catch, an exception here would end the process.
+                catch (Exception ex) when (isCreated && ex is not FuzzFailure && isRefusal(ex))
                 {
                     refused++;
                 }
@@ -93,9 +98,13 @@ internal static class Fuzz
             }
         }
 
-        TestContext.Progress.WriteLine($"Fuzzing {target}: {count} inputs, {refused} refused, {failures.Count} failures, {Stopwatch.GetElapsedTime(begin).TotalSeconds:F1} s");
+        TestContext.Out.WriteLine($"Fuzzing {target}: seed {seed}, {count} inputs, {refused} refused, {failures.Count} failures, {Stopwatch.GetElapsedTime(begin).TotalSeconds:F1} s");
         Assert.That(failures.Values, Is.Empty, $"{target}, seed {seed}:\n{string.Join("\n\n", failures.Values)}\n");
     }
+
+    /// <summary>The text of a file in the folder Resources of the tests.</summary>
+    public static string Resource(string name, [CallerFilePath] string sourceFilePath = "") =>
+        File.ReadAllText(Path.Combine(Path.GetDirectoryName(sourceFilePath)!, "..", "Resources", name));
 
     /// <summary>Fails the input that is being checked.</summary>
     public static void Expect(bool condition, string what)

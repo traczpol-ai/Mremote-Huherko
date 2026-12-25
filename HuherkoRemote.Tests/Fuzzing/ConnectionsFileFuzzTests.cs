@@ -1,6 +1,5 @@
 using System;
 using System.Globalization;
-using System.IO;
 using System.Linq;
 using System.Security;
 using System.Xml;
@@ -51,7 +50,7 @@ public class ConnectionsFileFuzzTests
     [TestCase("confCons_v2_6_fullencryption.xml")]
     public void FullyEncryptedFiles(string file)
     {
-        string valid = Resource(file);
+        string valid = Fuzz.Resource(file);
 
         Fuzz.Run(file, random => Damage.Text(random, valid), xml => Load(xml, MostIterations), share: 0.3);
     }
@@ -117,13 +116,10 @@ public class ConnectionsFileFuzzTests
     private static string File(string version)
     {
         bool isLegacy = double.Parse(version, CultureInfo.InvariantCulture) < 2.6;
-        XmlDocument document = SecureXmlHelper.LoadXmlFromString(Resource(isLegacy ? "confCons_v2_5.xml" : "confCons_v2_6.xml"));
+        XmlDocument document = SecureXmlHelper.LoadXmlFromString(Fuzz.Resource(isLegacy ? "confCons_v2_5.xml" : "confCons_v2_6.xml"));
         XmlElement root = document.DocumentElement!;
         root.SetAttribute("ConfVersion", version);
         while (root.ChildNodes.Count > 3) root.RemoveChild(root.LastChild!);
         return document.OuterXml;
     }
-
-    private static string Resource(string name) =>
-        System.IO.File.ReadAllText(Path.Combine(SyntheticConnections.Fixtures29Directory(), "..", name));
 }

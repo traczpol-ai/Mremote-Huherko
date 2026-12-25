@@ -44,9 +44,6 @@ namespace HuherkoRemote.Tests.Fuzzing;
 [Category("Fuzzing")]
 public class ParserFuzzTests
 {
-    private static string Resource(string name) =>
-        File.ReadAllText(Path.Combine(SyntheticConnections.Fixtures29Directory(), "..", name));
-
     private static int Connections(ConnectionTreeModel model) => model.GetRecursiveChildList().Count(node => node is not ContainerInfo);
 
     #region Imports
@@ -100,7 +97,7 @@ public class ParserFuzzTests
     [TestCase("test_puttyConnectionManager_database.dat")]
     public void PuttyConnectionManager(string file)
     {
-        string valid = Resource(file);
+        string valid = Fuzz.Resource(file);
 
         Fuzz.Run(file, random => Damage.Xml(random, valid),
                  xml => ExpectContent(new PuttyConnectionManagerDeserializer().Deserialize(xml)));
@@ -110,7 +107,7 @@ public class ParserFuzzTests
     [TestCase("test_rdcman_v2_7_schema3.rdg")]
     public void RemoteDesktopConnectionManager(string file)
     {
-        string valid = Resource(file);
+        string valid = Fuzz.Resource(file);
 
         Fuzz.Run(file, random => Damage.Xml(random, valid),
                  xml => ExpectContent(new RemoteDesktopConnectionManagerDeserializer().Deserialize(xml)));
@@ -141,7 +138,7 @@ public class ParserFuzzTests
     [Test]
     public void RemoteDesktopFile()
     {
-        string valid = Resource("test_remotedesktopconnection.rdp");
+        string valid = Fuzz.Resource("test_remotedesktopconnection.rdp");
 
         Fuzz.Run("RDP file", random => Damage.Text(random, valid), rdp =>
             Fuzz.Expect(Connections(new RemoteDesktopConnectionDeserializer().Deserialize(rdp)) == 1, "An .rdp file is one connection."));

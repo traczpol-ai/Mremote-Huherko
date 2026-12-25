@@ -169,6 +169,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Tests failed with exit code $LASTEXITCODE" }
 
           $trx = [xml](Get-Content (Join-Path $env:RUNNER_TEMP 'test-results\HuherkoRemote.Tests.trx') -Raw)
+          $trx.TestRun.Results.UnitTestResult | ForEach-Object { "$($_.Output.StdOut)" -split '\r?\n' } | Where-Object { $_ -match '^Fuzzing ' } | Write-Host
           $ids = @($trx.TestRun.TestDefinitions.UnitTest | Where-Object { $_.TestMethod.className -match '\.(SqlServer(Integration|Wire)|MySqlIntegration)Tests' } | ForEach-Object id)
           $results = @($trx.TestRun.Results.UnitTestResult | Where-Object testId -in $ids)
           Write-Host "SQL Server and MySQL tests: $($results.Count), passed: $(@($results | Where-Object outcome -eq 'Passed').Count)"
