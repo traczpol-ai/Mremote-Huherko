@@ -1,3 +1,4 @@
+using System;
 using System.IO;
 using System.Xml;
 using HuherkoRemote.Resources.Language;
@@ -41,9 +42,7 @@ namespace HuherkoRemote.Security
             using (StringReader stringReader = new StringReader(xmlContent))
             using (XmlReader reader = XmlReader.Create(stringReader, settings))
             {
-                XmlDocument xmlDocument = CreateSecureXmlDocument();
-                xmlDocument.Load(reader);
-                return xmlDocument;
+                return Load(reader);
             }
         }
 
@@ -61,10 +60,24 @@ namespace HuherkoRemote.Security
 
             using (XmlReader reader = XmlReader.Create(filePath, settings))
             {
-                XmlDocument xmlDocument = CreateSecureXmlDocument();
-                xmlDocument.Load(reader);
-                return xmlDocument;
+                return Load(reader);
             }
+        }
+
+        private static XmlDocument Load(XmlReader reader)
+        {
+            XmlDocument xmlDocument = CreateSecureXmlDocument();
+            try
+            {
+                xmlDocument.Load(reader);
+            }
+            catch (ArgumentException ex)
+            {
+                // XmlDocument is stricter than the reader, for example with the version in the first line.
+                throw new XmlException(ex.Message, ex);
+            }
+
+            return xmlDocument;
         }
 
         /// <summary>

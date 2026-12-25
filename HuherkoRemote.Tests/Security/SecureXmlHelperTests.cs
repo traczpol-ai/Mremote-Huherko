@@ -86,5 +86,12 @@ namespace HuherkoRemote.Tests.Security
             Assert.That(doc, Is.Not.Null);
             Assert.That(doc.DocumentElement?.Name, Is.EqualTo("root"));
         }
+
+        // Found by fuzzing. Reading such an external tools file ended with an error that nothing expected.
+        [Test]
+        public void LoadXmlFromString_AVersionThatDoesNotExistIsAnXmlError()
+        {
+            Assert.That(() => SecureXmlHelper.LoadXmlFromString("<?xml version=\"1.01.0\"?><root />"), Throws.InstanceOf<XmlException>());
+        }
     }
 }

@@ -99,6 +99,17 @@ namespace HuherkoRemote.Tests.Security
             Assert.That(() => deserializer.Deserialize(xml, true), Throws.TypeOf<ConnectionFileFormatException>());
         }
 
+        // Found by fuzzing.
+        [TestCase("EncryptionEngine=\"AES\"", "EncryptionEngine=\"2147483647\"")]
+        [TestCase("BlockCipherMode=\"GCM\"", "BlockCipherMode=\"99\"")]
+        public void AConnectionsFileWithAnUnknownCipherNumberIsRefusedWithAReason(string known, string unknown)
+        {
+            string xml = HuherkoRemote.Tests.Properties.Resources.confCons_v2_6.Replace(known, unknown);
+            Assume.That(xml, Does.Contain(unknown));
+
+            Assert.That(() => new XmlConnectionsDeserializer().Deserialize(xml, true), Throws.TypeOf<ConnectionFileFormatException>());
+        }
+
         [Test]
         public void BuildsTheKeyOncePerFileProviderForFormat30()
         {
