@@ -3,7 +3,6 @@ using System.Windows.Forms;
 using HuherkoRemote.App;
 using HuherkoRemote.Connection;
 using HuherkoRemote.Properties;
-using HuherkoRemote.Security;
 using HuherkoRemote.UI.Forms;
 using HuherkoRemote.UI.Window;
 using HuherkoRemote.Resources.Language;
@@ -180,19 +179,7 @@ namespace HuherkoRemote.UI.Menu
                 if (saveFileDialog.ShowDialog(FrmMain.Default) != DialogResult.OK)
                     return;
 
-                string newFileName = saveFileDialog.FileName;
-
-                Runtime.ConnectionsService.SaveConnections(Runtime.ConnectionsService.ConnectionTreeModel, false, new SaveFilter(), newFileName);
-
-                if (newFileName == Runtime.ConnectionsService.GetDefaultStartupConnectionFileName())
-                {
-                    Properties.OptionsBackupPage.Default.LoadConsFromCustomLocation = false;
-                }
-                else
-                {
-                    Properties.OptionsBackupPage.Default.LoadConsFromCustomLocation = true;
-                    Properties.OptionsBackupPage.Default.BackupLocation = newFileName;
-                }
+                Runtime.ConnectionsService.SaveConnectionsAs(saveFileDialog.FileName);
             }
         }
 

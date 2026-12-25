@@ -252,18 +252,19 @@ namespace HuherkoRemote.Connection
         /// Optional. The name of the property that triggered
         /// this save.
         /// </param>
-        public void SaveConnections(ConnectionTreeModel connectionTreeModel, bool useDatabase, SaveFilter saveFilter, string connectionFileName, bool forceSave = false, string propertyNameTrigger = "")
+        /// <returns>True when the connections were written.</returns>
+        public bool SaveConnections(ConnectionTreeModel connectionTreeModel, bool useDatabase, SaveFilter saveFilter, string connectionFileName, bool forceSave = false, string propertyNameTrigger = "")
         {
             if (connectionTreeModel == null)
-                return;
+                return false;
 
             if (!forceSave && !IsConnectionsFileLoaded)
-                return;
+                return false;
 
             if (_batchingSaves)
             {
                 _saveRequested = true;
-                return;
+                return false;
             }
 
             try
@@ -290,15 +291,37 @@ namespace HuherkoRemote.Connection
                 ConnectionFileName = connectionFileName;
                 RaiseConnectionsSavedEvent(connectionTreeModel, previouslyUsingDatabase, UsingDatabase, connectionFileName);
                 Runtime.MessageCollector.AddMessage(MessageClass.InformationMsg, "Successfully saved connections");
+                return true;
             }
             catch (Exception ex)
             {
                 Runtime.MessageCollector?.AddExceptionMessage(string.Format(Language.ConnectionsFileCouldNotSaveAs, connectionFileName), ex, logOnly: false);
+                return false;
             }
             finally
             {
                 RemoteConnectionsSyncronizer?.Enable();
             }
+        }
+
+        /// <summary>
+        /// Saves the open connections to another file. That file is the open one from then on, also
+        /// after the next start. Nothing changes when it cannot be written.
+        /// </summary>
+        /// <returns>True when the connections were written.</returns>
+        public bool SaveConnectionsAs(string newFileName)
+        {
+            if (!SaveConnections(ConnectionTreeModel, false, new SaveFilter(), newFileName))
+                return false;
+
+            // The connections of a profile stay in the profile, whatever name was given.
+            if (ProfileDataProvider is null)
+            {
+                Properties.OptionsConnectionsPage.Default.ConnectionFilePath = newFileName;
+                UpdateCustomConsPathSetting(newFileName);
+            }
+
+            return true;
         }
 
         /// <summary>
