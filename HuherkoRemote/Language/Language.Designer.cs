@@ -236,6 +236,11 @@ namespace HuherkoRemote.Resources.Language {
         internal static string CommandLineConnectionsFileNotFound {
             get {
                 return ResourceManager.GetString("CommandLineConnectionsFileNotFound", resourceCulture);
+        ///   Looks up a localized string similar to Entry {0} of the CSV file has fewer fields than the header, or the file has no Parent column.
+        /// </summary>
+        internal static string CsvEntryIncomplete {
+            get {
+                return ResourceManager.GetString("CsvEntryIncomplete", resourceCulture);
             }
         }
 

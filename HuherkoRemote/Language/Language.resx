@@ -713,6 +713,9 @@ See the Microsoft Support article at http://support.microsoft.com/kb/811833 for 
   <data name="ImportFileFailedContent" xml:space="preserve">
     <value>An error occurred while importing the file "{0}".</value>
   </data>
+  <data name="CsvEntryIncomplete" xml:space="preserve">
+    <value>Entry {0} of the CSV file has fewer fields than the header, or the file has no Parent column.</value>
+  </data>
   <data name="ImportFromFile" xml:space="preserve">
     <value>Import from &amp;File...</value>
   </data>
