@@ -58,7 +58,6 @@ HuherkoRemote/Schemas/* | mrng: | Prefix of the XML namespace
 HuherkoRemote/Schemas/* | xmlns:mrng | Prefix of the XML namespace
 HuherkoRemote/Config/Serializers/*/XmlRootNodeSerializer.cs | "mrng" | Prefix of the XML namespace
 HuherkoRemote/Config/Serializers/*/SemicolonSeparatedValues.cs | mRemoteNG connection export | Name of the format
-HuherkoRemote/Config/Serializers/*/CsvConnectionsDeserializerRdmFormat.cs | "mRemoteNG" | Default icon in connections files
 HuherkoRemote/App.config | <value>mRemoteNG</value> | Default icon in connections files
 HuherkoRemote/Properties/Settings.* | >mRemoteNG<|"mRemoteNG" | Default icon in connections files
 HuherkoRemote/Icons/mRemote* | mRemote(NG)?\.ico | Connections files name these icons
