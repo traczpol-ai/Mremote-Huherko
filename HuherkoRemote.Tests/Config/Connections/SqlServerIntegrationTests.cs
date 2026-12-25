@@ -87,35 +87,44 @@ public class SqlServerIntegrationTests(string driver)
         Assert.Multiple(() =>
         {
             Assert.That(ConnectionsOf(tree), Is.Empty);
-            Assert.That(Query("SELECT ConfVersion FROM tblRoot"), Is.EqualTo("3.3"));
+            Assert.That(Query("SELECT ConfVersion FROM tblRoot"), Is.EqualTo(SqlDatabaseVersionVerifier.CurrentVersion.ToString()));
             Assert.That(Query("SELECT COUNT(*) FROM sys.tables WHERE name IN ('tblCons', 'tblRoot', 'tblUpdate')"), Is.EqualTo(3));
         });
     }
 
+    // ConnectionInfoSamples sets everything that a connection has, so a new property without a column fails here.
     [Test]
     public void EverySavedPropertyIsLoadedAgain()
     {
-        ConnectionInfo saved = PolishConnection();
-        ConnectionInfo inverted = Connection("inverted");
-        foreach (PropertyInfo property in BooleansOf(typeof(ConnectionInfo)))
-            property.SetValue(inverted, !(bool)property.GetValue(inverted));
-        ConnectionInfo inheriting = Connection("inheriting");
-        foreach (PropertyInfo property in BooleansOf(typeof(ConnectionInfoInheritance)).Where(p => p.Name != "EverythingInherited"))
-            property.SetValue(inheriting.Inheritance, true);
+        ConnectionInfo saved = ConnectionInfoSamples.WithEveryProperty(Polish);
+        ConnectionInfo inheriting = ConnectionInfoSamples.WithEveryInheritance();
+        ConnectionInfo plain = Connection("plain");
 
-        Save(Tree(saved, inverted, inheriting));
+        Save(Tree(saved, inheriting, plain));
         Dictionary<string, ConnectionInfo> loaded = ConnectionsOf(Load()).ToDictionary(c => c.ConstantID);
 
         Assert.Multiple(() =>
         {
-            AssertSameProperties(saved, loaded[saved.ConstantID]);
-            AssertSameProperties(inverted, loaded[inverted.ConstantID]);
-            foreach (PropertyInfo property in BooleansOf(typeof(ConnectionInfoInheritance)).Where(p => !NotStored.Contains(p.Name)))
-            {
-                Assert.That(property.GetValue(loaded[inheriting.ConstantID].Inheritance), Is.True, $"Inherit {property.Name}");
-                Assert.That(property.GetValue(loaded[saved.ConstantID].Inheritance), Is.False, $"Inherit {property.Name}");
-            }
+            ConnectionInfoSamples.AssertSameProperties(saved, loaded[saved.ConstantID]);
+            ConnectionInfoSamples.AssertSameProperties(plain, loaded[plain.ConstantID]);
+            ConnectionInfoSamples.AssertSameInheritance(saved, loaded[saved.ConstantID]);
+            ConnectionInfoSamples.AssertSameInheritance(inheriting, loaded[inheriting.ConstantID]);
+            Assert.That(Query("SELECT CAST(RDGatewayAccessToken AS varchar(4000)) FROM tblCons WHERE RDGatewayAccessToken <> ''"), Does.Not.Contain(saved.RDGatewayAccessToken));
         });
+    }
+
+    // So does a client for 3.3 with the current version.
+    [Test]
+    public void ADatabaseOfALaterVersionIsLoadedButNotChanged()
+    {
+        Save(Tree(Connection("kept 1")));
+        Execute(_database, "UPDATE tblRoot SET ConfVersion = '99.0'");
+
+        Assert.That(ConnectionsOf(Load()).Single().Name, Is.EqualTo("kept 1"));
+        Save(Tree(Connection("lost 1")));
+
+        Assert.That(OwnersOfTheConnections(), Is.EqualTo(new[] { "kept" }));
+        Assert.That(Query("SELECT ConfVersion FROM tblRoot"), Is.EqualTo("99.0"));
     }
 
     [Test]
@@ -265,6 +274,7 @@ public class SqlServerIntegrationTests(string driver)
     }
 
     // Each step only knows the columns of its own version, so a row has to survive all of them.
+    [TestCase("3.3")]
     [TestCase("3.2")]
     [TestCase("3.1")]
     [TestCase("3.0")]
@@ -289,7 +299,7 @@ public class SqlServerIntegrationTests(string driver)
             Assert.That(upgraded, Is.True);
         }
 
-        Assert.That(Query("SELECT ConfVersion FROM tblRoot"), Is.EqualTo("3.3"));
+        Assert.That(Query("SELECT ConfVersion FROM tblRoot"), Is.EqualTo(SqlDatabaseVersionVerifier.CurrentVersion.ToString()));
         Assert.That(Columns(), Is.EqualTo(current));
         ConnectionTreeModel tree = Load();
         Assert.That(ConnectionsOf(tree).Single().Name, Is.EqualTo(connection.Name));
@@ -408,7 +418,7 @@ public class SqlServerIntegrationTests(string driver)
 
         Assert.That(clients.Select(client => ConnectionsOf(client.Result).Single().Name), Is.All.EqualTo("kept 1"));
         Assert.That(Runtime.MessageCollector.Messages.Skip(before).Where(message => message.Class == HuherkoRemote.Messages.MessageClass.ErrorMsg), Is.Empty);
-        Assert.That(Query("SELECT ConfVersion FROM tblRoot"), Is.EqualTo("3.3"));
+        Assert.That(Query("SELECT ConfVersion FROM tblRoot"), Is.EqualTo(SqlDatabaseVersionVerifier.CurrentVersion.ToString()));
         Assert.That(Columns(), Is.EqualTo(columns));
     }
 
@@ -428,7 +438,7 @@ public class SqlServerIntegrationTests(string driver)
         {
             Assert.That(ex.Message, Does.Contain("tblNoSuchTable"));
             Assert.That(Columns(), Is.EqualTo(columns));
-            Assert.That(Query("SELECT ConfVersion FROM tblRoot"), Is.EqualTo("3.3"));
+            Assert.That(Query("SELECT ConfVersion FROM tblRoot"), Is.EqualTo(SqlDatabaseVersionVerifier.CurrentVersion.ToString()));
         });
     }
 
@@ -788,25 +798,6 @@ public class SqlServerIntegrationTests(string driver)
     private static Task<ConnectionTestResult> Test(string database, string user, string password) =>
         new DatabaseConnectionTester().TestConnectivity("mssql", Server, database, user, password, true);
 
-    // Not in the table, or left out by DataTableDeserializer.
-    private static readonly string[] NotStored =
-    [
-        "EC2InstanceId", "EC2Region", "ExternalAddressProvider", "ExternalCredentialProvider", "UserViaAPI", "EnvironmentTags",
-        "RDGatewayExternalCredentialProvider", "RDGatewayUserViaAPI", "RDGatewayAccessToken", "EverythingInherited", "Favorite",
-        "PluginProperties", "ICAEncryptionStrength", "Parent", "OpenConnections", "IsContainer", "IsDefault", "IsQuickConnect", "PleaseConnect",
-        "Color", "TabColor", "ConnectionFrameColor", "UseRedirectionServerName", "NetworkConnectionType",
-    ];
-
-    private static void AssertSameProperties(ConnectionInfo expected, ConnectionInfo actual)
-    {
-        foreach (PropertyInfo property in expected.GetSerializableProperties().Where(p => !NotStored.Contains(p.Name)))
-            Assert.That(property.GetValue(actual) ?? "", Is.EqualTo(property.GetValue(expected) ?? ""), $"{expected.Name}: {property.Name}");
-    }
-
-    private static IEnumerable<PropertyInfo> BooleansOf(Type type) => type
-        .GetProperties(BindingFlags.Public | BindingFlags.Instance)
-        .Where(p => p.PropertyType == typeof(bool) && p.CanWrite && p.GetSetMethod() != null && !NotStored.Contains(p.Name));
-
     private static ConnectionInfo Connection(string name)
     {
         ConnectionInfo connection = new() { Name = name, Hostname = "host.example" };
@@ -882,6 +873,11 @@ public class SqlServerIntegrationTests(string driver)
     {
         (string Version, string[] Added)[] steps =
         [
+            ("3.3", ["Color", "TabColor", "ConnectionFrameColor", "VaultOpenbaoMount", "VaultOpenbaoRole", "VaultOpenbaoSecretEngine",
+                "UseRedirectionServerName", "RDGatewayAccessToken", "RDGatewayExternalCredentialProvider", "RDGatewayUserViaAPI",
+                "NetworkConnectionType", "EnvironmentTags", "VNCRedirectClipboard", "InheritColor", "InheritTabColor", "InheritConnectionFrameColor",
+                "InheritUseRedirectionServerName", "InheritRDGatewayAccessToken", "InheritNetworkConnectionType", "InheritEnvironmentTags",
+                "InheritVNCRedirectClipboard"]),
             ("3.2", ["RedirectWebAuthn", "InheritRedirectWebAuthn"]),
             ("3.1", ["TerminalBackend", "InheritTerminalBackend"]),
             ("3.0", ["PluginData"]),

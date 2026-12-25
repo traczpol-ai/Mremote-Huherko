@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Data.Common;
 using System.Threading.Tasks;
 using MySql.Data.MySqlClient;
 using HuherkoRemote.Config.DatabaseConnectors;
 using HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql;
+using HuherkoRemote.Tests.TestHelpers;
 using NUnit.Framework;
 
 namespace HuherkoRemote.Tests.Config.Serializers;
@@ -108,6 +110,22 @@ public class SqlDatabaseMetaDataRetrieverTests
 
         Assert.That(connector.Commands, Has.Count.EqualTo(1));
         Assert.That(connector.Commands[0], Does.Contain("information_schema"));
+    }
+
+    [Test]
+    public void TheTablesHaveAColumnForEveryProperty()
+    {
+        var renamed = new Dictionary<string, string>
+        {
+            ["UseConsoleSession"] = "ConnectToConsole", ["RDPStartProgram"] = "StartProgram", ["RDPStartProgramWorkDir"] = "StartProgramWorkDir"
+        };
+        List<string> columns = ConnectionInfoSamples.Properties.Select(p => renamed.GetValueOrDefault(p.Name, p.Name))
+            .Concat(ConnectionInfoSamples.InheritanceFlags.Select(p => "Inherit" + p.Name)).ToList();
+        string sqlServer = SqlDatabaseMetaDataRetriever.CreateTablesSql(new MSSqlDatabaseConnector("localhost", "someCatalog", "user", "password"));
+        string mySql = SqlDatabaseMetaDataRetriever.CreateTablesSql(new MySqlDatabaseConnector("localhost", "someDatabase", "user", "password"));
+
+        Assert.That(columns.Where(column => !sqlServer.Contains($"[{column}] ")), Is.Empty);
+        Assert.That(columns.Where(column => !mySql.Contains($"`{column}` ")), Is.Empty);
     }
 
     [Test]

@@ -11,11 +11,13 @@ using HuherkoRemote.Config.Connections;
 using HuherkoRemote.Config.DatabaseConnectors;
 using HuherkoRemote.Config.DataProviders;
 using HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql;
+using HuherkoRemote.Config.Serializers.Versioning;
 using HuherkoRemote.Connection;
 using HuherkoRemote.Properties;
 using HuherkoRemote.Security;
 using HuherkoRemote.Tree;
 using HuherkoRemote.Tree.Root;
+using HuherkoRemote.Tests.TestHelpers;
 using NUnit.Framework;
 
 namespace HuherkoRemote.Tests.Config.Connections;
@@ -154,6 +156,7 @@ public class MySqlIntegrationTests
     public void UpgradesAtTheSameTimeHappenOnce()
     {
         Save("kept", 1);
+        DropNewestColumns();
         Execute(_database, "ALTER TABLE tblCons DROP COLUMN RedirectWebAuthn, DROP COLUMN InheritRedirectWebAuthn, DROP COLUMN TerminalBackend, DROP COLUMN InheritTerminalBackend, DROP COLUMN PluginData");
         Execute(_database, "UPDATE tblRoot SET ConfVersion = '3.0'");
         int before = Runtime.MessageCollector.Messages.Count();
@@ -163,9 +166,42 @@ public class MySqlIntegrationTests
 
         Assert.That(clients.Select(client => client.Result.Single()), Is.All.EqualTo("kept 0"));
         Assert.That(Runtime.MessageCollector.Messages.Skip(before).Where(message => message.Class == HuherkoRemote.Messages.MessageClass.ErrorMsg).Select(message => message.Text), Is.Empty);
-        Assert.That(Execute(_database, "SELECT ConfVersion FROM tblRoot"), Is.EqualTo("3.3"));
+        Assert.That(Execute(_database, "SELECT ConfVersion FROM tblRoot"), Is.EqualTo(SqlDatabaseVersionVerifier.CurrentVersion.ToString()));
         Save("later", 1);
         Assert.That(Load(), Is.EqualTo(new[] { "later 0" }));
+    }
+
+    [Test]
+    public void EverySavedPropertyIsLoadedAgain()
+    {
+        ConnectionInfo saved = ConnectionInfoSamples.WithEveryProperty("value");
+        ConnectionInfo inheriting = ConnectionInfoSamples.WithEveryInheritance();
+
+        Save(saved, inheriting);
+        Dictionary<string, ConnectionInfo> loaded = LoadConnections().ToDictionary(c => c.ConstantID);
+
+        Assert.Multiple(() =>
+        {
+            ConnectionInfoSamples.AssertSameProperties(saved, loaded[saved.ConstantID]);
+            ConnectionInfoSamples.AssertSameInheritance(saved, loaded[saved.ConstantID]);
+            ConnectionInfoSamples.AssertSameInheritance(inheriting, loaded[inheriting.ConstantID]);
+        });
+    }
+
+    // MySQL cannot take back new columns, so the upgrade may have ended before the version was written.
+    [Test]
+    public void AnUpgradeIsCompletedAlsoIfTheColumnsAreThere([Values] bool columnsAreThere)
+    {
+        Save("kept", 1);
+        if (!columnsAreThere) DropNewestColumns();
+        Execute(_database, "UPDATE tblRoot SET ConfVersion = '3.3'");
+
+        Assert.That(Load(), Is.EqualTo(new[] { "kept 0" }));
+
+        Assert.That(Execute(_database, "SELECT ConfVersion FROM tblRoot"), Is.EqualTo(SqlDatabaseVersionVerifier.CurrentVersion.ToString()));
+        ConnectionInfo saved = ConnectionInfoSamples.WithEveryProperty("value");
+        Save(saved);
+        ConnectionInfoSamples.AssertSameProperties(saved, LoadConnections().Single());
     }
 
     // As in the SQL Server tests: the client holds a row in the middle and then puts the later ones first. It must not become
@@ -257,24 +293,40 @@ public class MySqlIntegrationTests
 
     private static int DeadlockMessages() => Runtime.MessageCollector.Messages.Count(message => message.Text.Contains("after a deadlock"));
 
-    private static void Save(string owner, int count)
+    private void DropNewestColumns()
+    {
+        string[] columns =
+        [
+            "Color", "TabColor", "ConnectionFrameColor", "VaultOpenbaoMount", "VaultOpenbaoRole", "VaultOpenbaoSecretEngine", "UseRedirectionServerName",
+            "RDGatewayAccessToken", "RDGatewayExternalCredentialProvider", "RDGatewayUserViaAPI", "NetworkConnectionType", "EnvironmentTags", "VNCRedirectClipboard",
+            "InheritColor", "InheritTabColor", "InheritConnectionFrameColor", "InheritUseRedirectionServerName", "InheritRDGatewayAccessToken",
+            "InheritNetworkConnectionType", "InheritEnvironmentTags", "InheritVNCRedirectClipboard"
+        ];
+        Execute(_database, "ALTER TABLE tblCons " + string.Join(", ", columns.Select(column => $"DROP COLUMN {column}")));
+    }
+
+    private static void Save(string owner, int count) => Save(Enumerable.Range(0, count).Select(i =>
+    {
+        ConnectionInfo connection = new() { Name = $"{owner} {i}", Hostname = "host.example" };
+        connection.Inheritance.TurnOffInheritanceCompletely();
+        return connection;
+    }).ToArray());
+
+    private static void Save(params ConnectionInfo[] connections)
     {
         RootNodeInfo root = new(RootNodeType.Connection);
-        for (int i = 0; i < count; i++)
-        {
-            ConnectionInfo connection = new() { Name = $"{owner} {i}", Hostname = "host.example" };
-            connection.Inheritance.TurnOffInheritanceCompletely();
-            root.AddChild(connection);
-        }
+        foreach (ConnectionInfo connection in connections) root.AddChild(connection);
 
         ConnectionTreeModel tree = new();
         tree.AddRootNode(root);
         new SqlConnectionsSaver(new SaveFilter(), new LocalConnectionPropertiesXmlSerializer(), new InMemoryStringDataProvider("")).Save(tree);
     }
 
-    private static List<string> Load() =>
+    private static List<string> Load() => LoadConnections().Select(connection => connection.Name).ToList();
+
+    private static List<ConnectionInfo> LoadConnections() =>
         new SqlConnectionsLoader(new LocalConnectionPropertiesXmlSerializer(), new InMemoryStringDataProvider("")).Load()
-            .RootNodes.OfType<RootNodeInfo>().First().GetRecursiveChildList().Select(connection => connection.Name).ToList();
+            .RootNodes.OfType<RootNodeInfo>().First().GetRecursiveChildList().ToList();
 
     private List<string> Owners()
     {
