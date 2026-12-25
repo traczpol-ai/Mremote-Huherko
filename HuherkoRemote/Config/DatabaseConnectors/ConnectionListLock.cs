@@ -82,6 +82,24 @@ namespace HuherkoRemote.Config.DatabaseConnectors
             }
         }
 
+        /// <summary>Reads again if the server ended the command because it and the save of another client waited for each other.</summary>
+        internal static T RetryAfterDeadlock<T>(Func<T> read)
+        {
+            for (int attempt = 1; ; attempt++)
+            {
+                try
+                {
+                    return read();
+                }
+                catch (DbException ex) when (IsDeadlock(ex) && attempt < Attempts)
+                {
+                    Runtime.MessageCollector.AddMessage(MessageClass.InformationMsg, $"Reading the connection list again after a deadlock in the database: {ex.Message}", true);
+                }
+
+                Thread.Sleep(Random.Shared.Next(RetryDelay, 3 * RetryDelay));
+            }
+        }
+
         internal static ConnectionListLock Acquire(IDatabaseConnector connector, TimeSpan timeout)
         {
             ConnectionListLock result = new(connector);

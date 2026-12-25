@@ -2513,6 +2513,18 @@ namespace HuherkoRemote.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string DisabledPluginFiles {
+            get {
+                return ((string)(this["DisabledPluginFiles"]));
+            }
+            set {
+                this["DisabledPluginFiles"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
         public string PluginFolderPath {
             get {
                 return ((string)(this["PluginFolderPath"]));

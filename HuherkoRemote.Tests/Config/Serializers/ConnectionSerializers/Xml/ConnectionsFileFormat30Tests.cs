@@ -225,10 +225,12 @@ public class ConnectionsFileFormat30Tests
                     Is.EqualTo(new Version(2, 9)));
     }
 
-    /// <summary>The user profile store is not a connections file and keeps its format.</summary>
-    [Test]
-    public void ProfileStoreIsStillWrittenInTheEarlierFormat()
+    /// <summary>The connections in a user profile are written like a connections file, but DPAPI is only for the file.</summary>
+    [TestCase(false)]
+    [TestCase(true)]
+    public void ConnectionsOfAProfileAreWrittenInThisFormat(bool useDpapiForTheFile)
     {
+        HuherkoRemote.Properties.OptionsSecurityPage.Default.UseDpapiProtection = useDpapiForTheFile;
         string saved = null;
         IConnectionProfileDataProvider dataProvider = Substitute.For<IConnectionProfileDataProvider>();
         dataProvider.When(p => p.Save(Arg.Any<string>())).Do(call => saved = call.Arg<string>());
@@ -236,11 +238,11 @@ public class ConnectionsFileFormat30Tests
         new ProfileConnectionsSaver(dataProvider, new SaveFilter()).Save(SyntheticConnections.BuildModel(MasterPassword));
 
         XElement root = XDocument.Parse(saved).Root;
-        Assert.That(root.Attribute("ConfVersion")?.Value, Is.EqualTo("2.9"));
-        Assert.That(root.Attribute("KdfAlgorithm"), Is.Null);
-        Assert.That(root.Attribute("KdfSalt"), Is.Null);
-        Assert.That(root.Attribute("KdfIterations")?.Value,
-                    Is.EqualTo(HuherkoRemote.Properties.OptionsSecurityPage.Default.EncryptionKeyDerivationIterations.ToString()));
+        Assert.That(root.Attribute("ConfVersion")?.Value, Is.EqualTo("3.0"));
+        Assert.That(root.Attribute("KdfAlgorithm")?.Value, Is.EqualTo("Pbkdf2Sha256"));
+        Assert.That(root.Attribute("KdfIterations")?.Value, Is.EqualTo("600000"));
+        Assert.That(root.Attribute("KeyProtection"), Is.Null);
+        SyntheticConnections.AssertSameAsBuilt(Deserializer(MasterPassword).Deserialize(saved));
     }
 
     #endregion

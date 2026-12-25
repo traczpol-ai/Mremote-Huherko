@@ -29,7 +29,7 @@ internal sealed class VaultOpenbaoClient : IDisposable
         if (_server.Scheme != Uri.UriSchemeHttps && _server.Scheme != Uri.UriSchemeHttp)
             throw new UriFormatException("The address of the server has to start with https:// or http://");
         _token = token;
-        _http = handler == null ? new HttpClient() : new HttpClient(handler);
+        _http = SameServerRedirectHandler.CreateClient(handler);
     }
 
     public void Dispose() => _http.Dispose();
