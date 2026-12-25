@@ -90,6 +90,7 @@ internal sealed partial class Ec2Client : IDisposable
     {
         List<InstanceInfo> instances = [];
         string? nextToken = null;
+        HashSet<string> usedTokens = [];
         do
         {
             string body = $"Action=DescribeInstances&Version={ApiVersion}";
@@ -97,6 +98,9 @@ internal sealed partial class Ec2Client : IDisposable
             XElement answer = await SendAsync(Encoding.UTF8.GetBytes(body)).ConfigureAwait(false);
             instances.AddRange(Items(answer, "reservationSet").SelectMany(reservation => Items(reservation, "instancesSet")).Select(ReadInstance));
             nextToken = Value(answer, "nextToken");
+            // Asking for a page again would give the same answer, without end.
+            if (!string.IsNullOrEmpty(nextToken) && !usedTokens.Add(nextToken))
+                throw new Ec2Exception(HttpStatusCode.OK, "", "The answer of AWS refers to a page that was already read.", "");
         } while (!string.IsNullOrEmpty(nextToken));
 
         return instances;

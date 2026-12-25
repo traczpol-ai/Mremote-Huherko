@@ -371,7 +371,7 @@ Alle Verbindungen die es enthält werden ebenfalls geschlossen.</value>
     <value>Ereignis Verbindung hergestellt</value>
   </data>
   <data name="ConnectionEventConnectedDetail" xml:space="preserve">
-    <value>Verbindung zu "{0}" mit "{1}" hergestellt von Benutzer "{2}" (Beschreibung: "{3}"; Benutzer Feld: "{4}")</value>
+    <value>Verbindung zu "{0}" mit "{1}" hergestellt von Benutzer "{2}"</value>
   </data>
   <data name="ConnectionFailed" xml:space="preserve">
     <value>Verbindung fehlgeschlagen!</value>

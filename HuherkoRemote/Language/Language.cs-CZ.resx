@@ -373,7 +373,7 @@
     <value>Protokol událostí připojen</value>
   </data>
   <data name="ConnectionEventConnectedDetail" xml:space="preserve">
-    <value>Připojení k "{0}" přes "{1}" bylo provedeno uživatelem "{2}" (Popis: "{3}"; Přihlašovací jméno: "{4}")</value>
+    <value>Připojení k "{0}" přes "{1}" bylo provedeno uživatelem "{2}"</value>
   </data>
   <data name="ConnectionFailed" xml:space="preserve">
     <value>Připojení selhalo!</value>

@@ -203,6 +203,10 @@ namespace HuherkoRemote.Connection.Protocol
                 }
                 catch (Exception ex)
                 {
+                    // Closing the tab disposes its controls on the UI thread at the same time. Then nothing is left to do.
+                    if (ex is ObjectDisposedException || _interfaceControl.Disposing || _interfaceControl.IsDisposed)
+                        return;
+
                     Runtime.MessageCollector?.AddExceptionStackTrace(
                         "Couldn't set InterfaceControl.Parent.Tag or Dispose Interface, " +
                         "probably form is already closed (Connection.Protocol.Base)", ex);

@@ -357,7 +357,7 @@
     <value>Se lanzó el evento conectado con protocolo</value>
   </data>
   <data name="ConnectionEventConnectedDetail" xml:space="preserve">
-    <value>Connexión a "{0}" via "{1}" establecida por el usuario "{2}" (Descripción: "{3}"; Campo de Usuario: "{4}")</value>
+    <value>Connexión a "{0}" via "{1}" establecida por el usuario "{2}"</value>
   </data>
   <data name="ConnectionFailed" xml:space="preserve">
     <value>¡Conexión fallida!</value>

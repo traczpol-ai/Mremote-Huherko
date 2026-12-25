@@ -59,6 +59,9 @@ public class SecretServerInterface
                     if (f.DialogResult != DialogResult.OK)
                         return;
 
+                    if (!ServerAddress.IsAllowed(f.tbSSURL.Text, key))
+                        continue;
+
                     // store values to memory
                     ssUsername = f.tbUsername.Text;
                     ssPassword = f.tbPassword.Text;
@@ -73,6 +76,10 @@ public class SecretServerInterface
                             initdone = true;
                             break;
                         }
+                    }
+                    catch (AggregateException ex) when (ex.GetBaseException() is RedirectRefusedException refused)
+                    {
+                        MessageBox.Show(refused.Message);
                     }
                     catch (Exception)
                     {
@@ -96,6 +103,17 @@ public class SecretServerInterface
             }
 
         }
+    }
+
+    /// <param name="windowsUser">Whether to sign in as the Windows user.</param>
+    /// <param name="token">The access token, if there is one already.</param>
+    /// <param name="handler">For tests.</param>
+    internal static HttpClient CreateClient(bool windowsUser = false, string? token = null, HttpMessageHandler? handler = null)
+    {
+        HttpClient client = SameServerRedirectHandler.CreateClient(handler, useDefaultCredentials: windowsUser);
+        if (token != null)
+            client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
+        return client;
     }
 
     private static bool TestCredentials()
@@ -125,8 +143,7 @@ public class SecretServerInterface
         if (SSConnectionData.ssSSO)
         {
             // REQUIRES IIS CONFIG! https://docs.thycotic.com/ss/11.0.0/api-scripting/webservice-iwa-powershell
-            var handler = new HttpClientHandler() { UseDefaultCredentials = true };
-            var httpClient = new HttpClient(handler);
+            var httpClient = CreateClient(windowsUser: true);
             {
                 // Call REST API:
                 return new SecretsServiceClient($"{baseURL}/winauthwebservices/api", httpClient);
@@ -134,13 +151,8 @@ public class SecretServerInterface
         }
         else
         {
-            var httpClient = new HttpClient();
+            var httpClient = CreateClient(token: GetToken());
             {
-
-                var token = GetToken();
-                // Set credentials (token):
-                httpClient.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
-
                 // Call REST API:
                 return new SecretsServiceClient($"{baseURL}/api", httpClient);
             }
@@ -268,7 +280,7 @@ public class SecretServerInterface
         else
         {
             // try using refresh token
-            using (var httpClient = new HttpClient())
+            using (var httpClient = CreateClient())
             {
                 var tokenClient = new OAuth2ServiceClient(SSConnectionData.ssUrl, httpClient);
                 TokenResponse token = new();
@@ -308,7 +320,7 @@ public class SecretServerInterface
     }
     static string GetTokenFresh()
     {
-        using (var httpClient = new HttpClient())
+        using (var httpClient = CreateClient())
         {
             // Authenticate:
             var tokenClient = new OAuth2ServiceClient(SSConnectionData.ssUrl, httpClient);

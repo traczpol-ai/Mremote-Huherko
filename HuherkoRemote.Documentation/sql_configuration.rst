@@ -43,6 +43,9 @@ database and the connections that are open stay as they are.
 The connection is always encrypted and the certificate of the server is verified, unless "Trust server certificate" is set. Only
 LocalDB (``(localdb)\name``), which runs on the same computer and offers no encryption, is opened without it.
 
+The same applies to MySQL: the certificate has to come from an authority that Windows trusts and has to contain the name of the
+server as it was typed. The certificate that MySQL makes for itself, and a server without one, need "Trust server certificate".
+
 Server names
 ------------
 ============================== ==============================================

@@ -17,6 +17,7 @@ Add-ons/* | .* | Add-ons that others made for mRemoteNG
 LICENSE_COMPLIANCE.md | .* | Origin and license of the code
 THIRD_PARTY_NOTICES.md | .* | Copyright notices
 licenses/README.template.txt | mRemoteNG | Origin of the code and of components
+licenses/sbom.json | mRemoteNG( and mRemote)? | Origin of the code
 HuherkoRemote.Installer/Installer/Resources/License.rtf | mRemoteNG | Origin of the license text
 HuherkoRemote/HuherkoRemote.csproj | mRemoteNG Dev Team | Copyright
 HuherkoRemote/Properties/AssemblyInfo.* | mRemoteNG Dev Team | Copyright
@@ -58,7 +59,6 @@ HuherkoRemote/Schemas/* | mrng: | Prefix of the XML namespace
 HuherkoRemote/Schemas/* | xmlns:mrng | Prefix of the XML namespace
 HuherkoRemote/Config/Serializers/*/XmlRootNodeSerializer.cs | "mrng" | Prefix of the XML namespace
 HuherkoRemote/Config/Serializers/*/SemicolonSeparatedValues.cs | mRemoteNG connection export | Name of the format
-HuherkoRemote/Config/Serializers/*/CsvConnectionsDeserializerRdmFormat.cs | "mRemoteNG" | Default icon in connections files
 HuherkoRemote/App.config | <value>mRemoteNG</value> | Default icon in connections files
 HuherkoRemote/Properties/Settings.* | >mRemoteNG<|"mRemoteNG" | Default icon in connections files
 HuherkoRemote/Icons/mRemote* | mRemote(NG)?\.ico | Connections files name these icons
@@ -98,6 +98,7 @@ HuherkoRemote.Tests/Config/* | mRemoteNG 1\.7[\d.x]*|mRemoteNG's password | Vers
 HuherkoRemote.Tests/IntegrationTests/XmlSerializationLifeCycleTests.cs | older version of mRemoteNG | Files of older versions
 HuherkoRemote.Tests/Tools/Registry/EarlierPolicyTests.cs | mRemoteNG | Policies made for mRemoteNG
 HuherkoRemote.Tests/ExternalConnectors/ConnectorRegistryKeyTests.cs | OfMRemote | Last input for password vaults
+HuherkoRemote.Tests/Fuzzing/WindowLayoutFuzzTests.cs | "mRemoteNG\." | Names of windows in the layout files of mRemoteNG
 Tools/Test-Installer.ps1 | .* | Installs both programs
 .github/workflows/Validate.yml | .* | Builds mRemoteNG to install it beside Huherko Remote
 Tools/original-name-allowlist.txt | .* | This list

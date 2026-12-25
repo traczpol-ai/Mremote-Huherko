@@ -320,6 +320,7 @@ namespace HuherkoRemote.UI.Window
                 {
                     browseDialog.Filter = string.Join("|", Language.FilterApplication, "*.exe",
                                                       Language.FilterAll, "*.*");
+                    browseDialog.RestoreDirectory = true;
                     if (browseDialog.ShowDialog() != DialogResult.OK)
                         return;
                     ExternalTool selectedItem = _currentlySelectedExternalTools.FirstOrDefault();
