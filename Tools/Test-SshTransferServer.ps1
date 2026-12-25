@@ -87,6 +87,7 @@ try {
     $results = @($trx.TestRun.Results.UnitTestResult)
     $passed = @($results | Where-Object outcome -eq 'Passed').Count
     Write-Host "Tests with a real SSH server: $($results.Count), passed: $passed"
+    $results | Where-Object testName -like 'TheLibraryUpload*' | ForEach-Object { Write-Host $_.Output.StdOut }
     if ($exitCode -ne 0) { throw "Tests failed with exit code $exitCode" }
     if ($results.Count -eq 0 -or $passed -ne $results.Count) { throw 'Tests with a real SSH server were skipped' }
 }
@@ -100,7 +101,12 @@ finally {
         Get-CimInstance Win32_Process -Filter "Name = 'scp.exe' OR Name = 'bash.exe' OR Name = 'sftp-server.exe' OR Name = 'sshd.exe'" |
             Where-Object { (Invoke-CimMethod $_ -MethodName GetOwnerSid).Sid -eq $sid } |
             ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction Continue }
-        Get-CimInstance Win32_UserProfile -Filter "SID = '$sid'" | Remove-CimInstance -ErrorAction Continue
+        # Windows unloads the profile a moment after the last session.
+        for ($i = 1; ($userProfile = Get-CimInstance Win32_UserProfile -Filter "SID = '$sid'") -and $i -le 15; $i++) {
+            Remove-CimInstance $userProfile -ErrorAction SilentlyContinue
+            Start-Sleep 2
+        }
+        if ($userProfile) { Write-Host "The profile folder $($userProfile.LocalPath) is still in use and stays until the runner is discarded" }
         Remove-LocalUser -SID $sid
         Write-Host "Removed the account $user"
     }
