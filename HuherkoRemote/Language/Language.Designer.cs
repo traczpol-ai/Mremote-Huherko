@@ -214,6 +214,24 @@ namespace HuherkoRemote.Resources.Language {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to The file of external tools that could not be read was kept as {0}..
+        /// </summary>
+        internal static string ExternalToolsFileKept {
+            get {
+                return ResourceManager.GetString("ExternalToolsFileKept", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The external tools could not be read from {0}. The file is left as it is until you add a tool; then it is renamed and a new one is made..
+        /// </summary>
+        internal static string ExternalToolsFileUnreadable {
+            get {
+                return ResourceManager.GetString("ExternalToolsFileUnreadable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Minimise.
         /// </summary>
         internal static string Minimise {
