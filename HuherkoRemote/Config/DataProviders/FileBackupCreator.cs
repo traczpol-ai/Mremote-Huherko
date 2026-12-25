@@ -88,12 +88,14 @@ namespace HuherkoRemote.Config.DataProviders
         }
 
         // The backup at exit is of the state that the first edit after the next start backs up as well.
+        // A copy keeps the time its file was written, so a file saved again counts as a new state.
         private static bool NewestBackupIsTheSame(string folder, string fileName)
         {
             try
             {
                 string newest = BackupFiles.Find(fileName, folder).FirstOrDefault();
                 return newest != null
+                       && File.GetLastWriteTimeUtc(fileName) == File.GetLastWriteTimeUtc(newest)
                        && new FileInfo(fileName).Length == new FileInfo(newest).Length
                        && File.ReadAllBytes(fileName).AsSpan().SequenceEqual(File.ReadAllBytes(newest));
             }
