@@ -26,6 +26,7 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 ### Fixed
 - fixed the CSV export and import losing settings of a connection: the ID of a secret in an external credential provider, the Vault settings, the EC2 instance and region, the own list of drives, the access token of the RD Gateway (only if passwords are exported), sound quality and idle timeout, and mixing up three inheritance settings. Files of earlier exports are read with the right columns
 - fixed RSA keys in PKCS#8 format (`BEGIN PRIVATE KEY`, `BEGIN ENCRYPTED PRIVATE KEY`) from Passwordstate and Secret Server not being converted for PuTTY, so that the sign-in with the key failed
+- fixed SQL Server and MySQL databases of mRemoteNG 1.76 and 1.77 not being upgraded, so that their connections could not be loaded. Missing columns are now found by comparing the tables, and an upgrade of a MySQL database that was interrupted is completed
 - fixed the start menu shortcuts License, Readme and Credits of the MSI installer, which led to files that were not installed
 - fixed the RDP load balance info losing its end when it contains characters outside of ASCII
 - Options > Plugins shows the plugin list with its column titles again, and opening the page no longer makes the program ask to save options

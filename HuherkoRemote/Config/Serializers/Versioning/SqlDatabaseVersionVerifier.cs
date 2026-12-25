@@ -15,6 +15,8 @@ namespace HuherkoRemote.Config.Serializers.Versioning
         /// <summary>The version of the tables. It has nothing to do with the format of the connections files.</summary>
         public static readonly Version CurrentVersion = new(3, 3, 1);
 
+        private static readonly Version FirstUpgradedVersion = new(2, 8);
+
         private readonly IDatabaseConnector _databaseConnector = databaseConnector ?? throw new ArgumentNullException(nameof(databaseConnector));
 
         /// <exception cref="TimeoutException">Another client is still upgrading the tables.</exception>
@@ -36,14 +38,15 @@ namespace HuherkoRemote.Config.Serializers.Versioning
                     return true;
                 }
 
+                if (databaseVersion < CurrentVersion)
+                {
+                    SqlOldTables.Complete(_databaseConnector);
+                    // The upgrades up to this version only added columns.
+                    if (databaseVersion < FirstUpgradedVersion) databaseVersion = FirstUpgradedVersion;
+                }
+
                 IVersionUpgrader[] dbUpgraders = new IVersionUpgrader[]
                 {
-                    new SqlVersion22To23Upgrader(_databaseConnector),
-                    new SqlVersion23To24Upgrader(_databaseConnector),
-                    new SqlVersion24To25Upgrader(_databaseConnector),
-                    new SqlVersion25To26Upgrader(_databaseConnector),
-                    new SqlVersion26To27Upgrader(_databaseConnector),
-                    new SqlVersion27To28Upgrader(_databaseConnector),
                     new SqlVersion28To29Upgrader(_databaseConnector),
                     new SqlVersion29To30Upgrader(_databaseConnector),
                     new SqlVersion30To31Upgrader(_databaseConnector),

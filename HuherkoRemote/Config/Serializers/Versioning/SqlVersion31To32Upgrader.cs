@@ -29,7 +29,7 @@ SET SQL_SAFE_UPDATES=1;";
             const string msSqlAlter = @"
 ALTER TABLE tblCons ADD TerminalBackend varchar(32) NULL;
 ALTER TABLE tblCons ADD InheritTerminalBackend bit NOT NULL DEFAULT 0;
-EXEC('UPDATE tblCons SET TerminalBackend=''PuttyNg''');";
+EXEC('UPDATE tblCons SET TerminalBackend=''PuttyNg'' WHERE TerminalBackend IS NULL');";
             return SqlVersionUpgradeExecutor.Upgrade(_databaseConnector, _version, msSqlAlter, mySqlAlter);
         }
     }

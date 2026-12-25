@@ -113,6 +113,28 @@ public class SqlServerIntegrationTests(string driver)
         });
     }
 
+    // Made by the scripts and programs that were released, see OldSchema.
+    [TestCaseSource(typeof(OldSchema), nameof(OldSchema.Names), new object[] { "mssql" })]
+    public void TablesOfAReleasedVersionAreUpgradedWithTheirConnections(string schema)
+    {
+        using (IDatabaseConnector connector = Admin(_database))
+            OldSchema.Create(connector, schema);
+        int before = Runtime.MessageCollector.Messages.Count();
+
+        ConnectionInfo loaded = ConnectionsOf(Load()).Single();
+
+        Assert.That(Runtime.MessageCollector.Messages.Skip(before).Where(message => message.Class == HuherkoRemote.Messages.MessageClass.ErrorMsg).Select(message => message.Text), Is.Empty);
+        Assert.That(Query("SELECT ConfVersion FROM tblRoot"), Is.EqualTo(SqlDatabaseVersionVerifier.CurrentVersion.ToString()));
+        Assert.That((loaded.Name, loaded.Hostname, loaded.Domain), Is.EqualTo(("old", "host.example", "FIRMA")));
+        Assert.That(loaded.Password, Is.EqualTo("made-up password"));
+        Assert.That(loaded.RedirectDiskDrives, Is.EqualTo(HuherkoRemote.Connection.Protocol.RDP.RDPDiskDrives.Local));
+        Assert.That(loaded.RenderingEngine, Is.EqualTo(HuherkoRemote.Connection.Protocol.Http.HTTPBase.RenderingEngine.EdgeChromium));
+
+        ConnectionInfo saved = ConnectionInfoSamples.WithEveryProperty("value");
+        Save(Tree(saved));
+        ConnectionInfoSamples.AssertSameProperties(saved, ConnectionsOf(Load()).Single());
+    }
+
     // So does a client for 3.3 with the current version.
     [Test]
     public void ADatabaseOfALaterVersionIsLoadedButNotChanged()
