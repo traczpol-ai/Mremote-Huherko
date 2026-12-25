@@ -189,10 +189,10 @@ public class SessionLoadTests : LoadTest
         TestContext.Out.WriteLine($"{scenario}: {before} -> {after}, alive {string.Join(", ", alive)}");
         Assert.Multiple(() =>
         {
-            // One object of each kind per session is the smallest leak. The program may keep the last one or two, such as the tab
-            // that had the focus.
+            // A leak keeps all of them. A few are normal: the tab that had the focus last, and what the garbage collector finds
+            // later because a thread or a message has just used it.
             for (int kind = 0; kind < alive.Length; kind++)
-                Report(scenario, $"{closed[^1][kind].Target?.GetType().Name ?? KindNames[kind]} still in memory", alive[kind], "", 3);
+                Report(scenario, $"{closed[^1][kind].Target?.GetType().Name ?? KindNames[kind]} still in memory", alive[kind], "", 5 + count / 10);
             Report(scenario, "more GDI objects", after.Gdi - before.Gdi, "", count / 4);
             Report(scenario, "more USER objects", after.User - before.User, "", count / 4);
             Report(scenario, "more handles", after.Handles - before.Handles, "", count / 2 + 20);

@@ -51,7 +51,7 @@ public class ConnectionsFileLoadTests : LoadTest
     public void ALargeFileIsSavedLoadedSearchedAndFiltered(int count, int folderSize)
     {
         string scenario = $"File, {count} nodes, {folderSize} in a folder";
-        int limit = 20 + count / 500;
+        int limit = 5 + count / 1000;
         string file = Path.Combine(_folder, "confCons.xml");
         ConnectionTreeModel saved = ConnectionTrees.Create(count, folderSize);
         ConnectionTreeModel loaded = null;
@@ -60,7 +60,7 @@ public class ConnectionsFileLoadTests : LoadTest
         Report(scenario, "file", new FileInfo(file).Length / 1048576.0, "MB");
         double before = ProcessUsage.Now().ManagedMb;
         Time(scenario, "load", limit, () => loaded = new XmlConnectionsLoader(file).Load());
-        Report(scenario, "memory of the loaded list", ProcessUsage.Now().ManagedMb - before, "MB", 20 + count / 50.0);
+        Report(scenario, "memory of the loaded list", ProcessUsage.Now().ManagedMb - before, "MB", 10 + count / 200.0);
 
         Assert.That(loaded.GetRecursiveChildList(), Has.Count.EqualTo(count));
         ConnectionInfo[] connections = ConnectionTrees.ConnectionsOf(loaded);
@@ -106,9 +106,9 @@ public class ConnectionsFileLoadTests : LoadTest
         form.Controls.Add(tree);
         form.Show();
 
-        Time(scenario, "export", 60, () => Export.SaveExportFile(file, format, new SaveFilter(), model.RootNodes[0]));
+        Time(scenario, "export", 15, () => Export.SaveExportFile(file, format, new SaveFilter(), model.RootNodes[0]));
         IConnectionImporter<string> importer = format == SaveFormat.mRXML ? new NativeXmlImporter() : new NativeCsvImporter();
-        Time(scenario, "import into the tree", 60, () => importer.Import(file, target));
+        Time(scenario, "import into the tree", 15, () => importer.Import(file, target));
 
         Assert.That(ConnectionTrees.Summary(ConnectionTrees.ConnectionsOf(target)).SequenceEqual(ConnectionTrees.Summary(connections)), Is.True,
                     "The imported connections differ from the exported ones");
@@ -133,7 +133,7 @@ public class ConnectionsFileLoadTests : LoadTest
         for (int i = 0; i < warmUp; i++)
             Save(i);
         ProcessUsage before = ProcessUsage.Now();
-        Time(scenario, "all saves", 200, () =>
+        Time(scenario, "all saves", 60, () =>
         {
             for (int i = 0; i < saves; i++)
                 Save(warmUp + i);
