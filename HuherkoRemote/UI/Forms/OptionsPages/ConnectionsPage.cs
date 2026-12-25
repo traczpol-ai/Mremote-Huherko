@@ -144,15 +144,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             Properties.Settings.Default.RdpReconnectionCount = (int)numRdpReconnectionCount.Value;
             Properties.Settings.Default.ConRDPOverallConnectionTimeout = (int)numRDPConTimeout.Value;
             Properties.OptionsBackupPage.Default.AutoSaveEveryMinutes = (int)numAutoSave.Value;
-            if (Properties.OptionsBackupPage.Default.AutoSaveEveryMinutes > 0)
-            {
-                FrmMain.Default.tmrAutoSave.Interval = Properties.OptionsBackupPage.Default.AutoSaveEveryMinutes * 60000;
-                FrmMain.Default.tmrAutoSave.Enabled = true;
-            }
-            else
-            {
-                FrmMain.Default.tmrAutoSave.Enabled = false;
-            }
+            AutoSaveTimer.ApplyOptions(FrmMain.Default.tmrAutoSave);
 
             // Save ConfirmCloseConnection setting
             if (radCloseWarnNever.Checked)

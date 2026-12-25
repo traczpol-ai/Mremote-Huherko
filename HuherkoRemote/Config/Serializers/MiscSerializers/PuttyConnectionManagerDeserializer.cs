@@ -25,7 +25,8 @@ namespace HuherkoRemote.Config.Serializers.MiscSerializers
             XmlNode configurationNode = xmlDocument.SelectSingleNode("/configuration");
 
             XmlNodeList rootNodes = configurationNode?.SelectNodes("./root");
-            if (rootNodes == null) return connectionTreeModel;
+            if (rootNodes == null || rootNodes.Count == 0)
+                throw new FileFormatException("This is not a PuTTY Connection Manager file: it has no configuration with a root.");
             foreach (XmlNode rootNode in rootNodes)
             {
                 ImportRootOrContainer(rootNode, root);
@@ -60,7 +61,7 @@ namespace HuherkoRemote.Config.Serializers.MiscSerializers
 
         private void VerifyNodeType(XmlNode xmlNode)
         {
-            string xmlNodeType = xmlNode?.Attributes?["type"].Value;
+            string xmlNodeType = xmlNode?.Attributes?["type"]?.Value;
             switch (xmlNode?.Name)
             {
                 case "root":
@@ -88,8 +89,8 @@ namespace HuherkoRemote.Config.Serializers.MiscSerializers
         {
             ContainerInfo containerInfo = new()
             {
-                Name = containerNode.Attributes?["name"].Value,
-                IsExpanded = bool.Parse(containerNode.Attributes?["expanded"].InnerText ?? "false")
+                Name = containerNode.Attributes?["name"]?.Value ?? string.Empty,
+                IsExpanded = bool.Parse(containerNode.Attributes?["expanded"]?.InnerText ?? "false")
             };
             parentContainer.AddChild(containerInfo);
             return containerInfo;
@@ -97,7 +98,7 @@ namespace HuherkoRemote.Config.Serializers.MiscSerializers
 
         private void ImportConnection(XmlNode connectionNode, ContainerInfo parentContainer)
         {
-            string connectionNodeType = connectionNode.Attributes?["type"].Value;
+            string connectionNodeType = connectionNode.Attributes?["type"]?.Value;
             if (string.Compare(connectionNodeType, "PuTTY", StringComparison.OrdinalIgnoreCase) != 0)
                 throw (new FileFormatException($"Unrecognized connection node type ({connectionNodeType})."));
 
@@ -109,7 +110,7 @@ namespace HuherkoRemote.Config.Serializers.MiscSerializers
         {
             XmlNode connectionInfoNode = xmlNode.SelectSingleNode("./connection_info");
 
-            string name = connectionInfoNode?.SelectSingleNode("./name")?.InnerText;
+            string name = connectionInfoNode?.SelectSingleNode("./name")?.InnerText ?? string.Empty;
             ConnectionInfo connectionInfo = new() { Name = name};
 
             string protocol = connectionInfoNode?.SelectSingleNode("./protocol")?.InnerText;
@@ -125,16 +126,19 @@ namespace HuherkoRemote.Config.Serializers.MiscSerializers
                     throw new FileFormatException($"Unrecognized protocol ({protocol}).");
             }
 
-            connectionInfo.Hostname = connectionInfoNode.SelectSingleNode("./host")?.InnerText;
-            connectionInfo.Port = Convert.ToInt32(connectionInfoNode.SelectSingleNode("./port")?.InnerText);
-            connectionInfo.PuttySession = connectionInfoNode.SelectSingleNode("./session")?.InnerText;
+            connectionInfo.Hostname = connectionInfoNode.SelectSingleNode("./host")?.InnerText ?? string.Empty;
+            if (connectionInfoNode.SelectSingleNode("./port")?.InnerText is { } port)
+                connectionInfo.Port = Convert.ToInt32(port);
+            else
+                connectionInfo.SetDefaultPort();
+            connectionInfo.PuttySession = connectionInfoNode.SelectSingleNode("./session")?.InnerText ?? string.Empty;
             // ./commandline
-            connectionInfo.Description = connectionInfoNode.SelectSingleNode("./description")?.InnerText;
+            connectionInfo.Description = connectionInfoNode.SelectSingleNode("./description")?.InnerText ?? string.Empty;
 
             XmlNode loginNode = xmlNode.SelectSingleNode("./login");
-            connectionInfo.Username = loginNode?.SelectSingleNode("login")?.InnerText;
+            connectionInfo.Username = loginNode?.SelectSingleNode("login")?.InnerText ?? string.Empty;
             //connectionInfo.Password = loginNode?.SelectSingleNode("password")?.InnerText.ConvertToSecureString();
-            connectionInfo.Password = loginNode?.SelectSingleNode("password")?.InnerText;
+            connectionInfo.Password = loginNode?.SelectSingleNode("password")?.InnerText ?? string.Empty;
             // ./prompt
 
             // ./timeout/connectiontimeout

@@ -358,7 +358,7 @@
     <value>Protocol Event 已連線</value>
   </data>
   <data name="ConnectionEventConnectedDetail" xml:space="preserve">
-    <value>使用者「{2}」透過「{1}」發佈連線到「{0}」 (描述: 「{3}」，使用者欄位: 「{4}」)</value>
+    <value>使用者「{2}」透過「{1}」發佈連線到「{0}」</value>
   </data>
   <data name="ConnectionFailed" xml:space="preserve">
     <value>連線失敗!</value>

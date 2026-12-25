@@ -7,7 +7,7 @@ using System.Runtime.Versioning;
 using HuherkoRemote.Connection;
 using HuherkoRemote.Connection.Protocol;
 using HuherkoRemote.Container;
-using HuherkoRemote.Security;
+using HuherkoRemote.Resources.Language;
 using HuherkoRemote.Tree;
 
 #endregion
@@ -20,71 +20,56 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv.RemoteDeskt
     /// </summary>
     public partial class CsvConnectionsDeserializerRdmFormat : IDeserializer<string, ConnectionTreeModel>
     {
-        private readonly List<RemoteDesktopManagerConnectionInfo> _connectionTypes;
-        private readonly HashSet<string> _groups;
-
-        public CsvConnectionsDeserializerRdmFormat()
-        {
-            _connectionTypes =
+        private readonly List<RemoteDesktopManagerConnectionInfo> _connectionTypes =
         [
             new(ProtocolType.RDP, "RDP (Microsoft Remote Desktop)", 3389, "Remote Desktop"),
             new(ProtocolType.SSH2, "SSH Shell", 22, "SSH")
         ];
 
-            _groups = [];
+        private readonly List<string> _skippedEntries = [];
 
-            Containers = [];
-        }
-
-        private List<ContainerInfo> Containers { get; }
+        /// <summary>
+        ///     The entries of the last file that could not be imported, each with the reason
+        /// </summary>
+        public IReadOnlyList<string> SkippedEntries => _skippedEntries;
 
         /// <summary>
         ///     Deserializes the CSV file into a <see cref="ConnectionTreeModel" />
         /// </summary>
         /// <param name="serializedData">Data from the CSV file</param>
         /// <returns></returns>
+        /// <exception cref="FormatException">The text is not a CSV export of RDM.</exception>
         public ConnectionTreeModel Deserialize(string serializedData)
         {
-            string[] lines = serializedData.Split(new[] { "\r\n", "\r", "\n" }, StringSplitOptions.RemoveEmptyEntries);
-            List<string> csvHeaders = new();
+            _skippedEntries.Clear();
 
-            List<(ConnectionInfo, string)> connections = new(); // (ConnectionInfo, group)
+            List<string[]> records = SemicolonSeparatedValues.Parse(serializedData, ',', out bool endsInQuotes);
+            if (endsInQuotes) throw new FormatException(Language.RdmImportUnclosedQuote);
 
-            for (int lineNumber = 0; lineNumber < lines.Length; lineNumber++)
+            string[] headers = records.Count == 0 ? [] : records[0].Select(header => header.Trim()).ToArray();
+            foreach (string required in new[] { "Host", "ConnectionType" })
+                if (!headers.Contains(required))
+                    throw new FormatException(string.Format(Language.RdmImportMissingColumn, required));
+
+            ContainerInfo root = new();
+            ContainerInfo unsortedConnections = new() { Name = "Unsorted" };
+
+            for (int recordNumber = 1; recordNumber < records.Count; recordNumber++)
             {
-                string[] line = lines[lineNumber].Split(',');
-                if (lineNumber == 0)
-                {
-                    csvHeaders = line.ToList();
-                }
-                else
-                {
-                    (ConnectionInfo connectionInfo, string group) = ParseConnectionInfo(csvHeaders, line);
-                    if (connectionInfo == default) continue;
+                (ConnectionInfo connection, string group) = ParseConnectionInfo(headers, records[recordNumber], recordNumber);
+                if (connection == null) continue;
 
-                    connections.Add((connectionInfo, group));
-                }
+                string[] path = group.Split('\\', StringSplitOptions.RemoveEmptyEntries);
+                ContainerInfo container = path.Length == 0 ? unsortedConnections : path.Aggregate(root, GetOrAddFolder);
+                container.AddChild(connection);
             }
 
             ConnectionTreeModel connectionTreeModel = new();
-            ContainerInfo unsortedConnections = new() { Name = "Unsorted" };
-
-            foreach (ContainerInfo containerInfo in Containers) connectionTreeModel.AddRootNode(containerInfo);
-
-            List<ContainerInfo> allChildren = Containers.SelectMany(x => x.GetRecursiveChildList().Select(y => (ContainerInfo)y)).ToList();
-
-            foreach ((ConnectionInfo connection, string path) in connections)
-                if (string.IsNullOrEmpty(path))
-                {
-                    unsortedConnections.AddChild(connection);
-                }
-                else
-                {
-                    ContainerInfo container = allChildren.FirstOrDefault(x => x.ConstantID == path);
-                    if (container == default) continue;
-
-                    container.AddChild(connection);
-                }
+            foreach (ContainerInfo folder in root.Children.Cast<ContainerInfo>().ToList())
+            {
+                root.RemoveChild(folder);
+                connectionTreeModel.AddRootNode(folder);
+            }
 
             if (unsortedConnections.HasChildren())
                 connectionTreeModel.AddRootNode(unsortedConnections);
@@ -93,130 +78,66 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv.RemoteDeskt
         }
 
         /// <summary>
-        ///     Parses a line from the CSV file and returns <see cref="ConnectionInfo" />
+        ///     Parses a record of the CSV file. A record that cannot be imported is added to
+        ///     <see cref="SkippedEntries" />, and the returned connection is null.
         /// </summary>
-        /// <param name="headers">CSV Headers</param>
-        /// <param name="connectionCsv">CSV Columns</param>
-        /// <returns></returns>
-        private (ConnectionInfo connectionInfo, string) ParseConnectionInfo(IList<string> headers, IReadOnlyList<string> connectionCsv)
+        private (ConnectionInfo connection, string group) ParseConnectionInfo(string[] headers, string[] record, int recordNumber)
         {
-            if (headers.Count != connectionCsv.Count) return default;
+            if (record.Length != headers.Length)
+                return Skip(string.Empty, Language.RdmImportWrongFieldCount);
 
-            string hostString = connectionCsv[headers.IndexOf("Host")].Trim();
-            if (string.IsNullOrEmpty(hostString)) return default;
+            string name = Field("Name");
+            string host = Field("Host").Trim();
+            if (Uri.CheckHostName(host) == UriHostNameType.Unknown)
+                return Skip(name, string.Format(Language.RdmImportInvalidHost, host));
 
-            UriHostNameType hostType = Uri.CheckHostName(hostString);
-            if (hostType == UriHostNameType.Unknown) return default;
+            string typeName = Field("ConnectionType").Trim();
+            RemoteDesktopManagerConnectionInfo connectionType = _connectionTypes.FirstOrDefault(x => x.Name == typeName);
+            if (connectionType == null)
+                return Skip(name, string.Format(Language.RdmImportUnsupportedType, typeName));
 
-            string connectionTypeString = connectionCsv[headers.IndexOf("ConnectionType")];
-            if (string.IsNullOrEmpty(connectionTypeString)) return default;
-
-            RemoteDesktopManagerConnectionInfo connectionType = _connectionTypes.FirstOrDefault(x => x.Name == connectionTypeString);
-            if (connectionType == default) return default;
-
-            string portString = connectionCsv[headers.IndexOf("Port")] ?? connectionType.Port.ToString();
-            if (!int.TryParse(portString, out int port)) port = connectionType.Port;
-
-            string name = connectionCsv[headers.IndexOf("Name")];
-            string description = connectionCsv[headers.IndexOf("Description")];
-            string group = connectionCsv[headers.IndexOf("Group")];
-
-            string username = connectionCsv[headers.IndexOf("CredentialUserName")];
-            string domain = connectionCsv[headers.IndexOf("CredentialDomain")];
-            string password = connectionCsv[headers.IndexOf("CredentialPassword")];
+            if (!int.TryParse(Field("Port"), out int port)) port = connectionType.Port;
 
             ConnectionInfo connectionInfo = new(Guid.NewGuid().ToString())
             {
                 Name = name,
-                Hostname = hostString,
+                Hostname = host,
                 Port = port,
-                Username = username,
-                //Password = password?.ConvertToSecureString(),
-                Password = password,
-                Domain = domain,
-                Icon = connectionType.IconName ?? "mRemoteNG",
-                Description = description,
+                Username = Field("CredentialUserName"),
+                Password = Field("CredentialPassword"),
+                Domain = Field("CredentialDomain"),
+                Icon = connectionType.IconName,
+                Description = Field("Description"),
                 Protocol = connectionType.Protocol
             };
 
-            if (!string.IsNullOrEmpty(group))
-                if (group.Contains('\\'))
-                {
-                    List<string> groupParts = group.Split('\\').ToList();
-                    string parentContainerName = groupParts[0];
+            return (connectionInfo, Field("Group"));
 
-                    ContainerInfo parentContainer = Containers.FirstOrDefault(x => x.Name == parentContainerName);
-                    if (parentContainer == default)
-                    {
-                        parentContainer = new ContainerInfo(group) { Name = parentContainerName };
-                        Containers.Add(parentContainer);
-                    }
-
-                    groupParts.RemoveAt(0);
-
-                    AddChildrenRecursive(group, groupParts, parentContainer);
-                }
-
-            return string.IsNullOrEmpty(group) ? (connectionInfo, default) : (connectionInfo, group);
-        }
-
-        /// <summary>
-        ///     Adds a child to a container recursively
-        /// </summary>
-        /// <param name="group">Full path of the RDM Grouping</param>
-        /// <param name="groupParts">Segements of the group path</param>
-        /// <param name="parentContainer">Parent container to add children to</param>
-        private void AddChildrenRecursive(string group, IList<string> groupParts, ContainerInfo parentContainer)
-        {
-            if (_groups.Contains(group)) return;
-
-            int groupCount = groupParts.Count;
-            while (groupCount > 0)
+            string Field(string header)
             {
-                string childName = groupParts[0];
-                ContainerInfo newContainer = new(group) { Name = childName };
+                int index = Array.IndexOf(headers, header);
+                return index < 0 ? string.Empty : record[index];
+            }
 
-                List<string> childrenNames = parentContainer.GetRecursiveChildList().Select(x => x.Name).ToList();
-                if (!childrenNames.Any())
-                {
-                    groupCount = AddChild(parentContainer, newContainer, groupCount);
-                    _groups.Add(group);
-                    continue;
-                }
-
-                if (groupParts.Count > 1)
-                {
-                    ContainerInfo childContainer = (ContainerInfo)parentContainer.Children.FirstOrDefault(x => x.Name == childName);
-                    if (childContainer == default)
-                    {
-                        groupCount = AddChild(parentContainer, newContainer, groupCount);
-                        continue;
-                    }
-
-                    AddChildrenRecursive(group, groupParts.Skip(1).ToList(), childContainer);
-                }
-                else
-                {
-                    parentContainer.AddChild(newContainer);
-                    _groups.Add(group);
-                }
-
-                groupCount--;
+            // Only the name is shown: the other fields of the record may hold a password.
+            (ConnectionInfo, string) Skip(string entryName, string reason)
+            {
+                string entry = string.IsNullOrEmpty(entryName) ? $"#{recordNumber}" : $"#{recordNumber} {entryName}";
+                _skippedEntries.Add($"{entry}: {reason}");
+                return (null, null);
             }
         }
 
-        /// <summary>
-        ///     Adds a child to a container and returns the remaining group count
-        /// </summary>
-        /// <param name="parentContainer">Parent container</param>
-        /// <param name="newContainer">New child container</param>
-        /// <param name="groupCount">Remaining group count</param>
-        /// <returns></returns>
-        private static int AddChild(ContainerInfo parentContainer, ContainerInfo newContainer, int groupCount)
+        private static ContainerInfo GetOrAddFolder(ContainerInfo parent, string name)
         {
-            parentContainer.AddChild(newContainer);
-            groupCount--;
-            return groupCount;
+            ContainerInfo folder = parent.Children.OfType<ContainerInfo>().FirstOrDefault(x => x.Name == name);
+            if (folder == null)
+            {
+                folder = new ContainerInfo { Name = name };
+                parent.AddChild(folder);
+            }
+
+            return folder;
         }
     }
 

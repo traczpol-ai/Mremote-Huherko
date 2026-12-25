@@ -97,6 +97,18 @@ namespace HuherkoRemote.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool SQLTrustServerCertificateMySqlMigrated {
+            get {
+                return ((bool)(this["SQLTrustServerCertificateMySqlMigrated"]));
+            }
+            set {
+                this["SQLTrustServerCertificateMySqlMigrated"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("")]
         public string SQLDatabaseName {
             get {

@@ -370,7 +370,7 @@
     <value>Protokollhendelse tilkoblet</value>
   </data>
   <data name="ConnectionEventConnectedDetail" xml:space="preserve">
-    <value>Tilkobling til "{0}" via "{1}" etablert av bruker "{2}" (Beskrivelse: "{3}"; Brukerfelt "{4}")</value>
+    <value>Tilkobling til "{0}" via "{1}" etablert av bruker "{2}"</value>
   </data>
   <data name="ConnectionFailed" xml:space="preserve">
     <value>Tilkobling mislyktes!</value>

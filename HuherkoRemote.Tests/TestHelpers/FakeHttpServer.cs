@@ -27,6 +27,17 @@ public sealed class FakeHttpServer : HttpMessageHandler
         return this;
     }
 
+    public FakeHttpServer Redirect(string location, HttpStatusCode status = HttpStatusCode.TemporaryRedirect)
+    {
+        _answers.Enqueue(() =>
+        {
+            HttpResponseMessage response = new(status) { Content = new StringContent("moved") };
+            response.Headers.Location = new Uri(location, UriKind.RelativeOrAbsolute);
+            return response;
+        });
+        return this;
+    }
+
     public FakeHttpServer Fail(Exception exception)
     {
         _answers.Enqueue(() => throw exception);

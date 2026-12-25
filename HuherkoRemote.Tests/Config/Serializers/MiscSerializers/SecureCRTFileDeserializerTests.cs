@@ -74,7 +74,8 @@ public class SecureCRTFileDeserializerTests
         Assert.That(rloginNode.Name, Is.EqualTo("rloginsession"));
         Assert.That(rloginNode.Hostname, Is.EqualTo("rloginhost"));
         Assert.That(rloginNode.Protocol, Is.EqualTo(ProtocolType.Rlogin));
-        Assert.That(rloginNode.Port, Is.EqualTo(0));
+        // SecureCRT writes no port for Rlogin.
+        Assert.That(rloginNode.Port, Is.EqualTo(513));
         Assert.That(rloginNode.Username, Is.EqualTo("rloginuser"));
     }
 

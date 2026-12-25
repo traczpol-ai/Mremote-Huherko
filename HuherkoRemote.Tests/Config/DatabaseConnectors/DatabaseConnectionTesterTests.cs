@@ -15,6 +15,7 @@ public class DatabaseConnectionTesterTests
     [TestCase("The remote certificate was rejected by the provided RemoteCertificateValidationCallback.")]
     [TestCase("Certificate failed chain validation. Error(s): 'RemoteCertificateChainErrors'.")]
     [TestCase("Certificate name mismatch. The provided 'DataSource' or 'HostNameInCertificate' does not match the name in the certificate.")]
+    [TestCase("The host db01.example.local does not support SSL connections.")]
     public void UntrustedServerCertificateIsReportedAsSuch(string message)
     {
         Assert.That(DatabaseConnectionTester.ResultFor(new Exception(message)), Is.EqualTo(ConnectionTestResult.ServerCertificateNotTrusted));

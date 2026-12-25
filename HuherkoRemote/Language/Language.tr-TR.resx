@@ -400,7 +400,7 @@
     <value>Protokol Bağlantısı Kuruldu</value>
   </data>
   <data name="ConnectionEventConnectedDetail" xml:space="preserve">
-    <value>"{0}" bağlantısı, "{1}" üzerinden "{2}" kullanıcısı tarafından kuruldu (Açıklama: "{3}"; Kullanıcı Alanı: "{4}")</value>
+    <value>"{0}" bağlantısı, "{1}" üzerinden "{2}" kullanıcısı tarafından kuruldu</value>
   </data>
   <data name="ConnectionFailed" xml:space="preserve">
     <value>Bağlantı başarısız!</value>

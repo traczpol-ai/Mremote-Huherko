@@ -370,7 +370,7 @@
     <value>Протокол події підключено</value>
   </data>
   <data name="ConnectionEventConnectedDetail" xml:space="preserve">
-    <value>Підключення до системи «{0}» через «{1}» створеного користувача «{2}» (Опис: «{3}»; Користувач: «{4}»)</value>
+    <value>Підключення до системи «{0}» через «{1}» створеного користувача «{2}»</value>
   </data>
   <data name="ConnectionFailed" xml:space="preserve">
     <value>З'єднатися не вдалося!</value>

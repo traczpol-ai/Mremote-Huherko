@@ -1,6 +1,9 @@
 ﻿using System.Data;
 using System.Data.Common;
+using System.Globalization;
+using System.Security.Authentication;
 using System.Threading.Tasks;
+using HuherkoRemote.Resources.Language;
 using MySql.Data.MySqlClient;
 
 // ReSharper disable ArrangeAccessorOwnerBody
@@ -16,6 +19,7 @@ namespace HuherkoRemote.Config.DatabaseConnectors
         private readonly string _dbName;
         private readonly string _dbUsername;
         private readonly string _dbPassword;
+        private readonly bool _trustServerCertificate;
 
         public DbConnection DbConnection()
         {
@@ -29,7 +33,11 @@ namespace HuherkoRemote.Config.DatabaseConnectors
 
         public bool IsConnected => (_dbConnection.State == ConnectionState.Open);
 
-        public MySqlDatabaseConnector(string host, string database, string username, string password)
+        /// <param name="trustServerCertificate">
+        /// Accept the server without verifying its certificate, as earlier versions always did. The connection is then only
+        /// encrypted if the server offers that. Off unless the user chose it.
+        /// </param>
+        public MySqlDatabaseConnector(string host, string database, string username, string password, bool trustServerCertificate = false)
         {
             // TODO: add custom port handling?
             string[] hostParts = host.Split(new char[]{':'}, 2);
@@ -38,6 +46,7 @@ namespace HuherkoRemote.Config.DatabaseConnectors
             _dbName = database;
             _dbUsername = username;
             _dbPassword = password;
+            _trustServerCertificate = trustServerCertificate;
             Initialize();
         }
 
@@ -49,17 +58,40 @@ namespace HuherkoRemote.Config.DatabaseConnectors
 
         private void BuildSqlConnectionString()
         {
-            _dbConnectionString = $"server={_dbHost};user={_dbUsername};database={_dbName};port={_dbPort};password={_dbPassword};";
+            // The builder quotes the values, so that a character such as ";" in one of them cannot set other options.
+            _dbConnectionString = new MySqlConnectionStringBuilder
+            {
+                Server = _dbHost ?? "",
+                Port = uint.Parse(_dbPort, CultureInfo.InvariantCulture),
+                Database = _dbName ?? "",
+                UserID = _dbUsername ?? "",
+                Password = _dbPassword ?? "",
+                SslMode = _trustServerCertificate ? MySqlSslMode.Preferred : MySqlSslMode.VerifyFull
+            }.ConnectionString;
         }
         
         public void Connect()
         {
-            _dbConnection.Open();
+            try
+            {
+                _dbConnection.Open();
+            }
+            catch (MySqlException ex) when (DatabaseConnectionTester.IsCertificateFailure(ex))
+            {
+                throw new AuthenticationException(Language.ServerCertificateNotTrusted, ex);
+            }
         }
 
         public async Task ConnectAsync()
         {
-            await _dbConnection.OpenAsync();
+            try
+            {
+                await _dbConnection.OpenAsync();
+            }
+            catch (MySqlException ex) when (DatabaseConnectionTester.IsCertificateFailure(ex))
+            {
+                throw new AuthenticationException(Language.ServerCertificateNotTrusted, ex);
+            }
         }
 
         public void Disconnect()
