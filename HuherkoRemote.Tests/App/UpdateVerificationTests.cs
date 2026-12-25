@@ -63,36 +63,36 @@ public class UpdateVerificationTests
     }
 
     [Test]
-    public void ASignedFileWithAnotherChecksumIsRejected() =>
+    public Task ASignedFileWithAnotherChecksumIsRejected() =>
         AssertRejected(Update([1, 2, 3]), Signed, "Hashes");
 
     [Test]
-    public void AFileOfAnotherSignerIsRejected() =>
+    public Task AFileOfAnotherSignerIsRejected() =>
         AssertRejected(Update(Signed, new string('0', 40)), Signed, "thumbprint");
 
     [Test]
-    public void AnUnsignedFileIsRejectedEvenWithTheRightChecksum()
+    public Task AnUnsignedFileIsRejectedEvenWithTheRightChecksum()
     {
         byte[] unsigned = new byte[4096];
-        AssertRejected(Update(unsigned), unsigned);
+        return AssertRejected(Update(unsigned), unsigned);
     }
 
     // The certificate in the file is still the expected one.
     [Test]
-    public void AFileChangedAfterItWasSignedIsRejectedEvenWithTheRightChecksum()
+    public Task AFileChangedAfterItWasSignedIsRejectedEvenWithTheRightChecksum()
     {
         byte[] changed = (byte[])Signed.Clone();
         changed[changed.Length / 2] ^= 0xFF;
-        AssertRejected(Update(changed), changed);
+        return AssertRejected(Update(changed), changed);
     }
 
     [Test]
-    public void AFileThatEndsTooEarlyIsRejected() =>
+    public Task AFileThatEndsTooEarlyIsRejected() =>
         AssertRejected(Update(Signed), Signed[..(Signed.Length / 2)], announcedLength: Signed.Length);
 
-    private void AssertRejected(UpdateInfo update, byte[] content, string message = "", long? announcedLength = null)
+    private async Task AssertRejected(UpdateInfo update, byte[] content, string message = "", long? announcedLength = null)
     {
-        Exception error = Assert.CatchAsync(() => Download(update, content, announcedLength));
+        Exception error = await Assert.CatchAsync(() => Download(update, content, announcedLength));
 
         TestContext.Out.WriteLine(error.Message);
         Assert.That(error.Message, Does.Contain(message));
