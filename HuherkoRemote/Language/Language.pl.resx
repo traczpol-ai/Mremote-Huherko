@@ -363,6 +363,9 @@
   <data name="CommandLineArgsCouldNotBeParsed" xml:space="preserve">
     <value>Nie można przeanalizować argumentów wejściowych!</value>
   </data>
+  <data name="CommandLineConnectionsFileNotFound" xml:space="preserve">
+    <value>Nie znaleziono pliku połączeń podanego w wierszu poleceń: {0}</value>
+  </data>
   <data name="CommandOpenConnectionFile" xml:space="preserve">
     <value>&amp;Otwórz plik połączeń</value>
   </data>
