@@ -48,9 +48,7 @@ public sealed class AwsConnectionPlugin : IConnectionPropertyProviderPlugin, ICo
         },
     ];
 
-    public void Initialize(IPluginContext context)
-    {
-    }
+    public void Initialize(IPluginContext context) => EC2FetchDataService.ProtectStoredKey();
 
     public bool CanResolve(IPluginConnection connection)
     {
