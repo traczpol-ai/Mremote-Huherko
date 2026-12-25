@@ -126,6 +126,8 @@ namespace HuherkoRemote.Connection.Protocol.VNC
             try
             {
                 _vnc.Scaled = !_vnc.Scaled;
+                // Changing Scaled turns scrolling on in both modes, and a scaled desktop fits without it.
+                _vnc.AutoScroll = !_vnc.Scaled;
             }
             catch (Exception ex)
             {
