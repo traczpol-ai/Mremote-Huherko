@@ -3177,6 +3177,12 @@ Kanał nocny obejmuje wersje alfa, beta i RC (gotowe do wydania).</value>
   <data name="PuttyLocalOptionsRefused" xml:space="preserve">
     <value>Połączenie anulowane: nie zezwolono na opcje PuTTY uruchamiające program lub zapisujące plik ({0}).</value>
   </data>
+  <data name="ConnectorRedirectRefused" xml:space="preserve">
+    <value>Serwer {0} przekierowuje do {1}. Dane dostępowe nie zostały tam wysłane. Jeśli ufasz temu serwerowi, wpisz jego adres.</value>
+  </data>
+  <data name="ConnectorUnencryptedQuestion" xml:space="preserve">
+    <value>Adres {0} zaczyna się od http://. Token lub klucz API oraz hasła byłyby przesyłane przez sieć bez szyfrowania i inni mogliby je odczytać.{1}{1}Mimo to użyć tego serwera? Odpowiedź zostanie zapamiętana dla tego adresu.</value>
+  </data>
   <data name="PuttyPasswordPipeFailed" xml:space="preserve">
     <value>Błąd podczas przekazywania hasła do PuTTY przez potok</value>
   </data>

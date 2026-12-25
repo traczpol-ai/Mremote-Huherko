@@ -68,6 +68,9 @@ public class PasswordstateInterface
                     if (f.DialogResult != DialogResult.OK)
                         return;
 
+                    if (!ServerAddress.IsAllowed(f.tbServerURL.Text, key))
+                        continue;
+
                     // store values to memory
                     //ssUsername = f.tbUsername.Text;
                     ssPassword = f.tbAPIKey.Text;
@@ -83,6 +86,10 @@ public class PasswordstateInterface
                             initdone = true;
                             break;
                         }
+                    }
+                    catch (AggregateException ex) when (ex.GetBaseException() is RedirectRefusedException refused)
+                    {
+                        MessageBox.Show(refused.Message);
                     }
                     catch (Exception)
                     {
@@ -107,6 +114,18 @@ public class PasswordstateInterface
         }
     }
 
+    /// <param name="apiKey">Null to sign in as the Windows user.</param>
+    /// <param name="handler">For tests.</param>
+    internal static HttpClient CreateClient(string? apiKey, string otp, HttpMessageHandler? handler = null)
+    {
+        HttpClient client = SameServerRedirectHandler.CreateClient(handler, useDefaultCredentials: apiKey == null);
+        client.DefaultRequestHeaders.Accept.Clear();
+        client.DefaultRequestHeaders.Add("User-Agent", "HuherkoRemote");
+        if (apiKey != null) client.DefaultRequestHeaders.Add("APIKey", apiKey);
+        client.DefaultRequestHeaders.Add("OTP", otp);
+        return client;
+    }
+
     private static bool TestCredentials()
     {
         return ConnectionTest();
@@ -117,10 +136,7 @@ public class PasswordstateInterface
         {
             string url = $"{CPSConnectionData.ssUrl}/winapi/passwordlists/";
 
-            using HttpClient client = new HttpClient(new HttpClientHandler() { UseDefaultCredentials = true });
-            client.DefaultRequestHeaders.Accept.Clear();
-            client.DefaultRequestHeaders.Add("User-Agent", "HuherkoRemote");
-            client.DefaultRequestHeaders.Add("OTP", CPSConnectionData.ssOTP);
+            using HttpClient client = CreateClient(null, CPSConnectionData.ssOTP);
 
             var json = client.GetStringAsync(url).Result;
             JsonNode? data = JsonSerializer.Deserialize<JsonNode>(json);
@@ -131,11 +147,7 @@ public class PasswordstateInterface
         else
         {
             string url = $"{CPSConnectionData.ssUrl}/api/passwordlists/";
-            using HttpClient client = new HttpClient();
-            client.DefaultRequestHeaders.Accept.Clear();
-            client.DefaultRequestHeaders.Add("User-Agent", "HuherkoRemote");
-            client.DefaultRequestHeaders.Add("APIKey", CPSConnectionData.ssPassword);
-            client.DefaultRequestHeaders.Add("OTP", CPSConnectionData.ssOTP);
+            using HttpClient client = CreateClient(CPSConnectionData.ssPassword, CPSConnectionData.ssOTP);
 
             var json = client.GetStringAsync(url).Result;
             JsonNode? data = JsonSerializer.Deserialize<JsonNode>(json);
@@ -149,10 +161,7 @@ public class PasswordstateInterface
     {
         string url = $"{CPSConnectionData.ssUrl}/winapi/passwords/{secretID}";
 
-        using HttpClient client = new HttpClient(new HttpClientHandler() { UseDefaultCredentials = true });
-        client.DefaultRequestHeaders.Accept.Clear();
-        client.DefaultRequestHeaders.Add("User-Agent", "HuherkoRemote");
-        client.DefaultRequestHeaders.Add("OTP", CPSConnectionData.ssOTP);
+        using HttpClient client = CreateClient(null, CPSConnectionData.ssOTP);
 
         var json = client.GetStringAsync(url).Result;
         JsonNode? data = JsonSerializer.Deserialize<JsonNode>(json);
@@ -165,11 +174,7 @@ public class PasswordstateInterface
     {
         string url = $"{CPSConnectionData.ssUrl}/api/passwords/{secretID}";
 
-        using HttpClient client = new HttpClient();
-        client.DefaultRequestHeaders.Accept.Clear();
-        client.DefaultRequestHeaders.Add("User-Agent", "HuherkoRemote");
-        client.DefaultRequestHeaders.Add("APIKey", CPSConnectionData.ssPassword);
-        client.DefaultRequestHeaders.Add("OTP", CPSConnectionData.ssOTP);
+        using HttpClient client = CreateClient(CPSConnectionData.ssPassword, CPSConnectionData.ssOTP);
 
         var json = client.GetStringAsync(url).Result;
         JsonNode? data = JsonSerializer.Deserialize<JsonNode>(json);
