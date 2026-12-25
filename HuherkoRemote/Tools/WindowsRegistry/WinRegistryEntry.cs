@@ -148,6 +148,11 @@ namespace HuherkoRemote.Tools.WindowsRegistry
         public bool IsSet => IsEntrySet();
 
         /// <summary>
+        /// Gets a value indicating whether the registry has a value that could not be read as <typeparamref name="T"/>.
+        /// </summary>
+        public bool IsUnusable => !string.IsNullOrEmpty(RawValue) && !ReadOperationSucceeded;
+
+        /// <summary>
         /// Gets a value indicating whether the entry's value is valid according to custom validation rules.
         /// This check includes whether the value has been set and whether it adheres to the defined validation criteria.
         /// </summary>

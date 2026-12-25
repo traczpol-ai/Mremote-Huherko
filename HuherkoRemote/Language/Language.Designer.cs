@@ -6619,6 +6619,15 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The administrator policy {0} does not apply, because its value in the registry cannot be used. The other policies apply. {1}.
+        /// </summary>
+        internal static string RegistryPolicyUnusable {
+            get {
+                return ResourceManager.GetString("RegistryPolicyUnusable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Release Channel.
         /// </summary>
         internal static string ReleaseChannel {

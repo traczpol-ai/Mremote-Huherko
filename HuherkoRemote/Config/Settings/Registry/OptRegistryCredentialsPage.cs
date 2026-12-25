@@ -75,11 +75,11 @@ namespace HuherkoRemote.Config.Settings.Registry
             RegistryHive hive = WindowsRegistryInfo.Hive;
             string subKey = WindowsRegistryInfo.CredentialOptions;
 
-            UseCredentials = new WinRegistryEntry<string>(hive, subKey, nameof(UseCredentials)).Read();
-            UserViaAPIDefault = new WinRegistryEntry<string>(hive, subKey, nameof(UserViaAPIDefault)).Read();
-            DefaultUsername = new WinRegistryEntry<string>(hive, subKey, nameof(DefaultUsername)).Read();
-            DefaultPassword = new WinRegistryEntry<string>(hive, subKey, nameof(DefaultPassword)).Read();
-            DefaultDomain = new WinRegistryEntry<string>(hive, subKey, nameof(DefaultDomain)).Read();
+            UseCredentials = new WinRegistryEntry<string>(hive, subKey, nameof(UseCredentials)).ReadPolicy();
+            UserViaAPIDefault = new WinRegistryEntry<string>(hive, subKey, nameof(UserViaAPIDefault)).ReadPolicy();
+            DefaultUsername = new WinRegistryEntry<string>(hive, subKey, nameof(DefaultUsername)).ReadPolicy();
+            DefaultPassword = new WinRegistryEntry<string>(hive, subKey, nameof(DefaultPassword)).ReadPolicy();
+            DefaultDomain = new WinRegistryEntry<string>(hive, subKey, nameof(DefaultDomain)).ReadPolicy();
 
             DefaultUsernameEnabled = regValueUtility.GetBoolValue(hive, subKey, nameof(DefaultUsernameEnabled), true);
             DefaultPasswordEnabled = regValueUtility.GetBoolValue(hive, subKey, nameof(DefaultPasswordEnabled), true);
