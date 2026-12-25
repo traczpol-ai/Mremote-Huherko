@@ -16,7 +16,7 @@ namespace HuherkoRemote.Config.Settings.Registry
         /// <remarks>
         /// Default value is true, which allows check for updates.
         /// </remarks>
-        public static bool AllowCheckForUpdates { get; }
+        public static bool AllowCheckForUpdates { get; private set; }
 
         /// <summary>
         /// Indicates whether automatic search for updates is allowed.
@@ -24,7 +24,7 @@ namespace HuherkoRemote.Config.Settings.Registry
         /// <remarks>
         /// Default value is true, which allows check for updates automatically.
         /// </remarks>
-        public static bool AllowCheckForUpdatesAutomatical { get; }
+        public static bool AllowCheckForUpdatesAutomatical { get; private set; }
 
         /// <summary>
         /// Indicates whether a manual search for updates is allowed.
@@ -32,7 +32,7 @@ namespace HuherkoRemote.Config.Settings.Registry
         /// <remarks>
         /// The default value is true, enabling the manual check for updates.
         /// </remarks>
-        public static bool AllowCheckForUpdatesManual { get; }
+        public static bool AllowCheckForUpdatesManual { get; private set; }
 
 
         #endregion
@@ -42,22 +42,22 @@ namespace HuherkoRemote.Config.Settings.Registry
         /// <summary>
         /// Specifies whether the export of passwords for saved connections is allowed.
         /// </summary>
-        public static bool AllowExportPasswords { get; }
+        public static bool AllowExportPasswords { get; private set; }
 
         /// <summary>
         /// Specifies whether the export of usernames for saved connections is allowed.
         /// </summary>
-        public static bool AllowExportUsernames { get; }
+        public static bool AllowExportUsernames { get; private set; }
 
         /// <summary>
         /// Specifies whether the saving of usernames for saved connections is allowed.
         /// </summary>
-        public static bool AllowSavePasswords { get; }
+        public static bool AllowSavePasswords { get; private set; }
 
         /// <summary>
         /// Specifies whether the saving of passwords for saved connections is allowed.
         /// </summary>
-        public static bool AllowSaveUsernames { get; }
+        public static bool AllowSaveUsernames { get; private set; }
 
         #endregion
 
@@ -66,21 +66,24 @@ namespace HuherkoRemote.Config.Settings.Registry
         /// <summary>
         /// Specifies whether logging to a file is allowed or not.
         /// </summary>
-        public static bool AllowLogging { get; }
+        public static bool AllowLogging { get; private set; }
 
         /// <summary>
         /// Specifies whether notifications are allowed or not.
         /// </summary>
-        public static bool AllowNotifications { get; }
+        public static bool AllowNotifications { get; private set; }
 
         /// <summary>
         /// Specifies whether pop-up notifications are allowed or not.
         /// </summary>
-        public static bool AllowPopups { get; }
+        public static bool AllowPopups { get; private set; }
 
         #endregion
 
-        static CommonRegistrySettings()
+        static CommonRegistrySettings() => Load();
+
+        /// <summary>Reads the policies. Once at the start; internal so that tests can read their own.</summary>
+        internal static void Load()
         {
             IRegistryRead regValueUtility = new WinRegistry();
             RegistryHive hive = WindowsRegistryInfo.Hive;
