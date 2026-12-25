@@ -600,6 +600,41 @@ public class SqlServerIntegrationTests(string driver)
     }
 
     [Test]
+    public void ALoadIsDoneAgainAfterADeadlock()
+    {
+        Save(Tree(Connection("kept 1")));
+        int attempts = 0;
+
+        int result = ConnectionListLock.RetryAfterDeadlock(() =>
+        {
+            attempts++;
+            if (attempts > 1) return attempts;
+            // The error of the server, made in the way of ASaveIsDoneAgainAfterADeadlock but with the reader in a transaction
+            using IDatabaseConnector reader = Admin(_database);
+            using IDatabaseConnector other = Admin(_database);
+            using DbTransaction reading = reader.DbConnection().BeginTransaction(System.Data.IsolationLevel.Serializable);
+            using DbTransaction writing = other.DbConnection().BeginTransaction();
+            Execute(other, writing, "SET DEADLOCK_PRIORITY HIGH");
+            Execute(other, writing, "UPDATE tblUpdate SET LastUpdate = GETUTCDATE()");
+            Execute(reader, reading, "UPDATE tblCons SET Description = 'read'");
+            Task blocked = Task.Run(() => Execute(other, writing, "UPDATE tblCons SET Description = 'other'"));
+            WaitUntilBlocked(blocked);
+            try
+            {
+                Execute(reader, reading, "UPDATE tblUpdate SET LastUpdate = GETUTCDATE()");
+            }
+            finally
+            {
+                blocked.Wait(TimeSpan.FromSeconds(20));
+            }
+
+            return attempts;
+        });
+
+        Assert.That(result, Is.EqualTo(2));
+    }
+
+    [Test]
     public void ASaveThatGetsNoLockSaysSoAndChangesNothing()
     {
         Save(Tree(Connection("kept 1")));
