@@ -67,45 +67,23 @@ namespace HuherkoRemote.Connection
         {
             try
             {
-                UriBuilder uriBuilder = new()
-                {
-                    Scheme = "dummyscheme"
-                };
-
-                if (connectionString.Contains("@"))
-                {
-                    string[] x = connectionString.Split('@');
-                    uriBuilder.UserName = x[0];
-                    connectionString = x[1];
-                }
-                if (connectionString.Contains(":"))
-                {
-                    string[] x = connectionString.Split(':');
-                    connectionString = x[0];
-                    uriBuilder.Port = Convert.ToInt32(x[1]);
-                }
-
-                uriBuilder.Host = connectionString;
+                QuickConnectAddress address = QuickConnectAddress.Parse(connectionString);
 
                 ConnectionInfo newConnectionInfo = new();
                 newConnectionInfo.CopyFrom(DefaultConnectionInfo.Instance);
 
                 newConnectionInfo.Name = Properties.OptionsTabsPanelsPage.Default.IdentifyQuickConnectTabs
-                    ? string.Format(Language.Quick, uriBuilder.Host)
-                    : uriBuilder.Host;
+                    ? string.Format(Language.Quick, address.Host)
+                    : address.Host;
 
                 newConnectionInfo.Protocol = protocol;
-                newConnectionInfo.Hostname = uriBuilder.Host;
-                newConnectionInfo.Username = uriBuilder.UserName;
+                newConnectionInfo.Hostname = address.Host;
+                newConnectionInfo.Username = address.Username;
 
-                if (uriBuilder.Port == -1)
-                {
-                    newConnectionInfo.SetDefaultPort();
-                }
+                if (address.Port is int port)
+                    newConnectionInfo.Port = port;
                 else
-                {
-                    newConnectionInfo.Port = uriBuilder.Port;
-                }
+                    newConnectionInfo.SetDefaultPort();
 
                 if (string.IsNullOrEmpty(newConnectionInfo.Panel))
                     newConnectionInfo.Panel = Language.General;
@@ -116,7 +94,7 @@ namespace HuherkoRemote.Connection
             }
             catch (Exception ex)
             {
-                Runtime.MessageCollector.AddExceptionMessage(Language.QuickConnectFailed, ex);
+                Runtime.MessageCollector.AddExceptionMessage(Language.QuickConnectFailed, ex, logOnly: false);
                 return null;
             }
         }
