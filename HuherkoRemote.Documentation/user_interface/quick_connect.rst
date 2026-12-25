@@ -16,6 +16,10 @@ Using QuickConnect
 .. tip::
 
     You can input username and hostname simultaneously when using user@domain as connection string.
+    The username may hold a domain itself: user@domain@host connects to host.
+
+To use another port, add it after the host name: host:2222. An IPv6 address can be written as it is, or in
+brackets when a port follows it: [2001:db8::1]:2222.
 
 To use Quick Connect, ensure the Quick Connect toolbar is enabled by selecting View and then Quick Connect Toolbar.
 Next, input a DNS host name or IP address into the box labeled "Connect". This box will also save previous entries during your session.
