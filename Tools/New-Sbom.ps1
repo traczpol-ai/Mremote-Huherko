@@ -62,11 +62,6 @@ foreach ($entry in $extra.components | Where-Object { $_.in -in $places }) {
         if ($download.Count -ne 1) { $problems.Add("The build uses $($download.Count) versions of $($entry.package) instead of 1"); continue }
         $component.version = $download[0].version.Trim('[').Split(',')[0]
         $component.purl = "pkg:nuget/$($entry.package)@$($component.version)"
-        Write-Host "TEMPORARY license of $($entry.package) $($component.version)"
-        $folder = Join-Path @($assets.packageFolders.Keys)[0] "$($entry.package.ToLowerInvariant())\$($component.version)"
-        Get-ChildItem $folder -File | ForEach-Object { Write-Host "TEMPORARY $($_.Name)" }
-        Get-Content (Get-ChildItem $folder -Filter *.nuspec)[0].FullName | ForEach-Object { Write-Host "TEMPORARY $_" }
-        Get-ChildItem $folder -Recurse -File | Where-Object Name -Match 'licen|notice' | ForEach-Object { Write-Host "TEMPORARY $($_.FullName)"; Get-Content $_.FullName -TotalCount 12 | ForEach-Object { Write-Host "TEMPORARY $_" } }
     }
     if ($entry.description) { $component.description = $entry.description }
     if ($entry.file) {
