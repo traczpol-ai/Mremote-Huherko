@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System.Data;
+using System.Linq;
 using HuherkoRemote.Connection.Protocol.Terminal;
 using System.Security;
 using HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql;
@@ -6,6 +7,7 @@ using HuherkoRemote.Connection;
 using HuherkoRemote.Security;
 using HuherkoRemote.Security.SymmetricEncryption;
 using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
 using HuherkoRemote.Tests.TestHelpers;
 using NUnit.Framework;
 
@@ -174,6 +176,39 @@ public class DataTableSerializerTests
         serializer.SetSourceDataTable(sourceTable);
 
         Assert.That(() => serializer.Serialize(model), Throws.Nothing);
+    }
+
+    // What an administrator forbids to save must not get into the database through the gateway or the VNC proxy either.
+    [TestCase(false, true)]
+    [TestCase(true, false)]
+    [TestCase(false, false)]
+    [TestCase(true, true)]
+    public void EveryUsernameAndPasswordFollowsTheSaveFilter(bool savePassword, bool saveUsername)
+    {
+        ConnectionInfo connection = new()
+        {
+            Username = "user", Password = "made-up 1",
+            RDGatewayUsername = "gateway user", RDGatewayPassword = "made-up 2",
+            VNCProxyUsername = "proxy user", VNCProxyPassword = "made-up 3"
+        };
+        connection.Inheritance.TurnOffInheritanceCompletely();
+        RootNodeInfo root = new(RootNodeType.Connection);
+        root.AddChild(connection);
+        _saveFilter.SavePassword = savePassword;
+        _saveFilter.SaveUsername = saveUsername;
+
+        DataRow row = _dataTableSerializer.Serialize(root).Rows.Find(connection.ConstantID);
+
+        LegacyRijndaelCryptographyProvider cryptography = new();
+        Assert.Multiple(() =>
+        {
+            foreach (string column in new[] { "Password", "RDGatewayPassword", "VNCProxyPassword" })
+                Assert.That(row[column], savePassword ? Is.Not.Empty : Is.Empty, column);
+            foreach (string column in new[] { "Username", "RDGatewayUsername", "VNCProxyUsername" })
+                Assert.That(row[column], saveUsername ? Is.Not.Empty : Is.Empty, column);
+            if (savePassword)
+                Assert.That(cryptography.Decrypt((string)row["RDGatewayPassword"], new SecureString()), Is.EqualTo("made-up 2"));
+        });
     }
 
     private ConnectionTreeModel CreateConnectionTreeModel()
