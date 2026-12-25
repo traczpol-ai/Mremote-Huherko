@@ -1547,6 +1547,24 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The server {0} redirects to {1}. The access data was not sent there. If you trust that server, enter its address instead..
+        /// </summary>
+        internal static string ConnectorRedirectRefused {
+            get {
+                return ResourceManager.GetString("ConnectorRedirectRefused", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The address {0} starts with http://. The access token or API key and the passwords would cross the network without encryption, and others could read them.{1}{1}Use this server anyway? The answer is kept for this address..
+        /// </summary>
+        internal static string ConnectorUnencryptedQuestion {
+            get {
+                return ResourceManager.GetString("ConnectorUnencryptedQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Connect to console session.
         /// </summary>
         internal static string ConnectToConsoleSession {
