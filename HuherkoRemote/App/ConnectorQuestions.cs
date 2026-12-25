@@ -2,11 +2,12 @@ using System;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
 using ExternalConnectors;
+using ExternalConnectors.AWS;
 using HuherkoRemote.Resources.Language;
 
 namespace HuherkoRemote.App
 {
-    /// <summary>What the connectors for password vaults ask and tell the user, in the language of the user.</summary>
+    /// <summary>What the connectors ask and tell the user, in the language of the user, and the options they need.</summary>
     [SupportedOSPlatform("windows")]
     internal static class ConnectorQuestions
     {
@@ -19,6 +20,7 @@ namespace HuherkoRemote.App
         {
             ServerAddress.ConfirmUnencrypted = server => AskUser(string.Format(Language.ConnectorUnencryptedQuestion, server, Environment.NewLine));
             ServerAddress.RedirectRefusedText = (from, to) => string.Format(Language.ConnectorRedirectRefused, from, to);
+            AwsRegions.ConfiguredDefault = () => Properties.Settings.Default.ConDefaultEC2Region;
         }
     }
 }

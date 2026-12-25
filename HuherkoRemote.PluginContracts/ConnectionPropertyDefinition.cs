@@ -14,5 +14,8 @@ public sealed class ConnectionPropertyDefinition
 
     public string DefaultValue { get; init; } = string.Empty;
 
+    /// <summary>Values offered in a list. The user may also type another one.</summary>
+    public IReadOnlyList<PluginPropertyChoice> Choices { get; init; } = [];
+
     public IReadOnlyCollection<string> SupportedProtocols { get; init; } = [];
 }

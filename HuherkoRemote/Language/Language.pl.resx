@@ -2572,6 +2572,156 @@ Kanał nocny obejmuje wersje alfa, beta i RC (gotowe do wydania).</value>
   <data name="PropertyDescriptionEC2Region" xml:space="preserve">
     <value>pobieranie instancji AWS z tego regionu</value>
   </data>
+  <data name="Ec2DefaultRegionOption" xml:space="preserve">
+    <value>Domyślny region AWS (EC2)</value>
+  </data>
+  <data name="Ec2RegionDefault" xml:space="preserve">
+    <value>Domyślny: {0}</value>
+  </data>
+  <data name="Ec2RegionHelp" xml:space="preserve">
+    <value>Region AWS, w którym jest instancja. Wybierz z listy albo wpisz kod innego regionu. Puste pole oznacza region domyślny z Opcje &gt; Połączenia.</value>
+  </data>
+  <data name="Ec2RegionInvalid" xml:space="preserve">
+    <value>„{0}” nie jest kodem regionu AWS, takim jak eu-central-1. Popraw region EC2 w połączeniu albo region domyślny w Opcje &gt; Połączenia.</value>
+  </data>
+  <data name="Ec2RegionInvalidOption" xml:space="preserve">
+    <value>„{0}” nie jest kodem regionu AWS, takim jak eu-central-1. Regionem domyślnym pozostaje {1}.</value>
+  </data>
+  <data name="Ec2RegionRefused" xml:space="preserve">
+    <value>AWS nie przyjął klucza dostępu w regionie {0}. Region nie jest włączony na koncie (konsola AWS, Account, AWS Regions) albo klucz jest błędny. Odpowiedź AWS: {1}</value>
+  </data>
+  <data name="Ec2RegionNoServer" xml:space="preserve">
+    <value>Nie znaleziono serwera EC2 regionu {0}. Sprawdź kod regionu i połączenie z siecią.</value>
+  </data>
+  <data name="Ec2LookupFailed" xml:space="preserve">
+    <value>Nie udało się odczytać z AWS adresu instancji {0}: {1}</value>
+  </data>
+  <data name="Ec2InstanceNotInRegion" xml:space="preserve">
+    <value>Instancji {0} nie ma w regionie {1}, więc użyty zostanie adres zapisany w połączeniu. Sprawdź region EC2 w połączeniu.</value>
+  </data>
+  <data name="AwsRegion_us_east_1" xml:space="preserve">
+    <value>USA wschód (Wirginia Północna)</value>
+  </data>
+  <data name="AwsRegion_us_east_2" xml:space="preserve">
+    <value>USA wschód (Ohio)</value>
+  </data>
+  <data name="AwsRegion_us_west_1" xml:space="preserve">
+    <value>USA zachód (Kalifornia Północna)</value>
+  </data>
+  <data name="AwsRegion_us_west_2" xml:space="preserve">
+    <value>USA zachód (Oregon)</value>
+  </data>
+  <data name="AwsRegion_ca_central_1" xml:space="preserve">
+    <value>Kanada (centrum)</value>
+  </data>
+  <data name="AwsRegion_ca_west_1" xml:space="preserve">
+    <value>Kanada zachód (Calgary)</value>
+  </data>
+  <data name="AwsRegion_mx_central_1" xml:space="preserve">
+    <value>Meksyk (centrum)</value>
+  </data>
+  <data name="AwsRegion_sa_east_1" xml:space="preserve">
+    <value>Ameryka Południowa (São Paulo)</value>
+  </data>
+  <data name="AwsRegion_sa_west_1" xml:space="preserve">
+    <value>Ameryka Południowa (Chile)</value>
+  </data>
+  <data name="AwsRegion_eu_central_1" xml:space="preserve">
+    <value>Europa (Frankfurt)</value>
+  </data>
+  <data name="AwsRegion_eu_central_2" xml:space="preserve">
+    <value>Europa (Zurych)</value>
+  </data>
+  <data name="AwsRegion_eu_west_1" xml:space="preserve">
+    <value>Europa (Irlandia)</value>
+  </data>
+  <data name="AwsRegion_eu_west_2" xml:space="preserve">
+    <value>Europa (Londyn)</value>
+  </data>
+  <data name="AwsRegion_eu_west_3" xml:space="preserve">
+    <value>Europa (Paryż)</value>
+  </data>
+  <data name="AwsRegion_eu_north_1" xml:space="preserve">
+    <value>Europa (Sztokholm)</value>
+  </data>
+  <data name="AwsRegion_eu_south_1" xml:space="preserve">
+    <value>Europa (Mediolan)</value>
+  </data>
+  <data name="AwsRegion_eu_south_2" xml:space="preserve">
+    <value>Europa (Hiszpania)</value>
+  </data>
+  <data name="AwsRegion_il_central_1" xml:space="preserve">
+    <value>Izrael (Tel Awiw)</value>
+  </data>
+  <data name="AwsRegion_me_south_1" xml:space="preserve">
+    <value>Bliski Wschód (Bahrajn)</value>
+  </data>
+  <data name="AwsRegion_me_south_2" xml:space="preserve">
+    <value>Bliski Wschód (Arabia Saudyjska)</value>
+  </data>
+  <data name="AwsRegion_me_central_1" xml:space="preserve">
+    <value>Bliski Wschód (ZEA)</value>
+  </data>
+  <data name="AwsRegion_af_south_1" xml:space="preserve">
+    <value>Afryka (Kapsztad)</value>
+  </data>
+  <data name="AwsRegion_ap_east_1" xml:space="preserve">
+    <value>Azja i Pacyfik (Hongkong)</value>
+  </data>
+  <data name="AwsRegion_ap_east_2" xml:space="preserve">
+    <value>Azja i Pacyfik (Tajpej)</value>
+  </data>
+  <data name="AwsRegion_ap_south_1" xml:space="preserve">
+    <value>Azja i Pacyfik (Mumbaj)</value>
+  </data>
+  <data name="AwsRegion_ap_south_2" xml:space="preserve">
+    <value>Azja i Pacyfik (Hajdarabad)</value>
+  </data>
+  <data name="AwsRegion_ap_southeast_1" xml:space="preserve">
+    <value>Azja i Pacyfik (Singapur)</value>
+  </data>
+  <data name="AwsRegion_ap_southeast_2" xml:space="preserve">
+    <value>Azja i Pacyfik (Sydney)</value>
+  </data>
+  <data name="AwsRegion_ap_southeast_3" xml:space="preserve">
+    <value>Azja i Pacyfik (Dżakarta)</value>
+  </data>
+  <data name="AwsRegion_ap_southeast_4" xml:space="preserve">
+    <value>Azja i Pacyfik (Melbourne)</value>
+  </data>
+  <data name="AwsRegion_ap_southeast_5" xml:space="preserve">
+    <value>Azja i Pacyfik (Malezja)</value>
+  </data>
+  <data name="AwsRegion_ap_southeast_6" xml:space="preserve">
+    <value>Azja i Pacyfik (Nowa Zelandia)</value>
+  </data>
+  <data name="AwsRegion_ap_southeast_7" xml:space="preserve">
+    <value>Azja i Pacyfik (Tajlandia)</value>
+  </data>
+  <data name="AwsRegion_ap_northeast_1" xml:space="preserve">
+    <value>Azja i Pacyfik (Tokio)</value>
+  </data>
+  <data name="AwsRegion_ap_northeast_2" xml:space="preserve">
+    <value>Azja i Pacyfik (Seul)</value>
+  </data>
+  <data name="AwsRegion_ap_northeast_3" xml:space="preserve">
+    <value>Azja i Pacyfik (Osaka)</value>
+  </data>
+  <data name="AwsRegion_cn_north_1" xml:space="preserve">
+    <value>Chiny (Pekin)</value>
+  </data>
+  <data name="AwsRegion_cn_northwest_1" xml:space="preserve">
+    <value>Chiny (Ningxia)</value>
+  </data>
+  <data name="AwsRegion_us_gov_east_1" xml:space="preserve">
+    <value>AWS GovCloud (USA wschód)</value>
+  </data>
+  <data name="AwsRegion_us_gov_west_1" xml:space="preserve">
+    <value>AWS GovCloud (USA zachód)</value>
+  </data>
+  <data name="AwsRegion_eusc_de_east_1" xml:space="preserve">
+    <value>AWS European Sovereign Cloud (Niemcy)</value>
+  </data>
   <data name="ACLPermissionsHidden" xml:space="preserve">
     <value>Ukryte</value>
     <comment>Uprawnienie, a następnie opcja zostanie całkowicie ukryta przez użytkownikiem</comment>

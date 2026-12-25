@@ -64,13 +64,15 @@ internal sealed partial class Ec2Client : IDisposable
 
     public void Dispose() => _http.Dispose();
 
+    internal static bool IsRegionName(string region) => RegionName().IsMatch(region);
+
     /// <summary>
     /// The address of EC2 in a region. The start of the name gives the partition and with it the domain, so new regions need no change.
     /// </summary>
     internal static Uri GetEndpoint(string region)
     {
         // The name becomes a part of the host that the signed request goes to.
-        if (!RegionName().IsMatch(region)) throw new ArgumentException($"'{region}' is not the name of an AWS region.");
+        if (!IsRegionName(region)) throw new ArgumentException($"'{region}' is not the name of an AWS region.");
         string domain = region switch
         {
             _ when region.StartsWith("cn-", StringComparison.Ordinal) => "amazonaws.com.cn",

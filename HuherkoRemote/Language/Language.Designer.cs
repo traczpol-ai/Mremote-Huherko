@@ -664,6 +664,375 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Africa (Cape Town).
+        /// </summary>
+        internal static string AwsRegion_af_south_1 {
+            get {
+                return ResourceManager.GetString("AwsRegion_af_south_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Asia Pacific (Hong Kong).
+        /// </summary>
+        internal static string AwsRegion_ap_east_1 {
+            get {
+                return ResourceManager.GetString("AwsRegion_ap_east_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Asia Pacific (Taipei).
+        /// </summary>
+        internal static string AwsRegion_ap_east_2 {
+            get {
+                return ResourceManager.GetString("AwsRegion_ap_east_2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Asia Pacific (Tokyo).
+        /// </summary>
+        internal static string AwsRegion_ap_northeast_1 {
+            get {
+                return ResourceManager.GetString("AwsRegion_ap_northeast_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Asia Pacific (Seoul).
+        /// </summary>
+        internal static string AwsRegion_ap_northeast_2 {
+            get {
+                return ResourceManager.GetString("AwsRegion_ap_northeast_2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Asia Pacific (Osaka).
+        /// </summary>
+        internal static string AwsRegion_ap_northeast_3 {
+            get {
+                return ResourceManager.GetString("AwsRegion_ap_northeast_3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Asia Pacific (Mumbai).
+        /// </summary>
+        internal static string AwsRegion_ap_south_1 {
+            get {
+                return ResourceManager.GetString("AwsRegion_ap_south_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Asia Pacific (Hyderabad).
+        /// </summary>
+        internal static string AwsRegion_ap_south_2 {
+            get {
+                return ResourceManager.GetString("AwsRegion_ap_south_2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Asia Pacific (Singapore).
+        /// </summary>
+        internal static string AwsRegion_ap_southeast_1 {
+            get {
+                return ResourceManager.GetString("AwsRegion_ap_southeast_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Asia Pacific (Sydney).
+        /// </summary>
+        internal static string AwsRegion_ap_southeast_2 {
+            get {
+                return ResourceManager.GetString("AwsRegion_ap_southeast_2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Asia Pacific (Jakarta).
+        /// </summary>
+        internal static string AwsRegion_ap_southeast_3 {
+            get {
+                return ResourceManager.GetString("AwsRegion_ap_southeast_3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Asia Pacific (Melbourne).
+        /// </summary>
+        internal static string AwsRegion_ap_southeast_4 {
+            get {
+                return ResourceManager.GetString("AwsRegion_ap_southeast_4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Asia Pacific (Malaysia).
+        /// </summary>
+        internal static string AwsRegion_ap_southeast_5 {
+            get {
+                return ResourceManager.GetString("AwsRegion_ap_southeast_5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Asia Pacific (New Zealand).
+        /// </summary>
+        internal static string AwsRegion_ap_southeast_6 {
+            get {
+                return ResourceManager.GetString("AwsRegion_ap_southeast_6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Asia Pacific (Thailand).
+        /// </summary>
+        internal static string AwsRegion_ap_southeast_7 {
+            get {
+                return ResourceManager.GetString("AwsRegion_ap_southeast_7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Canada (Central).
+        /// </summary>
+        internal static string AwsRegion_ca_central_1 {
+            get {
+                return ResourceManager.GetString("AwsRegion_ca_central_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Canada West (Calgary).
+        /// </summary>
+        internal static string AwsRegion_ca_west_1 {
+            get {
+                return ResourceManager.GetString("AwsRegion_ca_west_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to China (Beijing).
+        /// </summary>
+        internal static string AwsRegion_cn_north_1 {
+            get {
+                return ResourceManager.GetString("AwsRegion_cn_north_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to China (Ningxia).
+        /// </summary>
+        internal static string AwsRegion_cn_northwest_1 {
+            get {
+                return ResourceManager.GetString("AwsRegion_cn_northwest_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Europe (Frankfurt).
+        /// </summary>
+        internal static string AwsRegion_eu_central_1 {
+            get {
+                return ResourceManager.GetString("AwsRegion_eu_central_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Europe (Zurich).
+        /// </summary>
+        internal static string AwsRegion_eu_central_2 {
+            get {
+                return ResourceManager.GetString("AwsRegion_eu_central_2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Europe (Stockholm).
+        /// </summary>
+        internal static string AwsRegion_eu_north_1 {
+            get {
+                return ResourceManager.GetString("AwsRegion_eu_north_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Europe (Milan).
+        /// </summary>
+        internal static string AwsRegion_eu_south_1 {
+            get {
+                return ResourceManager.GetString("AwsRegion_eu_south_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Europe (Spain).
+        /// </summary>
+        internal static string AwsRegion_eu_south_2 {
+            get {
+                return ResourceManager.GetString("AwsRegion_eu_south_2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Europe (Ireland).
+        /// </summary>
+        internal static string AwsRegion_eu_west_1 {
+            get {
+                return ResourceManager.GetString("AwsRegion_eu_west_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Europe (London).
+        /// </summary>
+        internal static string AwsRegion_eu_west_2 {
+            get {
+                return ResourceManager.GetString("AwsRegion_eu_west_2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Europe (Paris).
+        /// </summary>
+        internal static string AwsRegion_eu_west_3 {
+            get {
+                return ResourceManager.GetString("AwsRegion_eu_west_3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AWS European Sovereign Cloud (Germany).
+        /// </summary>
+        internal static string AwsRegion_eusc_de_east_1 {
+            get {
+                return ResourceManager.GetString("AwsRegion_eusc_de_east_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Israel (Tel Aviv).
+        /// </summary>
+        internal static string AwsRegion_il_central_1 {
+            get {
+                return ResourceManager.GetString("AwsRegion_il_central_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Middle East (UAE).
+        /// </summary>
+        internal static string AwsRegion_me_central_1 {
+            get {
+                return ResourceManager.GetString("AwsRegion_me_central_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Middle East (Bahrain).
+        /// </summary>
+        internal static string AwsRegion_me_south_1 {
+            get {
+                return ResourceManager.GetString("AwsRegion_me_south_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Middle East (Saudi Arabia).
+        /// </summary>
+        internal static string AwsRegion_me_south_2 {
+            get {
+                return ResourceManager.GetString("AwsRegion_me_south_2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mexico (Central).
+        /// </summary>
+        internal static string AwsRegion_mx_central_1 {
+            get {
+                return ResourceManager.GetString("AwsRegion_mx_central_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to South America (São Paulo).
+        /// </summary>
+        internal static string AwsRegion_sa_east_1 {
+            get {
+                return ResourceManager.GetString("AwsRegion_sa_east_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to South America (Chile).
+        /// </summary>
+        internal static string AwsRegion_sa_west_1 {
+            get {
+                return ResourceManager.GetString("AwsRegion_sa_west_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to US East (N. Virginia).
+        /// </summary>
+        internal static string AwsRegion_us_east_1 {
+            get {
+                return ResourceManager.GetString("AwsRegion_us_east_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to US East (Ohio).
+        /// </summary>
+        internal static string AwsRegion_us_east_2 {
+            get {
+                return ResourceManager.GetString("AwsRegion_us_east_2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AWS GovCloud (US-East).
+        /// </summary>
+        internal static string AwsRegion_us_gov_east_1 {
+            get {
+                return ResourceManager.GetString("AwsRegion_us_gov_east_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AWS GovCloud (US-West).
+        /// </summary>
+        internal static string AwsRegion_us_gov_west_1 {
+            get {
+                return ResourceManager.GetString("AwsRegion_us_gov_west_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to US West (N. California).
+        /// </summary>
+        internal static string AwsRegion_us_west_1 {
+            get {
+                return ResourceManager.GetString("AwsRegion_us_west_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to US West (Oregon).
+        /// </summary>
+        internal static string AwsRegion_us_west_2 {
+            get {
+                return ResourceManager.GetString("AwsRegion_us_west_2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Backup folder.
         /// </summary>
         internal static string BackupFolder {
@@ -2294,6 +2663,15 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Default AWS region (EC2).
+        /// </summary>
+        internal static string Ec2DefaultRegionOption {
+            get {
+                return ResourceManager.GetString("Ec2DefaultRegionOption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to EC2 Instance Id.
         /// </summary>
         internal static string EC2InstanceId {
@@ -2303,11 +2681,83 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The instance {0} was not found in the region {1}, so the address saved in the connection is used. Check the EC2 region of the connection..
+        /// </summary>
+        internal static string Ec2InstanceNotInRegion {
+            get {
+                return ResourceManager.GetString("Ec2InstanceNotInRegion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The address of the instance {0} could not be read from AWS: {1}.
+        /// </summary>
+        internal static string Ec2LookupFailed {
+            get {
+                return ResourceManager.GetString("Ec2LookupFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to EC2 Region.
         /// </summary>
         internal static string EC2Region {
             get {
                 return ResourceManager.GetString("EC2Region", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Default: {0}.
+        /// </summary>
+        internal static string Ec2RegionDefault {
+            get {
+                return ResourceManager.GetString("Ec2RegionDefault", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The AWS region of the instance. Choose one or type the code of another one. If empty, the default region in Options > Connections applies..
+        /// </summary>
+        internal static string Ec2RegionHelp {
+            get {
+                return ResourceManager.GetString("Ec2RegionHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to &quot;{0}&quot; is not the code of an AWS region, such as eu-central-1. Correct the EC2 region of the connection or the default one in Options > Connections..
+        /// </summary>
+        internal static string Ec2RegionInvalid {
+            get {
+                return ResourceManager.GetString("Ec2RegionInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to &quot;{0}&quot; is not the code of an AWS region, such as eu-central-1. The default region stays {1}..
+        /// </summary>
+        internal static string Ec2RegionInvalidOption {
+            get {
+                return ResourceManager.GetString("Ec2RegionInvalidOption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The EC2 server of the region {0} was not found. Check the code of the region and the network connection..
+        /// </summary>
+        internal static string Ec2RegionNoServer {
+            get {
+                return ResourceManager.GetString("Ec2RegionNoServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AWS did not accept the access key in the region {0}. Either the region is not enabled for the account (AWS console, Account, AWS Regions), or the key is wrong. AWS says: {1}.
+        /// </summary>
+        internal static string Ec2RegionRefused {
+            get {
+                return ResourceManager.GetString("Ec2RegionRefused", resourceCulture);
             }
         }
         

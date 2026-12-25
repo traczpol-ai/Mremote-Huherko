@@ -1,8 +1,13 @@
 ﻿using System;
 using System.ComponentModel;
+using System.Linq;
+using ExternalConnectors.AWS;
 using HuherkoRemote.App;
 using HuherkoRemote.Config;
 using HuherkoRemote.Config.Connections;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Messages;
+using HuherkoRemote.Plugins;
 using HuherkoRemote.Properties;
 using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
@@ -66,6 +71,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             lblRdpReconnectionCount.Text = Language.RdpReconnectCount;
             lblRDPConTimeout.Text = Language.RdpOverallConnectionTimeout;
             lblAutoSave1.Text = Language.AutoSaveEvery;
+            lblAwsRegion.Text = Language.Ec2DefaultRegionOption;
 
             lblClosingConnections.Text = Language.ClosingConnections;
             radCloseWarnAll.Text = Language._CloseWarnAll;
@@ -91,6 +97,10 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             numRdpReconnectionCount.Value = Convert.ToDecimal(Settings.Default.RdpReconnectionCount);
             numRDPConTimeout.Value = Convert.ToDecimal(Settings.Default.ConRDPOverallConnectionTimeout);
             numAutoSave.Value = Convert.ToDecimal(Properties.OptionsBackupPage.Default.AutoSaveEveryMinutes);
+
+            cboAwsRegion.Items.Clear();
+            cboAwsRegion.Items.AddRange(AwsRegions.Known.Select(region => (object)DescribeRegion(region.Code)).ToArray());
+            cboAwsRegion.Text = DescribeRegion(SavedRegion);
 
             // Load ConfirmCloseConnection setting
             switch (Settings.Default.ConfirmCloseConnection)
@@ -146,6 +156,8 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             Properties.OptionsBackupPage.Default.AutoSaveEveryMinutes = (int)numAutoSave.Value;
             AutoSaveTimer.ApplyOptions(FrmMain.Default.tmrAutoSave);
 
+            SaveRegion();
+
             // Save ConfirmCloseConnection setting
             if (radCloseWarnNever.Checked)
             {
@@ -163,6 +175,31 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             {
                 Settings.Default.ConfirmCloseConnection = (int)ConfirmCloseEnum.All;
             }
+        }
+
+        private static string SavedRegion =>
+            AwsRegions.Parse(Settings.Default.ConDefaultEC2Region) is { Length: > 0 } region ? region : AwsRegions.Fallback;
+
+        private static string DescribeRegion(string region) => AwsRegions.Describe(region, new PluginResources().GetString);
+
+        private void SaveRegion()
+        {
+            string region = AwsRegions.Parse(cboAwsRegion.Text);
+            if (region.Length == 0)
+                region = AwsRegions.Fallback;
+
+            if (AwsRegions.IsCode(region))
+            {
+                Settings.Default.ConDefaultEC2Region = region;
+                // The default connection is written over the settings when one of its other properties is changed.
+                DefaultConnectionInfo.Instance.EC2Region = region;
+            }
+            else
+            {
+                Runtime.MessageCollector.AddMessage(MessageClass.WarningMsg, string.Format(Language.Ec2RegionInvalidOption, region, SavedRegion));
+            }
+
+            cboAwsRegion.Text = DescribeRegion(SavedRegion);
         }
 
         public override void LoadRegistrySettings()
