@@ -547,6 +547,9 @@ Utworzono nowy plik połączeń.</value>
   <data name="ErrorBadDatabaseVersion" xml:space="preserve">
     <value>Wersja bazy danych {0} nie jest zgodna z wersją {1}.</value>
   </data>
+  <data name="ErrorConnectionListLocked" xml:space="preserve">
+    <value>Lista połączeń nie została zapisana, ponieważ inny użytkownik lub program zmienia ją w bazie danych. Spróbuj ponownie za chwilę.</value>
+  </data>
   <data name="ErrorConnectionListSaveFailed" xml:space="preserve">
     <value>Nie można zapisać listy połączeń.</value>
   </data>
