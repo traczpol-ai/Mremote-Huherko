@@ -280,7 +280,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml
         }
 
         /// <summary>
-        /// This program and mRemoteNG always write the level, so only a file that something else has written or changed
+        /// This program always writes the level, as did the one before it, so only a file that something else has written or changed
         /// lacks it. The first value of the enumeration would accept every server without a word.
         /// </summary>
         private AuthenticationLevel ReadAuthenticationLevel(XmlNode xmlnode)

@@ -72,7 +72,8 @@ public class XmlRdpServerCheckTests
         Assert.That(node.Attribute(CredSsp), Is.Not.Null, "The program itself always writes the value.");
         node.SetAttributeValue(Level, level);
         node.SetAttributeValue(CredSsp, credSsp);
-        return new XmlConnectionsDeserializer().Deserialize(document.ToString(), import: true).GetRecursiveChildList()
+        // Without the declaration it would be taken for a file that is encrypted as a whole.
+        return new XmlConnectionsDeserializer().Deserialize($"{document.Declaration}{document}", import: true).GetRecursiveChildList()
             .Single(info => info.Name == "connection");
     }
 
