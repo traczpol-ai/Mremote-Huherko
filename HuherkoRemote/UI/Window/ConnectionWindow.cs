@@ -35,6 +35,7 @@ namespace HuherkoRemote.UI.Window
 
         private VisualStudioToolStripExtender _vsToolStripExtender;
         private readonly ToolStripRenderer _toolStripProfessionalRenderer = new ToolStripProfessionalRenderer();
+        private static readonly ContextMenuStrip ThemedMenu = new();
         private static readonly Font GeneralPanelHeaderFont = new(SystemFonts.MessageBoxFont.FontFamily, SystemFonts.MessageBoxFont.Size + 2f, FontStyle.Bold);
 
         public bool IsGeneralPanel => string.Equals(TabText, PanelAdder.DefaultPanelName, StringComparison.OrdinalIgnoreCase);
@@ -84,6 +85,8 @@ namespace HuherkoRemote.UI.Window
             {
                 StopFollowingMainWindow();
                 StopFollowingFloatWindow();
+                // The menu of the tabs, among others
+                components?.Dispose();
             };
         }
 
@@ -278,7 +281,10 @@ namespace HuherkoRemote.UI.Window
             {
                 DefaultRenderer = _toolStripProfessionalRenderer
             };
-            _vsToolStripExtender.SetStyle(cmenTab, ThemeManager.getInstance().ActiveTheme.Version, ThemeManager.getInstance().ActiveTheme.Theme);
+            // A theme keeps every menu that it was applied to until the program ends, and the menu of this panel leads to the panel.
+            // So the theme gets one menu for all panels, and theirs only take over its look.
+            _vsToolStripExtender.SetStyle(ThemedMenu, ThemeManager.getInstance().ActiveTheme.Version, ThemeManager.getInstance().ActiveTheme.Theme);
+            cmenTab.Renderer = ThemedMenu.Renderer;
 
             if (!ThemeManager.getInstance().ActiveAndExtended) return;
             connDock.DockBackColor = ThemeManager.getInstance().ActiveTheme.ExtendedPalette.getColor("Tab_Item_Background");
