@@ -79,6 +79,12 @@ namespace HuherkoRemote.UI.Window
             Load += Connection_Load;
             DockStateChanged += Connection_DockStateChanged;
             FormClosing += Connection_FormClosing;
+            // The main window lives as long as the program, and would keep a closed panel in memory through its events.
+            Disposed += (_, _) =>
+            {
+                StopFollowingMainWindow();
+                StopFollowingFloatWindow();
+            };
         }
 
         private void SetContextMenuEventHandlers()
@@ -278,8 +284,8 @@ namespace HuherkoRemote.UI.Window
             connDock.DockBackColor = ThemeManager.getInstance().ActiveTheme.ExtendedPalette.getColor("Tab_Item_Background");
         }
 
-        private bool _documentHandlersAdded;
-        private bool _floatHandlersAdded;
+        private bool _followsMainWindow;
+        private FloatWindow _followedFloatWindow;
 
         private void Connection_DockStateChanged(object sender, EventArgs e)
         {
@@ -287,35 +293,45 @@ namespace HuherkoRemote.UI.Window
             {
                 case DockState.Float:
                     {
-                        if (_documentHandlersAdded)
-                        {
-                            FrmMain.Default.ResizeBegin -= Connection_ResizeBegin;
-                            FrmMain.Default.ResizeEnd -= Connection_ResizeEnd;
-                            _documentHandlersAdded = false;
-                        }
-
-                        DockHandler.FloatPane.FloatWindow.ResizeBegin += Connection_ResizeBegin;
-                        DockHandler.FloatPane.FloatWindow.ResizeEnd += Connection_ResizeEnd;
-                        DockHandler.FloatPane.FloatWindow.SizeChanged += FloatWindow_SizeChanged;
-                        _floatHandlersAdded = true;
+                        StopFollowingMainWindow();
+                        StopFollowingFloatWindow();
+                        _followedFloatWindow = DockHandler.FloatPane.FloatWindow;
+                        _followedFloatWindow.ResizeBegin += Connection_ResizeBegin;
+                        _followedFloatWindow.ResizeEnd += Connection_ResizeEnd;
+                        _followedFloatWindow.SizeChanged += FloatWindow_SizeChanged;
                         break;
                     }
                 case DockState.Document:
                     {
-                        if (_floatHandlersAdded)
-                        {
-                            DockHandler.FloatPane.FloatWindow.ResizeBegin -= Connection_ResizeBegin;
-                            DockHandler.FloatPane.FloatWindow.ResizeEnd -= Connection_ResizeEnd;
-                            DockHandler.FloatPane.FloatWindow.SizeChanged -= FloatWindow_SizeChanged;
-                            _floatHandlersAdded = false;
-                        }
-
+                        StopFollowingFloatWindow();
+                        StopFollowingMainWindow();
                         FrmMain.Default.ResizeBegin += Connection_ResizeBegin;
                         FrmMain.Default.ResizeEnd += Connection_ResizeEnd;
-                        _documentHandlersAdded = true;
+                        _followsMainWindow = true;
                         break;
                     }
             }
+        }
+
+        private void StopFollowingMainWindow()
+        {
+            if (!_followsMainWindow)
+                return;
+
+            FrmMain.Default.ResizeBegin -= Connection_ResizeBegin;
+            FrmMain.Default.ResizeEnd -= Connection_ResizeEnd;
+            _followsMainWindow = false;
+        }
+
+        private void StopFollowingFloatWindow()
+        {
+            if (_followedFloatWindow == null)
+                return;
+
+            _followedFloatWindow.ResizeBegin -= Connection_ResizeBegin;
+            _followedFloatWindow.ResizeEnd -= Connection_ResizeEnd;
+            _followedFloatWindow.SizeChanged -= FloatWindow_SizeChanged;
+            _followedFloatWindow = null;
         }
 
         private void ApplyLanguage()

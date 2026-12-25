@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Reflection;
 using System.Threading;
@@ -9,6 +10,7 @@ using HuherkoRemote.Connection.Protocol;
 using HuherkoRemote.PluginContracts;
 using HuherkoRemote.Plugins;
 using HuherkoRemote.UI;
+using HuherkoRemote.UI.Forms;
 using HuherkoRemote.UI.Tabs;
 using HuherkoRemote.UI.Window;
 using NSubstitute;
@@ -185,6 +187,42 @@ namespace HuherkoRemote.Tests.UI.Window
             {
                 Runtime.WindowList = previousWindowList;
             }
+        }
+
+        [Test]
+        public void AClosedPanelNoLongerFollowsTheMainWindow()
+        {
+            using var hostForm = new Form
+            {
+                Width = 800,
+                Height = 600,
+                ShowInTaskbar = false,
+                StartPosition = FormStartPosition.Manual,
+                Location = new Point(-10000, -10000)
+            };
+            var dockPanel = new DockPanel
+            {
+                Dock = DockStyle.Fill,
+                DocumentStyle = DocumentStyle.DockingWindow,
+                Theme = new VS2015LightTheme()
+            };
+            hostForm.Controls.Add(dockPanel);
+            hostForm.Show();
+            using var panelHost = new DockContent();
+            var connectionWindow = new ConnectionWindow(panelHost);
+            connectionWindow.Show(dockPanel, DockState.Document);
+            int resizes = 0;
+            connectionWindow.ResizeBegin += (_, _) => resizes++;
+            MethodInfo onResizeBegin = typeof(Form).GetMethod("OnResizeBegin", BindingFlags.NonPublic | BindingFlags.Instance)!;
+
+            onResizeBegin.Invoke(FrmMain.Default, [EventArgs.Empty]);
+            Assert.That(resizes, Is.EqualTo(1));
+
+            connectionWindow.Dispose();
+            onResizeBegin.Invoke(FrmMain.Default, [EventArgs.Empty]);
+            // The main window is used by other tests too, and must not stay in the state of being resized.
+            typeof(Form).GetMethod("OnResizeEnd", BindingFlags.NonPublic | BindingFlags.Instance)!.Invoke(FrmMain.Default, [EventArgs.Empty]);
+            Assert.That(resizes, Is.EqualTo(1));
         }
     }
 }
