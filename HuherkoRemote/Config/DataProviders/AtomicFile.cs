@@ -15,8 +15,9 @@ namespace HuherkoRemote.Config.DataProviders
             string temporary = Path.Combine(directory, Guid.NewGuid().ToString("N") + ".tmp");
             try
             {
-                using (var stream = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None,
-                           4096, FileOptions.WriteThrough))
+                // Without WriteThrough: it makes Windows wait for the disk after every 4 KB, which took most of the time of
+                // saving. The flush below brings the whole file to the disk, and only then it replaces the old one.
+                using (var stream = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None))
                 {
                     using (var writer = new StreamWriter(stream, new UTF8Encoding(false), 4096, leaveOpen: true))
                     {
