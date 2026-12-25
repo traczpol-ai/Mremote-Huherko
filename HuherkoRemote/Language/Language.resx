@@ -3495,4 +3495,10 @@ Close mRemoteNG and try again. If you cancel, the program ends and the next star
   <data name="BackupNameFormatNotUsable" xml:space="preserve">
     <value>The backup file name format "{0}" cannot be used, so the default one is used instead: {1}. A format needs the name of the file, {{0}}, and the date, such as {{1:yyyyMMdd-HHmmss}}, and only characters that are allowed in file names.</value>
   </data>
+  <data name="ExternalToolsFileUnreadable" xml:space="preserve">
+    <value>The external tools could not be read from {0}. The file is left as it is until you add a tool; then it is renamed and a new one is made.</value>
+  </data>
+  <data name="ExternalToolsFileKept" xml:space="preserve">
+    <value>The file of external tools that could not be read was kept as {0}.</value>
+  </data>
 </root>

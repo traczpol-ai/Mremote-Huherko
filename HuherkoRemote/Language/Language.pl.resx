@@ -3225,4 +3225,10 @@ Zamknij mRemoteNG i spróbuj ponownie. Po anulowaniu program się zakończy, a n
   <data name="BackupNameFormatNotUsable" xml:space="preserve">
     <value>Nie można użyć formatu nazwy kopii zapasowej „{0}”, więc użyto domyślnego: {1}. Format musi zawierać nazwę pliku, {{0}}, i datę, np. {{1:yyyyMMdd-HHmmss}}, oraz tylko znaki dozwolone w nazwach plików.</value>
   </data>
+  <data name="ExternalToolsFileUnreadable" xml:space="preserve">
+    <value>Nie można odczytać narzędzi zewnętrznych z pliku {0}. Plik pozostanie bez zmian, dopóki nie dodasz narzędzia. Wtedy zmieni nazwę, a program utworzy nowy.</value>
+  </data>
+  <data name="ExternalToolsFileKept" xml:space="preserve">
+    <value>Plik narzędzi zewnętrznych, którego nie można było odczytać, zachowano jako {0}.</value>
+  </data>
 </root>
