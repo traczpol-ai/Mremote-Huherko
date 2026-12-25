@@ -226,11 +226,11 @@ public class SecretServerInterface
             TextReader textReader = new StringReader(encryptedPrivateKey);
             PemReader pemReader = new(textReader, new PasswordFinder(password));
 
-        AsymmetricCipherKeyPair keyPair = (AsymmetricCipherKeyPair)pemReader.ReadObject();
+        AsymmetricKeyParameter privateKey = PemPrivateKey.Read(pemReader);
 
         TextWriter textWriter = new StringWriter();
         var pemWriter = new PemWriter(textWriter);
-        pemWriter.WriteObject(keyPair.Private);
+        pemWriter.WriteObject(privateKey);
         pemWriter.Writer.Flush();
 
         return ""+textWriter.ToString();
@@ -249,8 +249,7 @@ public class SecretServerInterface
         public static RSACryptoServiceProvider ImportPrivateKey(string pem)
         {
             PemReader pr = new(new StringReader(pem));
-            AsymmetricCipherKeyPair KeyPair = (AsymmetricCipherKeyPair)pr.ReadObject();
-            RSAParameters rsaParams = DotNetUtilities.ToRSAParameters((RsaPrivateCrtKeyParameters)KeyPair.Private);
+            RSAParameters rsaParams = DotNetUtilities.ToRSAParameters((RsaPrivateCrtKeyParameters)PemPrivateKey.Read(pr));
             RSACryptoServiceProvider rsa = new();
             rsa.ImportParameters(rsaParams);
 
