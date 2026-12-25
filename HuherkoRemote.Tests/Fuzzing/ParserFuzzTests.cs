@@ -186,7 +186,8 @@ public class ParserFuzzTests
         {
             File.WriteAllBytes(path, bytes);
             new RoyalTsDocumentDeserializer().Deserialize(RoyalTsImporter.ReadDocument(path));
-        }));
+            // Not supported: an archive that is encrypted or packed in another way.
+        }, ex => Fuzz.IsRefusal(ex) || ex is NotSupportedException));
     }
 
     #endregion
