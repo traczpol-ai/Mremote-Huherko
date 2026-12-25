@@ -22,7 +22,7 @@ Instead of setting username/password/domain directly in Huherko Remote, leave th
 
 The secret id is the unique identifier of your secret.
 
-Clickstudios Passwordstate and HashiCorp Vault/OpenBao: use an address that starts with ``https://``. For ``http://`` Huherko Remote asks once per server, because the API key or token and the passwords would not be encrypted. A redirect is only followed within the same server; if your server redirects to another one, enter the address of that one.
+All password vaults that are reached over the network: use an address that starts with ``https://``. For ``http://`` Huherko Remote asks once per server, because the API key or token and the passwords would not be encrypted. A redirect is only followed within the same server; if your server redirects to another one, enter the address of that one.
 
 
 Delinea Secret Server
