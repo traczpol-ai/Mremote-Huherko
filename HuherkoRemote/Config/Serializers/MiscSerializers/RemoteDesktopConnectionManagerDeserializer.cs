@@ -32,7 +32,8 @@ namespace HuherkoRemote.Config.Serializers.MiscSerializers
             VerifySchemaVersion(rdcManNode);
             VerifyFileVersion(rdcManNode);
 
-            XmlNode fileNode = rdcManNode?.SelectSingleNode("./file");
+            XmlNode fileNode = rdcManNode?.SelectSingleNode("./file")
+                               ?? throw new FileFormatException("The RDCMan document has no file element.");
             ImportFileOrGroup(fileNode, root);
 
             connectionTreeModel.AddRootNode(root);
@@ -57,7 +58,7 @@ namespace HuherkoRemote.Config.Serializers.MiscSerializers
             string versionAttribute = rdcManNode?.Attributes?["programVersion"]?.Value;
             if (versionAttribute != null)
             {
-                Version version = new(versionAttribute);
+                Version version = ParseVersion(versionAttribute);
                 if (!(version == new Version(2, 7)) && !(version == new Version(2, 83)))
                 {
                     throw new FileFormatException($"Unsupported file version ({version}).");
@@ -68,7 +69,7 @@ namespace HuherkoRemote.Config.Serializers.MiscSerializers
                 string versionNode = rdcManNode?.SelectSingleNode("./version")?.InnerText;
                 if (versionNode != null)
                 {
-                    Version version = new(versionNode);
+                    Version version = ParseVersion(versionNode);
                     if (!(version == new Version(2, 2)))
                     {
                         throw new FileFormatException($"Unsupported file version ({version}).");
@@ -79,6 +80,13 @@ namespace HuherkoRemote.Config.Serializers.MiscSerializers
                     throw new FileFormatException("Unknown file version");
                 }
             }
+        }
+
+        private static Version ParseVersion(string text)
+        {
+            return Version.TryParse(text, out Version version)
+                ? version
+                : throw new FileFormatException($"Unsupported file version ({text}).");
         }
 
         private static void ImportFileOrGroup(XmlNode xmlNode, ContainerInfo parentContainer)
@@ -107,7 +115,8 @@ namespace HuherkoRemote.Config.Serializers.MiscSerializers
             if (_schemaVersion == 1)
             {
                 // Program Version 2.2 wraps all setting inside the Properties tags 
-                containerPropertiesNode = containerPropertiesNode.SelectSingleNode("./properties");
+                containerPropertiesNode = containerPropertiesNode.SelectSingleNode("./properties")
+                                          ?? throw new FileFormatException("A group of the RDCMan document has no properties.");
             }
 
             ContainerInfo newContainer = new();

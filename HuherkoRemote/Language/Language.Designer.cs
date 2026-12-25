@@ -241,6 +241,15 @@ namespace HuherkoRemote.Resources.Language {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Entry {0} of the CSV file has fewer fields than the header, or the file has no Parent column.
+        /// </summary>
+        internal static string CsvEntryIncomplete {
+            get {
+                return ResourceManager.GetString("CsvEntryIncomplete", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to The file of external tools that could not be read was kept as {0}..
         /// </summary>
         internal static string ExternalToolsFileKept {

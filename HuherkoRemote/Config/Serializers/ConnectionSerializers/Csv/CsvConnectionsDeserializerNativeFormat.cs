@@ -37,8 +37,15 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv
                     csvHeaders = ReadHeaders(line);
                 else
                 {
-                    ConnectionInfo connectionInfo = ParseConnectionInfo(csvHeaders, line);
-                    parentMapping.Add(connectionInfo, line[csvHeaders.IndexOf("Parent")]);
+                    try
+                    {
+                        ConnectionInfo connectionInfo = ParseConnectionInfo(csvHeaders, line);
+                        parentMapping.Add(connectionInfo, line[csvHeaders.IndexOf("Parent")]);
+                    }
+                    catch (IndexOutOfRangeException ex)
+                    {
+                        throw new FormatException(string.Format(Language.CsvEntryIncomplete, lineNumber), ex);
+                    }
                 }
             }
 
@@ -89,7 +96,8 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv
                              .OfType<ContainerInfo>()
                              .FirstOrDefault(info => info.ConstantID == node.Value);
 
-                if (parent != null)
+                // Folders of a damaged file may contain each other. Together they would hang off nothing.
+                if (parent != null && !parent.IsInsideOrSame(node.Key))
                 {
                     parent.AddChild(node.Key);
                 }
