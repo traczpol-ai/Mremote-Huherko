@@ -6,6 +6,10 @@ on:
   schedule:
     - cron: '23 1 * * *'
   workflow_dispatch:
+  # TEMPORARY, only to try the workflow on its branch
+  push:
+    branches:
+      - ci/scheduled-checks
 
 permissions:
   contents: read
