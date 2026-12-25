@@ -198,29 +198,7 @@ namespace HuherkoRemote.Connection.Protocol.Http
         {
             try
             {
-                string strHost = InterfaceControl.Info.Hostname;
-
-                if (InterfaceControl.Info.Port != defaultPort)
-                {
-                    if (strHost.EndsWith("/"))
-                    {
-                        strHost = strHost[..^1];
-                    }
-
-                    if (strHost.Contains(httpOrS + "://") == false)
-                    {
-                        strHost = httpOrS + "://" + strHost;
-                    }
-
-                    strHost = strHost + ":" + InterfaceControl.Info.Port;
-                }
-                else
-                {
-                    if (strHost.Contains(httpOrS + "://") == false)
-                        strHost = httpOrS + "://" + strHost;
-                }
-
-                return strHost;
+                return HttpAddress.Build(httpOrS, InterfaceControl.Info.Hostname, InterfaceControl.Info.Port, defaultPort);
             }
             catch (Exception ex)
             {
