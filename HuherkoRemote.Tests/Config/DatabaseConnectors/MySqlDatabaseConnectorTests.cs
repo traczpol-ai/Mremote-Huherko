@@ -1,8 +1,10 @@
 using System;
 using System.Data.Common;
+using System.Security.Authentication;
 using System.Threading.Tasks;
 using HuherkoRemote.Config.DatabaseConnectors;
 using HuherkoRemote.Properties;
+using HuherkoRemote.Resources.Language;
 using MySql.Data.MySqlClient;
 using NUnit.Framework;
 
@@ -89,6 +91,10 @@ public class MySqlDatabaseConnectorTests
 
         Assert.That(await tester.TestConnectivity("mysql", Server, "mysql", "root", "", false), Is.EqualTo(ConnectionTestResult.ServerCertificateNotTrusted));
         Assert.That(await tester.TestConnectivity("mysql", Server, "mysql", "root", "", true), Is.EqualTo(ConnectionTestResult.ConnectionSucceded));
+
+        // What loading the connections shows, instead of the error of the client about a file.
+        using MySqlDatabaseConnector untrusted = new(Server, "mysql", "root", "");
+        Assert.That(untrusted.Connect, Throws.TypeOf<AuthenticationException>().With.Message.EqualTo(Language.ServerCertificateNotTrusted));
 
         using IDatabaseConnector trusted = Connect("root", "");
         using DbCommand cipher = trusted.DbCommand("SELECT VARIABLE_VALUE FROM performance_schema.session_status WHERE VARIABLE_NAME = 'Ssl_cipher'");

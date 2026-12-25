@@ -1,8 +1,10 @@
 using System;
 using System.Data.Odbc;
+using System.IO;
 using System.Linq;
 using System.Runtime.Versioning;
 using System.Threading.Tasks;
+using MySql.Data.MySqlClient;
 
 namespace HuherkoRemote.Config.DatabaseConnectors
 {
@@ -93,11 +95,16 @@ namespace HuherkoRemote.Config.DatabaseConnectors
         /// Only errors of the TLS layer count: the word certificate alone can be part of a login
         /// or database name in an ordinary failure.
         /// </summary>
-        private static bool IsCertificateFailure(Exception ex)
+        internal static bool IsCertificateFailure(Exception ex)
         {
             for (Exception? current = ex; current != null; current = current.InnerException)
             {
                 string message = current.Message;
+
+                // If Windows does not accept the certificate, the MySQL client looks for a file with the authority to
+                // compare it with. We never name one, so it only complains about the missing file.
+                if (current is MySqlException { InnerException: FileNotFoundException })
+                    return true;
 
                 // The native network layer reports TLS failures under the SSL provider, a server name
                 // that does not match the certificate as the target principal name. Outside it that

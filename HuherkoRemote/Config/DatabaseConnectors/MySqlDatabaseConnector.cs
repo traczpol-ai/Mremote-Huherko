@@ -1,7 +1,9 @@
 ﻿using System.Data;
 using System.Data.Common;
 using System.Globalization;
+using System.Security.Authentication;
 using System.Threading.Tasks;
+using HuherkoRemote.Resources.Language;
 using MySql.Data.MySqlClient;
 
 // ReSharper disable ArrangeAccessorOwnerBody
@@ -70,12 +72,26 @@ namespace HuherkoRemote.Config.DatabaseConnectors
         
         public void Connect()
         {
-            _dbConnection.Open();
+            try
+            {
+                _dbConnection.Open();
+            }
+            catch (MySqlException ex) when (DatabaseConnectionTester.IsCertificateFailure(ex))
+            {
+                throw new AuthenticationException(Language.ServerCertificateNotTrusted, ex);
+            }
         }
 
         public async Task ConnectAsync()
         {
-            await _dbConnection.OpenAsync();
+            try
+            {
+                await _dbConnection.OpenAsync();
+            }
+            catch (MySqlException ex) when (DatabaseConnectionTester.IsCertificateFailure(ex))
+            {
+                throw new AuthenticationException(Language.ServerCertificateNotTrusted, ex);
+            }
         }
 
         public void Disconnect()
