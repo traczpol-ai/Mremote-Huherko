@@ -110,7 +110,7 @@ public class ParserFuzzTests
         string valid = Fuzz.Resource(file);
 
         Fuzz.Run(file, random => Damage.Xml(random, valid),
-                 xml => ExpectContent(new RemoteDesktopConnectionManagerDeserializer().Deserialize(xml)));
+                 xml => ExpectContent(new RemoteDesktopConnectionManagerDeserializer().Deserialize(xml)), share: 0.3);
     }
 
     [Test]

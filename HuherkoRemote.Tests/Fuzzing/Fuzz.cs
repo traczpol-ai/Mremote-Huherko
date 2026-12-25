@@ -19,13 +19,13 @@ namespace HuherkoRemote.Tests.Fuzzing;
 /// failure on one computer is the same failure on another.
 /// </summary>
 /// <remarks>
-/// HUHERKO_FUZZ_ITERATIONS: how many inputs each target gets, for example 20000 for a run at night.
+/// HUHERKO_FUZZ_ITERATIONS: how many inputs each target gets, for example 100000 for a run at night.
 /// HUHERKO_FUZZ_SEED: another number gives other inputs. HUHERKO_FUZZ_ONLY: runs only the input with this number.
 /// </remarks>
 internal static class Fuzz
 {
     private const int DefaultSeed = 20261224;
-    private const int DefaultIterations = 300;
+    private const int DefaultIterations = 3000;
     private const int MostFailuresShown = 10;
     private const int LongestInputShown = 1500;
     private static readonly TimeSpan LimitPerInput = TimeSpan.FromSeconds(20);

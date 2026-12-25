@@ -156,7 +156,7 @@ jobs:
           HUHERKO_TEST_SQLSERVER: '(localdb)\MSSQLLocalDB'
           HUHERKO_TEST_MYSQL: '127.0.0.1:33306'
           # Damaged input per parser, always the same (seed 20261224). See HuherkoRemote.Tests/Fuzzing/Fuzz.cs for a longer run.
-          HUHERKO_FUZZ_ITERATIONS: '300'
+          HUHERKO_FUZZ_ITERATIONS: '3000'
         run: |
           Get-OdbcDriver -Name 'ODBC Driver * for SQL Server' -Platform 64-bit | ForEach-Object { Write-Host "Found $($_.Name)" }
           sqllocaldb start MSSQLLocalDB

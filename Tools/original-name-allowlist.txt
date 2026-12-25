@@ -97,6 +97,7 @@ HuherkoRemote.Tests/Config/* | mRemoteNG 1\.7[\d.x]*|mRemoteNG's password | Vers
 HuherkoRemote.Tests/IntegrationTests/XmlSerializationLifeCycleTests.cs | older version of mRemoteNG | Files of older versions
 HuherkoRemote.Tests/Tools/Registry/EarlierPolicyTests.cs | mRemoteNG | Policies made for mRemoteNG
 HuherkoRemote.Tests/ExternalConnectors/ConnectorRegistryKeyTests.cs | OfMRemote | Last input for password vaults
+HuherkoRemote.Tests/Fuzzing/WindowLayoutFuzzTests.cs | "mRemoteNG\." | Names of windows in the layout files of mRemoteNG
 Tools/Test-Installer.ps1 | .* | Installs both programs
 .github/workflows/Validate.yml | .* | Builds mRemoteNG to install it beside Huherko Remote
 Tools/original-name-allowlist.txt | .* | This list
