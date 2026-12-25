@@ -11,6 +11,7 @@ using HuherkoRemote.Connection.Protocol.VNC;
 using HuherkoRemote.Credential;
 using HuherkoRemote.Security;
 using HuherkoRemote.Tests.TestHelpers;
+using HuherkoRemote.Tree.Root;
 using NSubstitute;
 using NUnit.Framework;
 
@@ -87,6 +88,43 @@ namespace HuherkoRemote.Tests.Config.Serializers.ConnectionSerializers.Csv
             Assert.That(connection.RedirectSound, Is.EqualTo(original.RedirectSound));
             Assert.That(connection.VNCProxyPort, Is.EqualTo(original.VNCProxyPort));
             Assert.That(connection.EC2Region, Is.EqualTo(original.EC2Region));
+        }
+
+        // ConnectionInfoSamples sets everything that a connection has, so a new property that the export leaves out fails here.
+        [Test]
+        public void EveryPropertySurvivesAnExportAndAnImport()
+        {
+            ConnectionInfo original = ConnectionInfoSamples.WithEveryProperty("Zażółć");
+            ConnectionInfo inheriting = ConnectionInfoSamples.WithEveryInheritance();
+            RootNodeInfo root = new(RootNodeType.Connection);
+            root.AddChild(original);
+            root.AddChild(inheriting);
+
+            var imported = _deserializer.Deserialize(_serializer.Serialize(root)).GetRecursiveChildList().ToDictionary(c => c.ConstantID);
+
+            Assert.Multiple(() =>
+            {
+                ConnectionInfoSamples.AssertSameProperties(original, imported[original.ConstantID]);
+                ConnectionInfoSamples.AssertSameInheritance(original, imported[original.ConstantID]);
+                ConnectionInfoSamples.AssertSameInheritance(inheriting, imported[inheriting.ConstantID]);
+            });
+        }
+
+        [Test]
+        public void InheritanceOfAnEarlierExportIsReadFromTheRightColumns()
+        {
+            ConnectionInfo original = GetTestConnection();
+            original.Inheritance.TurnOffInheritanceCompletely();
+            original.Inheritance.UserViaAPI = true;
+            string csv = _serializer.Serialize(original);
+            string earlierExport = csv.Replace("InheritRedirectAudioCapture;InheritRdpVersion;InheritUserViaAPI;", "InheritUserViaAPI;InheritRedirectAudioCapture;InheritRdpVersion;");
+            Assume.That(earlierExport, Is.Not.EqualTo(csv));
+
+            ConnectionInfo imported = _deserializer.Deserialize(earlierExport).GetRecursiveChildList().First();
+
+            Assert.That(imported.Inheritance.UserViaAPI, Is.True);
+            Assert.That(imported.Inheritance.RedirectAudioCapture, Is.False);
+            Assert.That(imported.Inheritance.RdpVersion, Is.False);
         }
 
         [TestCase("pass;word")]

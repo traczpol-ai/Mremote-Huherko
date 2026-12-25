@@ -24,6 +24,7 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - the MSI installer is built with WiX built from its source code instead of the released packages, whose use is subject to a maintenance fee agreement
 - connections stored in Microsoft SQL Server now need the Microsoft ODBC Driver 18 for SQL Server (17 works too), which has to be installed from [Microsoft](https://learn.microsoft.com/sql/connect/odbc/download-odbc-driver-for-sql-server). It is not part of the installer, because its license does not fit the GPL. Without it a message says so, and settings and connections stay as they are. The SQL Server options, the database and MySQL do not change
 ### Fixed
+- fixed the CSV export and import losing settings of a connection: the ID of a secret in an external credential provider, the Vault settings, the EC2 instance and region, the own list of drives, the access token of the RD Gateway (only if passwords are exported), sound quality and idle timeout, and mixing up three inheritance settings. Files of earlier exports are read with the right columns
 - fixed the start menu shortcuts License, Readme and Credits of the MSI installer, which led to files that were not installed
 - fixed the RDP load balance info losing its end when it contains characters outside of ASCII
 - Options > Plugins shows the plugin list with its column titles again, and opening the page no longer makes the program ask to save options
