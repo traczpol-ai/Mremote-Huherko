@@ -17,6 +17,7 @@ using HuherkoRemote.Messages;
 using HuherkoRemote.Plugins;
 using HuherkoRemote.Security;
 using HuherkoRemote.Security.Factories;
+using HuherkoRemote.Security.KeyDerivation;
 using HuherkoRemote.Tools;
 using HuherkoRemote.Tree;
 using HuherkoRemote.Tree.Root;
@@ -200,6 +201,9 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml
                 BlockCipherEngines engine = connectionsRootElement.GetAttributeAsEnum<BlockCipherEngines>("EncryptionEngine");
                 BlockCipherModes mode = connectionsRootElement.GetAttributeAsEnum<BlockCipherModes>("BlockCipherMode");
                 int keyDerivationIterations = connectionsRootElement.GetAttributeAsInt("KdfIterations");
+                if (keyDerivationIterations < Pkcs5S2KeyGenerator.MinimumIterations)
+                    throw new ConnectionFileFormatException(
+                        $"The KdfIterations attribute of the connections file must be a number of at least {Pkcs5S2KeyGenerator.MinimumIterations}.");
                 if (keyDerivationIterations > CryptoProviderFactoryFromXml.MaximumKeyDerivationIterations)
                     throw new ConnectionFileFormatException(
                         $"The KdfIterations attribute of the connections file must not be higher than {CryptoProviderFactoryFromXml.MaximumKeyDerivationIterations}.");

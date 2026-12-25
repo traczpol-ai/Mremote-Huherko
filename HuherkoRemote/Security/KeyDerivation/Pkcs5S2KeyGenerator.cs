@@ -8,13 +8,15 @@ namespace HuherkoRemote.Security.KeyDerivation
 {
     public class Pkcs5S2KeyGenerator : IKeyDerivationFunction
     {
+        internal const int MinimumIterations = 1000;
+
         private readonly int _iterations;
         private readonly int _keyBitSize;
 
         public Pkcs5S2KeyGenerator(int keyBitSize = 256, int iterations = 1000)
         {
-            if (iterations < 1000)
-                throw new ArgumentOutOfRangeException($"Minimum value of {nameof(iterations)} is 1000");
+            if (iterations < MinimumIterations)
+                throw new ArgumentOutOfRangeException($"Minimum value of {nameof(iterations)} is {MinimumIterations}");
             if (keyBitSize < 0)
                 throw new ArgumentOutOfRangeException($"{nameof(keyBitSize)} must be positive");
             _keyBitSize = keyBitSize;

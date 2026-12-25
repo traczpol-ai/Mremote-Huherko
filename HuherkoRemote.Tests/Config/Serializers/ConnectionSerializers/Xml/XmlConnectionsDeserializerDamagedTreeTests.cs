@@ -41,6 +41,17 @@ public class XmlConnectionsDeserializerDamagedTreeTests
         Assert.That(() => Load(nodes), Throws.TypeOf<ConnectionFileFormatException>());
     }
 
+    [TestCase("KdfIterations=\"x\"")]
+    [TestCase("KdfIterations=\"999\"")]
+    [TestCase("")]
+    public void AFileWithoutAUsableNumberOfIterationsIsRefusedWithAReason(string attribute)
+    {
+        string xml = $"<?xml version=\"1.0\" encoding=\"utf-8\"?><Connections {RootAttributes.Replace("KdfIterations=\"1000\"", attribute)} />";
+
+        Assert.That(() => new XmlConnectionsDeserializer(() => "mR3m".ConvertToSecureString()).Deserialize(xml, true),
+                    Throws.TypeOf<ConnectionFileFormatException>().With.Message.Contains("KdfIterations"));
+    }
+
     [Test]
     public void AnEntryThatDoesNotBelongInTheFileIsReported()
     {
