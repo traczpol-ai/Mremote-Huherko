@@ -704,6 +704,9 @@ Więcj informacji w aktykule Wsparcia Windows na stronie https://support.microso
   <data name="ImportFileFailedContent" xml:space="preserve">
     <value>Wystąpił błąd podczas importu pliku "{0}".</value>
   </data>
+  <data name="CsvEntryIncomplete" xml:space="preserve">
+    <value>Wpis {0} w pliku CSV ma mniej pól niż nagłówek albo w pliku nie ma kolumny Parent.</value>
+  </data>
   <data name="ImportFromFile" xml:space="preserve">
     <value>Importuj z &amp;pliku...</value>
   </data>
