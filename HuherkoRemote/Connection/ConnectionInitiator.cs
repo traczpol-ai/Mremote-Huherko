@@ -6,6 +6,7 @@ using HuherkoRemote.App;
 using HuherkoRemote.Connection.Protocol;
 using HuherkoRemote.Container;
 using HuherkoRemote.Messages;
+using HuherkoRemote.PluginContracts;
 using HuherkoRemote.Properties;
 using HuherkoRemote.UI.Forms;
 using HuherkoRemote.UI.Panels;
@@ -277,6 +278,11 @@ namespace HuherkoRemote.Connection
                 connectionInfoOriginal.OpenConnections.Add(newProtocol);
                 _activeConnections.Add(connectionInfo.ConstantID);
                 FrmMain.Default.SelectedConnection = connectionInfo;
+            }
+            catch (ConnectionAddressException ex)
+            {
+                Runtime.MessageCollector.AddMessage(MessageClass.ErrorMsg, ex.Message);
+                Runtime.MessageCollector.AddExceptionStackTrace(Language.ConnectionOpenFailed, ex.InnerException ?? ex);
             }
             catch (Exception ex)
             {

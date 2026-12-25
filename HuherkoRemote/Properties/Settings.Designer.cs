@@ -2537,6 +2537,18 @@ namespace HuherkoRemote.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string CustomAwsRegions {
+            get {
+                return ((string)(this["CustomAwsRegions"]));
+            }
+            set {
+                this["CustomAwsRegions"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
         public string PluginPanelAssignments {
             get {
                 return ((string)(this["PluginPanelAssignments"]));

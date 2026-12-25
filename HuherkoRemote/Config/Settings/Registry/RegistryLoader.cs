@@ -134,7 +134,7 @@ namespace HuherkoRemote.Config.Settings.Registry
             }
             catch (Exception ex)
             {
-                Runtime.MessageCollector.AddMessage(Messages.MessageClass.DebugMsg,
+                Runtime.MessageCollector.AddMessage(Messages.MessageClass.ErrorMsg,
                     $"Registry settings error during load {typeof(T).Name}: {ex.Message}", true);
             }
         }

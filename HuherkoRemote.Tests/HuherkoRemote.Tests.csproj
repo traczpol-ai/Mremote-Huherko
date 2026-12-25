@@ -61,6 +61,9 @@
   <ItemGroup>
     <EmbeddedResource Include="Resources\Sqlite\*.db;Resources\Sqlite\*.db-wal" LogicalName="Sqlite.%(Filename)%(Extension)" />
   </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\OldSchemas\*.sql" LogicalName="OldSchemas.%(Filename)%(Extension)" />
+  </ItemGroup>
   <!-- The application keeps its translations in the folder Languages; the test host looks for them next to the assembly. -->
   <Target Name="CopyTranslationsOfTheApplication" AfterTargets="Build">
     <ItemGroup>

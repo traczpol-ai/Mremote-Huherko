@@ -1,0 +1,55 @@
+# The tests of the SSH file transfer plugin with a real OpenSSH server, which exists only during the run and is reachable
+# from the runner itself only. Validate.yml runs the other tests of the plugin and ignores these.
+name: SSH transfer with a real server
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+    paths: &paths
+      - 'HuherkoRemote.Plugins.SshTransfer/**'
+      - 'HuherkoRemote.Plugins.SshTransfer.Tests/**'
+      - 'Directory.Packages.props'
+      - 'Tools/Test-SshTransferServer.ps1'
+      - '.github/workflows/SSH_Transfer.yml'
+  pull_request:
+    paths: *paths
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: pwsh
+
+jobs:
+  real-server:
+    name: SCP and SFTP uploads (x64)
+    runs-on: windows-2025
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Build
+        run: |
+          dotnet build HuherkoRemote.Plugins.SshTransfer.Tests\HuherkoRemote.Plugins.SshTransfer.Tests.csproj -c Release -p:Platform=x64
+          if ($LASTEXITCODE -ne 0) { throw "Build failed with exit code $LASTEXITCODE" }
+
+      - name: Run the tests
+        run: |
+          .\Tools\Test-SshTransferServer.ps1 -TestProject 'HuherkoRemote.Plugins.SshTransfer.Tests\HuherkoRemote.Plugins.SshTransfer.Tests.csproj' `
+            -ResultsDirectory (Join-Path $env:RUNNER_TEMP 'test-results')

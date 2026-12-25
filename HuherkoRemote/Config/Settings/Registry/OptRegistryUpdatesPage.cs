@@ -63,15 +63,15 @@ namespace HuherkoRemote.Config.Settings.Registry
             RegistryHive hive = WindowsRegistryInfo.Hive;
             string subKey = WindowsRegistryInfo.UpdateOptions;
 
-            DisallowPromptForUpdatesPreference = new WinRegistryEntry<bool>(hive, subKey, nameof(DisallowPromptForUpdatesPreference)).Read();
-            CheckForUpdatesFrequencyDays = new WinRegistryEntry<int>(hive, subKey, nameof(CheckForUpdatesFrequencyDays)).Read();
-            UpdateChannel = new WinRegistryEntry<string>(hive, subKey, nameof(UpdateChannel)).Read();
-            UseProxyForUpdates = new WinRegistryEntry<bool>(hive, subKey, nameof(UseProxyForUpdates)).Read();
-            ProxyAddress = new WinRegistryEntry<string>(hive, subKey, nameof(ProxyAddress)).Read();
-            ProxyPort = new WinRegistryEntry<int>(hive, subKey, nameof(ProxyPort)).Read();
-            UseProxyAuthentication = new WinRegistryEntry<bool>(hive, subKey, nameof(UseProxyAuthentication)).Read();
-            ProxyAuthUser = new WinRegistryEntry<string>(hive, subKey, nameof(ProxyAuthUser)).Read();
-            ProxyAuthPass = new WinRegistryEntry<string>(hive, subKey, nameof(ProxyAuthPass)).Read();
+            DisallowPromptForUpdatesPreference = new WinRegistryEntry<bool>(hive, subKey, nameof(DisallowPromptForUpdatesPreference)).ReadPolicy();
+            CheckForUpdatesFrequencyDays = new WinRegistryEntry<int>(hive, subKey, nameof(CheckForUpdatesFrequencyDays)).ReadPolicy();
+            UpdateChannel = new WinRegistryEntry<string>(hive, subKey, nameof(UpdateChannel)).ReadPolicy();
+            UseProxyForUpdates = new WinRegistryEntry<bool>(hive, subKey, nameof(UseProxyForUpdates)).ReadPolicy();
+            ProxyAddress = new WinRegistryEntry<string>(hive, subKey, nameof(ProxyAddress)).ReadPolicy();
+            ProxyPort = new WinRegistryEntry<int>(hive, subKey, nameof(ProxyPort)).ReadPolicy();
+            UseProxyAuthentication = new WinRegistryEntry<bool>(hive, subKey, nameof(UseProxyAuthentication)).ReadPolicy();
+            ProxyAuthUser = new WinRegistryEntry<string>(hive, subKey, nameof(ProxyAuthUser)).ReadPolicy();
+            ProxyAuthPass = new WinRegistryEntry<string>(hive, subKey, nameof(ProxyAuthPass)).ReadPolicy();
 
             SetupValidation();
             Apply();

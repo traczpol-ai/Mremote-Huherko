@@ -115,27 +115,27 @@ namespace HuherkoRemote.Config.Settings.Registry
             string subKey = WindowsRegistryInfo.NotificationOptions;
 
             // Notification Panel Settings
-            NfpWriteDebugMsgs = new WinRegistryEntry<bool>(hive, subKey, nameof(NfpWriteDebugMsgs)).Read();
-            NfpWriteInfoMsgs = new WinRegistryEntry<bool>(hive, subKey, nameof(NfpWriteInfoMsgs)).Read();
-            NfpWriteWarningMsgs = new WinRegistryEntry<bool>(hive, subKey, nameof(NfpWriteWarningMsgs)).Read();
-            NfpWriteErrorMsgs = new WinRegistryEntry<bool>(hive, subKey, nameof(NfpWriteErrorMsgs)).Read();
-            SwitchToMCOnInformation = new WinRegistryEntry<bool>(hive, subKey, nameof(SwitchToMCOnInformation)).Read();
-            SwitchToMCOnWarning = new WinRegistryEntry<bool>(hive, subKey, nameof(SwitchToMCOnWarning)).Read();
-            SwitchToMCOnError = new WinRegistryEntry<bool>(hive, subKey, nameof(SwitchToMCOnError)).Read();
+            NfpWriteDebugMsgs = new WinRegistryEntry<bool>(hive, subKey, nameof(NfpWriteDebugMsgs)).ReadPolicy();
+            NfpWriteInfoMsgs = new WinRegistryEntry<bool>(hive, subKey, nameof(NfpWriteInfoMsgs)).ReadPolicy();
+            NfpWriteWarningMsgs = new WinRegistryEntry<bool>(hive, subKey, nameof(NfpWriteWarningMsgs)).ReadPolicy();
+            NfpWriteErrorMsgs = new WinRegistryEntry<bool>(hive, subKey, nameof(NfpWriteErrorMsgs)).ReadPolicy();
+            SwitchToMCOnInformation = new WinRegistryEntry<bool>(hive, subKey, nameof(SwitchToMCOnInformation)).ReadPolicy();
+            SwitchToMCOnWarning = new WinRegistryEntry<bool>(hive, subKey, nameof(SwitchToMCOnWarning)).ReadPolicy();
+            SwitchToMCOnError = new WinRegistryEntry<bool>(hive, subKey, nameof(SwitchToMCOnError)).ReadPolicy();
 
             // Logging Panel Settings
-            LogToApplicationDirectory = new WinRegistryEntry<bool>(hive, subKey, nameof(LogToApplicationDirectory)).Read();
-            LogFilePath = new WinRegistryEntry<string>(hive, subKey, nameof(LogFilePath)).Read();
-            LfWriteDebugMsgs = new WinRegistryEntry<bool>(hive, subKey, nameof(LfWriteDebugMsgs)).Read();
-            LfWriteInfoMsgs = new WinRegistryEntry<bool>(hive, subKey, nameof(LfWriteInfoMsgs)).Read();
-            LfWriteWarningMsgs = new WinRegistryEntry<bool>(hive, subKey, nameof(LfWriteWarningMsgs)).Read();
-            LfWriteErrorMsgs = new WinRegistryEntry<bool>(hive, subKey, nameof(LfWriteErrorMsgs)).Read();
+            LogToApplicationDirectory = new WinRegistryEntry<bool>(hive, subKey, nameof(LogToApplicationDirectory)).ReadPolicy();
+            LogFilePath = new WinRegistryEntry<string>(hive, subKey, nameof(LogFilePath)).ReadPolicy();
+            LfWriteDebugMsgs = new WinRegistryEntry<bool>(hive, subKey, nameof(LfWriteDebugMsgs)).ReadPolicy();
+            LfWriteInfoMsgs = new WinRegistryEntry<bool>(hive, subKey, nameof(LfWriteInfoMsgs)).ReadPolicy();
+            LfWriteWarningMsgs = new WinRegistryEntry<bool>(hive, subKey, nameof(LfWriteWarningMsgs)).ReadPolicy();
+            LfWriteErrorMsgs = new WinRegistryEntry<bool>(hive, subKey, nameof(LfWriteErrorMsgs)).ReadPolicy();
 
             // Popup Panel Settings
-            PuWriteDebugMsgs = new WinRegistryEntry<bool>(hive, subKey, nameof(PuWriteDebugMsgs)).Read();
-            PuWriteInfoMsgs = new WinRegistryEntry<bool>(hive, subKey, nameof(PuWriteInfoMsgs)).Read();
-            PuWriteWarningMsgs = new WinRegistryEntry<bool>(hive, subKey, nameof(PuWriteWarningMsgs)).Read();
-            PuWriteErrorMsgs = new WinRegistryEntry<bool>(hive, subKey, nameof(PuWriteErrorMsgs)).Read();
+            PuWriteDebugMsgs = new WinRegistryEntry<bool>(hive, subKey, nameof(PuWriteDebugMsgs)).ReadPolicy();
+            PuWriteInfoMsgs = new WinRegistryEntry<bool>(hive, subKey, nameof(PuWriteInfoMsgs)).ReadPolicy();
+            PuWriteWarningMsgs = new WinRegistryEntry<bool>(hive, subKey, nameof(PuWriteWarningMsgs)).ReadPolicy();
+            PuWriteErrorMsgs = new WinRegistryEntry<bool>(hive, subKey, nameof(PuWriteErrorMsgs)).ReadPolicy();
 
             SetupValidation();
             Apply();
@@ -222,11 +222,13 @@ namespace HuherkoRemote.Config.Settings.Registry
                 Properties.OptionsNotificationsPage.Default.LogToApplicationDirectory = LogToApplicationDirectory.Value;
 
             // LogFilePath reg setting:
-            // 1. Check that configured path is valid
-            // 2. Set LogFilePath value
-            // 3. Ensure LogToApplicationDirectory is false
-            // 4. Disable all controls
-            if (LogFilePath.IsSet && PathIsValid(LogFilePath.Value))
+            // 1. Has no effect when LogToApplicationDirectory is set to true
+            // 2. Check that configured path is valid
+            // 3. Set LogFilePath value
+            // 4. Ensure LogToApplicationDirectory is false
+            // 5. Disable all controls
+            bool logToApplicationDirectory = LogToApplicationDirectory.IsSet && LogToApplicationDirectory.Value;
+            if (!logToApplicationDirectory && LogFilePath.IsSet && PathIsValid(LogFilePath.Value))
             {
                 Properties.OptionsNotificationsPage.Default.LogFilePath = LogFilePath.Value;
                 Properties.OptionsNotificationsPage.Default.LogToApplicationDirectory = false;

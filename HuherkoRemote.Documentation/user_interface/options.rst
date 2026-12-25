@@ -118,6 +118,12 @@ Connections
    * - Auto save time in minutes (0 means disabled)
      - 50
      - Value in minutes. The connections are only saved when they were changed since the last save.
+   * - Default AWS region (EC2)
+     - eu-central-1
+     - The region where Huherko Remote looks up the address of an Amazon EC2 instance, for connections without a region of their own. See :doc:`/howtos/dynamic_host`.
+   * - Own AWS regions
+     - None
+     - Adds regions to the list that Huherko Remote does not know yet, or removes them again. Connections that use a removed region keep it.
    * - When closing connections Warn me...
      - ... when any connection closes
      - Various options of how Huherko Remote should act when you close connections. The different options are listed below:

@@ -39,6 +39,9 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             chkSingleClickOnOpenedConnectionSwitchesToIt = new HuherkoCheckBox();
             lblAutoSave1 = new HuherkoLabel();
             numAutoSave = new HuherkoNumericUpDown();
+            lblAwsRegion = new HuherkoLabel();
+            cboAwsRegion = new System.Windows.Forms.ComboBox();
+            btnAwsRegions = new HuherkoButton();
             pnlConfirmCloseConnection = new System.Windows.Forms.Panel();
             lblClosingConnections = new HuherkoLabel();
             radCloseWarnAll = new HuherkoRadioButton();
@@ -158,6 +161,35 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             numAutoSave.Size = new System.Drawing.Size(53, 22);
             numAutoSave.TabIndex = 1;
             // 
+            // lblAwsRegion
+            // 
+            lblAwsRegion.Dock = System.Windows.Forms.DockStyle.Top;
+            lblAwsRegion.Location = new System.Drawing.Point(3, 78);
+            lblAwsRegion.Name = "lblAwsRegion";
+            lblAwsRegion.Size = new System.Drawing.Size(268, 26);
+            lblAwsRegion.TabIndex = 0;
+            lblAwsRegion.Text = "Default AWS region (EC2)";
+            lblAwsRegion.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // cboAwsRegion
+            // 
+            cboAwsRegion.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            cboAwsRegion.Location = new System.Drawing.Point(277, 81);
+            cboAwsRegion.MaxDropDownItems = 20;
+            cboAwsRegion.Name = "cboAwsRegion";
+            cboAwsRegion.Size = new System.Drawing.Size(320, 21);
+            cboAwsRegion.TabIndex = 2;
+            // 
+            // btnAwsRegions
+            // 
+            btnAwsRegions.Location = new System.Drawing.Point(277, 107);
+            btnAwsRegions.Name = "btnAwsRegions";
+            btnAwsRegions.Size = new System.Drawing.Size(200, 24);
+            btnAwsRegions.TabIndex = 3;
+            btnAwsRegions.Text = "Own AWS regions...";
+            btnAwsRegions.UseVisualStyleBackColor = true;
+            btnAwsRegions.Click += btnAwsRegions_Click;
+            // 
             // pnlConfirmCloseConnection
             // 
             pnlConfirmCloseConnection.Controls.Add(lblClosingConnections);
@@ -166,7 +198,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             pnlConfirmCloseConnection.Controls.Add(radCloseWarnExit);
             pnlConfirmCloseConnection.Controls.Add(radCloseWarnNever);
             pnlConfirmCloseConnection.Dock = System.Windows.Forms.DockStyle.Top;
-            pnlConfirmCloseConnection.Location = new System.Drawing.Point(0, 315);
+            pnlConfirmCloseConnection.Location = new System.Drawing.Point(0, 373);
             pnlConfirmCloseConnection.Name = "pnlConfirmCloseConnection";
             pnlConfirmCloseConnection.Size = new System.Drawing.Size(610, 133);
             pnlConfirmCloseConnection.TabIndex = 6;
@@ -263,14 +295,19 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             tableLayoutPanel2.Controls.Add(lblAutoSave1, 0, 2);
             tableLayoutPanel2.Controls.Add(lblRDPConTimeout, 0, 1);
             tableLayoutPanel2.Controls.Add(numRDPConTimeout, 1, 1);
+            tableLayoutPanel2.Controls.Add(lblAwsRegion, 0, 3);
+            tableLayoutPanel2.Controls.Add(cboAwsRegion, 1, 3);
+            tableLayoutPanel2.Controls.Add(btnAwsRegions, 1, 4);
             tableLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Top;
             tableLayoutPanel2.Location = new System.Drawing.Point(0, 236);
             tableLayoutPanel2.Name = "tableLayoutPanel2";
-            tableLayoutPanel2.RowCount = 3;
+            tableLayoutPanel2.RowCount = 5;
             tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 26F));
             tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 26F));
             tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 26F));
-            tableLayoutPanel2.Size = new System.Drawing.Size(610, 79);
+            tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 26F));
+            tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 26F));
+            tableLayoutPanel2.Size = new System.Drawing.Size(610, 137);
             tableLayoutPanel2.TabIndex = 9;
             // 
             // chkPlaceSearchBarAboveConnectionTree
@@ -378,6 +415,9 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
         internal HuherkoCheckBox chkSingleClickOnOpenedConnectionSwitchesToIt;
         internal Controls.HuherkoLabel lblAutoSave1;
         internal Controls.HuherkoNumericUpDown numAutoSave;
+        internal Controls.HuherkoLabel lblAwsRegion;
+        internal System.Windows.Forms.ComboBox cboAwsRegion;
+        internal HuherkoButton btnAwsRegions;
         internal System.Windows.Forms.Panel pnlConfirmCloseConnection;
         internal Controls.HuherkoLabel lblClosingConnections;
         internal Controls.HuherkoRadioButton radCloseWarnAll;

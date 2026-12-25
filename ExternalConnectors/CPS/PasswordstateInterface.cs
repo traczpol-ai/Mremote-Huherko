@@ -267,11 +267,11 @@ public class PasswordstateInterface
         TextReader textReader = new StringReader(encryptedPrivateKey);
         PemReader pemReader = new PemReader(textReader, new PasswordFinder(password));
 
-        AsymmetricCipherKeyPair keyPair = (AsymmetricCipherKeyPair)pemReader.ReadObject();
+        AsymmetricKeyParameter privateKey = PemPrivateKey.Read(pemReader);
 
         TextWriter textWriter = new StringWriter();
         var pemWriter = new PemWriter(textWriter);
-        pemWriter.WriteObject(keyPair.Private);
+        pemWriter.WriteObject(privateKey);
         pemWriter.Writer.Flush();
 
         return ""+textWriter.ToString();
@@ -290,8 +290,7 @@ public class PasswordstateInterface
     public static RSACryptoServiceProvider ImportPrivateKey(string pem)
     {
         PemReader pr = new PemReader(new StringReader(pem));
-        AsymmetricCipherKeyPair KeyPair = (AsymmetricCipherKeyPair)pr.ReadObject();
-        RSAParameters rsaParams = DotNetUtilities.ToRSAParameters((RsaPrivateCrtKeyParameters)KeyPair.Private);
+        RSAParameters rsaParams = DotNetUtilities.ToRSAParameters((RsaPrivateCrtKeyParameters)PemPrivateKey.Read(pr));
         RSACryptoServiceProvider rsa = new RSACryptoServiceProvider();
         rsa.ImportParameters(rsaParams);
 

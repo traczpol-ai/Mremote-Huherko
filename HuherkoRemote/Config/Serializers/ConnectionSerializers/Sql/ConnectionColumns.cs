@@ -57,6 +57,11 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             nameof(ConnectionInfoInheritance.EnvironmentTags),
             nameof(ConnectionInfoInheritance.Favorite));
 
+        /// <summary>Whether NULL can be read from the column.</summary>
+        public static bool MayBeNull(string column) =>
+            column is Reserved or InheritPrefix + Reserved or "PluginData"
+            || (Array.Exists(Values, property => property.Name == column) && column is not (nameof(ConnectionInfo.UserViaAPI) or nameof(ConnectionInfo.EnvironmentTags)));
+
         /// <summary>Adds the columns that the table lacks, for a list that is not in a database yet.</summary>
         public static void AddTo(DataTable table)
         {

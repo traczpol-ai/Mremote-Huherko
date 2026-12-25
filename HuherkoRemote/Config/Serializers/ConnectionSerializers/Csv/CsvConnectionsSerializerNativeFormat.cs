@@ -64,7 +64,8 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv
                       "CacheBitmaps;RedirectDiskDrives;RedirectDiskDrivesCustom;RedirectPorts;RedirectPrinters;RedirectClipboard;RedirectSmartCards;RedirectWebAuthn;RedirectSound;RedirectKeys;" +
                       "PreExtApp;PostExtApp;MacAddress;UserField;EnvironmentTags;ExtApp;Favorite;VNCCompression;VNCEncoding;VNCAuthMode;VNCProxyType;VNCProxyIP;" +
                       "VNCProxyPort;VNCProxyUsername;VNCProxyPassword;VNCColors;VNCSmartSizeMode;VNCViewOnly;RDGatewayUsageMethod;RDGatewayHostname;" +
-                      "RDGatewayUseConnectionCredentials;RDGatewayUsername;RDGatewayPassword;RDGatewayDomain;RDGatewayExternalCredentialProvider;RDGatewayUserViaAPI;RedirectAudioCapture;RdpVersion;RDPStartProgram;RDPStartProgramWorkDir;UserViaAPI;EC2InstanceId;EC2Region;ExternalCredentialProvider;ExternalAddressProvider;PluginData;");
+                      "RDGatewayUseConnectionCredentials;RDGatewayUsername;RDGatewayPassword;RDGatewayDomain;RDGatewayExternalCredentialProvider;RDGatewayUserViaAPI;RedirectAudioCapture;RdpVersion;RDPStartProgram;RDPStartProgramWorkDir;UserViaAPI;EC2InstanceId;EC2Region;ExternalCredentialProvider;ExternalAddressProvider;PluginData;" +
+                      "VaultOpenbaoMount;VaultOpenbaoRole;VaultOpenbaoSecretEngine;RDGatewayAccessToken;SoundQuality;RDPMinutesToIdleTimeout;RDPAlertIdleTimeout;");
 
             if (_saveFilter.SaveInheritance)
                 sb.Append("InheritCacheBitmaps;InheritColors;InheritNetworkConnectionType;InheritDescription;InheritDisplayThemes;InheritDisplayWallpaper;" +
@@ -76,8 +77,8 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv
                           "InheritEnvironmentTags;InheritFavorite;InheritExtApp;InheritVNCCompression;InheritVNCEncoding;InheritVNCAuthMode;InheritVNCProxyType;InheritVNCProxyIP;" +
                           "InheritVNCProxyPort;InheritVNCProxyUsername;InheritVNCProxyPassword;InheritVNCColors;InheritVNCSmartSizeMode;InheritVNCViewOnly;" +
                           "InheritRDGatewayUsageMethod;InheritRDGatewayHostname;InheritRDGatewayUseConnectionCredentials;InheritRDGatewayUsername;" +
-                          "InheritRDGatewayPassword;InheritRDGatewayDomain;InheritRDGatewayAccessToken;InheritRDGatewayExternalCredentialProvider;InheritRDGatewayUserViaAPI;InheritRDPAlertIdleTimeout;InheritRDPMinutesToIdleTimeout;InheritSoundQuality;InheritUserViaAPI;" +
-                          "InheritRedirectAudioCapture;InheritRdpVersion;InheritExternalCredentialProvider");
+                          "InheritRDGatewayPassword;InheritRDGatewayDomain;InheritRDGatewayAccessToken;InheritRDGatewayExternalCredentialProvider;InheritRDGatewayUserViaAPI;InheritRDPAlertIdleTimeout;InheritRDPMinutesToIdleTimeout;InheritSoundQuality;" +
+                          "InheritRedirectAudioCapture;InheritRdpVersion;InheritUserViaAPI;InheritExternalCredentialProvider");
         }
 
         private void SerializeNodesRecursive(ConnectionInfo node, StringBuilder sb)
@@ -198,7 +199,13 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv
               .Append(FormatForCsv(con.ExternalCredentialProvider))
               .Append(FormatForCsv(con.ExternalAddressProvider))
               .Append(FormatForCsv(PluginConnectionDataSerializer.Serialize(con.PluginProperties)))
-              ;
+              .Append(FormatForCsv(con.VaultOpenbaoMount ?? ""))
+              .Append(FormatForCsv(con.VaultOpenbaoRole ?? ""))
+              .Append(FormatForCsv(con.VaultOpenbaoSecretEngine))
+              .Append(FormatForCsv(_saveFilter.SavePassword ? con.RDGatewayAccessToken ?? "" : ""))
+              .Append(FormatForCsv(con.SoundQuality))
+              .Append(FormatForCsv(con.RDPMinutesToIdleTimeout))
+              .Append(FormatForCsv(con.RDPAlertIdleTimeout));
 
 
             if (!_saveFilter.SaveInheritance)

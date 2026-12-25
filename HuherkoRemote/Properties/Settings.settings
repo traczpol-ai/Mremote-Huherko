@@ -629,6 +629,9 @@
     <Setting Name="PluginFolderPath" Type="System.String" Scope="User">
       <Value Profile="(Default)" />
     </Setting>
+    <Setting Name="CustomAwsRegions" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
     <Setting Name="PluginPanelAssignments" Type="System.String" Scope="User">
       <Value Profile="(Default)" />
     </Setting>

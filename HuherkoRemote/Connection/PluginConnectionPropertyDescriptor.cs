@@ -17,6 +17,9 @@ internal sealed class PluginConnectionPropertyDescriptor(ConnectionPropertyDefin
 
     public override Type ComponentType => typeof(ConnectionInfo);
 
+    public override TypeConverter Converter =>
+        Definition.Choices.Count > 0 ? new PluginChoiceConverter(Definition) : base.Converter;
+
     public override string Description => Definition.Description;
 
     public override string DisplayName => Definition.DisplayName;

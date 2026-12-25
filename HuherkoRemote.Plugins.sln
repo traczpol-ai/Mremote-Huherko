@@ -29,6 +29,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ExternalConnectors", "Exter
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HuherkoRemote.Plugins.ARD.Tests", "HuherkoRemote.Plugins.ARD.Tests\HuherkoRemote.Plugins.ARD.Tests.csproj", "{D01DB609-02B4-4523-BB92-4A8F2E8DE934}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HuherkoRemote.Plugins.AWS.Tests", "HuherkoRemote.Plugins.AWS.Tests\HuherkoRemote.Plugins.AWS.Tests.csproj", "{BE011F79-95FF-5AEE-8916-6834915898A0}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|arm64 = Debug|arm64
@@ -333,6 +335,30 @@ Global
 		{D01DB609-02B4-4523-BB92-4A8F2E8DE934}.Release|Any CPU.Build.0 = Release|x64
 		{D01DB609-02B4-4523-BB92-4A8F2E8DE934}.Release|x86.ActiveCfg = Release|x64
 		{D01DB609-02B4-4523-BB92-4A8F2E8DE934}.Release|x86.Build.0 = Release|x64
+		{BE011F79-95FF-5AEE-8916-6834915898A0}.Debug|arm64.ActiveCfg = Debug|arm64
+		{BE011F79-95FF-5AEE-8916-6834915898A0}.Debug|arm64.Build.0 = Debug|arm64
+		{BE011F79-95FF-5AEE-8916-6834915898A0}.Debug|x64.ActiveCfg = Debug|x64
+		{BE011F79-95FF-5AEE-8916-6834915898A0}.Debug|x64.Build.0 = Debug|x64
+		{BE011F79-95FF-5AEE-8916-6834915898A0}.Debug|Any CPU.ActiveCfg = Debug|x64
+		{BE011F79-95FF-5AEE-8916-6834915898A0}.Debug|Any CPU.Build.0 = Debug|x64
+		{BE011F79-95FF-5AEE-8916-6834915898A0}.Debug|x86.ActiveCfg = Debug|x64
+		{BE011F79-95FF-5AEE-8916-6834915898A0}.Debug|x86.Build.0 = Debug|x64
+		{BE011F79-95FF-5AEE-8916-6834915898A0}.Release Self-Contained|arm64.ActiveCfg = Debug|arm64
+		{BE011F79-95FF-5AEE-8916-6834915898A0}.Release Self-Contained|arm64.Build.0 = Debug|arm64
+		{BE011F79-95FF-5AEE-8916-6834915898A0}.Release Self-Contained|x64.ActiveCfg = Debug|x64
+		{BE011F79-95FF-5AEE-8916-6834915898A0}.Release Self-Contained|x64.Build.0 = Debug|x64
+		{BE011F79-95FF-5AEE-8916-6834915898A0}.Release Self-Contained|Any CPU.ActiveCfg = Debug|x64
+		{BE011F79-95FF-5AEE-8916-6834915898A0}.Release Self-Contained|Any CPU.Build.0 = Debug|x64
+		{BE011F79-95FF-5AEE-8916-6834915898A0}.Release Self-Contained|x86.ActiveCfg = Debug|x64
+		{BE011F79-95FF-5AEE-8916-6834915898A0}.Release Self-Contained|x86.Build.0 = Debug|x64
+		{BE011F79-95FF-5AEE-8916-6834915898A0}.Release|arm64.ActiveCfg = Release|arm64
+		{BE011F79-95FF-5AEE-8916-6834915898A0}.Release|arm64.Build.0 = Release|arm64
+		{BE011F79-95FF-5AEE-8916-6834915898A0}.Release|x64.ActiveCfg = Release|x64
+		{BE011F79-95FF-5AEE-8916-6834915898A0}.Release|x64.Build.0 = Release|x64
+		{BE011F79-95FF-5AEE-8916-6834915898A0}.Release|Any CPU.ActiveCfg = Release|x64
+		{BE011F79-95FF-5AEE-8916-6834915898A0}.Release|Any CPU.Build.0 = Release|x64
+		{BE011F79-95FF-5AEE-8916-6834915898A0}.Release|x86.ActiveCfg = Release|x64
+		{BE011F79-95FF-5AEE-8916-6834915898A0}.Release|x86.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
