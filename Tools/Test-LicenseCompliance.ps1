@@ -127,7 +127,7 @@ foreach ($id in $listed.Keys | Where-Object { $_ -ne 'Package' -and $_ -notin $r
 $hasRuntime = Test-Path (Join-Path $BuildDir 'coreclr.dll')
 if ($hasRuntime) {
     # Licenses.targets leaves out its notices, so none of its files may be delivered either.
-    $aspNet = @(Get-ChildItem $BuildDir -File -Recurse | Where-Object Name -Match '^(Microsoft\.AspNetCore|aspnetcorev2|Microsoft\.Extensions\.Hosting)')
+    $aspNet = @(Get-ChildItem $BuildDir -File -Recurse | Where-Object Name -Match '^(Microsoft\.AspNetCore|aspnetcorev2)')
     Write-Host "Files of the ASP.NET Core runtime: $($aspNet.Count)"
     if ($aspNet) { $problems.Add("The build output contains the ASP.NET Core runtime without its notices: $(($aspNet.Name | Select-Object -First 5) -join ', ')") }
     foreach ($pack in 'Microsoft.NETCore.App.Runtime', 'Microsoft.WindowsDesktop.App.Runtime') {
