@@ -41,6 +41,7 @@ namespace HuherkoRemote.App
                 StopPuttySessionWatcher();
                 DisposeNotificationAreaIcon();
                 SaveConnections();
+                Runtime.ConnectionsService.BackUpAtExit();
                 (Runtime.ConnectionsService.ProfileDataProvider as IDisposable)?.Dispose();
                 Runtime.UserProfileStore?.Dispose();
                 SaveSettings(quickConnectToolStrip, externalToolsToolStrip, multiSshToolStrip, frmMain);
@@ -71,7 +72,7 @@ namespace HuherkoRemote.App
 
             if ((Properties.OptionsBackupPage.Default.SaveConnectionsFrequency == (int)ConnectionsBackupFrequencyEnum.OnExit))
             {
-                Runtime.ConnectionsService.SaveConnections();
+                Runtime.ConnectionsService.SaveConnections(ConnectionsSaveReason.Exit);
 				return;
             }	
 			lastUpdate = Runtime.ConnectionsService.UsingDatabase ? Runtime.ConnectionsService.LastSqlUpdate : Runtime.ConnectionsService.LastFileUpdate;
@@ -90,7 +91,7 @@ namespace HuherkoRemote.App
 
             if (currentDate >= updateDate)
             {
-                Runtime.ConnectionsService.SaveConnections();
+                Runtime.ConnectionsService.SaveConnections(ConnectionsSaveReason.Exit);
             }
         }
 

@@ -110,8 +110,11 @@ public class OnePasswordCli
         args.Add("json");
 
 		string commandLine = OnePasswordCliExecutable + " " + string.Join(' ', args);
-            
-        var exitCode = RunCommand(OnePasswordCliExecutable, args, out var output, out var error);
+
+        string executable = FindExecutable(AppContext.BaseDirectory, Environment.GetEnvironmentVariable("PATH")) ??
+                    throw new OnePasswordCliException($"{OnePasswordCliExecutable} was not found in the folder of the program or in a folder of PATH",
+                        commandLine);
+        var exitCode = RunCommand(executable, args, out var output, out var error);
         if (exitCode != 0)
         {
             username = string.Empty;
@@ -133,6 +136,21 @@ public class OnePasswordCli
 		{
 			throw new OnePasswordCliException("No secret found in 1Password. At least fields with labels username/password or a SshKey are expected.", commandLine);
 		}
+    }
+
+    /// <summary>
+    /// The full path of op.exe in the folder of the program or, after that, in a folder of PATH; null if there is none.
+    /// Windows would also look for a bare file name in the current directory, which can be the folder of any file that
+    /// was opened, so a folder without a full path does not count either.
+    /// </summary>
+    internal static string? FindExecutable(string programFolder, string? searchPath)
+    {
+        IEnumerable<string> folders = (searchPath ?? string.Empty).Split(Path.PathSeparator)
+            .Select(folder => Environment.ExpandEnvironmentVariables(folder.Trim().Trim('"')))
+            .Prepend(programFolder);
+        return folders.Where(Path.IsPathFullyQualified)
+            .Select(folder => Path.Combine(folder, OnePasswordCliExecutable))
+            .FirstOrDefault(File.Exists);
     }
 
     private static string FindField(VaultItem items, string purpose, string fallbackLabel)

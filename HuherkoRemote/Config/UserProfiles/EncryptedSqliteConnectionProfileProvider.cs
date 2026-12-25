@@ -1,13 +1,22 @@
 using System;
+using System.Globalization;
 using System.IO;
 using System.Runtime.Versioning;
 using System.Security;
 using System.Security.Cryptography;
 using HuherkoRemote.Config.Sqlite;
 using HuherkoRemote.Security;
+using HuherkoRemote.Security.Factories;
+using HuherkoRemote.Security.SymmetricEncryption;
 
 namespace HuherkoRemote.Config.UserProfiles
 {
+    /// <summary>
+    /// The connections of a profile, encrypted with the password of the profile. The key is derived like the one of a
+    /// connections file, see <see cref="DerivedKeyCryptographyProvider"/>. Its algorithm, iterations and salt stand in front
+    /// of the data, separated by colons, which base64 does not contain: data without them was written by an earlier version
+    /// and is still read. The next save replaces it.
+    /// </summary>
     [SupportedOSPlatform("windows")]
     public sealed class EncryptedSqliteConnectionProfileProvider : IConnectionProfileDataProvider, IDisposable
     {
@@ -15,7 +24,10 @@ namespace HuherkoRemote.Config.UserProfiles
         private readonly SecureString _encryptionKey;
         private readonly ProfileAccessLevel _accessLevel;
         private readonly SqliteConnection _connection;
+        // Keeps the key, so that it is derived once and not at every save.
+        private DerivedKeyCryptographyProvider _saveProvider;
 
+        /// <param name="cryptographyProvider">Names the cipher that is used for saving.</param>
         internal EncryptedSqliteConnectionProfileProvider(
             string databasePath,
             ICryptographyProvider cryptographyProvider,
@@ -64,18 +76,31 @@ namespace HuherkoRemote.Config.UserProfiles
             string encryptedData = reader.GetString(0);
             string cipherEngine = reader.GetString(1);
             string cipherMode = reader.GetString(2);
-            if (!string.Equals(cipherEngine, _cryptographyProvider.CipherEngine.ToString(), StringComparison.Ordinal) ||
-                !string.Equals(cipherMode, _cryptographyProvider.CipherMode.ToString(), StringComparison.Ordinal))
+            // The options may name another cipher by now.
+            if (!Enum.TryParse(cipherEngine, out BlockCipherEngines engine) || !Enum.IsDefined(engine) ||
+                !Enum.TryParse(cipherMode, out BlockCipherModes mode) || !Enum.IsDefined(mode))
             {
                 throw new CryptographicException("The connection profile uses an unsupported encryption algorithm.");
             }
-            _cryptographyProvider.KeyDerivationIterations = reader.GetInt32(3);
 
+            CryptoProviderFactory cipher = new(engine, mode);
             try
             {
-                return _cryptographyProvider.Decrypt(encryptedData, _encryptionKey);
+                string[] parts = encryptedData.Split(':');
+                if (parts.Length == 1)
+                {
+                    ICryptographyProvider earlier = cipher.Build();
+                    earlier.KeyDerivationIterations = reader.GetInt32(3);
+                    return earlier.Decrypt(encryptedData, _encryptionKey);
+                }
+
+                if (parts.Length != 4 || parts[0] != DerivedKeyCryptographyProvider.KdfAlgorithmName)
+                    throw new CryptographicException("The connection profile uses an unsupported key derivation.");
+                using DerivedKeyCryptographyProvider provider = cipher.BuildWithKeyDerivedOnce(Convert.FromBase64String(parts[2]),
+                    int.Parse(parts[1], NumberStyles.None, CultureInfo.InvariantCulture));
+                return provider.Decrypt(parts[3], _encryptionKey);
             }
-            catch (EncryptionException ex)
+            catch (Exception ex) when (ex is EncryptionException or FormatException or OverflowException or ArgumentException)
             {
                 throw new CryptographicException("The connection profile could not be decrypted.", ex);
             }
@@ -88,7 +113,11 @@ namespace HuherkoRemote.Config.UserProfiles
             if (serializedConnections is null)
                 throw new ArgumentNullException(nameof(serializedConnections));
 
-            string encryptedData = _cryptographyProvider.Encrypt(serializedConnections, _encryptionKey);
+            _saveProvider ??= new CryptoProviderFactory(_cryptographyProvider.CipherEngine, _cryptographyProvider.CipherMode)
+                .BuildWithKeyDerivedOnce(DerivedKeyCryptographyProvider.NewSalt(), DerivedKeyCryptographyProvider.DefaultIterations);
+            string encryptedData = string.Join(':', DerivedKeyCryptographyProvider.KdfAlgorithmName,
+                _saveProvider.KeyDerivationIterations.ToString(CultureInfo.InvariantCulture),
+                Convert.ToBase64String(_saveProvider.GetSalt()), _saveProvider.Encrypt(serializedConnections, _encryptionKey));
             using SqliteCommand command = _connection.CreateCommand();
             command.CommandText = """
                 INSERT INTO connection_data
@@ -103,9 +132,9 @@ namespace HuherkoRemote.Config.UserProfiles
                     updated_at = excluded.updated_at;
                 """;
             command.Parameters.AddWithValue("@data", encryptedData);
-            command.Parameters.AddWithValue("@cipherEngine", _cryptographyProvider.CipherEngine.ToString());
-            command.Parameters.AddWithValue("@cipherMode", _cryptographyProvider.CipherMode.ToString());
-            command.Parameters.AddWithValue("@iterations", _cryptographyProvider.KeyDerivationIterations);
+            command.Parameters.AddWithValue("@cipherEngine", _saveProvider.CipherEngine.ToString());
+            command.Parameters.AddWithValue("@cipherMode", _saveProvider.CipherMode.ToString());
+            command.Parameters.AddWithValue("@iterations", _saveProvider.KeyDerivationIterations);
             command.Parameters.AddWithValue("@updatedAt", DateTime.UtcNow.ToString("O"));
             command.ExecuteNonQuery();
         }
@@ -113,6 +142,7 @@ namespace HuherkoRemote.Config.UserProfiles
         public void Dispose()
         {
             _connection.Dispose();
+            _saveProvider?.Dispose();
             _encryptionKey.Dispose();
         }
 

@@ -1,4 +1,6 @@
-﻿using HuherkoRemote.Messages;
+﻿using System.Linq;
+using System.Threading.Tasks;
+using HuherkoRemote.Messages;
 using NSubstitute;
 using NUnit.Framework;
 
@@ -87,6 +89,24 @@ namespace HuherkoRemote.Tests.Messages
             _messageCollector.CollectionChanged += (sender, args) => notificationCount++;
             _messageCollector.AddMessage(msg1);
             Assert.That(notificationCount, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void MessagesFromSeveralThreadsAreAllKept()
+        {
+            const int threads = 8, perThread = 1000;
+
+            Parallel.For(0, threads, new ParallelOptions { MaxDegreeOfParallelism = threads }, thread =>
+            {
+                for (int i = 0; i < perThread; i++)
+                {
+                    _messageCollector.AddMessage(MessageClass.DebugMsg, $"{thread} {i}");
+                    // Reading at the same time must not fail either.
+                    _ = _messageCollector.Messages.Take(5).Count();
+                }
+            });
+
+            Assert.That(_messageCollector.Messages.Count(message => message != null), Is.EqualTo(threads * perThread));
         }
     }
 }

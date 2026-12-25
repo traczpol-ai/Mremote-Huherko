@@ -373,7 +373,7 @@
     <value>Журнал подключений</value>
   </data>
   <data name="ConnectionEventConnectedDetail" xml:space="preserve">
-    <value>Подключение к системе "{0}" через "{1}" созданого пользователя "{2}" (Описание: "{3}"; Пользователь: "{4}")</value>
+    <value>Подключение к системе "{0}" через "{1}" созданого пользователя "{2}"</value>
   </data>
   <data name="ConnectionFailed" xml:space="preserve">
     <value>Подключиться не удалось!</value>

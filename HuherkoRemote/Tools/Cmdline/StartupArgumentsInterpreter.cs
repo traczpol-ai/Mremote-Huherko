@@ -106,12 +106,16 @@ namespace HuherkoRemote.Tools.Cmdline
                 else
                 {
                     connectionFilePath = Path.Combine(ConnectionsFileInfo.DefaultConnectionsPath, args[consParam]);
-                    if (!File.Exists(connectionFilePath)) return;
+                    if (!File.Exists(connectionFilePath))
+                    {
+                        _messageCollector.AddMessage(MessageClass.WarningMsg,
+                            string.Format(Language.CommandLineConnectionsFileNotFound, args[consParam]));
+                        return;
+                    }
                 }
             }
 
             Properties.OptionsBackupPage.Default.LoadConsFromCustomLocation = true;
-            Properties.OptionsBackupPage.Default.BackupLocation = connectionFilePath;
             Properties.OptionsConnectionsPage.Default.ConnectionFilePath = connectionFilePath;
         }
     }

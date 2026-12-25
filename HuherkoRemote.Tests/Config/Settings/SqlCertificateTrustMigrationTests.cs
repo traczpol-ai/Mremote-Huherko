@@ -22,6 +22,7 @@ public class SqlCertificateTrustMigrationTests
     private string _user;
     private bool _trustServerCertificate;
     private bool _migrated;
+    private bool _mySqlMigrated;
     private MessageCollector _messages;
 
     private static OptionsDBsPage Options => OptionsDBsPage.Default;
@@ -35,6 +36,7 @@ public class SqlCertificateTrustMigrationTests
         _user = Options.SQLUser;
         _trustServerCertificate = Options.SQLTrustServerCertificate;
         _migrated = Options.SQLTrustServerCertificateMigrated;
+        _mySqlMigrated = Options.SQLTrustServerCertificateMySqlMigrated;
         _messages = new MessageCollector();
     }
 
@@ -47,6 +49,7 @@ public class SqlCertificateTrustMigrationTests
         Options.SQLUser = _user;
         Options.SQLTrustServerCertificate = _trustServerCertificate;
         Options.SQLTrustServerCertificateMigrated = _migrated;
+        Options.SQLTrustServerCertificateMySqlMigrated = _mySqlMigrated;
         // the migration saves
         Options.Save();
     }
@@ -60,6 +63,7 @@ public class SqlCertificateTrustMigrationTests
         Options.SQLUser = user;
         Options.SQLTrustServerCertificate = false;
         Options.SQLTrustServerCertificateMigrated = false;
+        Options.SQLTrustServerCertificateMySqlMigrated = false;
     }
 
     private void Migrate() => SqlCertificateTrustMigration.RunIfNeeded(Options, _messages);
@@ -86,7 +90,7 @@ public class SqlCertificateTrustMigrationTests
     [TestCase("mssql", "sql01.example.local", "")]
     [TestCase("mssql", "", "")]
     [TestCase("mssql", "", "huherko_login")]
-    [TestCase("mysql", "sql01.example.local", "huherko_login")]
+    [TestCase("mysql", "", "huherko_login")]
     [TestCase("odbc", "sql01.example.local", "huherko_login")]
     public void WithoutAnExistingSqlServerLoginTheCertificateIsVerified(string serverType, string host, string user)
     {
@@ -100,6 +104,42 @@ public class SqlCertificateTrustMigrationTests
             Assert.That(Options.SQLTrustServerCertificateMigrated, Is.True);
             Assert.That(Warnings, Is.Zero);
         });
+    }
+
+    // The first mark is set when a version that verified only SQL Server certificates has run before.
+    [TestCase("mysql", true)]
+    [TestCase("mysql", false)]
+    [TestCase("MySQL - developed by Oracle", true)]
+    public void ExistingMySqlServerKeepsBeingAcceptedUnverified(string serverType, bool sqlServerMigrated)
+    {
+        StoreEarlierOptions(serverType, "db01.example.local", "huherko_login");
+        Options.SQLTrustServerCertificateMigrated = sqlServerMigrated;
+
+        Migrate();
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(Options.SQLTrustServerCertificate, Is.True);
+            Assert.That(Options.SQLTrustServerCertificateMySqlMigrated, Is.True);
+            Assert.That(_messages.Messages.Single(message => message.Class == MessageClass.WarningMsg).Text, Does.Contain("MySQL"));
+        });
+
+        Options.SQLTrustServerCertificate = false;
+        Migrate();
+        Assert.That(Options.SQLTrustServerCertificate, Is.False);
+    }
+
+    [Test]
+    public void TheChoiceForSqlServerIsKeptWhenMySqlIsDecided()
+    {
+        StoreEarlierOptions("mssql", "sql01.example.local", "huherko_login");
+        Options.SQLTrustServerCertificateMigrated = true;
+
+        Migrate();
+
+        Assert.That(Options.SQLTrustServerCertificate, Is.False);
+        Assert.That(Options.SQLTrustServerCertificateMySqlMigrated, Is.True);
+        Assert.That(Warnings, Is.Zero);
     }
 
     [Test]

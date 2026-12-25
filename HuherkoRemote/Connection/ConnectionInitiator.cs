@@ -100,13 +100,19 @@ namespace HuherkoRemote.Connection
                     }
                 }
 
-                StartPreConnectionExternalApp(connectionInfo);
-
                 if (!force.HasFlag(ConnectionInfo.Force.DoNotJump))
                 {
                     if (SwitchToOpenConnection(connectionInfo))
                         return;
                 }
+
+                // Before anything is read or connected
+                if (!VaultSecretConsent.Allow(connectionInfo, force, FindSshTunnel,
+                                              () => Runtime.ConnectionsService.ConnectionTreeModel?.GetRecursiveChildList() ?? []))
+                    return;
+
+                // Only for a new session: the tool can start a VPN client, for example.
+                StartPreConnectionExternalApp(connectionInfo);
 
                 ProtocolFactory protocolFactory = new();
                 string connectionPanel = SetConnectionPanel(connectionInfo, force);
@@ -284,6 +290,10 @@ namespace HuherkoRemote.Connection
                     targetPanePlaceholder.Close();
             }
         }
+
+        private ConnectionInfo FindSshTunnel(ConnectionInfo connectionInfo) => string.IsNullOrEmpty(connectionInfo.SSHTunnelConnectionName)
+            ? null
+            : getSSHConnectionInfoByName(Runtime.ConnectionsService.ConnectionTreeModel.RootNodes, connectionInfo.SSHTunnelConnectionName);
 
         // recursively traverse the tree to find ConnectionInfo of a specific name
         private ConnectionInfo getSSHConnectionInfoByName(IEnumerable<ConnectionInfo> rootnodes, string SSHTunnelConnectionName)
@@ -491,12 +501,12 @@ namespace HuherkoRemote.Connection
             Runtime.MessageCollector.AddMessage(MessageClass.InformationMsg, Language.ConnectionEventConnected,
                                                 true);
             Runtime.MessageCollector.AddMessage(MessageClass.InformationMsg,
-                                                string.Format(Language.ConnectionEventConnectedDetail,
-                                                              prot.InterfaceControl.OriginalInfo.Hostname,
-                                                              prot.InterfaceControl.Info.Protocol, Environment.UserName,
-                                                              prot.InterfaceControl.Info.Description,
-                                                              prot.InterfaceControl.Info.UserField));
+                                                ConnectedText(prot.InterfaceControl.OriginalInfo, prot.InterfaceControl.Info));
         }
+
+        // Without the description and the user field: passwords are kept there too, and this goes to the log and to syslog.
+        internal static string ConnectedText(ConnectionInfo original, ConnectionInfo used) =>
+            string.Format(Language.ConnectionEventConnectedDetail, original.Hostname, used.Protocol, Environment.UserName);
 
         private static void Prot_Event_ErrorOccured(object sender, string errorMessage, int? errorCode)
         {

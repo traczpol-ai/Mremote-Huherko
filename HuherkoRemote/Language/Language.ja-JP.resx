@@ -379,7 +379,7 @@
     <value>プロトコルイベント: 接続成功</value>
   </data>
   <data name="ConnectionEventConnectedDetail" xml:space="preserve">
-    <value>ユーザー "{2}" が "{1}" 経由で "{0}" に接続しました（説明: "{3}"; ユーザーフィールド: "{4}"）</value>
+    <value>ユーザー "{2}" が "{1}" 経由で "{0}" に接続しました</value>
   </data>
   <data name="ConnectionFailed" xml:space="preserve">
     <value>接続に失敗しました</value>

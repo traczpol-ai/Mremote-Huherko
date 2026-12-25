@@ -82,7 +82,7 @@ internal sealed class SshTransferControl : UserControl
     private void InitializeComponent()
     {
         Dock = DockStyle.Fill;
-        _openFileDialog = new OpenFileDialog { Filter = @"All Files (*.*)|*.*", CheckFileExists = true };
+        _openFileDialog = new OpenFileDialog { Filter = @"All Files (*.*)|*.*", CheckFileExists = true, RestoreDirectory = true };
         _grpConnection = new GroupBox { Location = new Point(12, 12), Size = new Size(668, 154), FlatStyle = FlatStyle.Flat };
         _grpFiles = new GroupBox { Location = new Point(12, 172), Size = new Size(668, 175), FlatStyle = FlatStyle.Flat };
         _lblHost = new Label { AutoSize = true, Location = new Point(6, 27) };

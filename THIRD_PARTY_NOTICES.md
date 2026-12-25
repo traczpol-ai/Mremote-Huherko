@@ -54,6 +54,7 @@ also contains the .NET runtime (MIT, .NET Foundation and contributors), whose no
 | DockPaneStripNG and HuherkoAutoHideStrip, changed from DockPanel Suite | MIT | 2007 Weifen Luo and contributors |
 | Fluent UI System Icons, in the icons of the application | MIT | 2020 Microsoft Corporation |
 | Start program (apphost) of .NET, in `HuherkoRemote.exe` | MIT | .NET Foundation and contributors |
+| Windows SDK projection for .NET (Microsoft.Windows.SDK.NET.dll, WinRT.Runtime.dll), added by the .NET SDK | Windows SDK License Terms, https://aka.ms/WinSDKLicenseURL. Not free software, see R7 in `LICENSE_COMPLIANCE.md` | Microsoft Corporation |
 | ListViewTester of NUnitForms, only in the tests | BSD-3-Clause | 2003-2005 Luke T. Maxon |
 | zlib.NET in VncSharpCore | BSD-3-Clause | 2006-2007 ComponentAce |
 | Parts of the WiX Toolset 7.0.1 in the MSI installer: dialogs, texts, pictures and the custom action library of the extension Util. Unchanged source code: https://github.com/wixtoolset/wix/tree/642f1a0f7c857ffa4fc9fa3f9d1433aab895dd29 | Microsoft Reciprocal License, see `MS-RL.txt` | .NET Foundation and contributors |
