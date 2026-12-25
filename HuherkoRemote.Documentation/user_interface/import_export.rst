@@ -23,6 +23,9 @@ The same dialog also reads files from other tools:
   connections, with their hosts, ports, usernames and descriptions. Passwords are not imported,
   because Royal TS stores them encrypted with the document's key.
 
+A CSV export of **Remote Desktop Manager** has its own item in the import menu. RDP and SSH entries are imported
+with their groups as folders. Entries that cannot be imported, for example of another type, are listed in a message.
+
 Import from Active Directory
 ----------------------------
 .. TODO: Needs even more information and testing (new image with a actual import of server from AD)

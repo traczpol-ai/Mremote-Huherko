@@ -55,21 +55,13 @@ namespace HuherkoRemote.Config.Connections
                 SqlDatabaseMetaDataRetriever metaDataRetriever = new();
                 SqlConnectionListMetaData metaData = metaDataRetriever.GetDatabaseMetaData(dbConnector);
 
-                // A database that has no root row yet (a brand new one) reports no metadata.
-                // Write it before the version check instead of dereferencing null.
+                // Without a root row (as in a new database) nothing names the version. The save itself writes the row.
                 if (metaData == null)
                 {
-                    metaDataRetriever.WriteDatabaseMetaData(rootTreeNode, dbConnector);
-                    metaData = metaDataRetriever.GetDatabaseMetaData(dbConnector);
+                    if (!metaDataRetriever.HasCurrentTables(dbConnector))
+                        throw new InvalidOperationException(Language.ErrorDatabaseIncomplete);
                 }
-
-                if (metaData == null)
-                {
-                    Runtime.MessageCollector.AddMessage(MessageClass.ErrorMsg, Language.ErrorConnectionListSaveFailed);
-                    return;
-                }
-
-                if (!databaseVersionVerifier.VerifyDatabaseVersion(metaData.ConfVersion))
+                else if (!databaseVersionVerifier.VerifyDatabaseVersion(metaData.ConfVersion))
                 {
                     Runtime.MessageCollector.AddMessage(MessageClass.ErrorMsg, Language.ErrorConnectionListSaveFailed);
                     return;

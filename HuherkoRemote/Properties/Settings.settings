@@ -623,6 +623,9 @@
     <Setting Name="DisabledPlugins" Type="System.String" Scope="User">
       <Value Profile="(Default)" />
     </Setting>
+    <Setting Name="DisabledPluginFiles" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
     <Setting Name="PluginFolderPath" Type="System.String" Scope="User">
       <Value Profile="(Default)" />
     </Setting>

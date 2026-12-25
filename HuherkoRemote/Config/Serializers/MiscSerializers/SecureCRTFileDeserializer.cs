@@ -7,6 +7,7 @@ using HuherkoRemote.Tree;
 using HuherkoRemote.Tree.Root;
 using System;
 using System.IO;
+using System.Linq;
 using System.Runtime.Versioning;
 using System.Xml;
 
@@ -25,7 +26,8 @@ namespace HuherkoRemote.Config.Serializers.MiscSerializers
 
             XmlDocument xmlDocument = SecureXmlHelper.LoadXmlFromString(content);
 
-            XmlNode sessionsNode = xmlDocument.SelectSingleNode("/VanDyke/key[@name=\"Sessions\"]");
+            XmlNode sessionsNode = xmlDocument.SelectSingleNode("/VanDyke/key[@name=\"Sessions\"]")
+                                   ?? throw new FileFormatException("This is not a SecureCRT export: it has no Sessions key.");
 
             ImportRootOrContainer(sessionsNode, root);
 
@@ -39,9 +41,10 @@ namespace HuherkoRemote.Config.Serializers.MiscSerializers
             if (rootNode.ChildNodes.Count == 0)
                 return;
 
-            foreach (XmlNode child in rootNode.ChildNodes)
+            // Sessions and folders are keys. The other elements are settings of the folder itself.
+            foreach (XmlElement child in rootNode.ChildNodes.OfType<XmlElement>().Where(element => element.Name == "key"))
             {
-                string name = child.Attributes["name"].Value;
+                string name = child.GetAttribute("name");
                 if (name == "Default" || name == "Default_LocalShell")
                     continue;
                 SecureCRTNodeType nodeType = GetFolderOrSession(child);
@@ -70,7 +73,7 @@ namespace HuherkoRemote.Config.Serializers.MiscSerializers
         {
             ContainerInfo containerInfo = new()
             {
-                Name = containerNode.Attributes["name"].InnerText
+                Name = containerNode.Attributes["name"]?.InnerText ?? string.Empty
             };
             parentContainer.AddChild(containerInfo);
             return containerInfo;
@@ -89,7 +92,7 @@ namespace HuherkoRemote.Config.Serializers.MiscSerializers
             ConnectionInfo connectionInfo = new();
             try
             {
-                connectionInfo.Name = xmlNode.Attributes["name"].InnerText;
+                connectionInfo.Name = xmlNode.Attributes["name"]?.InnerText ?? string.Empty;
                 connectionInfo.Hostname = GetHostnameFromNode(xmlNode);
                 connectionInfo.Protocol = GetProtocolFromNode(xmlNode);
                 connectionInfo.Port = GetPortFromNode(xmlNode, connectionInfo.Protocol);
@@ -98,7 +101,8 @@ namespace HuherkoRemote.Config.Serializers.MiscSerializers
             }
             catch (FileFormatException e)
             {
-                Runtime.MessageCollector.AddExceptionMessage("Error when parsing SecureCRT node: ", e);
+                // The session is left out, so the user has to see it.
+                Runtime.MessageCollector.AddExceptionMessage($"SecureCRT import: the session \"{connectionInfo.Name}\" was not imported.", e, logOnly: false);
                 return null;
             }
 
@@ -113,20 +117,19 @@ namespace HuherkoRemote.Config.Serializers.MiscSerializers
 
         private string GetUsernameFromNode(XmlNode xmlNode)
         {
-            return xmlNode.SelectSingleNode("string[@name=\"Username\"]")?.InnerText;
+            return xmlNode.SelectSingleNode("string[@name=\"Username\"]")?.InnerText ?? string.Empty;
         }
 
         private int GetPortFromNode(XmlNode xmlNode, ProtocolType protocol)
         {
-            switch (protocol)
+            string setting = protocol switch
             {
-                case ProtocolType.SSH1:
-                    return Convert.ToInt32(xmlNode.SelectSingleNode("dword[@name=\"[SSH1] Port\"]").InnerText);
-                case ProtocolType.SSH2:
-                    return Convert.ToInt32(xmlNode.SelectSingleNode("dword[@name=\"[SSH2] Port\"]").InnerText);
-                default:
-                    return Convert.ToInt32(xmlNode.SelectSingleNode("dword[@name=\"Port\"]")?.InnerText);
-            }
+                ProtocolType.SSH1 => "[SSH1] Port",
+                ProtocolType.SSH2 => "[SSH2] Port",
+                _ => "Port"
+            };
+            string port = xmlNode.SelectSingleNode($"dword[@name=\"{setting}\"]")?.InnerText;
+            return port != null ? Convert.ToInt32(port) : new ConnectionInfo { Protocol = protocol }.GetDefaultPort();
         }
 
         private ProtocolType GetProtocolFromNode(XmlNode xmlNode)
@@ -159,6 +162,8 @@ namespace HuherkoRemote.Config.Serializers.MiscSerializers
         {
             string description = string.Empty;
             XmlNode descNode = xmlNode.SelectSingleNode("array[@name=\"Description\"]");
+            if (descNode == null) return description;
+
             foreach(XmlNode n in descNode.ChildNodes)
             {
                 description += n.InnerText + " ";

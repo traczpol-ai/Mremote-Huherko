@@ -1,14 +1,87 @@
 ﻿using System;
 using System.Diagnostics;
+using System.IO;
 using System.Threading.Tasks;
 using ExternalConnectors.OP;
 using NUnit.Framework;
 
 namespace HuherkoRemote.Tests.ExternalConnectors;
 
+// Some tests change the current directory and PATH of the process.
+[NonParallelizable]
 public class OnePasswordCliTests
 {
     private const string NotAReference = "not a reference";
+
+    private string _folder;
+
+    [SetUp]
+    public void Setup() => _folder = Directory.CreateTempSubdirectory("huherko op ").FullName;
+
+    [TearDown]
+    public void Teardown() => Directory.Delete(_folder, true);
+
+    [Test]
+    public void AnOpInTheCurrentDirectoryIsNotStarted()
+    {
+        string currentDirectory = Environment.CurrentDirectory;
+        string path = Environment.GetEnvironmentVariable("PATH");
+        // It would end with an error that says something else.
+        File.Copy(Path.Combine(Environment.SystemDirectory, "where.exe"), Path.Combine(_folder, "op.exe"));
+        try
+        {
+            Environment.CurrentDirectory = _folder;
+            Environment.SetEnvironmentVariable("PATH", Environment.SystemDirectory);
+
+            Assert.That(() => OnePasswordCli.ReadPassword("op://vault/item", out _, out _, out _, out _),
+                Throws.TypeOf<OnePasswordCliException>().With.Message.StartsWith("op.exe was not found"));
+        }
+        finally
+        {
+            Environment.CurrentDirectory = currentDirectory;
+            Environment.SetEnvironmentVariable("PATH", path);
+        }
+    }
+
+    [Test]
+    public void TheFolderOfTheProgramComesBeforeThePath()
+    {
+        string program = CreateOp("program"), first = CreateOp("first"), second = CreateOp("second");
+        string empty = Directory.CreateDirectory(Path.Combine(_folder, "empty")).FullName;
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(OnePasswordCli.FindExecutable(program, first), Is.EqualTo(Path.Combine(program, "op.exe")));
+            Assert.That(OnePasswordCli.FindExecutable(empty, $"{empty};{first};{second}"), Is.EqualTo(Path.Combine(first, "op.exe")));
+            Assert.That(OnePasswordCli.FindExecutable(empty, $" \"{second}\" "), Is.EqualTo(Path.Combine(second, "op.exe")));
+            Assert.That(OnePasswordCli.FindExecutable(empty, empty), Is.Null);
+            Assert.That(OnePasswordCli.FindExecutable(empty, null), Is.Null);
+        });
+    }
+
+    [Test]
+    public void AFolderWithoutAFullPathDoesNotCount()
+    {
+        string currentDirectory = Environment.CurrentDirectory;
+        string folder = CreateOp("relative");
+        try
+        {
+            Environment.CurrentDirectory = _folder;
+
+            Assert.That(OnePasswordCli.FindExecutable("", $";.;relative;.\\relative;{folder[..2]}relative;{folder[2..]}"), Is.Null);
+        }
+        finally
+        {
+            Environment.CurrentDirectory = currentDirectory;
+        }
+    }
+
+    private string CreateOp(string name)
+    {
+        string folder = Directory.CreateDirectory(Path.Combine(_folder, name)).FullName;
+        File.WriteAllText(Path.Combine(folder, "op.exe"), "");
+        return folder;
+    }
 
     [Test]
     public void StandardErrorIsReadWhileTheCommandRuns()

@@ -51,6 +51,14 @@ namespace HuherkoRemote.Tests.Config.Serializers.ConnectionSerializers.Csv
         }
 
         [Test]
+        public void AFileThatEndsInsideQuotesIsNotImportedInPart()
+        {
+            const string csv = "Name;Parent;Description\r\nfirst;;x\r\nsecond;;\"never closed\r\nthird;;x\r\n";
+
+            Assert.That(() => _deserializer.Deserialize(csv), Throws.TypeOf<System.FormatException>());
+        }
+
+        [Test]
         public void ColoursSurviveAnExportAndAnImport()
         {
             var original = GetTestConnection();

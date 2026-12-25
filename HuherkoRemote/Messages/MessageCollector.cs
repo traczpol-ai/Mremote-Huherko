@@ -12,9 +12,19 @@ namespace HuherkoRemote.Messages
     [SupportedOSPlatform("windows")]
     public class MessageCollector : INotifyCollectionChanged
     {
+        // Connections close on threads of their own and report that from there.
+        private readonly object _lock = new();
         private readonly IList<IMessage> _messageList;
 
-        public IEnumerable<IMessage> Messages => _messageList;
+        /// <summary>The messages up to now. Later ones are not added to this list.</summary>
+        public IEnumerable<IMessage> Messages
+        {
+            get
+            {
+                lock (_lock)
+                    return _messageList.ToArray();
+            }
+        }
 
         public MessageCollector()
         {
@@ -35,11 +45,14 @@ namespace HuherkoRemote.Messages
         public void AddMessages(IEnumerable<IMessage> messages)
         {
             List<IMessage> newMessages = new();
-            foreach (IMessage message in messages)
+            lock (_lock)
             {
-                if (_messageList.Contains(message)) continue;
-                _messageList.Add(message);
-                newMessages.Add(message);
+                foreach (IMessage message in messages)
+                {
+                    if (_messageList.Contains(message)) continue;
+                    _messageList.Add(message);
+                    newMessages.Add(message);
+                }
             }
 
             if (newMessages.Any())
@@ -60,7 +73,8 @@ namespace HuherkoRemote.Messages
 
         public void ClearMessages()
         {
-            _messageList.Clear();
+            lock (_lock)
+                _messageList.Clear();
         }
 
         public event NotifyCollectionChangedEventHandler? CollectionChanged;

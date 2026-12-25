@@ -358,7 +358,7 @@
     <value>Protocol Gebeurtenis Verbonden</value>
   </data>
   <data name="ConnectionEventConnectedDetail" xml:space="preserve">
-    <value>Verbinding naar "{0}" via "{1}" tot stand gebracht door gebruiker "{2}" (Omschrijving: "{3}"; Gebruiker Veld: "{4}")</value>
+    <value>Verbinding naar "{0}" via "{1}" tot stand gebracht door gebruiker "{2}"</value>
   </data>
   <data name="ConnectionFailed" xml:space="preserve">
     <value>Connectie mislukt!</value>

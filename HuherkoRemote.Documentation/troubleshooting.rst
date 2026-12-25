@@ -59,7 +59,8 @@ Huherko Remote will save the 10 most recent backups.
 Files and Locations
 -------------------
 
-Your backup files are located in the same place as your normal connections file.
+Your backup files are located in the backup folder, if you have chosen one in the options. In it, look in the folder named after your connections file.
+Otherwise they are located in the same place as your normal connections file.
 This could be one of three places:
 
 - Normal version: `%AppData%\\Huherko Remote`

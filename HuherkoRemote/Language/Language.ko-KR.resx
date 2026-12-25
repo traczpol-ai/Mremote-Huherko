@@ -373,7 +373,7 @@
     <value>프로토콜 이벤트 연결</value>
   </data>
   <data name="ConnectionEventConnectedDetail" xml:space="preserve">
-    <value>사용자 "{2}"가 설정한 "{1}"을 통해 "{0}"에 연결 (설명 : "{3}", 사용자 필드 : "{4}")</value>
+    <value>사용자 "{2}"가 설정한 "{1}"을 통해 "{0}"에 연결</value>
   </data>
   <data name="ConnectionFailed" xml:space="preserve">
     <value>연결 실패!</value>
