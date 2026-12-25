@@ -916,6 +916,15 @@ namespace HuherkoRemote.Resources.Language {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to PuTTY sessions that were not imported, because their connection type is not supported: {0}
+        /// </summary>
+        internal static string PuttyImportSessionsSkipped {
+            get {
+                return ResourceManager.GetString("PuttyImportSessionsSkipped", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Entries of the Remote Desktop Manager file that were not imported: {0}
         /// </summary>
         internal static string RdmImportEntriesSkipped {

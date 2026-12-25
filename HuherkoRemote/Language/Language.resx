@@ -1571,6 +1571,9 @@ If you run into such an error, please create a new connection file!</value>
   <data name="PuttyHostnameIsOption" xml:space="preserve">
     <value>Connection cancelled: the host name must not start with "-", because PuTTY would read it as an option.</value>
   </data>
+  <data name="PuttyImportSessionsSkipped" xml:space="preserve">
+    <value>PuTTY sessions that were not imported, because their connection type is not supported: {0}</value>
+  </data>
   <data name="PuttyLocalOptionsQuestion" xml:space="preserve">
     <value>The connection "{0}" has PuTTY options that need your consent:{1}{1}{2}{1}{1}Such options can run a program, read or write files, or let the server into this network. Do not allow them if someone else wrote the connections file and you do not know what they do. Allow them until Huherko Remote is closed?</value>
   </data>
