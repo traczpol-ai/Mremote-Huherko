@@ -7,6 +7,7 @@ using System.Linq;
 using HuherkoRemote.App;
 using HuherkoRemote.Connection;
 using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Messages;
 using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 
@@ -18,13 +19,12 @@ namespace HuherkoRemote.UI.Controls
         private IContainer components;
         private ToolStripLabel lblMultiSsh;
         private ToolStripTextBox txtMultiSsh;
-        private int previousCommandIndex = 0;
         private readonly ArrayList processHandlers = [];
         private readonly ArrayList quickConnectConnections = [];
-        private readonly ArrayList previousCommands = [];
+        private readonly CommandHistory previousCommands = new(CommandHistoryLength);
         private readonly ThemeManager _themeManager;
 
-        private int CommandHistoryLength { get; set; } = 100;
+        private const int CommandHistoryLength = 100;
 
         public MultiSshToolStrip()
         {
@@ -66,6 +66,19 @@ namespace HuherkoRemote.UI.Controls
             }
         }
 
+        private void SendCommand(string command)
+        {
+            foreach (PuttyBase proc in processHandlers)
+            {
+                IntPtr window = proc.PuttyHandle;
+                // Closed since the list was made. Without a window the messages would go to this program.
+                if (window == IntPtr.Zero) continue;
+
+                if (!MultiSshCommand.Send(command, (message, wParam) => NativeMethods.PostMessage(window, message, new IntPtr(wParam), IntPtr.Zero)))
+                    Runtime.MessageCollector.AddMessage(MessageClass.WarningMsg, string.Format(Language.MultiSshCommandNotSent, proc.InterfaceControl?.Info?.Name));
+            }
+        }
+
         #region Key Event Handler
 
         private void RefreshActiveConnections(object sender, EventArgs e)
@@ -89,23 +102,10 @@ namespace HuherkoRemote.UI.Controls
             if (e.KeyCode == Keys.Up || e.KeyCode == Keys.Down)
             {
                 e.SuppressKeyPress = true;
-                try
-                {
-                    switch (e.KeyCode)
-                    {
-                        case Keys.Up when previousCommandIndex - 1 >= 0:
-                            previousCommandIndex -= 1;
-                            break;
-                        case Keys.Down when previousCommandIndex + 1 < previousCommands.Count:
-                            previousCommandIndex += 1;
-                            break;
-                        default:
-                            return;
-                    }
-                }
-                catch { }
+                string command = e.KeyCode == Keys.Up ? previousCommands.Previous() : previousCommands.Next();
+                if (command == null) return;
 
-                txtMultiSsh.Text = previousCommands[previousCommandIndex].ToString();
+                txtMultiSsh.Text = command;
                 txtMultiSsh.SelectAll();
             }
 
@@ -116,12 +116,7 @@ namespace HuherkoRemote.UI.Controls
 
             if (e.KeyCode == Keys.Enter)
             {
-                foreach (char chr1 in txtMultiSsh.Text)
-                {
-                    SendAllKeystrokes(NativeMethods.WM_CHAR, Convert.ToByte(chr1));
-                }
-
-                SendAllKeystrokes(NativeMethods.WM_KEYDOWN, 13); // Enter = char13
+                SendCommand(txtMultiSsh.Text);
             }
         }
 
@@ -131,10 +126,6 @@ namespace HuherkoRemote.UI.Controls
             if (string.IsNullOrWhiteSpace(txtMultiSsh.Text)) return;
 
             previousCommands.Add(txtMultiSsh.Text.Trim());
-
-            if (previousCommands.Count >= CommandHistoryLength) previousCommands.RemoveAt(0);
-
-            previousCommandIndex = previousCommands.Count - 1;
             txtMultiSsh.Clear();
         }
 

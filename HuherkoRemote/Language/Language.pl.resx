@@ -3204,4 +3204,7 @@ Kanał nocny obejmuje wersje alfa, beta i RC (gotowe do wydania).</value>
 
 Zamknij mRemoteNG i spróbuj ponownie. Po anulowaniu program się zakończy, a następne uruchomienie spróbuje jeszcze raz. Jeśli wybierzesz kontynuowanie, program uruchomi się bez połączeń i opcji mRemoteNG i trzeba będzie je później zaimportować ręcznie. Dane mRemoteNG w każdym przypadku pozostają bez zmian.</value>
   </data>
+  <data name="MultiSshCommandNotSent" xml:space="preserve">
+    <value>Polecenie nie zostało w całości wysłane do sesji {0} i nie naciśnięto tam klawisza Enter. Zanim przejdziesz dalej, sprawdź wiersz poleceń tej sesji.</value>
+  </data>
 </root>
