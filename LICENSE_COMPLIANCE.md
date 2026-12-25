@@ -101,6 +101,8 @@ The notices of some components mention Apache 2.0 for parts of others:
   from other projects under Apache 2.0, among them OpenTelemetry, ImageSharp, fastmod and LLVM (with an exception that allows GPL 2).
   The exception of the GPL 2 for system libraries does not cover components that accompany the program. Whether these parts matter for a
   program that only runs on the runtime is a legal question. The normal version does not contain the runtime, so it is not affected.
+  The runtime of ASP.NET Core, whose notices name gRPC and fast-text-encoding under Apache 2.0, is not part of the program. The build
+  checks that.
 - Microsoft.Bcl.AsyncInterfaces, Microsoft.Bcl.Cryptography, System.Data.Odbc and System.Management (MIT) come with the same list for
   the whole of .NET. It does not say which parts are in these four libraries.
 - The license file of MySql.Data covers all products of MySQL and names OpenSSL and OpenTelemetry. The package contains neither: beside

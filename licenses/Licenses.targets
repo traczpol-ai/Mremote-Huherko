@@ -24,7 +24,9 @@
         <PackageId>$([System.IO.Path]::GetDirectoryName('%(Identity)'))</PackageId>
         <PackageFolder>$(NuGetPackageRoot)$([System.String]::Copy('%(Identity)').ToLowerInvariant())\</PackageFolder>
       </_DistributedPackageOnce>
-      <_DistributedPackageOnce Include="@(ResolvedRuntimePack)" Condition="'$(SelfContained)' == 'true'">
+      <!-- The SDK also resolves the runtime of ASP.NET Core, but nothing uses it and none of its files are in the output. -->
+      <_DistributedPackageOnce Include="@(ResolvedRuntimePack)"
+                               Condition="'$(SelfContained)' == 'true' and !$([System.String]::Copy('%(ResolvedRuntimePack.NuGetPackageId)').StartsWith('Microsoft.AspNetCore.App.Runtime'))">
         <PackageId>%(ResolvedRuntimePack.NuGetPackageId)</PackageId>
         <PackageFolder>%(ResolvedRuntimePack.PackageDirectory)\</PackageFolder>
       </_DistributedPackageOnce>
