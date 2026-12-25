@@ -2657,13 +2657,31 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
     <value>Default: {0}</value>
   </data>
   <data name="Ec2RegionHelp" xml:space="preserve">
-    <value>The AWS region of the instance. Choose one or type the code of another one. If empty, the default region in Options &gt; Connections applies.</value>
+    <value>The AWS region of the instance. The default region and your own regions are set in Options &gt; Connections.</value>
+  </data>
+  <data name="Ec2CustomRegions" xml:space="preserve">
+    <value>Own AWS regions...</value>
+  </data>
+  <data name="Ec2CustomRegionsHelp" xml:space="preserve">
+    <value>Add a region that is not on the list of the program. Removing one does not change the connections that use it.</value>
+  </data>
+  <data name="Ec2RegionCode" xml:space="preserve">
+    <value>Code, such as eu-central-1:</value>
+  </data>
+  <data name="Ec2RegionName" xml:space="preserve">
+    <value>Name (optional):</value>
+  </data>
+  <data name="Ec2RegionOther" xml:space="preserve">
+    <value>{0} – other</value>
+  </data>
+  <data name="Ec2RegionListed" xml:space="preserve">
+    <value>The region {0} is already on the list.</value>
   </data>
   <data name="Ec2RegionInvalid" xml:space="preserve">
     <value>"{0}" is not the code of an AWS region, such as eu-central-1. Correct the EC2 region of the connection or the default one in Options &gt; Connections.</value>
   </data>
   <data name="Ec2RegionInvalidOption" xml:space="preserve">
-    <value>"{0}" is not the code of an AWS region, such as eu-central-1. The default region stays {1}.</value>
+    <value>"{0}" is not the code of an AWS region, such as eu-central-1.</value>
   </data>
   <data name="Ec2RegionRefused" xml:space="preserve">
     <value>AWS did not accept the access key in the region {0}. Either the region is not enabled for the account (AWS console, Account, AWS Regions), or the key is wrong. AWS says: {1}</value>

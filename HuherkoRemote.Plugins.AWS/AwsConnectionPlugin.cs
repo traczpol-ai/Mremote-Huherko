@@ -26,12 +26,12 @@ public sealed class AwsConnectionPlugin : IConnectionPropertyProviderPlugin, ICo
 
     public Version MinimumHostVersion { get; } = new(1, 0, 0);
 
-    // The texts of the regions depend on the language and on the default region, both of which can change.
+    // The list of the regions depends on the language and on the options, which can change.
     public IReadOnlyCollection<ConnectionPropertyDefinition> ConnectionProperties
     {
         get
         {
-            (string, CultureInfo) current = (AwsRegions.Default, CultureInfo.CurrentUICulture);
+            (string, string, CultureInfo) current = (AwsRegions.Default, AwsRegions.WriteCustom(AwsRegions.Custom), CultureInfo.CurrentUICulture);
             if (_connectionProperties == null || _connectionPropertiesFor != current)
             {
                 _connectionProperties = CreateConnectionProperties();
@@ -44,7 +44,7 @@ public sealed class AwsConnectionPlugin : IConnectionPropertyProviderPlugin, ICo
 
     private IPluginContext? _context;
     private IReadOnlyCollection<ConnectionPropertyDefinition>? _connectionProperties;
-    private (string, CultureInfo) _connectionPropertiesFor;
+    private (string, string, CultureInfo) _connectionPropertiesFor;
 
     private IReadOnlyCollection<ConnectionPropertyDefinition> CreateConnectionProperties() =>
     [
@@ -69,10 +69,11 @@ public sealed class AwsConnectionPlugin : IConnectionPropertyProviderPlugin, ICo
             Category = "AWS",
             DisplayName = GetString("EC2Region", "EC2 region"),
             Description = GetString("Ec2RegionHelp", "The AWS region of the instance. If empty, the default region applies."),
+            UnlistedChoiceText = AwsRegions.OtherText(GetString),
             Choices =
             [
                 new PluginPropertyChoice("", Format("Ec2RegionDefault", "Default: {0}", AwsRegions.Describe(AwsRegions.Default, GetString))),
-                .. AwsRegions.Known.Select(region => new PluginPropertyChoice(region.Code, AwsRegions.Describe(region.Code, GetString))),
+                .. AwsRegions.Known.Concat(AwsRegions.Custom).Select(region => new PluginPropertyChoice(region.Code, AwsRegions.Describe(region.Code, GetString))),
             ],
         },
     ];

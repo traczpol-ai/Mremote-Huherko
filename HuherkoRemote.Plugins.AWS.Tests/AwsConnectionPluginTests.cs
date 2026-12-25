@@ -55,6 +55,7 @@ public class AwsConnectionPluginTests
     {
         EC2FetchDataService.Instances = _cache;
         AwsRegions.ConfiguredDefault = _configuredDefault;
+        AwsRegions.ConfiguredCustom = null;
         (ConnectionData.awsKeyID, ConnectionData.awsKey) = ("", "");
         _aws.Dispose();
     }
@@ -156,6 +157,19 @@ public class AwsConnectionPluginTests
 
         AwsRegions.ConfiguredDefault = () => "us-east-1";
         Assert.That(Choices()[0].Text, Does.Contain("us-east-1"), "after the default was changed");
+    }
+
+    [Test]
+    public void TheRegionsOfTheUserAreOnTheListUntilTheyAreRemoved()
+    {
+        AwsRegions.ConfiguredCustom = () => "xx-newplace-1=New place;xx-newplace-2";
+        Assert.That(Choices().TakeLast(2), Is.EqualTo(new[]
+        {
+            new PluginPropertyChoice("xx-newplace-1", "xx-newplace-1 – New place"), new PluginPropertyChoice("xx-newplace-2", "xx-newplace-2")
+        }));
+
+        AwsRegions.ConfiguredCustom = () => "";
+        Assert.That(Choices().Select(choice => choice.Value), Has.None.StartWith("xx-"));
     }
 
     private IReadOnlyList<PluginPropertyChoice> Choices() => _plugin.ConnectionProperties.Single(property => property.Key == RegionKey).Choices;

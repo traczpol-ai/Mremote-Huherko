@@ -21,6 +21,7 @@ namespace HuherkoRemote.App
             ServerAddress.ConfirmUnencrypted = server => AskUser(string.Format(Language.ConnectorUnencryptedQuestion, server, Environment.NewLine));
             ServerAddress.RedirectRefusedText = (from, to) => string.Format(Language.ConnectorRedirectRefused, from, to);
             AwsRegions.ConfiguredDefault = () => Properties.Settings.Default.ConDefaultEC2Region;
+            AwsRegions.ConfiguredCustom = () => Properties.Settings.Default.CustomAwsRegions;
         }
     }
 }

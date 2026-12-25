@@ -18,7 +18,11 @@ For this to work, a valid EC2 access key needs to be specified. Huherko Remote w
 Region
 ======
 
-The property **EC2 Region** says in which AWS region the instance is. Choose the region from the list, or type the code of one that is not in it yet, such as ``eu-central-1``. If the property is empty, the default region from **Options > Connections** is used, which is ``eu-central-1`` unless you change it.
+The property **EC2 Region** says in which AWS region the instance is. Choose the region from the list. The first entry stands for the default region from **Options > Connections**, which is ``eu-central-1`` unless you change it.
+
+If a region is missing from the list, for example a new one, add it in **Options > Connections > Own AWS regions**, with its code and, if you like, a name. You can remove it there too. This does not change the connections that use it.
+
+A connection from an older file or a shared database can have a region that is not on your list. It is kept, used and shown as "other" on the list of that connection.
 
 .. note::
 

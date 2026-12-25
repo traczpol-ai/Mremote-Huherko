@@ -4,11 +4,13 @@ using System.Globalization;
 using System.Linq;
 using System.Security;
 using System.Threading;
+using System.Windows.Forms;
 using ExternalConnectors.AWS;
 using HuherkoRemote.App;
 using HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv;
 using HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql;
 using HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml;
+using HuherkoRemote.Config.Settings.Store;
 using HuherkoRemote.Connection;
 using HuherkoRemote.Credential;
 using HuherkoRemote.PluginContracts;
@@ -48,30 +50,96 @@ public class Ec2RegionTests
     }
 
     [Test]
-    public void ThePropertyGridShowsTheTextAndStoresTheCode()
+    public void ThePropertyGridOffersOnlyTheListAndStoresTheCode()
     {
         ConnectionInfo connection = new();
-        PropertyDescriptor property = new PluginConnectionPropertyDescriptor(new ConnectionPropertyDefinition
-        {
-            Key = LegacyPluginDataMigrator.AwsRegionKey, Category = "AWS", DisplayName = "EC2 region",
-            Choices = [new PluginPropertyChoice("", "Default"), new PluginPropertyChoice("eu-west-1", "eu-west-1 – Europe (Ireland)")]
-        });
+        PropertyDescriptor property = RegionProperty();
         TypeConverter converter = property.Converter;
+        Context context = new(connection);
 
-        Assert.That(converter.GetStandardValues()!.Cast<string>().Select(value => converter.ConvertToString(value)),
-            Is.EqualTo(new[] { "Default", "eu-west-1 – Europe (Ireland)" }));
-        Assert.That(converter.GetStandardValuesExclusive(), Is.False);
+        Assert.That(converter.GetStandardValuesExclusive(context), Is.True);
+        Assert.That(Offered(converter, context), Is.EqualTo(new[] { "Default", "eu-west-1 – Europe (Ireland)" }));
 
-        Assert.That(Entered("eu-west-1 – Europe (Ireland)"), Is.EqualTo("eu-west-1"));
-        Assert.That(Entered(" xx-newplace-1 "), Is.EqualTo("xx-newplace-1"));
-        Assert.That(converter.ConvertToString(property.GetValue(connection)), Is.EqualTo("xx-newplace-1"));
-        Assert.That(Entered("Default"), Is.Empty);
+        property.SetValue(connection, converter.ConvertFromString(context, "eu-west-1 – Europe (Ireland)"));
+        Assert.That(Stored(connection), Is.EqualTo("eu-west-1"));
+        Assert.That(() => converter.ConvertFromString(context, "xx-newplace-1"), Throws.TypeOf<NotSupportedException>());
+
+        property.SetValue(connection, converter.ConvertFromString(context, "Default"));
         Assert.That(connection.TryGetPluginProperty(LegacyPluginDataMigrator.AwsRegionKey, out _), Is.False);
+    }
 
-        string Entered(string text)
+    // From an old file or a shared database, or the user removed it from the list.
+    [Test]
+    public void ARegionThatIsNotOnTheListStaysInTheConnectionAsOther()
+    {
+        ConnectionInfo connection = new();
+        connection.SetPluginProperty(LegacyPluginDataMigrator.AwsRegionKey, "xx-Removed-1");
+        PropertyDescriptor property = RegionProperty();
+        Context context = new(connection);
+
+        Assert.That(property.Converter.ConvertToString(context, property.GetValue(connection)), Is.EqualTo("xx-Removed-1 – other"));
+        Assert.That(Offered(property.Converter, context), Is.EqualTo(new[] { "Default", "eu-west-1 – Europe (Ireland)", "xx-Removed-1 – other" }));
+
+        property.SetValue(connection, property.Converter.ConvertFromString(context, "xx-Removed-1 – other"));
+        Assert.That(Stored(connection), Is.EqualTo("xx-Removed-1"));
+        Assert.That(Offered(property.Converter, new Context(new ConnectionInfo())), Has.None.Contain("Removed"), "on the list of another connection");
+    }
+
+    [Test]
+    public void TheRegionsOfTheUserAreReadFromOneSetting()
+    {
+        (string, string)[] regions = [("xx-newplace-1", "Town = a; b"), ("xx-newplace-2", "")];
+
+        Assert.That(AwsRegions.ReadCustom(AwsRegions.WriteCustom(regions)), Is.EqualTo(new[] { ("xx-newplace-1", "Town = a, b"), ("xx-newplace-2", "") }));
+        Assert.That(AwsRegions.ReadCustom("XX-Newplace-1=a;xx-newplace-1=twice;eu-central-1=known;example.com/;;"), Is.EqualTo(new[] { ("xx-newplace-1", "a") }));
+        Assert.That(AwsRegions.ReadCustom(null), Is.Empty);
+    }
+
+    [Test]
+    [Apartment(ApartmentState.STA)]
+    public void TheDialogAddsOnlyNewRegionsWithAValidCode()
+    {
+        using FrmAwsRegions dialog = new([("xx-old-1", "")]);
+
+        Enter("example.com/", "");
+        Assert.That(dialog.lblError.Text, Does.Contain("example.com/"));
+        Enter("eu-central-1", "");
+        Assert.That(dialog.lblError.Text, Does.Contain("eu-central-1"));
+        Enter("xx-old-1", "again");
+        Assert.That(dialog.Regions, Is.EqualTo(new[] { ("xx-old-1", "") }));
+
+        Enter(" XX-new-1 ", " New place ");
+        Assert.That(dialog.lblError.Text, Is.Empty);
+        Assert.That(dialog.lstRegions.Items, Is.EqualTo(new[] { "xx-old-1", "xx-new-1 – New place" }));
+
+        dialog.lstRegions.SelectedIndex = 0;
+        dialog.RemoveRegion();
+        Assert.That(dialog.Regions, Is.EqualTo(new[] { ("xx-new-1", "New place") }));
+
+        void Enter(string code, string name)
         {
-            property.SetValue(connection, converter.ConvertFromString(text));
-            return connection.GetPluginProperty(LegacyPluginDataMigrator.AwsRegionKey);
+            (dialog.txtCode.Text, dialog.txtName.Text) = (code, name);
+            dialog.AddRegion();
+        }
+    }
+
+    // The settings of the program go to a newer version and to the settings database by this class.
+    [Test]
+    public void TheRegionsOfTheUserAreCarriedOverWithTheOtherSettings()
+    {
+        string before = Settings.Default.CustomAwsRegions;
+        try
+        {
+            Settings.Default.CustomAwsRegions = "xx-newplace-1=New place";
+            ISettingsStore store = Substitute.For<ISettingsStore>();
+
+            LegacySettingsMigrator.MigrateAll(store);
+
+            store.Received(1).Set<string>("Settings", "CustomAwsRegions", "xx-newplace-1=New place");
+        }
+        finally
+        {
+            Settings.Default.CustomAwsRegions = before;
         }
     }
 
@@ -105,43 +173,81 @@ public class Ec2RegionTests
             .GetPluginProperty(LegacyPluginDataMigrator.AwsRegionKey);
     }
 
-    [TestCase("us-west-2 – US West (Oregon)", "us-west-2")]
-    [TestCase("XX-newplace-1", "xx-newplace-1")]
-    [TestCase("", "eu-central-1")]
-    [TestCase("not a region", "eu-west-1")] // refused, the saved one stays
+    [Test]
     [Apartment(ApartmentState.STA)]
-    public void TheDefaultRegionIsSetInTheOptions(string entered, string expected)
+    public void TheDefaultRegionAndTheOnesOfTheUserAreSetInTheOptions()
     {
-        string setting = Settings.Default.ConDefaultEC2Region;
+        (string region, string custom) = (Settings.Default.ConDefaultEC2Region, Settings.Default.CustomAwsRegions);
         string ofDefaultConnection = DefaultConnectionInfo.Instance.EC2Region;
-        Func<string> configured = AwsRegions.ConfiguredDefault;
+        (Func<string> configured, Func<string> configuredCustom) = (AwsRegions.ConfiguredDefault, AwsRegions.ConfiguredCustom);
         try
         {
             ConnectorQuestions.Register();
             Settings.Default.ConDefaultEC2Region = "eu-west-1";
-            using (ConnectionsPage page = new())
-            {
-                page.LoadSettings();
-                Assert.That(page.cboAwsRegion.Text, Does.StartWith("eu-west-1 – "));
-                page.cboAwsRegion.Text = entered;
-                page.SaveSettings();
-            }
+            Settings.Default.CustomAwsRegions = "";
 
-            using ConnectionsPage reopened = new();
-            reopened.LoadSettings();
-            Assert.Multiple(() =>
+            Change(page =>
             {
-                Assert.That(AwsRegions.Default, Is.EqualTo(expected));
-                Assert.That(DefaultConnectionInfo.Instance.EC2Region, Is.EqualTo(entered == "not a region" ? ofDefaultConnection : expected));
-                Assert.That(AwsRegions.Parse(reopened.cboAwsRegion.Text), Is.EqualTo(expected));
+                Assert.That(page.cboAwsRegion.DropDownStyle, Is.EqualTo(ComboBoxStyle.DropDownList));
+                Assert.That(page.cboAwsRegion.Text, Does.StartWith("eu-west-1 – "));
+                Assert.That(page.cboAwsRegion.Items, Has.Count.EqualTo(AwsRegions.Known.Count));
+                page.EditAwsRegions = _ => [("xx-newplace-1", "New place")];
+                page.btnAwsRegions.PerformClick();
+                Assert.That(page.cboAwsRegion.Text, Does.StartWith("eu-west-1 – "), "the choice stays");
+                page.cboAwsRegion.SelectedItem = "xx-newplace-1 – New place";
             });
+            Assert.That((AwsRegions.Default, DefaultConnectionInfo.Instance.EC2Region), Is.EqualTo(("xx-newplace-1", "xx-newplace-1")));
+            Assert.That(AwsRegions.Custom, Is.EqualTo(new[] { ("xx-newplace-1", "New place") }));
+
+            // A removed region stays the default one until another is chosen.
+            Change(page =>
+            {
+                page.EditAwsRegions = _ => [];
+                page.btnAwsRegions.PerformClick();
+                Assert.That(page.cboAwsRegion.Text, Is.EqualTo(string.Format(Language.Ec2RegionOther, "xx-newplace-1")));
+            });
+            Assert.That(AwsRegions.Custom, Is.Empty);
+            Assert.That(AwsRegions.Default, Is.EqualTo("xx-newplace-1"));
         }
         finally
         {
-            Settings.Default.ConDefaultEC2Region = setting;
+            (Settings.Default.ConDefaultEC2Region, Settings.Default.CustomAwsRegions) = (region, custom);
             DefaultConnectionInfo.Instance.EC2Region = ofDefaultConnection;
-            AwsRegions.ConfiguredDefault = configured;
+            (AwsRegions.ConfiguredDefault, AwsRegions.ConfiguredCustom) = (configured, configuredCustom);
             FrmMain.Default.tmrAutoSave.Enabled = false;
         }
+
+        static void Change(Action<ConnectionsPage> change)
+        {
+            using ConnectionsPage page = new();
+            using Form window = new();
+            window.Controls.Add(page);
+            window.Show(); // a button that is not shown cannot be clicked
+            page.LoadSettings();
+            change(page);
+            page.SaveSettings();
+        }
+    }
+
+    private static PropertyDescriptor RegionProperty() => new PluginConnectionPropertyDescriptor(new ConnectionPropertyDefinition
+    {
+        Key = LegacyPluginDataMigrator.AwsRegionKey, Category = "AWS", DisplayName = "EC2 region", UnlistedChoiceText = "{0} – other",
+        Choices = [new PluginPropertyChoice("", "Default"), new PluginPropertyChoice("eu-west-1", "eu-west-1 – Europe (Ireland)")]
+    });
+
+    private static string[] Offered(TypeConverter converter, ITypeDescriptorContext context) =>
+        converter.GetStandardValues(context)!.Cast<string>().Select(value => converter.ConvertToString(context, value)).ToArray();
+
+    private static string Stored(ConnectionInfo connection) => connection.GetPluginProperty(LegacyPluginDataMigrator.AwsRegionKey);
+
+    /// <summary>What the property grid passes to the converter.</summary>
+    private sealed class Context(ConnectionInfo connection) : ITypeDescriptorContext
+    {
+        public IContainer Container => null;
+        public object Instance => connection;
+        public PropertyDescriptor PropertyDescriptor => null;
+        public object GetService(Type serviceType) => null;
+        public void OnComponentChanged() { }
+        public bool OnComponentChanging() => true;
     }
 }

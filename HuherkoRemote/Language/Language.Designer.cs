@@ -2663,6 +2663,24 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Own AWS regions....
+        /// </summary>
+        internal static string Ec2CustomRegions {
+            get {
+                return ResourceManager.GetString("Ec2CustomRegions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add a region that is not on the list of the program. Removing one does not change the connections that use it..
+        /// </summary>
+        internal static string Ec2CustomRegionsHelp {
+            get {
+                return ResourceManager.GetString("Ec2CustomRegionsHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Default AWS region (EC2).
         /// </summary>
         internal static string Ec2DefaultRegionOption {
@@ -2708,6 +2726,15 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Code, such as eu-central-1:.
+        /// </summary>
+        internal static string Ec2RegionCode {
+            get {
+                return ResourceManager.GetString("Ec2RegionCode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Default: {0}.
         /// </summary>
         internal static string Ec2RegionDefault {
@@ -2717,7 +2744,7 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The AWS region of the instance. Choose one or type the code of another one. If empty, the default region in Options > Connections applies..
+        ///   Looks up a localized string similar to The AWS region of the instance. The default region and your own regions are set in Options > Connections..
         /// </summary>
         internal static string Ec2RegionHelp {
             get {
@@ -2735,11 +2762,29 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to &quot;{0}&quot; is not the code of an AWS region, such as eu-central-1. The default region stays {1}..
+        ///   Looks up a localized string similar to &quot;{0}&quot; is not the code of an AWS region, such as eu-central-1..
         /// </summary>
         internal static string Ec2RegionInvalidOption {
             get {
                 return ResourceManager.GetString("Ec2RegionInvalidOption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The region {0} is already on the list..
+        /// </summary>
+        internal static string Ec2RegionListed {
+            get {
+                return ResourceManager.GetString("Ec2RegionListed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Name (optional):.
+        /// </summary>
+        internal static string Ec2RegionName {
+            get {
+                return ResourceManager.GetString("Ec2RegionName", resourceCulture);
             }
         }
         
@@ -2749,6 +2794,15 @@ namespace HuherkoRemote.Resources.Language {
         internal static string Ec2RegionNoServer {
             get {
                 return ResourceManager.GetString("Ec2RegionNoServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} – other.
+        /// </summary>
+        internal static string Ec2RegionOther {
+            get {
+                return ResourceManager.GetString("Ec2RegionOther", resourceCulture);
             }
         }
         
