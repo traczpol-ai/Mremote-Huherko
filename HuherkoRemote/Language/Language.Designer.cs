@@ -880,6 +880,15 @@ namespace HuherkoRemote.Resources.Language {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to PuTTY sessions that were not imported, because their connection type is not supported: {0}
+        /// </summary>
+        internal static string PuttyImportSessionsSkipped {
+            get {
+                return ResourceManager.GetString("PuttyImportSessionsSkipped", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Wake up (Wake-on-LAN).
         /// </summary>
         internal static string WakeOnLan {

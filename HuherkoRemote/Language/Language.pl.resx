@@ -3171,6 +3171,9 @@ Kanał nocny obejmuje wersje alfa, beta i RC (gotowe do wydania).</value>
   <data name="PuttyHostnameIsOption" xml:space="preserve">
     <value>Połączenie anulowane: nazwa hosta nie może zaczynać się od „-”, bo PuTTY odczytałby ją jako opcję.</value>
   </data>
+  <data name="PuttyImportSessionsSkipped" xml:space="preserve">
+    <value>Sesje PuTTY, których nie zaimportowano, bo ich typ połączenia nie jest obsługiwany: {0}</value>
+  </data>
   <data name="PuttyLocalOptionsQuestion" xml:space="preserve">
     <value>Połączenie „{0}” ma opcje PuTTY, które uruchamiają program lub zapisują plik na tym komputerze:{1}{1}{2}{1}{1}Cudzy plik połączeń może w ten sposób uruchomić kod. Zezwolić na nie do zamknięcia Huherko Remote?</value>
   </data>
