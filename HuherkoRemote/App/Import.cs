@@ -22,6 +22,7 @@ namespace HuherkoRemote.App
                 using (OpenFileDialog openFileDialog = new())
                 {
                     openFileDialog.CheckFileExists = true;
+                    openFileDialog.RestoreDirectory = true;
                     openFileDialog.InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.Personal);
                     openFileDialog.Multiselect = true;
 
@@ -64,6 +65,7 @@ namespace HuherkoRemote.App
                     using (OpenFileDialog openFileDialog = new())
                     {
                         openFileDialog.CheckFileExists = true;
+                        openFileDialog.RestoreDirectory = true;
                         openFileDialog.InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.Personal);
                         openFileDialog.Multiselect = false;
 
@@ -82,7 +84,7 @@ namespace HuherkoRemote.App
             }
             catch (Exception ex)
             {
-                Runtime.MessageCollector.AddExceptionMessage("App.Import.ImportFromRemoteDesktopManagerCsv() failed.", ex);
+                Runtime.MessageCollector.AddExceptionMessage("App.Import.ImportFromRemoteDesktopManagerCsv() failed.", ex, logOnly: false);
             }
         }
 

@@ -314,6 +314,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             saveFileDialogLogging.Filter = @"Log file|*.log";
             saveFileDialogLogging.InitialDirectory = currentDirectory;
             saveFileDialogLogging.FileName = currentFile;
+            saveFileDialogLogging.RestoreDirectory = true;
             DialogResult dialogResult = saveFileDialogLogging.ShowDialog();
             if (dialogResult != DialogResult.OK) return;
             textBoxLogPath.Text = saveFileDialogLogging.FileName;
@@ -398,7 +399,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
                 // Use ProcessStartInfo with ArgumentList for better security
                 var startInfo = new ProcessStartInfo
                 {
-                    FileName = "notepad.exe",
+                    FileName = SystemPrograms.Notepad,
                     UseShellExecute = false
                 };
                 startInfo.ArgumentList.Add(path);
@@ -429,7 +430,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
                 // Explorer expects /select,"path" as a single argument
                 var startInfo = new ProcessStartInfo
                 {
-                    FileName = "explorer.exe",
+                    FileName = SystemPrograms.Explorer,
                     UseShellExecute = false
                 };
                 startInfo.ArgumentList.Add("/select,");

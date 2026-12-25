@@ -36,7 +36,7 @@ be read. `InterchangeWithMRemoteTests` and the tests of each format check them.
 | Name | Reason |
 |-|-|
 | `confCons.xml`, its XML namespace `http://mremoteng.org` with the prefix `mrng`, and its versions | mRemoteNG reads and writes the same files |
-| Tables, columns and version of the SQL database | Shared databases |
+| Tables and columns of the SQL database, but see [Shared SQL databases](#shared-sql-databases) | Shared databases |
 | The default encryption key and the entropy texts of DPAPI (`mRemoteNG option password`, `mRemoteNG registry password`) | Every stored password depends on them |
 | The keys `mRp.<plugin>.*` for data of plugins, and the plugin IDs `mRp.<plugin>` | They are in connections files, the list of disabled plugins and the panels chosen for plugins |
 | The icon names `mRemoteNG` (the default) and `mRemote` | The attribute `Icon` of each connection |
@@ -63,6 +63,19 @@ All other values stay as they are. The import from mRemoteNG 1.76 works as befor
 The portable edition copies `mRemoteNG.settings` and the files `mremoteng.*` that are beside it, unless it has options already.
 
 Data stored in Windows with DPAPI stays readable, because it belongs to the user account and not to a program or folder.
+
+## Shared SQL databases
+
+Huherko Remote 1.78.3 adds columns to the table `tblCons` in SQL Server and MySQL and sets the version of the database from 3.3 to 3.3.1.
+They store what was lost before: the external credential provider and the ID of its secret, the settings for Vault, the access token
+and the credential provider of the RD Gateway, colors, environment tags, the network type and the redirection server name. Nothing
+that is there is changed or deleted. It happens when the first user with permission to change tables opens the database.
+
+From then on, mRemoteNG and earlier builds of Huherko Remote can still load the connections, but they refuse to save to this database
+and say so. This is on purpose: they do not read the ID of the secret and would delete it with every save. So **update all
+users of a shared database at the same time**, and make a backup of the database first. There is no way back other than that backup.
+
+Values that were lost before have to be entered once more.
 
 ## Policies
 

@@ -457,6 +457,10 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
             if (!IsHandleCreated)
                 CreateHandle();
             SetObjects(GetTreeRoots(newModel));
+            // The list before this one must not stay in memory. A shared database is loaded again after every change.
+            HashSet<object> present = ForgetRemovedBranches();
+            _containersExpandedByFilter.RemoveWhere(container => !present.Contains(container));
+            _connectionTreeSearchTextFilter.SpecialInclusionList.RemoveAll(node => !present.Contains(node));
             RegisterModelUpdateHandlers(newModel);
             NodeSearcher = new NodeSearcher(newModel);
             ExecutePostSetupActions();

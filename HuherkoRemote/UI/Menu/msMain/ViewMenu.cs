@@ -183,6 +183,8 @@ namespace HuherkoRemote.UI.Menu
         public void ApplyLanguage()
         {
             Text = Language._View;
+            _mMenViewFileMenu.Text = Language.FileMenu;
+            _mMenReconnectAll.Text = Language.ReconnectAllConnections;
             _mMenViewAddConnectionPanel.Text = Language.AddConnectionPanel;
             _mMenViewConnectionPanels.Text = Language.ConnectionPanels;
             _mMenViewErrorsAndInfos.Text = Language.Notifications;

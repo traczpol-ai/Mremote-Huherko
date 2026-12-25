@@ -99,6 +99,16 @@ public class Ec2ClientTests
             Is.EqualTo(new[] { "", "&NextToken=a%2Bb%2Fc%3D", "&NextToken=second" }));
     }
 
+    [Test]
+    public async Task APageThatRefersToAnEarlierOneEndsTheLookup()
+    {
+        _server.Answer(Page(Instance("i-1", 16), "a")).Answer(Page(Instance("i-2", 16), "b")).Answer(Page(Instance("i-3", 16), "a"));
+        using Ec2Client client = Client();
+
+        Assert.That((await Assert.ThrowsAsync<Ec2Exception>(client.DescribeInstancesAsync))!.Message, Does.Contain("already read"));
+        Assert.That(_server.Requests, Has.Count.EqualTo(3));
+    }
+
     [TestCase("eu-central-1", "ec2.eu-central-1.amazonaws.com")]
     [TestCase("us-gov-west-1", "ec2.us-gov-west-1.amazonaws.com")]
     [TestCase("cn-north-1", "ec2.cn-north-1.amazonaws.com.cn")]

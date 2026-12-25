@@ -153,6 +153,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
                 openFileDialog.Filter = $@"{Language.FilterApplication}|*.exe|{Language.FilterAll}|*.*";
                 openFileDialog.FileName = Path.GetFileName(GeneralAppInfo.PuttyPath);
                 openFileDialog.CheckFileExists = true;
+                openFileDialog.RestoreDirectory = true;
                 openFileDialog.Multiselect = false;
 
                 if (openFileDialog.ShowDialog() != DialogResult.OK) return;

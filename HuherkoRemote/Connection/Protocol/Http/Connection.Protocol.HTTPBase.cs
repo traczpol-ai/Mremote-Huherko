@@ -8,7 +8,6 @@ using HuherkoRemote.UI.Tabs;
 using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 using System.Windows.Forms.VisualStyles;
-using System.IO;
 using System.Threading.Tasks;
 
 
@@ -39,11 +38,7 @@ namespace HuherkoRemote.Connection.Protocol.Http
                 {
                     // Create a unique user data folder for each WebView2 instance
                     // This prevents session sharing between multiple HTTP/HTTPS connections
-                    _userDataFolder = Path.Combine(
-                        Path.GetTempPath(),
-                        "HuherkoRemote_WebView2",
-                        Guid.NewGuid().ToString()
-                    );
+                    _userDataFolder = BrowserProfileFolder.Create();
                     
                     Control = new Microsoft.Web.WebView2.WinForms.WebView2()
                     {
@@ -198,29 +193,7 @@ namespace HuherkoRemote.Connection.Protocol.Http
         {
             try
             {
-                string strHost = InterfaceControl.Info.Hostname;
-
-                if (InterfaceControl.Info.Port != defaultPort)
-                {
-                    if (strHost.EndsWith("/"))
-                    {
-                        strHost = strHost[..^1];
-                    }
-
-                    if (strHost.Contains(httpOrS + "://") == false)
-                    {
-                        strHost = httpOrS + "://" + strHost;
-                    }
-
-                    strHost = strHost + ":" + InterfaceControl.Info.Port;
-                }
-                else
-                {
-                    if (strHost.Contains(httpOrS + "://") == false)
-                        strHost = httpOrS + "://" + strHost;
-                }
-
-                return strHost;
+                return HttpAddress.Build(httpOrS, InterfaceControl.Info.Hostname, InterfaceControl.Info.Port, defaultPort);
             }
             catch (Exception ex)
             {
@@ -287,75 +260,23 @@ namespace HuherkoRemote.Connection.Protocol.Http
 
         public override void Close()
         {
-            try
-            {
-                // Wait for initialization to complete before disposing (non-blocking approach)
-                if (_webView2InitializationTask != null && !_webView2InitializationTask.IsCompleted)
-                {
-                    // Create a continuation to dispose after initialization completes
-                    var cleanupTask = _webView2InitializationTask.ContinueWith(_ => 
-                    {
-                        DisposeWebView2Environment();
-                    }, TaskScheduler.Default); // Use default scheduler to avoid UI thread issues
-                    
-                    // Give it a reasonable time to complete, but don't block indefinitely
-                    // Using a background thread to avoid blocking UI thread
-                    Task.Run(() =>
-                    {
-                        if (!cleanupTask.Wait(TimeSpan.FromSeconds(2)))
-                        {
-                            // Initialization is taking too long, log and continue
-                            Runtime.MessageCollector.AddMessage(HuherkoRemote.Messages.MessageClass.WarningMsg, 
-                                "WebView2 initialization did not complete in time during cleanup");
-                        }
-                    });
-                }
-                else
-                {
-                    DisposeWebView2Environment();
-                }
-            }
-            catch (Exception ex)
-            {
-                Runtime.MessageCollector.AddExceptionStackTrace("Error during HTTPBase cleanup", ex);
-            }
-            
+            // Ends the browser, which happens in the background. The folder can only be deleted after that.
             base.Close();
+            _webView2Environment = null;
+
+            if (!string.IsNullOrEmpty(_userDataFolder))
+                _ = DeleteUserDataFolderAsync(_userDataFolder, _webView2InitializationTask);
         }
 
-        private void DisposeWebView2Environment()
+        private static async Task DeleteUserDataFolderAsync(string folder, Task initialization)
         {
-            try
-            {
-                // There is no Dispose method for CoreWebView2Environment, so just set to null
-                _webView2Environment = null;
-                
-                // Clean up the temporary user data folder
-                if (!string.IsNullOrEmpty(_userDataFolder) && Directory.Exists(_userDataFolder))
-                {
-                    try
-                    {
-                        // Verify the path is within the expected temp directory for safety
-                        string tempPath = Path.GetTempPath();
-                        string fullUserDataPath = Path.GetFullPath(_userDataFolder);
-                        
-                        if (fullUserDataPath.StartsWith(Path.GetFullPath(tempPath), StringComparison.OrdinalIgnoreCase) &&
-                            fullUserDataPath.Contains("HuherkoRemote_WebView2"))
-                        {
-                            Directory.Delete(_userDataFolder, true);
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        // Log but don't throw - cleanup is best effort
-                        Runtime.MessageCollector.AddExceptionStackTrace("Failed to clean up WebView2 user data folder", ex);
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Runtime.MessageCollector.AddExceptionStackTrace("Error disposing WebView2 environment", ex);
-            }
+            // Until then, the browser may still be about to create the folder.
+            if (initialization != null)
+                await Task.WhenAny(initialization, Task.Delay(TimeSpan.FromSeconds(30))).ConfigureAwait(false);
+
+            if (!await BrowserProfileFolder.DeleteWhenUnusedAsync(folder).ConfigureAwait(false))
+                Runtime.MessageCollector.AddMessage(Messages.MessageClass.WarningMsg,
+                    $"The browser still uses its folder {folder}. It will be deleted at the next start.", true);
         }
 
         #endregion

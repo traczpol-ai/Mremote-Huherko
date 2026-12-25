@@ -265,6 +265,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             dataTable.Columns.Add("VmId", typeof(string));
             dataTable.Columns[0].AutoIncrement = true;
             dataTable.Columns.Add("ID", typeof(int));
+            ConnectionColumns.AddTo(dataTable);
         }
 
         private void SetPrimaryKey(DataTable dataTable)
@@ -559,6 +560,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             {
                 _sourcePrimaryKeyDict.Remove(connectionInfo.ConstantID);
             }
+            ConnectionColumns.Write(connectionInfo, dataRow, _saveFilter, text => _cryptographyProvider.Encrypt(text, _encryptionKey));
             bool tmp = IsRowUpdated(connectionInfo, dataRow);
             if (!tmp)
             {
@@ -638,8 +640,6 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             dataRow["UseRestrictedAdmin"] = connectionInfo.UseRestrictedAdmin;
             dataRow["UseVmId"] = connectionInfo.UseVmId;
             dataRow["UserField"] = connectionInfo.UserField;
-            if (dataRow.Table.Columns.Contains("EnvironmentTags"))
-                dataRow["EnvironmentTags"] = connectionInfo.EnvironmentTags;
             dataRow["Username"] = _saveFilter.SaveUsername ? connectionInfo.Username : "";
             dataRow["VNCAuthMode"] = connectionInfo.VNCAuthMode;
             dataRow["VNCColors"] = connectionInfo.VNCColors;
@@ -653,7 +653,6 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             dataRow["VNCSmartSizeMode"] = connectionInfo.VNCSmartSizeMode;
             dataRow["VNCViewOnly"] = connectionInfo.VNCViewOnly; // TODO: this column can eventually be removed. we now save this property locally
             dataRow["VmId"] = connectionInfo.VmId;
-            dataRow["UserViaAPI"] = connectionInfo.UserViaAPI;
 
             if (_saveFilter.SaveInheritance)
             {
@@ -670,8 +669,6 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
                 dataRow["InheritEnableDesktopComposition"] = connectionInfo.Inheritance.EnableDesktopComposition;
                 dataRow["InheritEnableFontSmoothing"] = connectionInfo.Inheritance.EnableFontSmoothing;
                 dataRow["InheritExtApp"] = connectionInfo.Inheritance.ExtApp;
-                dataRow["InheritExternalCredentialProvider"] = connectionInfo.Inheritance.ExternalCredentialProvider;
-                dataRow["InheritFavorite"] = connectionInfo.Inheritance.Favorite;
                 dataRow["InheritICAEncryptionStrength"] = false;
                 dataRow["InheritIcon"] = connectionInfo.Inheritance.Icon;
                 dataRow["InheritLoadBalanceInfo"] = connectionInfo.Inheritance.LoadBalanceInfo;
@@ -686,12 +683,10 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
                 dataRow["InheritProtocol"] = connectionInfo.Inheritance.Protocol;
                 dataRow["InheritPuttySession"] = connectionInfo.Inheritance.PuttySession;
                 dataRow["InheritRDGatewayDomain"] = connectionInfo.Inheritance.RDGatewayDomain;
-                dataRow["InheritRDGatewayExternalCredentialProvider"] = connectionInfo.Inheritance.RDGatewayExternalCredentialProvider;
                 dataRow["InheritRDGatewayHostname"] = connectionInfo.Inheritance.RDGatewayHostname;
                 dataRow["InheritRDGatewayPassword"] = connectionInfo.Inheritance.RDGatewayPassword;
                 dataRow["InheritRDGatewayUsageMethod"] = connectionInfo.Inheritance.RDGatewayUsageMethod;
                 dataRow["InheritRDGatewayUseConnectionCredentials"] = connectionInfo.Inheritance.RDGatewayUseConnectionCredentials;
-                dataRow["InheritRDGatewayUserViaAPI"] = connectionInfo.Inheritance.RDGatewayUserViaAPI;
                 dataRow["InheritRDGatewayUsername"] = connectionInfo.Inheritance.RDGatewayUsername;
                 dataRow["InheritRDPAlertIdleTimeout"] = connectionInfo.Inheritance.RDPAlertIdleTimeout;
                 dataRow["InheritRDPAuthenticationLevel"] = connectionInfo.Inheritance.RDPAuthenticationLevel;
@@ -720,9 +715,6 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
                 dataRow["InheritUseRestrictedAdmin"] = connectionInfo.Inheritance.UseRestrictedAdmin;
                 dataRow["InheritUseVmId"] = connectionInfo.Inheritance.UseVmId;
                 dataRow["InheritUserField"] = connectionInfo.Inheritance.UserField;
-                if (dataRow.Table.Columns.Contains("InheritEnvironmentTags"))
-                    dataRow["InheritEnvironmentTags"] = connectionInfo.Inheritance.EnvironmentTags;
-                dataRow["InheritUserViaAPI"] = connectionInfo.Inheritance.UserViaAPI;
                 dataRow["InheritUsername"] = connectionInfo.Inheritance.Username;
                 dataRow["InheritVNCAuthMode"] = connectionInfo.Inheritance.VNCAuthMode;
                 dataRow["InheritVNCColors"] = connectionInfo.Inheritance.VNCColors;
@@ -736,7 +728,6 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
                 dataRow["InheritVNCSmartSizeMode"] = connectionInfo.Inheritance.VNCSmartSizeMode;
                 dataRow["InheritVNCViewOnly"] = connectionInfo.Inheritance.VNCViewOnly;
                 dataRow["InheritVmId"] = connectionInfo.Inheritance.VmId;
-                dataRow["UserViaAPI"] = connectionInfo.UserViaAPI;
                 dataRow["InheritCacheBitmaps"] = connectionInfo.Inheritance.CacheBitmaps;
             }
             else
@@ -754,8 +745,6 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
                 dataRow["InheritEnableDesktopComposition"] = false;
                 dataRow["InheritEnableFontSmoothing"] = false;
                 dataRow["InheritExtApp"] = false;
-                dataRow["InheritExternalCredentialProvider"] = false;
-                dataRow["InheritFavorite"] = false;
                 dataRow["InheritICAEncryptionStrength"] = false;
                 dataRow["InheritIcon"] = false;
                 dataRow["InheritLoadBalanceInfo"] = false;
@@ -769,12 +758,10 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
                 dataRow["InheritProtocol"] = false;
                 dataRow["InheritPuttySession"] = false;
                 dataRow["InheritRDGatewayDomain"] = false;
-                dataRow["InheritRDGatewayExternalCredentialProvider"] = false;
                 dataRow["InheritRDGatewayHostname"] = false;
                 dataRow["InheritRDGatewayPassword"] = false;
                 dataRow["InheritRDGatewayUsageMethod"] = false;
                 dataRow["InheritRDGatewayUseConnectionCredentials"] = false;
-                dataRow["InheritRDGatewayUserViaAPI"] = false;
                 dataRow["InheritRDGatewayUsername"] = false;
                 dataRow["InheritRDPAlertIdleTimeout"] = false;
                 dataRow["InheritRDPAuthenticationLevel"] = false;
@@ -801,9 +788,6 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
                 dataRow["InheritUseRCG"] = false;
                 dataRow["InheritUseRestrictedAdmin"] = false;
                 dataRow["InheritUserField"] = false;
-                if (dataRow.Table.Columns.Contains("InheritEnvironmentTags"))
-                    dataRow["InheritEnvironmentTags"] = false;
-                dataRow["InheritUserViaAPI"] = false;
                 dataRow["InheritUsername"] = false;
                 dataRow["InheritVNCAuthMode"] = false;
                 dataRow["InheritVNCColors"] = false;
@@ -817,7 +801,6 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
                 dataRow["InheritVNCSmartSizeMode"] = false;
                 dataRow["InheritVNCViewOnly"] = false;
                 dataRow["InheritCacheBitmaps"] = false;
-                dataRow["UserViaAPI"] = "";
             }
 
             if (isNewRow) _dataTable.Rows.Add(dataRow);

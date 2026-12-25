@@ -568,7 +568,8 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             {
                 Filter = "SQL files (*.sql)|*.sql|All files (*.*)|*.*",
                 FileName = "options_schema.sql",
-                Title = "Export Options Schema"
+                Title = "Export Options Schema",
+                RestoreDirectory = true
             };
 
             if (saveDialog.ShowDialog() != DialogResult.OK)
@@ -604,7 +605,8 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             using OpenFileDialog openDialog = new()
             {
                 Filter = "SQL files (*.sql)|*.sql|All files (*.*)|*.*",
-                Title = "Import Options Schema"
+                Title = "Import Options Schema",
+                RestoreDirectory = true
             };
 
             if (openDialog.ShowDialog() != DialogResult.OK)

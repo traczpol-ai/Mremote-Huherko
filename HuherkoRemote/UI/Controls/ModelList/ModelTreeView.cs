@@ -129,6 +129,28 @@ namespace HuherkoRemote.UI.Controls.ModelList
             UpdateRows();
         }
 
+        /// <summary>
+        /// Forgets which branches were expanded if they are no longer in the tree. Otherwise they stay in memory as long as
+        /// the tree, with everything they lead to.
+        /// </summary>
+        /// <returns>All objects of the tree, also those in collapsed branches.</returns>
+        protected HashSet<object> ForgetRemovedBranches()
+        {
+            HashSet<object> present = new(ReferenceEqualityComparer.Instance);
+            foreach (object root in _roots)
+                Add(root);
+            _expanded.IntersectWith(present);
+            return present;
+
+            void Add(object model)
+            {
+                if (!present.Add(model))
+                    return;
+                foreach (object child in ChildrenGetter(model))
+                    Add(child);
+            }
+        }
+
         public override void RefreshObjects(IEnumerable<object> modelObjects)
         {
             if (InvokeRequired)

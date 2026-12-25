@@ -1,5 +1,6 @@
 using System.IO;
 using System.Xml;
+using HuherkoRemote.Resources.Language;
 
 namespace HuherkoRemote.Security
 {
@@ -8,6 +9,12 @@ namespace HuherkoRemote.Security
     /// </summary>
     public static class SecureXmlHelper
     {
+        /// <summary>
+        /// The deepest nesting of elements that is read. The folders of a document are walked recursively, and a
+        /// stack overflow would end the program with all its sessions.
+        /// </summary>
+        internal const int MaxDepth = 256;
+
         /// <summary>
         /// Creates an XmlDocument with secure settings that prevent XXE attacks
         /// </summary>
@@ -26,8 +33,10 @@ namespace HuherkoRemote.Security
         /// </summary>
         /// <param name="xmlContent">The XML content to load</param>
         /// <returns>An XmlDocument with the loaded content</returns>
+        /// <exception cref="XmlException">The content is not XML, or its elements are nested too deeply.</exception>
         public static XmlDocument LoadXmlFromString(string xmlContent)
         {
+            ThrowIfTooDeep(xmlContent, ConformanceLevel.Document);
             XmlReaderSettings settings = CreateSecureReaderSettings();
             using (StringReader stringReader = new StringReader(xmlContent))
             using (XmlReader reader = XmlReader.Create(stringReader, settings))
@@ -43,14 +52,42 @@ namespace HuherkoRemote.Security
         /// </summary>
         /// <param name="filePath">The path to the XML file</param>
         /// <returns>An XmlDocument with the loaded content</returns>
+        /// <exception cref="XmlException">The content is not XML, or its elements are nested too deeply.</exception>
         public static XmlDocument LoadXmlFromFile(string filePath)
         {
             XmlReaderSettings settings = CreateSecureReaderSettings();
+            using (XmlReader reader = XmlReader.Create(filePath, settings))
+                ThrowIfTooDeep(reader);
+
             using (XmlReader reader = XmlReader.Create(filePath, settings))
             {
                 XmlDocument xmlDocument = CreateSecureXmlDocument();
                 xmlDocument.Load(reader);
                 return xmlDocument;
+            }
+        }
+
+        /// <summary>
+        /// Checks content that is about to become a part of a document. It may have several top elements, or none.
+        /// </summary>
+        /// <exception cref="XmlException">The content is not XML, or its elements are nested too deeply.</exception>
+        internal static void ThrowIfFragmentTooDeep(string xmlContent) => ThrowIfTooDeep(xmlContent, ConformanceLevel.Fragment);
+
+        private static void ThrowIfTooDeep(string xmlContent, ConformanceLevel conformanceLevel)
+        {
+            XmlReaderSettings settings = CreateSecureReaderSettings();
+            settings.ConformanceLevel = conformanceLevel;
+            using StringReader stringReader = new(xmlContent);
+            using XmlReader reader = XmlReader.Create(stringReader, settings);
+            ThrowIfTooDeep(reader);
+        }
+
+        private static void ThrowIfTooDeep(XmlReader reader)
+        {
+            while (reader.Read())
+            {
+                if (reader.Depth > MaxDepth)
+                    throw new XmlException(string.Format(Language.XmlTooDeep, MaxDepth));
             }
         }
 
