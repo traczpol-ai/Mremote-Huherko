@@ -6,10 +6,6 @@ on:
   schedule:
     - cron: '23 1 * * *'
   workflow_dispatch:
-  # TEMPORARY, only to try the workflow on its branch
-  push:
-    branches:
-      - ci/scheduled-checks
 
 permissions:
   contents: read
@@ -24,6 +20,6 @@ jobs:
     name: Validate
     uses: ./.github/workflows/Validate.yml
     with:
-      fuzz-iterations: '5000'
+      fuzz-iterations: '20000'
       # Other inputs every night. The log names the seed, which repeats a failure.
       fuzz-seed: ${{ format('{0}', github.run_number) }}
