@@ -100,13 +100,14 @@ namespace HuherkoRemote.Connection
                     }
                 }
 
-                StartPreConnectionExternalApp(connectionInfo);
-
                 if (!force.HasFlag(ConnectionInfo.Force.DoNotJump))
                 {
                     if (SwitchToOpenConnection(connectionInfo))
                         return;
                 }
+
+                // Only for a new session: the tool can start a VPN client, for example.
+                StartPreConnectionExternalApp(connectionInfo);
 
                 ProtocolFactory protocolFactory = new();
                 string connectionPanel = SetConnectionPanel(connectionInfo, force);
