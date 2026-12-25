@@ -436,7 +436,7 @@
     <value>Połączony protokół zdarzeń</value>
   </data>
   <data name="ConnectionEventConnectedDetail" xml:space="preserve">
-    <value>Połączenie "{0}" przez "{1}" ustanowione przez użytkownika "{2}" (Opis: "{3}"; Pole użytkownika: {4})</value>
+    <value>Połączenie "{0}" przez "{1}" ustanowione przez użytkownika "{2}"</value>
   </data>
   <data name="ConnectionFailed" xml:space="preserve">
     <value>Połączenie nie powiodło się!</value>

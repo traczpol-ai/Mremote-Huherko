@@ -34,6 +34,9 @@ namespace HuherkoRemote.Config.Settings
         }
 
 
+        // Without the arguments, which can contain a password.
+        internal static string LogText(ExternalTool tool) => $"Adding External App: {tool.DisplayName} {tool.FileName}";
+
         public void LoadExternalAppsFromXML()
         {
 #if !PORTABLE
@@ -102,7 +105,7 @@ namespace HuherkoRemote.Config.Settings
                 }
 
                 _messageCollector.AddMessage(MessageClass.InformationMsg,
-                                             $"Adding External App: {extA.DisplayName} {extA.FileName} {extA.Arguments}",
+                                             LogText(extA),
                                              true);
                 Runtime.ExternalToolsService.ExternalTools.Add(extA);
             }
