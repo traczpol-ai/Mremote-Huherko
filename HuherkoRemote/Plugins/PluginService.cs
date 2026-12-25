@@ -21,7 +21,7 @@ public sealed class PluginService
 {
     private readonly Dictionary<string, PluginToolWindow> _openWindows = new(StringComparer.OrdinalIgnoreCase);
     private readonly List<IPlugin> _plugins = [];
-    private PluginContext? _pluginContext;
+    private List<PluginCatalogEntry>? _catalog;
 
     public PluginService()
     {
@@ -89,40 +89,12 @@ public sealed class PluginService
         LoadPlugins();
     }
 
+    /// <summary>
+    /// The plugins found when the plugins were loaded last, including the disabled ones.
+    /// </summary>
     public IReadOnlyCollection<PluginCatalogEntry> GetPluginCatalog()
     {
-        List<PluginCatalogEntry> entries = [];
-        HashSet<string> disabledPluginIds = GetDisabledPluginIds();
-        Version hostVersion = Assembly.GetExecutingAssembly().GetName().Version ?? new Version(0, 0);
-        PluginContext pluginContext = _pluginContext ?? new PluginContext(new PluginConnectionImportService(), new PluginMessageWriter(), new PluginResources());
-
-        foreach (string pluginPath in GetPluginFiles())
-        {
-            App.Runtime.MessageCollector.AddMessage(Messages.MessageClass.InformationMsg, $"Plugin candidate: '{pluginPath}'.", true);
-
-            try
-            {
-                Assembly assembly = AssemblyLoadContext.Default.LoadFromAssemblyPath(pluginPath);
-                App.Runtime.MessageCollector.AddMessage(Messages.MessageClass.InformationMsg, $"Loaded plugin assembly '{pluginPath}' successfully.", true);
-
-                List<IPlugin> discoveredPlugins = DiscoverPlugins(assembly, pluginContext, hostVersion).ToList();
-                App.Runtime.MessageCollector.AddMessage(Messages.MessageClass.InformationMsg, $"Assembly '{pluginPath}' discovered {discoveredPlugins.Count} plugin(s).", true);
-
-                foreach (IPlugin plugin in discoveredPlugins)
-                {
-                    entries.Add(new PluginCatalogEntry(
-                        plugin.Id,
-                        plugin.Id,
-                        plugin.Version?.ToString() ?? string.Empty,
-                        !disabledPluginIds.Contains(plugin.Id)));
-                }
-            }
-            catch (Exception ex)
-            {
-                App.Runtime.MessageCollector.AddExceptionMessage($"Failed to inspect plugin assembly '{pluginPath}'.", ex);
-            }
-        }
-
+        IEnumerable<PluginCatalogEntry> entries = _catalog ?? Scan(GetPluginFiles(), CreatePluginContext()).Catalog;
         return entries
             .GroupBy(entry => entry.PluginId, StringComparer.OrdinalIgnoreCase)
             .Select(group => group.First())
@@ -130,33 +102,62 @@ public sealed class PluginService
             .ToArray();
     }
 
-    public void LoadPlugins()
-    {
-        _plugins.Clear();
-        _pluginContext = new PluginContext(new PluginConnectionImportService(), new PluginMessageWriter(), new PluginResources());
+    public void LoadPlugins() => LoadPlugins(GetPluginFiles());
 
+    internal void LoadPlugins(IEnumerable<string> pluginFiles)
+    {
+        (List<IPlugin> plugins, _catalog) = Scan(pluginFiles, CreatePluginContext());
+        _plugins.Clear();
+        _plugins.AddRange(plugins);
+        _plugins.Sort(ComparePlugins);
+    }
+
+    private static PluginContext CreatePluginContext() =>
+        new(new PluginConnectionImportService(), new PluginMessageWriter(), new PluginResources());
+
+    /// <summary>
+    /// Loads the plugins that are not disabled. Loading a file and creating a plugin already runs its code, so a file whose
+    /// plugins are all disabled is only loaded once, to learn what is in it, and left alone from then on.
+    /// </summary>
+    private (List<IPlugin> Plugins, List<PluginCatalogEntry> Catalog) Scan(IEnumerable<string> pluginFiles, IPluginContext pluginContext)
+    {
+        List<IPlugin> plugins = [];
+        List<PluginCatalogEntry> catalog = [];
         HashSet<string> disabledPluginIds = GetDisabledPluginIds();
+        Dictionary<string, List<PluginCatalogEntry>> disabledFiles = DisabledPluginFiles.Read();
+        foreach (string file in disabledFiles.Keys.Where(file => disabledFiles[file].Any(entry => !disabledPluginIds.Contains(entry.PluginId))).ToArray())
+            disabledFiles.Remove(file);
         Version hostVersion = Assembly.GetExecutingAssembly().GetName().Version ?? new Version(0, 0);
 
-        foreach (string pluginPath in GetPluginFiles())
+        foreach (string pluginPath in pluginFiles)
         {
+            string fileName = Path.GetFileName(pluginPath);
+            if (disabledFiles.TryGetValue(fileName, out List<PluginCatalogEntry>? disabledEntries))
+            {
+                catalog.AddRange(disabledEntries);
+                App.Runtime.MessageCollector.AddMessage(Messages.MessageClass.InformationMsg, $"Not loading '{pluginPath}', because its plugins are disabled.", true);
+                continue;
+            }
+
             try
             {
                 Assembly assembly = AssemblyLoadContext.Default.LoadFromAssemblyPath(pluginPath);
-                foreach (IPlugin plugin in DiscoverPlugins(assembly, _pluginContext, hostVersion))
-                {
-                    if (disabledPluginIds.Contains(plugin.Id))
-                    {
-                        continue;
-                    }
+                List<PluginCatalogEntry> disabledHere = [];
+                IReadOnlyCollection<IPlugin> found = DiscoverPlugins(assembly, pluginContext, hostVersion, disabledPluginIds, disabledHere);
+                catalog.AddRange(disabledHere);
+                if (found.Count == 0 && disabledHere.Count > 0)
+                    disabledFiles[fileName] = disabledHere;
 
-                    if (_plugins.Any(existingPlugin => string.Equals(existingPlugin.Id, plugin.Id, StringComparison.OrdinalIgnoreCase)))
+                foreach (IPlugin plugin in found)
+                {
+                    if (plugins.Any(existingPlugin => string.Equals(existingPlugin.Id, plugin.Id, StringComparison.OrdinalIgnoreCase)))
                     {
                         App.Runtime.MessageCollector.AddMessage(Messages.MessageClass.WarningMsg, $"Skipping duplicate plugin '{plugin.Id}'.", true);
                         continue;
                     }
 
-                    _plugins.Add(plugin);
+                    plugins.Add(plugin);
+                    catalog.Add(CreateEntry(plugin, isEnabled: true));
                     App.Runtime.MessageCollector.AddMessage(Messages.MessageClass.InformationMsg, $"Loaded plugin '{plugin.Id}' {plugin.Version} from '{pluginPath}'.", true);
                 }
             }
@@ -166,10 +167,19 @@ public sealed class PluginService
             }
         }
 
-        _plugins.Sort(ComparePlugins);
+        DisabledPluginFiles.Write(disabledFiles);
+        return (plugins, catalog);
     }
 
-    public IReadOnlyCollection<IPlugin> DiscoverPlugins(Assembly assembly, IPluginContext pluginContext, Version hostVersion)
+    private static PluginCatalogEntry CreateEntry(IPlugin plugin, bool isEnabled) =>
+        new(plugin.Id, plugin.Id, plugin.Version?.ToString() ?? string.Empty, isEnabled);
+
+    public IReadOnlyCollection<IPlugin> DiscoverPlugins(Assembly assembly, IPluginContext pluginContext, Version hostVersion) =>
+        DiscoverPlugins(assembly, pluginContext, hostVersion, [], []);
+
+    /// <param name="disabledFound">Gets the disabled plugins, which are not initialized.</param>
+    private static IReadOnlyCollection<IPlugin> DiscoverPlugins(Assembly assembly, IPluginContext pluginContext, Version hostVersion,
+                                                                HashSet<string> disabledPluginIds, List<PluginCatalogEntry> disabledFound)
     {
         ArgumentNullException.ThrowIfNull(assembly);
         ArgumentNullException.ThrowIfNull(pluginContext);
@@ -194,6 +204,12 @@ public sealed class PluginService
                 if (!PluginCompatibility.IsCompatible(plugin, hostVersion))
                 {
                     App.Runtime.MessageCollector.AddMessage(Messages.MessageClass.WarningMsg, $"Skipping plugin '{plugin.Id}' because it requires host version {plugin.MinimumHostVersion} or newer.", true);
+                    continue;
+                }
+
+                if (disabledPluginIds.Contains(plugin.Id))
+                {
+                    disabledFound.Add(CreateEntry(plugin, isEnabled: false));
                     continue;
                 }
 
