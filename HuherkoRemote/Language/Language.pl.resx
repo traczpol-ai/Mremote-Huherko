@@ -856,6 +856,21 @@ Połączenia zapisane w profilu zostaną zachowane. Pytanie można ponownie wł�
   <data name="LoadFromXmlFailed" xml:space="preserve">
     <value>Import z XML nie powiódł się!</value>
   </data>
+  <data name="XmlTooDeep" xml:space="preserve">
+    <value>Elementy pliku są zagnieżdżone głębiej niż {0} poziomów.</value>
+  </data>
+  <data name="XmlTextBetweenNodes" xml:space="preserve">
+    <value>W pliku połączeń jest tekst w miejscu, w którym mogą być tylko połączenia i foldery.</value>
+  </data>
+  <data name="XmlNodeTypeUnknown" xml:space="preserve">
+    <value>Wpis „{0}” w pliku połączeń ma nieznany typ „{1}”.</value>
+  </data>
+  <data name="XmlNodeNotLoaded" xml:space="preserve">
+    <value>Nie wczytano wpisu „{0}” z pliku połączeń, bo jego typ to {1}.</value>
+  </data>
+  <data name="XmlConnectionHasNodes" xml:space="preserve">
+    <value>Połączenie „{0}” w pliku połączeń zawiera inne wpisy, a może je mieć tylko folder.</value>
+  </data>
   <data name="LocalFile" xml:space="preserve">
     <value>Plik lokalny</value>
   </data>
