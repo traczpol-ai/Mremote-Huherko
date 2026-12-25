@@ -8566,6 +8566,51 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The connection "{0}" in the connections file contains other entries, which only a folder can do.
+        /// </summary>
+        internal static string XmlConnectionHasNodes {
+            get {
+                return ResourceManager.GetString("XmlConnectionHasNodes", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The entry "{0}" in the connections file was not loaded, because its type is {1}.
+        /// </summary>
+        internal static string XmlNodeNotLoaded {
+            get {
+                return ResourceManager.GetString("XmlNodeNotLoaded", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The entry "{0}" in the connections file has the unknown type "{1}".
+        /// </summary>
+        internal static string XmlNodeTypeUnknown {
+            get {
+                return ResourceManager.GetString("XmlNodeTypeUnknown", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The connections file has text where only connections and folders belong.
+        /// </summary>
+        internal static string XmlTextBetweenNodes {
+            get {
+                return ResourceManager.GetString("XmlTextBetweenNodes", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The elements of the file are nested more than {0} levels deep.
+        /// </summary>
+        internal static string XmlTooDeep {
+            get {
+                return ResourceManager.GetString("XmlTooDeep", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Yes.
         /// </summary>
         internal static string Yes {
