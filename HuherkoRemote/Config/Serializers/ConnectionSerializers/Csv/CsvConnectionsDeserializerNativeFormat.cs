@@ -63,6 +63,15 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv
                     headers.Add(header);
                 }
             }
+
+            // Earlier exports named three columns in another order than they wrote them.
+            int first = headers.IndexOf("InheritUserViaAPI");
+            if (first >= 0 && first + 2 < headers.Count && headers[first + 1] == "InheritRedirectAudioCapture" && headers[first + 2] == "InheritRdpVersion")
+            {
+                headers.RemoveAt(first);
+                headers.Insert(first + 2, "InheritUserViaAPI");
+            }
+
             return headers;
         }
 
@@ -141,7 +150,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv
             if (headers.Contains("Color"))
                 connectionRecord.Color = connectionCsv[headers.IndexOf("Color")];
 
-            connectionRecord.Username = headers.Contains("UserViaAPI")
+            connectionRecord.UserViaAPI = headers.Contains("UserViaAPI")
                 ? connectionCsv[headers.IndexOf("UserViaAPI")]
                 : "";
 
@@ -552,6 +561,31 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv
             {
                 connectionRecord.ReplacePluginProperties(PluginConnectionDataSerializer.Deserialize(connectionCsv[headers.IndexOf("PluginData")]));
             }
+            if (headers.Contains("RedirectDiskDrivesCustom"))
+                connectionRecord.RedirectDiskDrivesCustom = connectionCsv[headers.IndexOf("RedirectDiskDrivesCustom")];
+            if (headers.Contains("EC2InstanceId"))
+                connectionRecord.EC2InstanceId = connectionCsv[headers.IndexOf("EC2InstanceId")];
+            if (headers.Contains("EC2Region"))
+                connectionRecord.EC2Region = connectionCsv[headers.IndexOf("EC2Region")];
+            if (headers.Contains("VaultOpenbaoMount"))
+                connectionRecord.VaultOpenbaoMount = connectionCsv[headers.IndexOf("VaultOpenbaoMount")];
+            if (headers.Contains("VaultOpenbaoRole"))
+                connectionRecord.VaultOpenbaoRole = connectionCsv[headers.IndexOf("VaultOpenbaoRole")];
+            if (headers.Contains("VaultOpenbaoSecretEngine") &&
+                Enum.TryParse(connectionCsv[headers.IndexOf("VaultOpenbaoSecretEngine")], out VaultOpenbaoSecretEngine secretEngine))
+                connectionRecord.VaultOpenbaoSecretEngine = secretEngine;
+            if (headers.Contains("RDGatewayAccessToken"))
+                connectionRecord.RDGatewayAccessToken = connectionCsv[headers.IndexOf("RDGatewayAccessToken")];
+            if (headers.Contains("SoundQuality") &&
+                Enum.TryParse(connectionCsv[headers.IndexOf("SoundQuality")], out RDPSoundQuality soundQuality))
+                connectionRecord.SoundQuality = soundQuality;
+            if (headers.Contains("RDPMinutesToIdleTimeout") &&
+                int.TryParse(connectionCsv[headers.IndexOf("RDPMinutesToIdleTimeout")], out int minutesToIdleTimeout))
+                connectionRecord.RDPMinutesToIdleTimeout = minutesToIdleTimeout;
+            if (headers.Contains("RDPAlertIdleTimeout") &&
+                bool.TryParse(connectionCsv[headers.IndexOf("RDPAlertIdleTimeout")], out bool alertIdleTimeout))
+                connectionRecord.RDPAlertIdleTimeout = alertIdleTimeout;
+
             LegacyPluginDataMigrator.Migrate(connectionRecord);
 
             #region Inheritance
