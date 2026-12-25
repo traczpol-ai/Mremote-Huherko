@@ -1592,6 +1592,24 @@ If you run into such an error, please create a new connection file!</value>
   <data name="PuttyPasswordPipeFailed" xml:space="preserve">
     <value>Error serving the password pipe to PuTTY</value>
   </data>
+  <data name="VaultSecretQuestion" xml:space="preserve">
+    <value>Send this secret to this server?</value>
+  </data>
+  <data name="VaultSecretDetails" xml:space="preserve">
+    <value>The connection "{0}" reads a secret from {1} and sends it to a server.{2}{2}Secret: {3}{2}Server: {4}{2}{2}A connections file from someone else can send your secrets to a foreign server this way. If you allow it, this secret and this server are not asked about again.</value>
+  </data>
+  <data name="VaultSecretRefuse" xml:space="preserve">
+    <value>Do not connect</value>
+  </data>
+  <data name="VaultSecretAllow" xml:space="preserve">
+    <value>Allow this secret for this server</value>
+  </data>
+  <data name="VaultSecretAllowAll" xml:space="preserve">
+    <value>Allow the secrets and servers of all connections that are in the list now</value>
+  </data>
+  <data name="VaultSecretRefused" xml:space="preserve">
+    <value>Connection cancelled: the secret was not allowed for {0}.</value>
+  </data>
   <data name="PuttyPasswordPipeTimedOut" xml:space="preserve">
     <value>PuTTY did not read the password pipe in time; the password was not sent.</value>
   </data>

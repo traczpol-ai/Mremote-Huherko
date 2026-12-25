@@ -112,5 +112,17 @@ namespace HuherkoRemote.Properties
                 this["cbCredentialsPageInOptionMenu"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string AllowedVaultSecrets {
+            get {
+                return ((string)(this["AllowedVaultSecrets"]));
+            }
+            set {
+                this["AllowedVaultSecrets"] = value;
+            }
+        }
     }
 }

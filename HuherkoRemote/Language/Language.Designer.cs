@@ -8377,6 +8377,60 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Allow this secret for this server.
+        /// </summary>
+        internal static string VaultSecretAllow {
+            get {
+                return ResourceManager.GetString("VaultSecretAllow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Allow the secrets and servers of all connections that are in the list now.
+        /// </summary>
+        internal static string VaultSecretAllowAll {
+            get {
+                return ResourceManager.GetString("VaultSecretAllowAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The connection &quot;{0}&quot; reads a secret from {1} and sends it to a server.{2}{2}Secret: {3}{2}Server: {4}{2}{2}A connections file from someone else can send your secrets to a foreign server this way. If you allow it, this secret and this server are not asked about again..
+        /// </summary>
+        internal static string VaultSecretDetails {
+            get {
+                return ResourceManager.GetString("VaultSecretDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Send this secret to this server?.
+        /// </summary>
+        internal static string VaultSecretQuestion {
+            get {
+                return ResourceManager.GetString("VaultSecretQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Do not connect.
+        /// </summary>
+        internal static string VaultSecretRefuse {
+            get {
+                return ResourceManager.GetString("VaultSecretRefuse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connection cancelled: the secret was not allowed for {0}..
+        /// </summary>
+        internal static string VaultSecretRefused {
+            get {
+                return ResourceManager.GetString("VaultSecretRefused", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Verify:.
         /// </summary>
         internal static string Verify {

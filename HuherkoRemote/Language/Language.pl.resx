@@ -3219,6 +3219,24 @@ Kanał nocny obejmuje wersje alfa, beta i RC (gotowe do wydania).</value>
   <data name="PuttyPasswordPipeFailed" xml:space="preserve">
     <value>Błąd podczas przekazywania hasła do PuTTY przez potok</value>
   </data>
+  <data name="VaultSecretQuestion" xml:space="preserve">
+    <value>Wysłać ten sekret na ten serwer?</value>
+  </data>
+  <data name="VaultSecretDetails" xml:space="preserve">
+    <value>Połączenie „{0}” odczytuje sekret z {1} i wysyła go na serwer.{2}{2}Sekret: {3}{2}Serwer: {4}{2}{2}Cudzy plik połączeń może w ten sposób wysłać Twoje sekrety na obcy serwer. Po zezwoleniu program nie zapyta ponownie o ten sekret i ten serwer.</value>
+  </data>
+  <data name="VaultSecretRefuse" xml:space="preserve">
+    <value>Nie łącz</value>
+  </data>
+  <data name="VaultSecretAllow" xml:space="preserve">
+    <value>Zezwól na ten sekret dla tego serwera</value>
+  </data>
+  <data name="VaultSecretAllowAll" xml:space="preserve">
+    <value>Zezwól na sekrety i serwery wszystkich połączeń, które są teraz na liście</value>
+  </data>
+  <data name="VaultSecretRefused" xml:space="preserve">
+    <value>Połączenie anulowane: nie zezwolono na sekret dla {0}.</value>
+  </data>
   <data name="PuttyPasswordPipeTimedOut" xml:space="preserve">
     <value>PuTTY nie odczytał hasła z potoku na czas; hasło nie zostało wysłane.</value>
   </data>
