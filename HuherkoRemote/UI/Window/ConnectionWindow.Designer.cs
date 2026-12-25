@@ -25,7 +25,6 @@ namespace HuherkoRemote.UI.Window
             this.cmenTabFullscreen = new System.Windows.Forms.ToolStripMenuItem();
             this.cmenTabSmartSize = new System.Windows.Forms.ToolStripMenuItem();
             this.cmenTabViewOnly = new System.Windows.Forms.ToolStripMenuItem();
-            this.cmenTabStartChat = new System.Windows.Forms.ToolStripMenuItem();
             this.cmenTabRefreshScreen = new System.Windows.Forms.ToolStripMenuItem();
             this.cmenTabTransferFile = new System.Windows.Forms.ToolStripMenuItem();
             this.cmenTabSendSpecialKeys = new System.Windows.Forms.ToolStripMenuItem();
@@ -63,7 +62,6 @@ namespace HuherkoRemote.UI.Window
             this.cmenTabFullscreen,
             this.cmenTabSmartSize,
             this.cmenTabViewOnly,
-            this.cmenTabStartChat,
             this.cmenTabRefreshScreen,
             this.cmenTabTransferFile,
             this.cmenTabSendSpecialKeys,
@@ -155,14 +153,6 @@ namespace HuherkoRemote.UI.Window
             this.cmenTabViewOnly.Size = new System.Drawing.Size(230, 22);
             this.cmenTabViewOnly.Text = "View Only (VNC)";
             // 
-            // cmenTabStartChat
-            // 
-            this.cmenTabStartChat.Image = global::HuherkoRemote.Properties.Resources.Message_16x;
-            this.cmenTabStartChat.Name = "cmenTabStartChat";
-            this.cmenTabStartChat.Size = new System.Drawing.Size(230, 22);
-            this.cmenTabStartChat.Text = "Start Chat (VNC)";
-            this.cmenTabStartChat.Visible = false;
-            // 
             // cmenTabRefreshScreen
             // 
             this.cmenTabRefreshScreen.Image = global::HuherkoRemote.Properties.Resources.Refresh_16x;
@@ -253,7 +243,6 @@ namespace HuherkoRemote.UI.Window
         private ToolStripMenuItem cmenTabViewOnly;
         internal ToolStripMenuItem cmenTabReconnect;
         internal ToolStripMenuItem cmenTabExternalApps;
-        private ToolStripMenuItem cmenTabStartChat;
         private ToolStripMenuItem cmenTabRefreshScreen;
         private ToolStripMenuItem cmenTabPuttySettings;
     }
