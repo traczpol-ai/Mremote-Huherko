@@ -69,6 +69,7 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - closed connection panels no longer stay in memory until the program ends
 - the registry policies for the startup mode and the log file apply as documented: `Minimized` and `FullScreen` replace the mode chosen by the user, and `LogFilePath` has no effect when `LogToApplicationDirectory` is `true`. The Connections page of the options also tells when only the policy for renaming is set
 - fixed the first start of several users on the same new SQL Server database failing for one of them with a deadlock error
+- a connections file with an unknown cipher number and an external tools file with an unknown XML version are refused with the reason
 - fixed the self-contained version for ARM64 having the notices of Windows Forms and WPF in a folder named after x64
 ### Security
 - Huherko Remote does not check for updates, because it has no update server of its own yet. It never uses the one of mRemoteNG and never offers a mRemoteNG build. An administrator can set an HTTPS server as `UpdateAddress` in `HuherkoRemote.dll.config`

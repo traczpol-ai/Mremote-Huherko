@@ -79,21 +79,42 @@ public class AtomicFileTests
         finally { Directory.Delete(directory, recursive: true); }
     }
 
-    // 20 MB are about 10,000 connections. Waiting for the disk after every 4 KB took 15 seconds or more.
+    // 20 MB are about 10,000 connections. Waiting for the disk after every 4 KB took 15 seconds or more. The limit depends on
+    // the disk at that moment, because the one of a shared test machine can be busy: the best of three attempts of each kind.
     [Test]
     public void ALargeFileIsWrittenWithoutWaitingForEveryBlock()
     {
         string path = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
         string content = new('x', 20 * 1024 * 1024);
+        byte[] bytes = new byte[content.Length];
+        TimeSpan inOnePiece = TimeSpan.MaxValue;
+        TimeSpan atomic = TimeSpan.MaxValue;
         try
         {
-            Stopwatch elapsed = Stopwatch.StartNew();
-            AtomicFile.WriteAllText(path, content);
-            elapsed.Stop();
+            for (int attempt = 0; attempt < 3; attempt++)
+            {
+                TimeSpan plain = Time(() =>
+                {
+                    using FileStream stream = new(path, FileMode.Create, FileAccess.Write);
+                    stream.Write(bytes);
+                    stream.Flush(flushToDisk: true);
+                });
+                TimeSpan replaced = Time(() => AtomicFile.WriteAllText(path, content));
+                Assert.That(new FileInfo(path).Length, Is.EqualTo(content.Length));
+                if (plain < inOnePiece) inOnePiece = plain;
+                if (replaced < atomic) atomic = replaced;
+            }
 
-            Assert.That(new FileInfo(path).Length, Is.EqualTo(content.Length));
-            Assert.That(elapsed.Elapsed, Is.LessThan(TimeSpan.FromSeconds(7)));
+            TestContext.Out.WriteLine($"In one piece: {inOnePiece}, atomic: {atomic}");
+            Assert.That(atomic, Is.LessThan(inOnePiece * 3 + TimeSpan.FromSeconds(3)));
         }
         finally { File.Delete(path); }
+    }
+
+    private static TimeSpan Time(Action action)
+    {
+        Stopwatch elapsed = Stopwatch.StartNew();
+        action();
+        return elapsed.Elapsed;
     }
 }

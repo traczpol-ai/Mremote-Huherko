@@ -265,8 +265,13 @@ namespace HuherkoRemote.Tests.UI.Window
         {
             var panelHost = new DockContent();
             var connectionWindow = new ConnectionWindow(panelHost, "Panel");
+            // The theme keeps the menu that a tab gets, and a menu keeps the items that it has shown.
+            connectionWindow.TabPageContextMenuStrip = connectionWindow.cmenTab;
             connectionWindow.Show(dockPanel, DockState.Document);
             Application.DoEvents();
+            connectionWindow.cmenTab.Show(new Point(-10000, -10000));
+            Application.DoEvents();
+            connectionWindow.cmenTab.Close();
             connectionWindow.Close();
             connectionWindow.Dispose();
             panelHost.Dispose();
