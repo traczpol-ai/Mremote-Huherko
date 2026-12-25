@@ -282,6 +282,38 @@ namespace HuherkoRemote.Tests.UI.Controls
 
 		[Test]
 		[Apartment(ApartmentState.STA)]
+		public void AReplacedConnectionListIsForgottenButThePuttySessionsStayExpanded()
+		{
+			HuherkoRemote.Properties.OptionsAppearancePage.Default.EnableConnectionTreeAnimations = false;
+			var puttyRoot = new RootPuttySessionsNodeInfo { Name = "putty-root" };
+			puttyRoot.AddChild(new PuttySessionInfo { Name = "putty-session" });
+			ConnectionTreeModel CreateModel()
+			{
+				var model = new ConnectionTreeModel();
+				var root = new RootNodeInfo(RootNodeType.Connection);
+				var folder = new ContainerInfo { Name = "folder" };
+				folder.AddChild(new ConnectionInfo { Name = "match" });
+				root.AddChild(folder);
+				model.AddRootNode(root);
+				// As ConnectionsService does: the same root in every list
+				model.RootNodes.Add(puttyRoot);
+				return model;
+			}
+
+			_connectionTree.ConnectionTreeModel = CreateModel();
+			_connectionTree.ExpandAll();
+			_connectionTree.ApplyFilter("match");
+
+			ConnectionTreeModel newModel = CreateModel();
+			_connectionTree.ConnectionTreeModel = newModel;
+
+			var allNodes = newModel.RootNodes.Concat(newModel.GetRecursiveChildList());
+			Assert.That(_connectionTree.ExpandedObjects, Is.SubsetOf(allNodes));
+			Assert.That(_connectionTree.IsExpanded(puttyRoot), Is.True);
+		}
+
+		[Test]
+		[Apartment(ApartmentState.STA)]
 		public void RefreshVisibleRoots_HidesAndRestoresPuttyRoot_WhenToggledOffAndOn()
 		{
 			var connectionTreeModel = new ConnectionTreeModel();
@@ -368,7 +400,7 @@ namespace HuherkoRemote.Tests.UI.Controls
 	        Assert.DoesNotThrow(() => _connectionTree.RenameSelectedNode());
         }
 
-        // Rename uses ObjectListView's cell editor, which is placed over the text as the tree
+        // Rename uses the cell editor of the tree, which is placed over the text as the tree
         // draws it; the native label edit box was shifted and left the old name visible (#3247)
         private (Form host, ConnectionInfo connection) ShowTreeWithNestedConnection()
         {
@@ -479,8 +511,8 @@ namespace HuherkoRemote.Tests.UI.Controls
                 _connectionTree.RenameSelectedNode();
                 TextBox editor = CellEditor();
 
-                // the text is drawn PIXELS_PER_LEVEL per level in, then image and spacing
-                textOffsets.Add(editor.Left - indentCount * BrightIdeasSoftware.TreeListView.TreeRenderer.PIXELS_PER_LEVEL);
+                // the text is drawn PixelsPerLevel per level in, then image and spacing
+                textOffsets.Add(editor.Left - indentCount * HuherkoRemote.UI.Controls.ModelList.ModelTreeView.PixelsPerLevel);
                 Assert.That(editor.Right, Is.EqualTo(_connectionTree.ClientSize.Width), $"{node.Name}: the editor should fill the row");
                 _connectionTree.CancelCellEdit();
                 Application.DoEvents();

@@ -9,6 +9,7 @@ using HuherkoRemote.Properties;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using HuherkoRemote.UI.Window;
+using HuherkoRemote.Tools;
 using HuherkoRemote.App;
 using HuherkoRemote.Messages;
 
@@ -130,7 +131,7 @@ namespace HuherkoRemote.UI.Forms
                         // Use rundll32 with url.dll as fallback
                         var startInfo = new ProcessStartInfo
                         {
-                            FileName = "rundll32.exe",
+                            FileName = SystemPrograms.RunDll32,
                             UseShellExecute = false,
                             CreateNoWindow = true
                         };

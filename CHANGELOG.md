@@ -11,6 +11,7 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - on the first start, Huherko Remote copies the connections, passwords and options of mRemoteNG, also in the portable version. The files of mRemoteNG are not changed, and nothing is copied if Huherko Remote has data already
 - settings of an administrator are read from `SOFTWARE\HuherkoRemote` first; those under `SOFTWARE\mRemoteNG` go on applying where the new key has none
 - the MSI installer installs Huherko Remote beside mRemoteNG in a folder of its own. Neither installer replaces the other program
+- the connection tree and the lists in Options and External Tools are controls of this project now, instead of ObjectListView, whose GPL 3 does not fit version 2. They look and work as before
 - plugins have new file names and need `HuherkoRemote.PluginContracts.dll`; plugins made for mRemoteNG have to be built anew
 - SQL Server, syslog and Passwordstate servers see the new name of the program
 - Help > Website and Report an Issue lead to the project page of Huherko Remote; the entries that lead to the mRemoteNG project say so
@@ -19,7 +20,7 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - the property grid of the Config panel, the tree of the Active Directory import, and the dialogs with commands and check boxes were written anew, because the license of the old code was not documented. Closing a question with Yes and No now counts as No, and pressing Tab after the last property goes on with the first
 - the installer uses the standard dialogs of the WiX Toolset, which show the Disk Usage button again
 - the log is written with NLog (BSD) instead of log4net (Apache 2.0). Its path, lines, numbered backups and syslog messages stay the same. Beside the program, `nlog.config` takes the place of `log4net.config`, which is no longer read: whoever changed that file has to make the same change in `nlog.config`, in the format of NLog. Levels, layout, size and number of backups can be set there, and more targets can be added
-- the program files as a whole are distributed under the GPL 3; LICENSE_COMPLIANCE.md gives the reasons and the open questions
+- the program files as a whole are distributed under the GPL 2, because no component under the GPL 3 and no package under the Apache License 2.0 is left; LICENSE_COMPLIANCE.md gives the details and the open questions
 - the MSI installer is built with WiX built from its source code instead of the released packages, whose use is subject to a maintenance fee agreement
 - connections stored in Microsoft SQL Server now need the Microsoft ODBC Driver 18 for SQL Server (17 works too), which has to be installed from [Microsoft](https://learn.microsoft.com/sql/connect/odbc/download-odbc-driver-for-sql-server). It is not part of the installer, because its license does not fit the GPL. Without it a message says so, and settings and connections stay as they are. The SQL Server options, the database and MySQL do not change
 ### Fixed
@@ -39,9 +40,45 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - fixed settings of a connection being lost in SQL Server and MySQL databases: the external credential provider and the ID of its secret, the Vault settings, the access token and the credential provider of the RD Gateway, colors, environment tags, network type and redirection server name. The database gets new columns when it is opened. After that, mRemoteNG and earlier builds can load the connections but no longer save them, so update all users of a shared database together, see MIGRATION.md
 - fixed connections in SQL Server and MySQL being deleted when the tables of the database could not be read, for example after a time-out or without permission, or when two users opened a new database at the same time. The program no longer deletes tables: it adds missing ones, and reports a database with connections whose table tblRoot is missing or empty. Only one user at a time creates or upgrades the tables
 - fixed saving to a MySQL database: a connection could not be added to a list that was there already, and every save ended with an error about the column LastUpdate, so that other users did not notice the change
+- after "Save Connection File As...", the next start opens the new file instead of the earlier one
+- backups of the connections file are made in the folder and at the times chosen in the options. In a chosen folder every connections file gets a folder of its own
+- a backup file name format without a date, or one that is not valid, no longer stops the connections from being saved
+- autosave works from the start of the program, every 50 minutes unless it was changed, and not only after the options were saved. It saves only when the connections were changed
+- a connections file that would lose entries when it is loaded is refused with a message, instead of being saved without them later; plugin settings on a folder no longer add an empty connection, and extremely deep nesting no longer ends the program
+- an external tools file that cannot be read is kept, instead of being replaced by an empty list at exit
+- Quick Connect: the user name can contain a domain (`user@domain@host` connects to `host`), IPv6 addresses work (`[2001:db8::1]:22`), and an unclear address is reported instead of guessed
+- HTTP and HTTPS connections: the port goes between the host and the path, and IPv6 addresses work
+- the command line options `/cons` and `/c` take the path after a space, as documented, and a missing file is reported
+- the Multi SSH toolbar sends every character, such as "ł", and no longer stops in the middle of a command; its arrow keys start at the last command
+- "Disconnect" on a folder also ends the sessions in its subfolders
+- "SmartSize" in the tab menu works for VNC
+- Ctrl+N adds a connection and Ctrl+Shift+N a folder in the connection tree, as documented
+- switching to a connection that is already open no longer starts its external tool before connecting again
+- two items of the View menu stayed in the earlier language after the language was changed
+- import from Remote Desktop Manager: groups of any depth, quoted fields with commas and line breaks, and a message that lists the entries that were not imported
+- import from PuTTY: sessions keep their port, their protocol (SSH, Telnet, Rlogin, Raw) and a readable name; sessions of another type are listed instead of becoming SSH
+- imports from Royal TS, SecureCRT, PuTTY Connection Manager, RDCMan and CSV: damaged or incomplete files no longer lose entries without a message
+- the lookup of EC2 instances ends when AWS repeats a page, and an unexpected answer of Passwordstate gives a clear message
+- a connection list that was replaced by another one no longer stays in memory, for example every time a shared database is loaded again
+- closing a tab no longer writes an error about a disposed control into the log
+- messages of connections that close at the same time no longer get lost
 ### Security
 - Huherko Remote does not check for updates, because it has no update server of its own yet. It never uses the one of mRemoteNG and never offers a mRemoteNG build. An administrator can set an HTTPS server as `UpdateAddress` in `HuherkoRemote.dll.config`
 - the nightly build workflow no longer publishes anything by itself: it is started by hand and creates a draft
+- before a secret from a password vault is sent to a server for the first time, the program shows both and asks. All connections that are in the list can be allowed at once
+- only a short list of ordinary PuTTY options of a connection is used without asking; every other option needs consent once per program run
+- the connectors for HashiCorp Vault, OpenBao, Passwordstate and Delinea Secret Server no longer follow a redirect to another server, and ask once per server before they use an address that starts with `http://`
+- the certificate of a MySQL server is verified, and special characters in the user name or password can no longer change the connection. A MySQL server that was already set up keeps working as before, with a warning that says how to turn verification on
+- an RDP connection in an XML file that does not say how to check the server now warns if the identity of the server cannot be verified, and uses CredSSP, instead of accepting every server. The program says how many connections this concerns
+- the secret access key of AWS is encrypted by Windows for the current user instead of being stored in the registry as plain text, a key that is already stored is converted, and the window hides it
+- the connections of a user profile are encrypted with a key derived like the one of the connections file (PBKDF2-SHA256, 600,000 iterations). Existing profiles are read and converted at the next save; earlier versions cannot open them after that
+- the log no longer contains the description and the user field of a connection or the arguments of external tools, which can hold passwords
+- the cookies and cache of a web connection are deleted once its browser has ended, and at the next start if that was not possible
+- a private key from a password vault that a crash left in the temporary folder is deleted at the next start
+- a disabled plugin is no longer loaded at the start or when the options are opened
+- an update file that is not complete or fails the check of its signature or checksum is deleted
+- the 1Password CLI (`op.exe`) is only started from the folder of the program or a folder of `PATH`, Notepad and Explorer only from the Windows folder, and choosing a file no longer changes the current directory of the program
+- the release workflow pins its actions and tools and adds SHA-256 checksums to a release
 ### Added
 - the MSI installer and the ZIP files now contain the licenses and notices of all components in the folder `Licenses`, with the license files of every package and, in the self-contained version, of the .NET runtime
 - the About window and `Licenses\README.txt` lead to the source code of exactly this build
@@ -54,6 +91,7 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - the package VaultSharp, whose license (Apache 2.0) does not fit the GPL 2. Requests to HashiCorp Vault and OpenBao are now made by code of this project; the supported secrets engines, the settings and the messages stay the same
 - the packages Microsoft.Data.Sqlite and SQLitePCLRaw, because the license of the second (Apache 2.0) does not fit the GPL 2. Settings and profiles databases are now opened by code of this project with the same SQLite library; existing databases open without a conversion
 - the AWS SDK, for the same reason. The lookup of EC2 instances is now made by code of this project; it no longer fails for an account that has an instance without tags
+- "Start Chat" in the tab menu of VNC, which only gave an error
 
 ## [1.78.2]
 ### Fixed

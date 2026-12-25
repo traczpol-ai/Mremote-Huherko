@@ -1,7 +1,7 @@
 # License compliance
 
 State of 24 December 2026, version 1.78.3, before any release. This is a technical review of the repository, not legal
-advice. **It does not confirm that the application complies with all licenses.** The open questions R1 to R4 should be
+advice. **It does not confirm that the application complies with all licenses.** The open questions R2, R4 and R7 should be
 answered by a lawyer or the owners of the rights before binaries are distributed.
 
 ## The project
@@ -34,13 +34,14 @@ notices and `CREDITS.md` are those of mRemoteNG.
 
 ## The terms of the binaries
 
-The MSI and ZIP files contain a combined work: the application, ObjectListView (GPL 3 or later) and components under the Apache
-License 2.0. That combination is only possible under version 3 of the GPL. So this project distributes the binaries as a whole **on
-the terms of the GPL 3**, based on the first reading above. Each copy says so in `Licenses\README.txt` and contains both texts,
-`COPYING.txt` (GPL 2) and `GPL-3.0.txt`. The source code keeps its licenses.
+The MSI and ZIP files contain a combined work: the application and its components. This project distributes them as a whole **on the
+terms of the GPL 2**, whose text is in `COPYING.txt`. Each copy says so in `Licenses\README.txt`. That fits both readings above, and
+no recipient has to rely on the first one. The source code keeps its licenses.
 
-This is a choice of this project, not a confirmed fact. If the second reading is right, nobody but the authors of mRemote and
-mRemoteNG could allow the combination. The answer of the mRemoteNG project or a lawyer is still open (R1).
+Until 24 December 2026 the documents named the GPL 3, because ObjectListView (GPL 3 or later) and components under the Apache License
+2.0 were part of the program. No release was made on those terms. These components were replaced, so no component of the program is
+under GPL 3 and no package is under Apache 2.0 any more. One question is left for the self-contained version, which contains the .NET
+runtime: see R2.
 
 New files that were written for this project from the ground up are marked `GPL-2.0-or-later`. They fit both readings.
 
@@ -48,16 +49,16 @@ New files that were written for this project from the ground up are marked `GPL-
 
 | Obligation | Where it comes from | State |
 |-|-|-|
-| Keep copyright notices and the license text | GPL 2 section 1; MIT, BSD, Apache | Done. No notice was removed. `COPYING.txt` and `CREDITS.md` are unchanged |
+| Keep copyright notices and the license text | GPL 2 section 1; MIT, BSD | Done. No notice was removed. `COPYING.txt` and `CREDITS.md` are unchanged |
 | Name the original authors | As above | Done: About window, file properties, `README.md`, `CREDITS.md` |
-| Say that the program was changed, and when | GPL 2 section 2 a, GPL 3 section 5 a | Done in `README.md` and `CHANGELOG.md`. The changed files have no notice of their own, as in mRemoteNG (R6) |
-| Whole work under the GPL | GPL 2 section 2 b | No new license was added. Open: R1 and R2 |
+| Say that the program was changed, and when | GPL 2 section 2 a | Done in `README.md` and `CHANGELOG.md`. The changed files have no notice of their own, as in mRemoteNG (R6) |
+| Whole work under the GPL | GPL 2 section 2 b | The binaries as a whole are under the GPL 2. Open for the self-contained version: R2 |
 | Show copyright and the missing warranty | GPL 2 section 2 c | Done in the About window |
-| License with every copy | GPL 2 section 1, GPL 3 section 4 | Done: folder `Licenses` in the MSI and ZIP files, checked by the build |
-| Source code for every binary | GPL 2 section 3, GPL 3 section 6 | `Licenses\README.txt` and the About window link the exact commit of this repository. The first also links the versions of VncSharpCore, MySql.Data, PuTTYNG and WiX. The build checks the commit and the versions of the GPL packages |
-| Notices of the components | MIT, BSD, Apache section 4 | Done: `THIRD_PARTY_NOTICES.md` and the folder `Licenses\Packages` with the license and notice files of every package, checked by the build |
-| No impression of an official version | GPL 3 section 5 a, trademark law | The program, its files, folders, installer and plugins have names of their own. The old name is left only where it says where the program or its data comes from, or where a file format needs it. `Tools/Test-OriginalName.ps1` checks that in every build |
-| No use of names of others | Trademark law, Apache section 6, BSD | The name and logo of mRemoteNG are used only to say where the program comes from. The trademark entry of Profi-KOM Ltd. was removed from the file properties, because that company did not make this version |
+| License with every copy | GPL 2 section 1 | Done: folder `Licenses` in the MSI and ZIP files, checked by the build |
+| Source code for every binary | GPL 2 section 3 | `Licenses\README.txt` and the About window link the exact commit of this repository. The first also links the versions of VncSharpCore, MySql.Data, PuTTYNG and WiX. The build checks the commit and the versions of the GPL packages |
+| Notices of the components | MIT, BSD | Done: `THIRD_PARTY_NOTICES.md` and the folder `Licenses\Packages` with the license and notice files of every package, checked by the build |
+| No impression of an official version | Trademark law | The program, its files, folders, installer and plugins have names of their own. The old name is left only where it says where the program or its data comes from, or where a file format needs it. `Tools/Test-OriginalName.ps1` checks that in every build |
+| No use of names of others | Trademark law, BSD | The name and logo of mRemoteNG are used only to say where the program comes from. The trademark entry of Profi-KOM Ltd. was removed from the file properties, because that company did not make this version |
 
 The company in the file properties and the installer is "Huherko", the name of the project. It names who publishes this
 version and claims nothing about the code of others.
@@ -68,32 +69,46 @@ version and claims nothing about the code of others.
 
 | License | Components |
 |-|-|
-| MIT, BSD-3-Clause, public domain | Most packages, PuTTY |
+| MIT, BSD-3-Clause, public domain | Most packages, PuTTY, .NET runtime (with parts of others, see R2) |
 | GPL-2.0-only as declared | VncSharpCore |
 | GPL-2.0-only with the Universal FOSS Exception | MySql.Data |
-| GPL-3.0-or-later | ObjectListView |
 | Microsoft Reciprocal License | WiX Toolset, only in the installer |
 
-CREDITS.md also names CefSharp, which the application no longer contains. The entry was left as it is.
+CREDITS.md also names CefSharp and ObjectListView, which the application no longer contains. The entries were left as they are.
 
 ## Open questions
 
-They were in mRemoteNG before the name change and could not be settled from the repository.
+They were in mRemoteNG before the name change. What could be settled since then is marked.
 
-### R1. GPL 3 and GPL 2 in one program (critical)
-ObjectListView is under GPL 3 or later and is compiled into the application. The Free Software Foundation
-[treats GPL 2 alone as incompatible with GPL 3](https://www.gnu.org/l/license-list.html). The combination can only work under
-GPL 3, which needs:
+### R1. GPL 3 and GPL 2 in one program (settled in 1.78.3)
+The Free Software Foundation [treats GPL 2 alone as incompatible with GPL 3](https://www.gnu.org/l/license-list.html). ObjectListView,
+the only component under GPL 3 (or later), was replaced by controls of this project based on Windows Forms. The components under the GPL
+fit version 2:
 
-- the application to allow it. That depends on the reading of its license above.
-- VncSharpCore to allow it. Its package declares `GPL-2.0-only`, but the source files at the same commit (af4591b of
-  mRemoteNG/VncSharpCore) say version 2 or any later version, as do those of the original VncSharp. The package entry looks like a
-  mistake. The mRemoteNG project can confirm that.
-- MySql.Data to allow it. Its Universal FOSS Exception may cover it; that needs a legal check.
+- VncSharpCore declares `GPL-2.0-only`. Its source files at the same commit (af4591b of mRemoteNG/VncSharpCore) say version 2 or any
+  later version, as do those of the original VncSharp. Both fit.
+- MySql.Data is under version 2 only, with the Universal FOSS Exception. Used on the terms of version 2, it needs no exception.
 
-### R2. Apache License 2.0 (settled in 1.78.3)
-Apache 2.0 does not fit GPL 2. The four components under it (VaultSharp, the AWS SDK, log4net and SQLitePCLRaw) were replaced, by code of
-this project or, for the log, by NLog (BSD-3-Clause).
+### R2. Apache License 2.0 (settled for the packages, open for the self-contained version)
+Both the [Free Software Foundation](https://www.gnu.org/l/license-list.html) and the
+[Apache Software Foundation](https://apache.org/licenses/GPL-compatibility.html) describe Apache 2.0 as not usable together with GPL 2.
+The four components under it (VaultSharp, the AWS SDK, log4net and SQLitePCLRaw) were replaced, by code of this project or, for the log,
+by NLog (BSD-3-Clause). The build fails if a package under Apache 2.0 or GPL 3 comes back.
+
+The notices of some components mention Apache 2.0 for parts of others:
+
+- **.NET runtime, only in the self-contained version (open).** The runtime is under the MIT License, but its notices name small parts
+  from other projects under Apache 2.0, among them OpenTelemetry, ImageSharp, fastmod and LLVM (with an exception that allows GPL 2).
+  The exception of the GPL 2 for system libraries does not cover components that accompany the program. Whether these parts matter for a
+  program that only runs on the runtime is a legal question. The normal version does not contain the runtime, so it is not affected.
+  The runtime of ASP.NET Core, whose notices name gRPC and fast-text-encoding under Apache 2.0, is not part of the program. The build
+  checks that.
+- Microsoft.Bcl.AsyncInterfaces, Microsoft.Bcl.Cryptography, System.Data.Odbc and System.Management (MIT) come with the same list for
+  the whole of .NET. It does not say which parts are in these four libraries.
+- The license file of MySql.Data covers all products of MySQL and names OpenSSL and OpenTelemetry. The package contains neither: beside
+  the library itself, it has only the Kerberos libraries of MIT.
+
+`licenses/packages.json` lists these cases. The build fails if the texts of another package mention Apache 2.0 or GPL 3.
 
 ### R3. Closed Microsoft library (settled in 1.78.3)
 Microsoft.Data.SqlClient.SNI.runtime, which came under the Microsoft Software License Terms without source code, is no longer part of
@@ -119,8 +134,15 @@ https://github.com/mRemoteNG/PuTTYNG has the changes to PuTTY 0.85; it was made 
 Nobody built the file again to compare it.
 
 ### R6. Notices of change in every file
-GPL 2 asks for them in the changed files. mRemoteNG never had them, and Git shows the author and date of every change. GPL 3 only asks
-for a notice in the work, which `README.md` and `Licenses\README.txt` have.
+GPL 2 asks for them in the changed files. mRemoteNG never had them. Git shows the author and date of every change, and `README.md`,
+`CHANGELOG.md` and `Licenses\README.txt` say that the program was changed. Whether that is enough was not checked by a lawyer.
+
+### R7. Windows SDK projection for .NET (open)
+Because of the target framework `net11.0-windows10.0.26100.0`, the .NET SDK adds `Microsoft.Windows.SDK.NET.dll` and `WinRT.Runtime.dll`
+from its package Microsoft.Windows.SDK.NET.Ref (10.0.26100.87 at the time of writing) to every build. The package declares the Windows
+SDK License Terms, not a free license. The license check did not see it, because the SDK downloads it outside of the package references;
+the SBOM found it. A search of the source code found no use of a Windows Runtime API. Whether both files can be left out, or the
+target framework can go without the version of Windows, was not tested.
 
 ### SQLite (settled in 1.78.3)
 Microsoft.Data.Sqlite (MIT) needs SQLitePCLRaw (Apache 2.0). Both were replaced by code of this project in
@@ -153,6 +175,8 @@ files of WiX. It now uses the standard ones unchanged.
 
 - FilteredPropertyGrid (Code Project, no license) and ADTree (license not documented) were written anew, from what their callers, tests
   and the documentation of .NET require and without taking over code. A few lines of both showed up in search results during the work.
+- ObjectListView (GPL 3 or later) was replaced by controls written for this project, from what their callers, tests, screenshots and the
+  documentation of Windows Forms require. Its source code was read to find out how it behaves, but no code was taken over.
 - The dialog with commands and check boxes was written anew. The old one resembled the PSTaskDialog library from Code Project and had
   no notice.
 - The IP address box from Code Project was only used by a test and was removed, as was an unused helper for screen scaling.
@@ -183,5 +207,5 @@ files of WiX. It now uses the standard ones unchanged.
 | License files, copyright and authors kept | Met, checked by `Tools/Test-LicenseCompliance.ps1` in every build. The change of names was made in commits of their own, so `git log --follow` and `git blame` still show the authors |
 | Every distributed package has a known license, and its text and notices are delivered | Met, checked in every build, also for the .NET runtime |
 | Source code available | Met for this repository and the GPL components; PuTTYNG linked, not rebuilt (R5) |
-| All licenses fit together in one distributed program | **Not confirmed**: R1, R2 |
+| All licenses fit together in one distributed program | The declared licenses of all packages fit the GPL 2, checked in every build. **Not confirmed** for the parts of the .NET runtime in the self-contained version: R2 |
 | Right to use every file | Known cases replaced. **Not confirmed** for the rest: R4 |

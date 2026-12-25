@@ -1,19 +1,18 @@
-﻿using BrightIdeasSoftware;
+﻿using System;
+using HuherkoRemote.UI.Controls.ModelList;
 using HuherkoRemote.Connection;
 using System.Runtime.Versioning;
 
 namespace HuherkoRemote.UI.Controls.ConnectionTree
 {
     [SupportedOSPlatform("windows")]
-    public class NameColumn : OLVColumn
+    public class NameColumn : ModelListColumn
     {
-        public NameColumn(ImageGetterDelegate imageGetterDelegate)
+        public NameColumn(Func<object, object> imageGetterDelegate)
         {
             AspectName = "Name";
-            FillsFreeSpace = false;
             AspectGetter = item => ((ConnectionInfo)item).Name;
             ImageGetter = imageGetterDelegate;
-            AutoCompleteEditor = false;
         }
     }
 }

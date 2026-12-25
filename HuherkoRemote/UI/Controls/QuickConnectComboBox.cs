@@ -136,15 +136,10 @@ namespace HuherkoRemote.UI.Controls
 
             public string ToString(bool includeProtocol)
             {
-                string port = string.Empty;
-                if (ConnectionInfo.Port != ConnectionInfo.GetDefaultPort())
-                {
-                    port = $":{ConnectionInfo.Port}";
-                }
+                int? port = ConnectionInfo.Port == ConnectionInfo.GetDefaultPort() ? null : ConnectionInfo.Port;
+                string address = QuickConnectAddress.Format(ConnectionInfo.Hostname, port);
 
-                return includeProtocol
-                    ? $"{ConnectionInfo.Hostname}{port} ({ConnectionInfo.Protocol})"
-                    : $"{ConnectionInfo.Hostname}{port}";
+                return includeProtocol ? $"{address} ({ConnectionInfo.Protocol})" : address;
             }
         }
 

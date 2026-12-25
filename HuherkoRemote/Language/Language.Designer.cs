@@ -214,6 +214,60 @@ namespace HuherkoRemote.Resources.Language {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to The backup folder {0} cannot be used. Until it can, backups of the connections file are made beside the file itself..
+        /// </summary>
+        internal static string BackupFolderUnavailable {
+            get {
+                return ResourceManager.GetString("BackupFolderUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The backup file name format &quot;{0}&quot; cannot be used, so the default one is used instead: {1}. A format needs the name of the file, {{0}}, and the date, such as {{1:yyyyMMdd-HHmmss}}, and only characters that are allowed in file names..
+        /// </summary>
+        internal static string BackupNameFormatNotUsable {
+            get {
+                return ResourceManager.GetString("BackupNameFormatNotUsable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The connections file from the command line was not found: {0}
+        /// </summary>
+        internal static string CommandLineConnectionsFileNotFound {
+            get {
+                return ResourceManager.GetString("CommandLineConnectionsFileNotFound", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Entry {0} of the CSV file has fewer fields than the header, or the file has no Parent column.
+        /// </summary>
+        internal static string CsvEntryIncomplete {
+            get {
+                return ResourceManager.GetString("CsvEntryIncomplete", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The file of external tools that could not be read was kept as {0}..
+        /// </summary>
+        internal static string ExternalToolsFileKept {
+            get {
+                return ResourceManager.GetString("ExternalToolsFileKept", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The external tools could not be read from {0}. The file is left as it is until you add a tool; then it is renamed and a new one is made..
+        /// </summary>
+        internal static string ExternalToolsFileUnreadable {
+            get {
+                return ResourceManager.GetString("ExternalToolsFileUnreadable", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Minimise.
         /// </summary>
         internal static string Minimise {
@@ -880,6 +934,78 @@ namespace HuherkoRemote.Resources.Language {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to The command was not sent completely to {0}, and Enter was not pressed there. Check the command line of that session before you go on..
+        /// </summary>
+        internal static string MultiSshCommandNotSent {
+            get {
+                return ResourceManager.GetString("MultiSshCommandNotSent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to PuTTY sessions that were not imported, because their connection type is not supported: {0}
+        /// </summary>
+        internal static string PuttyImportSessionsSkipped {
+            get {
+                return ResourceManager.GetString("PuttyImportSessionsSkipped", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Entries of the Remote Desktop Manager file that were not imported: {0}
+        /// </summary>
+        internal static string RdmImportEntriesSkipped {
+            get {
+                return ResourceManager.GetString("RdmImportEntriesSkipped", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to the host name "{0}" is missing or not valid
+        /// </summary>
+        internal static string RdmImportInvalidHost {
+            get {
+                return ResourceManager.GetString("RdmImportInvalidHost", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The file has no "{0}" column. Export the entries from Remote Desktop Manager as CSV, separated by commas.
+        /// </summary>
+        internal static string RdmImportMissingColumn {
+            get {
+                return ResourceManager.GetString("RdmImportMissingColumn", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The CSV file has a quotation mark that is never closed.
+        /// </summary>
+        internal static string RdmImportUnclosedQuote {
+            get {
+                return ResourceManager.GetString("RdmImportUnclosedQuote", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to the connection type "{0}" is not supported
+        /// </summary>
+        internal static string RdmImportUnsupportedType {
+            get {
+                return ResourceManager.GetString("RdmImportUnsupportedType", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to the number of fields does not match the header
+        /// </summary>
+        internal static string RdmImportWrongFieldCount {
+            get {
+                return ResourceManager.GetString("RdmImportWrongFieldCount", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Wake up (Wake-on-LAN).
         /// </summary>
         internal static string WakeOnLan {
@@ -1330,7 +1456,7 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Connection to &quot;{0}&quot; via &quot;{1}&quot; established by user &quot;{2}&quot; (Description: &quot;{3}&quot;; User Field: &quot;{4}&quot;).
+        ///   Looks up a localized string similar to Connection to &quot;{0}&quot; via &quot;{1}&quot; established by user &quot;{2}&quot;.
         /// </summary>
         internal static string ConnectionEventConnectedDetail {
             get {
@@ -1543,6 +1669,24 @@ namespace HuherkoRemote.Resources.Language {
         internal static string ConnectNoCredentials {
             get {
                 return ResourceManager.GetString("ConnectNoCredentials", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The server {0} redirects to {1}. The access data was not sent there. If you trust that server, enter its address instead..
+        /// </summary>
+        internal static string ConnectorRedirectRefused {
+            get {
+                return ResourceManager.GetString("ConnectorRedirectRefused", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The address {0} starts with http://. The access token or API key and the passwords would cross the network without encryption, and others could read them.{1}{1}Use this server anyway? The answer is kept for this address..
+        /// </summary>
+        internal static string ConnectorUnencryptedQuestion {
+            get {
+                return ResourceManager.GetString("ConnectorUnencryptedQuestion", resourceCulture);
             }
         }
         
@@ -3986,6 +4130,15 @@ namespace HuherkoRemote.Resources.Language {
         internal static string MyCurrentWindowsCreds {
             get {
                 return ResourceManager.GetString("MyCurrentWindowsCreds", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Verification of the MySQL server certificate is off for the server already set up, as in earlier versions: any server is accepted. To verify it, clear &quot;Trust server certificate&quot; on the Security tab of the SQL Server options (under Advanced), and test the connection..
+        /// </summary>
+        internal static string MySqlTrustServerCertificateKept {
+            get {
+                return ResourceManager.GetString("MySqlTrustServerCertificateKept", resourceCulture);
             }
         }
         
@@ -8233,6 +8386,60 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Allow this secret for this server.
+        /// </summary>
+        internal static string VaultSecretAllow {
+            get {
+                return ResourceManager.GetString("VaultSecretAllow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Allow the secrets and servers of all connections that are in the list now.
+        /// </summary>
+        internal static string VaultSecretAllowAll {
+            get {
+                return ResourceManager.GetString("VaultSecretAllowAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The connection &quot;{0}&quot; reads a secret from {1} and sends it to a server.{2}{2}Secret: {3}{2}Server: {4}{2}{2}A connections file from someone else can send your secrets to a foreign server this way. If you allow it, this secret and this server are not asked about again..
+        /// </summary>
+        internal static string VaultSecretDetails {
+            get {
+                return ResourceManager.GetString("VaultSecretDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Send this secret to this server?.
+        /// </summary>
+        internal static string VaultSecretQuestion {
+            get {
+                return ResourceManager.GetString("VaultSecretQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Do not connect.
+        /// </summary>
+        internal static string VaultSecretRefuse {
+            get {
+                return ResourceManager.GetString("VaultSecretRefuse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connection cancelled: the secret was not allowed for {0}..
+        /// </summary>
+        internal static string VaultSecretRefused {
+            get {
+                return ResourceManager.GetString("VaultSecretRefused", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Verify:.
         /// </summary>
         internal static string Verify {
@@ -8583,6 +8790,60 @@ namespace HuherkoRemote.Resources.Language {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to The connection "{0}" in the connections file contains other entries, which only a folder can do.
+        /// </summary>
+        internal static string XmlConnectionHasNodes {
+            get {
+                return ResourceManager.GetString("XmlConnectionHasNodes", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The entry "{0}" in the connections file was not loaded, because its type is {1}.
+        /// </summary>
+        internal static string XmlNodeNotLoaded {
+            get {
+                return ResourceManager.GetString("XmlNodeNotLoaded", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The entry "{0}" in the connections file has the unknown type "{1}".
+        /// </summary>
+        internal static string XmlNodeTypeUnknown {
+            get {
+                return ResourceManager.GetString("XmlNodeTypeUnknown", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} RDP connections in the file do not say how to check the server (RDPAuthenticationLevel or UseCredSsp is missing or not valid). They now warn if the identity of the server cannot be verified, and use CredSSP. You can change this in the properties of the connections..
+        /// </summary>
+        internal static string XmlRdpServerCheckMissing {
+            get {
+                return ResourceManager.GetString("XmlRdpServerCheckMissing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The connections file has text where only connections and folders belong.
+        /// </summary>
+        internal static string XmlTextBetweenNodes {
+            get {
+                return ResourceManager.GetString("XmlTextBetweenNodes", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The elements of the file are nested more than {0} levels deep.
+        /// </summary>
+        internal static string XmlTooDeep {
+            get {
+                return ResourceManager.GetString("XmlTooDeep", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Yes.
         /// </summary>

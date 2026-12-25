@@ -528,7 +528,6 @@
   <ItemGroup>
     <ProjectReference Include="..\ExternalConnectors\ExternalConnectors.csproj" />
     <ProjectReference Include="..\HuherkoRemote.PluginContracts\HuherkoRemote.PluginContracts.csproj" />
-    <ProjectReference Include="..\ObjectListView\ObjectListView.NetCore.csproj" />
   </ItemGroup>
   <Import Project="..\licenses\Licenses.targets" />
   <ItemGroup>

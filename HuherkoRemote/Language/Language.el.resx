@@ -244,7 +244,7 @@
     <value>Πρωτόκολλο γεγονός που συνδέεται</value>
   </data>
   <data name="ConnectionEventConnectedDetail" xml:space="preserve">
-    <value>Σύνδεση με "{0}" μέσω "{1}" από το χρήστη "{2}" (Περιγραφή: «{3}»? Χρήστη το πεδίο: «{4}")</value>
+    <value>Σύνδεση με "{0}" μέσω "{1}" από το χρήστη "{2}"</value>
   </data>
   <data name="ConnectionFailed" xml:space="preserve">
     <value>Η συνδεση απέτυχε!</value>

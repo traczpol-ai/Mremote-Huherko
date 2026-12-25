@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using BrightIdeasSoftware;
+using HuherkoRemote.UI.Controls.ModelList;
 using HuherkoRemote.Credential;
 using HuherkoRemote.Credential.Repositories;
 using HuherkoRemote.Tools.CustomCollections;
@@ -25,32 +25,32 @@ namespace HuherkoRemote.UI.Controls
                 _credentialRepositoryList.RepositoriesUpdated += CredentialRepositoryListOnRepositoriesUpdated;
                 _credentialRepositoryList.CredentialsUpdated += CredentialRepositoryListOnCredentialsUpdated;
                 SetObjectList();
-                objectListView1.AutoResizeColumns();
+                listView.AutoResizeColumns();
             }
         }
 
         public KeyValuePair<ICredentialRecord, ICredentialRepository> SelectedObject =>
-            CastRowObject(objectListView1.SelectedObject);
+            CastRowObject(listView.SelectedObject);
 
         public IEnumerable<KeyValuePair<ICredentialRecord, ICredentialRepository>> SelectedObjects =>
             from object item
-                in objectListView1.SelectedObjects
+                in listView.SelectedObjects
             select CastRowObject(item);
 
-        public bool MultipleObjectsSelected => objectListView1.SelectedObjects.Count > 1;
+        public bool MultipleObjectsSelected => listView.SelectedObjects.Count > 1;
 
         public CredentialRecordListView()
         {
             InitializeComponent();
             Disposed += OnDisposed;
-            olvColumnCredentialId.AspectGetter = CredentialIdAspectGetter;
-            olvColumnTitle.AspectGetter = CredentialTitleAspectGetter;
-            olvColumnUsername.AspectGetter = CredentialUsernameAspectGetter;
-            olvColumnDomain.AspectGetter = CredentialDomainAspectGetter;
-            olvColumnRepositorySource.AspectGetter = CredentialSourceAspectGetter;
-            olvColumnRepositoryTitle.AspectGetter = RepoTitleAspectGetter;
-            objectListView1.SelectionChanged += (sender, args) => RaiseSelectionChangedEvent();
-            objectListView1.CellClick += RaiseCellClickEvent;
+            columnCredentialId.AspectGetter = CredentialIdAspectGetter;
+            columnTitle.AspectGetter = CredentialTitleAspectGetter;
+            columnUsername.AspectGetter = CredentialUsernameAspectGetter;
+            columnDomain.AspectGetter = CredentialDomainAspectGetter;
+            columnRepositorySource.AspectGetter = CredentialSourceAspectGetter;
+            columnRepositoryTitle.AspectGetter = RepoTitleAspectGetter;
+            listView.SelectionChanged += (sender, args) => RaiseSelectionChangedEvent();
+            listView.CellClick += RaiseCellClickEvent;
             ApplyLanguage();
         }
 
@@ -69,14 +69,14 @@ namespace HuherkoRemote.UI.Controls
                     objects.Add(credential, repository);
             }
 
-            objectListView1.SetObjects(objects, true);
+            listView.SetObjects(objects, true);
         }
 
         private void ApplyLanguage()
         {
-            olvColumnTitle.Text = Language.Title;
-            olvColumnUsername.Text = Language.Username;
-            olvColumnDomain.Text = Language.Domain;
+            columnTitle.Text = Language.Title;
+            columnUsername.Text = Language.Username;
+            columnDomain.Text = Language.Domain;
         }
 
         private object CredentialIdAspectGetter(object rowObject)

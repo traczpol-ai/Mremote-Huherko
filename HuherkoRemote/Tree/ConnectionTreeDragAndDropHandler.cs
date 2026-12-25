@@ -1,7 +1,7 @@
 ﻿using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
-using BrightIdeasSoftware;
+using HuherkoRemote.UI.Controls.ModelList;
 using HuherkoRemote.Connection;
 using HuherkoRemote.Container;
 using HuherkoRemote.Tree.Root;
@@ -27,8 +27,6 @@ namespace HuherkoRemote.Tree
             {
                 DropModel(dropSource, dropTarget, e.DropTargetLocation);
             }           
-            
-            e.Handled = true;
         }
 
         public void DropModel(ConnectionInfo dropSource,
@@ -96,10 +94,9 @@ namespace HuherkoRemote.Tree
 
                 e.Effect = CanModelDrop(dropSource, dropTarget, e.DropTargetLocation);
                 e.InfoMessage = _infoMessage;
-                e.DropSink.EnableFeedback = _enableFeedback;
-                e.DropSink.FeedbackColor = _currentFeedbackColor;
+                e.EnableFeedback = _enableFeedback;
+                e.FeedbackColor = _currentFeedbackColor;
             }
-            e.Handled = true;
         }
 
         public DragDropEffects CanModelDrop(ConnectionInfo dropSource,

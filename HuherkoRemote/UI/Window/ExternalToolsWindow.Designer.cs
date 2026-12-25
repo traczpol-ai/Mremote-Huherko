@@ -13,15 +13,15 @@ namespace HuherkoRemote.UI.Window
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ExternalToolsWindow));
             this.ToolsListObjView = new HuherkoRemote.UI.Controls.HuherkoListView();
-            this.DisplayNameColumnHeader = ((BrightIdeasSoftware.OLVColumn)(new BrightIdeasSoftware.OLVColumn()));
-            this.CategoryColumnHeader = ((BrightIdeasSoftware.OLVColumn)(new BrightIdeasSoftware.OLVColumn()));
-            this.FilenameColumnHeader = ((BrightIdeasSoftware.OLVColumn)(new BrightIdeasSoftware.OLVColumn()));
-            this.ArgumentsColumnHeader = ((BrightIdeasSoftware.OLVColumn)(new BrightIdeasSoftware.OLVColumn()));
-            this.WorkingDirColumnHeader = ((BrightIdeasSoftware.OLVColumn)(new BrightIdeasSoftware.OLVColumn()));
-            this.WaitForExitColumnHeader = ((BrightIdeasSoftware.OLVColumn)(new BrightIdeasSoftware.OLVColumn()));
-            this.TryToIntegrateColumnHeader = ((BrightIdeasSoftware.OLVColumn)(new BrightIdeasSoftware.OLVColumn()));
-            this.RunElevateHeader = ((BrightIdeasSoftware.OLVColumn)(new BrightIdeasSoftware.OLVColumn()));
-            this.ShowOnToolbarColumnHeader = ((BrightIdeasSoftware.OLVColumn)(new BrightIdeasSoftware.OLVColumn()));
+            this.DisplayNameColumnHeader = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
+            this.CategoryColumnHeader = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
+            this.FilenameColumnHeader = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
+            this.ArgumentsColumnHeader = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
+            this.WorkingDirColumnHeader = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
+            this.WaitForExitColumnHeader = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
+            this.TryToIntegrateColumnHeader = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
+            this.RunElevateHeader = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
+            this.ShowOnToolbarColumnHeader = new HuherkoRemote.UI.Controls.ModelList.ModelListColumn();
             this.ToolsContextMenuStrip = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.NewToolMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.DeleteToolMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -53,7 +53,6 @@ namespace HuherkoRemote.UI.Window
             this.ToolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
             this.LaunchToolToolstripButton = new System.Windows.Forms.ToolStripButton();
             this.vsToolStripExtender = new WeifenLuo.WinFormsUI.Docking.VisualStudioToolStripExtender(this.components);
-            ((System.ComponentModel.ISupportInitialize)(this.ToolsListObjView)).BeginInit();
             this.ToolsContextMenuStrip.SuspendLayout();
             this.PropertiesGroupBox.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
@@ -78,8 +77,7 @@ namespace HuherkoRemote.UI.Window
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.ToolsListObjView.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.ToolsListObjView.CellEditActivation = BrightIdeasSoftware.ObjectListView.CellEditActivateMode.F2Only;
-            this.ToolsListObjView.CellEditUseWholeCell = false;
+            this.ToolsListObjView.CellEditing = true;
             this.ToolsListObjView.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.DisplayNameColumnHeader,
             this.CategoryColumnHeader,
@@ -98,24 +96,20 @@ namespace HuherkoRemote.UI.Window
             this.ToolsListObjView.HideSelection = false;
             this.ToolsListObjView.Location = new System.Drawing.Point(0, 0);
             this.ToolsListObjView.Name = "ToolsListObjView";
-            this.ToolsListObjView.RenderNonEditableCheckboxesAsDisabled = true;
-            this.ToolsListObjView.ShowCommandMenuOnRightClick = true;
+            this.ToolsListObjView.ShowCommandsInHeaderMenu = true;
             this.ToolsListObjView.ShowGroups = false;
             this.ToolsListObjView.Size = new System.Drawing.Size(827, 160);
-            this.ToolsListObjView.Sorting = System.Windows.Forms.SortOrder.Ascending;
             this.ToolsListObjView.TabIndex = 0;
             this.ToolsListObjView.UseCompatibleStateImageBehavior = false;
             this.ToolsListObjView.UseNotifyPropertyChanged = true;
             this.ToolsListObjView.View = System.Windows.Forms.View.Details;
-            this.ToolsListObjView.CellToolTipShowing += new System.EventHandler<BrightIdeasSoftware.ToolTipShowingEventArgs>(this.ToolsListObjView_CellToolTipShowing);
+            this.ToolsListObjView.CellToolTipShowing += new System.EventHandler<HuherkoRemote.UI.Controls.ModelList.CellToolTipEventArgs>(this.ToolsListObjView_CellToolTipShowing);
             this.ToolsListObjView.SelectedIndexChanged += new System.EventHandler(this.ToolsListObjView_SelectedIndexChanged);
             this.ToolsListObjView.DoubleClick += new System.EventHandler(this.ToolsListObjView_DoubleClick);
             // 
             // DisplayNameColumnHeader
             // 
             this.DisplayNameColumnHeader.AspectName = "DisplayName";
-            this.DisplayNameColumnHeader.AutoCompleteEditor = false;
-            this.DisplayNameColumnHeader.AutoCompleteEditorMode = System.Windows.Forms.AutoCompleteMode.None;
             this.DisplayNameColumnHeader.Text = "Display Name";
             this.DisplayNameColumnHeader.UseInitialLetterForGroup = true;
             this.DisplayNameColumnHeader.Width = 100;
@@ -123,16 +117,12 @@ namespace HuherkoRemote.UI.Window
             // CategoryColumnHeader
             //
             this.CategoryColumnHeader.AspectName = "Category";
-            this.CategoryColumnHeader.AutoCompleteEditor = false;
-            this.CategoryColumnHeader.AutoCompleteEditorMode = System.Windows.Forms.AutoCompleteMode.None;
             this.CategoryColumnHeader.Text = "Category";
             this.CategoryColumnHeader.Width = 100;
             // 
             // FilenameColumnHeader
             // 
             this.FilenameColumnHeader.AspectName = "FileName";
-            this.FilenameColumnHeader.AutoCompleteEditor = false;
-            this.FilenameColumnHeader.AutoCompleteEditorMode = System.Windows.Forms.AutoCompleteMode.None;
             this.FilenameColumnHeader.Groupable = false;
             this.FilenameColumnHeader.Text = "Filename";
             this.FilenameColumnHeader.Width = 100;
@@ -140,8 +130,6 @@ namespace HuherkoRemote.UI.Window
             // ArgumentsColumnHeader
             // 
             this.ArgumentsColumnHeader.AspectName = "Arguments";
-            this.ArgumentsColumnHeader.AutoCompleteEditor = false;
-            this.ArgumentsColumnHeader.AutoCompleteEditorMode = System.Windows.Forms.AutoCompleteMode.None;
             this.ArgumentsColumnHeader.Groupable = false;
             this.ArgumentsColumnHeader.Text = "Arguments";
             this.ArgumentsColumnHeader.Width = 100;
@@ -149,8 +137,6 @@ namespace HuherkoRemote.UI.Window
             // WorkingDirColumnHeader
             // 
             this.WorkingDirColumnHeader.AspectName = "WorkingDir";
-            this.WorkingDirColumnHeader.AutoCompleteEditor = false;
-            this.WorkingDirColumnHeader.AutoCompleteEditorMode = System.Windows.Forms.AutoCompleteMode.None;
             this.WorkingDirColumnHeader.Groupable = false;
             this.WorkingDirColumnHeader.Text = "Working Directory";
             this.WorkingDirColumnHeader.Width = 120;
@@ -575,7 +561,6 @@ namespace HuherkoRemote.UI.Window
             this.Text = "External Tools";
             this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.ExternalTools_FormClosed);
             this.Load += new System.EventHandler(this.ExternalTools_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.ToolsListObjView)).EndInit();
             this.ToolsContextMenuStrip.ResumeLayout(false);
             this.PropertiesGroupBox.ResumeLayout(false);
             this.tableLayoutPanel1.ResumeLayout(false);
@@ -602,17 +587,17 @@ namespace HuherkoRemote.UI.Window
         private System.ComponentModel.IContainer components;
         internal HuherkoGroupBox PropertiesGroupBox;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
-		internal BrightIdeasSoftware.OLVColumn FilenameColumnHeader;
-        internal BrightIdeasSoftware.OLVColumn DisplayNameColumnHeader;
-        internal BrightIdeasSoftware.OLVColumn CategoryColumnHeader;
-        internal BrightIdeasSoftware.OLVColumn ArgumentsColumnHeader;
-        internal BrightIdeasSoftware.OLVColumn WaitForExitColumnHeader;
-        internal BrightIdeasSoftware.OLVColumn TryToIntegrateColumnHeader;
-	    internal BrightIdeasSoftware.OLVColumn WorkingDirColumnHeader;
-	    internal BrightIdeasSoftware.OLVColumn RunElevateHeader;
+		internal HuherkoRemote.UI.Controls.ModelList.ModelListColumn FilenameColumnHeader;
+        internal HuherkoRemote.UI.Controls.ModelList.ModelListColumn DisplayNameColumnHeader;
+        internal HuherkoRemote.UI.Controls.ModelList.ModelListColumn CategoryColumnHeader;
+        internal HuherkoRemote.UI.Controls.ModelList.ModelListColumn ArgumentsColumnHeader;
+        internal HuherkoRemote.UI.Controls.ModelList.ModelListColumn WaitForExitColumnHeader;
+        internal HuherkoRemote.UI.Controls.ModelList.ModelListColumn TryToIntegrateColumnHeader;
+	    internal HuherkoRemote.UI.Controls.ModelList.ModelListColumn WorkingDirColumnHeader;
+	    internal HuherkoRemote.UI.Controls.ModelList.ModelListColumn RunElevateHeader;
 		internal Controls.HuherkoTextBox DisplayNameTextBox;
         internal Controls.HuherkoTextBox CategoryTextBox;
-        internal BrightIdeasSoftware.OLVColumn ShowOnToolbarColumnHeader;
+        internal HuherkoRemote.UI.Controls.ModelList.ModelListColumn ShowOnToolbarColumnHeader;
 		internal Controls.HuherkoLabel DisplayNameLabel;
         internal Controls.HuherkoLabel CategoryLabel;
 		internal Controls.HuherkoTextBox ArgumentsCheckBox;

@@ -30,83 +30,60 @@ namespace HuherkoRemote.Tools.Cmdline
         public CmdArgumentsInterpreter(IEnumerable<string> args)
         {
             _parameters = [];
-            Regex spliter = new("^-{1,2}|^/|=|:", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+            Regex switchPattern = new("^(?:--?|/)(?<name>[^=:]*)(?:[=:](?<value>.*))?$", RegexOptions.Singleline | RegexOptions.CultureInvariant);
             Regex remover = new("^[\'\"]?(.*?)[\'\"]?$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
-            string parameter = null;
+            string waitingParameter = null;
 
             // Valid parameters forms:
             // {-,/,--}param{ ,=,:}((",')value(",'))
-            // Examples: -param1 value1 --param2 /param3:"Test-:-work" /param4=happy -param5 '--=nice=--'
+            // Examples: -param1 value1 --param2 /param3:"Test-:-work" /param4=happy /param5: value5
 
             try
             {
                 foreach (string txt in args)
                 {
-                    // Look for new parameters (-,/ or --) and a possible enclosed value (=,:)
-                    string[] Parts = spliter.Split(txt, 3);
-                    switch (Parts.Length)
+                    Match match = switchPattern.Match(txt);
+                    if (!match.Success)
                     {
-                        case 1:
-                            // Found a value (for the last parameter found (space separator))
-                            if (parameter != null)
-                            {
-                                if (!_parameters.ContainsKey(parameter))
-                                {
-                                    Parts[0] = remover.Replace(Parts[0], "$1");
-                                    _parameters.Add(parameter, Parts[0]);
-                                }
+                        // A value for the parameter before it. It is taken whole: a path holds a colon itself.
+                        if (waitingParameter != null)
+                            AddParameter(waitingParameter, remover.Replace(txt, "$1"));
+                        waitingParameter = null;
+                        continue;
+                    }
 
-                                parameter = null;
-                            }
+                    // The last parameter is still waiting. With no value, set it to true.
+                    if (waitingParameter != null)
+                        AddParameter(waitingParameter, "true");
 
-                            // else Error: no parameter waiting for a value (skipped)
-                            break;
-                        case 2:
-                            // Found just a parameter
-                            // The last parameter is still waiting. With no value, set it to true.
-                            if (parameter != null)
-                            {
-                                if (!_parameters.ContainsKey(parameter))
-                                {
-                                    _parameters.Add(parameter, "true");
-                                }
-                            }
-
-                            parameter = Parts[1];
-                            break;
-                        case 3:
-                            // Parameter with enclosed value
-                            // The last parameter is still waiting. With no value, set it to true.
-                            if (parameter != null)
-                            {
-                                if (!_parameters.ContainsKey(parameter))
-                                {
-                                    _parameters.Add(parameter, "true");
-                                }
-                            }
-
-                            parameter = Parts[1];
-                            // Remove possible enclosing characters (",')
-                            if (!_parameters.ContainsKey(parameter))
-                            {
-                                Parts[2] = remover.Replace(Parts[2], "$1");
-                                _parameters.Add(parameter, Parts[2]);
-                            }
-
-                            parameter = null;
-                            break;
+                    string name = match.Groups["name"].Value;
+                    string value = match.Groups["value"].Value;
+                    if (value.Length == 0)
+                    {
+                        waitingParameter = name;
+                    }
+                    else
+                    {
+                        AddParameter(name, remover.Replace(value, "$1"));
+                        waitingParameter = null;
                     }
                 }
 
                 // In case a parameter is still waiting
-                if (parameter == null) return;
-                if (!_parameters.ContainsKey(parameter))
-                    _parameters.Add(parameter, "true");
+                if (waitingParameter != null)
+                    AddParameter(waitingParameter, "true");
             }
             catch (Exception ex)
             {
                 Runtime.MessageCollector.AddExceptionMessage("Creating new Args failed", ex);
             }
+        }
+
+        // The first value of a parameter counts.
+        private void AddParameter(string name, string value)
+        {
+            if (!_parameters.ContainsKey(name))
+                _parameters.Add(name, value);
         }
     }
 }

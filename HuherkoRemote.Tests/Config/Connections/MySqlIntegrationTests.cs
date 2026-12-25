@@ -32,7 +32,7 @@ namespace HuherkoRemote.Tests.Config.Connections;
 public class MySqlIntegrationTests
 {
     private static readonly string Server = Environment.GetEnvironmentVariable("HUHERKO_TEST_MYSQL") ?? "";
-    private static readonly string[] SettingNames = ["SQLServerType", "SQLHost", "SQLDatabaseName", "SQLUser", "SQLPass", "SQLReadOnly"];
+    private static readonly string[] SettingNames = ["SQLServerType", "SQLHost", "SQLDatabaseName", "SQLUser", "SQLPass", "SQLReadOnly", "SQLTrustServerCertificate"];
 
     private readonly Dictionary<string, object> _settings = [];
     private string _database;
@@ -53,6 +53,7 @@ public class MySqlIntegrationTests
         settings.SQLUser = "root";
         settings.SQLPass = "";
         settings.SQLReadOnly = false;
+        settings.SQLTrustServerCertificate = true;
         Execute("mysql", $"CREATE DATABASE {_database}");
     }
 
@@ -376,7 +377,7 @@ public class MySqlIntegrationTests
 
     private static IDatabaseConnector Connect(string database)
     {
-        MySqlDatabaseConnector connector = new(Server, database, "root", "");
+        MySqlDatabaseConnector connector = new(Server, database, "root", "", trustServerCertificate: true);
         connector.Connect();
         return connector;
     }

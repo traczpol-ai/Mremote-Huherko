@@ -9,7 +9,8 @@ namespace HuherkoRemote.Config.Settings
     /// Earlier versions accepted any certificate of a Microsoft SQL Server they signed in to with a
     /// SQL Server login. The certificate is now verified unless the user chose to trust it. A login
     /// that was already set up keeps the earlier behaviour, so that a server with a self-signed
-    /// certificate stays reachable, and the user is told how to turn verification on.
+    /// certificate stays reachable, and the user is told how to turn verification on. The same goes for MySQL, whose
+    /// certificate was not verified until a later version; so each has a mark of its own.
     /// </summary>
     [SupportedOSPlatform("windows")]
     internal static class SqlCertificateTrustMigration
@@ -22,17 +23,21 @@ namespace HuherkoRemote.Config.Settings
         {
             try
             {
-                if (settings.SQLTrustServerCertificateMigrated) return;
+                if (settings.SQLTrustServerCertificateMigrated && settings.SQLTrustServerCertificateMySqlMigrated) return;
 
-                bool keepTrust = HasSqlServerLogin(settings);
-                if (keepTrust)
+                bool keepSqlServer = !settings.SQLTrustServerCertificateMigrated && HasSqlServerLogin(settings);
+                bool keepMySql = !settings.SQLTrustServerCertificateMySqlMigrated && HasMySqlServer(settings);
+                if (keepSqlServer || keepMySql)
                     settings.SQLTrustServerCertificate = true;
                 settings.SQLTrustServerCertificateMigrated = true;
+                settings.SQLTrustServerCertificateMySqlMigrated = true;
 
-                if (keepTrust)
+                if (keepSqlServer)
                     messageCollector.AddMessage(MessageClass.WarningMsg, Language.SqlTrustServerCertificateKept);
+                if (keepMySql)
+                    messageCollector.AddMessage(MessageClass.WarningMsg, Language.MySqlTrustServerCertificateKept);
 
-                // Both values in one save: a start that fails before it decides again from the same options.
+                // All values in one save: a start that fails before it decides again from the same options.
                 settings.Save();
             }
             catch (Exception ex)
@@ -52,8 +57,14 @@ namespace HuherkoRemote.Config.Settings
 
             return !string.IsNullOrWhiteSpace(settings.SQLHost)
                    && !string.IsNullOrEmpty(settings.SQLUser)
-                   && !serverType.StartsWith("mysql", StringComparison.OrdinalIgnoreCase)
+                   && !IsMySql(serverType)
                    && !serverType.Equals("odbc", StringComparison.OrdinalIgnoreCase);
         }
+
+        private static bool HasMySqlServer(Properties.OptionsDBsPage settings) =>
+            !string.IsNullOrWhiteSpace(settings.SQLHost) && IsMySql(settings.SQLServerType ?? string.Empty);
+
+        // Earlier versions of the options page stored a longer description.
+        private static bool IsMySql(string serverType) => serverType.StartsWith("mysql", StringComparison.OrdinalIgnoreCase);
     }
 }

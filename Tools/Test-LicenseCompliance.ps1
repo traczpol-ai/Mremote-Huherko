@@ -6,12 +6,15 @@ Checks that the licenses and notices are complete and lists the license of every
 Run it after the application and the plugins were built. It fails if a required file or an original
 author is missing, if a package has a license that licenses\packages.json does not know, if the output
 lacks the text of the license of a package or a notice that the package contains, or if the list in
-THIRD_PARTY_NOTICES.md differs from the distributed packages. It does not judge whether the licenses
-are compatible with each other: LICENSE_COMPLIANCE.md has the open questions.
+THIRD_PARTY_NOTICES.md differs from the distributed packages. It also fails if a package has a license
+that does not fit the GPL 2, such as Apache 2.0 or GPL 3, or if its texts mention one of these licenses
+and licenses\packages.json does not explain why. LICENSE_COMPLIANCE.md has the open questions.
 #>
 param(
     [Parameter(Mandatory)] [string] $BuildDir,
-    [Parameter(Mandatory)] [string] $ReportPath
+    [Parameter(Mandatory)] [string] $ReportPath,
+    # Writes the packages as JSON for Tools\New-Sbom.ps1
+    [string] $DataPath
 )
 
 $ErrorActionPreference = 'Stop'
@@ -23,12 +26,18 @@ $licenseTexts = @{
     'MIT'                              = 'Permission is hereby granted, free of charge', 'copyright'
     'BSD-3-Clause'                     = 'Redistributions? of source code must retain|Redistribution and use in source and binary forms', 'copyright'
     'BSD-2-Clause'                     = 'Redistribution and use in source and binary forms', 'copyright'
-    'Apache-2.0'                       = 'Apache License', 'Version 2\.0, January 2004', 'END OF TERMS AND CONDITIONS'
     'GPL-2.0-only'                     = 'GNU GENERAL PUBLIC LICENSE', 'Version 2, June 1991', 'END OF TERMS AND CONDITIONS'
     'GPL-2.0-only WITH Universal-FOSS-exception-1.0' = 'GNU GENERAL PUBLIC LICENSE', 'Version 2, June 1991', 'Universal FOSS Exception'
     'Public domain'                    = 'public domain'
     'Microsoft Software License Terms' = 'MICROSOFT SOFTWARE LICENSE TERMS'
 }
+
+# The program is distributed under the GPL 2. This list stands here and not in licenses\packages.json, so that
+# a new entry there does not let in a license that nobody compared with the GPL 2.
+$fitsGpl2 = 'MIT', 'BSD-2-Clause', 'BSD-3-Clause', 'Public domain', 'GPL-2.0-only', 'GPL-2.0-or-later', 'GPL-2.0-only WITH Universal-FOSS-exception-1.0'
+$doesNotFit = 'Apache License|Apache-2\.0|GNU (Lesser |Affero )?General Public License,? \(?v(ersion )?3|\b[AL]?GPL[ -]?v?3'
+foreach ($text in 'Apache License, Version 2.0', 'GPL-3.0-or-later', 'GPLv3', 'GNU General Public License, version 3') { if ($text -notmatch $doesNotFit) { throw "The check does not recognize '$text'" } }
+foreach ($text in 'GPL-2.0-only', 'GNU General Public License, version 2', 'BSD 3-Clause') { if ($text -match $doesNotFit) { throw "The check mistakes '$text'" } }
 
 # The notices
 $copying = Get-Content (Join-Path $root 'COPYING.txt') -Raw
@@ -48,13 +57,14 @@ foreach ($file in $required.Keys) {
 
 $delivered = Join-Path $BuildDir 'Licenses'
 $components = Get-ChildItem (Join-Path $root 'licenses\components') -File | ForEach-Object { "components\$($_.Name)" }
-foreach ($file in @('README.txt', 'COPYING.txt', 'CREDITS.md', 'THIRD_PARTY_NOTICES.md', 'GPL-3.0.txt', 'Apache-2.0.txt', 'MS-RL.txt') + $components) {
+foreach ($file in @('README.txt', 'COPYING.txt', 'CREDITS.md', 'THIRD_PARTY_NOTICES.md', 'MS-RL.txt') + $components) {
     if (!(Test-Path (Join-Path $delivered $file))) { $problems.Add("The build output does not contain Licenses\$file") }
 }
 
 # The packages
 $policy = Get-Content (Join-Path $root 'licenses\packages.json') -Raw | ConvertFrom-Json -AsHashtable
 $packages = [ordered]@{}
+$contents = @{}
 $projects = @('HuherkoRemote\HuherkoRemote.csproj') + @(Get-ChildItem $root -Filter 'HuherkoRemote.Plugins.*' -Directory | Where-Object Name -notlike '*.Tests' | ForEach-Object { "$($_.Name)\$($_.Name).csproj" })
 foreach ($project in $projects) {
     $assetsFile = Join-Path $root (Split-Path $project) 'obj\project.assets.json'
@@ -69,6 +79,8 @@ foreach ($project in $projects) {
             if (!$files) { continue }
             $folder = $assets.packageFolders.Keys | ForEach-Object { Join-Path $_ $assets.libraries[$name].path } | Where-Object { Test-Path $_ } | Select-Object -First 1
             $packages[$name] = $folder
+            # All programs of the package: some packages, such as WebView2, copy their files with a build target.
+            $contents[$name] = @{ FileNames = @(Get-ChildItem $folder -Recurse -File -Include *.dll, *.exe | ForEach-Object Name | Sort-Object -Unique); DependsOn = @($library.dependencies.Keys | Where-Object { $_ }) }
         }
     }
 }
@@ -86,6 +98,8 @@ $rows = foreach ($name in $packages.Keys | Sort-Object) {
     $result = if ($policy.known -contains $declared) { $declared }
         elseif ($reviewed -and $reviewed.declared -eq $declared) { $reviewed.license }
         else { $problems.Add("$id $version declares the license '$declared', which licenses\packages.json does not know"); 'UNKNOWN' }
+
+    if ($result -ne 'UNKNOWN' -and $result -notin $fitsGpl2) { $problems.Add("$id $version has the license '$result', which does not fit the GPL 2 of the program") }
 
     # Everything about the license that the package contains has to be delivered as it is.
     $target = Join-Path $delivered "Packages\$id"
@@ -117,6 +131,10 @@ foreach ($id in $listed.Keys | Where-Object { $_ -ne 'Package' -and $_ -notin $r
 # The .NET runtime is only part of a self-contained build.
 $hasRuntime = Test-Path (Join-Path $BuildDir 'coreclr.dll')
 if ($hasRuntime) {
+    # Licenses.targets leaves out its notices, so none of its files may be delivered either.
+    $aspNet = @(Get-ChildItem $BuildDir -File -Recurse | Where-Object Name -Match '^(Microsoft\.AspNetCore|aspnetcorev2)')
+    Write-Host "Files of the ASP.NET Core runtime: $($aspNet.Count)"
+    if ($aspNet) { $problems.Add("The build output contains the ASP.NET Core runtime without its notices: $(($aspNet.Name | Select-Object -First 5) -join ', ')") }
     foreach ($pack in 'Microsoft.NETCore.App.Runtime', 'Microsoft.WindowsDesktop.App.Runtime') {
         $folder = @(Get-ChildItem (Join-Path $delivered 'Packages') -Directory -Filter "$pack.*")
         if ($folder.Count -ne 1) { $problems.Add("The build output has $($folder.Count) folders with notices of $pack instead of 1"); continue }
@@ -128,6 +146,14 @@ if ($hasRuntime) {
     }
 }
 
+# The own license of a component can fit although parts of it are under another one.
+$mentions = @(foreach ($folder in Get-ChildItem (Join-Path $delivered 'Packages') -Directory) {
+    $files = @(Get-ChildItem $folder -File -Recurse | Where-Object { (Get-Content $_.FullName -Raw) -match $doesNotFit })
+    if (!$files) { continue }
+    if (!$policy.mentions[$folder.Name]) { $problems.Add("The texts of $($folder.Name) mention a license that does not fit the GPL 2: $($files.Name -join ', ')") }
+    "$($folder.Name): $($policy.mentions[$folder.Name])"
+})
+
 # The offer of the source code has to lead to this commit and to the versions that are distributed.
 $readmeFile = Join-Path $delivered 'README.txt'
 if (Test-Path $readmeFile) {
@@ -138,8 +164,19 @@ if (Test-Path $readmeFile) {
     foreach ($part in $expected) { if (!$readme.Contains($part)) { $problems.Add("Licenses\README.txt does not lead to the source code of '$part'") } }
 }
 
+if ($DataPath) {
+    $data = foreach ($row in $rows) {
+        $name = "$($row.Id)/$($row.Version)"
+        $hash = Get-ChildItem $packages[$name] -Filter *.nupkg.sha512 -File | Select-Object -First 1
+        $sha512 = if ($hash) { [Convert]::ToHexString([Convert]::FromBase64String((Get-Content $hash.FullName -Raw).Trim())).ToLowerInvariant() } else { '' }
+        [ordered]@{ Id = $row.Id; Version = $row.Version; License = $row.License; Url = $row.Url; Sha512 = $sha512; FileNames = $contents[$name].FileNames; DependsOn = $contents[$name].DependsOn }
+    }
+    ConvertTo-Json @($data) -Depth 4 | Set-Content $DataPath -Encoding utf8
+}
+
 $report = @("# Packages distributed with Huherko Remote", '', "Contains the .NET runtime: $hasRuntime", '', '| Package | Version | License | Declared in the package | License files in the output | Of them from the package | Project |', '|-|-|-|-|-|-|-|')
 $report += $rows | ForEach-Object { "| $($_.Id) | $($_.Version) | $($_.License) | $($_.Declared) | $($_.Files) | $($_.FromPackage) | $($_.Url) |" }
+$report += '', 'Texts that mention Apache 2.0 or GPL 3:', '' + @($mentions | ForEach-Object { "- $_" })
 $report += '', "Problems: $($problems.Count)"
 $report += $problems | ForEach-Object { "- $_" }
 Set-Content $ReportPath $report -Encoding utf8

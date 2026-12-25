@@ -51,7 +51,6 @@ namespace HuherkoRemote.Config.Settings
 
                 SetPuttyPath();
                 SetShowSystemTrayIcon();
-                SetAutoSave();
                 LoadExternalAppsFromXml();
 
                 if (Properties.App.Default.ResetToolbars)
@@ -112,13 +111,6 @@ namespace HuherkoRemote.Config.Settings
                 newBounds.Y = screenBounds.Bottom - minVertical;
 
             MainForm.Location = newBounds.Location;
-        }
-
-        private void SetAutoSave()
-        {
-            if (Properties.OptionsConnectionsPage.Default.AutoSaveEveryMinutes <= 0) return;
-            MainForm.tmrAutoSave.Interval = Properties.OptionsConnectionsPage.Default.AutoSaveEveryMinutes * 60000;
-            MainForm.tmrAutoSave.Enabled = true;
         }
 
         private void SetKioskMode()

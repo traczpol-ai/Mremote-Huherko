@@ -15,7 +15,7 @@
                 <!-- The build output has native assets for every platform; x64 ones are added below -->
                 <Exclude Files="$(var.HarvestPath)\runtimes\**" />
             </Files>
-            <Files Include="$(var.HarvestPath)\HuherkoRemote.pdb;$(var.HarvestPath)\ObjectListView.pdb" />
+            <Files Include="$(var.HarvestPath)\HuherkoRemote.pdb" />
             <Files Subdirectory="runtimes\win" Include="$(var.HarvestPath)\runtimes\win\**" />
             <Files Subdirectory="runtimes\win-x64" Include="$(var.HarvestPath)\runtimes\win-x64\**">
                 <Exclude Files="$(var.HarvestPath)\runtimes\win-x64\native\e_sqlite3.dll" />

@@ -52,7 +52,7 @@ public class DarkThemeTests
         using ConnectionTreeWindow window = new(new DockContent());
         ConnectionTree tree = window.ConnectionTree;
 
-        Assert.That(Contrast(tree.TreeColumnRenderer.LinePen.Color, tree.BackColor), Is.GreaterThan(3));
+        Assert.That(Contrast(tree.LineColor, tree.BackColor), Is.GreaterThan(3));
     }
 
     // Windows draws these controls black on black when they are disabled, or with a white frame.

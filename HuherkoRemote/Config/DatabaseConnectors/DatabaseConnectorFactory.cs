@@ -26,7 +26,7 @@ namespace HuherkoRemote.Config.DatabaseConnectors
         {
             return type switch
             {
-                "mysql" => new MySqlDatabaseConnector(server, database, username, password),
+                "mysql" => new MySqlDatabaseConnector(server, database, username, password, trustServerCertificate),
                 "odbc" => throw new NotSupportedException("ODBC database connections are not supported for schema initialization. Please use a supported database backend."),
                 "mssql" => new MSSqlDatabaseConnector(server, database, username, password, trustServerCertificate, readOnly),
                 _ => new MSSqlDatabaseConnector(server, database, username, password, trustServerCertificate, readOnly)

@@ -92,18 +92,19 @@ namespace HuherkoRemote.Config.Serializers.MiscSerializers
             }
 
             string id = Text(element, "ID");
-            if (id.Length == 0)
-                return null;
-
             ConnectionInfo node = CreateNode(element);
             if (node == null)
             {
+                if (id.Length == 0) return null;
                 _skippedObjectTypes[element.Name] = _skippedObjectTypes.GetValueOrDefault(element.Name) + 1;
                 return null;
             }
 
             if (Text(element, "CredentialPassword").Length > 0)
                 PasswordsNotImported++;
+
+            // Nothing can refer to it, but it is still a connection or a folder of the user.
+            if (id.Length == 0) id = Guid.NewGuid().ToString();
 
             int position = int.TryParse(Text(element, "PositionNr"), out int positionNr) ? positionNr : 0;
             return new ImportedNode(id, Text(element, "ParentID"), position, node);
@@ -125,7 +126,9 @@ namespace HuherkoRemote.Config.Serializers.MiscSerializers
             foreach (ImportedNode imported in importedNodes.OrderBy(node => node.Position)
                                                            .ThenBy(node => node.Id, StringComparer.Ordinal))
             {
-                if (nodesById.TryGetValue(imported.ParentId, out ConnectionInfo parent) && parent is ContainerInfo folder)
+                // Folders of a damaged document may contain each other. Together they would hang off nothing.
+                if (nodesById.TryGetValue(imported.ParentId, out ConnectionInfo parent) && parent is ContainerInfo folder &&
+                    !folder.IsInsideOrSame(imported.Node))
                     folder.AddChild(imported.Node);
                 else if (!trashIds.Contains(imported.ParentId))
                     root.AddChild(imported.Node);

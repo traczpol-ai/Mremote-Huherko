@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Linq;
 using System.Windows.Forms;
-using BrightIdeasSoftware;
+using HuherkoRemote.UI.Controls.ModelList;
 using HuherkoRemote.App;
 using HuherkoRemote.Config.Settings;
 using HuherkoRemote.Tools;
@@ -320,6 +320,7 @@ namespace HuherkoRemote.UI.Window
                 {
                     browseDialog.Filter = string.Join("|", Language.FilterApplication, "*.exe",
                                                       Language.FilterAll, "*.*");
+                    browseDialog.RestoreDirectory = true;
                     if (browseDialog.ShowDialog() != DialogResult.OK)
                         return;
                     ExternalTool selectedItem = _currentlySelectedExternalTools.FirstOrDefault();
@@ -356,7 +357,7 @@ namespace HuherkoRemote.UI.Window
             }
         }
 
-        private void ToolsListObjView_CellToolTipShowing(object sender, ToolTipShowingEventArgs e)
+        private void ToolsListObjView_CellToolTipShowing(object sender, CellToolTipEventArgs e)
         {
             if (e.Column != WaitForExitColumnHeader)
                 return;

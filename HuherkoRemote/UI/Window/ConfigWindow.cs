@@ -6,6 +6,7 @@ using System.Net.NetworkInformation;
 using System.Threading;
 using System.Windows.Forms;
 using HuherkoRemote.App;
+using HuherkoRemote.Config.Connections;
 using HuherkoRemote.Connection;
 using HuherkoRemote.Container;
 using HuherkoRemote.Messages;
@@ -566,7 +567,7 @@ namespace HuherkoRemote.UI.Window
                 connectionInfo.Icon = iconName;
                 _pGrid.Refresh();
 
-                Runtime.ConnectionsService.SaveConnectionsAsync();
+                Runtime.ConnectionsService.SaveConnectionsAsync(reason: ConnectionsSaveReason.Edit);
             }
             catch (Exception ex)
             {

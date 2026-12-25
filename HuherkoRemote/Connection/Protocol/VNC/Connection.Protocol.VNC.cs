@@ -118,9 +118,23 @@ namespace HuherkoRemote.Connection.Protocol.VNC
             }
         }
 
-        public void StartChat()
+        /// <summary>Whether the remote desktop is scaled to the size of the tab, for this session only.</summary>
+        public bool SmartSize => _vnc.Scaled;
+
+        public void ToggleSmartSize()
         {
-            throw new NotImplementedException();
+            try
+            {
+                _vnc.Scaled = !_vnc.Scaled;
+                // Changing Scaled turns scrolling on in both modes, and a scaled desktop fits without it.
+                _vnc.AutoScroll = !_vnc.Scaled;
+            }
+            catch (Exception ex)
+            {
+                Runtime.MessageCollector.AddMessage(Messages.MessageClass.ErrorMsg,
+                                                    Language.VncToggleSmartSizeFailed + Environment.NewLine +
+                                                    ex.Message, true);
+            }
         }
 
         public void StartFileTransfer()
