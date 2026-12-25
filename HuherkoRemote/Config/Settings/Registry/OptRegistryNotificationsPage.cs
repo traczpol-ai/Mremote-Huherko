@@ -222,11 +222,13 @@ namespace HuherkoRemote.Config.Settings.Registry
                 Properties.OptionsNotificationsPage.Default.LogToApplicationDirectory = LogToApplicationDirectory.Value;
 
             // LogFilePath reg setting:
-            // 1. Check that configured path is valid
-            // 2. Set LogFilePath value
-            // 3. Ensure LogToApplicationDirectory is false
-            // 4. Disable all controls
-            if (LogFilePath.IsSet && PathIsValid(LogFilePath.Value))
+            // 1. Has no effect when LogToApplicationDirectory is set to true
+            // 2. Check that configured path is valid
+            // 3. Set LogFilePath value
+            // 4. Ensure LogToApplicationDirectory is false
+            // 5. Disable all controls
+            bool logToApplicationDirectory = LogToApplicationDirectory.IsSet && LogToApplicationDirectory.Value;
+            if (!logToApplicationDirectory && LogFilePath.IsSet && PathIsValid(LogFilePath.Value))
             {
                 Properties.OptionsNotificationsPage.Default.LogFilePath = LogFilePath.Value;
                 Properties.OptionsNotificationsPage.Default.LogToApplicationDirectory = false;

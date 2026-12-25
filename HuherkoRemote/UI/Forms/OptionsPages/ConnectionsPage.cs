@@ -237,6 +237,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
                 || pageRegSettingsInstance.SingleClickSwitchesToOpenConnection.IsSet
                 || pageRegSettingsInstance.TrackActiveConnectionInConnectionTree.IsSet
                 || pageRegSettingsInstance.SetHostnameLikeDisplayName.IsSet
+                || pageRegSettingsInstance.SlowClickRenameEnabled.IsSet
                 || pageRegSettingsInstance.UseFilterSearch.IsSet
                 || pageRegSettingsInstance.PlaceSearchBarAboveConnectionTree.IsSet
                 || pageRegSettingsInstance.DoNotTrimUsername.IsSet
