@@ -2,9 +2,6 @@ name: Build_and_Release_NB_MultiDeploy
 # Started by hand only. It creates a draft: nothing is public until someone publishes it.
 # Before publishing, see the open questions in LICENSE_COMPLIANCE.md.
 on:
-  push:
-    branches:
-      - ci/sbom-release
   workflow_dispatch:
     inputs:
       release_flag:
@@ -417,7 +414,6 @@ jobs:
           $lines | Write-Host
 
       - name: Create combined release
-        if: false
         uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
