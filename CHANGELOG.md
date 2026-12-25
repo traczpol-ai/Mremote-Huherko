@@ -58,6 +58,9 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - import from PuTTY: sessions keep their port, their protocol (SSH, Telnet, Rlogin, Raw) and a readable name; sessions of another type are listed instead of becoming SSH
 - imports from Royal TS, SecureCRT, PuTTY Connection Manager, RDCMan and CSV: damaged or incomplete files no longer lose entries without a message
 - the lookup of EC2 instances ends when AWS repeats a page, and an unexpected answer of Passwordstate gives a clear message
+- a connection list that was replaced by another one no longer stays in memory, for example every time a shared database is loaded again
+- closing a tab no longer writes an error about a disposed control into the log
+- messages of connections that close at the same time no longer get lost
 ### Security
 - Huherko Remote does not check for updates, because it has no update server of its own yet. It never uses the one of mRemoteNG and never offers a mRemoteNG build. An administrator can set an HTTPS server as `UpdateAddress` in `HuherkoRemote.dll.config`
 - the nightly build workflow no longer publishes anything by itself: it is started by hand and creates a draft
