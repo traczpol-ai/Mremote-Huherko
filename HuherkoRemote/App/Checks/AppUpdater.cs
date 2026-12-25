@@ -4,6 +4,7 @@ using System.Net;
 using System.Net.Http;
 using System.Threading;
 using HuherkoRemote.App.Info;
+using HuherkoRemote.Messages;
 using System.Security.Cryptography;
 using System.Threading.Tasks;
 using HuherkoRemote.Properties;
@@ -135,63 +136,92 @@ namespace HuherkoRemote.App.Update
             try
             {
                 _getUpdateInfoCancelToken = new CancellationTokenSource();
-                using HttpResponseMessage response = await _httpClient.GetAsync(CurrentUpdateInfo.DownloadAddress, HttpCompletionOption.ResponseHeadersRead, _getUpdateInfoCancelToken.Token);
-                byte[] buffer = new byte[_bufferLength];
-                long totalBytes = response.Content.Headers.ContentLength ?? 0;
-                long readBytes = 0L;
-
-                await using (Stream httpStream = await response.Content.ReadAsStreamAsync(_getUpdateInfoCancelToken.Token))
-                {
-                    await using FileStream fileStream = new(CurrentUpdateInfo.UpdateFilePath, FileMode.Create,
-                        FileAccess.Write, FileShare.None, _bufferLength, true);
-
-                    while (readBytes <= totalBytes || !_getUpdateInfoCancelToken.IsCancellationRequested)
-                    {
-                        int bytesRead =
-                            await httpStream.ReadAsync(buffer.AsMemory(0, _bufferLength), _getUpdateInfoCancelToken.Token);
-                        if (bytesRead == 0)
-                        {
-                            progress.Report(100);
-                            break;
-                        }
-
-                        await fileStream.WriteAsync(buffer.AsMemory(0, bytesRead), _getUpdateInfoCancelToken.Token);
-
-                        readBytes += bytesRead;
-
-                        int percentComplete = (int)(readBytes * 100 / totalBytes);
-                        progress.Report(percentComplete);
-                    }
-                }
-
-#if !PORTABLE
-                Authenticode updateAuthenticode = new(CurrentUpdateInfo.UpdateFilePath)
-                    {
-                        RequireThumbprintMatch = true,
-                        ThumbprintToMatch = CurrentUpdateInfo.CertificateThumbprint
-                    };
-
-                    if (updateAuthenticode.Verify() != Authenticode.StatusValue.Verified)
-                    {
-                        if (updateAuthenticode.Status == Authenticode.StatusValue.UnhandledException)
-                        {
-                            throw updateAuthenticode.Exception;
-                        }
-
-                        throw new Exception(updateAuthenticode.GetStatusMessage());
-                    }
-#endif
-
-                using SHA512 checksum = SHA512.Create();
-                await using FileStream stream = File.OpenRead(CurrentUpdateInfo.UpdateFilePath);
-                byte[] hash = await checksum.ComputeHashAsync(stream);
-                string hashString = BitConverter.ToString(hash).Replace("-", "").ToUpperInvariant();
-                if (!hashString.Equals(CurrentUpdateInfo.Checksum))
-                    throw new Exception("SHA512 Hashes didn't match!");
+                await DownloadAndVerifyAsync(_httpClient, CurrentUpdateInfo, progress, _getUpdateInfoCancelToken.Token);
             } finally{
                 _getUpdateInfoCancelToken?.Dispose();
                 _getUpdateInfoCancelToken = null;
             }
+        }
+
+        /// <summary>Downloads the update. A file that is not complete or not the expected one does not stay on the disk.</summary>
+        internal static async Task DownloadAndVerifyAsync(HttpClient httpClient, UpdateInfo update, IProgress<int> progress, CancellationToken cancellationToken)
+        {
+            string path = update.UpdateFilePath ?? throw new InvalidOperationException("The update has no file to download to.");
+            using HttpResponseMessage response = await httpClient.GetAsync(update.DownloadAddress, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
+            response.EnsureSuccessStatusCode();
+
+            // From here on the file is ours. Before, there may be one of the user at the place chosen for the portable edition.
+            FileStream file = new(path, FileMode.Create, FileAccess.Write, FileShare.None, _bufferLength, true);
+            try
+            {
+                await using (file)
+                    await SaveAsync(response, file, progress, cancellationToken);
+                await VerifyAsync(update, path, cancellationToken);
+            }
+            catch
+            {
+                update.UpdateFilePath = null;
+                DeleteRejected(path);
+                throw;
+            }
+        }
+
+        private static void DeleteRejected(string path)
+        {
+            try
+            {
+                File.Delete(path);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                Runtime.MessageCollector.AddExceptionMessage($"The rejected update file '{path}' could not be deleted", ex, MessageClass.WarningMsg, logOnly: false);
+            }
+        }
+
+        private static async Task SaveAsync(HttpResponseMessage response, FileStream fileStream, IProgress<int> progress, CancellationToken cancellationToken)
+        {
+            byte[] buffer = new byte[_bufferLength];
+            // A server may leave the length out.
+            long totalBytes = response.Content.Headers.ContentLength ?? 0;
+            long readBytes = 0L;
+
+            await using Stream httpStream = await response.Content.ReadAsStreamAsync(cancellationToken);
+            int bytesRead;
+            while ((bytesRead = await httpStream.ReadAsync(buffer, cancellationToken)) > 0)
+            {
+                await fileStream.WriteAsync(buffer.AsMemory(0, bytesRead), cancellationToken);
+                readBytes += bytesRead;
+                if (totalBytes > 0)
+                    progress.Report((int)Math.Min(100, readBytes * 100 / totalBytes));
+            }
+
+            progress.Report(100);
+        }
+
+        private static async Task VerifyAsync(UpdateInfo update, string path, CancellationToken cancellationToken)
+        {
+#if !PORTABLE
+            Authenticode updateAuthenticode = new(path)
+            {
+                RequireThumbprintMatch = true,
+                ThumbprintToMatch = update.CertificateThumbprint
+            };
+
+            if (updateAuthenticode.Verify() != Authenticode.StatusValue.Verified)
+            {
+                if (updateAuthenticode.Status == Authenticode.StatusValue.UnhandledException)
+                {
+                    throw updateAuthenticode.Exception;
+                }
+
+                throw new Exception(updateAuthenticode.GetStatusMessage());
+            }
+#endif
+
+            await using FileStream stream = File.OpenRead(path);
+            byte[] hash = await SHA512.HashDataAsync(stream, cancellationToken);
+            if (!Convert.ToHexString(hash).Equals(update.Checksum))
+                throw new Exception("SHA512 Hashes didn't match!");
         }
 
         #endregion

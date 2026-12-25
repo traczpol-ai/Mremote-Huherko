@@ -61,6 +61,7 @@ namespace HuherkoRemote.UI.Menu
         public void ApplyLanguage()
         {
             Text = Language._Tools;
+            _mMenToolsUvncsc.Text = Language.UltraVNCSingleClick;
             _mMenToolsExternalApps.Text = Language.ExternalTool;
             RefreshPluginItems();
         }

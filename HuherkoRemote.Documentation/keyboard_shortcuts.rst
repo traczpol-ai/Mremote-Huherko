@@ -24,10 +24,6 @@ File
 
    * - Keybinding
      - Action
-   * - Ctrl+N
-     - New Connection
-   * - Ctrl+Shift+N
-     - New Folder
    * - Ctrl+O
      - Open Connection File...
    * - Ctrl+S
@@ -45,15 +41,13 @@ View
 
    * - Keybinding
      - Action
-   * - Ctrl+Alt+C
-     - Jump to (Connections and Config)
-   * - Ctrl+Alt+E
-     - Jump to (Notifications)
    * - F11
      - Fullscreen
 
 Connections
 ===========
+
+These work while the connection tree has the focus.
 
 .. list-table::
    :widths: 30 70
@@ -61,6 +55,10 @@ Connections
 
    * - Keybinding
      - Action
+   * - Ctrl+N
+     - New Connection
+   * - Ctrl+Shift+N
+     - New Folder
    * - Ctrl+Shift+C
      - Connect
    * - Ctrl+D

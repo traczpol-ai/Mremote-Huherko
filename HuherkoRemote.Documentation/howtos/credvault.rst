@@ -13,6 +13,8 @@ The feature is implemented for RDP, RDP Gateway and SSH connections.
 
 Before initiating a connection Huherko Remote will access your Password Vault API and fetch the secret. For this to work the API endpoint URL and access credentials need to be specified. A popup will show up if this information has not yet been set.
 
+Before a secret is sent to a server for the first time, Huherko Remote shows both and asks, because a connections file from someone else could name one of your secrets and a server of their own. The answer is kept for this secret and this server; a changed address, port, tunnel or RD Gateway is asked about again. All connections that are in the list can be allowed at once.
+
 .. figure:: /images/credvault02.png
 
 
@@ -21,6 +23,8 @@ Instead of setting username/password/domain directly in Huherko Remote, leave th
 .. figure:: /images/credvault01.png
 
 The secret id is the unique identifier of your secret.
+
+All password vaults that are reached over the network: use an address that starts with ``https://``. For ``http://`` Huherko Remote asks once per server, because the API key or token and the passwords would not be encrypted. A redirect is only followed within the same server; if your server redirects to another one, enter the address of that one.
 
 
 Delinea Secret Server

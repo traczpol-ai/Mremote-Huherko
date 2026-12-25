@@ -10,6 +10,7 @@ using HuherkoRemote.Connection.Protocol.Terminal;
 using HuherkoRemote.Connection.Protocol.VNC;
 using HuherkoRemote.Container;
 using HuherkoRemote.Plugins;
+using HuherkoRemote.Resources.Language;
 using HuherkoRemote.Security;
 using HuherkoRemote.Tree;
 using HuherkoRemote.Tree.Root;
@@ -21,7 +22,10 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv
     {
         public ConnectionTreeModel Deserialize(string serializedData)
         {
-            List<string[]> lines = SemicolonSeparatedValues.Parse(serializedData);
+            List<string[]> lines = SemicolonSeparatedValues.Parse(serializedData, ';', out bool endsInQuotes);
+            // The rest of the file would be one long field, and its connections would be lost.
+            if (endsInQuotes) throw new FormatException(Language.RdmImportUnclosedQuote);
+
             List<string> csvHeaders = new();
             // used to map a connectioninfo to it's parent's GUID
             Dictionary<ConnectionInfo, string> parentMapping = new();
@@ -33,8 +37,15 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv
                     csvHeaders = ReadHeaders(line);
                 else
                 {
-                    ConnectionInfo connectionInfo = ParseConnectionInfo(csvHeaders, line);
-                    parentMapping.Add(connectionInfo, line[csvHeaders.IndexOf("Parent")]);
+                    try
+                    {
+                        ConnectionInfo connectionInfo = ParseConnectionInfo(csvHeaders, line);
+                        parentMapping.Add(connectionInfo, line[csvHeaders.IndexOf("Parent")]);
+                    }
+                    catch (IndexOutOfRangeException ex)
+                    {
+                        throw new FormatException(string.Format(Language.CsvEntryIncomplete, lineNumber), ex);
+                    }
                 }
             }
 
@@ -94,7 +105,8 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv
                              .OfType<ContainerInfo>()
                              .FirstOrDefault(info => info.ConstantID == node.Value);
 
-                if (parent != null)
+                // Folders of a damaged file may contain each other. Together they would hang off nothing.
+                if (parent != null && !parent.IsInsideOrSame(node.Key))
                 {
                     parent.AddChild(node.Key);
                 }

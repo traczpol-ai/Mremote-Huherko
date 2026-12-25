@@ -15,10 +15,12 @@ namespace ExternalConnectors.VO {
             using VaultOpenbaoConnectionForm voForm = new();
             voForm.tbUrl.Text = url;
             voForm.tbToken.Text = token;
-            _ = voForm.ShowDialog();
-            if (voForm.DialogResult != DialogResult.OK)
-                throw new VaultOpenbaoException($"No credential provided");
-            url = voForm.tbUrl.Text;
+            do {
+                _ = voForm.ShowDialog();
+                if (voForm.DialogResult != DialogResult.OK)
+                    throw new VaultOpenbaoException($"No credential provided");
+                url = voForm.tbUrl.Text;
+            } while (!ServerAddress.IsAllowed(url, baseKey));
             if (!string.IsNullOrEmpty(voForm.tbToken.Text)) // override token if provided
                 token = voForm.tbToken.Text;
             VaultOpenbaoClient client = new(url, token);

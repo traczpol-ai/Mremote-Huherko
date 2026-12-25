@@ -52,7 +52,7 @@ namespace HuherkoRemote.Config.Connections
                 if (FrmMain.Default.IsClosing)
                     return;
 
-                _connectionsService.SaveConnectionsAsync(propertyName);
+                _connectionsService.SaveConnectionsAsync(propertyName, ConnectionsSaveReason.Edit);
             }
         }
     }

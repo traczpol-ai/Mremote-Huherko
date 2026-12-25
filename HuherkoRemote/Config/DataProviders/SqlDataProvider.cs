@@ -21,7 +21,7 @@ namespace HuherkoRemote.Config.DataProviders
         internal DataTable Load(DbTransaction transaction)
         {
             if (DatabaseConnector is MSSqlDatabaseConnector)
-                return LoadFromSqlServer(transaction);
+                return transaction == null ? ConnectionListLock.RetryAfterDeadlock(() => LoadFromSqlServer(null)) : LoadFromSqlServer(transaction);
 
             DataTable dataTable = new();
             // For a save, not the rows as they were when the transaction began, but as they are now.

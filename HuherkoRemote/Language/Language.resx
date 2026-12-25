@@ -369,6 +369,9 @@
   <data name="CommandLineArgsCouldNotBeParsed" xml:space="preserve">
     <value>Couldn't parse command line args!</value>
   </data>
+  <data name="CommandLineConnectionsFileNotFound" xml:space="preserve">
+    <value>The connections file from the command line was not found: {0}</value>
+  </data>
   <data name="CommandOpenConnectionFile" xml:space="preserve">
     <value>&amp;Open a connection file</value>
   </data>
@@ -442,7 +445,7 @@
     <value>Protocol Event Connected</value>
   </data>
   <data name="ConnectionEventConnectedDetail" xml:space="preserve">
-    <value>Connection to "{0}" via "{1}" established by user "{2}" (Description: "{3}"; User Field: "{4}")</value>
+    <value>Connection to "{0}" via "{1}" established by user "{2}"</value>
   </data>
   <data name="ConnectionFailed" xml:space="preserve">
     <value>Connection failed!</value>
@@ -555,6 +558,12 @@ Starting with new connections file.</value>
   </data>
   <data name="ErrorConnectionListLocked" xml:space="preserve">
     <value>The connection list was not saved, because another user or program is changing it in the database. Try again in a moment.</value>
+  </data>
+  <data name="ErrorDatabaseIncomplete" xml:space="preserve">
+    <value>The database has the table tblCons, but the table tblRoot, which says whether the connections have a password, is missing, empty or not accessible to this user. Nothing was changed. Check the permissions of the user, or restore the database from a backup.</value>
+  </data>
+  <data name="ErrorDatabaseSetupLocked" xml:space="preserve">
+    <value>Another user or program is creating or upgrading the tables of the database. Try again in a moment.</value>
   </data>
   <data name="ErrorConnectionListSaveFailed" xml:space="preserve">
     <value>The connection list could not be saved.</value>
@@ -710,8 +719,29 @@ See the Microsoft Support article at http://support.microsoft.com/kb/811833 for 
   <data name="ImportFileFailedContent" xml:space="preserve">
     <value>An error occurred while importing the file "{0}".</value>
   </data>
+  <data name="CsvEntryIncomplete" xml:space="preserve">
+    <value>Entry {0} of the CSV file has fewer fields than the header, or the file has no Parent column.</value>
+  </data>
   <data name="ImportFromFile" xml:space="preserve">
     <value>Import from &amp;File...</value>
+  </data>
+  <data name="RdmImportEntriesSkipped" xml:space="preserve">
+    <value>Entries of the Remote Desktop Manager file that were not imported: {0}</value>
+  </data>
+  <data name="RdmImportInvalidHost" xml:space="preserve">
+    <value>the host name "{0}" is missing or not valid</value>
+  </data>
+  <data name="RdmImportMissingColumn" xml:space="preserve">
+    <value>The file has no "{0}" column. Export the entries from Remote Desktop Manager as CSV, separated by commas.</value>
+  </data>
+  <data name="RdmImportUnclosedQuote" xml:space="preserve">
+    <value>The CSV file has a quotation mark that is never closed.</value>
+  </data>
+  <data name="RdmImportUnsupportedType" xml:space="preserve">
+    <value>the connection type "{0}" is not supported</value>
+  </data>
+  <data name="RdmImportWrongFieldCount" xml:space="preserve">
+    <value>the number of fields does not match the header</value>
   </data>
   <data name="ImportPortScan" xml:space="preserve">
     <value>Import from Port Scan</value>
@@ -834,6 +864,21 @@ Connections saved in the profile are kept. You can turn the prompt back on in Op
   </data>
   <data name="LoadFromXmlFailed" xml:space="preserve">
     <value>Load From XML failed!</value>
+  </data>
+  <data name="XmlTooDeep" xml:space="preserve">
+    <value>The elements of the file are nested more than {0} levels deep.</value>
+  </data>
+  <data name="XmlTextBetweenNodes" xml:space="preserve">
+    <value>The connections file has text where only connections and folders belong.</value>
+  </data>
+  <data name="XmlNodeTypeUnknown" xml:space="preserve">
+    <value>The entry "{0}" in the connections file has the unknown type "{1}".</value>
+  </data>
+  <data name="XmlNodeNotLoaded" xml:space="preserve">
+    <value>The entry "{0}" in the connections file was not loaded, because its type is {1}.</value>
+  </data>
+  <data name="XmlConnectionHasNodes" xml:space="preserve">
+    <value>The connection "{0}" in the connections file contains other entries, which only a folder can do.</value>
   </data>
   <data name="LocalFile" xml:space="preserve">
     <value>Local file</value>
@@ -1547,14 +1592,41 @@ If you run into such an error, please create a new connection file!</value>
   <data name="PuttyHostnameIsOption" xml:space="preserve">
     <value>Connection cancelled: the host name must not start with "-", because PuTTY would read it as an option.</value>
   </data>
+  <data name="PuttyImportSessionsSkipped" xml:space="preserve">
+    <value>PuTTY sessions that were not imported, because their connection type is not supported: {0}</value>
+  </data>
   <data name="PuttyLocalOptionsQuestion" xml:space="preserve">
-    <value>The connection "{0}" has PuTTY options that run a program or write a file on this computer:{1}{1}{2}{1}{1}A connections file from someone else can use them to run code. Allow them until Huherko Remote is closed?</value>
+    <value>The connection "{0}" has PuTTY options that need your consent:{1}{1}{2}{1}{1}Such options can run a program, read or write files, or let the server into this network. Do not allow them if someone else wrote the connections file and you do not know what they do. Allow them until Huherko Remote is closed?</value>
   </data>
   <data name="PuttyLocalOptionsRefused" xml:space="preserve">
-    <value>Connection cancelled: PuTTY options that run a program or write a file were not allowed ({0}).</value>
+    <value>Connection cancelled: these PuTTY options were not allowed: {0}.</value>
+  </data>
+  <data name="ConnectorRedirectRefused" xml:space="preserve">
+    <value>The server {0} redirects to {1}. The access data was not sent there. If you trust that server, enter its address instead.</value>
+  </data>
+  <data name="ConnectorUnencryptedQuestion" xml:space="preserve">
+    <value>The address {0} starts with http://. The access token or API key and the passwords would cross the network without encryption, and others could read them.{1}{1}Use this server anyway? The answer is kept for this address.</value>
   </data>
   <data name="PuttyPasswordPipeFailed" xml:space="preserve">
     <value>Error serving the password pipe to PuTTY</value>
+  </data>
+  <data name="VaultSecretQuestion" xml:space="preserve">
+    <value>Send this secret to this server?</value>
+  </data>
+  <data name="VaultSecretDetails" xml:space="preserve">
+    <value>The connection "{0}" reads a secret from {1} and sends it to a server.{2}{2}Secret: {3}{2}Server: {4}{2}{2}A connections file from someone else can send your secrets to a foreign server this way. If you allow it, this secret and this server are not asked about again.</value>
+  </data>
+  <data name="VaultSecretRefuse" xml:space="preserve">
+    <value>Do not connect</value>
+  </data>
+  <data name="VaultSecretAllow" xml:space="preserve">
+    <value>Allow this secret for this server</value>
+  </data>
+  <data name="VaultSecretAllowAll" xml:space="preserve">
+    <value>Allow the secrets and servers of all connections that are in the list now</value>
+  </data>
+  <data name="VaultSecretRefused" xml:space="preserve">
+    <value>Connection cancelled: the secret was not allowed for {0}.</value>
   </data>
   <data name="PuttyPasswordPipeTimedOut" xml:space="preserve">
     <value>PuTTY did not read the password pipe in time; the password was not sent.</value>
@@ -2036,6 +2108,9 @@ Huherko Remote will now quit and begin with the installation.</value>
   </data>
   <data name="WarnIfAuthFails" xml:space="preserve">
     <value>Warn me if authentication fails</value>
+  </data>
+  <data name="XmlRdpServerCheckMissing" xml:space="preserve">
+    <value>{0} RDP connections in the file do not say how to check the server (RDPAuthenticationLevel or UseCredSsp is missing or not valid). They now warn if the identity of the server cannot be verified, and use CredSSP. You can change this in the properties of the connections.</value>
   </data>
   <data name="Warnings" xml:space="preserve">
     <value>Warnings</value>
@@ -3219,6 +3294,9 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
   <data name="SqlTrustServerCertificateKept" xml:space="preserve">
     <value>SQL Server certificate verification is off for the SQL Server login already set up, as in earlier versions: any server certificate is accepted. To verify it, clear "Trust server certificate" on the Security tab of the SQL Server options (under Advanced), and test the connection.</value>
   </data>
+  <data name="MySqlTrustServerCertificateKept" xml:space="preserve">
+    <value>Verification of the MySQL server certificate is off for the server already set up, as in earlier versions: any server is accepted. To verify it, clear "Trust server certificate" on the Security tab of the SQL Server options (under Advanced), and test the connection.</value>
+  </data>
   <data name="HostNameInCertificate" xml:space="preserve">
     <value>Host name in certificate:</value>
   </data>
@@ -3473,5 +3551,20 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
 {0}
 
 Close mRemoteNG and try again. If you cancel, the program ends and the next start tries again. If you continue, the program starts without the connections and options of mRemoteNG, and you have to import them by hand later. The data of mRemoteNG stays unchanged in every case.</value>
+  </data>
+  <data name="BackupFolderUnavailable" xml:space="preserve">
+    <value>The backup folder {0} cannot be used. Until it can, backups of the connections file are made beside the file itself.</value>
+  </data>
+  <data name="BackupNameFormatNotUsable" xml:space="preserve">
+    <value>The backup file name format "{0}" cannot be used, so the default one is used instead: {1}. A format needs the name of the file, {{0}}, and the date, such as {{1:yyyyMMdd-HHmmss}}, and only characters that are allowed in file names.</value>
+  </data>
+  <data name="ExternalToolsFileUnreadable" xml:space="preserve">
+    <value>The external tools could not be read from {0}. The file is left as it is until you add a tool; then it is renamed and a new one is made.</value>
+  </data>
+  <data name="ExternalToolsFileKept" xml:space="preserve">
+    <value>The file of external tools that could not be read was kept as {0}.</value>
+  </data>
+  <data name="MultiSshCommandNotSent" xml:space="preserve">
+    <value>The command was not sent completely to {0}, and Enter was not pressed there. Check the command line of that session before you go on.</value>
   </data>
 </root>

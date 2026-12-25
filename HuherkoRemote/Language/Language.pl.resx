@@ -363,6 +363,9 @@
   <data name="CommandLineArgsCouldNotBeParsed" xml:space="preserve">
     <value>Nie można przeanalizować argumentów wejściowych!</value>
   </data>
+  <data name="CommandLineConnectionsFileNotFound" xml:space="preserve">
+    <value>Nie znaleziono pliku połączeń podanego w wierszu poleceń: {0}</value>
+  </data>
   <data name="CommandOpenConnectionFile" xml:space="preserve">
     <value>&amp;Otwórz plik połączeń</value>
   </data>
@@ -436,7 +439,7 @@
     <value>Połączony protokół zdarzeń</value>
   </data>
   <data name="ConnectionEventConnectedDetail" xml:space="preserve">
-    <value>Połączenie "{0}" przez "{1}" ustanowione przez użytkownika "{2}" (Opis: "{3}"; Pole użytkownika: {4})</value>
+    <value>Połączenie "{0}" przez "{1}" ustanowione przez użytkownika "{2}"</value>
   </data>
   <data name="ConnectionFailed" xml:space="preserve">
     <value>Połączenie nie powiodło się!</value>
@@ -549,6 +552,12 @@ Utworzono nowy plik połączeń.</value>
   </data>
   <data name="ErrorConnectionListLocked" xml:space="preserve">
     <value>Lista połączeń nie została zapisana, ponieważ inny użytkownik lub program zmienia ją w bazie danych. Spróbuj ponownie za chwilę.</value>
+  </data>
+  <data name="ErrorDatabaseIncomplete" xml:space="preserve">
+    <value>Baza danych zawiera tabelę tblCons, ale tabeli tblRoot, która mówi, czy połączenia mają hasło, brakuje, jest pusta lub ten użytkownik nie ma do niej dostępu. Niczego nie zmieniono. Sprawdź uprawnienia użytkownika lub przywróć bazę z kopii zapasowej.</value>
+  </data>
+  <data name="ErrorDatabaseSetupLocked" xml:space="preserve">
+    <value>Inny użytkownik lub program tworzy albo aktualizuje tabele bazy danych. Spróbuj ponownie za chwilę.</value>
   </data>
   <data name="ErrorConnectionListSaveFailed" xml:space="preserve">
     <value>Nie można zapisać listy połączeń.</value>
@@ -704,8 +713,29 @@ Więcj informacji w aktykule Wsparcia Windows na stronie https://support.microso
   <data name="ImportFileFailedContent" xml:space="preserve">
     <value>Wystąpił błąd podczas importu pliku "{0}".</value>
   </data>
+  <data name="CsvEntryIncomplete" xml:space="preserve">
+    <value>Wpis {0} w pliku CSV ma mniej pól niż nagłówek albo w pliku nie ma kolumny Parent.</value>
+  </data>
   <data name="ImportFromFile" xml:space="preserve">
     <value>Importuj z &amp;pliku...</value>
+  </data>
+  <data name="RdmImportEntriesSkipped" xml:space="preserve">
+    <value>Wpisy z pliku Remote Desktop Manager, których nie zaimportowano: {0}</value>
+  </data>
+  <data name="RdmImportInvalidHost" xml:space="preserve">
+    <value>brak nazwy hosta lub jest nieprawidłowa: „{0}”</value>
+  </data>
+  <data name="RdmImportMissingColumn" xml:space="preserve">
+    <value>W pliku nie ma kolumny „{0}”. Wyeksportuj wpisy z Remote Desktop Manager jako CSV rozdzielany przecinkami.</value>
+  </data>
+  <data name="RdmImportUnclosedQuote" xml:space="preserve">
+    <value>W pliku CSV jest cudzysłów, który nie został zamknięty.</value>
+  </data>
+  <data name="RdmImportUnsupportedType" xml:space="preserve">
+    <value>typ połączenia „{0}” nie jest obsługiwany</value>
+  </data>
+  <data name="RdmImportWrongFieldCount" xml:space="preserve">
+    <value>liczba pól nie zgadza się z nagłówkiem</value>
   </data>
   <data name="ImportPortScan" xml:space="preserve">
     <value>Import ze skanera portów</value>
@@ -828,6 +858,21 @@ Połączenia zapisane w profilu zostaną zachowane. Pytanie można ponownie wł�
   </data>
   <data name="LoadFromXmlFailed" xml:space="preserve">
     <value>Import z XML nie powiódł się!</value>
+  </data>
+  <data name="XmlTooDeep" xml:space="preserve">
+    <value>Elementy pliku są zagnieżdżone głębiej niż {0} poziomów.</value>
+  </data>
+  <data name="XmlTextBetweenNodes" xml:space="preserve">
+    <value>W pliku połączeń jest tekst w miejscu, w którym mogą być tylko połączenia i foldery.</value>
+  </data>
+  <data name="XmlNodeTypeUnknown" xml:space="preserve">
+    <value>Wpis „{0}” w pliku połączeń ma nieznany typ „{1}”.</value>
+  </data>
+  <data name="XmlNodeNotLoaded" xml:space="preserve">
+    <value>Nie wczytano wpisu „{0}” z pliku połączeń, bo jego typ to {1}.</value>
+  </data>
+  <data name="XmlConnectionHasNodes" xml:space="preserve">
+    <value>Połączenie „{0}” w pliku połączeń zawiera inne wpisy, a może je mieć tylko folder.</value>
   </data>
   <data name="LocalFile" xml:space="preserve">
     <value>Plik lokalny</value>
@@ -1999,6 +2044,9 @@ Huherko Remote zostanie teraz zamknięty i rozpocznie instalację.</value>
   <data name="WarnIfAuthFails" xml:space="preserve">
     <value>Ostrzegaj, jeśli autoryzacja się nie powiedzie</value>
   </data>
+  <data name="XmlRdpServerCheckMissing" xml:space="preserve">
+    <value>Liczba połączeń RDP w pliku, które nie określają sposobu sprawdzania serwera (brak lub zła wartość RDPAuthenticationLevel albo UseCredSsp): {0}. Będą ostrzegać, gdy nie można potwierdzić tożsamości serwera, i używać CredSSP. Można to zmienić we właściwościach połączeń.</value>
+  </data>
   <data name="Warnings" xml:space="preserve">
     <value>Ostrzeżenia</value>
   </data>
@@ -2031,6 +2079,9 @@ Huherko Remote zostanie teraz zamknięty i rozpocznie instalację.</value>
   </data>
   <data name="TabSecurity" xml:space="preserve">
     <value>Bezpieczeństwo</value>
+  </data>
+  <data name="MySqlTrustServerCertificateKept" xml:space="preserve">
+    <value>Sprawdzanie certyfikatu serwera MySQL jest wyłączone dla serwera ustawionego wcześniej, tak jak w poprzednich wersjach: akceptowany jest każdy serwer. Aby je włączyć, usuń zaznaczenie „Trust server certificate” na karcie Bezpieczeństwo w opcjach serwera SQL (widok zaawansowany) i przetestuj połączenie.</value>
   </data>
   <data name="EncryptionKeyDerivationIterations" xml:space="preserve">
     <value>Iteracje funkcji wyprowadzania klucza</value>
@@ -3171,14 +3222,41 @@ Kanał nocny obejmuje wersje alfa, beta i RC (gotowe do wydania).</value>
   <data name="PuttyHostnameIsOption" xml:space="preserve">
     <value>Połączenie anulowane: nazwa hosta nie może zaczynać się od „-”, bo PuTTY odczytałby ją jako opcję.</value>
   </data>
+  <data name="PuttyImportSessionsSkipped" xml:space="preserve">
+    <value>Sesje PuTTY, których nie zaimportowano, bo ich typ połączenia nie jest obsługiwany: {0}</value>
+  </data>
   <data name="PuttyLocalOptionsQuestion" xml:space="preserve">
-    <value>Połączenie „{0}” ma opcje PuTTY, które uruchamiają program lub zapisują plik na tym komputerze:{1}{1}{2}{1}{1}Cudzy plik połączeń może w ten sposób uruchomić kod. Zezwolić na nie do zamknięcia Huherko Remote?</value>
+    <value>Połączenie „{0}” ma opcje PuTTY, które wymagają Twojej zgody:{1}{1}{2}{1}{1}Takie opcje mogą uruchomić program, odczytać lub zapisać pliki albo wpuścić serwer do tej sieci. Nie zezwalaj, jeśli plik połączeń pochodzi od kogoś innego i nie wiesz, co robią. Zezwolić na nie do zamknięcia Huherko Remote?</value>
   </data>
   <data name="PuttyLocalOptionsRefused" xml:space="preserve">
-    <value>Połączenie anulowane: nie zezwolono na opcje PuTTY uruchamiające program lub zapisujące plik ({0}).</value>
+    <value>Połączenie anulowane: nie zezwolono na te opcje PuTTY: {0}.</value>
+  </data>
+  <data name="ConnectorRedirectRefused" xml:space="preserve">
+    <value>Serwer {0} przekierowuje do {1}. Dane dostępowe nie zostały tam wysłane. Jeśli ufasz temu serwerowi, wpisz jego adres.</value>
+  </data>
+  <data name="ConnectorUnencryptedQuestion" xml:space="preserve">
+    <value>Adres {0} zaczyna się od http://. Token lub klucz API oraz hasła byłyby przesyłane przez sieć bez szyfrowania i inni mogliby je odczytać.{1}{1}Mimo to użyć tego serwera? Odpowiedź zostanie zapamiętana dla tego adresu.</value>
   </data>
   <data name="PuttyPasswordPipeFailed" xml:space="preserve">
     <value>Błąd podczas przekazywania hasła do PuTTY przez potok</value>
+  </data>
+  <data name="VaultSecretQuestion" xml:space="preserve">
+    <value>Wysłać ten sekret na ten serwer?</value>
+  </data>
+  <data name="VaultSecretDetails" xml:space="preserve">
+    <value>Połączenie „{0}” odczytuje sekret z {1} i wysyła go na serwer.{2}{2}Sekret: {3}{2}Serwer: {4}{2}{2}Cudzy plik połączeń może w ten sposób wysłać Twoje sekrety na obcy serwer. Po zezwoleniu program nie zapyta ponownie o ten sekret i ten serwer.</value>
+  </data>
+  <data name="VaultSecretRefuse" xml:space="preserve">
+    <value>Nie łącz</value>
+  </data>
+  <data name="VaultSecretAllow" xml:space="preserve">
+    <value>Zezwól na ten sekret dla tego serwera</value>
+  </data>
+  <data name="VaultSecretAllowAll" xml:space="preserve">
+    <value>Zezwól na sekrety i serwery wszystkich połączeń, które są teraz na liście</value>
+  </data>
+  <data name="VaultSecretRefused" xml:space="preserve">
+    <value>Połączenie anulowane: nie zezwolono na sekret dla {0}.</value>
   </data>
   <data name="PuttyPasswordPipeTimedOut" xml:space="preserve">
     <value>PuTTY nie odczytał hasła z potoku na czas; hasło nie zostało wysłane.</value>
@@ -3203,5 +3281,20 @@ Kanał nocny obejmuje wersje alfa, beta i RC (gotowe do wydania).</value>
 {0}
 
 Zamknij mRemoteNG i spróbuj ponownie. Po anulowaniu program się zakończy, a następne uruchomienie spróbuje jeszcze raz. Jeśli wybierzesz kontynuowanie, program uruchomi się bez połączeń i opcji mRemoteNG i trzeba będzie je później zaimportować ręcznie. Dane mRemoteNG w każdym przypadku pozostają bez zmian.</value>
+  </data>
+  <data name="BackupFolderUnavailable" xml:space="preserve">
+    <value>Nie można użyć folderu kopii zapasowych {0}. Dopóki nie będzie dostępny, kopie pliku połączeń powstają obok tego pliku.</value>
+  </data>
+  <data name="BackupNameFormatNotUsable" xml:space="preserve">
+    <value>Nie można użyć formatu nazwy kopii zapasowej „{0}”, więc użyto domyślnego: {1}. Format musi zawierać nazwę pliku, {{0}}, i datę, np. {{1:yyyyMMdd-HHmmss}}, oraz tylko znaki dozwolone w nazwach plików.</value>
+  </data>
+  <data name="ExternalToolsFileUnreadable" xml:space="preserve">
+    <value>Nie można odczytać narzędzi zewnętrznych z pliku {0}. Plik pozostanie bez zmian, dopóki nie dodasz narzędzia. Wtedy zmieni nazwę, a program utworzy nowy.</value>
+  </data>
+  <data name="ExternalToolsFileKept" xml:space="preserve">
+    <value>Plik narzędzi zewnętrznych, którego nie można było odczytać, zachowano jako {0}.</value>
+  </data>
+  <data name="MultiSshCommandNotSent" xml:space="preserve">
+    <value>Polecenie nie zostało w całości wysłane do sesji {0} i nie naciśnięto tam klawisza Enter. Zanim przejdziesz dalej, sprawdź wiersz poleceń tej sesji.</value>
   </data>
 </root>

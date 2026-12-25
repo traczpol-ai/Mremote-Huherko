@@ -36,7 +36,7 @@ namespace HuherkoRemote.Config.Connections
             SqlDatabaseMetaDataRetriever metaDataRetriever = new();
             SqlDatabaseVersionVerifier databaseVersionVerifier = new(connector);
             LegacyRijndaelCryptographyProvider cryptoProvider = new();
-            SqlConnectionListMetaData metaData = metaDataRetriever.GetDatabaseMetaData(connector) ?? HandleFirstRun(metaDataRetriever, connector);
+            SqlConnectionListMetaData metaData = metaDataRetriever.GetDatabaseMetaData(connector) ?? metaDataRetriever.WriteFirstMetaData(connector);
 
             // Without this the caller sees a bare NullReferenceException from GetDecryptionKey.
             if (metaData == null)
@@ -86,11 +86,5 @@ namespace HuherkoRemote.Config.Connections
                         container.IsExpanded = x.LocalProperties.Expanded;
                 });
         }
-
-        private SqlConnectionListMetaData HandleFirstRun(SqlDatabaseMetaDataRetriever metaDataRetriever, IDatabaseConnector connector)
-        {
-	        metaDataRetriever.WriteDatabaseMetaData(new RootNodeInfo(RootNodeType.Connection), connector);
-	        return metaDataRetriever.GetDatabaseMetaData(connector);
-		}
     }
 }

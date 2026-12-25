@@ -69,6 +69,46 @@ public class DataTableDeserializerTests
     }
 
 
+    [Test]
+    public void EveryPropertyIsWrittenAndRead()
+    {
+        ConnectionInfo saved = ConnectionInfoSamples.WithEveryProperty("Zażółć");
+        ConnectionInfo inheriting = ConnectionInfoSamples.WithEveryInheritance();
+        SecureString key = "key".ConvertToSecureString();
+        var root = new HuherkoRemote.Tree.Root.RootNodeInfo(HuherkoRemote.Tree.Root.RootNodeType.Connection);
+        root.AddChild(saved);
+        root.AddChild(inheriting);
+
+        DataTable table = new DataTableSerializer(new SaveFilter(), _cryptographyProvider, key).Serialize(root);
+        var loaded = new DataTableDeserializer(_cryptographyProvider, key).Deserialize(table).GetRecursiveChildList().ToDictionary(c => c.ConstantID);
+
+        Assert.Multiple(() =>
+        {
+            ConnectionInfoSamples.AssertSameProperties(saved, loaded[saved.ConstantID]);
+            ConnectionInfoSamples.AssertSameInheritance(saved, loaded[saved.ConstantID]);
+            ConnectionInfoSamples.AssertSameInheritance(inheriting, loaded[inheriting.ConstantID]);
+            foreach (string secret in new[] { "Password", "RDGatewayPassword", "RDGatewayAccessToken", "VNCProxyPassword" })
+                Assert.That((string)table.Rows[0][secret], Is.Not.Empty.And.Not.Contain("Zaż"), secret);
+        });
+    }
+
+    // Rows that no current version has saved yet
+    [Test]
+    public void NullInTheNewColumnsKeepsTheDefaults()
+    {
+        ConnectionInfo defaults = new();
+        DataTable table = CreateDataTable(new ConnectionInfo());
+        foreach (string column in new[] { "Color", "UseRedirectionServerName", "ExternalCredentialProvider", "RDGatewayAccessToken", "NetworkConnectionType", "InheritColor" })
+            table.Rows[0][column] = DBNull.Value;
+
+        ConnectionInfo loaded = new DataTableDeserializer(_cryptographyProvider, new SecureString()).Deserialize(table).GetRecursiveChildList().First();
+
+        Assert.That(loaded.UseRedirectionServerName, Is.EqualTo(defaults.UseRedirectionServerName));
+        Assert.That(loaded.ExternalCredentialProvider, Is.EqualTo(defaults.ExternalCredentialProvider));
+        Assert.That(loaded.NetworkConnectionType, Is.EqualTo(defaults.NetworkConnectionType));
+        Assert.That(loaded.Inheritance.Color, Is.False);
+    }
+
     private DataTable CreateDataTable(ConnectionInfo tableContent)
     {
         var serializer = new DataTableSerializer(new SaveFilter(), _cryptographyProvider, new SecureString());
