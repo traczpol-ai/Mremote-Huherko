@@ -567,9 +567,9 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv
                 connectionRecord.EC2InstanceId = connectionCsv[headers.IndexOf("EC2InstanceId")];
             if (headers.Contains("EC2Region"))
                 connectionRecord.EC2Region = connectionCsv[headers.IndexOf("EC2Region")];
-            if (headers.Contains("VaultOpenbaoMount"))
+            if (headers.Contains("VaultOpenbaoMount") && connectionCsv[headers.IndexOf("VaultOpenbaoMount")].Length > 0)
                 connectionRecord.VaultOpenbaoMount = connectionCsv[headers.IndexOf("VaultOpenbaoMount")];
-            if (headers.Contains("VaultOpenbaoRole"))
+            if (headers.Contains("VaultOpenbaoRole") && connectionCsv[headers.IndexOf("VaultOpenbaoRole")].Length > 0)
                 connectionRecord.VaultOpenbaoRole = connectionCsv[headers.IndexOf("VaultOpenbaoRole")];
             if (headers.Contains("VaultOpenbaoSecretEngine") &&
                 Enum.TryParse(connectionCsv[headers.IndexOf("VaultOpenbaoSecretEngine")], out VaultOpenbaoSecretEngine secretEngine))
