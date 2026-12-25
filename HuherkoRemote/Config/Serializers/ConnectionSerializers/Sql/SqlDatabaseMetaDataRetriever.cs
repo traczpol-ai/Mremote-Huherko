@@ -67,10 +67,9 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             return metaData;
         }
 
-        public void WriteDatabaseMetaData(RootNodeInfo rootTreeNode, IDatabaseConnector databaseConnector)
+        /// <param name="transaction">The transaction of the connection, if it has one.</param>
+        public void WriteDatabaseMetaData(RootNodeInfo rootTreeNode, IDatabaseConnector databaseConnector, DbTransaction transaction = null)
         {
-            // TODO: use transaction
-
             LegacyRijndaelCryptographyProvider cryptographyProvider = new();
 
             string strProtected;
@@ -93,17 +92,16 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
                 strProtected = cryptographyProvider.Encrypt("ThisIsNotProtected", Runtime.EncryptionKey);
             }
 
-            DbCommand cmd = databaseConnector.DbCommand("TRUNCATE TABLE tblRoot");
-            cmd.ExecuteNonQuery();
+            databaseConnector.ClearTable("tblRoot", transaction);
 
             if (rootTreeNode != null)
             {
-                cmd = databaseConnector.ParameterizedCommand(
+                using DbCommand cmd = databaseConnector.ParameterizedCommand(
                     "INSERT INTO tblRoot (Name, Export, Protected, ConfVersion) VALUES(@Name, 0, @Protected, @ConfVersion)",
                     ("@Name", rootTreeNode.Name),
                     ("@Protected", strProtected),
                     ("@ConfVersion", ConnectionsFileInfo.ConnectionFileVersion.ToString()));
-
+                cmd.Transaction = transaction;
                 cmd.ExecuteNonQuery();
             }
             else

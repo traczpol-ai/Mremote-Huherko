@@ -2438,6 +2438,15 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The connection list was not saved, because another user or program is changing it in the database. Try again in a moment..
+        /// </summary>
+        internal static string ErrorConnectionListLocked {
+            get {
+                return ResourceManager.GetString("ErrorConnectionListLocked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The connection list could not be saved..
         /// </summary>
         internal static string ErrorConnectionListSaveFailed {
