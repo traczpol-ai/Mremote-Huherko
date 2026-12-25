@@ -214,6 +214,24 @@ namespace HuherkoRemote.Resources.Language {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to The backup folder {0} cannot be used. Until it can, backups of the connections file are made beside the file itself..
+        /// </summary>
+        internal static string BackupFolderUnavailable {
+            get {
+                return ResourceManager.GetString("BackupFolderUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The backup file name format &quot;{0}&quot; cannot be used, so the default one is used instead: {1}. A format needs the name of the file, {{0}}, and the date, such as {{1:yyyyMMdd-HHmmss}}, and only characters that are allowed in file names..
+        /// </summary>
+        internal static string BackupNameFormatNotUsable {
+            get {
+                return ResourceManager.GetString("BackupNameFormatNotUsable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Minimise.
         /// </summary>
         internal static string Minimise {

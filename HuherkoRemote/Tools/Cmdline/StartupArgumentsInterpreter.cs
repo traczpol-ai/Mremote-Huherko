@@ -111,7 +111,6 @@ namespace HuherkoRemote.Tools.Cmdline
             }
 
             Properties.OptionsBackupPage.Default.LoadConsFromCustomLocation = true;
-            Properties.OptionsBackupPage.Default.BackupLocation = connectionFilePath;
             Properties.OptionsConnectionsPage.Default.ConnectionFilePath = connectionFilePath;
         }
     }

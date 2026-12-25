@@ -5,13 +5,14 @@ using HuherkoRemote.App;
 namespace HuherkoRemote.Config.DataProviders
 {
     [SupportedOSPlatform("windows")]
-    public class FileDataProviderWithRollingBackup(string filePath) : FileDataProvider(filePath)
+    public class FileDataProviderWithRollingBackup(string filePath, bool makeBackup = true) : FileDataProvider(filePath)
     {
         private readonly FileBackupCreator _fileBackupCreator = new FileBackupCreator();
 
         public override void Save(string content)
         {
-            _fileBackupCreator.CreateBackupFile(FilePath);
+            if (makeBackup)
+                _fileBackupCreator.CreateBackupFile(FilePath);
             try
             {
                 WriteContent(content);

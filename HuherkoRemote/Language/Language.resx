@@ -3486,4 +3486,10 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
 
 Close mRemoteNG and try again. If you cancel, the program ends and the next start tries again. If you continue, the program starts without the connections and options of mRemoteNG, and you have to import them by hand later. The data of mRemoteNG stays unchanged in every case.</value>
   </data>
+  <data name="BackupFolderUnavailable" xml:space="preserve">
+    <value>The backup folder {0} cannot be used. Until it can, backups of the connections file are made beside the file itself.</value>
+  </data>
+  <data name="BackupNameFormatNotUsable" xml:space="preserve">
+    <value>The backup file name format "{0}" cannot be used, so the default one is used instead: {1}. A format needs the name of the file, {{0}}, and the date, such as {{1:yyyyMMdd-HHmmss}}, and only characters that are allowed in file names.</value>
+  </data>
 </root>

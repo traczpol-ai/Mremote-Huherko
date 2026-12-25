@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Windows.Forms;
 using HuherkoRemote.App;
 using HuherkoRemote.App.Info;
+using HuherkoRemote.Config.DataProviders;
 using HuherkoRemote.Messages;
 using HuherkoRemote.UI.Dialogs;
 using HuherkoRemote.Resources.Language;
@@ -104,7 +105,7 @@ namespace HuherkoRemote.UI
             {
                 Description = DialogWindowTitle,
                 UseDescriptionForTitle = true,
-                InitialDirectory = Properties.OptionsBackupPage.Default.BackupLocation != "" ? Properties.OptionsBackupPage.Default.BackupLocation : Directory.GetCurrentDirectory()
+                InitialDirectory = BackupFiles.ChosenFolder ?? Directory.GetCurrentDirectory()
             };
         }
 

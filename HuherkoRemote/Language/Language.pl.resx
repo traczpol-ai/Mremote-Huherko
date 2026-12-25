@@ -3216,4 +3216,10 @@ Kanał nocny obejmuje wersje alfa, beta i RC (gotowe do wydania).</value>
 
 Zamknij mRemoteNG i spróbuj ponownie. Po anulowaniu program się zakończy, a następne uruchomienie spróbuje jeszcze raz. Jeśli wybierzesz kontynuowanie, program uruchomi się bez połączeń i opcji mRemoteNG i trzeba będzie je później zaimportować ręcznie. Dane mRemoteNG w każdym przypadku pozostają bez zmian.</value>
   </data>
+  <data name="BackupFolderUnavailable" xml:space="preserve">
+    <value>Nie można użyć folderu kopii zapasowych {0}. Dopóki nie będzie dostępny, kopie pliku połączeń powstają obok tego pliku.</value>
+  </data>
+  <data name="BackupNameFormatNotUsable" xml:space="preserve">
+    <value>Nie można użyć formatu nazwy kopii zapasowej „{0}”, więc użyto domyślnego: {1}. Format musi zawierać nazwę pliku, {{0}}, i datę, np. {{1:yyyyMMdd-HHmmss}}, oraz tylko znaki dozwolone w nazwach plików.</value>
+  </data>
 </root>
