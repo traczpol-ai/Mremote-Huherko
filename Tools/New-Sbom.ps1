@@ -11,6 +11,8 @@ param(
     [Parameter(Mandatory)] [string] $BuildDir,
     [Parameter(Mandatory)] [string] $PackageData,
     [Parameter(Mandatory)] [string] $OutputPath,
+    # Of the .NET runtime in a self-contained build
+    [string] $RuntimeIdentifier = 'win-x64',
     # For the MSI, which also contains parts of WiX
     [switch] $Installer
 )
@@ -79,7 +81,7 @@ foreach ($entry in $extra.components | Where-Object { $_.in -in $places }) {
 $runtimeConfig = Get-Content (Join-Path $BuildDir 'HuherkoRemote.runtimeconfig.json') -Raw | ConvertFrom-Json
 $frameworks = @($runtimeConfig.runtimeOptions.includedFrameworks | Where-Object { $_ })
 foreach ($framework in $frameworks) {
-    $purl = "pkg:nuget/$($framework.name).Runtime.win-x64@$($framework.version)"
+    $purl = "pkg:nuget/$($framework.name).Runtime.$RuntimeIdentifier@$($framework.version)"
     $components.Add([ordered]@{ type = 'framework'; 'bom-ref' = $purl; name = $framework.name; version = $framework.version; licenses = Get-License 'MIT'; purl = $purl })
 }
 if (($frameworks.Count -gt 0) -ne (Test-Path (Join-Path $BuildDir 'coreclr.dll'))) { $problems.Add('HuherkoRemote.runtimeconfig.json and the files of the .NET runtime do not fit together') }
