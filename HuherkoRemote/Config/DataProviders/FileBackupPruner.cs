@@ -1,37 +1,48 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
+using System.Runtime.Versioning;
 using HuherkoRemote.App;
-using HuherkoRemote.Config.Connections;
 using HuherkoRemote.Messages;
 using HuherkoRemote.Tools;
 
 namespace HuherkoRemote.Config.DataProviders
 {
+    [SupportedOSPlatform("windows")]
     public class FileBackupPruner
     {
         public void PruneBackupFiles(string filePath, int maxBackupsToKeep)
         {
             PathValidator.ValidatePathOrThrow(filePath, nameof(filePath));
 
-            string fileName = Path.GetFileName(filePath);
-            string directoryName = Path.GetDirectoryName(filePath);
-
-            if (string.IsNullOrEmpty(fileName) || string.IsNullOrEmpty(directoryName))
+            if (string.IsNullOrEmpty(Path.GetFileName(filePath)) || string.IsNullOrEmpty(Path.GetDirectoryName(filePath)))
                 return;
 
-            string searchPattern = string.Format(Properties.OptionsBackupPage.Default.BackupFileNameFormat, fileName, "*");
-            // A custom format such as {0}.{1}.bak also matches the copy kept before a format upgrade.
-            string[] files = Directory.GetFiles(directoryName, searchPattern)
-                                      .Where(f => !ConnectionsFileFormatCopy.IsCopyOf(filePath, f))
-                                      .ToArray();
+            string besideTheFile = BackupFiles.FolderBeside(filePath);
+            Prune(filePath, besideTheFile, maxBackupsToKeep);
 
-            if (files.Length <= maxBackupsToKeep)
+            string chosenFolder = BackupFiles.ChosenFolder;
+            if (chosenFolder == null || !BackupFiles.IsUsableFolder(chosenFolder))
                 return;
 
-            System.Collections.Generic.IEnumerable<string> filesToDelete = files
-                                .OrderByDescending(s => s)
-                                .Skip(maxBackupsToKeep);
+            string folder = BackupFiles.FolderInside(chosenFolder, filePath);
+            if (folder != besideTheFile)
+                Prune(filePath, folder, maxBackupsToKeep);
+        }
+
+        private static void Prune(string filePath, string folder, int maxBackupsToKeep)
+        {
+            string[] filesToDelete;
+            try
+            {
+                filesToDelete = BackupFiles.Find(filePath, folder).Skip(maxBackupsToKeep).ToArray();
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                // The connections are already saved; the folder is looked at again after the next save.
+                Runtime.MessageCollector.AddExceptionMessage($"Could not look for old backups in {folder}", ex, MessageClass.WarningMsg);
+                return;
+            }
 
             foreach (string file in filesToDelete)
             {

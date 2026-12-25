@@ -7,6 +7,9 @@ namespace ExternalConnectors.AWS
         private static DateTime lastFetch;
         private static List<InstanceInfo>? lastData;
 
+        /// <summary>Encrypts a secret key that an earlier version stored as plain text, even if it is not used any more.</summary>
+        public static void ProtectStoredKey() => AWSConnectionData.ProtectStoredKey(Registry.CurrentUser, ConnectorRegistryKey.Path("AWS"));
+
         // input must be in format "AWSAPI:instanceid" where instanceid is the ec2 instance id, e.g. i-066f750a76c97583d
         public static async Task<string> GetEC2InstanceDataAsync(string input, string region)
         {
@@ -41,7 +44,8 @@ namespace ExternalConnectors.AWS
 
         public static class AWSConnectionData
         {
-            private static readonly RegistryKey key = ConnectorRegistryKey.Open("AWS", @"SOFTWARE\mRemoteAWSInterface");
+            private const string KeyIdValue = "KeyID";
+            private const string SecretValue = "Key";
 
             public static string awsKeyID = "";
             public static string awsKey = "";
@@ -52,9 +56,9 @@ namespace ExternalConnectors.AWS
                 if (awsKey != "")
                     return;
                 // display gui and ask for data
-                AWSConnectionForm f = new();
-                f.tbAccesKeyID.Text = "" + key.GetValue("KeyID");
-                f.tbAccesKey.Text = "" + key.GetValue("Key");
+                using RegistryKey key = ConnectorRegistryKey.Open("AWS", @"SOFTWARE\mRemoteAWSInterface");
+                using AWSConnectionForm f = new();
+                (f.tbAccesKeyID.Text, f.tbAccesKey.Text) = Load(key);
                 //f.tbRegion.Text = "" + key.GetValue("Region");
                 //if (f.tbRegion.Text == null || f.tbRegion.Text.Length < 2)
                 //    f.tbRegion.Text = region;
@@ -70,10 +74,23 @@ namespace ExternalConnectors.AWS
 
 
                 // write values to registry
-                key.SetValue("KeyID", awsKeyID);
-                key.SetValue("Key", awsKey);
+                Save(key, awsKeyID, awsKey);
                 //key.SetValue("Region", region);
-                key.Close();
+            }
+
+            internal static (string KeyId, string Secret) Load(RegistryKey key) =>
+                ("" + key.GetValue(KeyIdValue), ProtectedRegistryValue.Read(key, SecretValue));
+
+            internal static void Save(RegistryKey key, string keyId, string secret)
+            {
+                key.SetValue(KeyIdValue, keyId);
+                ProtectedRegistryValue.Write(key, SecretValue, secret);
+            }
+
+            internal static void ProtectStoredKey(RegistryKey hive, string path)
+            {
+                using RegistryKey? key = hive.OpenSubKey(path, writable: true);
+                if (key != null) ProtectedRegistryValue.ProtectPlainText(key, SecretValue);
             }
         }
 

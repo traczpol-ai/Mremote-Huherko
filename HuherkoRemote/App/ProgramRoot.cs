@@ -108,6 +108,9 @@ namespace HuherkoRemote.App
             if (!Properties.App.Default.DoUpgrade)
                 SqlCertificateTrustMigration.RunIfNeeded(Properties.OptionsDBsPage.Default, Runtime.MessageCollector);
 
+            ConnectorQuestions.Register();
+            ConnectorSecrets.ProtectStored(Runtime.MessageCollector);
+
             Lazy<bool> singleInstanceOption = new(() => Properties.OptionsStartupExitPage.Default.SingleInstance);
             if (singleInstanceOption.Value)
                 StartApplicationAsSingleInstance();

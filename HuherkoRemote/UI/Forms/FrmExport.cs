@@ -173,6 +173,7 @@ namespace HuherkoRemote.UI.Forms
             using (SaveFileDialog saveFileDialog = new())
             {
                 saveFileDialog.CheckPathExists = true;
+                saveFileDialog.RestoreDirectory = true;
                 saveFileDialog.InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.Personal);
                 saveFileDialog.OverwritePrompt = true;
 

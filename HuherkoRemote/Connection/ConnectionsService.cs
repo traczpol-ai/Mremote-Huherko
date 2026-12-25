@@ -36,6 +36,7 @@ namespace HuherkoRemote.Connection
         private bool _batchingSaves = false;
         private bool _saveRequested = false;
         private bool _saveAsyncRequested = false;
+        private ConnectionsSaveReason _requestedReasons = ConnectionsSaveReason.None;
 
         public bool IsConnectionsFileLoaded { get; set; }
         public bool UsingDatabase { get; private set; }
@@ -67,45 +68,23 @@ namespace HuherkoRemote.Connection
         {
             try
             {
-                UriBuilder uriBuilder = new()
-                {
-                    Scheme = "dummyscheme"
-                };
-
-                if (connectionString.Contains("@"))
-                {
-                    string[] x = connectionString.Split('@');
-                    uriBuilder.UserName = x[0];
-                    connectionString = x[1];
-                }
-                if (connectionString.Contains(":"))
-                {
-                    string[] x = connectionString.Split(':');
-                    connectionString = x[0];
-                    uriBuilder.Port = Convert.ToInt32(x[1]);
-                }
-
-                uriBuilder.Host = connectionString;
+                QuickConnectAddress address = QuickConnectAddress.Parse(connectionString);
 
                 ConnectionInfo newConnectionInfo = new();
                 newConnectionInfo.CopyFrom(DefaultConnectionInfo.Instance);
 
                 newConnectionInfo.Name = Properties.OptionsTabsPanelsPage.Default.IdentifyQuickConnectTabs
-                    ? string.Format(Language.Quick, uriBuilder.Host)
-                    : uriBuilder.Host;
+                    ? string.Format(Language.Quick, address.Host)
+                    : address.Host;
 
                 newConnectionInfo.Protocol = protocol;
-                newConnectionInfo.Hostname = uriBuilder.Host;
-                newConnectionInfo.Username = uriBuilder.UserName;
+                newConnectionInfo.Hostname = address.Host;
+                newConnectionInfo.Username = address.Username;
 
-                if (uriBuilder.Port == -1)
-                {
-                    newConnectionInfo.SetDefaultPort();
-                }
+                if (address.Port is int port)
+                    newConnectionInfo.Port = port;
                 else
-                {
-                    newConnectionInfo.Port = uriBuilder.Port;
-                }
+                    newConnectionInfo.SetDefaultPort();
 
                 if (string.IsNullOrEmpty(newConnectionInfo.Panel))
                     newConnectionInfo.Panel = Language.General;
@@ -116,7 +95,7 @@ namespace HuherkoRemote.Connection
             }
             catch (Exception ex)
             {
-                Runtime.MessageCollector.AddExceptionMessage(Language.QuickConnectFailed, ex);
+                Runtime.MessageCollector.AddExceptionMessage(Language.QuickConnectFailed, ex, logOnly: false);
                 return null;
             }
         }
@@ -209,12 +188,14 @@ namespace HuherkoRemote.Connection
             bool saveAsyncRequested = _saveAsyncRequested;
             bool saveRequested = _saveRequested;
             _saveAsyncRequested = false;
+            ConnectionsSaveReason reasons = _requestedReasons;
             _saveRequested = false;
+            _requestedReasons = ConnectionsSaveReason.None;
 
             if (saveAsyncRequested)
-                SaveConnectionsAsync();
+                SaveConnectionsAsync(reason: reasons);
             else if (saveRequested)
-                SaveConnections();
+                SaveConnections(reasons);
         }
 
 		/// <summary>
@@ -236,7 +217,17 @@ namespace HuherkoRemote.Connection
         /// </summary>
         public void SaveConnections()
         {
-            SaveConnections(ConnectionTreeModel, UsingDatabase, new SaveFilter(), ConnectionFileName);
+            SaveConnections(ConnectionsSaveReason.Save);
+        }
+
+        /// <summary>
+        /// Saves the currently loaded <see cref="ConnectionTreeModel"/> with
+        /// no <see cref="SaveFilter"/>.
+        /// </summary>
+        /// <param name="reason">Decides, with the options, whether a backup of the file is made first.</param>
+        public void SaveConnections(ConnectionsSaveReason reason)
+        {
+            SaveConnections(ConnectionTreeModel, UsingDatabase, new SaveFilter(), ConnectionFileName, reason: reason);
         }
 
         /// <summary>
@@ -252,18 +243,21 @@ namespace HuherkoRemote.Connection
         /// Optional. The name of the property that triggered
         /// this save.
         /// </param>
-        public void SaveConnections(ConnectionTreeModel connectionTreeModel, bool useDatabase, SaveFilter saveFilter, string connectionFileName, bool forceSave = false, string propertyNameTrigger = "")
+        /// <param name="reason">Decides, with the options, whether a backup of the file is made first.</param>
+        /// <returns>True when the connections were written.</returns>
+        public bool SaveConnections(ConnectionTreeModel connectionTreeModel, bool useDatabase, SaveFilter saveFilter, string connectionFileName, bool forceSave = false, string propertyNameTrigger = "", ConnectionsSaveReason reason = ConnectionsSaveReason.Save)
         {
             if (connectionTreeModel == null)
-                return;
+                return false;
 
             if (!forceSave && !IsConnectionsFileLoaded)
-                return;
+                return false;
 
             if (_batchingSaves)
             {
                 _saveRequested = true;
-                return;
+                _requestedReasons |= reason;
+                return false;
             }
 
             try
@@ -279,7 +273,7 @@ namespace HuherkoRemote.Connection
                 else if (useDatabase)
                     saver = new SqlConnectionsSaver(saveFilter, _localConnectionPropertiesSerializer, _localConnectionPropertiesDataProvider);
                 else
-                    saver = new XmlConnectionsSaver(connectionFileName, saveFilter);
+                    saver = new XmlConnectionsSaver(connectionFileName, saveFilter, reason);
 
                 saver.Save(connectionTreeModel, propertyNameTrigger);
 
@@ -290,15 +284,37 @@ namespace HuherkoRemote.Connection
                 ConnectionFileName = connectionFileName;
                 RaiseConnectionsSavedEvent(connectionTreeModel, previouslyUsingDatabase, UsingDatabase, connectionFileName);
                 Runtime.MessageCollector.AddMessage(MessageClass.InformationMsg, "Successfully saved connections");
+                return true;
             }
             catch (Exception ex)
             {
                 Runtime.MessageCollector?.AddExceptionMessage(string.Format(Language.ConnectionsFileCouldNotSaveAs, connectionFileName), ex, logOnly: false);
+                return false;
             }
             finally
             {
                 RemoteConnectionsSyncronizer?.Enable();
             }
+        }
+
+        /// <summary>
+        /// Saves the open connections to another file. That file is the open one from then on, also
+        /// after the next start. Nothing changes when it cannot be written.
+        /// </summary>
+        /// <returns>True when the connections were written.</returns>
+        public bool SaveConnectionsAs(string newFileName)
+        {
+            if (!SaveConnections(ConnectionTreeModel, false, new SaveFilter(), newFileName))
+                return false;
+
+            // The connections of a profile stay in the profile, whatever name was given.
+            if (ProfileDataProvider is null)
+            {
+                Properties.OptionsConnectionsPage.Default.ConnectionFilePath = newFileName;
+                UpdateCustomConsPathSetting(newFileName);
+            }
+
+            return true;
         }
 
         /// <summary>
@@ -308,11 +324,12 @@ namespace HuherkoRemote.Connection
         /// Optional. The name of the property that triggered
         /// this save.
         /// </param>
-        public void SaveConnectionsAsync(string propertyNameTrigger = "")
+        public void SaveConnectionsAsync(string propertyNameTrigger = "", ConnectionsSaveReason reason = ConnectionsSaveReason.Save)
         {
             if (_batchingSaves)
             {
                 _saveAsyncRequested = true;
+                _requestedReasons |= reason;
                 return;
             }
 
@@ -320,11 +337,33 @@ namespace HuherkoRemote.Connection
             {
                 lock (SaveLock)
                 {
-                    SaveConnections(ConnectionTreeModel, UsingDatabase, new SaveFilter(), ConnectionFileName, propertyNameTrigger: propertyNameTrigger);
+                    SaveConnections(ConnectionTreeModel, UsingDatabase, new SaveFilter(), ConnectionFileName, propertyNameTrigger: propertyNameTrigger, reason: reason);
                 }
             });
             t.SetApartmentState(ApartmentState.STA);
             t.Start();
+        }
+
+        /// <summary>
+        /// Backs up the open connections file as it is when the program ends, when that is turned on.
+        /// </summary>
+        public void BackUpAtExit()
+        {
+            if (UsingDatabase || ProfileDataProvider is not null || !IsConnectionsFileLoaded || string.IsNullOrEmpty(ConnectionFileName))
+                return;
+            if (!BackupFiles.IsDue(ConnectionsSaveReason.Exit))
+                return;
+
+            try
+            {
+                new FileBackupCreator().CreateBackupFile(ConnectionFileName);
+                new FileBackupPruner().PruneBackupFiles(ConnectionFileName, Properties.OptionsBackupPage.Default.BackupFileKeepCount);
+            }
+            catch (Exception ex)
+            {
+                // The rest of the exit, such as saving the options, does not depend on it.
+                Runtime.MessageCollector.AddExceptionStackTrace("The connections file was not backed up at exit", ex, MessageClass.WarningMsg);
+            }
         }
 
         public string GetStartupConnectionFileName()
@@ -361,7 +400,6 @@ namespace HuherkoRemote.Connection
             else
             {
                 Properties.OptionsBackupPage.Default.LoadConsFromCustomLocation = true;
-                Properties.OptionsBackupPage.Default.BackupLocation = filename;
             }
         }
 

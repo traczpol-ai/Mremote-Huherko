@@ -282,6 +282,38 @@ namespace HuherkoRemote.Tests.UI.Controls
 
 		[Test]
 		[Apartment(ApartmentState.STA)]
+		public void AReplacedConnectionListIsForgottenButThePuttySessionsStayExpanded()
+		{
+			HuherkoRemote.Properties.OptionsAppearancePage.Default.EnableConnectionTreeAnimations = false;
+			var puttyRoot = new RootPuttySessionsNodeInfo { Name = "putty-root" };
+			puttyRoot.AddChild(new PuttySessionInfo { Name = "putty-session" });
+			ConnectionTreeModel CreateModel()
+			{
+				var model = new ConnectionTreeModel();
+				var root = new RootNodeInfo(RootNodeType.Connection);
+				var folder = new ContainerInfo { Name = "folder" };
+				folder.AddChild(new ConnectionInfo { Name = "match" });
+				root.AddChild(folder);
+				model.AddRootNode(root);
+				// As ConnectionsService does: the same root in every list
+				model.RootNodes.Add(puttyRoot);
+				return model;
+			}
+
+			_connectionTree.ConnectionTreeModel = CreateModel();
+			_connectionTree.ExpandAll();
+			_connectionTree.ApplyFilter("match");
+
+			ConnectionTreeModel newModel = CreateModel();
+			_connectionTree.ConnectionTreeModel = newModel;
+
+			var allNodes = newModel.RootNodes.Concat(newModel.GetRecursiveChildList());
+			Assert.That(_connectionTree.ExpandedObjects, Is.SubsetOf(allNodes));
+			Assert.That(_connectionTree.IsExpanded(puttyRoot), Is.True);
+		}
+
+		[Test]
+		[Apartment(ApartmentState.STA)]
 		public void RefreshVisibleRoots_HidesAndRestoresPuttyRoot_WhenToggledOffAndOn()
 		{
 			var connectionTreeModel = new ConnectionTreeModel();

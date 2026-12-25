@@ -6,6 +6,8 @@ using System.Windows.Forms;
 using HuherkoRemote.App;
 using HuherkoRemote.Config.Connections;
 using HuherkoRemote.Config.ACL;
+using HuherkoRemote.Config.DataProviders;
+using HuherkoRemote.Messages;
 using HuherkoRemote.Security;
 using HuherkoRemote.Resources.Language;
 using HuherkoRemote.Themes;
@@ -232,7 +234,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             numMaxBackups.Value = Properties.OptionsBackupPage.Default.BackupFileKeepCount;
             if (numMaxBackups.Value == 0)
                 rbBackupEnableDisable.Checked = true;
-            txtConnectionsBackupPath.Text = Properties.OptionsBackupPage.Default.BackupLocation;
+            txtConnectionsBackupPath.Text = BackupFiles.ChosenFolder ?? string.Empty;
 
         }
 
@@ -257,7 +259,14 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             Properties.OptionsBackupPage.Default.cbBackupNameFormatACL = (int)cbBackupNameFormatACL.SelectedValue;
             Properties.OptionsBackupPage.Default.cbBackupLocationACL = (int)cbBackupLocationACL.SelectedValue;
 
-            Properties.OptionsBackupPage.Default.BackupFileNameFormat = (string)txtBackupNameFormat.Text;
+            string nameFormat = txtBackupNameFormat.Text;
+            if (!BackupFiles.IsUsableNameFormat(nameFormat))
+            {
+                Runtime.MessageCollector.AddMessage(MessageClass.WarningMsg, string.Format(Language.BackupNameFormatNotUsable, nameFormat, BackupFiles.DefaultNameFormat));
+                nameFormat = txtBackupNameFormat.Text = BackupFiles.DefaultNameFormat;
+            }
+
+            Properties.OptionsBackupPage.Default.BackupFileNameFormat = nameFormat;
 
             Properties.OptionsBackupPage.Default.BackupConnectionsOnExit = (bool)cbMakeBackupOnExit.Checked;
             Properties.OptionsBackupPage.Default.BackupConnectionsOnEdit = (bool)cbMakeBackupOnEdit.Checked;
@@ -265,7 +274,11 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
 
             Properties.OptionsBackupPage.Default.BackupFileKeepCount = (int)numMaxBackups.Value;
 
-            Properties.OptionsBackupPage.Default.BackupLocation = (string)txtConnectionsBackupPath.Text;
+            string folder = txtConnectionsBackupPath.Text.Trim();
+            if (folder.Length > 0 && !BackupFiles.IsUsableFolder(folder))
+                Runtime.MessageCollector.AddMessage(MessageClass.WarningMsg, string.Format(Language.BackupFolderUnavailable, folder));
+
+            Properties.OptionsBackupPage.Default.BackupLocation = folder;
 
             Properties.OptionsBackupPage.Default.cbBacupPageInOptionMenu = cbBacupPageInOptionMenu.Checked;
 
