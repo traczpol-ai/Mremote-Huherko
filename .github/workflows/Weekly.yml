@@ -1,0 +1,23 @@
+# The tests of HuherkoRemote.Tests/Load: large files, up to 250 sessions at once, and handles, threads and memory which stay
+# behind. The numbers are in the summary of the run and in the artifact "load-results".
+name: Weekly stress test
+
+on:
+  schedule:
+    - cron: '41 2 * * 6'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A run that takes longer than expected is not joined by a second one.
+concurrency:
+  group: ${{ github.workflow }}-scheduled
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate
+    uses: ./.github/workflows/Validate.yml
+    with:
+      load-tests: true
