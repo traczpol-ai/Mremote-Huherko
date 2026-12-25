@@ -189,6 +189,7 @@ jobs:
 
       # The SQL Server tests use the LocalDB and the ODBC driver of the runner image.
       - name: Run tests
+        if: ${{ !inputs.load-tests }}
         env:
           HUHERKO_TEST_SQLSERVER: '(localdb)\MSSQLLocalDB'
           HUHERKO_TEST_MYSQL: '127.0.0.1:33306'
@@ -220,7 +221,7 @@ jobs:
           HUHERKO_LOAD_RESULTS: ${{ runner.temp }}\load-results
         run: |
           dotnet test HuherkoRemote.Tests\HuherkoRemote.Tests.csproj -c Release -p:Platform=x64 --no-build `
-            --filter TestCategory=Load `
+            --filter "FullyQualifiedName~Panel" `
             --results-directory (Join-Path $env:RUNNER_TEMP 'test-results') `
             --logger 'trx;LogFileName=Load.trx' --logger 'console;verbosity=normal' `
             --blame-hang-timeout 20m --blame-hang-dump-type none `
