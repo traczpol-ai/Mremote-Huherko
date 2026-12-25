@@ -35,7 +35,8 @@ internal sealed class LoopbackServer : IDisposable
     public int Sessions => Volatile.Read(ref _sessions);
 
     /// <summary>RFB 3.8 without a password. A request for the whole screen gets one filled rectangle.</summary>
-    public static LoopbackServer Vnc() => new(ServeVncAsync);
+    /// <param name="isChanging">Also answers every request for changes, with the whole screen.</param>
+    public static LoopbackServer Vnc(bool isChanging = false) => new((stream, established) => ServeVncAsync(stream, established, isChanging));
 
     /// <summary>Sends a line and then ignores what the client sends, for PuTTY in raw mode.</summary>
     public static LoopbackServer Raw() => new(ServeRawAsync);
@@ -95,7 +96,7 @@ internal sealed class LoopbackServer : IDisposable
         }
     }
 
-    private static async Task ServeVncAsync(Stream stream, Action established)
+    private static async Task ServeVncAsync(Stream stream, Action established, bool isChanging)
     {
         const int width = 64, height = 48;
         await stream.WriteAsync("RFB 003.008\n"u8.ToArray()).ConfigureAwait(false);
@@ -123,8 +124,8 @@ internal sealed class LoopbackServer : IDisposable
                     byte[] header = await ReadAsync(stream, 3).ConfigureAwait(false);
                     await ReadAsync(stream, 4 * (header[1] << 8 | header[2])).ConfigureAwait(false);
                     break;
-                case 3: // FramebufferUpdateRequest. One for changes gets no answer, because the screen never changes.
-                    if ((await ReadAsync(stream, 9).ConfigureAwait(false))[0] == 0)
+                case 3: // FramebufferUpdateRequest. One for changes gets no answer if the screen never changes.
+                    if ((await ReadAsync(stream, 9).ConfigureAwait(false))[0] == 0 || isChanging)
                         await stream.WriteAsync(screen).ConfigureAwait(false);
                     break;
                 case 4: // KeyEvent
