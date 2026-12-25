@@ -1,5 +1,6 @@
 ﻿using HuherkoRemote.App;
 using HuherkoRemote.Messages;
+using HuherkoRemote.UI.Controls;
 using HuherkoRemote.UI.Forms;
 using HuherkoRemote.UI.Window;
 using System;
@@ -63,7 +64,7 @@ namespace HuherkoRemote.UI.Panels
 
         private static void BuildConnectionWindowContextMenu(DockContent pnlcForm)
         {
-            ContextMenuStrip cMen = new();
+            ContextMenuStrip cMen = new TabMenuStrip();
             ToolStripMenuItem cMenRen = CreateRenameMenuItem(pnlcForm);
             ToolStripMenuItem cMenScreens = CreateScreensMenuItem(pnlcForm);
             ToolStripMenuItem cMenClose = CreateCloseMenuItem(pnlcForm);

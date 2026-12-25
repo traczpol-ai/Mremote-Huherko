@@ -12,7 +12,7 @@ namespace HuherkoRemote.UI.Window
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ConnectionWindow));
             this.connDock = new WeifenLuo.WinFormsUI.Docking.DockPanel();
-            this.cmenTab = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.cmenTab = new HuherkoRemote.UI.Controls.TabMenuStrip();
             this.cmenTabReconnect = new System.Windows.Forms.ToolStripMenuItem();
             this.cmenTabDisconnect = new System.Windows.Forms.ToolStripMenuItem();
             this.cmenTabLogOff = new System.Windows.Forms.ToolStripMenuItem();
