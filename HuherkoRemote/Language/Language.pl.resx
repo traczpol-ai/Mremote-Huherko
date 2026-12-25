@@ -3178,10 +3178,10 @@ Kanał nocny obejmuje wersje alfa, beta i RC (gotowe do wydania).</value>
     <value>Połączenie anulowane: nazwa hosta nie może zaczynać się od „-”, bo PuTTY odczytałby ją jako opcję.</value>
   </data>
   <data name="PuttyLocalOptionsQuestion" xml:space="preserve">
-    <value>Połączenie „{0}” ma opcje PuTTY, które uruchamiają program lub zapisują plik na tym komputerze:{1}{1}{2}{1}{1}Cudzy plik połączeń może w ten sposób uruchomić kod. Zezwolić na nie do zamknięcia Huherko Remote?</value>
+    <value>Połączenie „{0}” ma opcje PuTTY, które wymagają Twojej zgody:{1}{1}{2}{1}{1}Takie opcje mogą uruchomić program, odczytać lub zapisać pliki albo wpuścić serwer do tej sieci. Nie zezwalaj, jeśli plik połączeń pochodzi od kogoś innego i nie wiesz, co robią. Zezwolić na nie do zamknięcia Huherko Remote?</value>
   </data>
   <data name="PuttyLocalOptionsRefused" xml:space="preserve">
-    <value>Połączenie anulowane: nie zezwolono na opcje PuTTY uruchamiające program lub zapisujące plik ({0}).</value>
+    <value>Połączenie anulowane: nie zezwolono na te opcje PuTTY: {0}.</value>
   </data>
   <data name="ConnectorRedirectRefused" xml:space="preserve">
     <value>Serwer {0} przekierowuje do {1}. Dane dostępowe nie zostały tam wysłane. Jeśli ufasz temu serwerowi, wpisz jego adres.</value>
