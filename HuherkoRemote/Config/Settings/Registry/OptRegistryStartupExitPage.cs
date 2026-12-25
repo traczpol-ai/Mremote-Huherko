@@ -31,9 +31,9 @@ namespace HuherkoRemote.Config.Settings.Registry
             RegistryHive hive = WindowsRegistryInfo.Hive;
             string subKey = WindowsRegistryInfo.StartupExitOptions;
 
-            StartupBehavior = new WinRegistryEntry<string>(hive, subKey, nameof(StartupBehavior)).Read();
-            OpenConnectionsFromLastSession = new WinRegistryEntry<bool>(hive, subKey, nameof(OpenConnectionsFromLastSession)).Read();
-            EnforceSingleApplicationInstance = new WinRegistryEntry<bool>(hive, subKey, nameof(EnforceSingleApplicationInstance)).Read();
+            StartupBehavior = new WinRegistryEntry<string>(hive, subKey, nameof(StartupBehavior)).ReadPolicy();
+            OpenConnectionsFromLastSession = new WinRegistryEntry<bool>(hive, subKey, nameof(OpenConnectionsFromLastSession)).ReadPolicy();
+            EnforceSingleApplicationInstance = new WinRegistryEntry<bool>(hive, subKey, nameof(EnforceSingleApplicationInstance)).ReadPolicy();
 
             SetupValidation();
             Apply();

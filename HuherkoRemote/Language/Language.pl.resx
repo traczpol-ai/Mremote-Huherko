@@ -2823,6 +2823,9 @@ Kanał nocny obejmuje wersje alfa, beta i RC (gotowe do wydania).</value>
   <data name="RegistryPasswordOldForm" xml:space="preserve">
     <value>Wartość {0} w rejestrze jest zaszyfrowana kluczem domyślnym, który jest publicznie znany, więc każdy, kto ma jej kopię, może ją odszyfrować na dowolnym komputerze. Wygeneruj ją ponownie na tym komputerze w Opcje &gt; Bezpieczeństwo (Bezpieczny generator kluczy) lub skryptem z dokumentacji ustawień rejestru.</value>
   </data>
+  <data name="RegistryPolicyUnusable" xml:space="preserve">
+    <value>Zasada administratora {0} nie działa, bo jej wartości w rejestrze nie da się użyć. Pozostałe zasady działają. {1}</value>
+  </data>
   <data name="RegistryPasswordOtherComputer" xml:space="preserve">
     <value>Wartość {0} w rejestrze została zabezpieczona na innym komputerze i nie można jej odczytać na tym, dlatego nie jest używana. Wygeneruj ją na tym komputerze.</value>
   </data>

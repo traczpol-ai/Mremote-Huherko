@@ -2961,6 +2961,9 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
   <data name="RegistryPasswordOldForm" xml:space="preserve">
     <value>The {0} value in the registry is encrypted with the default key, which is public, so anyone with a copy of the value can decrypt it, on any computer. Generate it again on this computer with the Secure Key Generator in Options &gt; Security, or with the script in the documentation of the registry settings.</value>
   </data>
+  <data name="RegistryPolicyUnusable" xml:space="preserve">
+    <value>The administrator policy {0} does not apply, because its value in the registry cannot be used. The other policies apply. {1}</value>
+  </data>
   <data name="RegistryPasswordOtherComputer" xml:space="preserve">
     <value>The {0} value in the registry was protected on another computer and cannot be read on this one, so it is not used. Generate it on this computer.</value>
   </data>
