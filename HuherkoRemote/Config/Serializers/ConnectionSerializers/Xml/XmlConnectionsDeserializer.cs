@@ -54,6 +54,9 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml
         // Ids handed out while reading the current file, to keep each one unique.
         private readonly HashSet<string> _connectionIds = new(StringComparer.Ordinal);
 
+        // The nodes whose options for checking the RDP server were missing or not valid.
+        private readonly HashSet<XmlNode> _withoutServerCheck = [];
+
         public Func<Optional<SecureString>>? AuthenticationRequestor { get; set; } = authenticationRequestor;
 
         public ConnectionTreeModel Deserialize(string xml)
@@ -67,6 +70,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml
             try
             {
                 _connectionIds.Clear();
+                _withoutServerCheck.Clear();
                 _confVersion = 0;
                 // Without the password there is nothing to read, as in later formats.
                 if (!LoadXmlConnectionData(xml))
@@ -105,6 +109,8 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml
                 }
 
                 AddNodesFromXmlRecursive(_xmlDocument.DocumentElement, _rootNodeInfo);
+                if (_withoutServerCheck.Count > 0)
+                    Runtime.MessageCollector.AddMessage(MessageClass.WarningMsg, string.Format(Language.XmlRdpServerCheckMissing, _withoutServerCheck.Count));
 
                 if (!import)
                     Runtime.ConnectionsService.IsConnectionsFileLoaded = true;
@@ -305,6 +311,34 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml
         {
             RdpNetworkConnectionType type = xmlnode.GetAttributeAsEnum("NetworkConnectionType", RdpNetworkConnectionType.Modem);
             return Enum.IsDefined(type) ? type : RdpNetworkConnectionType.Modem;
+        }
+
+        /// <summary>
+        /// This program always writes the level, as did the one before it, so only a file that something else has written or changed
+        /// lacks it. The first value of the enumeration would accept every server without a word.
+        /// </summary>
+        private AuthenticationLevel ReadAuthenticationLevel(XmlNode xmlnode)
+        {
+            if (Enum.TryParse(xmlnode.GetAttributeAsString("RDPAuthenticationLevel"), true, out AuthenticationLevel level) && Enum.IsDefined(level))
+                return level;
+
+            ReportWithoutServerCheck(xmlnode, "InheritRDPAuthenticationLevel");
+            return AuthenticationLevel.WarnOnFailedAuth;
+        }
+
+        private bool ReadUseCredSsp(XmlNode xmlnode)
+        {
+            if (bool.TryParse(xmlnode.GetAttributeAsString("UseCredSsp"), out bool useCredSsp))
+                return useCredSsp;
+
+            ReportWithoutServerCheck(xmlnode, "InheritUseCredSsp");
+            return true;
+        }
+
+        private void ReportWithoutServerCheck(XmlNode xmlnode, string inheritAttribute)
+        {
+            if (xmlnode.GetAttributeAsEnum<ProtocolType>("Protocol") == ProtocolType.RDP && !xmlnode.GetAttributeAsBool(inheritAttribute))
+                _withoutServerCheck.Add(xmlnode);
         }
 
         private ConnectionInfo GetConnectionInfoFromXml(XmlNode xmlnode)
@@ -530,7 +564,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml
 
                 if (_confVersion >= 1.8)
                 {
-                    connectionInfo.RDPAuthenticationLevel = xmlnode.GetAttributeAsEnum<AuthenticationLevel>("RDPAuthenticationLevel");
+                    connectionInfo.RDPAuthenticationLevel = ReadAuthenticationLevel(xmlnode);
                     connectionInfo.Inheritance.RDPAuthenticationLevel = xmlnode.GetAttributeAsBool("InheritRDPAuthenticationLevel");
                 }
 
@@ -590,7 +624,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml
 
                 if (_confVersion >= 2.4)
                 {
-                    connectionInfo.UseCredSsp = xmlnode.GetAttributeAsBool("UseCredSsp");
+                    connectionInfo.UseCredSsp = ReadUseCredSsp(xmlnode);
                     connectionInfo.Inheritance.UseCredSsp = xmlnode.GetAttributeAsBool("InheritUseCredSsp");
                 }
 

@@ -2109,6 +2109,9 @@ Huherko Remote will now quit and begin with the installation.</value>
   <data name="WarnIfAuthFails" xml:space="preserve">
     <value>Warn me if authentication fails</value>
   </data>
+  <data name="XmlRdpServerCheckMissing" xml:space="preserve">
+    <value>{0} RDP connections in the file do not say how to check the server (RDPAuthenticationLevel or UseCredSsp is missing or not valid). They now warn if the identity of the server cannot be verified, and use CredSSP. You can change this in the properties of the connections.</value>
+  </data>
   <data name="Warnings" xml:space="preserve">
     <value>Warnings</value>
   </data>

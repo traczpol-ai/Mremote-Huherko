@@ -2044,6 +2044,9 @@ Huherko Remote zostanie teraz zamknięty i rozpocznie instalację.</value>
   <data name="WarnIfAuthFails" xml:space="preserve">
     <value>Ostrzegaj, jeśli autoryzacja się nie powiedzie</value>
   </data>
+  <data name="XmlRdpServerCheckMissing" xml:space="preserve">
+    <value>Liczba połączeń RDP w pliku, które nie określają sposobu sprawdzania serwera (brak lub zła wartość RDPAuthenticationLevel albo UseCredSsp): {0}. Będą ostrzegać, gdy nie można potwierdzić tożsamości serwera, i używać CredSSP. Można to zmienić we właściwościach połączeń.</value>
+  </data>
   <data name="Warnings" xml:space="preserve">
     <value>Ostrzeżenia</value>
   </data>
