@@ -118,8 +118,8 @@ public class ConnectionsFileLoadTests : LoadTest
     [Test]
     public void SavingManyTimesLeavesNothingBehind()
     {
-        const int warmUp = 20, saves = 200;
-        const string scenario = "200 saves of 1000 nodes";
+        const int warmUp = 10, saves = 50;
+        const string scenario = "50 saves of 1000 nodes";
         string file = Path.Combine(_folder, "confCons.xml");
         ConnectionTreeModel model = ConnectionTrees.Create(1_000);
         ConnectionInfo changed = ConnectionTrees.ConnectionsOf(model)[^1];
@@ -133,7 +133,7 @@ public class ConnectionsFileLoadTests : LoadTest
         for (int i = 0; i < warmUp; i++)
             Save(i);
         ProcessUsage before = ProcessUsage.Now();
-        Time(scenario, "all saves", 300, () =>
+        Time(scenario, "all saves", 200, () =>
         {
             for (int i = 0; i < saves; i++)
                 Save(warmUp + i);

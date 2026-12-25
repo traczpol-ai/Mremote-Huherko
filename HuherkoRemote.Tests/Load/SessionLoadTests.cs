@@ -130,6 +130,28 @@ public class SessionLoadTests : LoadTest
         OpenAndCloseInTurn("100 VNC sessions in turn", 20, 100, () => OpenAndClose(connection, server));
     }
 
+    // Only a number for the report, without a limit: VncSharpCore waits up to 3 seconds in Disconnect for its thread, which
+    // waits for the window at the same time. That cannot be changed here, because the library is a package.
+    [Test]
+    public void ClosingASessionWhileItsScreenChanges()
+    {
+        const string scenario = "VNC session with a changing screen";
+        using LoopbackServer server = LoopbackServer.Vnc(isChanging: true);
+        ConnectionInfo connection = CreateConnection(ProtocolType.VNC, server.Port, "VNC");
+        double longest = 0;
+        for (int i = 0; i < 10; i++)
+        {
+            ConnectionTab tab = Open(connection, server);
+            Stopwatch closing = Stopwatch.StartNew();
+            Close(tab);
+            longest = Math.Max(longest, closing.Elapsed.TotalSeconds);
+            PumpUntil(() => server.Sessions == 0 && connection.OpenConnections.Count == 0, "the session is closed");
+        }
+
+        Report(scenario, "longest time in which the program does not react when a tab is closed", longest, "s");
+        AssertNoErrorMessages();
+    }
+
     [Test]
     public void ClosedPuttySessionsLeaveNothingBehind()
     {
@@ -160,7 +182,6 @@ public class SessionLoadTests : LoadTest
         });
         ProcessUsage after = ProcessUsage.Now();
 
-        AssertNoErrorMessages();
         // First all numbers for the report, then the limits.
         Report(scenario, "more managed memory", after.ManagedMb - before.ManagedMb, "MB");
         Report(scenario, "more private memory", after.PrivateMb - before.PrivateMb, "MB");
@@ -176,6 +197,7 @@ public class SessionLoadTests : LoadTest
             Report(scenario, "more USER objects", after.User - before.User, "", count / 4);
             Report(scenario, "more handles", after.Handles - before.Handles, "", count / 2 + 20);
             Report(scenario, "more threads", after.Threads - before.Threads, "", 10);
+            AssertNoErrorMessages();
         });
     }
 
@@ -211,6 +233,9 @@ public class SessionLoadTests : LoadTest
     {
         Runtime.ConnectionInitiator.OpenConnection(connection);
         PumpUntil(() => server.Sessions == 1 && connection.OpenConnections.Count == 1, "the session is open");
+        // Lets the first picture arrive. ClosingASessionWhileItsScreenChanges is about the other case.
+        Stopwatch elapsed = Stopwatch.StartNew();
+        PumpUntil(() => elapsed.ElapsedMilliseconds > 100, "the session is idle");
         return OpenTabs().Single();
     }
 
