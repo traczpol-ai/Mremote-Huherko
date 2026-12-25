@@ -856,6 +856,21 @@ Connections saved in the profile are kept. You can turn the prompt back on in Op
   <data name="LoadFromXmlFailed" xml:space="preserve">
     <value>Load From XML failed!</value>
   </data>
+  <data name="XmlTooDeep" xml:space="preserve">
+    <value>The elements of the file are nested more than {0} levels deep.</value>
+  </data>
+  <data name="XmlTextBetweenNodes" xml:space="preserve">
+    <value>The connections file has text where only connections and folders belong.</value>
+  </data>
+  <data name="XmlNodeTypeUnknown" xml:space="preserve">
+    <value>The entry "{0}" in the connections file has the unknown type "{1}".</value>
+  </data>
+  <data name="XmlNodeNotLoaded" xml:space="preserve">
+    <value>The entry "{0}" in the connections file was not loaded, because its type is {1}.</value>
+  </data>
+  <data name="XmlConnectionHasNodes" xml:space="preserve">
+    <value>The connection "{0}" in the connections file contains other entries, which only a folder can do.</value>
+  </data>
   <data name="LocalFile" xml:space="preserve">
     <value>Local file</value>
   </data>

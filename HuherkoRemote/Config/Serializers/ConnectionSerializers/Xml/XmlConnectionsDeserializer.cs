@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Security;
 using System.Windows.Forms;
 using System.Xml;
@@ -33,6 +34,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml
         // Marker written to the root element's KeyProtection attribute by XmlRootNodeSerializer when
         // the file was saved with DPAPI protection.
         private const string DpapiKeyProtectionMarker = "Dpapi";
+        private const string PluginDataElement = "PluginData";
 
         private XmlDocument _xmlDocument;
         private double _confVersion;
@@ -96,6 +98,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml
                     if (fullFileEncryptionValue)
                     {
                         string decryptedContent = _decryptor.Decrypt(rootXmlElement.InnerText);
+                        SecureXmlHelper.ThrowIfFragmentTooDeep(decryptedContent);
                         rootXmlElement.InnerXml = decryptedContent;
                     }
                 }
@@ -223,9 +226,10 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml
                 if (!parentXmlNode.HasChildNodes) return;
                 foreach (XmlNode xmlNode in parentXmlNode.ChildNodes)
                 {
-                    TreeNodeType nodeType = xmlNode.GetAttributeAsEnum("Type", TreeNodeType.Connection);
+                    // Belongs to the folder itself and is read with it.
+                    if (xmlNode.Name == PluginDataElement) continue;
 
-                    // ReSharper disable once SwitchStatementMissingSomeCases
+                    TreeNodeType nodeType = ReadNodeType(xmlNode);
                     switch (nodeType)
                     {
                         case TreeNodeType.Connection:
@@ -257,6 +261,11 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml
                             parentContainer.AddChild(containerInfo);
                             AddNodesFromXmlRecursive(xmlNode, containerInfo);
                             break;
+                        default:
+                            // Such as a PuTTY session, which belongs to PuTTY and not to the file.
+                            Runtime.MessageCollector.AddMessage(MessageClass.WarningMsg,
+                                string.Format(Language.XmlNodeNotLoaded, xmlNode.GetAttributeAsString("Name"), nodeType));
+                            break;
                     }
                 }
             }
@@ -265,6 +274,27 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml
                 Runtime.MessageCollector.AddExceptionStackTrace(Language.AddNodeFromXmlFailed, ex);
                 throw;
             }
+        }
+
+        /// <summary>
+        /// The type of a node. Anything that would leave a part of the tree out fails the load: the next save
+        /// would write the file without it.
+        /// </summary>
+        private static TreeNodeType ReadNodeType(XmlNode xmlNode)
+        {
+            if (xmlNode is not XmlElement)
+                throw new ConnectionFileFormatException(Language.XmlTextBetweenNodes);
+
+            string text = xmlNode.GetAttributeAsString("Type");
+            TreeNodeType nodeType = TreeNodeType.Connection;
+            if (!string.IsNullOrWhiteSpace(text) &&
+                !(Enum.TryParse(text, true, out nodeType) && Enum.IsDefined(nodeType)))
+                throw new ConnectionFileFormatException(string.Format(Language.XmlNodeTypeUnknown, xmlNode.GetAttributeAsString("Name"), text));
+
+            if (nodeType == TreeNodeType.Connection && xmlNode.ChildNodes.OfType<XmlElement>().Any(child => child.Name != PluginDataElement))
+                throw new ConnectionFileFormatException(string.Format(Language.XmlConnectionHasNodes, xmlNode.GetAttributeAsString("Name")));
+
+            return nodeType;
         }
 
         private static RdpNetworkConnectionType ReadNetworkConnectionType(XmlNode xmlnode)
@@ -620,7 +650,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml
                     connectionInfo.VaultOpenbaoSecretEngine = xmlnode.GetAttributeAsEnum("VaultOpenbaoSecretEngine", VaultOpenbaoSecretEngine.Kv);
                     connectionInfo.EC2InstanceId = xmlnode.GetAttributeAsString("EC2InstanceId");
                     connectionInfo.EC2Region = xmlnode.GetAttributeAsString("EC2Region");
-                    connectionInfo.ReplacePluginProperties(PluginConnectionDataSerializer.Deserialize(xmlnode.SelectSingleNode("PluginData")?.InnerText ?? string.Empty));
+                    connectionInfo.ReplacePluginProperties(PluginConnectionDataSerializer.Deserialize(xmlnode.SelectSingleNode(PluginDataElement)?.InnerText ?? string.Empty));
                     LegacyPluginDataMigrator.Migrate(connectionInfo);
                     connectionInfo.UseRestrictedAdmin = xmlnode.GetAttributeAsBool("UseRestrictedAdmin");
                     connectionInfo.Inheritance.UseRestrictedAdmin = xmlnode.GetAttributeAsBool("InheritUseRestrictedAdmin");
