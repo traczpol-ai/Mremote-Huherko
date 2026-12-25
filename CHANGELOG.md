@@ -23,6 +23,7 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - the MSI installer is built with WiX built from its source code instead of the released packages, whose use is subject to a maintenance fee agreement
 - connections stored in Microsoft SQL Server now need the Microsoft ODBC Driver 18 for SQL Server (17 works too), which has to be installed from [Microsoft](https://learn.microsoft.com/sql/connect/odbc/download-odbc-driver-for-sql-server). It is not part of the installer, because its license does not fit the GPL. Without it a message says so, and settings and connections stay as they are. The SQL Server options, the database and MySQL do not change
 ### Fixed
+- fixed SQL Server and MySQL databases of mRemoteNG 1.76 and 1.77 not being upgraded, so that their connections could not be loaded. Missing columns are now found by comparing the tables, and an upgrade of a MySQL database that was interrupted is completed
 - fixed the start menu shortcuts License, Readme and Credits of the MSI installer, which led to files that were not installed
 - fixed the RDP load balance info losing its end when it contains characters outside of ASCII
 - Options > Plugins shows the plugin list with its column titles again, and opening the page no longer makes the program ask to save options
