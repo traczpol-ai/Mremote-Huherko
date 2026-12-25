@@ -19,13 +19,15 @@ namespace HuherkoRemote.Config.Connections
     {
         private readonly string _connectionFileName;
         private readonly SaveFilter _saveFilter;
+        private readonly ConnectionsSaveReason _reason;
 
-        public XmlConnectionsSaver(string connectionFileName, SaveFilter saveFilter)
+        public XmlConnectionsSaver(string connectionFileName, SaveFilter saveFilter, ConnectionsSaveReason reason = ConnectionsSaveReason.Save)
         {
             if (string.IsNullOrEmpty(connectionFileName))
                 throw new ArgumentException($"Argument '{nameof(connectionFileName)}' cannot be null or empty");
             _connectionFileName = connectionFileName;
             _saveFilter = saveFilter ?? throw new ArgumentNullException(nameof(saveFilter));
+            _reason = reason;
         }
 
         public void Save(ConnectionTreeModel connectionTreeModel, string propertyNameTrigger = "")
@@ -50,7 +52,7 @@ namespace HuherkoRemote.Config.Connections
             if (string.IsNullOrWhiteSpace(xml))
                 throw new InvalidOperationException($"Connection serialization produced no output; refusing to overwrite {_connectionFileName}");
 
-            FileDataProviderWithRollingBackup fileDataProvider = new(_connectionFileName);
+            FileDataProviderWithRollingBackup fileDataProvider = new(_connectionFileName, BackupFiles.IsDue(_reason));
             fileDataProvider.Save(xml);
 
             // Only now: while saving fails, every autosave gets here with the same copy.

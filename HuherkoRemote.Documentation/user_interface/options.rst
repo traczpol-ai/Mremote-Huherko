@@ -144,7 +144,10 @@ Connections
      - Number of backup copies of the connection file to keep.
    * - Location of backup files
      - (blank)
-     - Full path of backup copies of the connection files.
+     - Folder for the backup copies. In it, every connections file gets a folder of its own. While the folder is not available, or when none is given, the copies are made beside the connections file.
+   * - Backup file name format
+     - ``{0}.{1:yyyyMMdd-HHmmssffff}.backup``
+     - ``{0}`` is the name of the connections file and ``{1}`` the date and time, in the format after the colon. Both are needed. A format that cannot be used is replaced by the default one.
 	
 Credentials
 ===========

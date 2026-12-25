@@ -46,12 +46,13 @@ namespace HuherkoRemote.Tests.Tools.Cmdline
             string customConnectionFile = Path.Combine(_testDirectory, "connections.xml");
             File.WriteAllText(customConnectionFile, string.Empty);
             OptionsConnectionsPage.Default.ConnectionFilePath = "previous-connections.xml";
+            OptionsBackupPage.Default.BackupLocation = _testDirectory;
 
             StartupArgumentsInterpreter interpreter = new(new MessageCollector());
             interpreter.ParseArguments(new[] { "HuherkoRemote.exe", $"/c:\"{customConnectionFile}\"" });
 
             Assert.That(OptionsConnectionsPage.Default.ConnectionFilePath, Is.EqualTo(customConnectionFile));
-            Assert.That(OptionsBackupPage.Default.BackupLocation, Is.EqualTo(customConnectionFile));
+            Assert.That(OptionsBackupPage.Default.BackupLocation, Is.EqualTo(_testDirectory), "The backup folder is another option.");
         }
 
         [TestCase("/noreconnect")]
