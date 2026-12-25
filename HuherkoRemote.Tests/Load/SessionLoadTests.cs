@@ -262,4 +262,71 @@ public class SessionLoadTests : LoadTest
         Array.ForEach(processes, process => process.Dispose());
         return processes.Length;
     }
+
+    [Test]
+    public void ATemporaryPanelDiagnosis()
+    {
+        using LoopbackServer server = LoopbackServer.Vnc();
+        for (int i = 0; i < 3; i++) OpenAndClosePanel(server, $"Warm {i}");
+        ProcessUsage.Now();
+        var before = Windows().GroupBy(c => c.GetType().FullName).ToDictionary(g => g.Key, g => g.Count());
+        for (int i = 0; i < 5; i++) OpenAndClosePanel(server, $"Diag {i}");
+        ProcessUsage.Now();
+        Control[] now = Windows();
+        foreach (var g in now.GroupBy(c => c.GetType().FullName))
+            if (g.Count() != before.GetValueOrDefault(g.Key))
+                TestContext.Out.WriteLine($"DIAG windows {g.Key}: {before.GetValueOrDefault(g.Key)} -> {g.Count()}, parents {string.Join(",", g.Select(c => c.Parent?.GetType().Name ?? "none").Distinct())}, disposed {g.Count(c => c.IsDisposed)}");
+        var seen = new Dictionary<object, (object From, string Field)>(ReferenceEqualityComparer.Instance);
+        var queue = new Queue<object>();
+        void Add(object o, object from, string field)
+        {
+            if (o == null || o is string || o is Type || o is System.Reflection.MemberInfo || o is WeakReference || o is Array { Length: > 0 } a && a.GetType().GetElementType()!.IsPrimitive) return;
+            if (o.GetType().IsPrimitive || o.GetType().IsPointer || !seen.TryAdd(o, (from, field))) return;
+            queue.Enqueue(o);
+        }
+        foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies().Where(x => x.GetName().Name is string n && (n.StartsWith("HuherkoRemote") || n.StartsWith("WeifenLuo") || n.StartsWith("System.Windows.Forms") || n.StartsWith("VncSharp") || n == "Microsoft.Win32.SystemEvents")))
+        {
+            Type[] types; try { types = assembly.GetTypes(); } catch (System.Reflection.ReflectionTypeLoadException e) { types = e.Types.Where(t => t != null).ToArray(); }
+            foreach (Type t in types.Where(t => !t.ContainsGenericParameters))
+                foreach (var f in t.GetFields(System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.DeclaredOnly))
+                    if (!f.IsLiteral && !f.FieldType.IsPointer && !f.FieldType.IsByRefLike) try { Add(f.GetValue(null), null, "static " + t.FullName + "." + f.Name); } catch (Exception) { TestContext.Out.Write(""); }
+        }
+        int statics = queue.Count;
+        void Search(string roots)
+        {
+            var found = new Dictionary<string, int>();
+            while (queue.Count > 0 && seen.Count < 4_000_000)
+            {
+                object o = queue.Dequeue();
+                if (o is ConnectionWindow { IsDisposed: true } or DockPane { IsDisposed: true })
+                {
+                    var path = new List<string>(); object x = o;
+                    while (x != null) { var (from, field) = seen[x]; path.Add($"{x.GetType().Name} <- {field}"); x = from; }
+                    string text = string.Join(" | ", path); found[text] = found.GetValueOrDefault(text) + 1; continue;
+                }
+                if (o is Array array) { if (array.Rank == 1) foreach (object item in array) Add(item, o, "[]"); continue; }
+                for (Type t = o.GetType(); t != null; t = t.BaseType)
+                    foreach (var f in t.GetFields(System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.DeclaredOnly))
+                        if (!f.FieldType.IsPrimitive && !f.FieldType.IsPointer && !f.FieldType.IsByRefLike) Add(f.GetValue(o), o, f.Name);
+            }
+            foreach (var p in found.OrderByDescending(p => p.Value).Take(12)) TestContext.Out.WriteLine($"DIAG {roots} x{p.Value}: {p.Key}");
+            TestContext.Out.WriteLine($"DIAG {roots}: {found.Values.Sum()} found, {seen.Count} objects");
+        }
+        Search("statics");
+        foreach (Control c in now) Add(c, null, "window " + c.GetType().Name + " parent " + c.Parent?.GetType().Name);
+        Search("windows");
+    }
+
+    private static Control[] Windows()
+    {
+        List<IntPtr> handles = [];
+        EnumThreadWindows(GetCurrentThreadId(), (h, _) => { handles.Add(h); EnumChildWindows(h, (k, _) => { handles.Add(k); return true; }, 0); return true; }, 0);
+        for (IntPtr h = FindWindowEx(-3, 0, null, null); h != 0; h = FindWindowEx(-3, h, null, null)) { handles.Add(h); EnumChildWindows(h, (k, _) => { handles.Add(k); return true; }, 0); }
+        return handles.Select(Control.FromHandle).Where(c => c != null).Distinct().ToArray();
+    }
+    private delegate bool EnumProc(IntPtr h, IntPtr p);
+    [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern bool EnumThreadWindows(uint t, EnumProc p, IntPtr l);
+    [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern bool EnumChildWindows(IntPtr h, EnumProc p, IntPtr l);
+    [System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)] private static extern IntPtr FindWindowEx(IntPtr p, IntPtr a, string c, string w);
+    [System.Runtime.InteropServices.DllImport("kernel32.dll")] private static extern uint GetCurrentThreadId();
 }
