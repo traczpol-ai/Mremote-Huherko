@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Linq;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows.Forms;
 using HuherkoRemote.App;
@@ -223,6 +225,52 @@ namespace HuherkoRemote.Tests.UI.Window
             // The main window is used by other tests too, and must not stay in the state of being resized.
             typeof(Form).GetMethod("OnResizeEnd", BindingFlags.NonPublic | BindingFlags.Instance)!.Invoke(FrmMain.Default, [EventArgs.Empty]);
             Assert.That(resizes, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void ClosedPanelsAreReleasedFromMemory()
+        {
+            using var hostForm = new Form
+            {
+                Width = 800,
+                Height = 600,
+                ShowInTaskbar = false,
+                StartPosition = FormStartPosition.Manual,
+                Location = new Point(-10000, -10000)
+            };
+            var dockPanel = new DockPanel
+            {
+                Dock = DockStyle.Fill,
+                DocumentStyle = DocumentStyle.DockingWindow,
+                Theme = new VS2015LightTheme()
+            };
+            hostForm.Controls.Add(dockPanel);
+            hostForm.Show();
+
+            WeakReference[] panels = Enumerable.Range(0, 10).Select(_ => OpenAndClosePanel(dockPanel)).ToArray();
+            for (int i = 0; i < 3; i++)
+            {
+                Application.DoEvents();
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
+            }
+
+            // The one that had the focus last can stay.
+            Assert.That(panels.Count(panel => panel.IsAlive), Is.LessThanOrEqualTo(3));
+        }
+
+        // Not inlined, so that no local variable of the test keeps the panel.
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private static WeakReference OpenAndClosePanel(DockPanel dockPanel)
+        {
+            var panelHost = new DockContent();
+            var connectionWindow = new ConnectionWindow(panelHost, "Panel");
+            connectionWindow.Show(dockPanel, DockState.Document);
+            Application.DoEvents();
+            connectionWindow.Close();
+            connectionWindow.Dispose();
+            panelHost.Dispose();
+            return new WeakReference(connectionWindow);
         }
     }
 }
