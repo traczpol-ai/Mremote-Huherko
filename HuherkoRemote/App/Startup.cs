@@ -9,6 +9,7 @@ using HuherkoRemote.App.Update;
 using HuherkoRemote.Config.Connections.Multiuser;
 using HuherkoRemote.Config.Settings.Registry;
 using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Protocol.Http;
 using HuherkoRemote.Messages;
 using HuherkoRemote.Properties;
 using HuherkoRemote.Tools;
@@ -44,6 +45,7 @@ namespace HuherkoRemote.App
             CompatibilityChecker.CheckCompatibility(messageCollector);
             ParseCommandLineArgs(messageCollector);
             IeBrowserEmulation.Register();
+            _ = Task.Run(() => BrowserProfileFolder.DeleteUnused(BrowserProfileFolder.Root));
             _connectionIconLoader.GetConnectionIcons();
             DefaultConnectionInfo.Instance.LoadFrom(Settings.Default, a => "ConDefault" + a);
             DefaultConnectionInheritance.Instance.LoadFrom(Settings.Default, a => "InhDefault" + a);
