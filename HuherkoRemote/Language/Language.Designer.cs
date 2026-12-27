@@ -9312,6 +9312,24 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The picture of the VNC session with {0} has not been refreshed for {1} seconds. Connecting again, attempt {2} of {3}..
+        /// </summary>
+        internal static string VncPictureFrozen {
+            get {
+                return ResourceManager.GetString("VncPictureFrozen", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The picture of the VNC session with {0} is still not refreshed after {1} new connections. No more attempts are made. You can reconnect from the menu of the tab..
+        /// </summary>
+        internal static string VncPictureStaysFrozen {
+            get {
+                return ResourceManager.GetString("VncPictureStaysFrozen", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to VNC Refresh Screen Failed!.
         /// </summary>
         internal static string VncRefreshFailed {
@@ -9630,24 +9648,6 @@ namespace HuherkoRemote.Resources.Language {
         internal static string ExternalToolValueBeforeCommand {
             get {
                 return ResourceManager.GetString("ExternalToolValueBeforeCommand", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The picture of the VNC session with {0} has not been refreshed for {1} seconds. Connecting again, attempt {2} of {3}..
-        /// </summary>
-        internal static string VncPictureFrozen {
-            get {
-                return ResourceManager.GetString("VncPictureFrozen", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The picture of the VNC session with {0} is still not refreshed after {1} new connections. No more attempts are made. You can reconnect from the menu of the tab..
-        /// </summary>
-        internal static string VncPictureStaysFrozen {
-            get {
-                return ResourceManager.GetString("VncPictureStaysFrozen", resourceCulture);
             }
         }
 
