@@ -172,20 +172,6 @@ namespace HuherkoRemote.UI.Tabs
             {
                 RestoreDockAreasAfterMinimize();
             }
-
-            if (e.Cancel || FrmMain.Default == null || FrmMain.Default.IsClosing)
-                return;
-
-            ConnectionWindow parentWindow = FindForm() as ConnectionWindow;
-            if (parentWindow == null || parentWindow.IsGeneralPanel)
-                return;
-
-            IDockContent[] remainingDocuments = DockPanel?.DocumentsToArray() ?? [];
-            if (remainingDocuments.Length > 1)
-                return;
-
-            FrmMain.Default?.ShowHidePanelTabs(this);
-            parentWindow.Close();
         }
 
 

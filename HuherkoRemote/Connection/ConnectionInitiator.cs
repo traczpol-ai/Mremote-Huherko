@@ -371,7 +371,8 @@ namespace HuherkoRemote.Connection
 
         private ConnectionWindow SetConnectionForm(ConnectionWindow conForm, string connectionPanel)
         {
-            ConnectionWindow connectionForm = conForm ?? Runtime.WindowList.FromString(connectionPanel) as ConnectionWindow;
+            // The panel can have closed while the address was looked up
+            ConnectionWindow connectionForm = conForm is { IsDisposed: false } ? conForm : Runtime.WindowList.FromString(connectionPanel) as ConnectionWindow;
 
             if (connectionForm == null)
             {
