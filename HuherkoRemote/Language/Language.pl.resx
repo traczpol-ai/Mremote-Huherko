@@ -3369,21 +3369,12 @@ Kanał nocny obejmuje wersje alfa, beta i RC (gotowe do wydania).</value>
   <data name="LogOffFailed" xml:space="preserve">
     <value>Nie udało się wylogować {0}</value>
   </data>
-<<<<<<< HEAD
   <data name="ExternalToolLineBreakInValue" xml:space="preserve">
     <value>Wartość z połączenia zawiera koniec wiersza, którego cmd nie przyjmie jako części argumentu. Nie uruchomiono narzędzia zewnętrznego.</value>
   </data>
   <data name="ExternalToolValueBeforeCommand" xml:space="preserve">
     <value>W argumentach cmd wartość z połączenia stoi przed poleceniem. Umieść ją po /c albo /k. Nie uruchomiono narzędzia zewnętrznego.</value>
   </data>
-  <data name="VncPictureFrozen" xml:space="preserve">
-    <value>Obraz sesji VNC z {0} nie odświeżył się od {1} sekund. Łączę ponownie, próba {2} z {3}.</value>
-  </data>
-  <data name="VncPictureStaysFrozen" xml:space="preserve">
-    <value>Obraz sesji VNC z {0} nadal się nie odświeża po {1} ponownych połączeniach. Nie będzie kolejnych prób. Możesz połączyć ponownie z menu karty.</value>
-  </data>
-=======
->>>>>>> origin/feature/vnc-frozen-picture
   <data name="PluginNotAvailable" xml:space="preserve">
     <value>Wtyczka „{0}” nie jest dostępna. Sprawdź w Opcje &gt; Plugins, czy jest zainstalowana i włączona.</value>
   </data>
