@@ -73,13 +73,16 @@ namespace HuherkoRemote.Credential.Personal
 
             SessionLogin server = null;
             SessionLogin gateway = null;
+            bool isOnlyForSession = earlier?.IsOnlyForSession == true;
             if (!force.HasFlag(ConnectionInfo.Force.NoCredentials)
-                && (!Resolve(info, tunnel, PersonalLoginKind.Server, earlier?.Server, out server)
+                && (!(isOnlyForSession
+                        ? ResolveOnlyForSession(info, tunnel, earlier.Server, out server)
+                        : Resolve(info, tunnel, PersonalLoginKind.Server, earlier?.Server, out server))
                     || !Resolve(info, tunnel, PersonalLoginKind.Gateway, earlier?.Gateway, out gateway)))
                 return false;
 
             if (server != null || gateway != null || tunnelLogins != null)
-                logins = new SessionLogins { Server = server, Gateway = gateway, Tunnel = tunnelLogins };
+                logins = new SessionLogins { Server = server, Gateway = gateway, Tunnel = tunnelLogins, IsOnlyForSession = isOnlyForSession };
             return true;
         }
 
@@ -94,6 +97,9 @@ namespace HuherkoRemote.Credential.Personal
                 session.Username = logins.Server.Login.Username;
                 session.Domain = logins.Server.Login.Domain;
                 session.Password = logins.Server.Login.Password;
+                // Or the login from the vault would be used instead.
+                if (logins.IsOnlyForSession)
+                    session.ExternalCredentialProvider = ExternalCredentialProvider.None;
             }
 
             if (logins.Gateway != null)
@@ -104,6 +110,35 @@ namespace HuherkoRemote.Credential.Personal
             }
 
             return session;
+        }
+
+        /// <summary>Whether another login makes a difference for the connection. A saved session of PuTTY brings its own.</summary>
+        internal static bool CanUseOtherLogin(ConnectionInfo info) =>
+            info is not (null or ContainerInfo or PuttySessionInfo) && CanSendLogin(info.Protocol);
+
+        /// <summary>
+        /// Lets the user enter a login for one session of the connection, in any list. It only is in memory, for opening the
+        /// session again from its tab.
+        /// </summary>
+        /// <returns>Null if the user does not want to go on.</returns>
+        internal static SessionLogins AskOnlyForSession(ConnectionInfo info) =>
+            AskOnlyForSession(info, ConnectionInitiator.FindSshTunnel(info)) is { } server
+                ? new SessionLogins { Server = server, IsOnlyForSession = true }
+                : null;
+
+        private static SessionLogin AskOnlyForSession(ConnectionInfo info, ConnectionInfo tunnel)
+        {
+            string destination = Destination(info, tunnel, PersonalLoginKind.Server);
+            string text = string.Format(Language.OtherLoginForSession, LoginPrompt.Printable(info.Name), LoginPrompt.Printable(destination));
+            LoginAnswer answer = Prompt.Ask(new LoginQuestion(Language.ConnectWithOtherLogin, text, new PersonalLogin("", "", ""), false, Language.OtherLoginHelp));
+            return answer == null ? null : new SessionLogin(answer.Login, destination, false);
+        }
+
+        /// <summary>The login was typed for one server. If the connection leads elsewhere meanwhile, it is asked for again.</summary>
+        private static bool ResolveOnlyForSession(ConnectionInfo info, ConnectionInfo tunnel, SessionLogin earlier, out SessionLogin login)
+        {
+            login = earlier != null && earlier.Destination == Destination(info, tunnel, PersonalLoginKind.Server) ? earlier : AskOnlyForSession(info, tunnel);
+            return login != null;
         }
 
         /// <summary>
@@ -140,7 +175,7 @@ namespace HuherkoRemote.Credential.Personal
                 ? string.Format(kind == PersonalLoginKind.Gateway ? Language.PersonalLoginForGatewaysBelow : Language.PersonalLoginForFolder, LoginPrompt.Printable(node.Name))
                 : string.Format(kind == PersonalLoginKind.Gateway ? Language.PersonalLoginForGateway : Language.PersonalLoginForConnection,
                                 LoginPrompt.Printable(node.Name), LoginPrompt.Printable(Destination(node, ConnectionInitiator.FindSshTunnel(node), kind)));
-            LoginAnswer answer = Prompt.Ask(new LoginQuestion(Language.PersonalLogin, text, Store.Find(key)?.Login ?? Suggested(node, kind), false));
+            LoginAnswer answer = Prompt.Ask(new LoginQuestion(Language.PersonalLogin, text, Store.Find(key)?.Login ?? Suggested(node, kind), false, Language.PersonalLoginStoredHelp));
             if (answer == null) return;
 
             Remember(key, new StoredLogin(answer.Login, connections.Select(connection =>
@@ -217,7 +252,7 @@ namespace HuherkoRemote.Credential.Personal
 
             string text = string.Format(kind == PersonalLoginKind.Gateway ? Language.PersonalLoginForGateway : Language.PersonalLoginForConnection,
                                         LoginPrompt.Printable(info.Name), LoginPrompt.Printable(destination));
-            LoginAnswer typed = Prompt.Ask(new LoginQuestion(Language.PersonalLogin, text, stored == null ? Suggested(info, kind) : new PersonalLogin("", "", ""), true));
+            LoginAnswer typed = Prompt.Ask(new LoginQuestion(Language.PersonalLogin, text, stored == null ? Suggested(info, kind) : new PersonalLogin("", "", ""), true, Language.PersonalLoginRememberHelp));
             if (typed == null) return false;
 
             bool isRemembered = typed.Remember
@@ -268,7 +303,10 @@ namespace HuherkoRemote.Credential.Personal
 
         private static bool CanUse(ConnectionInfo info, PersonalLoginKind kind) => kind == PersonalLoginKind.Gateway
             ? UsesGateway(info) && info.RDGatewayUseConnectionCredentials == RDGatewayUseConnectionCredentials.No && HasOwnGatewayLogin(info)
-            : HasOwnLogin(info) && info.Protocol is not (ProtocolType.Telnet or ProtocolType.Rlogin or ProtocolType.RAW or ProtocolType.HTTP or ProtocolType.HTTPS);
+            : HasOwnLogin(info) && CanSendLogin(info.Protocol);
+
+        private static bool CanSendLogin(ProtocolType protocol) =>
+            protocol is not (ProtocolType.Telnet or ProtocolType.Rlogin or ProtocolType.RAW or ProtocolType.HTTP or ProtocolType.HTTPS);
 
         /// <summary>
         /// Whether to ask if nothing is remembered. The other protocols often need no login: a distribution of WSL, a program,

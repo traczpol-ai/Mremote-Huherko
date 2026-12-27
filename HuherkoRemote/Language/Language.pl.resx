@@ -3586,4 +3586,14 @@ Zmień hasła także na serwerach: może je znać każdy, kto miał dostęp do l
   <data name="LoginModeFailed" xml:space="preserve">
     <value>Ustawienie bazy nie zostało zmienione.</value>
   </data>
+  <data name="ConnectWithOtherLogin" xml:space="preserve">
+    <value>Połącz z innym loginem</value>
+  </data>
+  <data name="OtherLoginForSession" xml:space="preserve">
+    <value>Inny login do jednej sesji połączenia „{0}”
+Serwer: {1}</value>
+  </data>
+  <data name="OtherLoginHelp" xml:space="preserve">
+    <value>Jest używany tylko w tej sesji i nigdzie nie jest zapisywany. Ponowne połączenie karty użyje go jeszcze raz.</value>
+  </data>
 </root>

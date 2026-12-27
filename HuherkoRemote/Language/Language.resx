@@ -3856,4 +3856,14 @@ Change the passwords on the servers as well: everyone who could open the list ma
   <data name="LoginModeFailed" xml:space="preserve">
     <value>The setting of the database was not changed.</value>
   </data>
+  <data name="ConnectWithOtherLogin" xml:space="preserve">
+    <value>Connect with another login</value>
+  </data>
+  <data name="OtherLoginForSession" xml:space="preserve">
+    <value>Another login for one session of "{0}"
+Server: {1}</value>
+  </data>
+  <data name="OtherLoginHelp" xml:space="preserve">
+    <value>It is only used for this session and is not saved anywhere. If you reconnect the tab, it is used again.</value>
+  </data>
 </root>

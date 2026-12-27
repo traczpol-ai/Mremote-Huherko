@@ -301,6 +301,70 @@ public class PersonalLoginsTests
     }
 
     [Test]
+    public void AnotherLoginIsOnlyForTheSession([Values] bool hasPersonalLogins, [Values] ExternalCredentialProvider provider)
+    {
+        if (!hasPersonalLogins) _root.PersonalLoginsDatabaseId = null;
+        else Edit(_connection, "remembered");
+        _connection.ExternalCredentialProvider = provider;
+        _connection.UserViaAPI = "secret";
+        _connection.Username = "saved";
+        _connection.Password = "saved password";
+        _user.Questions.Clear();
+        Type("other", "other password", remember: true);
+
+        SessionLogins typed = PersonalLogins.AskOnlyForSession(_connection);
+        Assert.That(_user.Questions.Single().CanRemember, Is.False);
+        Assert.That(_user.Questions.Single().Suggested.Username, Is.Empty);
+        _user.Typed = null;
+
+        // The second time as the tab does when it connects again.
+        for (int i = 0; i < 2; i++)
+        {
+            Assert.That(PersonalLogins.Resolve(_connection, null, ConnectionInfo.Force.None, typed, out typed), Is.True);
+            ConnectionInfo session = PersonalLogins.Apply(_connection, typed);
+            Assert.That((session.Username, session.Domain, session.Password), Is.EqualTo(("other", "MY", "other password")));
+            Assert.That(session.ExternalCredentialProvider, Is.EqualTo(ExternalCredentialProvider.None));
+        }
+
+        Assert.That((_connection.Username, _connection.Password, _connection.ExternalCredentialProvider), Is.EqualTo(("saved", "saved password", provider)));
+        Assert.That(_user.Questions, Has.Count.EqualTo(1));
+        if (hasPersonalLogins)
+        {
+            _connection.ExternalCredentialProvider = ExternalCredentialProvider.None;
+            Assert.That(Open(_connection, out _).Username, Is.EqualTo("remembered"));
+        }
+        else
+        {
+            Assert.That(System.IO.File.Exists(_user.File), Is.False);
+        }
+    }
+
+    [Test]
+    public void AnotherLoginIsAskedForAgainIfTheConnectionLeadsElsewhere()
+    {
+        _root.PersonalLoginsDatabaseId = null;
+        Type("other", "other password", remember: false);
+        SessionLogins typed = PersonalLogins.AskOnlyForSession(_connection);
+        _connection.Hostname = "elsewhere.example";
+        _user.Typed = null;
+
+        Assert.That(PersonalLogins.Resolve(_connection, null, ConnectionInfo.Force.None, typed, out _), Is.False);
+        Assert.That(_user.Questions.Last().Text, Does.Contain("elsewhere.example:22"));
+        Assert.That(PersonalLogins.AskOnlyForSession(_connection), Is.Null);
+    }
+
+    [Test]
+    public void OnlyAConnectionThatSendsALoginCanHaveAnotherOne()
+    {
+        Assert.That(PersonalLogins.CanUseOtherLogin(_connection), Is.True);
+        Assert.That(PersonalLogins.CanUseOtherLogin(null), Is.False);
+        Assert.That(PersonalLogins.CanUseOtherLogin(_folder), Is.False);
+        Assert.That(PersonalLogins.CanUseOtherLogin(new PuttySessionInfo()), Is.False);
+        _connection.Protocol = ProtocolType.Telnet;
+        Assert.That(PersonalLogins.CanUseOtherLogin(_connection), Is.False);
+    }
+
+    [Test]
     public void LoginsOfDeletedConnectionsAreForgotten()
     {
         Edit(_connection, "me");

@@ -5,7 +5,8 @@ namespace HuherkoRemote.Credential.Personal
 {
     /// <param name="Suggested">What the boxes contain at first</param>
     /// <param name="CanRemember">Whether the user can choose to have the login remembered</param>
-    internal sealed record LoginQuestion(string Title, string Text, PersonalLogin Suggested, bool CanRemember);
+    /// <param name="Help">Where the login goes</param>
+    internal sealed record LoginQuestion(string Title, string Text, PersonalLogin Suggested, bool CanRemember, string Help);
 
     internal sealed record LoginAnswer(PersonalLogin Login, bool Remember);
 

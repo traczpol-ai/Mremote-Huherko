@@ -62,7 +62,7 @@ namespace HuherkoRemote.UI.Forms
             AddRow(NewLabel(Language.Domain), txtDomain);
             AddRow(NewLabel(Language.Password), txtPassword);
             if (question.CanRemember) AddRow(chkRemember, null);
-            AddRow(NewText(question.CanRemember ? Language.PersonalLoginRememberHelp : Language.PersonalLoginStoredHelp), null);
+            AddRow(NewText(question.Help), null);
             AddRow(buttons, null);
             Controls.Add(layout);
 

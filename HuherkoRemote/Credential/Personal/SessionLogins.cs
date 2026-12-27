@@ -12,6 +12,12 @@ namespace HuherkoRemote.Credential.Personal
 
         internal SessionLogin Gateway { get; init; }
 
+        /// <summary>
+        /// The user chose another login only for this session. It comes before everything that is saved, also before a password
+        /// vault, and nothing of it is remembered.
+        /// </summary>
+        internal bool IsOnlyForSession { get; init; }
+
         /// <summary>For the SSH connection that this one is tunneled through</summary>
         internal SessionLogins Tunnel { get; init; }
     }
