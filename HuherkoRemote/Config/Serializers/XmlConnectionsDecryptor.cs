@@ -15,8 +15,8 @@ namespace HuherkoRemote.Config.Serializers
     [SupportedOSPlatform("windows")]
     public class XmlConnectionsDecryptor
     {
-        private const string ProtectedMarker = "ThisIsProtected";
-        private const string NotProtectedMarker = "ThisIsNotProtected";
+        internal const string ProtectedMarker = "ThisIsProtected";
+        internal const string NotProtectedMarker = "ThisIsNotProtected";
 
         private readonly ICryptographyProvider _cryptographyProvider;
         private readonly RootNodeInfo _rootNodeInfo;

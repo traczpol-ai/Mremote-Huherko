@@ -79,13 +79,14 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             }
         }
 
-        public static void Write(ConnectionInfo connectionInfo, DataRow row, SaveFilter saveFilter, Func<string, string> encrypt)
+        /// <param name="encrypt">Gets the column and the value.</param>
+        public static void Write(ConnectionInfo connectionInfo, DataRow row, SaveFilter saveFilter, Func<string, string, string> encrypt)
         {
             foreach (PropertyInfo property in Values)
             {
                 object value = property.GetValue(connectionInfo);
                 if (property.Name == Secret)
-                    row[property.Name] = saveFilter.SavePassword ? encrypt(value as string ?? "") : "";
+                    row[property.Name] = saveFilter.SavePassword ? encrypt(property.Name, value as string ?? "") : "";
                 else
                     row[property.Name] = value is bool ? value : value?.ToString() ?? "";
             }
@@ -94,6 +95,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
                 row[InheritPrefix + property.Name] = saveFilter.SaveInheritance && (bool)property.GetValue(connectionInfo.Inheritance);
         }
 
+        /// <param name="decrypt">Gets the column and reads the value in it.</param>
         public static void Read(DataRow row, ConnectionInfo connectionInfo, Func<string, string> decrypt)
         {
             foreach (PropertyInfo property in Values)
@@ -104,7 +106,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
                 if (property.PropertyType == typeof(bool))
                     property.SetValue(connectionInfo, MiscTools.GetBooleanValue(stored));
                 else if (!property.PropertyType.IsEnum)
-                    property.SetValue(connectionInfo, property.Name == Secret ? decrypt((string)stored) : (string)stored);
+                    property.SetValue(connectionInfo, property.Name == Secret ? decrypt(property.Name) : (string)stored);
                 // An empty value, or one of a later version, must not keep the whole list from being loaded.
                 else if (Enum.TryParse(property.PropertyType, (string)stored, true, out object value) && Enum.IsDefined(property.PropertyType, value))
                     property.SetValue(connectionInfo, value);

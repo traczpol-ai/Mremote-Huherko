@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using System.Linq;
+using System.Security;
 using HuherkoRemote.App;
 using HuherkoRemote.App.Info;
 using HuherkoRemote.Config.DatabaseConnectors;
@@ -13,7 +14,6 @@ using HuherkoRemote.Connection;
 using HuherkoRemote.Container;
 using HuherkoRemote.Messages;
 using HuherkoRemote.Security;
-using HuherkoRemote.Security.SymmetricEncryption;
 using HuherkoRemote.Tools;
 using HuherkoRemote.Tree;
 using HuherkoRemote.Tree.Root;
@@ -60,6 +60,7 @@ namespace HuherkoRemote.Config.Connections
                 {
                     if (!metaDataRetriever.HasCurrentTables(dbConnector))
                         throw new InvalidOperationException(Language.ErrorDatabaseIncomplete);
+                    SqlVersion331To332Upgrader.AddMissingColumns(dbConnector);
                 }
                 else if (!databaseVersionVerifier.VerifyDatabaseVersion(metaData.ConfVersion))
                 {
@@ -69,9 +70,21 @@ namespace HuherkoRemote.Config.Connections
 
                 ConnectionListLock.Run(dbConnector, transaction =>
                 {
-                    UpdateConnectionsTable(rootTreeNode, dbConnector, transaction);
+                    // Read again under the lock: another client may have changed the encryption or the master password since.
+                    SqlConnectionListMetaData current = SqlDatabaseMetaDataRetriever.ReadMetaData(dbConnector, transaction);
+                    if (current != null && current.ConfVersion != SqlDatabaseVersionVerifier.CurrentVersion)
+                        throw new InvalidOperationException(string.Format(Language.ErrorBadDatabaseVersion, current.ConfVersion, GeneralAppInfo.ProductName));
+
+                    using SecureString key = rootTreeNode.PasswordString.ConvertToSecureString();
+                    ICryptographyProvider cryptoProvider = current == null ? SqlCryptographyProvider.CreateNew() : SqlCryptographyProvider.For(current);
+                    bool isSameKey = current != null && SqlCryptographyProvider.IsKeyOf(current, cryptoProvider, key);
+                    // A new master password gets a new salt. A list with the encryption of earlier versions keeps it.
+                    if (current != null && !isSameKey && !current.HasEarlierEncryption)
+                        cryptoProvider = SqlCryptographyProvider.CreateNew();
+
+                    UpdateConnectionsTable(rootTreeNode, dbConnector, transaction, cryptoProvider, key, isSameKey);
                     // Last, because other clients cannot even look for a table that is being truncated until the commit.
-                    metaDataRetriever.WriteDatabaseMetaData(rootTreeNode, dbConnector, transaction);
+                    metaDataRetriever.WriteDatabaseMetaData(rootTreeNode, dbConnector, cryptoProvider, transaction);
                     UpdateUpdatesTable(dbConnector, transaction);
                 });
             }
@@ -110,13 +123,13 @@ namespace HuherkoRemote.Config.Connections
             Runtime.MessageCollector.AddMessage(MessageClass.DebugMsg, "Saved local connection properties");
         }
 
-        private void UpdateConnectionsTable(RootNodeInfo rootTreeNode, IDatabaseConnector databaseConnector, DbTransaction transaction)
+        private void UpdateConnectionsTable(RootNodeInfo rootTreeNode, IDatabaseConnector databaseConnector, DbTransaction transaction,
+                                            ICryptographyProvider cryptoProvider, SecureString key, bool isSameKey)
         {
             SqlDataProvider dataProvider = new(databaseConnector);
             DataTable currentDataTable = dataProvider.Load(transaction);
 
-            LegacyRijndaelCryptographyProvider cryptoProvider = new();
-            DataTableSerializer serializer = new(_saveFilter, cryptoProvider, rootTreeNode.PasswordString.ConvertToSecureString());
+            DataTableSerializer serializer = new(_saveFilter, cryptoProvider, key) { HasStoredSecretsOfThisKey = isSameKey };
             serializer.SetSourceDataTable(currentDataTable);
 
             DataTable dataTable = serializer.Serialize(rootTreeNode);
@@ -124,7 +137,7 @@ namespace HuherkoRemote.Config.Connections
             dataProvider.Save(dataTable, transaction);
         }
 
-        private void UpdateUpdatesTable(IDatabaseConnector databaseConnector, DbTransaction transaction)
+        internal static void UpdateUpdatesTable(IDatabaseConnector databaseConnector, DbTransaction transaction)
         {
             databaseConnector.ClearTable("tblUpdate", transaction);
             // Not MiscTools.DBTimeStampNow(): the driver sends a MySqlDateTime as text in the format of Windows, which MySQL refuses.

@@ -272,7 +272,7 @@ public class SqlServerIntegrationTests(string driver)
 
         using System.Security.SecureString key = SqlConnectionsLoader
             .GetDecryptionKey(metaData, () => "Główne hasło".ConvertToSecureString()).Single();
-        ConnectionTreeModel loaded = new DataTableDeserializer(new HuherkoRemote.Security.SymmetricEncryption.LegacyRijndaelCryptographyProvider(), key).Deserialize(table);
+        ConnectionTreeModel loaded = new DataTableDeserializer(SqlCryptographyProvider.For(metaData), key).Deserialize(table);
 
         Assert.Multiple(() =>
         {

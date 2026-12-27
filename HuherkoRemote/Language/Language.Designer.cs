@@ -250,6 +250,62 @@ namespace HuherkoRemote.Resources.Language {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to The encrypted passwords could not be read back from the database correctly. Nothing was changed..
+        /// </summary>
+        internal static string ErrorSqlEncryptionNotVerified {
+            get {
+                return ResourceManager.GetString("ErrorSqlEncryptionNotVerified", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The entries in tblRoot that describe the encryption of the passwords are damaged, or were made by a later version of the program. The connection list was not opened, and nothing was changed..
+        /// </summary>
+        internal static string ErrorSqlEncryptionSettings {
+            get {
+                return ResourceManager.GetString("ErrorSqlEncryptionSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to These stored passwords cannot be decrypted, so nothing was changed. Enter them again in the connections, save, and try again:
+        ///{0}.
+        /// </summary>
+        internal static string ErrorSqlEncryptionUnreadable {
+            get {
+                return ResourceManager.GetString("ErrorSqlEncryptionUnreadable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The master password is not the one of the connection list in the database. Nothing was changed. Load the connections again..
+        /// </summary>
+        internal static string ErrorSqlEncryptionWrongKey {
+            get {
+                return ResourceManager.GetString("ErrorSqlEncryptionWrongKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Some stored passwords in the database are damaged and could not be decrypted. These connections were loaded without them, and the stored values stay as they are until you enter a new password:
+        ///{0}.
+        /// </summary>
+        internal static string ErrorSqlPasswordsUnreadable {
+            get {
+                return ResourceManager.GetString("ErrorSqlPasswordsUnreadable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The value for {0} is too long to be stored encrypted in the database..
+        /// </summary>
+        internal static string ErrorSqlPasswordTooLong {
+            get {
+                return ResourceManager.GetString("ErrorSqlPasswordTooLong", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The file of external tools that could not be read was kept as {0}..
         /// </summary>
         internal static string ExternalToolsFileKept {
@@ -1374,6 +1430,138 @@ namespace HuherkoRemote.Resources.Language {
             }
         }
 
+        /// <summary>
+        ///   Looks up a localized string similar to Password encryption....
+        /// </summary>
+        internal static string SqlEncryptionButton {
+            get {
+                return ResourceManager.GetString("SqlEncryptionButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change the encryption now.
+        /// </summary>
+        internal static string SqlEncryptionChange {
+            get {
+                return ResourceManager.GetString("SqlEncryptionChange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copies of the tables were made before the change and are still in the database: {0}
+        ///
+        ///The passwords in them have the old, weak encryption. Delete the copies as soon as everybody can work with the list: Options &gt; SQL Server &gt; Password encryption. The documentation says how to go back with their help..
+        /// </summary>
+        internal static string SqlEncryptionCopies {
+            get {
+                return ResourceManager.GetString("SqlEncryptionCopies", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete the copies with the old encryption.
+        /// </summary>
+        internal static string SqlEncryptionDeleteCopies {
+            get {
+                return ResourceManager.GetString("SqlEncryptionDeleteCopies", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete these copies of the tables for good? This cannot be undone, and there is no way back to the old encryption afterwards..
+        /// </summary>
+        internal static string SqlEncryptionDeleteCopiesQuestion {
+            get {
+                return ResourceManager.GetString("SqlEncryptionDeleteCopiesQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The passwords in the database have the stronger encryption now..
+        /// </summary>
+        internal static string SqlEncryptionDone {
+            get {
+                return ResourceManager.GetString("SqlEncryptionDone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The encryption of the passwords in the database was not changed..
+        /// </summary>
+        internal static string SqlEncryptionFailed {
+            get {
+                return ResourceManager.GetString("SqlEncryptionFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The passwords in the database have the stronger encryption (AES-256-GCM)..
+        /// </summary>
+        internal static string SqlEncryptionIsCurrent {
+            get {
+                return ResourceManager.GetString("SqlEncryptionIsCurrent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keep the old encryption and do not ask again.
+        /// </summary>
+        internal static string SqlEncryptionKeep {
+            get {
+                return ResourceManager.GetString("SqlEncryptionKeep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keep the copies.
+        /// </summary>
+        internal static string SqlEncryptionKeepCopies {
+            get {
+                return ResourceManager.GetString("SqlEncryptionKeepCopies", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open the connection list of the database first, with an account that may write to it and without the read-only option..
+        /// </summary>
+        internal static string SqlEncryptionNeedsDatabase {
+            get {
+                return ResourceManager.GetString("SqlEncryptionNeedsDatabase", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Encrypt the passwords in the database more strongly?.
+        /// </summary>
+        internal static string SqlEncryptionQuestion {
+            get {
+                return ResourceManager.GetString("SqlEncryptionQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Password encryption.
+        /// </summary>
+        internal static string SqlEncryptionTitle {
+            get {
+                return ResourceManager.GetString("SqlEncryptionTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The passwords in this database have the old, weak encryption. They can be encrypted with AES-256 now.
+        ///
+        ///WARNING: Afterwards no older program can read this list, neither older versions of Huherko Remote nor mRemoteNG. Change it only when everybody who uses the list has this version.
+        ///
+        ///Copies of the tables stay in the database, so that the change can be undone. If you keep the old encryption, everything works as before. You can change it later under Options &gt; SQL Server..
+        /// </summary>
+        internal static string SqlEncryptionWarning {
+            get {
+                return ResourceManager.GetString("SqlEncryptionWarning", resourceCulture);
+            }
+        }
+        
         /// <summary>
         ///   Looks up a localized string similar to Wake up (Wake-on-LAN).
         /// </summary>

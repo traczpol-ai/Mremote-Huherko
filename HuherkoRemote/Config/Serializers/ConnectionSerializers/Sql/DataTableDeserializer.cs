@@ -4,7 +4,6 @@ using System.Data;
 using System.Linq;
 using System.Runtime.Versioning;
 using System.Security;
-using System.Windows.Media.TextFormatting;
 using HuherkoRemote.App;
 using HuherkoRemote.Connection;
 using HuherkoRemote.Connection.Protocol;
@@ -27,6 +26,12 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
     {
         private readonly ICryptographyProvider _cryptographyProvider = cryptographyProvider.ThrowIfNull(nameof(cryptographyProvider));
         private readonly SecureString _decryptionKey = decryptionKey.ThrowIfNull(nameof(decryptionKey));
+
+        /// <summary>
+        /// The connections with a value that could not be decrypted, and its column. They have no password then: what stands in
+        /// the table must not be sent to a server as one.
+        /// </summary>
+        internal List<(string Connection, string Column)> UnreadableSecrets { get; } = [];
 
         public ConnectionTreeModel Deserialize(DataTable table)
         {
@@ -101,9 +106,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             connectionInfo.OpeningCommand = (string)dataRow["OpeningCommand"];
             connectionInfo.OpeningCommand = (string)dataRow["OpeningCommand"];
             connectionInfo.Panel = (string)dataRow["Panel"];
-            var pw = dataRow["Password"] as string;
-            //connectionInfo.Password = DecryptValue(pw ?? "").ConvertToSecureString();
-            connectionInfo.Password = DecryptValue(pw ?? "");
+            connectionInfo.Password = DecryptValue(dataRow, "Password");
             connectionInfo.Port = (int)dataRow["Port"];
             if (dataRow.Table.Columns.Contains("PluginData"))
                 connectionInfo.ReplacePluginProperties(PluginConnectionDataSerializer.Deserialize(dataRow["PluginData"] as string ?? string.Empty));
@@ -114,7 +117,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             connectionInfo.PuttySession = (string)dataRow["PuttySession"];
             connectionInfo.RDGatewayDomain = (string)dataRow["RDGatewayDomain"];
             connectionInfo.RDGatewayHostname = (string)dataRow["RDGatewayHostname"];
-            connectionInfo.RDGatewayPassword = DecryptValue((string)dataRow["RDGatewayPassword"]);
+            connectionInfo.RDGatewayPassword = DecryptValue(dataRow, "RDGatewayPassword");
             connectionInfo.RDGatewayUsageMethod = (RDGatewayUsageMethod)Enum.Parse(typeof(RDGatewayUsageMethod), (string)dataRow["RDGatewayUsageMethod"]);
             connectionInfo.RDGatewayUseConnectionCredentials = (RDGatewayUseConnectionCredentials)Enum.Parse(typeof(RDGatewayUseConnectionCredentials), (string)dataRow["RDGatewayUseConnectionCredentials"]);
             connectionInfo.RDGatewayUsername = (string)dataRow["RDGatewayUsername"];
@@ -159,7 +162,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             connectionInfo.VNCCompression = (ProtocolVNC.Compression)Enum.Parse(typeof(ProtocolVNC.Compression), (string)dataRow["VNCCompression"]);
             connectionInfo.VNCEncoding = (ProtocolVNC.Encoding)Enum.Parse(typeof(ProtocolVNC.Encoding), (string)dataRow["VNCEncoding"]);
             connectionInfo.VNCProxyIP = (string)dataRow["VNCProxyIP"];
-            connectionInfo.VNCProxyPassword = DecryptValue((string)dataRow["VNCProxyPassword"]);
+            connectionInfo.VNCProxyPassword = DecryptValue(dataRow, "VNCProxyPassword");
             connectionInfo.VNCProxyPort = (int)dataRow["VNCProxyPort"];
             connectionInfo.VNCProxyType = (ProtocolVNC.ProxyType)Enum.Parse(typeof(ProtocolVNC.ProxyType), (string)dataRow["VNCProxyType"]);
             connectionInfo.VNCProxyUsername = (string)dataRow["VNCProxyUsername"];
@@ -244,20 +247,20 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             connectionInfo.Inheritance.VNCProxyUsername = MiscTools.GetBooleanValue(dataRow["InheritVNCProxyUsername"]);
             connectionInfo.Inheritance.VNCSmartSizeMode = MiscTools.GetBooleanValue(dataRow["InheritVNCSmartSizeMode"]);
             connectionInfo.Inheritance.VNCViewOnly = MiscTools.GetBooleanValue(dataRow["InheritVNCViewOnly"]);
-            ConnectionColumns.Read(dataRow, connectionInfo, DecryptValue);
+            ConnectionColumns.Read(dataRow, connectionInfo, column => DecryptValue(dataRow, column));
             LegacyPluginDataMigrator.Migrate(connectionInfo);
         }
 
-        private string DecryptValue(string cipherText)
+        private string DecryptValue(DataRow row, string column)
         {
             try
             {
-                return _cryptographyProvider.Decrypt(cipherText, _decryptionKey);
+                return SqlCryptographyProvider.DecryptSecret(_cryptographyProvider, row[column] as string, _decryptionKey, row["ConstantID"] as string, column);
             }
             catch (EncryptionException)
             {
-                // value may not be encrypted
-                return cipherText;
+                UnreadableSecrets.Add(((string)row["Name"], column));
+                return "";
             }
         }
 

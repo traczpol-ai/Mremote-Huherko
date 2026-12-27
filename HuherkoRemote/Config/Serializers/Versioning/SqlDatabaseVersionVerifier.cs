@@ -13,7 +13,7 @@ namespace HuherkoRemote.Config.Serializers.Versioning
     public class SqlDatabaseVersionVerifier(IDatabaseConnector databaseConnector)
     {
         /// <summary>The version of the tables. It has nothing to do with the format of the connections files.</summary>
-        public static readonly Version CurrentVersion = new(3, 3, 1);
+        public static readonly Version CurrentVersion = new(3, 3, 2);
 
         private static readonly Version FirstUpgradedVersion = new(2, 8);
 
@@ -53,6 +53,7 @@ namespace HuherkoRemote.Config.Serializers.Versioning
                     new SqlVersion31To32Upgrader(_databaseConnector),
                     new SqlVersion32To33Upgrader(_databaseConnector),
                     new SqlVersion33To331Upgrader(_databaseConnector),
+                    new SqlVersion331To332Upgrader(_databaseConnector),
                 };
 
                 foreach (IVersionUpgrader upgrader in dbUpgraders)

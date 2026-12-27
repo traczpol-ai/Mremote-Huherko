@@ -94,6 +94,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             lblTestConnectionResults = new HuherkoLabel();
             btnTestConnection = new HuherkoButton();
             btnExpandOptions = new HuherkoButton();
+            btnPasswordEncryption = new HuherkoButton();
             tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             huherkoTextBox2 = new HuherkoTextBox();
             huherkoLabel4 = new HuherkoLabel();
@@ -160,6 +161,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             pnlServerBlock.Controls.Add(lblTestConnectionResults);
             pnlServerBlock.Controls.Add(btnTestConnection);
             pnlServerBlock.Controls.Add(btnExpandOptions);
+            pnlServerBlock.Controls.Add(btnPasswordEncryption);
             pnlServerBlock.Controls.Add(tableLayoutPanel1);
             pnlServerBlock.Controls.Add(label1);
             pnlServerBlock.Controls.Add(picboxLogo);
@@ -168,7 +170,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             pnlServerBlock.Margin = new System.Windows.Forms.Padding(12, 8, 12, 0);
             pnlServerBlock.Name = "pnlServerBlock";
             pnlServerBlock.Padding = new System.Windows.Forms.Padding(12, 8, 12, 12);
-            pnlServerBlock.Size = new System.Drawing.Size(656, 344);
+            pnlServerBlock.Size = new System.Drawing.Size(656, 364);
             pnlServerBlock.TabIndex = 27;
             pnlServerBlock.Visible = false;
             // 
@@ -1040,6 +1042,18 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             btnExpandOptions.UseVisualStyleBackColor = true;
             btnExpandOptions.Click += btnExpandOptions_Click;
             // 
+            // btnPasswordEncryption
+            // 
+            btnPasswordEncryption._mice = HuherkoButton.MouseState.OUT;
+            btnPasswordEncryption.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            btnPasswordEncryption.Location = new System.Drawing.Point(413, 139);
+            btnPasswordEncryption.Name = "btnPasswordEncryption";
+            btnPasswordEncryption.Size = new System.Drawing.Size(231, 25);
+            btnPasswordEncryption.TabIndex = 34;
+            btnPasswordEncryption.Text = "Password encryption...";
+            btnPasswordEncryption.UseVisualStyleBackColor = true;
+            btnPasswordEncryption.Click += btnPasswordEncryption_Click;
+            // 
             // tableLayoutPanel1
             // 
             tableLayoutPanel1.ColumnCount = 2;
@@ -1218,6 +1232,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
         internal HuherkoLabel huherkoLabel4;
         private HuherkoButton btnTestConnection;
         private HuherkoButton btnExpandOptions;
+        private HuherkoButton btnPasswordEncryption;
         private System.Windows.Forms.TabControl tabCtrlSQL;
         private System.Windows.Forms.TabPage tabPage1;
         private System.Windows.Forms.TableLayoutPanel pnlSQLCon;

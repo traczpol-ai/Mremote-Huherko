@@ -7,6 +7,7 @@ using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 using HuherkoRemote.Config.Settings.Registry;
 using HuherkoRemote.Security;
+using HuherkoRemote.UI.Dialogs;
 using System.IO;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
@@ -68,6 +69,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             lblSQLPassword.Text = Language.Password;
             lblSQLReadOnly.Text = Language.ReadOnly;
             btnTestConnection.Text = Language.TestConnection;
+            btnPasswordEncryption.Text = Language.SqlEncryptionButton;
 
             lblSectionName.Text = Language.DatabaseConnectionManager;
             tabPage1.Text = Language.ServerAndCredentials;
@@ -246,6 +248,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             try
             {
                 Runtime.ConnectionsService.LoadConnections(true, false, "");
+                SqlEncryptionPrompt.OfferAfterLoad();
             }
             catch (Exception ex)
             {
@@ -276,6 +279,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             pnlServerBlock.Visible = useSQLServer;
             tableLayoutPanel1.Enabled = useSQLServer;
             btnTestConnection.Enabled = useSQLServer;
+            btnPasswordEncryption.Enabled = useSQLServer;
             btnExpandOptions.Enabled = useSQLServer;
         }
 
@@ -298,6 +302,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             int top = view.Bottom + 6;
             btnTestConnection.Top = top;
             btnExpandOptions.Top = top;
+            btnPasswordEncryption.Top = top + 31;
             imgConnectionStatus.Top = top + 5;
             lblTestConnectionResults.Top = top + 5;
         }
@@ -359,6 +364,8 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
                     break;
             }
         }
+
+        private void btnPasswordEncryption_Click(object sender, EventArgs e) => SqlEncryptionPrompt.Manage(this);
 
         /// <summary>Shows a text that is too long for the label. Replaced by tests.</summary>
         internal Action<string> ShowMessage { get; set; } = text =>

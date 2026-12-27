@@ -23,6 +23,9 @@
     <Setting Name="SQLTrustServerCertificateMySqlMigrated" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">False</Value>
     </Setting>
+    <Setting Name="SQLEarlierEncryptionKeptFor" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
     <Setting Name="SQLDatabaseName" Type="System.String" Scope="User">
       <Value Profile="(Default)" />
     </Setting>
