@@ -64,7 +64,42 @@ namespace HuherkoRemote.UI.Window
             connDock.ShowDocumentIcon = true;
 
             connDock.ActiveContentChanged += ConnDockOnActiveContentChanged;
+            connDock.ContentAdded += (_, e) => e.Content.DockHandler.DockStateChanged += Content_DockStateChanged;
+            connDock.ContentRemoved += (_, e) =>
+            {
+                e.Content.DockHandler.DockStateChanged -= Content_DockStateChanged;
+                CloseWhenEmpty();
+            };
         }
+
+        // Plugin windows and the placeholder of a reconnect that failed are only hidden when they close.
+        private void Content_DockStateChanged(object sender, EventArgs e)
+        {
+            if (((DockContentHandler)sender).DockState == DockState.Hidden)
+                CloseWhenEmpty();
+        }
+
+        /// <summary>
+        /// Closes this panel after the last thing in it has closed, except the General panel. A panel that was made empty stays
+        /// until something has been in it. A session can take a while to leave its tab, so the start of its close is too early.
+        /// </summary>
+        private void CloseWhenEmpty()
+        {
+            if (IsDisposed || Disposing || !IsHandleCreated)
+                return;
+
+            // After the content has left, and after a new tab has taken its place
+            BeginInvoke(() =>
+            {
+                if (IsDisposed || Disposing || IsGeneralPanel || FrmMain.Default.IsClosing || HasVisibleContent())
+                    return;
+                Close();
+            });
+        }
+
+        // Also what is minimized to the bottom or in a window of its own
+        private bool HasVisibleContent() =>
+            connDock.Contents.Any(content => content.DockHandler.DockState is not (DockState.Hidden or DockState.Unknown));
 
         private InterfaceControl GetInterfaceControl()
         {
