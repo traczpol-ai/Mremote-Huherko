@@ -3363,6 +3363,12 @@ Kanał nocny obejmuje wersje alfa, beta i RC (gotowe do wydania).</value>
   <data name="LogOffFailed" xml:space="preserve">
     <value>Nie udało się wylogować {0}</value>
   </data>
+  <data name="VncPictureFrozen" xml:space="preserve">
+    <value>Obraz sesji VNC z {0} nie odświeżył się od {1} sekund. Łączę ponownie, próba {2} z {3}.</value>
+  </data>
+  <data name="VncPictureStaysFrozen" xml:space="preserve">
+    <value>Obraz sesji VNC z {0} nadal się nie odświeża po {1} ponownych połączeniach. Nie będzie kolejnych prób. Możesz połączyć ponownie z menu karty.</value>
+  </data>
   <data name="PluginNotAvailable" xml:space="preserve">
     <value>Wtyczka „{0}” nie jest dostępna. Sprawdź w Opcje &gt; Plugins, czy jest zainstalowana i włączona.</value>
   </data>
