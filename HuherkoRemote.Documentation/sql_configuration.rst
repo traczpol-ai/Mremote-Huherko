@@ -58,6 +58,69 @@ Server name or IP              Meaning
 ``[fe80::1]:1500``             the same with brackets
 ============================== ==============================================
 
+.. _sql_password_encryption:
+
+Encryption of the passwords
+===========================
+The passwords in the database are encrypted with AES-256-GCM. The key is derived from the master password of the list, the password on the
+root node of the connection tree, with PBKDF2-HMAC-SHA256 and 600,000 iterations, as in connections files 3.0. Every value is bound to its
+connection: copied to another connection, or changed, it is refused. Such a password is reported and never sent to a server.
+
+.. note::
+
+   Without a master password the key is a default one, which is public. Only a master password really protects the list.
+
+Names of servers, user names and all other settings are not encrypted. Give only those people access to the database who need the list.
+
+Lists from earlier versions
+---------------------------
+A new database has this encryption from the start. A list that an earlier version made keeps the old, weak encryption until you allow the
+change. Huherko Remote asks once after the list was loaded. The question is also behind Tools - Options - SQL Server -
+"Password encryption...".
+
+.. warning::
+
+   Afterwards no older program can read the list: no earlier version of Huherko Remote, and not the original program either. Change
+   it only when everybody who uses the list has a version that knows the new encryption.
+
+- If you keep the old encryption, everything works as before, and the question does not come back for this database.
+- The change is one transaction. If a password cannot be decrypted, the connection breaks or anything else goes wrong, nothing is changed.
+- The user of the database needs the permission to create tables.
+
+The copies of the tables
+------------------------
+Before the change, the tables are copied within the database to ``tblCons_backup_<time>`` and ``tblRoot_backup_<time>``. **The passwords in
+the copies still have the old encryption.** Delete them as soon as everybody can work with the list: with "Password encryption..." in the
+options, or with ``DROP TABLE``. Backups of the whole database that were made earlier contain the old encryption as well.
+
+To go back, close Huherko Remote on all computers and run this with the names of your copies. Passwords that were changed since then get their
+old values, and connections that were added since then lose theirs.
+
+Microsoft SQL Server::
+
+    BEGIN TRANSACTION;
+    UPDATE tblCons SET Password = '', RDGatewayPassword = '', VNCProxyPassword = '', RDGatewayAccessToken = '';
+    UPDATE c SET Password = b.Password, RDGatewayPassword = b.RDGatewayPassword,
+        VNCProxyPassword = b.VNCProxyPassword, RDGatewayAccessToken = b.RDGatewayAccessToken
+    FROM tblCons c JOIN tblCons_backup_20261227120000 b ON b.ConstantID = c.ConstantID;
+    UPDATE tblRoot SET Protected = (SELECT Protected FROM tblRoot_backup_20261227120000),
+        KdfAlgorithm = NULL, KdfIterations = NULL, KdfSalt = NULL, CipherMode = NULL;
+    COMMIT;
+
+MySQL::
+
+    START TRANSACTION;
+    UPDATE tblCons SET Password = '', RDGatewayPassword = '', VNCProxyPassword = '', RDGatewayAccessToken = '';
+    UPDATE tblCons c JOIN tblCons_backup_20261227120000 b ON b.ConstantID = c.ConstantID
+    SET c.Password = b.Password, c.RDGatewayPassword = b.RDGatewayPassword,
+        c.VNCProxyPassword = b.VNCProxyPassword, c.RDGatewayAccessToken = b.RDGatewayAccessToken;
+    UPDATE tblRoot SET Protected = (SELECT Protected FROM tblRoot_backup_20261227120000),
+        KdfAlgorithm = NULL, KdfIterations = NULL, KdfSalt = NULL, CipherMode = NULL;
+    COMMIT;
+
+The list then has the encryption of earlier versions again. Earlier versions of Huherko Remote can read it, but not save it, because the
+tables have the version 3.3.2.
+
 Steps to configure your SQL Server
 ==================================
 - Create a new Database, for example "HuherkoRemote", on your SQL Server.

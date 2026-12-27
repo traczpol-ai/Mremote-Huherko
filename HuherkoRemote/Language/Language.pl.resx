@@ -3471,4 +3471,72 @@ Zamknij mRemoteNG i spróbuj ponownie. Po anulowaniu program się zakończy, a n
   <data name="MultiSshCommandNotSent" xml:space="preserve">
     <value>Polecenie nie zostało w całości wysłane do sesji {0} i nie naciśnięto tam klawisza Enter. Zanim przejdziesz dalej, sprawdź wiersz poleceń tej sesji.</value>
   </data>
+  <data name="ErrorSqlEncryptionNotVerified" xml:space="preserve">
+    <value>Zaszyfrowanych haseł nie udało się poprawnie odczytać z bazy danych. Niczego nie zmieniono.</value>
+  </data>
+  <data name="ErrorSqlEncryptionSettings" xml:space="preserve">
+    <value>Wpisy w tabeli tblRoot opisujące szyfrowanie haseł są uszkodzone albo pochodzą z nowszej wersji programu. Lista połączeń nie została otwarta i niczego nie zmieniono.</value>
+  </data>
+  <data name="ErrorSqlEncryptionUnreadable" xml:space="preserve">
+    <value>Tych zapisanych haseł nie można odszyfrować, dlatego niczego nie zmieniono. Wpisz je ponownie w połączeniach, zapisz i spróbuj jeszcze raz:
+{0}</value>
+  </data>
+  <data name="ErrorSqlEncryptionWrongKey" xml:space="preserve">
+    <value>Hasło główne nie pasuje do listy połączeń w bazie danych. Niczego nie zmieniono. Wczytaj połączenia ponownie.</value>
+  </data>
+  <data name="ErrorSqlPasswordsUnreadable" xml:space="preserve">
+    <value>Niektóre hasła zapisane w bazie danych są uszkodzone i nie można ich odszyfrować. Te połączenia wczytano bez haseł, a zapisane wartości pozostaną bez zmian, dopóki nie wpiszesz nowego hasła:
+{0}</value>
+  </data>
+  <data name="ErrorSqlPasswordTooLong" xml:space="preserve">
+    <value>Wartość pola {0} jest za długa, aby zapisać ją w bazie danych w postaci zaszyfrowanej.</value>
+  </data>
+  <data name="SqlEncryptionButton" xml:space="preserve">
+    <value>Szyfrowanie haseł...</value>
+  </data>
+  <data name="SqlEncryptionChange" xml:space="preserve">
+    <value>Zmień szyfrowanie teraz</value>
+  </data>
+  <data name="SqlEncryptionCopies" xml:space="preserve">
+    <value>Przed zmianą zrobiono kopie tabel, które nadal są w bazie danych: {0}
+
+Hasła w kopiach mają stare, słabe szyfrowanie. Usuń kopie, gdy tylko wszyscy będą mogli korzystać z listy: Opcje &gt; SQL Server &gt; Szyfrowanie haseł. Dokumentacja opisuje, jak dzięki nim cofnąć zmianę.</value>
+  </data>
+  <data name="SqlEncryptionDeleteCopies" xml:space="preserve">
+    <value>Usuń kopie ze starym szyfrowaniem</value>
+  </data>
+  <data name="SqlEncryptionDeleteCopiesQuestion" xml:space="preserve">
+    <value>Usunąć te kopie tabel na stałe? Tego nie można cofnąć, a powrót do starego szyfrowania nie będzie już możliwy.</value>
+  </data>
+  <data name="SqlEncryptionDone" xml:space="preserve">
+    <value>Hasła w bazie danych mają teraz silniejsze szyfrowanie.</value>
+  </data>
+  <data name="SqlEncryptionFailed" xml:space="preserve">
+    <value>Szyfrowanie haseł w bazie danych nie zostało zmienione.</value>
+  </data>
+  <data name="SqlEncryptionIsCurrent" xml:space="preserve">
+    <value>Hasła w bazie danych mają silniejsze szyfrowanie (AES-256-GCM).</value>
+  </data>
+  <data name="SqlEncryptionKeep" xml:space="preserve">
+    <value>Zostaw stare szyfrowanie i nie pytaj ponownie</value>
+  </data>
+  <data name="SqlEncryptionKeepCopies" xml:space="preserve">
+    <value>Zostaw kopie</value>
+  </data>
+  <data name="SqlEncryptionNeedsDatabase" xml:space="preserve">
+    <value>Najpierw otwórz listę połączeń z bazy danych, na koncie z prawem zapisu i bez opcji „tylko do odczytu”.</value>
+  </data>
+  <data name="SqlEncryptionQuestion" xml:space="preserve">
+    <value>Zaszyfrować silniej hasła w bazie danych?</value>
+  </data>
+  <data name="SqlEncryptionTitle" xml:space="preserve">
+    <value>Szyfrowanie haseł</value>
+  </data>
+  <data name="SqlEncryptionWarning" xml:space="preserve">
+    <value>Hasła w tej bazie danych mają stare, słabe szyfrowanie. Można je teraz zaszyfrować algorytmem AES-256.
+
+UWAGA: po zmianie żaden starszy program nie odczyta tej listy, ani starsze wersje Huherko Remote, ani mRemoteNG. Zmień szyfrowanie dopiero wtedy, gdy wszyscy korzystający z listy mają tę wersję.
+
+W bazie danych zostaną kopie tabel, aby zmianę można było cofnąć. Jeśli zostawisz stare szyfrowanie, wszystko będzie działać jak dotąd. Możesz je zmienić później w Opcje &gt; SQL Server.</value>
+  </data>
 </root>

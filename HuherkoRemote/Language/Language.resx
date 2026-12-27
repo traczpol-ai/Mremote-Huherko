@@ -3741,4 +3741,72 @@ Close mRemoteNG and try again. If you cancel, the program ends and the next star
   <data name="MultiSshCommandNotSent" xml:space="preserve">
     <value>The command was not sent completely to {0}, and Enter was not pressed there. Check the command line of that session before you go on.</value>
   </data>
+  <data name="ErrorSqlEncryptionNotVerified" xml:space="preserve">
+    <value>The encrypted passwords could not be read back from the database correctly. Nothing was changed.</value>
+  </data>
+  <data name="ErrorSqlEncryptionSettings" xml:space="preserve">
+    <value>The entries in tblRoot that describe the encryption of the passwords are damaged, or were made by a later version of the program. The connection list was not opened, and nothing was changed.</value>
+  </data>
+  <data name="ErrorSqlEncryptionUnreadable" xml:space="preserve">
+    <value>These stored passwords cannot be decrypted, so nothing was changed. Enter them again in the connections, save, and try again:
+{0}</value>
+  </data>
+  <data name="ErrorSqlEncryptionWrongKey" xml:space="preserve">
+    <value>The master password is not the one of the connection list in the database. Nothing was changed. Load the connections again.</value>
+  </data>
+  <data name="ErrorSqlPasswordsUnreadable" xml:space="preserve">
+    <value>Some stored passwords in the database are damaged and could not be decrypted. These connections were loaded without them, and the stored values stay as they are until you enter a new password:
+{0}</value>
+  </data>
+  <data name="ErrorSqlPasswordTooLong" xml:space="preserve">
+    <value>The value for {0} is too long to be stored encrypted in the database.</value>
+  </data>
+  <data name="SqlEncryptionButton" xml:space="preserve">
+    <value>Password encryption...</value>
+  </data>
+  <data name="SqlEncryptionChange" xml:space="preserve">
+    <value>Change the encryption now</value>
+  </data>
+  <data name="SqlEncryptionCopies" xml:space="preserve">
+    <value>Copies of the tables were made before the change and are still in the database: {0}
+
+The passwords in them have the old, weak encryption. Delete the copies as soon as everybody can work with the list: Options &gt; SQL Server &gt; Password encryption. The documentation says how to go back with their help.</value>
+  </data>
+  <data name="SqlEncryptionDeleteCopies" xml:space="preserve">
+    <value>Delete the copies with the old encryption</value>
+  </data>
+  <data name="SqlEncryptionDeleteCopiesQuestion" xml:space="preserve">
+    <value>Delete these copies of the tables for good? This cannot be undone, and there is no way back to the old encryption afterwards.</value>
+  </data>
+  <data name="SqlEncryptionDone" xml:space="preserve">
+    <value>The passwords in the database have the stronger encryption now.</value>
+  </data>
+  <data name="SqlEncryptionFailed" xml:space="preserve">
+    <value>The encryption of the passwords in the database was not changed.</value>
+  </data>
+  <data name="SqlEncryptionIsCurrent" xml:space="preserve">
+    <value>The passwords in the database have the stronger encryption (AES-256-GCM).</value>
+  </data>
+  <data name="SqlEncryptionKeep" xml:space="preserve">
+    <value>Keep the old encryption and do not ask again</value>
+  </data>
+  <data name="SqlEncryptionKeepCopies" xml:space="preserve">
+    <value>Keep the copies</value>
+  </data>
+  <data name="SqlEncryptionNeedsDatabase" xml:space="preserve">
+    <value>Open the connection list of the database first, with an account that may write to it and without the read-only option.</value>
+  </data>
+  <data name="SqlEncryptionQuestion" xml:space="preserve">
+    <value>Encrypt the passwords in the database more strongly?</value>
+  </data>
+  <data name="SqlEncryptionTitle" xml:space="preserve">
+    <value>Password encryption</value>
+  </data>
+  <data name="SqlEncryptionWarning" xml:space="preserve">
+    <value>The passwords in this database have the old, weak encryption. They can be encrypted with AES-256 now.
+
+WARNING: Afterwards no older program can read this list, neither older versions of Huherko Remote nor mRemoteNG. Change it only when everybody who uses the list has this version.
+
+Copies of the tables stay in the database, so that the change can be undone. If you keep the old encryption, everything works as before. You can change it later under Options &gt; SQL Server.</value>
+  </data>
 </root>
