@@ -2091,6 +2091,12 @@ Huherko Remote will now quit and begin with the installation.</value>
   <data name="VncConnectionDisconnectFailed" xml:space="preserve">
     <value>VNC disconnect failed!</value>
   </data>
+  <data name="VncPictureFrozen" xml:space="preserve">
+    <value>The picture of the VNC session with {0} has not been refreshed for {1} seconds. Connecting again, attempt {2} of {3}.</value>
+  </data>
+  <data name="VncPictureStaysFrozen" xml:space="preserve">
+    <value>The picture of the VNC session with {0} is still not refreshed after {1} new connections. No more attempts are made. You can reconnect from the menu of the tab.</value>
+  </data>
   <data name="VncRefreshFailed" xml:space="preserve">
     <value>VNC Refresh Screen Failed!</value>
   </data>
@@ -3674,12 +3680,6 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
   </data>
   <data name="LogOffFailed" xml:space="preserve">
     <value>Could not log off {0}</value>
-  </data>
-  <data name="VncPictureFrozen" xml:space="preserve">
-    <value>The picture of the VNC session with {0} has not been refreshed for {1} seconds. Connecting again, attempt {2} of {3}.</value>
-  </data>
-  <data name="VncPictureStaysFrozen" xml:space="preserve">
-    <value>The picture of the VNC session with {0} is still not refreshed after {1} new connections. No more attempts are made. You can reconnect from the menu of the tab.</value>
   </data>
   <data name="PluginNotAvailable" xml:space="preserve">
     <value>The plugin '{0}' is not available. Check in Options &gt; Plugins that it is installed and enabled.</value>
