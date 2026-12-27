@@ -38,6 +38,13 @@ internal sealed class LoopbackServer : IDisposable
     /// <param name="isChanging">Also answers every request for changes, with the whole screen.</param>
     public static LoopbackServer Vnc(bool isChanging = false) => new((stream, established) => ServeVncAsync(stream, established, isChanging));
 
+    /// <summary>The same with a password. Any password is right for the first clients and wrong for those after them.</summary>
+    public static LoopbackServer VncWithPassword(int acceptedClients)
+    {
+        int clients = 0;
+        return new LoopbackServer((stream, established) => ServeVncAsync(stream, established, false, () => Interlocked.Increment(ref clients) <= acceptedClients));
+    }
+
     /// <summary>Sends a line and then ignores what the client sends, for PuTTY in raw mode.</summary>
     public static LoopbackServer Raw() => new(ServeRawAsync);
 
@@ -96,13 +103,24 @@ internal sealed class LoopbackServer : IDisposable
         }
     }
 
-    private static async Task ServeVncAsync(Stream stream, Action established, bool isChanging)
+    private static async Task ServeVncAsync(Stream stream, Action established, bool isChanging, Func<bool> isPasswordRight = null)
     {
         const int width = 64, height = 48;
         await stream.WriteAsync("RFB 003.008\n"u8.ToArray()).ConfigureAwait(false);
         await ReadAsync(stream, 12).ConfigureAwait(false);
-        await stream.WriteAsync(new byte[] { 1, 1 }).ConfigureAwait(false); // one security type: none
+        await stream.WriteAsync(new byte[] { 1, (byte)(isPasswordRight == null ? 1 : 2) }).ConfigureAwait(false); // one security type: none or password
         await ReadAsync(stream, 1).ConfigureAwait(false);
+        if (isPasswordRight != null)
+        {
+            await stream.WriteAsync(new byte[16]).ConfigureAwait(false);
+            await ReadAsync(stream, 16).ConfigureAwait(false);
+            if (!isPasswordRight())
+            {
+                await stream.WriteAsync((byte[])[0, 0, 0, 1, 0, 0, 0, 5, .. "wrong"u8]).ConfigureAwait(false);
+                return;
+            }
+        }
+
         await stream.WriteAsync(new byte[4]).ConfigureAwait(false); // accepted
         await ReadAsync(stream, 1).ConfigureAwait(false);
         // Size; 32 bits per pixel, depth 24, little endian, true color, 8 bits per color at 16, 8 and 0, padding; name

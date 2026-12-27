@@ -22,6 +22,11 @@ namespace HuherkoRemote.Connection.Protocol.VNC
 
         private VncSharpCore.RemoteDesktop _vnc;
         private ConnectionInfo _info;
+        private readonly VncPictureGuard _pictureGuard = new();
+        private System.Windows.Forms.Timer _pictureTimer;
+        private string _enteredPassword;
+        private bool _isReconnecting;
+        private bool _isClosing;
 
         #endregion
 
@@ -76,6 +81,7 @@ namespace HuherkoRemote.Connection.Protocol.VNC
 
         public override void Disconnect()
         {
+            StopWatchingPicture();
             try
             {
                 _vnc.Disconnect();
@@ -91,6 +97,7 @@ namespace HuherkoRemote.Connection.Protocol.VNC
         // Closing the tab ends here without ConnectionLost.
         public override void Close()
         {
+            StopWatchingPicture();
             StopFollowingClipboard();
             base.Close();
         }
@@ -166,9 +173,17 @@ namespace HuherkoRemote.Connection.Protocol.VNC
             {
                 _vnc.ConnectComplete += VNCEvent_Connected;
                 _vnc.ConnectionLost += VNCEvent_Disconnected;
+                // Raised for every part of the screen that arrives. There is no event for that alone.
+                _vnc.Invalidated += VNCEvent_Invalidated;
                 if (!Force.HasFlag(ConnectionInfo.Force.NoCredentials) && _info?.Password?.Length > 0)
                 {
                     _vnc.GetPassword = VNCEvent_Authenticate;
+                }
+                else
+                {
+                    // A new connection for a frozen picture must not ask for the password again.
+                    VncSharpCore.AuthenticateDelegate askUser = _vnc.GetPassword;
+                    _vnc.GetPassword = () => _enteredPassword ??= askUser();
                 }
             }
             catch (Exception ex)
@@ -177,6 +192,76 @@ namespace HuherkoRemote.Connection.Protocol.VNC
                                                     Language.VncSetEventHandlersFailed + Environment.NewLine +
                                                     ex.Message, true);
             }
+        }
+
+        private void WatchPicture()
+        {
+            if (_pictureTimer != null) return;
+            _pictureTimer = new System.Windows.Forms.Timer { Interval = VncPictureGuard.SecondsBetweenChecks * 1000 };
+            _pictureTimer.Tick += (_, _) => CheckPicture();
+            _pictureTimer.Start();
+        }
+
+        // For good: the session has ended or the user has closed it.
+        private void StopWatchingPicture()
+        {
+            _isClosing = true;
+            _pictureTimer?.Dispose();
+        }
+
+        /// <summary>Called by a timer while the session is open.</summary>
+        internal void CheckPicture()
+        {
+            // Not after the end of the session, which has its own message and closes the tab
+            if (_isClosing || _isReconnecting || _vnc.IsDisposed || !_vnc.IsConnected) return;
+
+            switch (_pictureGuard.Check())
+            {
+                case VncPictureAction.AskForPicture:
+                    // Otherwise only asked for when nothing arrives, and a server can send sounds or its clipboard
+                    _vnc.FullScreenUpdate();
+                    break;
+                case VncPictureAction.Reconnect:
+                    ReconnectFrozenPicture();
+                    break;
+                case VncPictureAction.GiveUp:
+                    Runtime.MessageCollector.AddMessage(Messages.MessageClass.ErrorMsg,
+                                                        string.Format(Language.VncPictureStaysFrozen, _info.Hostname, VncPictureGuard.MaxReconnects));
+                    break;
+            }
+        }
+
+        // Once for each call. An attempt that fails ends the session, as any lost connection does.
+        private void ReconnectFrozenPicture()
+        {
+            Runtime.MessageCollector.AddMessage(Messages.MessageClass.WarningMsg,
+                                                string.Format(Language.VncPictureFrozen, _info.Hostname,
+                                                              VncPictureGuard.SecondsBetweenChecks * VncPictureGuard.ChecksUntilFrozen,
+                                                              _pictureGuard.Reconnects, VncPictureGuard.MaxReconnects));
+            // The user can have changed it in this session.
+            bool isScaled = _vnc.Scaled;
+            _isReconnecting = true;
+            try
+            {
+                StopFollowingClipboard();
+                _vnc.Disconnect();
+                TestConnect(_info.Hostname, _info.Port, 500);
+                _vnc.Connect(_info.Hostname, _info.VNCViewOnly, isScaled);
+                _vnc.AutoScroll = !isScaled;
+            }
+            catch (Exception ex)
+            {
+                Runtime.MessageCollector.AddMessage(Messages.MessageClass.ErrorMsg,
+                                                    Language.ConnectionOpenFailed + Environment.NewLine + ex.Message);
+            }
+            finally
+            {
+                _isReconnecting = false;
+            }
+
+            // Also when the server does not accept the password any more, which is no exception
+            if (!_vnc.IsConnected)
+                VNCEvent_Disconnected(this, EventArgs.Empty);
         }
 
         /// <summary>Throws when the port does not accept a connection in time.</summary>
@@ -203,12 +288,24 @@ namespace HuherkoRemote.Connection.Protocol.VNC
         private void VNCEvent_Connected(object sender, EventArgs e)
         {
             FollowClipboard();
+            if (_isReconnecting) return;
+
+            WatchPicture();
             Event_Connected(this);
             _vnc.AutoScroll = _info.VNCSmartSizeMode == SmartSizeMode.SmartSNo;
         }
 
+        private void VNCEvent_Invalidated(object sender, System.Windows.Forms.InvalidateEventArgs e)
+        {
+            // Connecting and disconnecting draw too.
+            if (!_isReconnecting && _vnc.IsConnected)
+                _pictureGuard.PictureArrived();
+        }
+
         private void VNCEvent_Disconnected(object sender, EventArgs e)
         {
+            if (_isReconnecting) return;
+
             StopFollowingClipboard();
             Event_Disconnected(this, @"VncSharp Disconnected.", null);
             Close();
