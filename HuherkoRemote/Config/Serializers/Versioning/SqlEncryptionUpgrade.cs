@@ -150,7 +150,8 @@ namespace HuherkoRemote.Config.Serializers.Versioning
                 $"UPDATE tblCons SET {string.Join(", ", row.Secrets.Keys.Select(column => $"{column} = @{column}"))} WHERE ConstantID = @ConstantID", values);
             command.Transaction = transaction;
             if (command is System.Data.Odbc.OdbcCommand odbc) SqlDataProvider.SendTextAsUnicode(odbc);
-            if (command.ExecuteNonQuery() != 1) throw new InvalidOperationException($"The connection {row.ConstantId} was not changed.");
+            // -1 is no answer: DatabaseSetupLock turns off the counting in SQL Server. What was stored is checked at the end.
+            if (command.ExecuteNonQuery() is not (1 or -1)) throw new InvalidOperationException($"The connection {row.ConstantId} was not changed.");
         }
 
         private static void WriteRoot(IDatabaseConnector connector, DbTransaction transaction, SqlCryptographyProvider cryptography, string marker)
