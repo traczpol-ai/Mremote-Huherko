@@ -458,7 +458,7 @@ public abstract class SqlPasswordEncryptionTests
         Assert.That(Load().Single().Password, Is.EqualTo("password a"));
     }
 
-    private void AssertNothingChanges(TestDelegate action, NUnit.Framework.Constraints.IResolveConstraint expected)
+    private void AssertNothingChanges(Action action, NUnit.Framework.Constraints.IResolveConstraint expected)
     {
         string before = Contents();
         Assert.That(action, expected);
