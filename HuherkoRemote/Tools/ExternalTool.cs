@@ -9,6 +9,7 @@ using HuherkoRemote.App;
 using HuherkoRemote.Connection;
 using HuherkoRemote.Connection.Protocol;
 using HuherkoRemote.Container;
+using HuherkoRemote.Credential.Personal;
 using HuherkoRemote.Messages;
 using HuherkoRemote.Resources.Language;
 
@@ -135,6 +136,7 @@ namespace HuherkoRemote.Tools
                     return;
                 }
 
+                ConnectionInfo = PersonalLogins.WithRememberedLogin(ConnectionInfo);
                 if (TryIntegrate)
                     StartIntegrated();
                 else

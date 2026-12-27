@@ -152,7 +152,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
                     "INSERT INTO tblRoot (Name, Export, Protected, ConfVersion) VALUES(@Name, 0, @Protected, @ConfVersion)",
                     ("@Name", rootTreeNode.Name),
                     ("@Protected", strProtected),
-                    ("@ConfVersion", SqlDatabaseVersionVerifier.CurrentVersion.ToString()));
+                    ("@ConfVersion", SqlDatabaseVersionVerifier.VersionFor(rootTreeNode.PersonalLoginsDatabaseId != null).ToString()));
                 cmd.Transaction = transaction;
                 cmd.ExecuteNonQuery();
             }
@@ -200,7 +200,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
         /// Every error is passed on: a table that cannot be looked for is not a table that does not exist. The servers do not
         /// show a table to a user without any permission for it, so even the answer "no" does not allow to delete anything.
         /// </summary>
-        private static bool DoesDbTableExist(IDatabaseConnector databaseConnector, string tableName)
+        internal static bool DoesDbTableExist(IDatabaseConnector databaseConnector, string tableName)
         {
             using DbCommand cmd = databaseConnector.ParameterizedCommand(BuildTableExistsQuery(databaseConnector),
                 ("@TableName", tableName),

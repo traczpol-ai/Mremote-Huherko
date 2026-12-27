@@ -1,5 +1,6 @@
 ﻿using HuherkoRemote.App;
 using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Credential.Personal;
 using System;
 using System.Drawing;
 using System.Runtime.InteropServices;
@@ -20,6 +21,15 @@ namespace HuherkoRemote.Connection
         public ConnectionInfo OriginalInfo { get; set; }
         // in case the connection is through a SSH tunnel the Info of the SSHTunnelConnection is also saved for reference in log messages etc.
         public ConnectionInfo SSHTunnelInfo { get; set; }
+
+        /// <summary>What the user signed in with, if it is not saved with the connection. For opening the session again.</summary>
+        internal SessionLogins Logins { get; set; }
+
+        /// <summary>
+        /// The connection in the tree. With a login of the user, the info is a copy as well, which must not show in the
+        /// interface. A session through a tunnel shows its own name.
+        /// </summary>
+        internal ConnectionInfo ShownInfo => SSHTunnelInfo == null ? OriginalInfo ?? Info : Info;
 
         internal const int FrameWidth = 4;
         private readonly ConnectionFrameColor _frameColor;

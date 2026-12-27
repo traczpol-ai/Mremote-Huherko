@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.ComponentModel;
+using HuherkoRemote.Credential.Personal;
 using HuherkoRemote.Plugins;
 
 namespace HuherkoRemote.Connection;
@@ -19,7 +20,7 @@ internal sealed class PluginAwareConnectionTypeDescriptor(ICustomTypeDescriptor 
         List<PropertyDescriptor> descriptors = [];
         foreach (PropertyDescriptor descriptor in base.GetProperties(attributes))
         {
-            descriptors.Add(descriptor);
+            descriptors.Add(PersonalLogins.IsLocked(_connectionInfo, descriptor.Name) ? new LockedPropertyDescriptor(descriptor) : descriptor);
         }
 
         foreach (var definition in App.Runtime.PluginService.GetConnectionPropertyDefinitions(_connectionInfo))

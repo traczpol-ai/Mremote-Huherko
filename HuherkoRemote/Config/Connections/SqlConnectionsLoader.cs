@@ -9,6 +9,7 @@ using HuherkoRemote.Config.Serializers;
 using HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql;
 using HuherkoRemote.Config.Serializers.Versioning;
 using HuherkoRemote.Container;
+using HuherkoRemote.Credential.Personal;
 using HuherkoRemote.Security;
 using HuherkoRemote.Security.Authentication;
 using HuherkoRemote.Security.SymmetricEncryption;
@@ -48,10 +49,13 @@ namespace HuherkoRemote.Config.Connections
                 throw new Exception("Could not load SQL connections");
 
             databaseVersionVerifier.VerifyDatabaseVersion(metaData.ConfVersion);
+            string personalLoginsDatabaseId = SqlPersonalLogins.ReadDatabaseId(connector);
             System.Data.DataTable dataTable = dataProvider.Load();
-            DataTableDeserializer deserializer = new(cryptoProvider, decryptionKey.First());
+            DataTableDeserializer deserializer = new(cryptoProvider, decryptionKey.First(), personalLoginsDatabaseId);
             ConnectionTreeModel connectionTree = deserializer.Deserialize(dataTable);
             ApplyLocalConnectionProperties(connectionTree.RootNodes.First(i => i is RootNodeInfo));
+            if (personalLoginsDatabaseId != null)
+                PersonalLogins.ForgetMissing(connectionTree.RootNodes.OfType<RootNodeInfo>().First());
             DefaultKeyWarning.ForDatabase(connectionTree, App.Runtime.MessageCollector);
             return connectionTree;
         }

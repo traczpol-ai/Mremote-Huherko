@@ -67,8 +67,15 @@ namespace HuherkoRemote.Config.Connections
                     return;
                 }
 
+                // The list was loaded for one or the other. The logins in it would go to the wrong place.
+                if (SqlPersonalLogins.ReadDatabaseId(dbConnector) != rootTreeNode.PersonalLoginsDatabaseId)
+                    throw new InvalidOperationException(Language.ErrorLoginModeChanged);
+                bool isMarked = SqlPersonalLogins.IsMarked(dbConnector, null);
+
                 ConnectionListLock.Run(dbConnector, transaction =>
                 {
+                    if (SqlPersonalLogins.IsMarked(dbConnector, transaction) != isMarked)
+                        throw new InvalidOperationException(Language.ErrorLoginModeChanged);
                     UpdateConnectionsTable(rootTreeNode, dbConnector, transaction);
                     // Last, because other clients cannot even look for a table that is being truncated until the commit.
                     metaDataRetriever.WriteDatabaseMetaData(rootTreeNode, dbConnector, transaction);
@@ -116,7 +123,7 @@ namespace HuherkoRemote.Config.Connections
             DataTable currentDataTable = dataProvider.Load(transaction);
 
             LegacyRijndaelCryptographyProvider cryptoProvider = new();
-            DataTableSerializer serializer = new(_saveFilter, cryptoProvider, rootTreeNode.PasswordString.ConvertToSecureString());
+            DataTableSerializer serializer = new(_saveFilter, cryptoProvider, rootTreeNode.PasswordString.ConvertToSecureString(), rootTreeNode.PersonalLoginsDatabaseId != null);
             serializer.SetSourceDataTable(currentDataTable);
 
             DataTable dataTable = serializer.Serialize(rootTreeNode);
@@ -124,7 +131,7 @@ namespace HuherkoRemote.Config.Connections
             dataProvider.Save(dataTable, transaction);
         }
 
-        private void UpdateUpdatesTable(IDatabaseConnector databaseConnector, DbTransaction transaction)
+        internal static void UpdateUpdatesTable(IDatabaseConnector databaseConnector, DbTransaction transaction)
         {
             databaseConnector.ClearTable("tblUpdate", transaction);
             // Not MiscTools.DBTimeStampNow(): the driver sends a MySqlDateTime as text in the format of Windows, which MySQL refuses.

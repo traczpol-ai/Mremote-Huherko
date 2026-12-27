@@ -237,7 +237,7 @@ namespace HuherkoRemote.UI.Window
                 foreach (InterfaceControl iControl in controlList)
                 {
                     iControl.Protocol.Close();
-                    initiator.OpenConnection(iControl.Info, ConnectionInfo.Force.DoNotJump);
+                    initiator.OpenConnection(iControl.OriginalInfo ?? iControl.Info, ConnectionInfo.Force.DoNotJump, logins: iControl.Logins);
                 }
             }
             catch (Exception ex)
@@ -539,7 +539,7 @@ namespace HuherkoRemote.UI.Window
         {
             InterfaceControl ic = GetInterfaceControl();
             if (ic?.Info == null) return;
-            FrmMain.Default.SelectedConnection = ic.Info;
+            FrmMain.Default.SelectedConnection = ic.ShownInfo;
         }
 
         #endregion
@@ -920,7 +920,7 @@ namespace HuherkoRemote.UI.Window
             {
                 InterfaceControl interfaceControl = GetInterfaceControl();
                 if (interfaceControl == null) return;
-                Runtime.ConnectionInitiator.OpenConnection(interfaceControl.Info, ConnectionInfo.Force.DoNotJump);
+                Runtime.ConnectionInitiator.OpenConnection(interfaceControl.OriginalInfo ?? interfaceControl.Info, ConnectionInfo.Force.DoNotJump, logins: interfaceControl.Logins);
             }
             catch (Exception ex)
             {
@@ -943,7 +943,7 @@ namespace HuherkoRemote.UI.Window
                 var reconnectPlacement = PrepareReconnectPlacement(selectedTab);
 
                 Invoke(new Action(() => Prot_Event_Closed(interfaceControl.Protocol)));
-                Runtime.ConnectionInitiator.OpenConnection(interfaceControl.Info, ConnectionInfo.Force.DoNotJump, this, reconnectPlacement.targetPane, reconnectPlacement.targetContentIndex, reconnectPlacement.targetPanePlaceholder);
+                Runtime.ConnectionInitiator.OpenConnection(interfaceControl.OriginalInfo ?? interfaceControl.Info, ConnectionInfo.Force.DoNotJump, this, reconnectPlacement.targetPane, reconnectPlacement.targetContentIndex, reconnectPlacement.targetPanePlaceholder, interfaceControl.Logins);
             }
             catch (Exception ex)
             {

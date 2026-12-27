@@ -68,12 +68,14 @@ namespace HuherkoRemote.UI.Controls
         private ToolStripMenuItem _cMenTreeApplyInheritanceToChildren;
         private ToolStripMenuItem _cMenTreeApplyDefaultInheritance;
         private readonly ConnectionTree.ConnectionTree _connectionTree;
+        private readonly PersonalLoginMenu _personalLoginMenu;
         private readonly List<ToolStripMenuItem> _pluginImportMenuItems = new List<ToolStripMenuItem>();
 
 
         public ConnectionContextMenu(ConnectionTree.ConnectionTree connectionTree)
         {
             _connectionTree = connectionTree;
+            _personalLoginMenu = new PersonalLoginMenu(() => _connectionTree.SelectedNode);
             InitializeComponent();
             ApplyLanguage();
             EnableShortcutKeys();
@@ -143,6 +145,8 @@ namespace HuherkoRemote.UI.Controls
                 _cMenTreeConnect,
                 _cMenTreeConnectWithOptions,
                 _cMenTreeDisconnect,
+                _personalLoginMenu.Login,
+                _personalLoginMenu.Mode,
                 _cMenTreeSep1,
                 _cMenTreeToolsExternalApps,
                 _cMenTreeSep2,
@@ -485,6 +489,7 @@ namespace HuherkoRemote.UI.Controls
             _cMenTreeConnectWithOptionsChoosePanelBeforeConnecting.Text = Language.ChoosePanelBeforeConnecting;
             _cMenTreeConnectWithOptionsViewOnly.Text = Language.ConnectInViewOnlyMode;
             _cMenTreeDisconnect.Text = Language.Disconnect;
+            _personalLoginMenu.ApplyLanguage();
 
             _cMenTreeToolsExternalApps.Text = Language._Tools;
 
@@ -571,6 +576,7 @@ namespace HuherkoRemote.UI.Controls
                     ShowHideMenuItemsForConnectionNode(_connectionTree.SelectedNode);
                 }
 
+                _personalLoginMenu.Update(_connectionTree.SelectedNode);
                 _cMenInheritanceSubMenu.Enabled = _cMenInheritanceSubMenu.DropDownItems
                     .OfType<ToolStripMenuItem>().Any(i => i.Enabled);
             }
