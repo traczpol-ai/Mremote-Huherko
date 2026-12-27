@@ -71,6 +71,11 @@ namespace HuherkoRemote.UI.Forms
 
         public static bool IsCreated => s_default.IsValueCreated;
 
+        /// <summary>Set while the program is locked: nothing else, such as the notification area, may show the window then.</summary>
+        internal bool StaysHidden { get; set; }
+
+        protected override void SetVisibleCore(bool value) => base.SetVisibleCore(value && !StaysHidden);
+
         private static FrmMain InitializeOnSta()
         {
             // Enforce STA to avoid OLE/WinForms threading violations

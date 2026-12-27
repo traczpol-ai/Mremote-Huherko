@@ -86,6 +86,30 @@ namespace HuherkoRemote.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool UseWindowsHello {
+            get {
+                return ((bool)(this["UseWindowsHello"]));
+            }
+            set {
+                this["UseWindowsHello"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool LockWithComputer {
+            get {
+                return ((bool)(this["LockWithComputer"]));
+            }
+            set {
+                this["LockWithComputer"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
         public bool cbSecurityPageInOptionMenu {
             get {
                 return ((bool)(this["cbSecurityPageInOptionMenu"]));

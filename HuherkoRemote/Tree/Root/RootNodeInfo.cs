@@ -51,8 +51,16 @@ namespace HuherkoRemote.Tree.Root
         public new bool Password
         {
             get => _password;
-            set => SetField(ref _password, value, nameof(Password));
+            set
+            {
+                if (!value && RequiresPassword) return;
+                SetField(ref _password, value, nameof(Password));
+            }
         }
+
+        /// <summary>The password can be changed, but not taken off.</summary>
+        [Browsable(false)]
+        internal bool RequiresPassword { get; set; }
 
         [Browsable(false)]
         public string PasswordString

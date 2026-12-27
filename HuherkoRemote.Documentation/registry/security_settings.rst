@@ -45,6 +45,33 @@ since DPAPI uses none of them. See :doc:`../howtos/dpapi_protection` for details
   - Disable: ``false``
 
 
+With this policy, the connections file needs no master password. For a database it has no effect.
+
+
+Use Windows Hello
+-----------------
+Specifies whether Windows Hello may take the place of typing the master password on this computer. See :doc:`../howtos/master_password`.
+
+- **Value Name:** ``UseWindowsHello``
+- **Value Type:** ``REG_SZ``
+- **Values:**
+
+  - Enable: ``true`` (the user is asked first)
+  - Disable: ``false``
+
+
+Lock With Computer
+------------------
+Specifies whether Huherko Remote asks for the master password again after the computer was locked. Open connections are not closed.
+
+- **Value Name:** ``LockWithComputer``
+- **Value Type:** ``REG_SZ``
+- **Values:**
+
+  - Enable: ``true``
+  - Disable: ``false``
+
+
 Encryption Engine
 -----------------
 Specifies the encryption engine used for encryption.
@@ -103,7 +130,8 @@ its own is protected only by the default key of Huherko Remote, which is publicl
    * - ``confCons.xml.vX.Y.bak``, ``confCons.xml.vlegacy.bak``, also with a number such as ``confCons.xml.vX.Y-2.bak``
      - Made next to the connections file before its first save in a newer format, such as 3.0, whether or
        not backups are turned on. Its earlier format has weaker encryption. Huherko Remote reports it once in a
-       message box and never changes or deletes it.
+       message box and never changes or deletes it. A copy with ``v3.0`` is made before a file gets its first master password.
+       The window that says so can delete it.
    * - ``confCons.xml.YYYYMMDD-HHmmssxxxx.backup``
      - Made next to the connections file before each save. After a save only the most recent ones are kept,
        10 by default (**Maximum number of backups** in the options). After a password change, the
@@ -140,4 +168,6 @@ Registry Template
   "EncryptionBlockCipherMode"="GCM"
   "EncryptCompleteConnectionsFile"="false"
   "UseDpapiProtection"="false"
+  "UseWindowsHello"="true"
+  "LockWithComputer"="true"
   "EncryptionKeyDerivationIterations"=dword:00009c40

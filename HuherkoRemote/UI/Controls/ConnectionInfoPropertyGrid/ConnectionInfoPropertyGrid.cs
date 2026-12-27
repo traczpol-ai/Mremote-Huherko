@@ -359,6 +359,11 @@ namespace HuherkoRemote.UI.Controls.ConnectionInfoPropertyGrid {
             if (e.ChangedItem.PropertyDescriptor?.Name != "Password")
                 return;
 
+            if (rootInfo.RequiresPassword && Runtime.ConnectionsService.MasterPassword is { } masterPassword) {
+                masterPassword.Change(rootInfo, Runtime.ConnectionsService.CurrentList);
+                return;
+            }
+
             if (rootInfo.Password) {
                 string passwordName = Properties.OptionsDBsPage.Default.UseSQLServer ? Language.SQLServer.TrimEnd(':') : Path.GetFileName(Runtime.ConnectionsService.GetStartupConnectionFileName());
                 Optional<System.Security.SecureString> password = MiscTools.PasswordDialog(passwordName);

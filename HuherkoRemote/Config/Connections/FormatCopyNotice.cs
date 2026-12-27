@@ -30,6 +30,13 @@ namespace HuherkoRemote.Config.Connections
             }
         }
 
+        /// <summary>For a copy that the user has been told about in another way.</summary>
+        internal static void Remove(string copyPath)
+        {
+            lock (PendingLock)
+                OptionsBackupPage.Default.PendingFormatCopyNotice = string.Join(Separator, Pending().Where(path => !path.Equals(copyPath, StringComparison.OrdinalIgnoreCase)));
+        }
+
         /// <summary>
         /// The text to show about the copies not reported yet, or null when there are none.
         /// Each copy is reported once.

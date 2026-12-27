@@ -14,6 +14,7 @@ using HuherkoRemote.Connection;
 using HuherkoRemote.Container;
 using HuherkoRemote.Messages;
 using HuherkoRemote.Security;
+using HuherkoRemote.Security.MasterPassword;
 using HuherkoRemote.Tools;
 using HuherkoRemote.Tree;
 using HuherkoRemote.Tree.Root;
@@ -29,6 +30,12 @@ namespace HuherkoRemote.Config.Connections
         private readonly SaveFilter _saveFilter = saveFilter ?? throw new ArgumentNullException(nameof(saveFilter));
         private readonly ISerializer<IEnumerable<LocalConnectionPropertiesModel>, string> _localPropertiesSerializer = localPropertieSerializer.ThrowIfNull(nameof(localPropertieSerializer));
         private readonly IDataProvider<string> _dataProvider = localPropertiesDataProvider.ThrowIfNull(nameof(localPropertiesDataProvider));
+
+        /// <summary>
+        /// The master password that the stored list must have now, or null for any. If another user has changed it meanwhile, nothing
+        /// is saved.
+        /// </summary>
+        internal SecureString ExpectedKey { get; init; }
 
         public void Save(ConnectionTreeModel connectionTreeModel, string propertyNameTrigger = "")
         {
@@ -78,6 +85,8 @@ namespace HuherkoRemote.Config.Connections
                     using SecureString key = rootTreeNode.PasswordString.ConvertToSecureString();
                     ICryptographyProvider cryptoProvider = current == null ? SqlCryptographyProvider.CreateNew() : SqlCryptographyProvider.For(current);
                     bool isSameKey = current != null && SqlCryptographyProvider.IsKeyOf(current, cryptoProvider, key);
+                    if (ExpectedKey != null && current != null && !SqlCryptographyProvider.IsKeyOf(current, cryptoProvider, ExpectedKey))
+                        throw new MasterPasswordRequiredException(Language.ErrorSqlMasterPasswordSetByOther);
                     // A new master password gets a new salt. A list with the encryption of earlier versions keeps it.
                     if (current != null && !isSameKey && !current.HasEarlierEncryption)
                         cryptoProvider = SqlCryptographyProvider.CreateNew();

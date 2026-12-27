@@ -9,7 +9,8 @@ Installed version
 =================
 1. Close mRemoteNG.
 2. Run the MSI package of Huherko Remote. It does not change or remove mRemoteNG.
-3. Start Huherko Remote and check your connections and options.
+3. Start Huherko Remote. If your connections have no password of their own, it asks you to set a master password for its copy, see
+   :doc:`howtos/master_password`. Then check your connections and options.
 4. Uninstall mRemoteNG in the Windows settings if you do not need it any more. Its data stays.
 
 If a file cannot be copied, a message says so. Close mRemoteNG and choose to try again.

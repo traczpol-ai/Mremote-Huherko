@@ -68,7 +68,7 @@ connection: copied to another connection, or changed, it is refused. Such a pass
 
 .. note::
 
-   Without a master password the key is a default one, which is public. Only a master password really protects the list.
+   Every list needs a master password, see :doc:`howtos/master_password`. Everybody who uses the list has to know it.
 
 Names of servers, user names and all other settings are not encrypted. Give only those people access to the database who need the list.
 

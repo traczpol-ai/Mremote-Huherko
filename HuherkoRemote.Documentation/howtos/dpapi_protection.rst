@@ -3,6 +3,12 @@ Protecting the Connections File with DPAPI
 *****************************************
 .. versionadded:: v1.78.2
 
+.. important::
+
+   Every connection list needs a master password now, see :doc:`master_password`. Only an administrator can still choose DPAPI for the
+   connections file, with the policy ``UseDpapiProtection``. The checkbox on the Security page is shown only then. A file that a user had
+   protected with DPAPI is opened, and gets a master password.
+
 Why
 ---
 
@@ -21,7 +27,7 @@ wrapper around the OS's own ``ProtectedData.Protect``/``Unprotect`` API.
 How to turn it on
 ------------------
 
-Open **Options → Security** and check **"Protect connections file with this Windows user account
+An administrator sets the policy described below. Before the master password was required, users could open **Options → Security** and check **"Protect connections file with this Windows user account
 (DPAPI) — no master password, not portable to another PC or account"**.
 
 .. figure:: /images/security_options_dpapi_checkbox.png

@@ -114,7 +114,7 @@ namespace HuherkoRemote.UI.Dialogs
         private HuherkoButton CreateCommand(string text, int index)
         {
             int width = Math.Max(TextWidth, TextRenderer.MeasureText(text, Font).Width + 24);
-            HuherkoButton button = new() { Margin = new Padding(3, 3, 3, 6), Size = new Size(width, 36), Text = text };
+            HuherkoButton button = new() { Name = $"command{index}", Margin = new Padding(3, 3, 3, 6), Size = new Size(width, 36), Text = text };
             button.Click += (_, _) => Choose(DialogResult.OK, index);
             AcceptButton ??= button;
             return button;

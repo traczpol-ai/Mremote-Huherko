@@ -7,6 +7,7 @@ using HuherkoRemote.Credential.Repositories;
 using HuherkoRemote.Messages;
 using HuherkoRemote.Plugins;
 using HuherkoRemote.Security;
+using HuherkoRemote.Security.MasterPassword;
 using HuherkoRemote.Tools;
 using HuherkoRemote.Tree.Root;
 using HuherkoRemote.UI;
@@ -234,6 +235,12 @@ namespace HuherkoRemote.App
             {
                 ProgramRoot.CloseSplash();
 
+                if (ex is MasterPasswordRequiredException)
+                {
+                    AskWithoutMasterPassword(ex.Message, withDialog);
+                    return;
+                }
+
                 if (Properties.OptionsDBsPage.Default.UseSQLServer)
                 {
                     MessageCollector.AddExceptionMessage(Language.LoadFromSqlFailed, ex);
@@ -285,15 +292,14 @@ namespace HuherkoRemote.App
                             switch (answer.Command)
                             {
                                 case 0:
-                                    ConnectionsService.NewConnectionsFile(connectionFileName);
-                                    answered = true;
+                                    answered = ConnectionsService.NewConnectionsFile(connectionFileName);
                                     break;
                                 case 1:
                                     LoadConnections(true);
                                     answered = true;
                                     break;
                                 case 2:
-                                    ConnectionsService.NewConnectionsFile(connectionFileName);
+                                    if (!ConnectionsService.NewConnectionsFile(connectionFileName)) break;
                                     Import.ImportFromFile(ConnectionsService.ConnectionTreeModel.RootNodes[0]);
                                     answered = true;
                                     break;
@@ -324,6 +330,35 @@ namespace HuherkoRemote.App
                     MessageBox.Show(FrmMain.Default, string.Format(Language.ErrorStartupConnectionFileLoad, Environment.NewLine, Application.ProductName, ConnectionsService.GetStartupConnectionFileName(), MiscTools.GetExceptionMessageRecursive(ex)), @"Could not load startup file.", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     Application.Exit();
                 }
+            }
+        }
+
+        /// <summary>The list was not opened and not changed. If there is an open one, it stays.</summary>
+        private static void AskWithoutMasterPassword(string reason, bool withDialog)
+        {
+            MessageCollector.AddMessage(MessageClass.WarningMsg, reason);
+            if (ConnectionsService.ConnectionTreeModel != null)
+            {
+                ConnectionsService.RemoteConnectionsSyncronizer?.Enable();
+                return;
+            }
+
+            TaskAnswer answer = new TaskPrompt(reason)
+            {
+                Commands = [Language._TryAgain, Language.CommandOpenConnectionFile, string.Format(Language.CommandExitProgram, Application.ProductName)],
+                Icon = MessageBoxIcon.Warning
+            }.Show();
+            switch (answer.Command)
+            {
+                case 0:
+                    LoadConnections(withDialog);
+                    return;
+                case 1:
+                    LoadConnections(true);
+                    return;
+                default:
+                    Application.Exit();
+                    return;
             }
         }
 

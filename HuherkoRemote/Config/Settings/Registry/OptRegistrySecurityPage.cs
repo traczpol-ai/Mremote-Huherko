@@ -23,6 +23,21 @@ namespace HuherkoRemote.Config.Settings.Registry
         public WinRegistryEntry<bool> UseDpapiProtection { get; private set; }
 
         /// <summary>
+        /// Specifies whether Windows Hello may unlock the master password on this computer.
+        /// </summary>
+        public WinRegistryEntry<bool> UseWindowsHello { get; private set; }
+
+        /// <summary>
+        /// Specifies whether the program asks for the master password again after the computer was locked.
+        /// </summary>
+        public WinRegistryEntry<bool> LockWithComputer { get; private set; }
+
+        /// <summary>
+        /// Whether an administrator turned on DPAPI for the connections file. Only then a file may be without a master password.
+        /// </summary>
+        internal static bool IsDpapiEnforced { get; private set; }
+
+        /// <summary>
         /// Specifies the encryption engine used for encryption.
         /// </summary>
         public WinRegistryEntry<string> EncryptionEngine { get; private set; }
@@ -54,6 +69,8 @@ namespace HuherkoRemote.Config.Settings.Registry
         {
             EncryptCompleteConnectionsFile = new WinRegistryEntry<bool>(hive, subKey, nameof(EncryptCompleteConnectionsFile)).ReadPolicy();
             UseDpapiProtection = new WinRegistryEntry<bool>(hive, subKey, nameof(UseDpapiProtection)).ReadPolicy();
+            UseWindowsHello = new WinRegistryEntry<bool>(hive, subKey, nameof(UseWindowsHello)).ReadPolicy();
+            LockWithComputer = new WinRegistryEntry<bool>(hive, subKey, nameof(LockWithComputer)).ReadPolicy();
             EncryptionEngine = new WinRegistryEntry<string>(hive, subKey, nameof(EncryptionEngine)).ReadPolicy();
             EncryptionBlockCipherMode = new WinRegistryEntry<string>(hive, subKey, nameof(EncryptionBlockCipherMode)).ReadPolicy();
             EncryptionKeyDerivationIterations = new WinRegistryEntry<int>(hive, subKey, nameof(EncryptionKeyDerivationIterations)).ReadPolicy();
@@ -84,6 +101,7 @@ namespace HuherkoRemote.Config.Settings.Registry
         {
             ApplyEncryptCompleteConnectionsFile();
             ApplyUseDpapiProtection();
+            ApplyMasterPassword();
             ApplyEncryptionEngine();
             ApplyEncryptionBlockCipherMode();
             ApplyEncryptionKeyDerivationIterations();
@@ -95,8 +113,17 @@ namespace HuherkoRemote.Config.Settings.Registry
                 Properties.OptionsSecurityPage.Default.EncryptCompleteConnectionsFile = EncryptCompleteConnectionsFile.Value;
         }
 
+        private void ApplyMasterPassword()
+        {
+            if (UseWindowsHello.IsSet)
+                Properties.OptionsSecurityPage.Default.UseWindowsHello = UseWindowsHello.Value;
+            if (LockWithComputer.IsSet)
+                Properties.OptionsSecurityPage.Default.LockWithComputer = LockWithComputer.Value;
+        }
+
         private void ApplyUseDpapiProtection()
         {
+            IsDpapiEnforced = UseDpapiProtection.IsSet && UseDpapiProtection.Value;
             if (UseDpapiProtection.IsSet)
                 Properties.OptionsSecurityPage.Default.UseDpapiProtection = UseDpapiProtection.Value;
         }

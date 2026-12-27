@@ -3539,4 +3539,125 @@ UWAGA: po zmianie żaden starszy program nie odczyta tej listy, ani starsze wers
 
 W bazie danych zostaną kopie tabel, aby zmianę można było cofnąć. Jeśli zostawisz stare szyfrowanie, wszystko będzie działać jak dotąd. Możesz je zmienić później w Opcje &gt; SQL Server.</value>
   </data>
+  <data name="ErrorMasterPasswordNotVerified" xml:space="preserve">
+    <value>Listy nie udało się poprawnie odczytać po zapisaniu z hasłem głównym.</value>
+  </data>
+  <data name="ErrorSqlMasterPasswordSetByOther" xml:space="preserve">
+    <value>Inny użytkownik właśnie ustawił lub zmienił hasło główne tej listy. Twoje hasło nie zostało zapisane. Poproś o hasło główne i otwórz listę ponownie.</value>
+  </data>
+  <data name="LockWithComputer" xml:space="preserve">
+    <value>Pytaj ponownie o hasło główne po zablokowaniu komputera (otwarte połączenia działają dalej)</value>
+  </data>
+  <data name="MasterPassword" xml:space="preserve">
+    <value>Hasło główne</value>
+  </data>
+  <data name="MasterPasswordChange" xml:space="preserve">
+    <value>Zmień hasło główne</value>
+  </data>
+  <data name="MasterPasswordDeleteCopy" xml:space="preserve">
+    <value>Usuń kopię (nowy plik został poprawnie odczytany)</value>
+  </data>
+  <data name="MasterPasswordDone" xml:space="preserve">
+    <value>{0}: ustawiono hasło główne.</value>
+  </data>
+  <data name="MasterPasswordDoneDatabase" xml:space="preserve">
+    <value>Od teraz każdy, kto korzysta z tej listy, potrzebuje hasła głównego. Kopia listy z tym samym hasłem głównym jest w pliku:
+{0}
+
+Przechowuj hasło główne w bezpiecznym miejscu. Bez niego nikt nie odczyta zapisanych haseł.</value>
+  </data>
+  <data name="MasterPasswordDoneFile" xml:space="preserve">
+    <value>Plik w dotychczasowej postaci zachowano jako:
+{0}
+
+Hasła w tej kopii i we wcześniejszych kopiach zapasowych nadal nie są chronione: każdy, kto je zdobędzie, może je odczytać.
+
+Przechowuj hasło główne w bezpiecznym miejscu. Bez niego nikt nie odczyta zapisanych haseł.</value>
+  </data>
+  <data name="MasterPasswordIsDefault" xml:space="preserve">
+    <value>To jest hasło domyślne, które każdy może sprawdzić. Wybierz inne.</value>
+  </data>
+  <data name="MasterPasswordKeepCopy" xml:space="preserve">
+    <value>Zostaw kopię</value>
+  </data>
+  <data name="MasterPasswordNeeded" xml:space="preserve">
+    <value>Ten program wymaga hasła głównego</value>
+  </data>
+  <data name="MasterPasswordNeededDatabase" xml:space="preserve">
+    <value>Lista połączeń „{0}” go nie ma. Jej hasła są zaszyfrowane kluczem domyślnym, który każdy może sprawdzić.
+
+Ustaw teraz hasło główne. Od tej chwili będzie potrzebne każdemu, kto korzysta z tej wspólnej listy, w tym lub innym programie, dlatego najpierw je uzgodnijcie. Wcześniej powstanie kopia listy.
+
+Jeśli go nie ustawisz, lista pozostanie bez zmian i nie zostanie otwarta.</value>
+  </data>
+  <data name="MasterPasswordNeededFile" xml:space="preserve">
+    <value>Lista połączeń „{0}” go nie ma. Mogła być chroniona tylko kluczem domyślnym, który każdy może sprawdzić, albo tylko Twoim kontem Windows.
+
+Ustaw teraz hasło główne. Połączenia i hasła zostaną zachowane, a wcześniej powstanie kopia pliku. Starsze programy nie otworzą potem tego pliku.
+
+Jeśli go nie ustawisz, plik pozostanie bez zmian i nie zostanie otwarty.</value>
+  </data>
+  <data name="MasterPasswordNeededNew" xml:space="preserve">
+    <value>Chroni ono hasła połączeń, które zapiszesz. Program pyta o nie przy każdym uruchomieniu.</value>
+  </data>
+  <data name="MasterPasswordNotNow" xml:space="preserve">
+    <value>Nie teraz: zamknij listę bez zmian</value>
+  </data>
+  <data name="MasterPasswordNotSaved" xml:space="preserve">
+    <value>Nie udało się zapisać listy „{0}” z hasłem głównym.</value>
+  </data>
+  <data name="MasterPasswordNotSavedContent" xml:space="preserve">
+    <value>Zapisana lista jest taka jak wcześniej, bez hasła głównego. Możesz korzystać z połączeń. Program spróbuje ponownie przy następnym zapisie.</value>
+  </data>
+  <data name="MasterPasswordOnlyChange" xml:space="preserve">
+    <value>Hasła głównego nie można wyłączyć. Możesz je zmienić.</value>
+  </data>
+  <data name="MasterPasswordReadOnly" xml:space="preserve">
+    <value>Lista „{0}” nie ma hasła głównego i nie można jej zmienić.</value>
+  </data>
+  <data name="MasterPasswordReadOnlyContent" xml:space="preserve">
+    <value>Lista jest tylko do odczytu, więc nie można ustawić hasła głównego. Jej hasła są zaszyfrowane kluczem domyślnym, który każdy może sprawdzić. Lista zostanie otwarta, ale nic nie będzie w niej zapisywane.</value>
+  </data>
+  <data name="MasterPasswordRequired" xml:space="preserve">
+    <value>Lista połączeń nie została otwarta, ponieważ nie ma hasła głównego. Niczego nie zmieniono.</value>
+  </data>
+  <data name="MasterPasswordSet" xml:space="preserve">
+    <value>Ustaw hasło główne</value>
+  </data>
+  <data name="SessionLockedContent" xml:space="preserve">
+    <value>Otwarte połączenia działają dalej w tle. Zamknięcie programu je zakończy.</value>
+  </data>
+  <data name="SessionLockedEnterPassword" xml:space="preserve">
+    <value>Wpisz hasło główne</value>
+  </data>
+  <data name="SessionLockedInstruction" xml:space="preserve">
+    <value>Program jest zablokowany.</value>
+  </data>
+  <data name="UseWindowsHello" xml:space="preserve">
+    <value>Proponuj Windows Hello do odblokowania hasła głównego na tym komputerze</value>
+  </data>
+  <data name="WarningNotSavedWithoutMasterPassword" xml:space="preserve">
+    <value>Połączenia nie zostały zapisane, ponieważ lista nie ma hasła głównego.</value>
+  </data>
+  <data name="WindowsHelloFailed" xml:space="preserve">
+    <value>Nie skonfigurowano Windows Hello. Program nadal będzie pytać o hasło główne.</value>
+  </data>
+  <data name="WindowsHelloOffer" xml:space="preserve">
+    <value>Odblokowywać odtąd przez Windows Hello?</value>
+  </data>
+  <data name="WindowsHelloOfferContent" xml:space="preserve">
+    <value>Na tym komputerze twarz, odcisk palca lub PIN mogą zastąpić wpisywanie hasła głównego. Hasło główne nadal obowiązuje. Będzie potrzebne na innych komputerach, w sesjach pulpitu zdalnego i po zresetowaniu Windows Hello.</value>
+  </data>
+  <data name="WindowsHelloOfferNever" xml:space="preserve">
+    <value>Zawsze pytaj o hasło główne</value>
+  </data>
+  <data name="WindowsHelloOfferYes" xml:space="preserve">
+    <value>Używaj Windows Hello</value>
+  </data>
+  <data name="WindowsHelloUsePassword" xml:space="preserve">
+    <value>Wpisz zamiast tego hasło główne</value>
+  </data>
+  <data name="WindowsHelloWaiting" xml:space="preserve">
+    <value>Potwierdź swoją tożsamość w Windows Hello.</value>
+  </data>
 </root>

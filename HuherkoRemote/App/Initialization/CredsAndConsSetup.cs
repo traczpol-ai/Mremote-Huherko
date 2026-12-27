@@ -2,6 +2,7 @@
 using System.Runtime.Versioning;
 using HuherkoRemote.Config.Connections;
 using HuherkoRemote.Properties;
+using HuherkoRemote.Security.MasterPassword;
 
 namespace HuherkoRemote.App.Initialization
 {
@@ -10,6 +11,7 @@ namespace HuherkoRemote.App.Initialization
     {
         public void LoadCredsAndCons()
         {
+            Runtime.ConnectionsService.MasterPassword = MasterPasswordGate.ForApplication();
             new SaveConnectionsOnEdit(Runtime.ConnectionsService);
 
             if (Properties.App.Default.FirstStart && !Properties.OptionsBackupPage.Default.LoadConsFromCustomLocation && !File.Exists(Runtime.ConnectionsService.GetStartupConnectionFileName()))
@@ -21,6 +23,7 @@ namespace HuherkoRemote.App.Initialization
                 Runtime.TryInitializeUserProfile();
 
             Runtime.LoadConnections();
+            SessionLock.Start();
         }
     }
 }
