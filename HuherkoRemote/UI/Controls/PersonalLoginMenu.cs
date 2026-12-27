@@ -53,8 +53,10 @@ namespace HuherkoRemote.UI.Controls
 
         public void Update(ConnectionInfo node)
         {
-            Login.Visible = PersonalLogins.DatabaseOf(node) != null;
-            _forget.Enabled = Login.Visible && PersonalLogins.IsRememberedFor(node);
+            // Not read back from the item: it is not visible before the menu is.
+            bool hasPersonalLogins = PersonalLogins.DatabaseOf(node) != null;
+            Login.Visible = hasPersonalLogins;
+            _forget.Enabled = hasPersonalLogins && PersonalLogins.IsRememberedFor(node);
             Mode.Visible = Runtime.ConnectionsService.UsingDatabase && node is RootNodeInfo { Type: RootNodeType.Connection };
             Mode.Enabled = !OptionsDBsPage.Default.SQLReadOnly;
         }
