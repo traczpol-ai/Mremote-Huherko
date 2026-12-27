@@ -89,7 +89,7 @@ namespace HuherkoRemote.UI.Forms
             };
         }
 
-        public LoginAnswer Answer => new(
+        public LoginAnswer GetAnswer() => new(
             new PersonalLogin(txtUsername.Text.Trim(), txtDomain.Text.Trim(), txtPassword.Text), chkRemember.Checked);
 
         // Apply the dark/light title bar before the window is shown to avoid a white flash.

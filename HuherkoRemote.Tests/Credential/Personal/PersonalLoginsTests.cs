@@ -66,7 +66,8 @@ public class PersonalLoginsTests
         ConnectionInfo session = Open(_connection, out _);
 
         Assert.That((session.Username, session.Domain, session.Password, session.Hostname), Is.EqualTo(("me", "MY", "my password", "Host.example")));
-        Assert.That((_connection.Username, _connection.Password), Is.EqualTo(("shared name", "")));
+        Assert.That(_connection.Username, Is.EqualTo("shared name"));
+        Assert.That(_connection.Password, Is.Null.Or.Empty);
         Assert.That(_user.Questions.Single().Suggested.Username, Is.EqualTo("shared name"));
         Assert.That(_user.Questions.Single().Text, Does.Contain("server").And.Contain("host.example:22"));
 

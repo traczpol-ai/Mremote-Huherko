@@ -19,7 +19,7 @@ namespace HuherkoRemote.Credential.Personal
         public LoginAnswer Ask(LoginQuestion question)
         {
             using FrmLogin form = new(question);
-            return form.ShowDialog() == DialogResult.OK ? form.Answer : null;
+            return form.ShowDialog() == DialogResult.OK ? form.GetAnswer() : null;
         }
 
         public DestinationAnswer Confirm(string connection, string destination, string login)

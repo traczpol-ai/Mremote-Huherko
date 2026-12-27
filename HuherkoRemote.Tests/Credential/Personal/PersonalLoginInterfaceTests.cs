@@ -92,7 +92,7 @@ public class PersonalLoginInterfaceTests
         form.txtPassword.Text = " with spaces ";
         form.chkRemember.Checked = true;
 
-        LoginAnswer answer = form.Answer;
+        LoginAnswer answer = form.GetAnswer();
         Assert.That((answer.Login.Username, answer.Login.Password, answer.Remember), Is.EqualTo(("me", " with spaces ", true)));
         form.Close();
     }
