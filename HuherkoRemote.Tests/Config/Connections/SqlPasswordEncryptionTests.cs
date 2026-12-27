@@ -186,6 +186,32 @@ public abstract class SqlPasswordEncryptionTests
         Assert.That(Connections(LoadTree(password)).Single().Password, Is.EqualTo("changed"));
     }
 
+    /// <summary>The fourth number of the version must neither hinder the change nor get lost by it.</summary>
+    [Test]
+    public void AListWithLoginsOfEveryUserCanGetTheStrongerEncryption()
+    {
+        using PersonalLoginsSandbox user = new();
+        MakeEarlierList(null, Connection("old"));
+        using (IDatabaseConnector connector = DatabaseConnectorFactory.DatabaseConnectorFromSettings())
+        {
+            connector.Connect();
+            SqlPersonalLogins.TurnOn(connector, false);
+            Assert.That(SqlEncryptionUpgrade.IsPossible(connector), Is.True);
+            Assert.That(SqlEncryptionUpgrade.Run(connector, Key(null)), Is.Not.Empty);
+        }
+
+        ConnectionTreeModel tree = LoadTree(null);
+        Assert.That(Root(tree).PersonalLoginsDatabaseId, Is.Not.Null);
+        List<string> secrets = StoredSecrets();
+        Assert.That(secrets, Has.Count.EqualTo(4).And.All.StartsWith("v2:"));
+
+        Connections(tree).Single().Description = "changed";
+        Save(tree);
+
+        Assert.That(StoredSecrets(), Is.EqualTo(secrets));
+        Assert.That(Scalar("SELECT ConfVersion FROM tblRoot"), Is.EqualTo(SqlDatabaseVersionVerifier.VersionFor(true).ToString()));
+    }
+
     [Test]
     public void TablesOf331GetTheColumnsButKeepTheEncryption()
     {
