@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using System.Windows.Forms;
+using HuherkoRemote.UI.Controls;
 using HuherkoRemote.UI.Controls.ModelList;
 using HuherkoRemote.App;
 using HuherkoRemote.Config.Settings;
@@ -20,6 +21,7 @@ namespace HuherkoRemote.UI.Window
         private readonly ExternalAppsSaver _externalAppsSaver;
         private readonly ThemeManager _themeManager;
         private readonly FullyObservableCollection<ExternalTool> _currentlySelectedExternalTools;
+        private readonly VariableCompletion[] _variableCompletions;
 
         public ExternalToolsWindow()
         {
@@ -40,6 +42,7 @@ namespace HuherkoRemote.UI.Window
                 new ExternalToolCategoryGroupKey(((ExternalTool)row).Category);
             CategoryColumnHeader.GroupKeyToTitleConverter = key =>
                 ((ExternalToolCategoryGroupKey)key).DisplayName;
+            _variableCompletions = [new(FilenameTextBox), new(ArgumentsCheckBox), new(WorkingDirTextBox)];
         }
 
 
@@ -198,6 +201,8 @@ namespace HuherkoRemote.UI.Window
             _externalAppsSaver.Save(Runtime.ExternalToolsService.ExternalTools);
             _themeManager.ThemeChanged -= ApplyTheme;
             _currentlySelectedExternalTools.CollectionUpdated -= CurrentlySelectedExternalToolsOnCollectionUpdated;
+            foreach (VariableCompletion completion in _variableCompletions)
+                completion.Dispose();
         }
 
         private void NewTool_Click(object sender, EventArgs e)

@@ -87,6 +87,7 @@ Filename
 Arguments
    Sometimes also called switches and parameters. This is where you tell the application in the previous (filename) input what to run.
    And also which variables from Huherko Remote to use for the arguments.
+   Type ``%`` to see the variables; Tab or Enter inserts the chosen one.
 
    **For Example:**
 
