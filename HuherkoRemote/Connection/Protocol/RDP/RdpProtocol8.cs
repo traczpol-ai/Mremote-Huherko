@@ -181,7 +181,7 @@ namespace HuherkoRemote.Connection.Protocol.RDP
             if (InterfaceControl == null) return;
 
             // Store the pending size
-            _pendingResizeSize = InterfaceControl.Size;
+            _pendingResizeSize = InterfaceControl.ClientSize;
             _hasPendingResize = true;
 
             // Reset the timer (this delays the resize if called repeatedly)
@@ -298,14 +298,14 @@ namespace HuherkoRemote.Connection.Protocol.RDP
 
             try
             {
-                // Use InterfaceControl.Size instead of Control.Size because Control may be docked
+                // Use InterfaceControl.ClientSize instead of Control.Size because Control may be docked
                 // and not reflect the actual available space
                 Size size = Fullscreen
                     ? Screen.FromControl(Control).Bounds.Size
-                    : InterfaceControl.Size;
+                    : InterfaceControl.ClientSize;
 
                 Runtime.MessageCollector.AddMessage(MessageClass.DebugMsg,
-                    $"Calling UpdateSessionDisplaySettings({size.Width}, {size.Height}) for '{connectionInfo.Hostname}' (Control.Size={Control.Size}, InterfaceControl.Size={InterfaceControl.Size})");
+                    $"Calling UpdateSessionDisplaySettings({size.Width}, {size.Height}) for '{connectionInfo.Hostname}' (Control.Size={Control.Size}, InterfaceControl.ClientSize={InterfaceControl.ClientSize})");
 
                 UpdateSessionDisplaySettings((uint)size.Width, (uint)size.Height);
 
@@ -332,7 +332,7 @@ namespace HuherkoRemote.Connection.Protocol.RDP
                 return false;
 
             Runtime.MessageCollector?.AddMessage(MessageClass.DebugMsg,
-                $"DoResizeControl - Before: Control.Size={Control.Size}, InterfaceControl.Size={InterfaceControl.Size}, Control.Dock={Control.Dock}");
+                $"DoResizeControl - Before: Control.Size={Control.Size}, InterfaceControl.ClientSize={InterfaceControl.ClientSize}, Control.Dock={Control.Dock}");
 
             // If control is docked, we need to temporarily undock it, resize it, then redock it
             // because WinForms ignores Size assignments on docked controls
@@ -343,9 +343,9 @@ namespace HuherkoRemote.Connection.Protocol.RDP
                 Control.Dock = DockStyle.None;
             }
 
-            Control.Location = InterfaceControl.Location;
+            Control.Location = Point.Empty;
 
-            if (Control.Size == InterfaceControl.Size || InterfaceControl.Size == Size.Empty)
+            if (Control.Size == InterfaceControl.ClientSize || InterfaceControl.ClientSize == Size.Empty)
             {
                 // Restore docking if we changed it
                 if (wasDocked)
@@ -354,11 +354,11 @@ namespace HuherkoRemote.Connection.Protocol.RDP
                 }
 
                 Runtime.MessageCollector?.AddMessage(MessageClass.DebugMsg,
-                    $"DoResizeControl - Skipped: Sizes already match or InterfaceControl.Size is empty");
+                    $"DoResizeControl - Skipped: Sizes already match or InterfaceControl.ClientSize is empty");
                 return false;
             }
 
-            Control.Size = InterfaceControl.Size;
+            Control.Size = InterfaceControl.ClientSize;
 
             // Restore docking
             if (wasDocked)

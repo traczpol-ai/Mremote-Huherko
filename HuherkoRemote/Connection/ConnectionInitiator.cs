@@ -164,6 +164,7 @@ namespace HuherkoRemote.Connection
                         return;
                     }
 
+                    puttyBaseSshTunnel.IsSshTunnel = true;
                     SetConnectionFormEventHandlers(protocolSshTunnel, connectionForm);
                     SetConnectionEventHandlers(protocolSshTunnel);
                     connectionContainer = SetConnectionContainer(connectionInfo, connectionForm, targetPane, targetContentIndex);

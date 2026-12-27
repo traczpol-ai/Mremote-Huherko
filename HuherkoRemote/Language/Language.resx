@@ -1925,6 +1925,9 @@ If you run into such an error, please create a new connection file!</value>
   <data name="ShowLogonInfoOnTabs" xml:space="preserve">
     <value>Show logon information on tab names</value>
   </data>
+  <data name="UseTerminalTitleForTabs" xml:space="preserve">
+    <value>Add the title of the terminal to the tab name (SSH, Telnet)</value>
+  </data>
   <data name="ShowProtocolOnTabs" xml:space="preserve">
     <value>Show protocols on tab names</value>
   </data>

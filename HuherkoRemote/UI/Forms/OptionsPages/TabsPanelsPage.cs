@@ -48,6 +48,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             chkCreateEmptyPanelOnStart.Text = Language.CreateEmptyPanelOnStartUp;
             chkBindConnectionsAndConfigPanels.Text = Language.BindConnectionsAndConfigPanels;
             chkSendToScreenRdpFullscreen.Text = Language.SendToScreenUsesRdpFullscreen;
+            chkUseTerminalTitleForTabs.Text = Language.UseTerminalTitleForTabs;
             lblPanelName.Text = $@"{Language.PanelName}:";
 
             lblRegistrySettingsUsedInfo.Text = Language.OptionsCompanyPolicyMessage;
@@ -80,6 +81,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             chkCreateEmptyPanelOnStart.Checked = Properties.OptionsTabsPanelsPage.Default.CreateEmptyPanelOnStartUp;
             chkBindConnectionsAndConfigPanels.Checked = Properties.OptionsTabsPanelsPage.Default.BindConnectionsAndConfigPanels;
             chkSendToScreenRdpFullscreen.Checked = Properties.OptionsTabsPanelsPage.Default.SendToScreenRdpFullscreen;
+            chkUseTerminalTitleForTabs.Checked = Properties.OptionsTabsPanelsPage.Default.UseTerminalTitleForTabs;
             txtBoxPanelName.Text = Properties.OptionsTabsPanelsPage.Default.StartUpPanelName;
             UpdatePanelNameTextBox();
         }
@@ -113,6 +115,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             Properties.OptionsTabsPanelsPage.Default.CreateEmptyPanelOnStartUp = chkCreateEmptyPanelOnStart.Checked;
             Properties.OptionsTabsPanelsPage.Default.BindConnectionsAndConfigPanels = chkBindConnectionsAndConfigPanels.Checked;
             Properties.OptionsTabsPanelsPage.Default.SendToScreenRdpFullscreen = chkSendToScreenRdpFullscreen.Checked;
+            Properties.OptionsTabsPanelsPage.Default.UseTerminalTitleForTabs = chkUseTerminalTitleForTabs.Checked;
             Properties.OptionsTabsPanelsPage.Default.StartUpPanelName = txtBoxPanelName.Text;
         }
 
@@ -161,6 +164,9 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             if (pageRegSettingsInstance.BindConnectionsAndConfigPanels.IsSet)
                 DisableControl(chkBindConnectionsAndConfigPanels);
 
+            if (pageRegSettingsInstance.UseTerminalTitleForTabs.IsSet)
+                DisableControl(chkUseTerminalTitleForTabs);
+
             // Updates the visibility of the information label indicating whether registry settings are used.
             lblRegistrySettingsUsedInfo.Visible = ShowRegistrySettingsUsedInfo();
         }
@@ -178,7 +184,8 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
                 || pageRegSettingsInstance.AlwaysShowPanelSelectionDlg.IsSet
                 || pageRegSettingsInstance.CreateEmptyPanelOnStartUp.IsSet
                 || pageRegSettingsInstance.StartUpPanelName.IsSet
-                || pageRegSettingsInstance.BindConnectionsAndConfigPanels.IsSet;
+                || pageRegSettingsInstance.BindConnectionsAndConfigPanels.IsSet
+                || pageRegSettingsInstance.UseTerminalTitleForTabs.IsSet;
         }
 
         private void UpdatePanelNameTextBox()

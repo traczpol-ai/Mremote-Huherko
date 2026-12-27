@@ -53,6 +53,11 @@ namespace HuherkoRemote.Config.Settings.Registry
         /// </summary>
         public WinRegistryEntry<bool> BindConnectionsAndConfigPanels { get; private set; }
 
+        /// <summary>
+        /// Specifies whether the title of the terminal is added to the names of tabs.
+        /// </summary>
+        public WinRegistryEntry<bool> UseTerminalTitleForTabs { get; private set; }
+
         public OptRegistryTabsPanelsPage()
         {
             RegistryHive hive = WindowsRegistryInfo.Hive;
@@ -67,6 +72,7 @@ namespace HuherkoRemote.Config.Settings.Registry
             CreateEmptyPanelOnStartUp = new WinRegistryEntry<bool>(hive, subKey, nameof(CreateEmptyPanelOnStartUp)).ReadPolicy();
             StartUpPanelName = new WinRegistryEntry<string>(hive, subKey, nameof(StartUpPanelName)).ReadPolicy();
             BindConnectionsAndConfigPanels = new WinRegistryEntry<bool>(hive, subKey, nameof(BindConnectionsAndConfigPanels)).ReadPolicy();
+            UseTerminalTitleForTabs = new WinRegistryEntry<bool>(hive, subKey, nameof(UseTerminalTitleForTabs)).ReadPolicy();
 
             SetupValidation();
             Apply();
@@ -94,6 +100,13 @@ namespace HuherkoRemote.Config.Settings.Registry
             ApplyCreateEmptyPanelOnStartUp();
             ApplyStartUpPanelName();
             ApplyBindConnectionsAndConfigPanels();
+            ApplyUseTerminalTitleForTabs();
+        }
+
+        private void ApplyUseTerminalTitleForTabs()
+        {
+            if (UseTerminalTitleForTabs.IsSet)
+                Properties.OptionsTabsPanelsPage.Default.UseTerminalTitleForTabs = UseTerminalTitleForTabs.Value;
         }
 
         private void ApplyAlwaysShowPanelTabs()

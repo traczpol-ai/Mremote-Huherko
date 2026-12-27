@@ -7809,6 +7809,15 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add the title of the terminal to the tab name (SSH, Telnet).
+        /// </summary>
+        internal static string UseTerminalTitleForTabs {
+            get {
+                return ResourceManager.GetString("UseTerminalTitleForTabs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Show protocols on tab names.
         /// </summary>
         internal static string ShowProtocolOnTabs {

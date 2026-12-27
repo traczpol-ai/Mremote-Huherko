@@ -1860,6 +1860,9 @@ Jeśli napotkasz na taki błąd, należy utworzyć nowy plik połączenia!</valu
   <data name="ShowLogonInfoOnTabs" xml:space="preserve">
     <value>Pokaż informacje logowania na karcie nazwy</value>
   </data>
+  <data name="UseTerminalTitleForTabs" xml:space="preserve">
+    <value>Dodaj tytuł terminala do nazwy karty (SSH, Telnet)</value>
+  </data>
   <data name="ShowProtocolOnTabs" xml:space="preserve">
     <value>Pokaż nazwy protokołów na kartach</value>
   </data>

@@ -6,6 +6,7 @@ using HuherkoRemote.Tools;
 using HuherkoRemote.Tools.Cmdline;
 using HuherkoRemote.Tree.Root;
 using HuherkoRemote.UI;
+using HuherkoRemote.UI.Tabs;
 using Microsoft.Win32;
 using System;
 using System.Diagnostics;
@@ -32,6 +33,7 @@ namespace HuherkoRemote.Connection.Protocol
     {
         private const int IDM_RECONF = 0x50; // PuTTY Settings Menu ID
         private bool _isPuttyNg;
+        private TerminalTitleOnTab _terminalTitle;
         private readonly DisplayProperties _display = new();
         private Panel? _puttyContainerPanel; // Panel to hold PuTTY with margins
         private string? _temporaryPrivateKeyPath;
@@ -47,6 +49,11 @@ namespace HuherkoRemote.Connection.Protocol
         protected Putty_SSHVersion PuttySSHVersion { private get; set; }
 
         public IntPtr PuttyHandle { get; set; }
+
+        /// <summary>
+        /// The session only carries another connection, whose tab it is in.
+        /// </summary>
+        internal bool IsSshTunnel { get; set; }
 
         private Process? PuttyProcess { get; set; }
 
@@ -689,6 +696,7 @@ namespace HuherkoRemote.Connection.Protocol
 
                 Resize(this, new EventArgs());
                 base.Connect();
+                ShowTerminalTitleOnTab();
                 return true;
             }
             catch (Exception ex)
@@ -700,6 +708,13 @@ namespace HuherkoRemote.Connection.Protocol
             {
                 CleanupTemporaryPrivateKey();
             }
+        }
+
+        private void ShowTerminalTitleOnTab()
+        {
+            if (IsSshTunnel || PuttyHandle == IntPtr.Zero || !Properties.OptionsTabsPanelsPage.Default.UseTerminalTitleForTabs) return;
+            if (InterfaceControl.Parent is ConnectionTab tab)
+                _terminalTitle = new TerminalTitleOnTab(tab, PuttyHandle);
         }
 
         public override void Focus()
@@ -742,6 +757,8 @@ namespace HuherkoRemote.Connection.Protocol
 
         public override void Close()
         {
+            _terminalTitle?.Dispose();
+            _terminalTitle = null;
             StopServingSshOtp();
             CleanupTemporaryPrivateKey();
             CleanupEmbeddedPutty();
