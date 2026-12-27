@@ -2,6 +2,7 @@
 using HuherkoRemote.Connection.Protocol;
 using System;
 using System.Drawing;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using HuherkoRemote.UI.Tabs;
 using WeifenLuo.WinFormsUI.Docking;
@@ -20,6 +21,8 @@ namespace HuherkoRemote.Connection
         // in case the connection is through a SSH tunnel the Info of the SSHTunnelConnection is also saved for reference in log messages etc.
         public ConnectionInfo SSHTunnelInfo { get; set; }
 
+        internal const int FrameWidth = 4;
+        private readonly ConnectionFrameColor _frameColor;
 
         public InterfaceControl(Control parent, ProtocolBase protocol, ConnectionInfo info)
         {
@@ -27,17 +30,13 @@ namespace HuherkoRemote.Connection
             {
                 Protocol = protocol;
                 Info = info;
+                // Read once, because the width of the frame is reserved when the window is made
+                _frameColor = info?.ConnectionFrameColor ?? ConnectionFrameColor.None;
                 Parent = parent;
                 Location = new Point(0, 0);
                 Size = Parent.Size;
                 Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Top;
                 InitializeComponent();
-                
-                // Enable custom painting for border
-                this.Paint += InterfaceControl_Paint;
-                
-                // Set padding to prevent content from covering the frame border
-                UpdatePaddingForFrameColor();
             }
             catch (Exception ex)
             {
@@ -47,42 +46,60 @@ namespace HuherkoRemote.Connection
             }
         }
 
-        private void InterfaceControl_Paint(object sender, PaintEventArgs e)
+        /// <summary>
+        /// The frame is not part of the client area. Inside the client area the window of the session, which
+        /// fills it, covered the frame.
+        /// </summary>
+        protected override void WndProc(ref Message m)
         {
-            // Draw colored border based on ConnectionFrameColor property
-            if (Info?.ConnectionFrameColor != null && Info.ConnectionFrameColor != ConnectionFrameColor.None)
+            base.WndProc(ref m);
+            if (_frameColor == ConnectionFrameColor.None) return;
+
+            switch (m.Msg)
             {
-                Color frameColor = GetFrameColor(Info.ConnectionFrameColor);
-                int borderWidth = 4; // 4 pixel border for visibility
-                
-                using (Pen pen = new Pen(frameColor, borderWidth))
-                {
-                    // Draw border inside the control bounds
-                    Rectangle rect = new Rectangle(
-                        borderWidth / 2,
-                        borderWidth / 2,
-                        this.Width - borderWidth,
-                        this.Height - borderWidth
-                    );
-                    e.Graphics.DrawRectangle(pen, rect);
-                }
+                case NativeMethods.WM_NCCALCSIZE:
+                    // Both forms of the message begin with the rectangle that becomes the client area
+                    ClientEdges edges = Marshal.PtrToStructure<ClientEdges>(m.LParam);
+                    if (edges.Right - edges.Left <= 2 * FrameWidth || edges.Bottom - edges.Top <= 2 * FrameWidth) return;
+                    edges.Left += FrameWidth;
+                    edges.Top += FrameWidth;
+                    edges.Right -= FrameWidth;
+                    edges.Bottom -= FrameWidth;
+                    Marshal.StructureToPtr(edges, m.LParam, false);
+                    break;
+                case NativeMethods.WM_NCPAINT:
+                    PaintFrame();
+                    break;
             }
         }
 
-        private void UpdatePaddingForFrameColor()
+        private void PaintFrame()
         {
-            // Add padding to prevent content from covering the frame border
-            if (Info?.ConnectionFrameColor != null && Info.ConnectionFrameColor != ConnectionFrameColor.None)
+            IntPtr deviceContext = NativeMethods.GetWindowDC(Handle);
+            if (deviceContext == IntPtr.Zero) return;
+
+            try
             {
-                int borderWidth = 4; // Must match the border width in InterfaceControl_Paint
-                // Add 2px margin so the border is fully visible and not covered by child controls
-                int padding = borderWidth / 2 + 2;
-                this.Padding = new Padding(padding);
+                using Graphics graphics = Graphics.FromHdc(deviceContext);
+                using SolidBrush brush = new(GetFrameColor(_frameColor));
+                graphics.FillRectangle(brush, 0, 0, Width, FrameWidth);
+                graphics.FillRectangle(brush, 0, Height - FrameWidth, Width, FrameWidth);
+                graphics.FillRectangle(brush, 0, 0, FrameWidth, Height);
+                graphics.FillRectangle(brush, Width - FrameWidth, 0, FrameWidth, Height);
             }
-            else
+            finally
             {
-                this.Padding = new Padding(0);
+                _ = NativeMethods.ReleaseDC(Handle, deviceContext);
             }
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct ClientEdges
+        {
+            public int Left;
+            public int Top;
+            public int Right;
+            public int Bottom;
         }
 
         private Color GetFrameColor(ConnectionFrameColor frameColor)

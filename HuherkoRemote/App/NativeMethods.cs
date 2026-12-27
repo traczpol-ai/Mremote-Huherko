@@ -121,6 +121,15 @@ namespace HuherkoRemote.App
         internal static extern int GetClassName(IntPtr hWnd, StringBuilder lpClassName, int nMaxCount);
 
         [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+        internal static extern int GetWindowText(IntPtr hWnd, StringBuilder lpString, int nMaxCount);
+
+        [DllImport("user32.dll")]
+        internal static extern IntPtr GetWindowDC(IntPtr hWnd);
+
+        [DllImport("user32.dll")]
+        internal static extern int ReleaseDC(IntPtr hWnd, IntPtr hDC);
+
+        [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
         internal static extern int GetDlgCtrlID(IntPtr hwndCtl);
 
         [DllImport("user32", ExactSpelling = true, CharSet = CharSet.Ansi, SetLastError = true)]
@@ -464,6 +473,16 @@ namespace HuherkoRemote.App
         /// Sent to a window whose size, position, or place in the Z order is about to change as a result of a call to the SetWindowPos function or another window-management function.
         /// </summary>
         public const int WM_WINDOWPOSCHANGING = 0x46;
+
+        /// <summary>
+        /// Sent when the size and position of a window's client area must be calculated.
+        /// </summary>
+        public const int WM_NCCALCSIZE = 0x83;
+
+        /// <summary>
+        /// Sent to a window when its frame must be painted.
+        /// </summary>
+        public const int WM_NCPAINT = 0x85;
 
         /// <summary>
         /// Sent to a window whose size, position, or place in the Z order has changed as a result of a call to the SetWindowPos function or another window-management function.
