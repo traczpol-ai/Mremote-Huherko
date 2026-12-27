@@ -24,7 +24,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
     internal static class SqlPersonalLogins
     {
         internal const string TableName = "tblHuherkoSettings";
-        internal const string BackupPrefix = "tblCons_backup_";
+        internal const string BackupPrefix = "tblCons_shared_";
 
         private const string DatabaseId = "DatabaseId";
         private const string Logins = "Logins";
