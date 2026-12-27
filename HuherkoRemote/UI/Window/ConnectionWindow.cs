@@ -33,6 +33,9 @@ namespace HuherkoRemote.UI.Window
     {
         internal const string SshTransferPluginId = "mRp.SshTransfer";
 
+        // A protocol reports its end from another thread, also while this window is closing
+        private readonly UiThread _uiThread = new();
+
         private VisualStudioToolStripExtender _vsToolStripExtender;
         private readonly ToolStripRenderer _toolStripProfessionalRenderer = new ToolStripProfessionalRenderer();
         private static readonly Font GeneralPanelHeaderFont = new(SystemFonts.MessageBoxFont.FontFamily, SystemFonts.MessageBoxFont.Size + 2f, FontStyle.Bold);
@@ -989,18 +992,17 @@ namespace HuherkoRemote.UI.Window
             if (IsDisposed || Disposing || !IsHandleCreated) return;
             tabPage.protocolClose = true;
 
-            if (InvokeRequired)
-            {
-                BeginInvoke(new Action(() =>
-                {
-                    if (tabPage.Disposing || tabPage.IsDisposed) return;
-                    tabPage.Close();
-                }));
-            }
-            else
+            if (_uiThread.IsCurrent)
             {
                 tabPage.Close();
+                return;
             }
+
+            _uiThread.Post(() =>
+            {
+                if (tabPage.Disposing || tabPage.IsDisposed) return;
+                tabPage.Close();
+            });
         }
 
         #endregion

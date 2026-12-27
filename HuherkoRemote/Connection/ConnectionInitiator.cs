@@ -22,13 +22,21 @@ namespace HuherkoRemote.Connection
     public class ConnectionInitiator : IConnectionInitiator
     {
         private readonly PanelAdder _panelAdder = new();
+        // Every protocol removes itself from its own thread when it closes, so several can do that at once
         private readonly List<string> _activeConnections = [];
 
         // The tabs of connections that are still being opened, before their protocol is attached, with the
         // connection from the tree that each one opens
         private readonly Dictionary<ConnectionTab, ConnectionInfo> _openingTabs = new();
 
-        public IEnumerable<string> ActiveConnections => _activeConnections;
+        public IEnumerable<string> ActiveConnections
+        {
+            get
+            {
+                lock (_activeConnections)
+                    return _activeConnections.ToArray();
+            }
+        }
 
         public bool SwitchToOpenConnection(ConnectionInfo connectionInfo)
         {
@@ -277,7 +285,8 @@ namespace HuherkoRemote.Connection
                 }
 
                 connectionInfoOriginal.OpenConnections.Add(newProtocol);
-                _activeConnections.Add(connectionInfo.ConstantID);
+                lock (_activeConnections)
+                    _activeConnections.Add(connectionInfo.ConstantID);
                 FrmMain.Default.SelectedConnection = connectionInfo;
             }
             catch (ConnectionAddressException ex)
@@ -489,7 +498,8 @@ namespace HuherkoRemote.Connection
                 if (openConnections.Contains(prot))
                 {
                     openConnections.Remove(prot);
-                    _activeConnections.Remove(prot.InterfaceControl.Info.ConstantID);
+                    lock (_activeConnections)
+                        _activeConnections.Remove(prot.InterfaceControl.Info.ConstantID);
                 }
 
                 if (prot.InterfaceControl.Info.PostExtApp == "") return;
