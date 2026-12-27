@@ -10,6 +10,7 @@ using HuherkoRemote.Config.Serializers;
 using HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql;
 using HuherkoRemote.Config.Serializers.Versioning;
 using HuherkoRemote.Container;
+using HuherkoRemote.Credential.Personal;
 using HuherkoRemote.Messages;
 using HuherkoRemote.Resources.Language;
 using HuherkoRemote.Security;
@@ -50,6 +51,7 @@ namespace HuherkoRemote.Config.Connections
             SecureString decryptionKey = KeyFor(metaData, null);
             databaseVersionVerifier.VerifyDatabaseVersion(metaData.ConfVersion);
 
+            string personalLoginsDatabaseId = SqlPersonalLogins.ReadDatabaseId(connector);
             System.Data.DataTable dataTable;
             for (int attempt = 1; ; attempt++)
             {
@@ -69,10 +71,12 @@ namespace HuherkoRemote.Config.Connections
                 decryptionKey = KeyFor(metaData, decryptionKey);
             }
 
-            DataTableDeserializer deserializer = new(SqlCryptographyProvider.For(metaData), decryptionKey);
+            DataTableDeserializer deserializer = new(SqlCryptographyProvider.For(metaData), decryptionKey, personalLoginsDatabaseId);
             ConnectionTreeModel connectionTree = deserializer.Deserialize(dataTable);
             ReportUnreadableSecrets(deserializer.UnreadableSecrets);
             ApplyLocalConnectionProperties(connectionTree.RootNodes.First(i => i is RootNodeInfo));
+            if (personalLoginsDatabaseId != null)
+                PersonalLogins.ForgetMissing(connectionTree.RootNodes.OfType<RootNodeInfo>().First());
             DefaultKeyWarning.ForDatabase(connectionTree, App.Runtime.MessageCollector);
             return connectionTree;
         }

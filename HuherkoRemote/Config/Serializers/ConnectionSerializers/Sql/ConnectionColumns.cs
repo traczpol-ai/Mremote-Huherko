@@ -3,6 +3,7 @@ using System.Data;
 using System.Reflection;
 using System.Runtime.Versioning;
 using HuherkoRemote.Connection;
+using HuherkoRemote.Credential.Personal;
 using HuherkoRemote.Security;
 using HuherkoRemote.Tools;
 
@@ -80,13 +81,14 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
         }
 
         /// <param name="encrypt">Gets the column and the value.</param>
-        public static void Write(ConnectionInfo connectionInfo, DataRow row, SaveFilter saveFilter, Func<string, string, string> encrypt)
+        /// <param name="logins">What to write for the logins, see <see cref="SharedLogins.ToSave"/></param>
+        public static void Write(ConnectionInfo connectionInfo, SharedLogins logins, DataRow row, SaveFilter saveFilter, Func<string, string, string> encrypt)
         {
             foreach (PropertyInfo property in Values)
             {
                 object value = property.GetValue(connectionInfo);
                 if (property.Name == Secret)
-                    row[property.Name] = saveFilter.SavePassword ? encrypt(property.Name, value as string ?? "") : "";
+                    row[property.Name] = saveFilter.SavePassword ? encrypt(property.Name, logins.RDGatewayAccessToken ?? "") : "";
                 else
                     row[property.Name] = value is bool ? value : value?.ToString() ?? "";
             }

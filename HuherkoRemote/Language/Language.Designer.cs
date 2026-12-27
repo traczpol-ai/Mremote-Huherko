@@ -9866,5 +9866,330 @@ namespace HuherkoRemote.Resources.Language {
                 return ResourceManager.GetString("EarlierDataNotCopied", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to My login and password.
+        /// </summary>
+        internal static string PersonalLogin {
+            get {
+                return ResourceManager.GetString("PersonalLogin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set or change….
+        /// </summary>
+        internal static string PersonalLoginEdit {
+            get {
+                return ResourceManager.GetString("PersonalLoginEdit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set or change for the RD Gateway….
+        /// </summary>
+        internal static string PersonalLoginEditGateway {
+            get {
+                return ResourceManager.GetString("PersonalLoginEditGateway", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Forget.
+        /// </summary>
+        internal static string PersonalLoginForget {
+            get {
+                return ResourceManager.GetString("PersonalLoginForget", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your own login for "{0}"
+        ///Server: {1}.
+        /// </summary>
+        internal static string PersonalLoginForConnection {
+            get {
+                return ResourceManager.GetString("PersonalLoginForConnection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your own login for the RD Gateway of "{0}"
+        ///Gateway: {1}.
+        /// </summary>
+        internal static string PersonalLoginForGateway {
+            get {
+                return ResourceManager.GetString("PersonalLoginForGateway", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your own login for all connections in "{0}" that have none of their own.
+        /// </summary>
+        internal static string PersonalLoginForFolder {
+            get {
+                return ResourceManager.GetString("PersonalLoginForFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your own login for the RD Gateways of all connections in "{0}" that have none of their own.
+        /// </summary>
+        internal static string PersonalLoginForGatewaysBelow {
+            get {
+                return ResourceManager.GetString("PersonalLoginForGatewaysBelow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remember.
+        /// </summary>
+        internal static string PersonalLoginRemember {
+            get {
+                return ResourceManager.GetString("PersonalLoginRemember", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to It is never written to the shared list. If it is remembered, then only on this computer, protected with your Windows account..
+        /// </summary>
+        internal static string PersonalLoginRememberHelp {
+            get {
+                return ResourceManager.GetString("PersonalLoginRememberHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to It is never written to the shared list. It is remembered only on this computer, protected with your Windows account..
+        /// </summary>
+        internal static string PersonalLoginStoredHelp {
+            get {
+                return ResourceManager.GetString("PersonalLoginStoredHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Send your remembered login to this server?.
+        /// </summary>
+        internal static string PersonalLoginNewServerQuestion {
+            get {
+                return ResourceManager.GetString("PersonalLoginNewServerQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connection: {0}{3}Server: {1}{3}Login: {2}{3}{3}Your login was not used for this server yet: the connection is new, or someone has changed its address in the shared list..
+        /// </summary>
+        internal static string PersonalLoginNewServerDetails {
+            get {
+                return ResourceManager.GetString("PersonalLoginNewServerDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter another login.
+        /// </summary>
+        internal static string PersonalLoginEnterOther {
+            get {
+                return ResourceManager.GetString("PersonalLoginEnterOther", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Send it, this is the right server.
+        /// </summary>
+        internal static string PersonalLoginSend {
+            get {
+                return ResourceManager.GetString("PersonalLoginSend", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to (own login: right-click the connection, My login and password).
+        /// </summary>
+        internal static string PersonalLoginLocked {
+            get {
+                return ResourceManager.GetString("PersonalLoginLocked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to In this database, every user has their own logins. They are kept on the computer of the user and not in the shared list. To set yours, right-click the connection or folder in the tree and choose "My login and password"..
+        /// </summary>
+        internal static string PersonalLoginLockedDescription {
+            get {
+                return ResourceManager.GetString("PersonalLoginLockedDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your remembered logins in {0} could not be read, so you are asked for them again. {1}.
+        /// </summary>
+        internal static string PersonalLoginsUnreadable {
+            get {
+                return ResourceManager.GetString("PersonalLoginsUnreadable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The file is damaged, or it was made with another Windows account or on another computer. It is kept under another name when you have a login remembered again..
+        /// </summary>
+        internal static string PersonalLoginsOtherAccount {
+            get {
+                return ResourceManager.GetString("PersonalLoginsOtherAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your remembered logins could not be changed..
+        /// </summary>
+        internal static string PersonalLoginNotSaved {
+            get {
+                return ResourceManager.GetString("PersonalLoginNotSaved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to In this database, every user has their own logins, but the table tblHuherkoSettings with this setting cannot be read. Ask the administrator of the database for the permission to read it..
+        /// </summary>
+        internal static string PersonalLoginsSettingUnreadable {
+            get {
+                return ResourceManager.GetString("PersonalLoginsSettingUnreadable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The list was not saved: meanwhile someone changed whether the logins in this database are shared. Load the list again and repeat your last change..
+        /// </summary>
+        internal static string ErrorLoginModeChanged {
+            get {
+                return ResourceManager.GetString("ErrorLoginModeChanged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Logins in this database….
+        /// </summary>
+        internal static string LoginMode {
+            get {
+                return ResourceManager.GetString("LoginMode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Should every user have their own logins for the servers in this list?.
+        /// </summary>
+        internal static string LoginModePersonalQuestion {
+            get {
+                return ResourceManager.GetString("LoginModePersonalQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Now the logins in the list are used by everyone. After the change the list stays shared, but every user is asked for their own user name and password. They are kept only on the computer of the user, protected with the Windows account.
+        ///
+        ///This applies to all users of this database. Earlier versions of the program and mRemoteNG still show the list, but cannot save it any more.
+        ///
+        ///The shared passwords are not used then. If they stay in the database, they can be used again after changing back..
+        /// </summary>
+        internal static string LoginModePersonalDetails {
+            get {
+                return ResourceManager.GetString("LoginModePersonalDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change, keep the shared passwords in the database.
+        /// </summary>
+        internal static string LoginModePersonalKeep {
+            get {
+                return ResourceManager.GetString("LoginModePersonalKeep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change and delete the shared passwords from the database.
+        /// </summary>
+        internal static string LoginModePersonalDelete {
+            get {
+                return ResourceManager.GetString("LoginModePersonalDelete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Do not change anything.
+        /// </summary>
+        internal static string LoginModeNoChange {
+            get {
+                return ResourceManager.GetString("LoginModeNoChange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete the shared passwords of all connections from the list?.
+        /// </summary>
+        internal static string LoginModeDeleteQuestion {
+            get {
+                return ResourceManager.GetString("LoginModeDeleteQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Before that, the list is copied to another table in the same database. The user names stay.
+        ///
+        ///Everyone who could open the list may know the passwords. So change them on the servers as well..
+        /// </summary>
+        internal static string LoginModeDeleteDetails {
+            get {
+                return ResourceManager.GetString("LoginModeDeleteDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The shared passwords were deleted from the list..
+        /// </summary>
+        internal static string LoginModeDeleted {
+            get {
+                return ResourceManager.GetString("LoginModeDeleted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The copy of the list with the passwords is the table {0}. Delete that table in the database when you no longer need it.
+        ///
+        ///Change the passwords on the servers as well: everyone who could open the list may know them..
+        /// </summary>
+        internal static string LoginModeDeletedDetails {
+            get {
+                return ResourceManager.GetString("LoginModeDeletedDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Should all users use the logins in the list again?.
+        /// </summary>
+        internal static string LoginModeSharedQuestion {
+            get {
+                return ResourceManager.GetString("LoginModeSharedQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This applies to all users of this database. Passwords that were deleted from the list have to be entered again. The logins that users have on their computers are not used any more, but are not deleted either..
+        /// </summary>
+        internal static string LoginModeSharedDetails {
+            get {
+                return ResourceManager.GetString("LoginModeSharedDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The setting of the database was not changed..
+        /// </summary>
+        internal static string LoginModeFailed {
+            get {
+                return ResourceManager.GetString("LoginModeFailed", resourceCulture);
+            }
+        }
     }
 }

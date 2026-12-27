@@ -3483,6 +3483,121 @@ Zamknij mRemoteNG i spróbuj ponownie. Po anulowaniu program się zakończy, a n
   <data name="MultiSshCommandNotSent" xml:space="preserve">
     <value>Polecenie nie zostało w całości wysłane do sesji {0} i nie naciśnięto tam klawisza Enter. Zanim przejdziesz dalej, sprawdź wiersz poleceń tej sesji.</value>
   </data>
+  <data name="PersonalLogin" xml:space="preserve">
+    <value>Mój login i hasło</value>
+  </data>
+  <data name="PersonalLoginEdit" xml:space="preserve">
+    <value>Ustaw lub zmień…</value>
+  </data>
+  <data name="PersonalLoginEditGateway" xml:space="preserve">
+    <value>Ustaw lub zmień dla bramy RD…</value>
+  </data>
+  <data name="PersonalLoginForget" xml:space="preserve">
+    <value>Zapomnij</value>
+  </data>
+  <data name="PersonalLoginForConnection" xml:space="preserve">
+    <value>Twój własny login do połączenia „{0}”
+Serwer: {1}</value>
+  </data>
+  <data name="PersonalLoginForGateway" xml:space="preserve">
+    <value>Twój własny login do bramy RD połączenia „{0}”
+Brama: {1}</value>
+  </data>
+  <data name="PersonalLoginForFolder" xml:space="preserve">
+    <value>Twój własny login do wszystkich połączeń w folderze „{0}”, które nie mają osobnego</value>
+  </data>
+  <data name="PersonalLoginForGatewaysBelow" xml:space="preserve">
+    <value>Twój własny login do bram RD wszystkich połączeń w folderze „{0}”, które nie mają osobnego</value>
+  </data>
+  <data name="PersonalLoginRemember" xml:space="preserve">
+    <value>Zapamiętaj</value>
+  </data>
+  <data name="PersonalLoginRememberHelp" xml:space="preserve">
+    <value>Dane nigdy nie są zapisywane na wspólnej liście. Zapamiętane są tylko na tym komputerze, chronione Twoim kontem Windows.</value>
+  </data>
+  <data name="PersonalLoginStoredHelp" xml:space="preserve">
+    <value>Dane nigdy nie są zapisywane na wspólnej liście. Są zapamiętane tylko na tym komputerze, chronione Twoim kontem Windows.</value>
+  </data>
+  <data name="PersonalLoginNewServerQuestion" xml:space="preserve">
+    <value>Wysłać zapamiętany login na ten serwer?</value>
+  </data>
+  <data name="PersonalLoginNewServerDetails" xml:space="preserve">
+    <value>Połączenie: {0}{3}Serwer: {1}{3}Login: {2}{3}{3}Twój login nie był jeszcze używany na tym serwerze: połączenie jest nowe albo ktoś zmienił jego adres na wspólnej liście.</value>
+  </data>
+  <data name="PersonalLoginEnterOther" xml:space="preserve">
+    <value>Podaj inny login</value>
+  </data>
+  <data name="PersonalLoginSend" xml:space="preserve">
+    <value>Wyślij, to właściwy serwer</value>
+  </data>
+  <data name="PersonalLoginLocked" xml:space="preserve">
+    <value>(własny login: prawy przycisk na połączeniu, Mój login i hasło)</value>
+  </data>
+  <data name="PersonalLoginLockedDescription" xml:space="preserve">
+    <value>W tej bazie każdy użytkownik ma własne loginy. Są one przechowywane na komputerze użytkownika, a nie na wspólnej liście. Aby ustawić swój, kliknij połączenie lub folder w drzewie prawym przyciskiem i wybierz „Mój login i hasło”.</value>
+  </data>
+  <data name="PersonalLoginsUnreadable" xml:space="preserve">
+    <value>Nie można odczytać zapamiętanych loginów z pliku {0}, więc program zapyta o nie ponownie. {1}</value>
+  </data>
+  <data name="PersonalLoginsOtherAccount" xml:space="preserve">
+    <value>Plik jest uszkodzony albo powstał na innym koncie Windows lub innym komputerze. Gdy znów zapamiętasz login, plik zostanie zachowany pod inną nazwą.</value>
+  </data>
+  <data name="PersonalLoginNotSaved" xml:space="preserve">
+    <value>Nie udało się zmienić zapamiętanych loginów.</value>
+  </data>
+  <data name="PersonalLoginsSettingUnreadable" xml:space="preserve">
+    <value>W tej bazie każdy użytkownik ma własne loginy, ale nie można odczytać tabeli tblHuherkoSettings z tym ustawieniem. Poproś administratora bazy o prawo do jej odczytu.</value>
+  </data>
+  <data name="ErrorLoginModeChanged" xml:space="preserve">
+    <value>Lista nie została zapisana: w międzyczasie ktoś zmienił, czy loginy w tej bazie są wspólne. Wczytaj listę ponownie i powtórz ostatnią zmianę.</value>
+  </data>
+  <data name="LoginMode" xml:space="preserve">
+    <value>Loginy i hasła w tej bazie…</value>
+  </data>
+  <data name="LoginModePersonalQuestion" xml:space="preserve">
+    <value>Czy każdy użytkownik ma mieć własne loginy do serwerów z tej listy?</value>
+  </data>
+  <data name="LoginModePersonalDetails" xml:space="preserve">
+    <value>Teraz wszyscy używają loginów zapisanych na liście. Po zmianie lista pozostaje wspólna, ale program pyta każdego użytkownika o jego własny login i hasło. Są one przechowywane tylko na komputerze użytkownika, chronione kontem Windows.
+
+Zmiana dotyczy wszystkich użytkowników tej bazy. Wcześniejsze wersje programu i mRemoteNG nadal pokażą listę, ale nie będą mogły jej zapisać.
+
+Wspólne hasła przestają być używane. Jeśli zostaną w bazie, będzie można do nich wrócić.</value>
+  </data>
+  <data name="LoginModePersonalKeep" xml:space="preserve">
+    <value>Zmień, zostaw wspólne hasła w bazie</value>
+  </data>
+  <data name="LoginModePersonalDelete" xml:space="preserve">
+    <value>Zmień i usuń wspólne hasła z bazy</value>
+  </data>
+  <data name="LoginModeNoChange" xml:space="preserve">
+    <value>Nic nie zmieniaj</value>
+  </data>
+  <data name="LoginModeDeleteQuestion" xml:space="preserve">
+    <value>Usunąć z listy wspólne hasła wszystkich połączeń?</value>
+  </data>
+  <data name="LoginModeDeleteDetails" xml:space="preserve">
+    <value>Przedtem lista zostanie skopiowana do innej tabeli w tej samej bazie. Nazwy użytkowników zostają.
+
+Te hasła może znać każdy, kto miał dostęp do listy. Dlatego zmień je także na serwerach.</value>
+  </data>
+  <data name="LoginModeDeleted" xml:space="preserve">
+    <value>Wspólne hasła zostały usunięte z listy.</value>
+  </data>
+  <data name="LoginModeDeletedDetails" xml:space="preserve">
+    <value>Kopia listy z hasłami jest w tabeli {0}. Usuń tę tabelę z bazy, gdy nie będzie już potrzebna.
+
+Zmień hasła także na serwerach: może je znać każdy, kto miał dostęp do listy.</value>
+  </data>
+  <data name="LoginModeSharedQuestion" xml:space="preserve">
+    <value>Czy wszyscy mają znów używać loginów z listy?</value>
+  </data>
+  <data name="LoginModeSharedDetails" xml:space="preserve">
+    <value>Zmiana dotyczy wszystkich użytkowników tej bazy. Hasła usunięte z listy trzeba będzie wpisać ponownie. Loginy zapisane na komputerach użytkowników przestaną być używane, ale nie zostaną usunięte.</value>
+  </data>
+  <data name="LoginModeFailed" xml:space="preserve">
+    <value>Ustawienie bazy nie zostało zmienione.</value>
+  </data>
   <data name="ErrorSqlEncryptionNotVerified" xml:space="preserve">
     <value>Zaszyfrowanych haseł nie udało się poprawnie odczytać z bazy danych. Niczego nie zmieniono.</value>
   </data>

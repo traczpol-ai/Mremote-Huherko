@@ -31,7 +31,7 @@ namespace HuherkoRemote.Config.Serializers.Versioning
         {
             if (!connector.IsConnected) connector.Connect();
             SqlConnectionListMetaData metaData = ConnectionListLock.RetryAfterDeadlock(() => SqlDatabaseMetaDataRetriever.ReadMetaData(connector));
-            return metaData is { HasEarlierEncryption: true } && metaData.ConfVersion == SqlDatabaseVersionVerifier.CurrentVersion;
+            return metaData is { HasEarlierEncryption: true } && SqlDatabaseVersionVerifier.IsCurrent(metaData.ConfVersion);
         }
 
         /// <param name="key">The master password, or the default one if the list has none.</param>

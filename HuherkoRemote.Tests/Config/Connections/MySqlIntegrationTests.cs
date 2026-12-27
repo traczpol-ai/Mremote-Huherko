@@ -29,7 +29,7 @@ namespace HuherkoRemote.Tests.Config.Connections;
 /// </summary>
 [NonParallelizable]
 [Category("MySql")]
-public class MySqlIntegrationTests
+public partial class MySqlIntegrationTests
 {
     private static readonly string Server = Environment.GetEnvironmentVariable("HUHERKO_TEST_MYSQL") ?? "";
     private static readonly string[] SettingNames = ["SQLServerType", "SQLHost", "SQLDatabaseName", "SQLUser", "SQLPass", "SQLReadOnly", "SQLTrustServerCertificate"];

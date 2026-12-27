@@ -5,6 +5,7 @@ using HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql;
 using HuherkoRemote.Messages;
 using HuherkoRemote.Resources.Language;
 using System;
+using System.Data.Common;
 using System.Runtime.Versioning;
 
 namespace HuherkoRemote.Config.Serializers.Versioning
@@ -17,12 +18,27 @@ namespace HuherkoRemote.Config.Serializers.Versioning
 
         private static readonly Version FirstUpgradedVersion = new(2, 8);
 
+        /// <summary>
+        /// The fourth number of the version while every user has logins of their own. All other versions of the program take it
+        /// for an unknown version: they show the list, but refuse to save. They would write the logins of their user into it.
+        /// </summary>
+        private const int PersonalLoginsRevision = 1;
+
+        public static bool HasPersonalLogins(Version version) => version?.Revision == PersonalLoginsRevision;
+
+        /// <summary>The current version, as it is written to a database.</summary>
+        public static Version VersionFor(bool hasPersonalLogins) => hasPersonalLogins
+            ? new Version(CurrentVersion.Major, CurrentVersion.Minor, Math.Max(CurrentVersion.Build, 0), PersonalLoginsRevision)
+            : CurrentVersion;
+
+        public static bool IsCurrent(Version version) => version.Equals(VersionFor(HasPersonalLogins(version)));
+
         private readonly IDatabaseConnector _databaseConnector = databaseConnector ?? throw new ArgumentNullException(nameof(databaseConnector));
 
         /// <exception cref="TimeoutException">Another client is still upgrading the tables.</exception>
         public bool VerifyDatabaseVersion(Version dbVersion)
         {
-            if (dbVersion.Equals(CurrentVersion))
+            if (IsCurrent(dbVersion))
             {
                 return true;
             }
@@ -33,10 +49,12 @@ namespace HuherkoRemote.Config.Serializers.Versioning
                 // Another client may have upgraded the tables before we got the lock. Doing it twice fails, or sets the version back.
                 Version databaseVersion = SqlDatabaseMetaDataRetriever.ReadMetaData(_databaseConnector)?.ConfVersion ?? dbVersion;
 
-                if (databaseVersion.Equals(CurrentVersion))
+                if (IsCurrent(databaseVersion))
                 {
                     return true;
                 }
+
+                bool hasPersonalLogins = HasPersonalLogins(databaseVersion);
 
                 if (databaseVersion < CurrentVersion)
                 {
@@ -67,6 +85,8 @@ namespace HuherkoRemote.Config.Serializers.Versioning
                 // DB is at the highest current supported version
                 if (databaseVersion.CompareTo(CurrentVersion) == 0)
                 {
+                    // The upgrades know nothing of the setting.
+                    if (hasPersonalLogins) WriteVersion(VersionFor(true));
                     return true;
                 }
 
@@ -78,6 +98,15 @@ namespace HuherkoRemote.Config.Serializers.Versioning
             }
 
             return false;
+        }
+
+        private void WriteVersion(Version version)
+        {
+            // The upgrades leave SQL_SAFE_UPDATES turned on in MySQL.
+            using DbCommand command = _databaseConnector.ParameterizedCommand(
+                (_databaseConnector is MySqlDatabaseConnector ? "SET SESSION sql_safe_updates = 0; " : "") + "UPDATE tblRoot SET ConfVersion = @Version",
+                ("@Version", version.ToString()));
+            command.ExecuteNonQuery();
         }
     }
 }

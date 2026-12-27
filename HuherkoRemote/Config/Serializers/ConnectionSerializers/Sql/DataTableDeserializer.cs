@@ -12,6 +12,7 @@ using HuherkoRemote.Connection.Protocol.Terminal;
 using HuherkoRemote.Connection.Protocol.RDP;
 using HuherkoRemote.Connection.Protocol.VNC;
 using HuherkoRemote.Container;
+using HuherkoRemote.Credential.Personal;
 using HuherkoRemote.Messages;
 using HuherkoRemote.Plugins;
 using HuherkoRemote.Security;
@@ -22,7 +23,7 @@ using HuherkoRemote.Tree.Root;
 namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
 {
     [SupportedOSPlatform("windows")]
-    public class DataTableDeserializer(ICryptographyProvider cryptographyProvider, SecureString decryptionKey) : IDeserializer<DataTable, ConnectionTreeModel>
+    public class DataTableDeserializer(ICryptographyProvider cryptographyProvider, SecureString decryptionKey, string personalLoginsDatabaseId = null) : IDeserializer<DataTable, ConnectionTreeModel>
     {
         private readonly ICryptographyProvider _cryptographyProvider = cryptographyProvider.ThrowIfNull(nameof(cryptographyProvider));
         private readonly SecureString _decryptionKey = decryptionKey.ThrowIfNull(nameof(decryptionKey));
@@ -249,6 +250,8 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             connectionInfo.Inheritance.VNCViewOnly = MiscTools.GetBooleanValue(dataRow["InheritVNCViewOnly"]);
             ConnectionColumns.Read(dataRow, connectionInfo, column => DecryptValue(dataRow, column));
             LegacyPluginDataMigrator.Migrate(connectionInfo);
+            if (personalLoginsDatabaseId != null)
+                SharedLogins.TakeFrom(connectionInfo);
         }
 
         private string DecryptValue(DataRow row, string column)
@@ -269,7 +272,8 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             ConnectionTreeModel connectionTreeModel = new();
             RootNodeInfo rootNode = new(RootNodeType.Connection, "0")
             {
-                PasswordString = _decryptionKey.ConvertToUnsecureString()
+                PasswordString = _decryptionKey.ConvertToUnsecureString(),
+                PersonalLoginsDatabaseId = personalLoginsDatabaseId
             };
             connectionTreeModel.AddRootNode(rootNode);
 

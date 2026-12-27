@@ -68,11 +68,19 @@ namespace HuherkoRemote.Config.Connections
                     return;
                 }
 
+                // The list was loaded for one or the other. The logins in it would go to the wrong place.
+                if (SqlPersonalLogins.ReadDatabaseId(dbConnector) != rootTreeNode.PersonalLoginsDatabaseId)
+                    throw new InvalidOperationException(Language.ErrorLoginModeChanged);
+                bool isMarked = SqlPersonalLogins.IsMarked(dbConnector, null);
+
                 ConnectionListLock.Run(dbConnector, transaction =>
                 {
+                    if (SqlPersonalLogins.IsMarked(dbConnector, transaction) != isMarked)
+                        throw new InvalidOperationException(Language.ErrorLoginModeChanged);
+
                     // Read again under the lock: another client may have changed the encryption or the master password since.
                     SqlConnectionListMetaData current = SqlDatabaseMetaDataRetriever.ReadMetaData(dbConnector, transaction);
-                    if (current != null && current.ConfVersion != SqlDatabaseVersionVerifier.CurrentVersion)
+                    if (current != null && current.ConfVersion != SqlDatabaseVersionVerifier.VersionFor(isMarked))
                         throw new InvalidOperationException(string.Format(Language.ErrorBadDatabaseVersion, current.ConfVersion, GeneralAppInfo.ProductName));
 
                     using SecureString key = rootTreeNode.PasswordString.ConvertToSecureString();
@@ -129,7 +137,7 @@ namespace HuherkoRemote.Config.Connections
             SqlDataProvider dataProvider = new(databaseConnector);
             DataTable currentDataTable = dataProvider.Load(transaction);
 
-            DataTableSerializer serializer = new(_saveFilter, cryptoProvider, key) { HasStoredSecretsOfThisKey = isSameKey };
+            DataTableSerializer serializer = new(_saveFilter, cryptoProvider, key, rootTreeNode.PersonalLoginsDatabaseId != null) { HasStoredSecretsOfThisKey = isSameKey };
             serializer.SetSourceDataTable(currentDataTable);
 
             DataTable dataTable = serializer.Serialize(rootTreeNode);

@@ -141,6 +141,8 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             using SecureString password = rootTreeNode.PasswordString.ConvertToSecureString();
             string strProtected = cryptographyProvider.Encrypt(rootTreeNode.Password ? XmlConnectionsDecryptor.ProtectedMarker : XmlConnectionsDecryptor.NotProtectedMarker, password);
 
+            string version = SqlDatabaseVersionVerifier.VersionFor(rootTreeNode.PersonalLoginsDatabaseId != null).ToString();
+
             databaseConnector.ClearTable("tblRoot", transaction);
 
             SqlCryptographyProvider current = cryptographyProvider as SqlCryptographyProvider;
@@ -148,12 +150,12 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
                 ? databaseConnector.ParameterizedCommand("INSERT INTO tblRoot (Name, Export, Protected, ConfVersion) VALUES(@Name, 0, @Protected, @ConfVersion)",
                     ("@Name", rootTreeNode.Name),
                     ("@Protected", strProtected),
-                    ("@ConfVersion", SqlDatabaseVersionVerifier.CurrentVersion.ToString()))
+                    ("@ConfVersion", version))
                 : databaseConnector.ParameterizedCommand(
                     "INSERT INTO tblRoot (Name, Export, Protected, ConfVersion, KdfAlgorithm, KdfIterations, KdfSalt, CipherMode) VALUES(@Name, 0, @Protected, @ConfVersion, @KdfAlgorithm, @KdfIterations, @KdfSalt, @CipherMode)",
                     ("@Name", rootTreeNode.Name),
                     ("@Protected", strProtected),
-                    ("@ConfVersion", SqlDatabaseVersionVerifier.CurrentVersion.ToString()),
+                    ("@ConfVersion", version),
                     ("@KdfAlgorithm", SqlCryptographyProvider.KdfAlgorithm),
                     ("@KdfIterations", current.KeyDerivationIterations),
                     ("@KdfSalt", current.Salt),
@@ -200,7 +202,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
         /// Every error is passed on: a table that cannot be looked for is not a table that does not exist. The servers do not
         /// show a table to a user without any permission for it, so even the answer "no" does not allow to delete anything.
         /// </summary>
-        private static bool DoesDbTableExist(IDatabaseConnector databaseConnector, string tableName)
+        internal static bool DoesDbTableExist(IDatabaseConnector databaseConnector, string tableName)
         {
             using DbCommand cmd = databaseConnector.ParameterizedCommand(BuildTableExistsQuery(databaseConnector),
                 ("@TableName", tableName),

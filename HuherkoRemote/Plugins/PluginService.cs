@@ -327,6 +327,13 @@ public sealed class PluginService
         }
     }
 
+    /// <summary>The IDs of the plugins that replace the address of the connection when it is opened.</summary>
+    internal IReadOnlyList<string> AddressResolversOf(Connection.ConnectionInfo connectionInfo)
+    {
+        PluginConnectionAdapter connection = new(connectionInfo, withLogin: false);
+        return _plugins.OfType<IConnectionAddressResolverPlugin>().Where(plugin => plugin.CanResolve(connection)).Select(plugin => plugin.Id).ToList();
+    }
+
     public async Task ResolveConnectionAddressAsync(Connection.ConnectionInfo connectionInfo, CancellationToken cancellationToken = default)
     {
         PluginConnectionAdapter connection = new(connectionInfo);

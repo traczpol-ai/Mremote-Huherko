@@ -16,6 +16,7 @@ using HuherkoRemote.Connection.Protocol.SSH;
 using HuherkoRemote.Connection.Protocol.Telnet;
 using HuherkoRemote.Connection.Protocol.VNC;
 using HuherkoRemote.Container;
+using HuherkoRemote.Credential.Personal;
 using HuherkoRemote.Properties;
 using HuherkoRemote.Tree;
 using HuherkoRemote.Resources.Language;
@@ -70,6 +71,12 @@ namespace HuherkoRemote.Connection
 
         [Browsable(false)]
         public IReadOnlyDictionary<string, string> PluginProperties => _pluginProperties;
+
+        /// <summary>
+        /// The logins that the database has for everyone, while every user has logins of their own. Null otherwise.
+        /// A copy of the connection does not get them.
+        /// </summary>
+        internal SharedLogins SharedLogins { get; set; }
 
         #endregion
 

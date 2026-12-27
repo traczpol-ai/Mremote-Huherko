@@ -33,7 +33,7 @@ namespace HuherkoRemote.Tests.Config.Connections;
 [TestFixtureSource(typeof(SqlServerTestDrivers), nameof(SqlServerTestDrivers.Installed))]
 [NonParallelizable]
 [Category("SqlServer")]
-public class SqlServerIntegrationTests(string driver)
+public partial class SqlServerIntegrationTests(string driver)
 {
     private const string Polish = "Zażółć gęślą jaźń ŁÓDŹ";
     private static readonly string Server = Environment.GetEnvironmentVariable("HUHERKO_TEST_SQLSERVER") ?? "";

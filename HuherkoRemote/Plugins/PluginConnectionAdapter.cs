@@ -1,12 +1,17 @@
 ﻿using System.Collections.Generic;
 using HuherkoRemote.Connection;
+using HuherkoRemote.Credential.Personal;
 using HuherkoRemote.PluginContracts;
 
 namespace HuherkoRemote.Plugins;
 
-internal sealed class PluginConnectionAdapter(ConnectionInfo connectionInfo) : IPluginConnection
+/// <param name="withLogin">False while the address is looked for, which the remembered login depends on</param>
+internal sealed class PluginConnectionAdapter(ConnectionInfo connectionInfo, bool withLogin = true) : IPluginConnection
 {
     private readonly ConnectionInfo _connectionInfo = connectionInfo ?? throw new System.ArgumentNullException(nameof(connectionInfo));
+
+    // With logins of their own, the user expects the plugin to use the one that is remembered.
+    private ConnectionInfo WithLogin => withLogin ? PersonalLogins.WithRememberedLogin(_connectionInfo) : _connectionInfo;
 
     public string Hostname
     {
@@ -32,19 +37,19 @@ internal sealed class PluginConnectionAdapter(ConnectionInfo connectionInfo) : I
 
     public string Username
     {
-        get => _connectionInfo.Username;
+        get => WithLogin.Username;
         set => _connectionInfo.Username = value;
     }
 
     public string Password
     {
-        get => _connectionInfo.Password;
+        get => WithLogin.Password;
         set => _connectionInfo.Password = value;
     }
 
     public string Domain
     {
-        get => _connectionInfo.Domain;
+        get => WithLogin.Domain;
         set => _connectionInfo.Domain = value;
     }
 

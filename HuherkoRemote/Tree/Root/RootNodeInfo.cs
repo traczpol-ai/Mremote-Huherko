@@ -69,6 +69,12 @@ namespace HuherkoRemote.Tree.Root
 
         [Browsable(false)] public RootNodeType Type { get; set; }
 
+        /// <summary>
+        /// The ID of the database if its list is shared without the logins, and every user has logins of their own on
+        /// their computer. Null for all other lists, in which the logins are saved with the connections.
+        /// </summary>
+        internal string PersonalLoginsDatabaseId { get; set; }
+
         public override TreeNodeType GetTreeNodeType()
         {
             return Type == RootNodeType.Connection
