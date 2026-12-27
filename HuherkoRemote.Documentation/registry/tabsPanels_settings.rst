@@ -115,6 +115,18 @@ Specifies the name of the startup panel.
   It doesn't take effect if 'CreateEmptyPanelOnStartUp' is unchecked.
 
 
+Terminal Title On Tabs
+----------------------
+Specifies whether the title of the terminal is added to the names of the tabs of PuTTY sessions.
+
+- **Value Name:** ``UseTerminalTitleForTabs``
+- **Value Type:** ``REG_SZ``
+- **Values:**
+
+  - Enable: ``true``
+  - Disable: ``false``
+
+
 Registry Template
 =================
 
@@ -133,4 +145,5 @@ Registry Template
   "AlwaysShowPanelSelectionDlg"="true"
   "CreateEmptyPanelOnStartUp"="true"
   "StartUpPanelName"=""
+  "UseTerminalTitleForTabs"="true"
 

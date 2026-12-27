@@ -41,6 +41,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             chkCreateEmptyPanelOnStart = new HuherkoCheckBox();
             chkBindConnectionsAndConfigPanels = new HuherkoCheckBox();
             chkSendToScreenRdpFullscreen = new HuherkoCheckBox();
+            chkUseTerminalTitleForTabs = new HuherkoCheckBox();
             txtBoxPanelName = new HuherkoTextBox();
             lblPanelName = new HuherkoLabel();
             pnlOptions = new System.Windows.Forms.Panel();
@@ -182,6 +183,18 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             chkSendToScreenRdpFullscreen.Text = "\"Send To\" a screen switches RDP connections to fullscreen";
             chkSendToScreenRdpFullscreen.UseVisualStyleBackColor = true;
             // 
+            // chkUseTerminalTitleForTabs
+            // 
+            chkUseTerminalTitleForTabs._mice = HuherkoCheckBox.MouseState.OUT;
+            chkUseTerminalTitleForTabs.AutoSize = true;
+            chkUseTerminalTitleForTabs.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            chkUseTerminalTitleForTabs.Location = new System.Drawing.Point(3, 256);
+            chkUseTerminalTitleForTabs.Name = "chkUseTerminalTitleForTabs";
+            chkUseTerminalTitleForTabs.Size = new System.Drawing.Size(303, 17);
+            chkUseTerminalTitleForTabs.TabIndex = 11;
+            chkUseTerminalTitleForTabs.Text = "Add the title of the terminal to the tab name (SSH, Telnet)";
+            chkUseTerminalTitleForTabs.UseVisualStyleBackColor = true;
+            // 
             // txtBoxPanelName
             // 
             txtBoxPanelName.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
@@ -209,6 +222,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             pnlOptions.Controls.Add(chkCreateEmptyPanelOnStart);
             pnlOptions.Controls.Add(chkBindConnectionsAndConfigPanels);
             pnlOptions.Controls.Add(chkSendToScreenRdpFullscreen);
+            pnlOptions.Controls.Add(chkUseTerminalTitleForTabs);
             pnlOptions.Controls.Add(chkShowLogonInfoOnTabs);
             pnlOptions.Controls.Add(chkAlwaysShowPanelSelectionDlg);
             pnlOptions.Controls.Add(chkAlwaysShowConnectionTabs);
@@ -217,7 +231,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             pnlOptions.Dock = System.Windows.Forms.DockStyle.Top;
             pnlOptions.Location = new System.Drawing.Point(0, 30);
             pnlOptions.Name = "pnlOptions";
-            pnlOptions.Size = new System.Drawing.Size(610, 263);
+            pnlOptions.Size = new System.Drawing.Size(610, 286);
             pnlOptions.TabIndex = 10;
             // 
             // lblRegistrySettingsUsedInfo
@@ -257,6 +271,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
         private HuherkoCheckBox chkCreateEmptyPanelOnStart;
         private HuherkoCheckBox chkBindConnectionsAndConfigPanels;
         private HuherkoCheckBox chkSendToScreenRdpFullscreen;
+        private HuherkoCheckBox chkUseTerminalTitleForTabs;
         private Controls.HuherkoTextBox txtBoxPanelName;
         private Controls.HuherkoLabel lblPanelName;
         private System.Windows.Forms.Panel pnlOptions;

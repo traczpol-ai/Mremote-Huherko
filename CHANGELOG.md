@@ -70,6 +70,7 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - the registry policies for the startup mode and the log file apply as documented: `Minimized` and `FullScreen` replace the mode chosen by the user, and `LogFilePath` has no effect when `LogToApplicationDirectory` is `true`. The Connections page of the options also tells when only the policy for renaming is set
 - fixed the first start of several users on the same new SQL Server database failing for one of them with a deadlock error
 - a connections file with an unknown cipher number and an external tools file with an unknown XML version are refused with the reason
+- #3696: the connection frame color is visible again. The window of the session covered it
 - fixed the self-contained version for ARM64 having the notices of Windows Forms and WPF in a folder named after x64
 ### Security
 - Huherko Remote does not check for updates, because it has no update server of its own yet. It never uses the one of mRemoteNG and never offers a mRemoteNG build. An administrator can set an HTTPS server as `UpdateAddress` in `HuherkoRemote.dll.config`
@@ -96,6 +97,8 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - the About window and `Licenses\README.txt` lead to the source code of exactly this build
 - every pull request is checked for packages with known vulnerabilities, for missing licenses and notices, and with CodeQL
 - the AWS region of a connection is chosen from a list and used to look up the EC2 instance. The default region and your own regions are in Options > Connections. A saved region that is not on the list is kept and used
+- #774: the title of an SSH or Telnet terminal can be shown on its tab, after the name of the connection (Options > Tabs & Panels, off by default)
+- #1291: while a variable such as `%Hostname%` is typed in External Tools, the program offers the matching ones
 - each release archive comes with a list of its components (SBOM, CycloneDX) and a file with checksums
 ### Removed
 - the programs of Visual Studio and Sysinternals in `Tools/exes`, and packages that nothing used, such as OpenTelemetry

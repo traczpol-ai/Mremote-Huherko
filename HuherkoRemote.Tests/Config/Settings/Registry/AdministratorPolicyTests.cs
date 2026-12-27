@@ -228,6 +228,7 @@ public class AdministratorPolicyTests
             .. tabs.YesNo("AlwaysShowPanelSelectionDlg", "AlwaysShowPanelSelectionDlg", "chkAlwaysShowPanelSelectionDlg"),
             .. tabs.YesNo("CreateEmptyPanelOnStartUp", "CreateEmptyPanelOnStartUp", "chkCreateEmptyPanelOnStart"),
             .. tabs.YesNo("BindConnectionsAndConfigPanels", "BindConnectionsAndConfigPanels", "chkBindConnectionsAndConfigPanels"),
+            .. tabs.YesNo("UseTerminalTitleForTabs", "UseTerminalTitleForTabs", "chkUseTerminalTitleForTabs"),
             tabs.Value("StartUpPanelName", "Policy panel", "StartUpPanelName", "before", "Policy panel", [("CreateEmptyPanelOnStartUp", "true")], ("txtBoxPanelName", "Policy panel")),
 
             // It has no control: the program does not ask the question any more.
