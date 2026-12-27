@@ -68,14 +68,14 @@ public class ExternalToolBatchFileTests
 
     private static IEnumerable<TestCaseData> ValuesInTemplates()
     {
-        foreach (string template in new[] { "%PASSWORD% end", "\"%PASSWORD%\" end" })
+        foreach (string template in new[] { "%PASSWORD% end", "\"%PASSWORD%\" end", "^\"%PASSWORD%^\" end" })
         foreach (string value in Values)
             yield return new TestCaseData(template, value);
     }
 
     private static IEnumerable<TestCaseData> HostileValuesInTemplates()
     {
-        foreach (string template in new[] { "%DESCRIPTION% end", "\"%DESCRIPTION%\" end", "%-DESCRIPTION% end", "\"%-DESCRIPTION%\" end", "\"%!DESCRIPTION%\" end", "x^%DESCRIPTION% end" })
+        foreach (string template in new[] { "%DESCRIPTION% end", "\"%DESCRIPTION%\" end", "%-DESCRIPTION% end", "\"%-DESCRIPTION%\" end", "\"%!DESCRIPTION%\" end", "x^%DESCRIPTION% end", "x^^%DESCRIPTION% end", "x^^^^^%DESCRIPTION% end", "^^\"%DESCRIPTION%\" end", "^\"%DESCRIPTION%^\" end" })
         foreach (string value in HostileValues)
             yield return new TestCaseData(template, value);
     }

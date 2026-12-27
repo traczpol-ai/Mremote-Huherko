@@ -160,6 +160,7 @@ namespace HuherkoRemote.Tools.Cmdline
             StringBuilder result = new();
             bool isQuoted = false;
             bool isEscaped = false;
+            bool isCaretQuote = false;
 
             void Append(string text)
             {
@@ -176,12 +177,44 @@ namespace HuherkoRemote.Tools.Cmdline
                 result.Append(text);
             }
 
+            void RemoveCaret()
+            {
+                result.Length--;
+                isEscaped = false;
+            }
+
+            // A caret that stands for itself is written twice. A batch file gets it once, and there it would take the quotation mark
+            // away, so it goes inside the quotation marks.
+            void OpenQuote()
+            {
+                int carets = 0;
+                while (carets < result.Length && result[^(carets + 1)] == '^')
+                    carets++;
+                result.Length -= carets;
+                Append("\"" + new string('^', carets / 2));
+            }
+
             for (int i = 0; i < template.Length; i++)
             {
                 Match match = MarkerHere.Match(template, i);
                 if (!match.Success || GetValue(match, values) is not { } value)
                 {
-                    Append(template[i].ToString());
+                    // The batch file gets this quotation mark without its caret, so it has to count here too.
+                    if (isEscaped && template[i] == '"' && reader == Reader.BatchFile)
+                    {
+                        RemoveCaret();
+                        isCaretQuote = true;
+                    }
+                    else if (isQuoted && isCaretQuote && template[i] == '^' && i + 1 < template.Length && template[i + 1] == '"')
+                    {
+                        isCaretQuote = false;
+                        continue;
+                    }
+
+                    if (template[i] == '"' && !isQuoted && !isEscaped && reader == Reader.BatchFile)
+                        OpenQuote();
+                    else
+                        Append(template[i].ToString());
                     continue;
                 }
 
@@ -199,9 +232,15 @@ namespace HuherkoRemote.Tools.Cmdline
                     ValueKind.Arguments => AsArguments(value.Text, reader),
                     _ => value.Text
                 };
-                // A caret in front would take the quotation mark of the value away.
-                if (isEscaped && text.StartsWith('"'))
-                    Append("^");
+                if (text.StartsWith('"'))
+                {
+                    // A caret in front would take the quotation mark of the value away.
+                    if (isEscaped)
+                        RemoveCaret();
+                    OpenQuote();
+                    text = text[1..];
+                }
+
                 Append(text);
             }
 
