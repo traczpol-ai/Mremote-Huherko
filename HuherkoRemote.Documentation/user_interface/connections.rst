@@ -31,6 +31,13 @@ New Connection
 
 Creates a new connection item in the connections dialog after where cursor is present.
 
+Connect with another login
+--------------------------
+Right-click a connection and choose **Connect with another login...** to enter a user name, a domain and a password for one session. They
+are used instead of the login that is saved with the connection or read from a password vault, and are not saved anywhere. Reconnecting
+or duplicating the tab uses them again, as long as the connection still leads to the same server. This works in connections files and in
+databases.
+
 New Folder
 ----------
 

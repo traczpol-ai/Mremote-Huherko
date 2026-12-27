@@ -83,7 +83,7 @@ public class PersonalLoginInterfaceTests
     [Test]
     public void TheWindowReturnsWhatWasTyped()
     {
-        using FrmLogin form = new(new LoginQuestion("title", "A&B", new PersonalLogin("shared", "DOMAIN", ""), true));
+        using FrmLogin form = new(new LoginQuestion("title", "A&B", new PersonalLogin("shared", "DOMAIN", ""), true, "help"));
         form.Show();
         Assert.That((form.txtUsername.Text, form.txtDomain.Text, form.txtPassword.Text, form.chkRemember.Checked), Is.EqualTo(("shared", "DOMAIN", "", false)));
         Assert.That(form.txtPassword.UseSystemPasswordChar, Is.True);

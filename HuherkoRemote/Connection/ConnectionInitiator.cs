@@ -117,17 +117,17 @@ namespace HuherkoRemote.Connection
                         return;
                 }
 
-                // Before anything is read or connected
-                if (!VaultSecretConsent.Allow(connectionInfo, force, FindSshTunnel,
-                                              () => Runtime.ConnectionsService.ConnectionTreeModel?.GetRecursiveChildList() ?? []))
-                    return;
-
-                // Where every user has logins of their own, the session gets a copy of the connection with them.
+                // A login that is not saved with the connection gets into a copy of it for the session.
                 // connectionInfoOriginal points to the connection in the tree in either case, for where it is needed later on.
                 if (!PersonalLogins.Resolve(connectionInfo, FindSshTunnel(connectionInfo), force, logins, out SessionLogins sessionLogins))
                     return;
                 ConnectionInfo connectionInfoOriginal = connectionInfo;
                 connectionInfo = PersonalLogins.Apply(connectionInfo, sessionLogins);
+
+                // Before anything is read or connected. The copy does not read a secret if the user has typed the login.
+                if (!VaultSecretConsent.Allow(connectionInfo, force, FindSshTunnel,
+                                              () => Runtime.ConnectionsService.ConnectionTreeModel?.GetRecursiveChildList() ?? []))
+                    return;
 
                 // Only for a new session: the tool can start a VPN client, for example.
                 StartPreConnectionExternalApp(connectionInfo);

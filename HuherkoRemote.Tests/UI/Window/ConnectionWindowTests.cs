@@ -9,6 +9,7 @@ using System.Windows.Forms;
 using HuherkoRemote.App;
 using HuherkoRemote.Connection;
 using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Credential.Personal;
 using HuherkoRemote.PluginContracts;
 using HuherkoRemote.Plugins;
 using HuherkoRemote.UI;
@@ -84,6 +85,19 @@ namespace HuherkoRemote.Tests.UI.Window
             connectedProtocol.Received(1).Close();
             initiator.Received(1).OpenConnection(connectedInfo, ConnectionInfo.Force.DoNotJump);
             initiator.ReceivedWithAnyArgs(1).OpenConnection(default(ConnectionInfo));
+
+            // A session with a login that is not saved has a copy of the connection. The one in the list is opened again,
+            // with the login that the tab keeps.
+            var copy = new ConnectionInfo { Name = "Connected" };
+            var logins = new SessionLogins { IsOnlyForSession = true };
+            var control = new InterfaceControl(connectedTab, connectedProtocol, copy) { OriginalInfo = connectedInfo, Logins = logins };
+            connectedTab.Tag = control;
+            initiator.ClearReceivedCalls();
+
+            connectionWindow.ReconnectAll(initiator);
+
+            initiator.Received(1).OpenConnection(connectedInfo, ConnectionInfo.Force.DoNotJump, logins: logins);
+            Assert.That(control.ShownInfo, Is.SameAs(connectedInfo));
         }
 
         [Test]

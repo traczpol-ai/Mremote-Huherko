@@ -10191,5 +10191,33 @@ namespace HuherkoRemote.Resources.Language {
                 return ResourceManager.GetString("LoginModeFailed", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connect with another login.
+        /// </summary>
+        internal static string ConnectWithOtherLogin {
+            get {
+                return ResourceManager.GetString("ConnectWithOtherLogin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Another login for one session of "{0}"
+        ///Server: {1}.
+        /// </summary>
+        internal static string OtherLoginForSession {
+            get {
+                return ResourceManager.GetString("OtherLoginForSession", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to It is only used for this session and is not saved anywhere. If you reconnect the tab, it is used again..
+        /// </summary>
+        internal static string OtherLoginHelp {
+            get {
+                return ResourceManager.GetString("OtherLoginHelp", resourceCulture);
+            }
+        }
     }
 }
