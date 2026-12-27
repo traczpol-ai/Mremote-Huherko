@@ -3675,6 +3675,12 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
   <data name="LogOffFailed" xml:space="preserve">
     <value>Could not log off {0}</value>
   </data>
+  <data name="ExternalToolLineBreakInValue" xml:space="preserve">
+    <value>A connection value contains a line break, which cmd cannot take as part of an argument. The external tool was not started.</value>
+  </data>
+  <data name="ExternalToolValueBeforeCommand" xml:space="preserve">
+    <value>In the arguments of cmd, a connection value is in front of the command. Put it after /c or /k. The external tool was not started.</value>
+  </data>
   <data name="PluginNotAvailable" xml:space="preserve">
     <value>The plugin '{0}' is not available. Check in Options &gt; Plugins that it is installed and enabled.</value>
   </data>

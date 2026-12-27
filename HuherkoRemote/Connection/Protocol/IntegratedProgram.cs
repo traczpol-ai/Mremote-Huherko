@@ -68,7 +68,8 @@ namespace HuherkoRemote.Connection.Protocol
 
                 ExternalToolArgumentParser argParser = new(_externalTool.ConnectionInfo);
                 string parsedFileName = argParser.ParseArguments(_externalTool.FileName);
-                string parsedArguments = argParser.ParseCommandLine(_externalTool.Arguments);
+                if (!argParser.TryParseForCmd(_externalTool.Arguments, parsedFileName, "", out string parsedArguments))
+                    parsedArguments = argParser.ParseCommandLine(_externalTool.Arguments);
 
                 // Validate the executable path to prevent command injection
                 PathValidator.ValidateExecutablePathOrThrow(parsedFileName, nameof(_externalTool.FileName));

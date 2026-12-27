@@ -61,6 +61,23 @@ namespace HuherkoRemote.Tools
             return commandLine;
         }
 
+        /// <summary>
+        /// Expands <paramref name="input"/> into the command line of a program whose arguments cmd.exe reads, which is cmd.exe
+        /// itself or a batch file. For any other program the result is false.
+        /// </summary>
+        /// <exception cref="ArgumentException">A value cannot be passed to cmd.exe. The message does not contain it.</exception>
+        internal bool TryParseForCmd(string input, string program, string workingFolder, out string commandLine)
+        {
+            commandLine = null;
+            bool isBatchFile = CmdCommandLine.IsBatchFile(program);
+            if (!isBatchFile && !CmdCommandLine.IsCmd(program)) return false;
+
+            List<CmdCommandLine.Value> values = [];
+            string template = PerformReplacements(input, BuildReplacementList(input, null, values));
+            commandLine = isBatchFile ? CmdCommandLine.ForBatchFile(template, values) : CmdCommandLine.ForCmd(template, values, workingFolder);
+            return true;
+        }
+
         private string Parse(string input, List<string> protectedValues)
         {
             List<Replacement> replacements = BuildReplacementList(input, protectedValues);
@@ -102,7 +119,7 @@ namespace HuherkoRemote.Tools
         [DllImport("kernel32.dll")]
         private static extern IntPtr LocalFree(IntPtr memory);
 
-        private List<Replacement> BuildReplacementList(string input, List<string> protectedValues)
+        private List<Replacement> BuildReplacementList(string input, List<string> protectedValues, List<CmdCommandLine.Value> cmdValues = null)
         {
             int index = 0;
             List<Replacement> replacements = new();
@@ -195,7 +212,19 @@ namespace HuherkoRemote.Tools
                         haveReplacement = true;
                 }
 
-                if (haveReplacement)
+                if (haveReplacement && cmdValues != null)
+                {
+                    CmdCommandLine.ValueKind kind = escape switch
+                    {
+                        EscapeType.None => CmdCommandLine.ValueKind.CommandLine,
+                        EscapeType.All when isConnectionValue => CmdCommandLine.ValueKind.Argument,
+                        _ => CmdCommandLine.ValueKind.Arguments
+                    };
+                    replacements.Add(new Replacement(tokenStart, tokenLength, CmdCommandLine.MarkerOf(cmdValues.Count)));
+                    cmdValues.Add(new CmdCommandLine.Value(replacementValue ?? "", kind));
+                    index = tokenEnd + 1;
+                }
+                else if (haveReplacement)
                 {
                     char trailing = tokenEnd + 2 <= input.Length
                         ? input.Substring(tokenEnd + 1, 1).ToCharArray()[0]

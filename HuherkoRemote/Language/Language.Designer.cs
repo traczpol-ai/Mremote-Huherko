@@ -9430,6 +9430,24 @@ namespace HuherkoRemote.Resources.Language {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to A connection value contains a line break, which cmd cannot take as part of an argument. The external tool was not started..
+        /// </summary>
+        internal static string ExternalToolLineBreakInValue {
+            get {
+                return ResourceManager.GetString("ExternalToolLineBreakInValue", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to In the arguments of cmd, a connection value is in front of the command. Put it after /c or /k. The external tool was not started..
+        /// </summary>
+        internal static string ExternalToolValueBeforeCommand {
+            get {
+                return ResourceManager.GetString("ExternalToolValueBeforeCommand", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to The plugin &apos;{0}&apos; is not available. Check in Options &gt; Plugins that it is installed and enabled..
         /// </summary>
         internal static string PluginNotAvailable {
