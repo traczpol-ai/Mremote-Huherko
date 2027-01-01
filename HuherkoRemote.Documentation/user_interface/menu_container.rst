@@ -101,6 +101,8 @@ Additional tools that can be used and triggered in Huherko Remote.
      - Description
    * - SSH File Transfer
      - Show SSH file transfer panel, unless its plugin is turned off (See: :ref:`ssh_file_transfer`)
+   * - SFTP Files
+     - Show the files of an SSH server, unless its plugin is turned off (See: :ref:`sftp_browser`)
    * - External Tools
      - Show external tools dialog (See: :ref:`external_tools`)
    * - Port Scan
