@@ -86,6 +86,9 @@ Here is a detailed explanation of the export dialog.
    - **Export the currently selected connection** *[nameofconnection]* - Same as before with folder but uses the currently
      selected connection for export.
 - **Export Properties** - Properties of the specific connections to export
+   - **Password** is not selected at first, so an exported file has no passwords unless you ask for them. In an XML file they are
+     encrypted with the master password of your connections. In a CSV file everybody can read them, so Huherko Remote asks once
+     more before it writes them. Export them as XML if you can, and delete a CSV file with passwords when you no longer need it.
    - **Username** and **Password** are disabled when the ``AllowExportUsernames`` or ``AllowExportPasswords``
      registry setting does not allow them. See :doc:`/registry/credential_settings`.
 

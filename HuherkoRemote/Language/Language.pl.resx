@@ -660,6 +660,15 @@ Więcj informacji w aktykule Wsparcia Windows na stronie https://support.microso
   <data name="ExportProperties" xml:space="preserve">
     <value>Eksportuj właściwości</value>
   </data>
+  <data name="ExportReadablePasswords" xml:space="preserve">
+    <value>Zapisać hasła tak, że każdy może je odczytać?</value>
+  </data>
+  <data name="ExportReadablePasswordsConfirm" xml:space="preserve">
+    <value>Zapisz hasła jawnym tekstem</value>
+  </data>
+  <data name="ExportReadablePasswordsContent" xml:space="preserve">
+    <value>Plik CSV nie jest szyfrowany. Kto go dostanie, ma hasła wszystkich wyeksportowanych połączeń. W pliku XML są zaszyfrowane hasłem głównym.</value>
+  </data>
   <data name="ExportSelectedConnection" xml:space="preserve">
     <value>Eksportuj aktualnie zaznaczone połączenie</value>
   </data>

@@ -119,7 +119,7 @@ public class GeneralPolicyTests
         using FrmExport export = new();
         CheckBox passwordBox = (CheckBox)export.Controls.Find("chkPassword", true).Single();
         CheckBox usernameBox = (CheckBox)export.Controls.Find("chkUsername", true).Single();
-        Assert.That((passwordBox.Enabled, passwordBox.Checked), Is.EqualTo((passwords, passwords)));
+        Assert.That((passwordBox.Enabled, passwordBox.Checked), Is.EqualTo((passwords, false)));
         Assert.That((usernameBox.Enabled, usernameBox.Checked), Is.EqualTo((usernames, usernames)));
     }
 
