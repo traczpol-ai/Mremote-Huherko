@@ -1,6 +1,4 @@
-﻿using System;
-using System.Linq;
-using System.Runtime.Versioning;
+﻿using System.Runtime.Versioning;
 using HuherkoRemote.Properties;
 using HuherkoRemote.Resources.Language;
 
@@ -14,46 +12,33 @@ namespace HuherkoRemote.Config.Connections
     [SupportedOSPlatform("windows")]
     public static class FormatCopyNotice
     {
-        // Not allowed in a Windows path.
-        private const char Separator = '|';
+        private static readonly PendingPaths Pending = new(
+            () => OptionsBackupPage.Default.PendingFormatCopyNotice, paths => OptionsBackupPage.Default.PendingFormatCopyNotice = paths);
 
-        private static readonly object PendingLock = new();
-
-        internal static void Add(string copyPath)
-        {
-            ArgumentException.ThrowIfNullOrEmpty(copyPath);
-            lock (PendingLock)
-            {
-                string[] pending = Pending();
-                if (pending.Contains(copyPath, StringComparer.OrdinalIgnoreCase)) return;
-                OptionsBackupPage.Default.PendingFormatCopyNotice = string.Join(Separator, pending.Append(copyPath));
-            }
-        }
+        internal static void Add(string copyPath) => Pending.Add(copyPath);
 
         /// <summary>For a copy that the user has been told about in another way.</summary>
-        internal static void Remove(string copyPath)
-        {
-            lock (PendingLock)
-                OptionsBackupPage.Default.PendingFormatCopyNotice = string.Join(Separator, Pending().Where(path => !path.Equals(copyPath, StringComparison.OrdinalIgnoreCase)));
-        }
+        internal static void Remove(string copyPath) => Pending.Remove(copyPath);
 
         /// <summary>
         /// The text to show about the copies not reported yet, or null when there are none.
         /// Each copy is reported once.
         /// </summary>
-        internal static string Take()
-        {
-            lock (PendingLock)
-            {
-                string[] pending = Pending();
-                if (pending.Length == 0) return null;
+        internal static string Take() => Pending.Take() is { } copies ? string.Format(Language.ConnectionsFileFormatCopyKept, copies) : null;
+    }
 
-                OptionsBackupPage.Default.PendingFormatCopyNotice = "";
-                return string.Format(Language.ConnectionsFileFormatCopyKept, string.Join(Environment.NewLine, pending));
-            }
-        }
+    /// <summary>
+    /// The copies of the user's own version that were made at exit, because another program had changed the connections file and
+    /// nobody could be asked any more.
+    /// </summary>
+    [SupportedOSPlatform("windows")]
+    internal static class OwnVersionNotice
+    {
+        private static readonly PendingPaths Pending = new(
+            () => OptionsBackupPage.Default.PendingOwnVersionNotice, paths => OptionsBackupPage.Default.PendingOwnVersionNotice = paths);
 
-        private static string[] Pending() =>
-            OptionsBackupPage.Default.PendingFormatCopyNotice.Split(Separator, StringSplitOptions.RemoveEmptyEntries);
+        internal static void Add(string copyPath) => Pending.Add(copyPath);
+
+        internal static string Take() => Pending.Take() is { } copies ? string.Format(Language.ConnectionsFileConflictOwnKept, copies) : null;
     }
 }

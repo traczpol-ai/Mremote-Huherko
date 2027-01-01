@@ -498,6 +498,37 @@ The copy keeps the earlier, weaker encryption and the password the connections f
 
 Once your connections open correctly in this version and you no longer need an older one, delete the copy yourself.</value>
   </data>
+  <data name="ConnectionsFileConflict" xml:space="preserve">
+    <value>{0} was changed by another program or computer after you opened it. Your version was not written to it.</value>
+  </data>
+  <data name="ConnectionsFileConflictContent" xml:space="preserve">
+    <value>No version has been lost. Changes that you have not saved exist only in this window. What should happen with the two versions?</value>
+  </data>
+  <data name="ConnectionsFileConflictFailed" xml:space="preserve">
+    <value>The two versions of the connections file could not be dealt with. The open connections were kept as they are.</value>
+  </data>
+  <data name="ConnectionsFileConflictKeepCopy" xml:space="preserve">
+    <value>Save my version as a copy and open the changed file</value>
+  </data>
+  <data name="ConnectionsFileConflictLater" xml:space="preserve">
+    <value>Decide later</value>
+  </data>
+  <data name="ConnectionsFileConflictOtherKept" xml:space="preserve">
+    <value>The other version of the connections file was kept as:
+{0}</value>
+  </data>
+  <data name="ConnectionsFileConflictOverwrite" xml:space="preserve">
+    <value>Save my version in the file and keep the other one as a copy</value>
+  </data>
+  <data name="ConnectionsFileConflictOwnKept" xml:space="preserve">
+    <value>Another program had changed the connections file, so your version was saved as a copy:
+{0}
+
+The copy has the same master password.</value>
+  </data>
+  <data name="ConnectionsFileConflictReload" xml:space="preserve">
+    <value>Open the changed file and discard my unsaved changes</value>
+  </data>
   <data name="ConnectionsFileCouldNotBeLoaded" xml:space="preserve">
     <value>Connections file "{0}" could not be loaded!</value>
   </data>

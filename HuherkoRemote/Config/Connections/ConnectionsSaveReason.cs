@@ -12,6 +12,9 @@ namespace HuherkoRemote.Config.Connections
         None = 0,
         Save = 1,
         Edit = 2,
-        Exit = 4
+        Exit = 4,
+
+        /// <summary>With <see cref="Save"/>: on a timer, so nobody waits for the result.</summary>
+        Timer = 8
     }
 }

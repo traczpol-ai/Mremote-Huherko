@@ -2836,6 +2836,91 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} was changed by another program or computer after you opened it. Your version was not written to it..
+        /// </summary>
+        internal static string ConnectionsFileConflict {
+            get {
+                return ResourceManager.GetString("ConnectionsFileConflict", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No version has been lost. Changes that you have not saved exist only in this window. What should happen with the two versions?.
+        /// </summary>
+        internal static string ConnectionsFileConflictContent {
+            get {
+                return ResourceManager.GetString("ConnectionsFileConflictContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The two versions of the connections file could not be dealt with. The open connections were kept as they are..
+        /// </summary>
+        internal static string ConnectionsFileConflictFailed {
+            get {
+                return ResourceManager.GetString("ConnectionsFileConflictFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save my version as a copy and open the changed file.
+        /// </summary>
+        internal static string ConnectionsFileConflictKeepCopy {
+            get {
+                return ResourceManager.GetString("ConnectionsFileConflictKeepCopy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Decide later.
+        /// </summary>
+        internal static string ConnectionsFileConflictLater {
+            get {
+                return ResourceManager.GetString("ConnectionsFileConflictLater", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The other version of the connections file was kept as:
+        ///{0}.
+        /// </summary>
+        internal static string ConnectionsFileConflictOtherKept {
+            get {
+                return ResourceManager.GetString("ConnectionsFileConflictOtherKept", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save my version in the file and keep the other one as a copy.
+        /// </summary>
+        internal static string ConnectionsFileConflictOverwrite {
+            get {
+                return ResourceManager.GetString("ConnectionsFileConflictOverwrite", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Another program had changed the connections file, so your version was saved as a copy:
+        ///{0}
+        ///
+        ///The copy has the same master password..
+        /// </summary>
+        internal static string ConnectionsFileConflictOwnKept {
+            get {
+                return ResourceManager.GetString("ConnectionsFileConflictOwnKept", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open the changed file and discard my unsaved changes.
+        /// </summary>
+        internal static string ConnectionsFileConflictReload {
+            get {
+                return ResourceManager.GetString("ConnectionsFileConflictReload", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Connections file &quot;{0}&quot; could not be loaded!.
         /// </summary>
         internal static string ConnectionsFileCouldNotBeLoaded {

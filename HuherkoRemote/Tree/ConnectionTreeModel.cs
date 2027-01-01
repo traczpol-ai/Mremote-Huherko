@@ -2,6 +2,7 @@
 using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Runtime.Versioning;
+using HuherkoRemote.Config.Connections;
 using HuherkoRemote.Connection;
 using HuherkoRemote.Container;
 using HuherkoRemote.Properties;
@@ -14,6 +15,9 @@ namespace HuherkoRemote.Tree
     public sealed class ConnectionTreeModel : INotifyCollectionChanged, INotifyPropertyChanged
     {
         public List<ContainerInfo> RootNodes { get; } = [];
+
+        /// <summary>The connections file this list is from, as it was then. Null if it is not from a file.</summary>
+        internal ConnectionsFileVersion FileVersion { get; set; }
 
         public void AddRootNode(ContainerInfo rootNode)
         {

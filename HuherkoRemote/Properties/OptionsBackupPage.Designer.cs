@@ -262,5 +262,17 @@ namespace HuherkoRemote.Properties {
                 this["PendingFormatCopyNotice"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string PendingOwnVersionNotice {
+            get {
+                return ((string)(this["PendingOwnVersionNotice"]));
+            }
+            set {
+                this["PendingOwnVersionNotice"] = value;
+            }
+        }
     }
 }
