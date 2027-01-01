@@ -34,6 +34,12 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
         /// <summary>Whether the source table was encrypted with the same key and in the same way as the result.</summary>
         internal bool HasStoredSecretsOfThisKey { get; init; }
 
+        /// <summary>
+        /// For a list that only gets another key: whether a stored value (with the ID of the row and the column) could not be read
+        /// with the former one. It is kept then, as in every other save. Null if nobody knows.
+        /// </summary>
+        internal Func<string, string, string, bool> IsUnreadable { get; init; }
+
         public void SetSourceDataTable(DataTable sourceDataTable)
         {
             _sourceDataTable = sourceDataTable;
@@ -566,6 +572,8 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
                     if (string.IsNullOrEmpty(value)) return stored;
                 }
             }
+
+            if (string.IsNullOrEmpty(value) && row[column] is string { Length: > 0 } former && IsUnreadable?.Invoke(former, constantId, column) == true) return former;
 
             return SqlCryptographyProvider.EncryptSecret(_cryptographyProvider, value, _encryptionKey, constantId, column);
         }

@@ -447,6 +447,23 @@ public abstract class SqlPasswordEncryptionTests
         }
     }
 
+    // The user was told that the damaged value stays until a new password is entered.
+    [Test]
+    public void AMasterPasswordDoesNotDeleteADamagedValue([Values] bool earlierEncryption)
+    {
+        if (earlierEncryption) MakeEarlierList(null, Connection("good"), Connection("damaged"));
+        else Save(Tree(null, Connection("good"), Connection("damaged")));
+        string damaged = earlierEncryption ? "AAAAAAAAAAAAAAAAAAAAAAAAAAAA" : "v2:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
+        Execute($"UPDATE tblCons SET Password = '{damaged}' WHERE Name = 'damaged'");
+
+        File.Delete(SetMasterPassword(LoadTree(null), MasterPassword));
+
+        Assert.That(Scalar("SELECT Password FROM tblCons WHERE Name = 'damaged'"), Is.EqualTo(damaged));
+        List<ConnectionInfo> loaded = Connections(LoadTree(MasterPassword));
+        Assert.That(loaded.Single(c => c.Name == "good").Password, Is.EqualTo("password good"));
+        Assert.That(loaded.Single(c => c.Name == "damaged").RDGatewayPassword, Is.EqualTo("gateway damaged"));
+    }
+
     // Both opened the list before one of them set the master password.
     [Test]
     public void TheMasterPasswordOfAnotherUserIsNotReplaced()
