@@ -44,9 +44,23 @@ namespace HuherkoRemote.Config.Connections
             if (oldVersion != null && oldVersion >= newVersion) return null;
 
             byte[] content = File.ReadAllBytes(filePath);
-            if (content.Length == 0) return null;
+            return content.Length == 0 ? null : Keep(filePath, oldVersion, content);
+        }
 
-            string formatName = oldVersion?.ToString(2) ?? UnknownFormatName;
+        /// <summary>Makes sure there is a copy of filePath as it is now, whatever its format is.</summary>
+        /// <returns>The path of the copy.</returns>
+        /// <exception cref="IOException">No copy could be made or read back.</exception>
+        internal static string Keep(string filePath)
+        {
+            using StreamReader reader = File.OpenText(filePath);
+            Version version = ReadVersion(reader);
+            reader.Close();
+            return Keep(filePath, version, File.ReadAllBytes(filePath));
+        }
+
+        private static string Keep(string filePath, Version version, byte[] content)
+        {
+            string formatName = version?.ToString(2) ?? UnknownFormatName;
             for (int number = 1; number <= MaxCopiesPerFormat; number++)
             {
                 string numberPart = number == 1 ? "" : "-" + number.ToString(CultureInfo.InvariantCulture);

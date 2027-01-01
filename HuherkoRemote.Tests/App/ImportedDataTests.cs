@@ -29,7 +29,10 @@ public class ImportedDataTests
     {
         string file = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Huherko Remote", "confCons.xml");
 
-        SyntheticConnections.AssertSameAsBuilt(new XmlConnectionsDeserializer().Deserialize(File.ReadAllText(file)));
+        string password = Environment.GetEnvironmentVariable("HUHERKO_TEST_MASTER_PASSWORD");
+
+        Assert.That(new XmlConnectionsDeserializer().Deserialize(File.ReadAllText(file)), Is.Null, "The file has no master password.");
+        SyntheticConnections.AssertSameAsBuilt(new XmlConnectionsDeserializer(() => password.ConvertToSecureString()).Deserialize(File.ReadAllText(file)));
     }
 
     [Test]

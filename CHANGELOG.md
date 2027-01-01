@@ -77,6 +77,10 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - #3696: the connection frame color is visible again. The window of the session covered it
 - fixed the self-contained version for ARM64 having the notices of Windows Forms and WPF in a folder named after x64
 ### Security
+- every connection list, file or database, needs a master password now, and Huherko Remote asks for it at every start. A list without one gets it when it is opened, after a copy was made; if you do not set one, the list is closed unchanged. Nothing is saved with the public default key any more
+- Windows Hello can take the place of typing the master password on a computer
+- Huherko Remote hides its windows when the computer is locked and asks for the master password or Windows Hello afterwards. Open connections go on. This can be turned off in Options > Security
+- DPAPI protection of the connections file can only be turned on by an administrator. Files that have it are opened and get a master password
 - passwords in the SQL database are encrypted with AES-256-GCM and a key derived with PBKDF2-HMAC-SHA256 (600,000 iterations), instead of a key made with a single MD5 (CVE-2026-87868). New databases use it at once. For an existing list Huherko Remote asks first, because older programs, mRemoteNG included, cannot read the list afterwards; copies of the tables are kept in the database until you delete them
 - a stored password in the database that is damaged is reported and no longer used as if it were the password
 - Huherko Remote does not check for updates, because it has no update server of its own yet. It never uses the one of mRemoteNG and never offers a mRemoteNG build. An administrator can set an HTTPS server as `UpdateAddress` in `HuherkoRemote.dll.config`

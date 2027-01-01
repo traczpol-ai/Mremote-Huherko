@@ -33,6 +33,8 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
         {
             chkEncryptCompleteFile = new HuherkoCheckBox();
             chkUseDpapiProtection = new HuherkoCheckBox();
+            chkUseWindowsHello = new HuherkoCheckBox();
+            chkLockWithComputer = new HuherkoCheckBox();
             comboBoxEncryptionEngine = new ComboBox();
             labelEncryptionEngine = new HuherkoLabel();
             labelBlockCipher = new HuherkoLabel();
@@ -87,6 +89,34 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             chkUseDpapiProtection.Text = "Protect connections file with this Windows user account (DPAPI) — no master password, not portable to another PC or account";
             chkUseDpapiProtection.UseVisualStyleBackColor = true;
             chkUseDpapiProtection.CheckedChanged += ChkUseDpapiProtection_CheckedChanged;
+            //
+            // chkUseWindowsHello
+            //
+            chkUseWindowsHello._mice = HuherkoCheckBox.MouseState.OUT;
+            chkUseWindowsHello.AutoSize = true;
+            chkUseWindowsHello.Dock = System.Windows.Forms.DockStyle.Top;
+            chkUseWindowsHello.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            chkUseWindowsHello.Margin = new System.Windows.Forms.Padding(6);
+            chkUseWindowsHello.Name = "chkUseWindowsHello";
+            chkUseWindowsHello.Padding = new System.Windows.Forms.Padding(4);
+            chkUseWindowsHello.Size = new System.Drawing.Size(610, 25);
+            chkUseWindowsHello.TabIndex = 7;
+            chkUseWindowsHello.Text = "Unlock with Windows Hello on this computer";
+            chkUseWindowsHello.UseVisualStyleBackColor = true;
+            //
+            // chkLockWithComputer
+            //
+            chkLockWithComputer._mice = HuherkoCheckBox.MouseState.OUT;
+            chkLockWithComputer.AutoSize = true;
+            chkLockWithComputer.Dock = System.Windows.Forms.DockStyle.Top;
+            chkLockWithComputer.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            chkLockWithComputer.Margin = new System.Windows.Forms.Padding(6);
+            chkLockWithComputer.Name = "chkLockWithComputer";
+            chkLockWithComputer.Padding = new System.Windows.Forms.Padding(4);
+            chkLockWithComputer.Size = new System.Drawing.Size(610, 25);
+            chkLockWithComputer.TabIndex = 8;
+            chkLockWithComputer.Text = "Lock with the computer";
+            chkLockWithComputer.UseVisualStyleBackColor = true;
             //
             // comboBoxEncryptionEngine
             // 
@@ -234,11 +264,13 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             // 
             pnlOptions.Controls.Add(groupAdvancedSecurityOptions);
             pnlOptions.Controls.Add(chkUseDpapiProtection);
+            pnlOptions.Controls.Add(chkLockWithComputer);
+            pnlOptions.Controls.Add(chkUseWindowsHello);
             pnlOptions.Controls.Add(chkEncryptCompleteFile);
             pnlOptions.Dock = System.Windows.Forms.DockStyle.Top;
             pnlOptions.Location = new System.Drawing.Point(0, 30);
             pnlOptions.Name = "pnlOptions";
-            pnlOptions.Size = new System.Drawing.Size(610, 226);
+            pnlOptions.Size = new System.Drawing.Size(610, 276);
             pnlOptions.TabIndex = 2;
             // 
             // groupPasswordGenerator
@@ -331,6 +363,8 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
 
         internal HuherkoCheckBox chkEncryptCompleteFile;
         internal HuherkoCheckBox chkUseDpapiProtection;
+        internal HuherkoCheckBox chkUseWindowsHello;
+        internal HuherkoCheckBox chkLockWithComputer;
         private ComboBox comboBoxEncryptionEngine;
         private Controls.HuherkoLabel labelEncryptionEngine;
         private Controls.HuherkoLabel labelBlockCipher;

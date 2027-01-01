@@ -71,6 +71,11 @@ namespace HuherkoRemote.UI.Forms
 
         public static bool IsCreated => s_default.IsValueCreated;
 
+        /// <summary>Set while the program is locked: nothing else, such as the notification area, may show the window then.</summary>
+        internal bool StaysHidden { get; set; }
+
+        protected override void SetVisibleCore(bool value) => base.SetVisibleCore(value && !StaysHidden);
+
         private static FrmMain InitializeOnSta()
         {
             // Enforce STA to avoid OLE/WinForms threading violations
@@ -495,6 +500,8 @@ namespace HuherkoRemote.UI.Forms
             // Close the splash screen now that the main window is already visible, then
             // prompt for the profile password before the connection set is loaded.
             ProgramRoot.CloseSplash();
+            // The window can wait a long time for the master password, and would have no name in the taskbar until then.
+            UpdateWindowTitle();
             new CredsAndConsSetup().LoadCredsAndCons();
             ShowFormatCopyNotice();
 

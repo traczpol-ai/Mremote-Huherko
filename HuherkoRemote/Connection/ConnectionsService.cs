@@ -1,6 +1,7 @@
 ﻿using System;
 using System.IO;
 using System.Linq;
+using System.Security;
 using System.Threading;
 using System.Windows.Forms;
 using HuherkoRemote.App;
@@ -13,6 +14,7 @@ using HuherkoRemote.Config.Putty;
 using HuherkoRemote.Connection.Protocol;
 using HuherkoRemote.Messages;
 using HuherkoRemote.Security;
+using HuherkoRemote.Security.MasterPassword;
 using HuherkoRemote.Tools;
 using HuherkoRemote.Tree;
 using HuherkoRemote.Tree.Root;
@@ -49,19 +51,42 @@ namespace HuherkoRemote.Connection
 
         public ConnectionTreeModel ConnectionTreeModel { get; private set; }
 
-        public void NewConnectionsFile(string filename)
+        /// <summary>
+        /// Requires a master password for every list. The application sets it before it loads the first one. Without it, as in tests
+        /// of other things, nobody is asked.
+        /// </summary>
+        internal MasterPasswordGate MasterPassword { get; set; }
+
+        // Of the file that is just being made, so that it is not asked for a second time.
+        private SecureString _newMasterPassword;
+
+        /// <summary>The list that is open.</summary>
+        internal ConnectionListIdentity CurrentList => UsingDatabase ? ConnectionListIdentity.ForDatabase() : ConnectionListIdentity.ForFile(ConnectionFileName);
+
+        /// <returns>False if there is no new file, for example because the user did not set a master password.</returns>
+        public bool NewConnectionsFile(string filename)
         {
             try
             {
                 filename.ThrowIfNullOrEmpty(nameof(filename));
                 ConnectionTreeModel newConnectionsModel = new();
-                newConnectionsModel.AddRootNode(new RootNodeInfo(RootNodeType.Connection));
+                RootNodeInfo root = new(RootNodeType.Connection);
+                if (MasterPassword != null && ProfileDataProvider is null && !MasterPassword.SetForNewList(root, ConnectionListIdentity.ForFile(filename)))
+                    return false;
+                newConnectionsModel.AddRootNode(root);
                 SaveConnections(newConnectionsModel, false, new SaveFilter(), filename, true);
+                _newMasterPassword = MasterPasswordGate.HasPassword(root) ? root.PasswordString.ConvertToSecureString() : null;
                 LoadConnections(false, false, filename);
+                return true;
             }
             catch (Exception ex)
             {
                 Runtime.MessageCollector.AddExceptionMessage(Language.CouldNotCreateNewConnectionsFile, ex);
+                return false;
+            }
+            finally
+            {
+                _newMasterPassword = null;
             }
         }
 
@@ -113,19 +138,32 @@ namespace HuherkoRemote.Connection
             ConnectionTreeModel oldConnectionTreeModel = ConnectionTreeModel;
             bool oldIsUsingDatabaseValue = UsingDatabase;
 
+            // Whoever opened a profile has typed its password already.
+            MasterPasswordGate masterPassword = ProfileDataProvider is null ? MasterPassword : null;
+            ConnectionListIdentity list = masterPassword == null ? null : useDatabase ? ConnectionListIdentity.ForDatabase() : ConnectionListIdentity.ForFile(connectionFileName);
+            MasterPasswordRequest request = masterPassword?.Request(list, KnownMasterPassword(useDatabase));
+
             IConnectionsLoader connectionLoader;
             if (ProfileDataProvider is not null)
                 connectionLoader = new ProfileConnectionsLoader(ProfileDataProvider);
             else if (useDatabase)
-                connectionLoader = new SqlConnectionsLoader(_localConnectionPropertiesSerializer, _localConnectionPropertiesDataProvider);
+                connectionLoader = request == null
+                    ? new SqlConnectionsLoader(_localConnectionPropertiesSerializer, _localConnectionPropertiesDataProvider)
+                    : new SqlConnectionsLoader(_localConnectionPropertiesSerializer, _localConnectionPropertiesDataProvider) { AuthenticationRequestor = request.Ask };
             else
-                connectionLoader = new XmlConnectionsLoader(connectionFileName);
+                connectionLoader = new XmlConnectionsLoader(connectionFileName) { AuthenticationRequestor = request == null ? null : request.Ask };
 
             bool wasLoaded = IsConnectionsFileLoaded;
             ConnectionTreeModel newConnectionTreeModel;
+            string copyWithoutMasterPassword = null;
             try
             {
                 newConnectionTreeModel = connectionLoader.Load();
+                if (newConnectionTreeModel != null && masterPassword != null)
+                {
+                    request.Complete();
+                    copyWithoutMasterPassword = masterPassword.Protect(newConnectionTreeModel, list, StorageOf(useDatabase, connectionFileName));
+                }
             }
             catch
             {
@@ -163,7 +201,31 @@ namespace HuherkoRemote.Connection
             UpdateCustomConsPathSetting(connectionFileName);
             RaiseConnectionsLoadedEvent(oldConnectionTreeModel, newConnectionTreeModel, oldIsUsingDatabaseValue, useDatabase, connectionFileName);
             Runtime.MessageCollector.AddMessage(MessageClass.DebugMsg, $"Connections loaded using {connectionLoader.GetType().Name}");
+
+            if (masterPassword == null) return;
+            if (copyWithoutMasterPassword != null) masterPassword.ShowProtected(list, copyWithoutMasterPassword);
+            if (request.WasTyped || copyWithoutMasterPassword != null || _newMasterPassword != null)
+            {
+                using SecureString password = MasterPasswordGate.RootOf(newConnectionTreeModel).PasswordString.ConvertToSecureString();
+                masterPassword.OfferHello(list, password);
+            }
         }
+
+        /// <summary>A shared list is loaded again after each change of another user, which must not ask every time.</summary>
+        private SecureString KnownMasterPassword(bool useDatabase)
+        {
+            if (_newMasterPassword != null) return _newMasterPassword;
+            if (!useDatabase || !UsingDatabase || ConnectionTreeModel == null) return null;
+            RootNodeInfo root = MasterPasswordGate.RootOf(ConnectionTreeModel);
+            return MasterPasswordGate.HasPassword(root) ? root.PasswordString.ConvertToSecureString() : null;
+        }
+
+        private IConnectionListStorage StorageOf(bool useDatabase, string connectionFileName) => useDatabase
+            ? new DatabaseStorage(new SqlConnectionsSaver(new SaveFilter(), _localConnectionPropertiesSerializer, _localConnectionPropertiesDataProvider)
+            {
+                ExpectedKey = new RootNodeInfo(RootNodeType.Connection).DefaultPassword.ConvertToSecureString()
+            }, SettingsFileInfo.SettingsPath)
+            : new ConnectionsFileStorage(connectionFileName);
 
         /// <summary>
         /// When turned on, calls to <see cref="SaveConnections()"/> or
@@ -253,6 +315,13 @@ namespace HuherkoRemote.Connection
 
             if (!forceSave && !IsConnectionsFileLoaded)
                 return false;
+
+            // Never under the default key, which is public.
+            if (MasterPassword != null && ProfileDataProvider is null && !MasterPassword.IsProtected(connectionTreeModel, useDatabase))
+            {
+                Runtime.MessageCollector.AddMessage(MessageClass.WarningMsg, Language.WarningNotSavedWithoutMasterPassword);
+                return false;
+            }
 
             if (_batchingSaves)
             {

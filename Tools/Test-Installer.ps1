@@ -6,7 +6,7 @@ Installs Huherko Remote beside mRemoteNG on this computer, upgrades it, starts b
 For a disposable test machine only, such as a CI runner: it changes the installed programs and the data of the user.
 OriginalMsi is a build of mRemoteNG. NewMsi is the build to test, EarlierMsi an earlier one of the same version, in which the
 ChangedFiles have other content and ObsoleteFile is a file that NewMsi does not have. ConnectionsFile is a connections
-file with encrypted passwords and without a master password. LaterMsi is NewMsi with a higher version. TestProject has the test that decrypts the copy.
+file with encrypted passwords and without a master password. The windows of the program are answered through UI Automation, as a screen reader would. LaterMsi is NewMsi with a higher version. TestProject has the test that decrypts the copy.
 #>
 param(
     [Parameter(Mandatory)] [string] $OriginalMsi,
@@ -23,6 +23,8 @@ param(
 $ErrorActionPreference = 'Stop'
 $plugins = 'ARD', 'AWS', 'MultiAddress', 'PortScan', 'SshTransfer'
 $problems = [System.Collections.Generic.List[string]]::new()
+$masterPassword = "made-up $([guid]::NewGuid())"
+. (Join-Path $PSScriptRoot 'MasterPasswordDialog.ps1')
 
 # What each program has on this computer. Neither may touch anything of the other one.
 $original = @{
@@ -101,17 +103,21 @@ function Get-OriginalState {
     return $state
 }
 
-# Starts the program, stops it after a while and returns the lines it logged.
-function Test-Start([hashtable] $Program) {
+# Starts the program, stops it after a while and returns the lines it logged. Answer gets the process ID and answers the windows of the
+# program, as a user does. $Title is the one of the main window at the end.
+function Test-Start([hashtable] $Program, [scriptblock] $Answer, [string] $Title = "$($Program.Title) - confCons.xml*") {
     $started = Get-Date
     $app = Start-Process (Join-Path $Program.Dir $Program.Exe) -PassThru
+    if ($Answer) {
+        try { & $Answer $app.Id | Write-Host } catch { $problems.Add("The windows of $($Program.Name) could not be answered: $_") }
+    }
     Start-Sleep -Seconds 25
     $app.Refresh()
     if ($app.HasExited) { $problems.Add("$($Program.Name) ended by itself with exit code $($app.ExitCode)") }
     else {
-        $title = $app.MainWindowTitle
-        Write-Host "Running, window title: '$title'"
-        if ($title -notlike "$($Program.Title) - confCons.xml*") { $problems.Add("The window of $($Program.Name) has the title '$title'") }
+        $found = $app.MainWindowTitle
+        Write-Host "Running, window title: '$found'"
+        if ($found -notlike $Title) { $problems.Add("The window of $($Program.Name) has the title '$found'") }
         $app.Kill($true)
         if (!$app.WaitForExit(60000)) { throw "$($Program.Name) could not be stopped" }
     }
@@ -214,8 +220,10 @@ Test-Registered 'Installation beside mRemoteNG' $true '1.78.3.0'
 Compare-Files 'mRemoteNG after the installation of Huherko Remote' $state (Get-OriginalState)
 if (!(Test-Path (Join-Path $huherko.Dir $ObsoleteFile))) { throw "The earlier build did not install $ObsoleteFile" }
 
+# The list has no master password. Nobody answers the question for one, so it must not be opened, and the file stays a copy.
 Write-Host '3. Start Huherko Remote for the first time'
-$logLines = @(Test-Start $huherko)
+$logLines = @(Test-Start $huherko { param($id) Wait-MasterPasswordQuestion $id } -Title $huherko.Title)
+if ($logLines -match 'Connections loaded') { $problems.Add('The connections were loaded without a master password') }
 $logLines | Where-Object { $_ -match "Loaded plugin '|Copied|Connections loaded| ERROR " } | Write-Host
 foreach ($plugin in $plugins) {
     if (!($logLines -match "Loaded plugin 'mRp\.$plugin'")) { $problems.Add("The application did not load the plugin $plugin") }
@@ -231,15 +239,24 @@ $path = Get-HuherkoOption 'ConnectionFilePath'
 if ($path -ne (Join-Path $huherko.Data 'confCons.xml')) { $problems.Add("Huherko Remote opens the connections file '$path'") }
 Compare-Files 'mRemoteNG after the first start of Huherko Remote' $state (Get-OriginalState)
 
-Write-Host '4. Decrypt the copied passwords'
+Write-Host '4. Set the master password and decrypt the copied passwords'
+$copiedList = Join-Path $huherko.Data 'confCons.xml'
+$copiedHash = Get-Hash $copiedList
+Test-Start $huherko { param($id) Set-MasterPassword $id $masterPassword -HasList } | Out-Null
+if (!(Test-Path "$copiedList.v2.9.bak") -or (Get-Hash "$copiedList.v2.9.bak") -ne $copiedHash) { $problems.Add('There is no copy of the connections file without the master password') }
+if (Select-String -Path $copiedList -SimpleMatch $masterPassword -Quiet) { $problems.Add('The master password stands in the connections file') }
 $results = Join-Path ([System.IO.Path]::GetTempPath()) "imported-$([guid]::NewGuid())"
 $env:HUHERKO_TEST_IMPORTED_DATA = '1'
+$env:HUHERKO_TEST_MASTER_PASSWORD = $masterPassword
 dotnet test $TestProject -c Release -p:Platform=x64 --no-build --filter 'FullyQualifiedName~ImportedDataTests' --results-directory $results --logger 'trx;LogFileName=imported.trx' | Write-Host
 $exitCode = $LASTEXITCODE
 $env:HUHERKO_TEST_IMPORTED_DATA = $null
+$env:HUHERKO_TEST_MASTER_PASSWORD = $null
 $counters = ([xml](Get-Content (Join-Path $results 'imported.trx') -Raw)).TestRun.ResultSummary.Counters
 Write-Host "Tests of the copied data: $($counters.total), passed: $($counters.passed)"
 if ($exitCode -ne 0 -or [int] $counters.total -lt 2 -or $counters.passed -ne $counters.total) { $problems.Add('The copied passwords could not be decrypted') }
+
+$unlock = { param($id) Enter-MasterPassword $id $masterPassword }
 
 Write-Host '5. Replace it with a newer build of the same version'
 $userFile = Join-Path $huherko.Dir 'Plugins\installed-by-the-user.txt'
@@ -258,7 +275,7 @@ $version = (Get-Item (Join-Path $huherko.Dir $huherko.Exe)).VersionInfo
 Write-Host "$($huherko.Exe): $($version.FileDescription), $($version.ProductName), $($version.CompanyName), $($version.LegalCopyright), $($version.FileVersion)"
 if ($version.FileDescription -ne 'Huherko Remote' -or $version.ProductName -ne 'Huherko Remote') { $problems.Add('The executable does not name Huherko Remote') }
 if ($version.LegalCopyright -notlike '*Riley McArdle*Felix Deimel*') { $problems.Add('The executable does not name the original authors') }
-$logLines = @(Test-Start $huherko)
+$logLines = @(Test-Start $huherko $unlock)
 if ($logLines -match 'Copied \d+ files of mRemoteNG|Copied the options') { $problems.Add('Data was copied a second time') }
 foreach ($file in $data.Keys | Where-Object { $_ -match '(confCons\.xml|known-hosts)$' }) {
     if (!(Test-Path $file) -or (Get-Hash $file) -ne $data[$file]) { $problems.Add("$file was changed by the upgrade") }
@@ -274,7 +291,7 @@ Compare-Files 'mRemoteNG after the upgrade to a higher version' $state (Get-Orig
 Compare-Files 'Data after the upgrade to a higher version' $data (Get-Files $huherko.Data)
 if (!(Test-Path $userFile)) { $problems.Add('The upgrade to a higher version deleted a file from the Plugins folder of the user') }
 Test-Files 'Higher version'
-Test-Start $huherko | Out-Null
+Test-Start $huherko $unlock | Out-Null
 
 Write-Host '7. Start mRemoteNG, uninstall it and start Huherko Remote'
 Test-Start $original | Out-Null
@@ -283,7 +300,7 @@ foreach ($product in Get-InstalledProduct $original) { Invoke-Msi '/x' $product.
 Test-Registered 'Removal of mRemoteNG' $false '1.78.4.0'
 Compare-Files 'Huherko Remote after the removal of mRemoteNG' $files (Get-Files $huherko.Dir)
 Test-Files 'Removal of mRemoteNG'
-Test-Start $huherko | Out-Null
+Test-Start $huherko $unlock | Out-Null
 
 Write-Host '8. Install mRemoteNG again and uninstall Huherko Remote'
 Invoke-Msi '/i' $OriginalMsi
@@ -317,7 +334,7 @@ foreach ($folder in $original.Data, $huherko.Data, (Join-Path $env:APPDATA 'mRem
 Invoke-Msi '/i' $NewMsi
 Test-Registered 'Clean installation' $false '1.78.3.0'
 Test-Files 'Clean installation'
-$logLines = @(Test-Start $huherko)
+$logLines = @(Test-Start $huherko { param($id) Set-MasterPassword $id $masterPassword })
 if ($logLines -match 'Copied') { $problems.Add('Something was copied on a computer without mRemoteNG') }
 foreach ($folder in $original.Data, (Split-Path $original.Log), (Join-Path $env:APPDATA 'mRemoteNG')) {
     if (Test-Path $folder) { $problems.Add("Huherko Remote created $folder") }
