@@ -114,6 +114,7 @@ Quick Reference - Available Variables:
 - %DESCRIPTION%
 - %MACADDRESS%
 - %USERFIELD%
+- The fields that you define yourself in **User Fields**, see :ref:`variables_reference`
 
 See the :ref:`variables_reference` page for detailed information about:
 

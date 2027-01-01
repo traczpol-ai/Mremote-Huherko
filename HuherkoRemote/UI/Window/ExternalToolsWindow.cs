@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
 using HuherkoRemote.UI.Controls;
@@ -42,11 +43,15 @@ namespace HuherkoRemote.UI.Window
                 new ExternalToolCategoryGroupKey(((ExternalTool)row).Category);
             CategoryColumnHeader.GroupKeyToTitleConverter = key =>
                 ((ExternalToolCategoryGroupKey)key).DisplayName;
-            _variableCompletions = [new(FilenameTextBox), new(ArgumentsCheckBox), new(WorkingDirTextBox)];
+            _variableCompletions = [new(FilenameTextBox, UserFieldNames), new(ArgumentsCheckBox, UserFieldNames), new(WorkingDirTextBox, UserFieldNames)];
         }
 
 
         #region Private Methods
+
+        private static IEnumerable<string> UserFieldNames() =>
+            Runtime.ConnectionsService.ConnectionTreeModel?.GetRecursiveChildList().Select(connection => connection.UserFields).Distinct()
+                .SelectMany(UserFields.Read).Select(field => field.Name) ?? [];
 
         private sealed class ExternalToolCategoryGroupKey(string category) : IEquatable<ExternalToolCategoryGroupKey>
         {

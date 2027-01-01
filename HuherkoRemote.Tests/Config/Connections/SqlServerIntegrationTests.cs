@@ -296,6 +296,7 @@ public partial class SqlServerIntegrationTests(string driver)
     }
 
     // Each step only knows the columns of its own version, so a row has to survive all of them.
+    [TestCase("3.3.2")]
     [TestCase("3.3")]
     [TestCase("3.2")]
     [TestCase("3.1")]
@@ -895,6 +896,7 @@ public partial class SqlServerIntegrationTests(string driver)
     {
         (string Version, string[] Added)[] steps =
         [
+            ("3.3.2", ["UserFields", "InheritUserFields"]),
             ("3.3", ["Color", "TabColor", "ConnectionFrameColor", "VaultOpenbaoMount", "VaultOpenbaoRole", "VaultOpenbaoSecretEngine",
                 "UseRedirectionServerName", "RDGatewayAccessToken", "RDGatewayExternalCredentialProvider", "RDGatewayUserViaAPI",
                 "NetworkConnectionType", "EnvironmentTags", "VNCRedirectClipboard", "InheritColor", "InheritTabColor", "InheritConnectionFrameColor",
