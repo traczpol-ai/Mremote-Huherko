@@ -123,7 +123,7 @@ implementation of VNC server such as `TightVNC <http://tightvnc.com/>`_
 or `UltraVNC <http://www.uvnc.com/>`_
 
 Text copied in a VNC session replaces the clipboard
----------------------------------------------------
+===================================================
 Whether text that is copied on this computer is sent to the server is an option of every VNC connection: "Clipboard" in the group "Redirect".
 It is off for new connections. Connections from before the option existed go on as they were, with the clipboard sent to the server.
 
