@@ -58,6 +58,28 @@ Works like a sort or a refresh to get connection in ascending order.
 (Descending order is note supported yet) When you have been moving around in the tree of connections,
 just click this item to refresh the list and get everything in ascending ordering.
 
+Status of the servers
+=====================
+
+If :menuselection:`Tools --> Options --> Connections --> Show in the connection tree whether servers are available` is turned on, the
+icon of a connection has a mark:
+
+- **Green dot** - the port of the connection accepted a TCP connection. That does not mean that you can sign in.
+- **Red cross** - the server refused the connection or did not answer within three seconds. A firewall can be the reason.
+- **No mark** - not known.
+
+The status stays unknown for connections through an SSH tunnel, an RD Gateway or a VNC proxy, for connections whose address a plugin finds
+(such as Amazon EC2), for protocols without an ordinary port (PowerShell, WSL, Terminal, AnyDesk, external tools), when the name of
+the server cannot be found, and when your computer has no network.
+
+Only connections in open folders are checked, about once a minute, at most eight at a time, and only while the list is visible. Nothing is
+sent after the TCP connection is open.
+
+.. warning::
+
+   The servers and the devices in between see these attempts and may write them to their logs. A program that blocks suspicious addresses
+   can take them for a port scan and block your computer. Ask the administrator of the network if you are not sure.
+
 .. _log-off-a-session:
 
 Log off a session

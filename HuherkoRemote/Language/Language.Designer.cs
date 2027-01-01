@@ -8328,6 +8328,24 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Show in the connection tree whether servers are available.
+        /// </summary>
+        internal static string ShowServerStatus {
+            get {
+                return ResourceManager.GetString("ShowServerStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to About once a minute the port of each visible connection is tried. The servers see these connection attempts, and may log them or block your computer. Green dot: available. Red cross: no answer. No mark: not known, for example through an SSH tunnel..
+        /// </summary>
+        internal static string ShowServerStatusHelp {
+            get {
+                return ResourceManager.GetString("ShowServerStatusHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to SmartCard.
         /// </summary>
         internal static string SmartCard {
