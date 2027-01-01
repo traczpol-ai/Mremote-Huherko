@@ -95,6 +95,25 @@ namespace HuherkoRemote.App
         [DllImport("user32.dll")]
         internal static extern bool IsWindowEnabled(IntPtr hWnd);
 
+        [StructLayout(LayoutKind.Sequential)]
+        private struct LASTINPUTINFO
+        {
+            public uint cbSize;
+            public uint dwTime;
+        }
+
+        [DllImport("user32.dll", ExactSpelling = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool GetLastInputInfo(ref LASTINPUTINFO plii);
+
+        /// <summary>How long the user has used neither the keyboard nor the mouse, or zero if that is not known.</summary>
+        internal static TimeSpan GetIdleTime()
+        {
+            LASTINPUTINFO info = new() { cbSize = (uint)Marshal.SizeOf<LASTINPUTINFO>() };
+            // Both count in milliseconds and start again at zero after 49 days.
+            return GetLastInputInfo(ref info) ? TimeSpan.FromMilliseconds(unchecked((uint)Environment.TickCount - info.dwTime)) : TimeSpan.Zero;
+        }
+
         [DllImport("user32.dll", ExactSpelling = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
         internal static extern bool IsWindow(IntPtr hWnd);

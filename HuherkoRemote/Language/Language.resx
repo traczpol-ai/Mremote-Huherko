@@ -4220,6 +4220,76 @@ WARNING: Afterwards no older program can read this list, neither older versions 
 
 Copies of the tables stay in the database, so that the change can be undone. If you keep the old encryption, everything works as before. You can change it later under Options &gt; SQL Server.</value>
   </data>
+  <data name="SqlOldCopiesButton" xml:space="preserve">
+    <value>Old copies with passwords...</value>
+  </data>
+  <data name="SqlOldCopiesTitle" xml:space="preserve">
+    <value>Old copies with passwords</value>
+  </data>
+  <data name="SqlOldCopiesReminder" xml:space="preserve">
+    <value>A copy with old passwords is still in the database</value>
+  </data>
+  <data name="SqlOldCopiesEncryption" xml:space="preserve">
+    <value>Huherko Remote made this copy on {0}, before the passwords got the stronger encryption: {1}
+
+The passwords in it still have the old, weak encryption.</value>
+  </data>
+  <data name="SqlOldCopiesShared" xml:space="preserve">
+    <value>Huherko Remote made this copy on {0}, before every user got logins of their own: {1}
+
+It still contains the passwords that everyone shared.</value>
+  </data>
+  <data name="SqlOldCopiesReplaced" xml:space="preserve">
+    <value>The list you use now is in another table and was opened normally. The copy is only needed to undo the change.</value>
+  </data>
+  <data name="SqlOldCopiesNotReplaced" xml:space="preserve">
+    <value>Careful: the change was undone, or the list is empty now. Make sure that you do not need this copy.</value>
+  </data>
+  <data name="SqlOldCopiesLimits" xml:space="preserve">
+    <value>Deleting a copy is no substitute for new passwords on the servers, and backups of the database still contain it.</value>
+  </data>
+  <data name="SqlOldCopiesLater" xml:space="preserve">
+    <value>Remind me later</value>
+  </data>
+  <data name="SqlOldCopiesDelete" xml:space="preserve">
+    <value>Delete this copy…</value>
+  </data>
+  <data name="SqlOldCopiesNever" xml:space="preserve">
+    <value>Do not remind me of this copy again</value>
+  </data>
+  <data name="SqlOldCopiesNone" xml:space="preserve">
+    <value>There are no old copies with passwords in this database.</value>
+  </data>
+  <data name="SqlOldCopiesChoose" xml:space="preserve">
+    <value>Which copy do you want to delete?</value>
+  </data>
+  <data name="SqlOldCopiesKeep" xml:space="preserve">
+    <value>None, keep everything</value>
+  </data>
+  <data name="SqlOldCopiesDeleteEncryption" xml:space="preserve">
+    <value>Old encryption, from {0}…</value>
+  </data>
+  <data name="SqlOldCopiesDeleteShared" xml:space="preserve">
+    <value>Shared passwords, from {0}…</value>
+  </data>
+  <data name="SqlOldCopiesConfirm" xml:space="preserve">
+    <value>Delete this copy for good?</value>
+  </data>
+  <data name="SqlOldCopiesConfirmDetails" xml:space="preserve">
+    <value>This cannot be undone. The list you use stays as it is.</value>
+  </data>
+  <data name="SqlOldCopiesDeleted" xml:space="preserve">
+    <value>The copy was deleted.</value>
+  </data>
+  <data name="SqlOldCopiesDeletedDetails" xml:space="preserve">
+    <value>Backups of the database that were made before still contain it. If you have not done so yet, change the passwords on the servers: everyone who could read the database may have them.</value>
+  </data>
+  <data name="SqlOldCopiesNotDeleted" xml:space="preserve">
+    <value>The copy was not deleted.</value>
+  </data>
+  <data name="SqlOldCopiesFailed" xml:space="preserve">
+    <value>The old copies in the database could not be read.</value>
+  </data>
   <data name="ErrorMasterPasswordNotVerified" xml:space="preserve">
     <value>The list could not be read back correctly after it was saved with the master password.</value>
   </data>

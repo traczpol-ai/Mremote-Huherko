@@ -77,6 +77,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             lblSQLReadOnly.Text = Language.ReadOnly;
             btnTestConnection.Text = Language.TestConnection;
             btnPasswordEncryption.Text = Language.SqlEncryptionButton;
+            btnOldCopies.Text = Language.SqlOldCopiesButton;
 
             lblSectionName.Text = Language.DatabaseConnectionManager;
             tabPage1.Text = Language.ServerAndCredentials;
@@ -418,6 +419,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             tableLayoutPanel1.Enabled = useSQLServer;
             btnTestConnection.Enabled = useSQLServer;
             btnPasswordEncryption.Enabled = useSQLServer;
+            btnOldCopies.Enabled = useSQLServer;
             btnExpandOptions.Enabled = useSQLServer;
         }
 
@@ -441,6 +443,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             btnTestConnection.Top = top;
             btnExpandOptions.Top = top;
             btnPasswordEncryption.Top = top + 31;
+            btnOldCopies.Top = top + 62;
             imgConnectionStatus.Top = top + 5;
             lblTestConnectionResults.Top = top + 5;
         }
@@ -513,6 +516,8 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
         }
 
         private void btnPasswordEncryption_Click(object sender, EventArgs e) => SqlEncryptionPrompt.Manage(this);
+
+        private void btnOldCopies_Click(object sender, EventArgs e) => SqlOldCopiesPrompt.Manage(this);
 
         /// <summary>Shows a text that is too long for the label. Replaced by tests.</summary>
         internal Action<string> ShowMessage { get; set; } = text =>

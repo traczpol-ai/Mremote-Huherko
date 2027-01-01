@@ -91,6 +91,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             btnTestConnection = new HuherkoButton();
             btnExpandOptions = new HuherkoButton();
             btnPasswordEncryption = new HuherkoButton();
+            btnOldCopies = new HuherkoButton();
             tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             huherkoTextBox2 = new HuherkoTextBox();
             huherkoLabel4 = new HuherkoLabel();
@@ -158,6 +159,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             pnlServerBlock.Controls.Add(btnTestConnection);
             pnlServerBlock.Controls.Add(btnExpandOptions);
             pnlServerBlock.Controls.Add(btnPasswordEncryption);
+            pnlServerBlock.Controls.Add(btnOldCopies);
             pnlServerBlock.Controls.Add(tableLayoutPanel1);
             pnlServerBlock.Controls.Add(label1);
             pnlServerBlock.Controls.Add(picboxLogo);
@@ -166,7 +168,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             pnlServerBlock.Margin = new System.Windows.Forms.Padding(12, 8, 12, 0);
             pnlServerBlock.Name = "pnlServerBlock";
             pnlServerBlock.Padding = new System.Windows.Forms.Padding(12, 8, 12, 12);
-            pnlServerBlock.Size = new System.Drawing.Size(656, 364);
+            pnlServerBlock.Size = new System.Drawing.Size(656, 395);
             pnlServerBlock.TabIndex = 27;
             pnlServerBlock.Visible = false;
             // 
@@ -1001,6 +1003,18 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             btnPasswordEncryption.UseVisualStyleBackColor = true;
             btnPasswordEncryption.Click += btnPasswordEncryption_Click;
             // 
+            // btnOldCopies
+            // 
+            btnOldCopies._mice = HuherkoButton.MouseState.OUT;
+            btnOldCopies.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            btnOldCopies.Location = new System.Drawing.Point(413, 170);
+            btnOldCopies.Name = "btnOldCopies";
+            btnOldCopies.Size = new System.Drawing.Size(231, 25);
+            btnOldCopies.TabIndex = 35;
+            btnOldCopies.Text = "Old copies with passwords...";
+            btnOldCopies.UseVisualStyleBackColor = true;
+            btnOldCopies.Click += btnOldCopies_Click;
+            // 
             // tableLayoutPanel1
             // 
             tableLayoutPanel1.ColumnCount = 2;
@@ -1138,7 +1152,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             Controls.Add(lblSectionName);
             Margin = new System.Windows.Forms.Padding(4);
             Name = "SqlServerPage";
-            Size = new System.Drawing.Size(656, 490);
+            Size = new System.Drawing.Size(656, 521);
             pnlServerBlock.ResumeLayout(false);
             pnlServerBlock.PerformLayout();
             tabCtrlSQL.ResumeLayout(false);
@@ -1179,6 +1193,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
         private HuherkoButton btnTestConnection;
         private HuherkoButton btnExpandOptions;
         private HuherkoButton btnPasswordEncryption;
+        private HuherkoButton btnOldCopies;
         private System.Windows.Forms.TabControl tabCtrlSQL;
         private System.Windows.Forms.TabPage tabPage1;
         private System.Windows.Forms.TableLayoutPanel pnlSQLCon;

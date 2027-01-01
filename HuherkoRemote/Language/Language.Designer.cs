@@ -2150,6 +2150,208 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Old copies with passwords....
+        /// </summary>
+        internal static string SqlOldCopiesButton {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Old copies with passwords.
+        /// </summary>
+        internal static string SqlOldCopiesTitle {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A copy with old passwords is still in the database.
+        /// </summary>
+        internal static string SqlOldCopiesReminder {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesReminder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Huherko Remote made this copy on {0}, before the passwords got the stronger encryption: {1}
+        ///
+        ///The passwords in it still have the old, weak encryption..
+        /// </summary>
+        internal static string SqlOldCopiesEncryption {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesEncryption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Huherko Remote made this copy on {0}, before every user got logins of their own: {1}
+        ///
+        ///It still contains the passwords that everyone shared..
+        /// </summary>
+        internal static string SqlOldCopiesShared {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesShared", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The list you use now is in another table and was opened normally. The copy is only needed to undo the change..
+        /// </summary>
+        internal static string SqlOldCopiesReplaced {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesReplaced", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Careful: the change was undone, or the list is empty now. Make sure that you do not need this copy..
+        /// </summary>
+        internal static string SqlOldCopiesNotReplaced {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesNotReplaced", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Deleting a copy is no substitute for new passwords on the servers, and backups of the database still contain it..
+        /// </summary>
+        internal static string SqlOldCopiesLimits {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesLimits", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remind me later.
+        /// </summary>
+        internal static string SqlOldCopiesLater {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesLater", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete this copy….
+        /// </summary>
+        internal static string SqlOldCopiesDelete {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesDelete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Do not remind me of this copy again.
+        /// </summary>
+        internal static string SqlOldCopiesNever {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesNever", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There are no old copies with passwords in this database..
+        /// </summary>
+        internal static string SqlOldCopiesNone {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesNone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Which copy do you want to delete?.
+        /// </summary>
+        internal static string SqlOldCopiesChoose {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesChoose", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to None, keep everything.
+        /// </summary>
+        internal static string SqlOldCopiesKeep {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesKeep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Old encryption, from {0}….
+        /// </summary>
+        internal static string SqlOldCopiesDeleteEncryption {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesDeleteEncryption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shared passwords, from {0}….
+        /// </summary>
+        internal static string SqlOldCopiesDeleteShared {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesDeleteShared", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete this copy for good?.
+        /// </summary>
+        internal static string SqlOldCopiesConfirm {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesConfirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This cannot be undone. The list you use stays as it is..
+        /// </summary>
+        internal static string SqlOldCopiesConfirmDetails {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesConfirmDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The copy was deleted..
+        /// </summary>
+        internal static string SqlOldCopiesDeleted {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesDeleted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Backups of the database that were made before still contain it. If you have not done so yet, change the passwords on the servers: everyone who could read the database may have them..
+        /// </summary>
+        internal static string SqlOldCopiesDeletedDetails {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesDeletedDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The copy was not deleted..
+        /// </summary>
+        internal static string SqlOldCopiesNotDeleted {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesNotDeleted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The old copies in the database could not be read..
+        /// </summary>
+        internal static string SqlOldCopiesFailed {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The connection to {0} through the SSH tunnel {1} was not opened, because the local port {2} does not belong to the tunnel. The tunnel has ended, or another program on this computer uses the port. Nothing was sent. Try again: another port is chosen each time..
         /// </summary>
         internal static string SshTunnelPortTaken {
