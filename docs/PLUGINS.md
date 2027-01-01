@@ -38,13 +38,16 @@ A plugin is not loaded if its ID is in the list of disabled plugins, if it needs
 
 ## SSH file transfer (`HuherkoRemote.Plugins.SshTransfer.dll`)
 
-Uploads one file at a time over SCP or SFTP. The user documentation is in [ssh_file_transfer.rst](../HuherkoRemote.Documentation/user_interface/ssh_file_transfer.rst).
+Contains two plugins, which use the same code to connect:
+
+- SSH File Transfer uploads one file at a time over SCP or SFTP. The user documentation is in [ssh_file_transfer.rst](../HuherkoRemote.Documentation/user_interface/ssh_file_transfer.rst).
+- SFTP Files (`Huherko.SftpBrowser`) shows the files of a server and downloads, uploads, renames and deletes them over SFTP. The user documentation is in [sftp_browser.rst](../HuherkoRemote.Documentation/user_interface/sftp_browser.rst). Its code is in the folder `Browser`. Names from the server are not trusted: `LocalName` decides which of them can be local files.
 
 - **Dependencies:** SSH.NET is a dependency of the app too and is in its `Assemblies` folder, so the plugin has no other files. Build both from the same sources, so that the versions match.
 - **Authentication:** user name and password only. There is no support for private keys, SSH agents or keyboard-interactive authentication.
 - **Host keys:** checked before the credentials are sent. A new or changed key is trusted only after the user confirms its SHA-256 fingerprint; without a user to ask, the connection is refused. Ed25519, ECDSA and RSA keys are supported, host certificates are not.
 - **Known hosts:** `ssh-transfer-known-hosts` in the settings directory of the app, which is `%AppData%\Huherko Remote`, or the app folder in the portable edition. The host passes that directory to plugins through `IPluginStorageContext`; without it the plugin does not connect. The format is its own, and the keys of PuTTY and OpenSSH are not read. A damaged file blocks all transfers until it is repaired or deleted.
-- **Limits:** 60 seconds for each answer while an SFTP connection is opened, 2 minutes without progress during an upload, and 5 minutes plus 2 per GiB for the final confirmation. They are constants in `TransferLimits.cs` and `SecureTransferService.cs`, not settings.
+- **Limits:** 60 seconds for each answer while an SFTP connection is opened, 2 minutes without progress during an upload or a download, and 5 minutes plus 2 per GiB for the final confirmation. They are constants in `TransferLimits.cs` and `SecureTransferService.cs`, not settings.
 
 ### Tests against a real server
 

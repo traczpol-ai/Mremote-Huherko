@@ -9112,6 +9112,438 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to SFTP Files.
+        /// </summary>
+        internal static string SftpFiles {
+            get {
+                return ResourceManager.GetString("SftpFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Size.
+        /// </summary>
+        internal static string SftpSize {
+            get {
+                return ResourceManager.GetString("SftpSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Modified.
+        /// </summary>
+        internal static string SftpModified {
+            get {
+                return ResourceManager.GetString("SftpModified", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Permissions.
+        /// </summary>
+        internal static string SftpPermissions {
+            get {
+                return ResourceManager.GetString("SftpPermissions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Up.
+        /// </summary>
+        internal static string SftpUp {
+            get {
+                return ResourceManager.GetString("SftpUp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Refresh.
+        /// </summary>
+        internal static string SftpRefresh {
+            get {
+                return ResourceManager.GetString("SftpRefresh", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Download....
+        /// </summary>
+        internal static string SftpDownload {
+            get {
+                return ResourceManager.GetString("SftpDownload", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Upload files....
+        /// </summary>
+        internal static string SftpUploadFiles {
+            get {
+                return ResourceManager.GetString("SftpUploadFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Upload folder....
+        /// </summary>
+        internal static string SftpUploadFolder {
+            get {
+                return ResourceManager.GetString("SftpUploadFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not connected.
+        /// </summary>
+        internal static string SftpNotConnected {
+            get {
+                return ResourceManager.GetString("SftpNotConnected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connecting....
+        /// </summary>
+        internal static string SftpConnecting {
+            get {
+                return ResourceManager.GetString("SftpConnecting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reading the folder....
+        /// </summary>
+        internal static string SftpListing {
+            get {
+                return ResourceManager.GetString("SftpListing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Working....
+        /// </summary>
+        internal static string SftpWorking {
+            get {
+                return ResourceManager.GetString("SftpWorking", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cancelling....
+        /// </summary>
+        internal static string SftpCancelling {
+            get {
+                return ResourceManager.GetString("SftpCancelling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cancelled..
+        /// </summary>
+        internal static string SftpCancelled {
+            get {
+                return ResourceManager.GetString("SftpCancelled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} items.
+        /// </summary>
+        internal static string SftpItems {
+            get {
+                return ResourceManager.GetString("SftpItems", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Done: {0}, kept: {1}, failed: {2}.
+        /// </summary>
+        internal static string SftpSummary {
+            get {
+                return ResourceManager.GetString("SftpSummary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The SFTP operation failed..
+        /// </summary>
+        internal static string SftpOperationFailed {
+            get {
+                return ResourceManager.GetString("SftpOperationFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Some files or folders were left out:.
+        /// </summary>
+        internal static string SftpSomeFailed {
+            get {
+                return ResourceManager.GetString("SftpSomeFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ... and {0} more.
+        /// </summary>
+        internal static string SftpMoreFailures {
+            get {
+                return ResourceManager.GetString("SftpMoreFailures", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The SFTP window is busy with {0}. Cancel the operation or wait until it ends, then open the other connection again..
+        /// </summary>
+        internal static string SftpBusy {
+            get {
+                return ResourceManager.GetString("SftpBusy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Folder to download to.
+        /// </summary>
+        internal static string SftpDownloadTo {
+            get {
+                return ResourceManager.GetString("SftpDownloadTo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Folder to upload.
+        /// </summary>
+        internal static string SftpUploadFrom {
+            get {
+                return ResourceManager.GetString("SftpUploadFrom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete these {0} items from the server? Folders are deleted with everything in them. This cannot be undone..
+        /// </summary>
+        internal static string SftpDeleteQuestion {
+            get {
+                return ResourceManager.GetString("SftpDeleteQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Name of the new folder.
+        /// </summary>
+        internal static string SftpNewFolderName {
+            get {
+                return ResourceManager.GetString("SftpNewFolderName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New name.
+        /// </summary>
+        internal static string SftpNewName {
+            get {
+                return ResourceManager.GetString("SftpNewName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The file exists already.
+        /// </summary>
+        internal static string SftpOverwriteTitle {
+            get {
+                return ResourceManager.GetString("SftpOverwriteTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Overwrite this file?.
+        /// </summary>
+        internal static string SftpOverwriteText {
+            get {
+                return ResourceManager.GetString("SftpOverwriteText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Existing file.
+        /// </summary>
+        internal static string SftpExistingFile {
+            get {
+                return ResourceManager.GetString("SftpExistingFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New file.
+        /// </summary>
+        internal static string SftpNewFile {
+            get {
+                return ResourceManager.GetString("SftpNewFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Overwrite.
+        /// </summary>
+        internal static string SftpOverwrite {
+            get {
+                return ResourceManager.GetString("SftpOverwrite", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Overwrite all.
+        /// </summary>
+        internal static string SftpOverwriteAll {
+            get {
+                return ResourceManager.GetString("SftpOverwriteAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keep.
+        /// </summary>
+        internal static string SftpSkip {
+            get {
+                return ResourceManager.GetString("SftpSkip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keep all.
+        /// </summary>
+        internal static string SftpSkipAll {
+            get {
+                return ResourceManager.GetString("SftpSkipAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} entries were left out, because their names are not valid.
+        /// </summary>
+        internal static string SftpUnusableNames {
+            get {
+                return ResourceManager.GetString("SftpUnusableNames", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Windows cannot use this name for a file.
+        /// </summary>
+        internal static string SftpUnsafeName {
+            get {
+                return ResourceManager.GetString("SftpUnsafeName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to another name in the folder differs only in upper and lower case.
+        /// </summary>
+        internal static string SftpSameName {
+            get {
+                return ResourceManager.GetString("SftpSameName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to this is a link, which is not followed.
+        /// </summary>
+        internal static string SftpIsLink {
+            get {
+                return ResourceManager.GetString("SftpIsLink", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to the local folder is a link to another place.
+        /// </summary>
+        internal static string SftpLocalIsLink {
+            get {
+                return ResourceManager.GetString("SftpLocalIsLink", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to this is a device, a pipe or a socket.
+        /// </summary>
+        internal static string SftpNotAFile {
+            get {
+                return ResourceManager.GetString("SftpNotAFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to a file and a folder have the same name.
+        /// </summary>
+        internal static string SftpOtherKindExists {
+            get {
+                return ResourceManager.GetString("SftpOtherKindExists", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to the folders are nested too deep.
+        /// </summary>
+        internal static string SftpTooDeep {
+            get {
+                return ResourceManager.GetString("SftpTooDeep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to it was changed or deleted on the server. Refresh the folder..
+        /// </summary>
+        internal static string SftpChanged {
+            get {
+                return ResourceManager.GetString("SftpChanged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This name is not valid..
+        /// </summary>
+        internal static string SftpInvalidName {
+            get {
+                return ResourceManager.GetString("SftpInvalidName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The name exists already..
+        /// </summary>
+        internal static string SftpNameExists {
+            get {
+                return ResourceManager.GetString("SftpNameExists", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter the host, the port and the user..
+        /// </summary>
+        internal static string SftpPleaseFill {
+            get {
+                return ResourceManager.GetString("SftpPleaseFill", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Browse Files (SFTP).
+        /// </summary>
+        internal static string SftpBrowseFiles {
+            get {
+                return ResourceManager.GetString("SftpBrowseFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This connection uses an SSH tunnel. Open it and use the same command in the menu of its tab..
+        /// </summary>
+        internal static string SftpTunnelHint {
+            get {
+                return ResourceManager.GetString("SftpTunnelHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to SSH Tunnel.
         /// </summary>
         internal static string SshTunnel {

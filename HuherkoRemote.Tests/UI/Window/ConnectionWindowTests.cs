@@ -42,6 +42,17 @@ namespace HuherkoRemote.Tests.UI.Window
             Assert.That(ConnectionWindow.CanTransferFile(protocol, pluginService), Is.EqualTo(expected));
         }
 
+        [TestCase(ProtocolType.SSH2, ConnectionWindow.SftpBrowserPluginId, true)]
+        [TestCase(ProtocolType.SSH2, ConnectionWindow.SshTransferPluginId, false)]
+        [TestCase(ProtocolType.Telnet, ConnectionWindow.SftpBrowserPluginId, false)]
+        public void CanBrowseFiles_NeedsAnSshConnectionAndTheBrowserPlugin(ProtocolType protocol, string loadedPlugin, bool expected)
+        {
+            IToolWindowPlugin plugin = Substitute.For<IToolWindowPlugin>();
+            plugin.Id.Returns(loadedPlugin);
+
+            Assert.That(ConnectionWindow.CanBrowseFiles(protocol, new PluginService([plugin])), Is.EqualTo(expected));
+        }
+
         [Test]
         public void ReconnectAll_WithATabWhoseProtocolHasNotAttached_ReconnectsOnlyTheAttachedTabs()
         {

@@ -18,5 +18,6 @@ User Interface
    user_interface/notifications.rst
    user_interface/import_export.rst
    user_interface/ssh_file_transfer.rst
+   user_interface/sftp_browser.rst
    user_interface/external_tools.rst
    user_interface/options.rst
