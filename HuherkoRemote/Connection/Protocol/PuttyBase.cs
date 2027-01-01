@@ -328,6 +328,25 @@ namespace HuherkoRemote.Connection.Protocol
             return PuttyProcess?.HasExited == false;
         }
 
+        /// <summary>
+        /// Who listens on the local port of the tunnel. Without the process of this session nobody is expected there.
+        /// </summary>
+        internal LocalPortState GetTunnelPortState(int port)
+        {
+            Process? process = PuttyProcess;
+            try
+            {
+                return process is { HasExited: false }
+                    ? LocalPortListeners.GetState(port, process.Id)
+                    : LocalPortState.Free;
+            }
+            catch (InvalidOperationException)
+            {
+                // The session was closed in the meantime.
+                return LocalPortState.Free;
+            }
+        }
+
         // How long PuTTY gets to open the password pipe before we give up, so a PuTTY that
         // never starts does not leave the password waiting in memory forever.
         internal static readonly TimeSpan PasswordPipeTimeout = TimeSpan.FromSeconds(30);

@@ -1813,6 +1813,15 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The connection to {0} through the SSH tunnel {1} was not opened, because the local port {2} does not belong to the tunnel. The tunnel has ended, or another program on this computer uses the port. Nothing was sent. Try again: another port is chosen each time..
+        /// </summary>
+        internal static string SshTunnelPortTaken {
+            get {
+                return ResourceManager.GetString("SshTunnelPortTaken", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Offer Windows Hello to unlock the master password on this computer.
         /// </summary>
         internal static string UseWindowsHello {

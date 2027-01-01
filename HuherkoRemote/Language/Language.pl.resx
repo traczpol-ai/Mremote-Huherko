@@ -3797,4 +3797,7 @@ Jeśli go nie ustawisz, plik pozostanie bez zmian i nie zostanie otwarty.</value
   <data name="WindowsHelloWaiting" xml:space="preserve">
     <value>Potwierdź swoją tożsamość w Windows Hello.</value>
   </data>
+  <data name="SshTunnelPortTaken" xml:space="preserve">
+    <value>Połączenie z {0} przez tunel SSH {1} nie zostało otwarte, bo port lokalny {2} nie należy do tunelu. Tunel się zakończył albo portu używa inny program na tym komputerze. Nic nie wysłano. Spróbuj ponownie: za każdym razem wybierany jest inny port.</value>
+  </data>
 </root>

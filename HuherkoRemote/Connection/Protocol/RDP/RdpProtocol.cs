@@ -1222,7 +1222,8 @@ namespace HuherkoRemote.Connection.Protocol.RDP
         {
             try
             {
-                bool srvReady = PortScanner.IsPortOpen(connectionInfo.Hostname, Convert.ToString(connectionInfo.Port));
+                bool srvReady = InterfaceControl.IsTunnelReady?.Invoke() != false &&
+                                PortScanner.IsPortOpen(connectionInfo.Hostname, Convert.ToString(connectionInfo.Port));
 
                 ReconnectGroup.ServerReady = srvReady;
 
