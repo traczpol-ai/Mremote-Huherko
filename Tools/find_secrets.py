@@ -33,7 +33,10 @@ RULES = {
     "url-with-password": r"\b(?:https?|ftp|ssh|mysql|mongodb(?:\+srv)?)://[^\s/:@\"'<>{}$]+:[^\s/@\"'<>{}$]{3,}@[\w.-]+",
 }
 # Findings that are no secrets, as (rule, path), each with a comment that says why.
-KNOWN = set()
+KNOWN = {
+    # "user" and "secret" at a.example, to test that such an address is refused. Only in the history.
+    ("url-with-password", "HuherkoRemote.Tests/Config/DatabaseConnectors/DatabaseConnectionOptionsTests.cs"),
+}
 ANY_RULE = re.compile("|".join(f"(?P<r{i}>{pattern})" for i, pattern in enumerate(RULES.values())))
 RULE_NAMES = list(RULES)
 SAMPLES = {

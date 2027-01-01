@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using HuherkoRemote.App;
 using HuherkoRemote.Config.Connections.Multiuser;
 using HuherkoRemote.Config.DatabaseConnectors;
@@ -8,8 +9,7 @@ using System.Runtime.Versioning;
 using HuherkoRemote.Config.Settings.Registry;
 using HuherkoRemote.Security;
 using HuherkoRemote.UI.Dialogs;
-using System.IO;
-using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Linq;
 
@@ -41,6 +41,13 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             LinkTextBoxes(huherkoTextBox2, txtSQLServer);
             LinkTextBoxes(huherkoTextBox1, txtSQLDatabaseName);
             LinkTextBoxes(huherkoTextBox4, txtSQLUsername);
+
+            foreach (ComboBox choice in new[] { cboSQLNetworkProtocol, cboSQLEncryption, cboSQLAttestationProtocol })
+                choice.SelectedIndex = 0;
+            txtSQLType.SelectedIndexChanged += (_, _) => EnableAdvancedOptions();
+            chkSQLAlwaysEncrypted.CheckedChanged += (_, _) => EnableAdvancedOptions();
+            chkSQLSecureEnclaves.CheckedChanged += (_, _) => EnableAdvancedOptions();
+            cboSQLAttestationProtocol.SelectedIndexChanged += (_, _) => EnableAdvancedOptions();
         }
 
         private static void LinkTextBoxes(TextBox first, TextBox second)
@@ -84,17 +91,19 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             huherkoLabel7.Text = Language.TrustServerCertificate;
             chkSQLTrustServerCertificate.Text = Language.SqlTrustServerCertificateOption;
             huherkoLabel3.Text = Language.HostNameInCertificate;
-            huherkoLabel11.Text = Language.ProtocolLabel;
+            huherkoLabel11.Text = Language.EnclaveAttestation;
             huherkoLabel12.Text = Language.EncryptionLabel;
             huherkoLabel13.Text = Language.EnableAlwaysEncrypted;
             huherkoLabel14.Text = Language.EnableSecureEnclaves;
-            huherkoLabel15.Text = Language.EnclaveAttestation;
             huherkoLabel16.Text = Language.UrlLabel;
             huherkoLabel17.Text = Language.EnableMARS;
             tabPage4.Text = Language.TabSetup;
             DCMSetupRdBtnC.Text = Language.CreateTableStructure;
             DCMSetupRdBtnV.Text = Language.VerifyTableStructure;
-            DCMSetuplblschema.Text = Language.ChooseSchema;
+            btnRunSetup.Text = Language.DatabaseSetupRun;
+            foreach (Control number in new Control[] { numSQLConnectTimeout, numSQLCommandTimeout, numSQLPacketSize })
+                frmtoolTip.SetToolTip(number, number == numSQLPacketSize ? Language.SqlPacketSizeHint : Language.SqlTimeoutHint);
+            frmtoolTip.SetToolTip(chkSQLAlwaysEncrypted, Language.SqlAlwaysEncryptedHint);
             DCMSetuplbladminuser.Text = Language.DbAdminUser;
             DCMSetuplbluserpwd.Text = Language.DbUserPassword;
             DCMSetuplbluser.Text = Language.DbUser;
@@ -118,10 +127,14 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             chkSQLReadOnly.Checked = Properties.OptionsDBsPage.Default.SQLReadOnly;
             chkSQLTrustServerCertificate.Checked = Properties.OptionsDBsPage.Default.SQLTrustServerCertificate;
 
-            // The authentication type is not stored: an empty user name means Windows authentication
-            // (see MSSqlDatabaseConnector). Select it before the user name, which it may overwrite.
+            // Only the types of Microsoft Entra are stored. Without one, an empty user name means Windows authentication
+            // (see MSSqlDatabaseConnector). Select the type before the user name, which it may overwrite.
             string storedUser = Properties.OptionsDBsPage.Default.SQLUser ?? string.Empty;
-            int authTypeIndex = txtSQLAuthType.Items.IndexOf(storedUser.Length == 0 ? WindowsAuthentication : SqlServerAuthentication);
+            LoadAdvancedOptions(DatabaseConnectionOptions.FromSettings());
+            DatabaseAuthentication authentication = DatabaseConnectionOptions.Parse<DatabaseAuthentication>(Properties.OptionsDBsPage.Default.SQLAuthentication);
+            int authTypeIndex = authentication != DatabaseAuthentication.Default
+                ? txtSQLAuthType.Items.IndexOf(EntraTypes.Single(type => type.Value == authentication).Key)
+                : txtSQLAuthType.Items.IndexOf(storedUser.Length == 0 ? WindowsAuthentication : SqlServerAuthentication);
             if (authTypeIndex >= 0)
                 txtSQLAuthType.SelectedIndex = authTypeIndex;
             if (!_useCurrentWindowsIdentity)
@@ -140,6 +153,13 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             if (!SettingsChanged())
                 return;
 
+            ConfirmEncryption();
+            DatabaseConnectionOptions options = ReadShownOptions();
+            if (chkUseSQLServer.Checked && options.Problem(IsMySql, txtSQLServer.Text) is { } problem)
+                ShowMessage(problem);
+            else
+                WarnAboutDriver(options);
+
             bool sqlServerWasPreviouslyEnabled = Properties.OptionsDBsPage.Default.UseSQLServer;
 
             Properties.OptionsDBsPage.Default.UseSQLServer = chkUseSQLServer.Checked;
@@ -150,12 +170,124 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             Properties.OptionsDBsPage.Default.SQLPass = OptionPasswords.Protect(txtSQLPassword.Text);
             Properties.OptionsDBsPage.Default.SQLReadOnly = chkSQLReadOnly.Checked;
             Properties.OptionsDBsPage.Default.SQLTrustServerCertificate = chkSQLTrustServerCertificate.Checked;
+            SaveAdvancedOptions(options);
 
             if (Properties.OptionsDBsPage.Default.UseSQLServer)
                 ReinitializeSqlUpdater();
             else if (!Properties.OptionsDBsPage.Default.UseSQLServer && sqlServerWasPreviouslyEnabled)
                 DisableSql();
         }
+
+        private bool IsMySql => txtSQLType.SelectedIndex == MySqlIndex;
+
+        private static readonly Dictionary<string, DatabaseAuthentication> EntraTypes = new()
+        {
+            ["Microsoft Entra MFA"] = DatabaseAuthentication.EntraInteractive,
+            ["Microsoft Entra Password"] = DatabaseAuthentication.EntraPassword,
+            ["Microsoft Entra Integrated"] = DatabaseAuthentication.EntraIntegrated,
+            ["Microsoft Entra Service Principal"] = DatabaseAuthentication.EntraServicePrincipal,
+            ["Microsoft Entra Managed Identity"] = DatabaseAuthentication.EntraManagedIdentity
+        };
+
+        // The lists have the order of the enumerations.
+        private DatabaseConnectionOptions ReadShownOptions() => new()
+        {
+            ConnectTimeout = (int)numSQLConnectTimeout.Value,
+            CommandTimeout = (int)numSQLCommandTimeout.Value,
+            PacketSize = DatabaseConnectionOptions.ValidPacketSize((int)numSQLPacketSize.Value),
+            NetworkProtocol = (DatabaseNetworkProtocol)cboSQLNetworkProtocol.SelectedIndex,
+            Encryption = (DatabaseEncryption)cboSQLEncryption.SelectedIndex,
+            HostNameInCertificate = txtSQLHostNameInCertificate.Text.Trim(),
+            MultipleActiveResultSets = chkSQLMars.Checked,
+            AlwaysEncrypted = chkSQLAlwaysEncrypted.Checked,
+            SecureEnclaves = chkSQLSecureEnclaves.Checked,
+            Attestation = (EnclaveAttestation)cboSQLAttestationProtocol.SelectedIndex,
+            AttestationUrl = txtSQLAttestationUrl.Text.Trim(),
+            Authentication = EntraTypes.GetValueOrDefault(txtSQLAuthType.SelectedItem as string ?? "")
+        };
+
+        private void LoadAdvancedOptions(DatabaseConnectionOptions options)
+        {
+            numSQLConnectTimeout.Value = options.ConnectTimeout;
+            numSQLCommandTimeout.Value = options.CommandTimeout;
+            numSQLPacketSize.Value = options.PacketSize;
+            cboSQLNetworkProtocol.SelectedIndex = (int)options.NetworkProtocol;
+            cboSQLEncryption.SelectedIndex = (int)options.Encryption;
+            txtSQLHostNameInCertificate.Text = options.HostNameInCertificate;
+            chkSQLMars.Checked = options.MultipleActiveResultSets;
+            chkSQLAlwaysEncrypted.Checked = options.AlwaysEncrypted;
+            chkSQLSecureEnclaves.Checked = options.SecureEnclaves;
+            cboSQLAttestationProtocol.SelectedIndex = (int)options.Attestation;
+            txtSQLAttestationUrl.Text = options.AttestationUrl;
+            EnableAdvancedOptions();
+        }
+
+        private static void SaveAdvancedOptions(DatabaseConnectionOptions options)
+        {
+            Properties.OptionsDBsPage settings = Properties.OptionsDBsPage.Default;
+            settings.SQLConnectTimeout = options.ConnectTimeout;
+            settings.SQLCommandTimeout = options.CommandTimeout;
+            settings.SQLPacketSize = options.PacketSize;
+            settings.SQLNetworkProtocol = Stored(options.NetworkProtocol);
+            settings.SQLEncryption = Stored(options.Encryption);
+            settings.SQLHostNameInCertificate = options.HostNameInCertificate;
+            settings.SQLMultipleActiveResultSets = options.MultipleActiveResultSets;
+            settings.SQLAlwaysEncrypted = options.AlwaysEncrypted;
+            settings.SQLSecureEnclaves = options.SecureEnclaves;
+            settings.SQLAttestationProtocol = Stored(options.Attestation);
+            settings.SQLAttestationUrl = options.AttestationUrl;
+            settings.SQLAuthentication = Stored(options.Authentication);
+
+            static string Stored<T>(T value) where T : struct, Enum => value.Equals(default(T)) ? "" : value.ToString();
+        }
+
+        // What MySQL does not have, or what depends on another option, cannot be used. The values stay.
+        private void EnableAdvancedOptions()
+        {
+            OptRegistrySqlServerPage policies = pageRegSettingsInstance?.UseSQLServer.IsSet == true ? pageRegSettingsInstance : null;
+            bool isMicrosoft = !IsMySql;
+            bool usesEnclaves = isMicrosoft && chkSQLAlwaysEncrypted.Checked && chkSQLSecureEnclaves.Checked;
+            numSQLConnectTimeout.Enabled = policies?.SQLConnectTimeout.IsSet != true;
+            numSQLCommandTimeout.Enabled = policies?.SQLCommandTimeout.IsSet != true;
+            cboSQLNetworkProtocol.Enabled = policies?.SQLNetworkProtocol.IsSet != true;
+            cboSQLEncryption.Enabled = policies?.SQLEncryption.IsSet != true;
+            numSQLPacketSize.Enabled = isMicrosoft && policies?.SQLPacketSize.IsSet != true;
+            txtSQLHostNameInCertificate.Enabled = isMicrosoft && policies?.SQLHostNameInCertificate.IsSet != true;
+            chkSQLMars.Enabled = isMicrosoft && policies?.SQLMultipleActiveResultSets.IsSet != true;
+            chkSQLAlwaysEncrypted.Enabled = isMicrosoft && policies?.SQLAlwaysEncrypted.IsSet != true;
+            chkSQLSecureEnclaves.Enabled = isMicrosoft && chkSQLAlwaysEncrypted.Checked && policies?.SQLSecureEnclaves.IsSet != true;
+            cboSQLAttestationProtocol.Enabled = usesEnclaves && policies?.SQLAttestationProtocol.IsSet != true;
+            txtSQLAttestationUrl.Enabled = usesEnclaves && cboSQLAttestationProtocol.SelectedIndex > 0 && policies?.SQLAttestationUrl.IsSet != true;
+
+            // MySQL has no Microsoft Entra.
+            if (IsMySql && EntraTypes.ContainsKey(txtSQLAuthType.SelectedItem as string ?? "") && txtSQLAuthType.Enabled)
+                txtSQLAuthType.SelectedItem = SqlServerAuthentication;
+        }
+
+        // The driver ignores what it does not know. The user should not take the option for one that works.
+        private void WarnAboutDriver(DatabaseConnectionOptions options)
+        {
+            if (chkUseSQLServer.Checked && !IsMySql && options.DriverProblem(SqlServerOdbcDriver.FindVersion()) is { } problem)
+                ShowMessage(problem);
+        }
+
+        /// <summary>Whether the user accepts a connection that may be neither encrypted nor verified. Replaced by tests.</summary>
+        internal Func<bool> AcceptOptionalEncryption { get; set; } = () =>
+            MessageBox.Show(Language.SqlEncryptionOptionalQuestion, Application.ProductName, MessageBoxButtons.YesNo,
+                            MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) == DialogResult.Yes;
+
+        /// <summary>Goes back to the usual encryption unless the user has accepted the other one, here or earlier.</summary>
+        private void ConfirmEncryption()
+        {
+            const int optional = (int)DatabaseEncryption.Optional;
+            bool isInUse = Properties.OptionsDBsPage.Default.UseSQLServer
+                           && DatabaseConnectionOptions.Parse<DatabaseEncryption>(Properties.OptionsDBsPage.Default.SQLEncryption) == DatabaseEncryption.Optional;
+            if (cboSQLEncryption.SelectedIndex != optional || !chkUseSQLServer.Checked || isInUse || _optionalEncryptionAccepted) return;
+            _optionalEncryptionAccepted = AcceptOptionalEncryption();
+            if (!_optionalEncryptionAccepted) cboSQLEncryption.SelectedIndex = 0;
+        }
+
+        private bool _optionalEncryptionAccepted;
 
         // Windows authentication is stored as an empty user name; the box only shows who will connect
         private string UserNameToSave => _useCurrentWindowsIdentity ? string.Empty : txtSQLUsername.Text;
@@ -176,6 +308,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             return settings.UseSQLServer != chkUseSQLServer.Checked
                 || settings.SQLReadOnly != chkSQLReadOnly.Checked
                 || settings.SQLTrustServerCertificate != chkSQLTrustServerCertificate.Checked
+                || DatabaseConnectionOptions.FromSettings() != ReadShownOptions()
                 || (settings.SQLServerType ?? string.Empty) != SelectedServerType
                 || (settings.SQLHost ?? string.Empty) != txtSQLServer.Text
                 || (settings.SQLDatabaseName ?? string.Empty) != txtSQLDatabaseName.Text
@@ -239,6 +372,11 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
 
             if (pageRegSettingsInstance.SQLTrustServerCertificate.IsSet)
                 DisableControl(chkSQLTrustServerCertificate);
+
+            if (pageRegSettingsInstance.SQLAuthentication.IsSet)
+                DisableControl(txtSQLAuthType);
+
+            EnableAdvancedOptions();
         }
 
         private static void ReinitializeSqlUpdater()
@@ -309,6 +447,15 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
 
         private async void btnTestConnection_Click(object sender, EventArgs e)
         {
+            ConfirmEncryption();
+            DatabaseConnectionOptions options = ReadShownOptions();
+            if (options.Problem(IsMySql, txtSQLServer.Text) is { } problem)
+            {
+                ShowMessage(problem);
+                return;
+            }
+
+            WarnAboutDriver(options);
             string type = SelectedServerType;
             string server = txtSQLServer.Text;
             string database = txtSQLDatabaseName.Text;
@@ -320,7 +467,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             imgConnectionStatus.Image = Properties.Resources.Loading_Spinner;
             btnTestConnection.Enabled = false;
 
-            ConnectionTestResult connectionTestResult = await _databaseConnectionTester.TestConnectivity(type, server, database, username, password, chkSQLTrustServerCertificate.Checked);
+            ConnectionTestResult connectionTestResult = await _databaseConnectionTester.TestConnectivity(type, server, database, username, password, chkSQLTrustServerCertificate.Checked, options);
 
             btnTestConnection.Enabled = true;
 
@@ -417,8 +564,6 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
                 case "Microsoft Entra Managed Identity":
                     usernameLabel = "User assigned identity:";
                     break;
-                case "Microsoft Entra Default":
-                    break;
                 default:
                     break;
             }
@@ -448,6 +593,52 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             txtSQLPassword.Visible = showPassword;
         }
 
+        private async void btnRunSetup_Click(object sender, EventArgs e)
+        {
+            bool create = DCMSetupRdBtnC.Checked;
+            string database = DCMSetuptxtdbname.Text.Trim();
+            string user = DCMSetuptxtuser.Text.Trim();
+            string password = DCMSetuptxtuserpwd.Text;
+            if (txtSQLServer.Text.Trim().Length == 0 || database.Length == 0 || (create && user.Length > 0 && password.Length == 0))
+            {
+                ShowMessage(Language.DatabaseSetupFieldsMissing);
+                return;
+            }
+
+            ConfirmEncryption();
+            // The administrator signs in with a login of the server, or with Windows authentication without a user name.
+            DatabaseConnectionOptions options = ReadShownOptions() with { Authentication = DatabaseAuthentication.Default };
+            btnRunSetup.Enabled = false;
+            try
+            {
+                DatabaseSetup setup = new(SelectedServerType, txtSQLServer.Text, database, DCMSetuptxtadmuser.Text.Trim(),
+                                          DCMSetuptxtadmpwd.Text, chkSQLTrustServerCertificate.Checked, options);
+                string result = await Task.Run(() => create ? setup.Create(user, password) : setup.Verify());
+                if (create)
+                {
+                    txtSQLDatabaseName.Text = database;
+                    if (user.Length > 0 && txtSQLAuthType.Enabled)
+                    {
+                        txtSQLAuthType.SelectedItem = SqlServerAuthentication;
+                        txtSQLUsername.Text = user;
+                        txtSQLPassword.Text = password;
+                    }
+                }
+
+                ShowMessage(result);
+            }
+            catch (Exception ex)
+            {
+                // Only the message: a stack trace or the command could contain the password.
+                Runtime.MessageCollector.AddMessage(HuherkoRemote.Messages.MessageClass.ErrorMsg, Language.DatabaseSetupFailed + Environment.NewLine + ex.Message, true);
+                ShowMessage(Language.DatabaseSetupFailed + Environment.NewLine + ex.Message);
+            }
+            finally
+            {
+                btnRunSetup.Enabled = true;
+            }
+        }
+
         private void DCMSetupRdBtnV_CheckedChanged(object sender, EventArgs e)
         {
             if (DCMSetupRdBtnV.Checked)
@@ -468,110 +659,6 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
                 DCMSetuplbluserpwd.Visible = true;
                 DCMSetuptxtuserpwd.Visible = true;
             }
-        }
-
-        private void SqlServerPage_Load(object sender, EventArgs e)
-        {
-            // Initial load
-            RefreshSchemaFiles();
-
-            // Attach the DropDown event handler
-            DCMSetupddschema.DropDown += DCMSetupddschema_DropDown;
-        }
-
-        private void DCMSetupddschema_DropDown(object? sender, EventArgs e)
-        {
-            // Refresh files each time dropdown is opened
-            RefreshSchemaFiles();
-        }
-
-        private void RefreshSchemaFiles()
-        {
-            try
-            {
-                // Store the currently selected item
-                string? currentSelection = DCMSetupddschema.SelectedValue?.ToString();
-
-                // Get the application's running directory
-                string schemasFolder = Path.Combine(Application.StartupPath, "Schemas");
-
-                // Check if Schemas folder exists
-                if (!Directory.Exists(schemasFolder))
-                {
-                    DCMSetupddschema.DataSource = null;
-                    DCMSetupddschema.Items.Clear();
-                    DCMSetupddschema.Items.Add("Schemas folder not found");
-                    return;
-                }
-
-                // Get all files matching the pattern
-                var schemaFiles = Directory.GetFiles(schemasFolder, "confcons_*.xsd");
-
-                if (schemaFiles.Length == 0)
-                {
-                    DCMSetupddschema.DataSource = null;
-                    DCMSetupddschema.Items.Clear();
-                    DCMSetupddschema.Items.Add("No schema files found");
-                    return;
-                }
-
-                // Extract version numbers and sort
-                var filesWithVersions = schemaFiles
-                    .Select(file => new
-                    {
-                        FilePath = file,
-                        FileName = Path.GetFileName(file),
-                        Version = ExtractVersionNumber(file)
-                    })
-                    .OrderByDescending(x => x.Version)
-                    .ToList();
-
-                // Add files to ComboBox
-                DCMSetupddschema.DataSource = filesWithVersions;
-                DCMSetupddschema.DisplayMember = "FileName";
-                DCMSetupddschema.ValueMember = "FilePath";
-
-                // Try to restore the previous selection if it still exists
-                if (!string.IsNullOrEmpty(currentSelection))
-                {
-                    var itemToSelect = filesWithVersions.FirstOrDefault(x => x.FilePath == currentSelection);
-                    if (itemToSelect != null)
-                    {
-                        DCMSetupddschema.SelectedValue = itemToSelect.FilePath;
-                    }
-                    else if (filesWithVersions.Count > 0)
-                    {
-                        // Select the highest version if previous selection no longer exists
-                        DCMSetupddschema.SelectedIndex = 0;
-                    }
-                }
-                else if (filesWithVersions.Count > 0)
-                {
-                    // Select the highest version if there was no previous selection
-                    DCMSetupddschema.SelectedIndex = 0;
-                }
-            }
-            catch (Exception ex)
-            {
-                DCMSetupddschema.DataSource = null;
-                DCMSetupddschema.Items.Clear();
-                DCMSetupddschema.Items.Add($"Error: {ex.Message}");
-            }
-        }
-
-        private Version ExtractVersionNumber(string filePath)
-        {
-            string fileName = Path.GetFileNameWithoutExtension(filePath);
-            var match = Regex.Match(fileName, @"confcons_v(\d+)_(\d+)");
-
-            if (match.Success && match.Groups.Count == 3)
-            {
-                int major = int.Parse(match.Groups[1].Value);
-                int minor = int.Parse(match.Groups[2].Value);
-                return new Version(major, minor);
-            }
-
-            return new Version(0, 0);
         }
     }
 }

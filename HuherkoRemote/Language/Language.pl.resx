@@ -3797,4 +3797,149 @@ Jeśli go nie ustawisz, plik pozostanie bez zmian i nie zostanie otwarty.</value
   <data name="WindowsHelloWaiting" xml:space="preserve">
     <value>Potwierdź swoją tożsamość w Windows Hello.</value>
   </data>
+  <data name="DatabaseSetupRun" xml:space="preserve">
+    <value>Wykonaj</value>
+  </data>
+  <data name="DatabaseSetupFieldsMissing" xml:space="preserve">
+    <value>Podaj serwer na pierwszej karcie, a tutaj nazwę bazy. Nowy użytkownik musi mieć też hasło.</value>
+  </data>
+  <data name="DatabaseSetupFailed" xml:space="preserve">
+    <value>Nie udało się przygotować lub sprawdzić bazy.</value>
+  </data>
+  <data name="DatabaseSetupNoTables" xml:space="preserve">
+    <value>W bazie nie ma jeszcze tabel Huherko Remote.</value>
+  </data>
+  <data name="DatabaseSetupComplete" xml:space="preserve">
+    <value>Tabele są kompletne. Wersja: {0}</value>
+  </data>
+  <data name="DatabaseSetupIncomplete" xml:space="preserve">
+    <value>Tabele nie są kompletne. Wersja: {0}. Brakuje: {1}</value>
+  </data>
+  <data name="DatabaseSetupDatabaseCreated" xml:space="preserve">
+    <value>Utworzono bazę {0}.</value>
+  </data>
+  <data name="DatabaseSetupDatabaseExists" xml:space="preserve">
+    <value>Baza {0} już istniała.</value>
+  </data>
+  <data name="DatabaseSetupTablesReady" xml:space="preserve">
+    <value>Tabele są gotowe.</value>
+  </data>
+  <data name="DatabaseSetupUserCreated" xml:space="preserve">
+    <value>Utworzono użytkownika {0} z uprawnieniami potrzebnymi programowi. Jest wpisany na pierwszej karcie. Zapisz opcje, aby go używać.</value>
+  </data>
+  <data name="DatabaseSetupUserExists" xml:space="preserve">
+    <value>Użytkownik {0} już istniał. Ma uprawnienia potrzebne programowi, a jego hasło nie zostało zmienione.</value>
+  </data>
+  <data name="SqlTimeoutHint" xml:space="preserve">
+    <value>0 = zwykły czas</value>
+  </data>
+  <data name="SqlPacketSizeHint" xml:space="preserve">
+    <value>0 = zwykły rozmiar. Inaczej od 512 do 32767. Wymaga sterownika Microsoft ODBC Driver 18.7 lub nowszego, starszy to pominie.</value>
+  </data>
+  <data name="SqlAlwaysEncryptedHint" xml:space="preserve">
+    <value>Dla kolumn zaszyfrowanych funkcją Always Encrypted. Klucz musi być w magazynie certyfikatów tego komputera.</value>
+  </data>
+  <data name="SqlEncryptionOptionalQuestion" xml:space="preserve">
+    <value>Przy ustawieniu „Optional” o szyfrowaniu połączenia decyduje serwer, a jego certyfikat nie jest sprawdzany. Ktoś w sieci mógłby wtedy odczytać listę albo podszyć się pod serwer.
+
+Użyć mimo to?</value>
+  </data>
+  <data name="SqlEncryptionOptionalWarning" xml:space="preserve">
+    <value>Szyfrowanie połączenia z bazą jest ustawione na „Optional”: połączenie może nie być szyfrowane, a certyfikat serwera nie jest sprawdzany.</value>
+  </data>
+  <data name="SqlStrictNeedsDriver18" xml:space="preserve">
+    <value>Szyfrowanie „Strict” wymaga sterownika Microsoft ODBC Driver 18 for SQL Server.</value>
+  </data>
+  <data name="SqlAttestationUrlInvalid" xml:space="preserve">
+    <value>Poświadczanie bezpiecznej enklawy wymaga adresu zaczynającego się od https:// lub http://.</value>
+  </data>
+  <data name="SqlSharedMemoryOnlyLocal" xml:space="preserve">
+    <value>MySQL używa pamięci współdzielonej tylko na tym komputerze. Wpisz localhost jako serwer albo wybierz inny protokół sieciowy.</value>
+  </data>
+  <data name="ConnectionProperties" xml:space="preserve">
+    <value>Właściwości połączenia</value>
+  </data>
+  <data name="ConnectionTimeoutSeconds" xml:space="preserve">
+    <value>Limit czasu połączenia (s):</value>
+  </data>
+  <data name="CreateTableStructure" xml:space="preserve">
+    <value>Utwórz bazę i tabele</value>
+  </data>
+  <data name="DatabaseName" xml:space="preserve">
+    <value>Nazwa bazy:</value>
+  </data>
+  <data name="DatabasePlatform" xml:space="preserve">
+    <value>Rodzaj bazy:</value>
+  </data>
+  <data name="DbAdminPassword" xml:space="preserve">
+    <value>Hasło administratora bazy:</value>
+  </data>
+  <data name="DbAdminUser" xml:space="preserve">
+    <value>Administrator bazy:</value>
+  </data>
+  <data name="DbUser" xml:space="preserve">
+    <value>Użytkownik bazy:</value>
+  </data>
+  <data name="DbUserPassword" xml:space="preserve">
+    <value>Hasło użytkownika bazy:</value>
+  </data>
+  <data name="EnableAlwaysEncrypted" xml:space="preserve">
+    <value>Włącz Always Encrypted:</value>
+  </data>
+  <data name="EnableMARS" xml:space="preserve">
+    <value>Włącz MARS:</value>
+  </data>
+  <data name="EnableSecureEnclaves" xml:space="preserve">
+    <value>Włącz bezpieczne enklawy:</value>
+  </data>
+  <data name="EnclaveAttestation" xml:space="preserve">
+    <value>Poświadczanie enklawy:</value>
+  </data>
+  <data name="EncryptionLabel" xml:space="preserve">
+    <value>Szyfrowanie:</value>
+  </data>
+  <data name="ExecutionTimeoutSeconds" xml:space="preserve">
+    <value>Limit czasu polecenia (s):</value>
+  </data>
+  <data name="HostNameInCertificate" xml:space="preserve">
+    <value>Nazwa serwera w certyfikacie:</value>
+  </data>
+  <data name="NetworkPacketSize" xml:space="preserve">
+    <value>Rozmiar pakietu (bajty):</value>
+  </data>
+  <data name="NetworkProtocol" xml:space="preserve">
+    <value>Protokół sieciowy:</value>
+  </data>
+  <data name="ServerAndCredentials" xml:space="preserve">
+    <value>Serwer i logowanie</value>
+  </data>
+  <data name="ServerNameOrIp" xml:space="preserve">
+    <value>Nazwa lub IP serwera:</value>
+  </data>
+  <data name="SqlAuthentication" xml:space="preserve">
+    <value>Uwierzytelnianie:</value>
+  </data>
+  <data name="TabSetup" xml:space="preserve">
+    <value>Przygotowanie</value>
+  </data>
+  <data name="UrlLabel" xml:space="preserve">
+    <value>Adres URL:</value>
+  </data>
+  <data name="VerifyTableStructure" xml:space="preserve">
+    <value>Sprawdź tabele</value>
+  </data>
+  <data name="TrustServerCertificate" xml:space="preserve">
+    <value>Ufaj certyfikatowi serwera:</value>
+  </data>
+  <data name="SqlTrustServerCertificateOption" xml:space="preserve">
+    <value>Przyjmij bez sprawdzania wystawcy i nazwy serwera</value>
+  </data>
+  <data name="ServerCertificateNotTrusted" xml:space="preserve">
+    <value>Certyfikat serwera nie jest zaufany. Użyj zaufanego certyfikatu albo zaznacz „Ufaj certyfikatowi serwera” na karcie Bezpieczeństwo (Zaawansowane).</value>
+  </data>
+  <data name="SqlOptionsNeedDriver" xml:space="preserve">
+    <value>Zainstalowany sterownik Microsoft ODBC {0} nie zna tych opcji: pominie je albo odrzuci połączenie. Wymagają co najmniej wersji:
+
+{1}</value>
+  </data>
 </root>

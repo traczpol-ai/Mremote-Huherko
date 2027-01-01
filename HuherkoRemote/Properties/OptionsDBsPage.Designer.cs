@@ -121,6 +121,150 @@ namespace HuherkoRemote.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int SQLConnectTimeout {
+            get {
+                return ((int)(this["SQLConnectTimeout"]));
+            }
+            set {
+                this["SQLConnectTimeout"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int SQLCommandTimeout {
+            get {
+                return ((int)(this["SQLCommandTimeout"]));
+            }
+            set {
+                this["SQLCommandTimeout"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int SQLPacketSize {
+            get {
+                return ((int)(this["SQLPacketSize"]));
+            }
+            set {
+                this["SQLPacketSize"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string SQLNetworkProtocol {
+            get {
+                return ((string)(this["SQLNetworkProtocol"]));
+            }
+            set {
+                this["SQLNetworkProtocol"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string SQLEncryption {
+            get {
+                return ((string)(this["SQLEncryption"]));
+            }
+            set {
+                this["SQLEncryption"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string SQLHostNameInCertificate {
+            get {
+                return ((string)(this["SQLHostNameInCertificate"]));
+            }
+            set {
+                this["SQLHostNameInCertificate"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool SQLMultipleActiveResultSets {
+            get {
+                return ((bool)(this["SQLMultipleActiveResultSets"]));
+            }
+            set {
+                this["SQLMultipleActiveResultSets"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool SQLAlwaysEncrypted {
+            get {
+                return ((bool)(this["SQLAlwaysEncrypted"]));
+            }
+            set {
+                this["SQLAlwaysEncrypted"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool SQLSecureEnclaves {
+            get {
+                return ((bool)(this["SQLSecureEnclaves"]));
+            }
+            set {
+                this["SQLSecureEnclaves"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string SQLAttestationProtocol {
+            get {
+                return ((string)(this["SQLAttestationProtocol"]));
+            }
+            set {
+                this["SQLAttestationProtocol"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string SQLAttestationUrl {
+            get {
+                return ((string)(this["SQLAttestationUrl"]));
+            }
+            set {
+                this["SQLAttestationUrl"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string SQLAuthentication {
+            get {
+                return ((string)(this["SQLAuthentication"]));
+            }
+            set {
+                this["SQLAuthentication"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("")]
         public string SQLDatabaseName {
             get {

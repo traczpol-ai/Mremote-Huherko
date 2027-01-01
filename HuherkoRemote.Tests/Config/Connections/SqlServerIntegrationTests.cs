@@ -39,7 +39,9 @@ public partial class SqlServerIntegrationTests(string driver)
     private static readonly string Server = Environment.GetEnvironmentVariable("HUHERKO_TEST_SQLSERVER") ?? "";
 
     private static readonly string[] SettingNames =
-        ["SQLServerType", "SQLHost", "SQLDatabaseName", "SQLUser", "SQLPass", "SQLReadOnly", "SQLTrustServerCertificate"];
+        ["SQLServerType", "SQLHost", "SQLDatabaseName", "SQLUser", "SQLPass", "SQLReadOnly", "SQLTrustServerCertificate",
+         "SQLConnectTimeout", "SQLCommandTimeout", "SQLPacketSize", "SQLNetworkProtocol", "SQLEncryption", "SQLMultipleActiveResultSets",
+         "SQLAlwaysEncrypted", "SQLSecureEnclaves", "SQLAttestationProtocol", "SQLAttestationUrl"];
 
     private readonly Dictionary<string, object> _settings = [];
     private readonly List<string> _logins = [];
