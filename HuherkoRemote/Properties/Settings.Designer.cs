@@ -2500,6 +2500,18 @@ namespace HuherkoRemote.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool ShowServerStatus {
+            get {
+                return ((bool)(this["ShowServerStatus"]));
+            }
+            set {
+                this["ShowServerStatus"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("")]
         public string ConDefaultRDGatewayAccessToken {
             get {

@@ -3009,6 +3009,12 @@ Kanał nocny obejmuje wersje alfa, beta i RC (gotowe do wydania).</value>
   <data name="SlowClickRenameEnabled" xml:space="preserve">
     <value>Zmieniaj nazwy powolnym dwukrotnym kliknięciem (jak w Eksploratorze)</value>
   </data>
+  <data name="ShowServerStatus" xml:space="preserve">
+    <value>Pokazuj w drzewie połączeń, czy serwery są dostępne</value>
+  </data>
+  <data name="ShowServerStatusHelp" xml:space="preserve">
+    <value>Mniej więcej co minutę sprawdzany jest port każdego widocznego połączenia. Serwery widzą te próby połączenia, mogą je zapisać albo zablokować Twój komputer. Zielona kropka: dostępny. Czerwony krzyżyk: brak odpowiedzi. Bez znaku: nieznany, na przykład przez tunel SSH.</value>
+  </data>
   <data name="DisableRefocus" xml:space="preserve">
     <value>Wyłącz przywracanie fokusu</value>
   </data>

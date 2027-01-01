@@ -55,6 +55,8 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             chkConnectionTreeTrackActiveConnection = new HuherkoCheckBox();
             chkDoNotTrimUsername = new HuherkoCheckBox();
             chkSlowClickRename = new HuherkoCheckBox();
+            chkShowServerStatus = new HuherkoCheckBox();
+            lblShowServerStatus = new HuherkoLabel();
             pnlOptions = new System.Windows.Forms.Panel();
             lblRegistrySettingsUsedInfo = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)numRDPConTimeout).BeginInit();
@@ -198,7 +200,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             pnlConfirmCloseConnection.Controls.Add(radCloseWarnExit);
             pnlConfirmCloseConnection.Controls.Add(radCloseWarnNever);
             pnlConfirmCloseConnection.Dock = System.Windows.Forms.DockStyle.Top;
-            pnlConfirmCloseConnection.Location = new System.Drawing.Point(0, 373);
+            pnlConfirmCloseConnection.Location = new System.Drawing.Point(0, 459);
             pnlConfirmCloseConnection.Name = "pnlConfirmCloseConnection";
             pnlConfirmCloseConnection.Size = new System.Drawing.Size(610, 133);
             pnlConfirmCloseConnection.TabIndex = 6;
@@ -299,7 +301,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             tableLayoutPanel2.Controls.Add(cboAwsRegion, 1, 3);
             tableLayoutPanel2.Controls.Add(btnAwsRegions, 1, 4);
             tableLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Top;
-            tableLayoutPanel2.Location = new System.Drawing.Point(0, 236);
+            tableLayoutPanel2.Location = new System.Drawing.Point(0, 322);
             tableLayoutPanel2.Name = "tableLayoutPanel2";
             tableLayoutPanel2.RowCount = 5;
             tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 26F));
@@ -358,11 +360,33 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             chkSlowClickRename.Text = "Rename items using slow double-click (Explorer style)";
             chkSlowClickRename.UseVisualStyleBackColor = true;
             // 
+            // chkShowServerStatus
+            // 
+            chkShowServerStatus._mice = HuherkoCheckBox.MouseState.OUT;
+            chkShowServerStatus.AutoSize = true;
+            chkShowServerStatus.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            chkShowServerStatus.Location = new System.Drawing.Point(6, 211);
+            chkShowServerStatus.Name = "chkShowServerStatus";
+            chkShowServerStatus.Size = new System.Drawing.Size(290, 17);
+            chkShowServerStatus.TabIndex = 13;
+            chkShowServerStatus.Text = "Show in the connection tree whether servers are available";
+            chkShowServerStatus.UseVisualStyleBackColor = true;
+            // 
+            // lblShowServerStatus
+            // 
+            lblShowServerStatus.Location = new System.Drawing.Point(22, 231);
+            lblShowServerStatus.Name = "lblShowServerStatus";
+            lblShowServerStatus.Size = new System.Drawing.Size(575, 58);
+            lblShowServerStatus.TabIndex = 14;
+            lblShowServerStatus.Text = "The servers see these attempts.";
+            // 
             // pnlOptions
             // 
             pnlOptions.Controls.Add(chkSingleClickOnConnectionOpensIt);
             pnlOptions.Controls.Add(chkDoNotTrimUsername);
             pnlOptions.Controls.Add(chkSlowClickRename);
+            pnlOptions.Controls.Add(chkShowServerStatus);
+            pnlOptions.Controls.Add(lblShowServerStatus);
             pnlOptions.Controls.Add(chkSingleClickOnOpenedConnectionSwitchesToIt);
             pnlOptions.Controls.Add(chkConnectionTreeTrackActiveConnection);
             pnlOptions.Controls.Add(chkHostnameLikeDisplayName);
@@ -372,7 +396,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             pnlOptions.Dock = System.Windows.Forms.DockStyle.Top;
             pnlOptions.Location = new System.Drawing.Point(0, 30);
             pnlOptions.Name = "pnlOptions";
-            pnlOptions.Size = new System.Drawing.Size(610, 206);
+            pnlOptions.Size = new System.Drawing.Size(610, 292);
             pnlOptions.TabIndex = 12;
             // 
             // lblRegistrySettingsUsedInfo
@@ -397,7 +421,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             Controls.Add(pnlOptions);
             Controls.Add(lblRegistrySettingsUsedInfo);
             Name = "ConnectionsPage";
-            Size = new System.Drawing.Size(610, 513);
+            Size = new System.Drawing.Size(610, 599);
             ((System.ComponentModel.ISupportInitialize)numRDPConTimeout).EndInit();
             ((System.ComponentModel.ISupportInitialize)numRdpReconnectionCount).EndInit();
             ((System.ComponentModel.ISupportInitialize)numAutoSave).EndInit();
@@ -434,6 +458,8 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
         private HuherkoCheckBox chkConnectionTreeTrackActiveConnection;
         private HuherkoCheckBox chkDoNotTrimUsername;
         private HuherkoCheckBox chkSlowClickRename;
+        private HuherkoCheckBox chkShowServerStatus;
+        private HuherkoLabel lblShowServerStatus;
         internal System.Windows.Forms.Panel pnlOptions;
         internal System.Windows.Forms.Label lblRegistrySettingsUsedInfo;
         //Required by the Windows Form Designer

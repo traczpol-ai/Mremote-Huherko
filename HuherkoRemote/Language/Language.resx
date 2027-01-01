@@ -3147,6 +3147,12 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
   <data name="SlowClickRenameEnabled" xml:space="preserve">
     <value>Rename items using slow double-click (Explorer style)</value>
   </data>
+  <data name="ShowServerStatus" xml:space="preserve">
+    <value>Show in the connection tree whether servers are available</value>
+  </data>
+  <data name="ShowServerStatusHelp" xml:space="preserve">
+    <value>About once a minute the port of each visible connection is tried. The servers see these connection attempts, and may log them or block your computer. Green dot: available. Red cross: no answer. No mark: not known, for example through an SSH tunnel.</value>
+  </data>
   <data name="DisableRefocus" xml:space="preserve">
     <value>Disable Refocus</value>
   </data>

@@ -7,6 +7,7 @@ using System.Windows.Forms;
 using HuherkoRemote.App;
 using HuherkoRemote.Config.Connections;
 using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Status;
 using HuherkoRemote.Container;
 using HuherkoRemote.Properties;
 using HuherkoRemote.Themes;
@@ -53,8 +54,47 @@ namespace HuherkoRemote.UI.Window
             // The settings live as long as the program: without this, they still reach the tree of a closed window.
             Settings.Default.PropertyChanged += OnAppSettingsChanged;
             Disposed += (_, _) => Settings.Default.PropertyChanged -= OnAppSettingsChanged;
+            SetupServerStatus();
             ApplyLanguage();
         }
+
+        private ServerStatusMonitor _serverStatus;
+
+        private void SetupServerStatus()
+        {
+            _serverStatus = new ServerStatusMonitor(ShownServers, TcpProbe.CheckAsync);
+            ConnectionTree.ServerStatusOf = connection => Settings.Default.ShowServerStatus ? _serverStatus.StatusOf(ServerEndpoint.Of(connection)) : ServerStatus.Unknown;
+            // Many results can come at once, and each would draw the whole list.
+            System.Windows.Forms.Timer refresh = new() { Interval = 300 };
+            refresh.Tick += (_, _) =>
+            {
+                refresh.Stop();
+                ConnectionTree.RefreshObjects([]);
+            };
+            _serverStatus.Changed += refresh.Start;
+            // The checks go on in the thread of the window, which has to run by then.
+            Load += (_, _) => FollowServerStatusOption();
+            Disposed += (_, _) =>
+            {
+                _serverStatus.Changed -= refresh.Start;
+                _serverStatus.Dispose();
+                refresh.Dispose();
+            };
+        }
+
+        private void FollowServerStatusOption()
+        {
+            if (Settings.Default.ShowServerStatus)
+                _serverStatus.Start();
+            else
+                _serverStatus.Stop();
+        }
+
+        /// <summary>Only connections in open folders, and none while the window cannot be seen. An open connection shows its own state.</summary>
+        private IEnumerable<ServerEndpoint> ShownServers() =>
+            !Visible || FrmMain.Default.WindowState == FormWindowState.Minimized
+                ? []
+                : ConnectionTree.FilteredObjects.Cast<ConnectionInfo>().Where(connection => connection.OpenConnections.Count == 0).Select(ServerEndpoint.Of).ToList();
 
         private void OnAppSettingsChanged(object o, PropertyChangedEventArgs propertyChangedEventArgs)
         {
@@ -66,6 +106,9 @@ namespace HuherkoRemote.UI.Window
 
             if (propertyChangedEventArgs.PropertyName == nameof(Settings.SlowClickRenameEnabled))
                 ConnectionTree.SetupSlowClickRename();
+
+            if (propertyChangedEventArgs.PropertyName == nameof(Settings.ShowServerStatus) && IsHandleCreated)
+                FollowServerStatusOption();
 
             PlaceSearchBar(Settings.Default.PlaceSearchBarAboveConnectionTree);
             SetConnectionTreeClickHandlers();

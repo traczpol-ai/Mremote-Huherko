@@ -49,6 +49,11 @@ namespace HuherkoRemote.Config.Settings.Registry
         public WinRegistryEntry<bool> SlowClickRenameEnabled { get; private set; }
 
         /// <summary>
+        /// Specifies whether the servers in the connection tree are checked and their status is shown.
+        /// </summary>
+        public WinRegistryEntry<bool> ShowServerStatus { get; private set; }
+
+        /// <summary>
         /// Specifies the number of RDP reconnections.
         /// </summary>
         public WinRegistryEntry<int> RdpReconnectionCount { get; private set; }
@@ -76,6 +81,7 @@ namespace HuherkoRemote.Config.Settings.Registry
             PlaceSearchBarAboveConnectionTree = new WinRegistryEntry<bool>(hive, subKey, nameof(PlaceSearchBarAboveConnectionTree)).ReadPolicy();
             DoNotTrimUsername = new WinRegistryEntry<bool>(hive, subKey, nameof(DoNotTrimUsername)).ReadPolicy();
             SlowClickRenameEnabled = new WinRegistryEntry<bool>(hive, subKey, nameof(SlowClickRenameEnabled)).ReadPolicy();
+            ShowServerStatus = new WinRegistryEntry<bool>(hive, subKey, nameof(ShowServerStatus)).ReadPolicy();
             RdpReconnectionCount = new WinRegistryEntry<int>(hive, subKey, nameof(RdpReconnectionCount)).ReadPolicy();
             ConRDPOverallConnectionTimeout = new WinRegistryEntry<int>(hive, subKey, nameof(ConRDPOverallConnectionTimeout)).ReadPolicy();
             AutoSaveEveryMinutes = new WinRegistryEntry<int>(hive, subKey, nameof(AutoSaveEveryMinutes)).ReadPolicy();
@@ -117,6 +123,7 @@ namespace HuherkoRemote.Config.Settings.Registry
             ApplyPlaceSearchBarAboveConnectionTree();
             ApplyDoNotTrimUsername();
             ApplySlowClickRenameEnabled();
+            ApplyShowServerStatus();
             ApplyRdpReconnectionCount();
             ApplyConRDPOverallConnectionTimeout();
             ApplyAutoSaveEveryMinutes();
@@ -168,6 +175,12 @@ namespace HuherkoRemote.Config.Settings.Registry
         {
             if (SlowClickRenameEnabled.IsSet)
                 Properties.Settings.Default.SlowClickRenameEnabled = SlowClickRenameEnabled.Value;
+        }
+
+        private void ApplyShowServerStatus()
+        {
+            if (ShowServerStatus.IsSet)
+                Properties.Settings.Default.ShowServerStatus = ShowServerStatus.Value;
         }
 
         private void ApplyRdpReconnectionCount()
