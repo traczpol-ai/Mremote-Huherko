@@ -19,22 +19,9 @@ public class TemporaryKeyFileTests
     public void TearDown() => Directory.Delete(_folder, true);
 
     [Test]
-    public void TheKeyIsWrittenIntoItsOwnFolder()
-    {
-        string folder = Path.Combine(_folder, "new");
-
-        string file = TemporaryKeyFile.Write(folder, Key), second = TemporaryKeyFile.Write(folder, Key);
-
-        Assert.That(Path.GetDirectoryName(file), Is.EqualTo(folder));
-        Assert.That(second, Is.Not.EqualTo(file));
-        Assert.That(File.ReadAllText(file), Is.EqualTo(Key));
-        Assert.That(TemporaryKeyFile.Folder, Does.StartWith(Path.GetTempPath()));
-    }
-
-    [Test]
     public void OnlyFilesOfARunningInstanceAreKept()
     {
-        string own = TemporaryKeyFile.Write(_folder, Key);
+        string own = Write(_folder);
         File.WriteAllText(Path.Combine(_folder, "4711-ended.ppk"), Key);
         File.WriteAllText(Path.Combine(_folder, "other.ppk"), Key);
 
@@ -49,7 +36,7 @@ public class TemporaryKeyFileTests
     [Test]
     public void TheStartKeepsAKeyThatIsInUseNow()
     {
-        string own = TemporaryKeyFile.Write(Key);
+        string own = Write(TemporaryKeyFile.Folder);
         string ended = Path.Combine(TemporaryKeyFile.Folder, $"{int.MaxValue}-{Guid.NewGuid():N}.ppk");
         // Older than this process, which has got the number of the one that wrote it
         string reused = Path.Combine(TemporaryKeyFile.Folder, $"{Environment.ProcessId}-{Guid.NewGuid():N}.ppk");
@@ -86,6 +73,14 @@ public class TemporaryKeyFileTests
         TemporaryKeyFile.DeleteEarlierLeftovers(_folder);
 
         Assert.That(Directory.GetFiles(_folder), Is.EquivalentTo(kept));
+    }
+
+    /// <summary>Writes a file as the earlier versions did.</summary>
+    private static string Write(string folder)
+    {
+        string file = Path.Combine(Directory.CreateDirectory(folder).FullName, $"{Environment.ProcessId}-{Guid.NewGuid():N}.ppk");
+        File.WriteAllText(file, Key);
+        return file;
     }
 
     private string Create(string name, string text, TimeSpan? age = null, FileAttributes attributes = FileAttributes.Temporary)

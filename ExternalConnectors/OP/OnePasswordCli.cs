@@ -1,6 +1,8 @@
 ﻿using System.Diagnostics;
 using System.Net;
+using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Web;
 
 namespace ExternalConnectors.OP;
@@ -38,7 +40,12 @@ public class OnePasswordCli
 
 	private record VaultUrl(string Label, string Href);
 
-	private record VaultField(string Id, string Label, string Type, string Purpose, string Value);
+	private record VaultField(string Id, string Label, string Type, string Purpose, string Value,
+		[property: JsonPropertyName("ssh_formats")] VaultSshFormats? SshFormats);
+
+	private record VaultSshFormats([property: JsonPropertyName("openssh")] VaultSshFormat? OpenSsh);
+
+	private record VaultSshFormat(string? Value);
 
 	private record VaultItem(VaultUrl[]? Urls, VaultField[]? Fields);
 
@@ -47,7 +54,7 @@ public class OnePasswordCli
 		PropertyNamingPolicy = JsonNamingPolicy.CamelCase
 	};
 
-	public static void ReadPassword(string input, out string username, out string password, out string domain, out string privateKey)
+	public static void ReadPassword(string input, out string username, out string password, out string domain, out VaultPrivateKey? privateKey)
 	{
 		var inputUrl = new Uri(input);
 		var vault = WebUtility.UrlDecode(inputUrl.Host);
@@ -58,12 +65,12 @@ public class OnePasswordCli
 	}
 
 	/// <summary>
-	/// Reads <paramref name="input"/> like <see cref="ReadPassword(string, out string, out string, out string, out string)"/>,
+	/// Reads <paramref name="input"/> like <see cref="ReadPassword(string, out string, out string, out string, out VaultPrivateKey)"/>,
 	/// unless there is a <paramref name="readAhead"/>, which is used even if the reference was changed while it was read:
 	/// the connection keeps the reference it had when it was opened, and reading again here would run op on the UI
 	/// thread (#3628).
 	/// </summary>
-	public static void ReadPassword(OnePasswordRead? readAhead, string input, ref string username, ref string password, ref string domain, ref string privateKey)
+	public static void ReadPassword(OnePasswordRead? readAhead, string input, ref string username, ref string password, ref string domain, ref VaultPrivateKey? privateKey)
 	{
 		if (readAhead != null)
 			readAhead.Apply(ref username, ref password, ref domain, ref privateKey);
@@ -72,7 +79,7 @@ public class OnePasswordCli
 	}
 
 	/// <summary>
-	/// Reads <paramref name="input"/> like <see cref="ReadPassword(string, out string, out string, out string, out string)"/>,
+	/// Reads <paramref name="input"/> like <see cref="ReadPassword(string, out string, out string, out string, out VaultPrivateKey)"/>,
 	/// on a thread pool thread, so that the caller's thread is free while op waits, for instance for the
 	/// 1Password authorization prompt, which stays blank while the UI thread of Huherko Remote is blocked (#3628).
 	/// It does not throw: what ReadPassword throws is kept in the result, and thrown when the result is used.
@@ -90,7 +97,7 @@ public class OnePasswordCli
 		}
 	}
 
-	private static void ItemGet(string item, string? vault, string? account, out string username, out string password, out string domain, out string privateKey)
+	private static void ItemGet(string item, string? vault, string? account, out string username, out string password, out string domain, out VaultPrivateKey? privateKey)
     {
         var args = new List<string> { "item", "get", item };
 
@@ -119,7 +126,7 @@ public class OnePasswordCli
         {
             username = string.Empty;
             password = string.Empty;
-            privateKey = string.Empty;
+            privateKey = null;
             domain = string.Empty;
             throw new OnePasswordCliException($"Error running op item get: {error}",
                 commandLine);
@@ -130,9 +137,12 @@ public class OnePasswordCli
                         commandLine);
         username = FindField(items, UserNamePurpose, UserNameLabel);
         password = FindField(items, PasswordPurpose, PasswordLabel);
-        privateKey = items.Fields?.FirstOrDefault(x => x.Type == SshKeyType)?.Value ?? string.Empty;
+        // The value is PKCS#8, or what was imported. The same key in the format of OpenSSH is beside it.
+        privateKey = items.Fields?.Where(x => x.Type == SshKeyType)
+            .Select(x => VaultPrivateKey.From(x.Value) ?? VaultPrivateKey.From(x.SshFormats?.OpenSsh?.Value))
+            .FirstOrDefault(x => x != null);
         domain = items.Fields?.FirstOrDefault(x => x.Type == StringType && x.Label == DomainLabel)?.Value ?? string.Empty;
-		if(string.IsNullOrEmpty(password) && string.IsNullOrEmpty(privateKey))
+		if(string.IsNullOrEmpty(password) && privateKey == null)
 		{
 			throw new OnePasswordCliException("No secret found in 1Password. At least fields with labels username/password or a SshKey are expected.", commandLine);
 		}
@@ -169,6 +179,9 @@ public class OnePasswordCli
 			FileName = command,
 			RedirectStandardOutput = true,
 			RedirectStandardError = true,
+			// op writes UTF-8, whatever the code page of a console is.
+			StandardOutputEncoding = Encoding.UTF8,
+			StandardErrorEncoding = Encoding.UTF8,
 			UseShellExecute = false,
 			CreateNoWindow = true
 		};

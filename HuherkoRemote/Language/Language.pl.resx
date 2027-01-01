@@ -3724,6 +3724,27 @@ Kanał nocny obejmuje wersje alfa, beta i RC (gotowe do wydania).</value>
   <data name="VaultSecretRefused" xml:space="preserve">
     <value>Połączenie anulowane: nie zezwolono na sekret dla {0}.</value>
   </data>
+  <data name="VaultKeyUnusable" xml:space="preserve">
+    <value>Nie można użyć klucza prywatnego z sejfu haseł. Połączenie jest kontynuowane bez niego.</value>
+  </data>
+  <data name="VaultKeyUnreadable" xml:space="preserve">
+    <value>Ten tekst nie jest kluczem prywatnym albo jest uszkodzony.</value>
+  </data>
+  <data name="VaultKeyPassphrase" xml:space="preserve">
+    <value>Klucz jest zaszyfrowany, a jego hasła nie ma w sejfie albo jest błędne.</value>
+  </data>
+  <data name="VaultKeyUnsupported" xml:space="preserve">
+    <value>Ten rodzaj klucza nie jest obsługiwany. Użyj Ed25519, ECDSA (nistp256, nistp384 lub nistp521) albo RSA.</value>
+  </data>
+  <data name="VaultKeyTooShort" xml:space="preserve">
+    <value>Klucz RSA jest za krótki. Musi mieć co najmniej 2048 bitów.</value>
+  </data>
+  <data name="VaultKeyPipeFailed" xml:space="preserve">
+    <value>Nie udało się przekazać do PuTTY klucza prywatnego z sejfu haseł.</value>
+  </data>
+  <data name="VaultKeyPipeRefused" xml:space="preserve">
+    <value>O klucz prywatny poprosił inny program niż PuTTY tego połączenia. Nie otrzymał go.</value>
+  </data>
   <data name="PuttyPasswordPipeTimedOut" xml:space="preserve">
     <value>PuTTY nie odczytał hasła z potoku na czas; hasło nie zostało wysłane.</value>
   </data>

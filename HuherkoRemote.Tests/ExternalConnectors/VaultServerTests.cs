@@ -6,12 +6,14 @@ using System.Net;
 using System.Reflection;
 using System.Security.Cryptography;
 using System.Text.Json;
+using ExternalConnectors;
 using ExternalConnectors.CPS;
 using ExternalConnectors.DSS;
 using HuherkoRemote.Tests.TestHelpers;
 using NUnit.Framework;
 using Org.BouncyCastle.OpenSsl;
 using Org.BouncyCastle.Security;
+using Renci.SshNet.Security;
 
 namespace HuherkoRemote.Tests.ExternalConnectors;
 
@@ -46,9 +48,9 @@ public class VaultServerTests
         using LocalWebServer server = PasswordstateServer(new { UserName = "anna", Password, Domain = "FIRMA" });
         SetPasswordstate(server, windowsUser: false);
 
-        PasswordstateInterface.FetchSecretFromServer("42", out string user, out string password, out string domain, out string key);
+        PasswordstateInterface.FetchSecretFromServer("42", out string user, out string password, out string domain, out VaultPrivateKey key);
 
-        Assert.That((user, password, domain, key), Is.EqualTo(("anna", Password, "FIRMA", "")));
+        Assert.That((user, password, domain, key), Is.EqualTo(("anna", Password, "FIRMA", (VaultPrivateKey)null)));
         LocalWebServer.Request request = server.Requests.Single();
         Assert.That(request.Path, Is.EqualTo("/api/passwords/42"));
         Assert.That(request.Headers["APIKey"], Is.EqualTo("made-up-key"));
@@ -74,7 +76,7 @@ public class VaultServerTests
         using LocalWebServer server = PasswordstateServer(new { UserName = "anna", Password = "", GenericField1 = Pem(phrase, pkcs8), GenericField3 = phrase });
         SetPasswordstate(server, windowsUser: false);
 
-        PasswordstateInterface.FetchSecretFromServer("42", out _, out _, out _, out string key);
+        PasswordstateInterface.FetchSecretFromServer("42", out _, out _, out _, out VaultPrivateKey key);
 
         AssertPuttyKey(key);
     }
@@ -100,8 +102,8 @@ public class VaultServerTests
 
         for (int i = 0; i < 2; i++)
         {
-            SecretServerInterface.FetchSecretFromServer("42", out string user, out string password, out string domain, out string key);
-            Assert.That((user, password, domain, key), Is.EqualTo(("anna", Password, "FIRMA", "")));
+            SecretServerInterface.FetchSecretFromServer("42", out string user, out string password, out string domain, out VaultPrivateKey key);
+            Assert.That((user, password, domain, key), Is.EqualTo(("anna", Password, "FIRMA", (VaultPrivateKey)null)));
         }
 
         Assert.That(server.Requests.Select(request => request.Path.Split('?')[0]), Is.EqualTo(new[] { "/oauth2/token", "/api/v1/secrets/42", "/api/v1/secrets/42" }));
@@ -150,7 +152,7 @@ public class VaultServerTests
         using LocalWebServer server = SecretServerWith([("Private Key", "*** Not Valid For Display ***"), ("Private Key Passphrase", phrase ?? "")], keyFile: pem);
         SetSecretServer(server);
 
-        SecretServerInterface.FetchSecretFromServer("42", out _, out _, out _, out string key);
+        SecretServerInterface.FetchSecretFromServer("42", out _, out _, out _, out VaultPrivateKey key);
 
         Assert.That(server.Requests[^1].Path, Does.StartWith("/api/v1/secrets/42/fields/private-key"));
         AssertPuttyKey(key);
@@ -232,12 +234,9 @@ public class VaultServerTests
         return text.ToString();
     }
 
-    private static void AssertPuttyKey(string key)
+    private static void AssertPuttyKey(VaultPrivateKey key)
     {
-        string[] lines = key.Split('\n').Select(line => line.Trim()).ToArray();
-        Assert.That(lines[0], Is.EqualTo("PuTTY-User-Key-File-2: ssh-rsa"));
-        int start = Array.FindIndex(lines, line => line.StartsWith("Public-Lines:", StringComparison.Ordinal));
-        byte[] publicKey = Convert.FromBase64String(string.Concat(lines.Skip(start + 1).Take(int.Parse(lines[start].Split(' ')[1]))));
-        Assert.That(publicKey.AsSpan().IndexOf(Key.ExportParameters(false).Modulus), Is.Positive);
+        using RsaKey expected = new(Key.ExportRSAPrivateKey());
+        SshKeyFiles.AssertPuttyFile(key.ToPuttyFile(), new KeyHostAlgorithm("ssh-rsa", expected).Data);
     }
 }
