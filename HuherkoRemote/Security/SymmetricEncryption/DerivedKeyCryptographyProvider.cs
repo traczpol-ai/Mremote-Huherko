@@ -15,8 +15,8 @@ namespace HuherkoRemote.Security.SymmetricEncryption
     /// The cryptography of a connections file in format 3.0. The key is derived once for the whole
     /// file with PBKDF2-HMAC-SHA256 from the UTF-8 password and the salt written on the root element,
     /// and every value is encrypted with an AEAD cipher under that key and a random nonce. A value is
-    /// the nonce followed by the cipher text and its tag, in base64; no additional data is
-    /// authenticated. <see cref="AeadCryptographyProvider"/>, which still reads the earlier formats,
+    /// the nonce followed by the cipher text and its tag, in base64; a connections file authenticates no
+    /// additional data. <see cref="AeadCryptographyProvider"/>, which still reads the earlier formats,
     /// derives a key with PBKDF2-HMAC-SHA1 for every value instead.
     /// </summary>
     /// <remarks>
@@ -107,7 +107,10 @@ namespace HuherkoRemote.Security.SymmetricEncryption
             }
         }
 
-        public string Encrypt(string plainText, SecureString encryptionKey)
+        public string Encrypt(string plainText, SecureString encryptionKey) => Encrypt(plainText, encryptionKey, null);
+
+        /// <param name="associatedData">Is not part of the result, but has to be the same to decrypt it.</param>
+        internal string Encrypt(string plainText, SecureString encryptionKey, byte[]? associatedData)
         {
             if (string.IsNullOrEmpty(plainText))
                 return "";
@@ -118,7 +121,7 @@ namespace HuherkoRemote.Security.SymmetricEncryption
             {
                 lock (_lock)
                 {
-                    _aeadBlockCipher.Init(true, new AeadParameters(new KeyParameter(KeyFor(encryptionKey)), MacSizeInBytes * 8, nonce));
+                    _aeadBlockCipher.Init(true, new AeadParameters(new KeyParameter(KeyFor(encryptionKey)), MacSizeInBytes * 8, nonce, associatedData));
                     byte[] cipherText = new byte[_aeadBlockCipher.GetOutputSize(message.Length)];
                     int length = _aeadBlockCipher.ProcessBytes(message, 0, message.Length, cipherText, 0);
                     _aeadBlockCipher.DoFinal(cipherText, length);
@@ -135,7 +138,9 @@ namespace HuherkoRemote.Security.SymmetricEncryption
             }
         }
 
-        public string Decrypt(string cipherText, SecureString decryptionKey)
+        public string Decrypt(string cipherText, SecureString decryptionKey) => Decrypt(cipherText, decryptionKey, null);
+
+        internal string Decrypt(string cipherText, SecureString decryptionKey, byte[]? associatedData)
         {
             if (string.IsNullOrEmpty(cipherText))
                 return "";
@@ -159,7 +164,7 @@ namespace HuherkoRemote.Security.SymmetricEncryption
 
             lock (_lock)
             {
-                _aeadBlockCipher.Init(false, new AeadParameters(new KeyParameter(KeyFor(decryptionKey)), MacSizeInBytes * 8, nonce));
+                _aeadBlockCipher.Init(false, new AeadParameters(new KeyParameter(KeyFor(decryptionKey)), MacSizeInBytes * 8, nonce, associatedData));
 
                 int cipherTextLength = input.Length - nonce.Length;
                 byte[] plainText = new byte[_aeadBlockCipher.GetOutputSize(cipherTextLength)];

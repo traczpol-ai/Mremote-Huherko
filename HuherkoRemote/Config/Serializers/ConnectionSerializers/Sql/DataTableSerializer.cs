@@ -6,6 +6,7 @@ using System.Runtime.Versioning;
 using System.Security;
 using HuherkoRemote.Connection;
 using HuherkoRemote.Container;
+using HuherkoRemote.Credential.Personal;
 using HuherkoRemote.Plugins;
 using HuherkoRemote.Security;
 using HuherkoRemote.Tools;
@@ -15,7 +16,7 @@ using HuherkoRemote.Tree.Root;
 namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
 {
     [SupportedOSPlatform("windows")]
-    public class DataTableSerializer(SaveFilter saveFilter, ICryptographyProvider cryptographyProvider, SecureString encryptionKey) : ISerializer<ConnectionInfo, DataTable>
+    public class DataTableSerializer(SaveFilter saveFilter, ICryptographyProvider cryptographyProvider, SecureString encryptionKey, bool hasPersonalLogins = false) : ISerializer<ConnectionInfo, DataTable>
     {
         private const int DELETE = 0;
         private readonly ICryptographyProvider _cryptographyProvider = cryptographyProvider.ThrowIfNull(nameof(cryptographyProvider));
@@ -30,6 +31,9 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
         private int _currentNodeIndex;
 
         public Version Version { get; } = new Version(3, 2);
+
+        /// <summary>Whether the source table was encrypted with the same key and in the same way as the result.</summary>
+        internal bool HasStoredSecretsOfThisKey { get; init; }
 
         public void SetSourceDataTable(DataTable sourceDataTable)
         {
@@ -289,7 +293,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             }
         }
 
-        private bool IsRowUpdated(ConnectionInfo connectionInfo, DataRow dataRow)
+        private bool IsRowUpdated(ConnectionInfo connectionInfo, SharedLogins logins, DataRow dataRow)
         {
             bool isFieldNotChange = dataRow["Name"].Equals(connectionInfo.Name) &&
             dataRow["Type"].Equals(connectionInfo.GetTreeNodeType().ToString()) &&
@@ -299,8 +303,8 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             dataRow["Description"].Equals(connectionInfo.Description) &&
             dataRow["Icon"].Equals(connectionInfo.Icon) &&
             dataRow["Panel"].Equals(connectionInfo.Panel) &&
-            dataRow["Username"].Equals(_saveFilter.SaveUsername ? connectionInfo.Username : "") &&
-            dataRow["Domain"].Equals(_saveFilter.SaveDomain ? connectionInfo.Domain : "");
+            dataRow["Username"].Equals(_saveFilter.SaveUsername ? logins.Username : "") &&
+            dataRow["Domain"].Equals(_saveFilter.SaveDomain ? logins.Domain : "");
 
             isFieldNotChange = isFieldNotChange && dataRow["AutomaticResize"].Equals(connectionInfo.AutomaticResize);
             isFieldNotChange = isFieldNotChange && dataRow["CacheBitmaps"].Equals(connectionInfo.CacheBitmaps);
@@ -333,7 +337,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             isFieldNotChange = isFieldNotChange && dataRow["PreExtApp"].Equals(connectionInfo.PreExtApp);
             isFieldNotChange = isFieldNotChange && dataRow["Protocol"].Equals(connectionInfo.Protocol.ToString());
             isFieldNotChange = isFieldNotChange && dataRow["PuttySession"].Equals(connectionInfo.PuttySession);
-            isFieldNotChange = isFieldNotChange && dataRow["RDGatewayDomain"].Equals(connectionInfo.RDGatewayDomain);
+            isFieldNotChange = isFieldNotChange && dataRow["RDGatewayDomain"].Equals(logins.RDGatewayDomain);
             isFieldNotChange = isFieldNotChange &&
                                (!dataRow.Table.Columns.Contains("RDGatewayExternalCredentialProvider")
                                    || dataRow["RDGatewayExternalCredentialProvider"].Equals(connectionInfo.RDGatewayExternalCredentialProvider));
@@ -343,7 +347,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             isFieldNotChange = isFieldNotChange &&
                                (!dataRow.Table.Columns.Contains("RDGatewayUserViaAPI")
                                    || dataRow["RDGatewayUserViaAPI"].Equals(connectionInfo.RDGatewayUserViaAPI));
-            isFieldNotChange = isFieldNotChange && dataRow["RDGatewayUsername"].Equals(_saveFilter.SaveUsername ? connectionInfo.RDGatewayUsername : "");
+            isFieldNotChange = isFieldNotChange && dataRow["RDGatewayUsername"].Equals(_saveFilter.SaveUsername ? logins.RDGatewayUsername : "");
             isFieldNotChange = isFieldNotChange && dataRow["RDPAlertIdleTimeout"].Equals(connectionInfo.RDPAlertIdleTimeout);
             isFieldNotChange = isFieldNotChange && dataRow["RDPAuthenticationLevel"].Equals(connectionInfo.RDPAuthenticationLevel.ToString());
             isFieldNotChange = isFieldNotChange && dataRow["RDPMinutesToIdleTimeout"].Equals(connectionInfo.RDPMinutesToIdleTimeout);
@@ -378,7 +382,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             isFieldNotChange = isFieldNotChange && dataRow["VNCProxyIP"].Equals(connectionInfo.VNCProxyIP);
             isFieldNotChange = isFieldNotChange && dataRow["VNCProxyPort"].Equals(connectionInfo.VNCProxyPort);
             isFieldNotChange = isFieldNotChange && dataRow["VNCProxyType"].Equals(connectionInfo.VNCProxyType.ToString());
-            isFieldNotChange = isFieldNotChange && dataRow["VNCProxyUsername"].Equals(_saveFilter.SaveUsername ? connectionInfo.VNCProxyUsername : "");
+            isFieldNotChange = isFieldNotChange && dataRow["VNCProxyUsername"].Equals(_saveFilter.SaveUsername ? logins.VNCProxyUsername : "");
             isFieldNotChange = isFieldNotChange && dataRow["VNCSmartSizeMode"].Equals(connectionInfo.VNCSmartSizeMode.ToString());
             isFieldNotChange = isFieldNotChange && dataRow["VNCViewOnly"].Equals(connectionInfo.VNCViewOnly);
             isFieldNotChange = isFieldNotChange && dataRow["VmId"].Equals(connectionInfo.VmId);
@@ -536,13 +540,35 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
                     dataRow["InheritVNCViewOnly"].Equals(false);
             }
 
-            //bool pwd = dataRow["Password"].Equals(_saveFilter.SavePassword ? _cryptographyProvider.Encrypt(connectionInfo.Password?.ConvertToUnsecureString(), _encryptionKey) : "") &&
-            //          dataRow["VNCProxyPassword"].Equals(_cryptographyProvider.Encrypt(connectionInfo.VNCProxyPassword, _encryptionKey)) &&
-            //          dataRow["RDGatewayPassword"].Equals(_cryptographyProvider.Encrypt(connectionInfo.RDGatewayPassword, _encryptionKey));
-            bool pwd = dataRow["Password"].Equals(_saveFilter.SavePassword ? _cryptographyProvider.Encrypt(connectionInfo.Password, _encryptionKey) : "") &&
-                      dataRow["VNCProxyPassword"].Equals(_saveFilter.SavePassword ? _cryptographyProvider.Encrypt(connectionInfo.VNCProxyPassword, _encryptionKey) : "") &&
-                      dataRow["RDGatewayPassword"].Equals(_saveFilter.SavePassword ? _cryptographyProvider.Encrypt(connectionInfo.RDGatewayPassword, _encryptionKey) : "");
+            // A row with a password is always written again.
+            bool pwd = NoSecret("Password", logins.Password) && NoSecret("VNCProxyPassword", logins.VNCProxyPassword) && NoSecret("RDGatewayPassword", logins.RDGatewayPassword);
             return !(pwd && isFieldNotChange && isInheritanceFieldNotChange);
+
+            bool NoSecret(string column, string value) => dataRow[column].Equals("") && (!_saveFilter.SavePassword || string.IsNullOrEmpty(value));
+        }
+
+        /// <summary>
+        /// Keeps what is stored if it still is the same password. It is kept too if it cannot be decrypted and nobody has entered
+        /// another password: the connection was loaded without one, and saving it must not delete what may still be restored.
+        /// </summary>
+        private string EncryptSecret(DataRow row, string column, string value)
+        {
+            if (!_saveFilter.SavePassword) return "";
+
+            string constantId = (string)row["ConstantID"];
+            if (HasStoredSecretsOfThisKey && row[column] is string { Length: > 0 } stored)
+            {
+                try
+                {
+                    if (SqlCryptographyProvider.DecryptSecret(_cryptographyProvider, stored, _encryptionKey, constantId, column) == (value ?? "")) return stored;
+                }
+                catch (EncryptionException)
+                {
+                    if (string.IsNullOrEmpty(value)) return stored;
+                }
+            }
+
+            return SqlCryptographyProvider.EncryptSecret(_cryptographyProvider, value, _encryptionKey, constantId, column);
         }
 
         private void SerializeConnectionInfo(ConnectionInfo connectionInfo)
@@ -560,8 +586,9 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             {
                 _sourcePrimaryKeyDict.Remove(connectionInfo.ConstantID);
             }
-            ConnectionColumns.Write(connectionInfo, dataRow, _saveFilter, text => _cryptographyProvider.Encrypt(text, _encryptionKey));
-            bool tmp = IsRowUpdated(connectionInfo, dataRow);
+            SharedLogins logins = SharedLogins.ToSave(connectionInfo, hasPersonalLogins);
+            ConnectionColumns.Write(connectionInfo, logins, dataRow, _saveFilter, (column, value) => EncryptSecret(dataRow, column, value));
+            bool tmp = IsRowUpdated(connectionInfo, logins, dataRow);
             if (!tmp)
             {
                 return;
@@ -579,7 +606,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             dataRow["DisableMenuAnimations"] = connectionInfo.DisableMenuAnimations;
             dataRow["DisplayThemes"] = connectionInfo.DisplayThemes;
             dataRow["DisplayWallpaper"] = connectionInfo.DisplayWallpaper;
-            dataRow["Domain"] = _saveFilter.SaveDomain ? connectionInfo.Domain : "";
+            dataRow["Domain"] = _saveFilter.SaveDomain ? logins.Domain : "";
             dataRow["EnableDesktopComposition"] = connectionInfo.EnableDesktopComposition;
             dataRow["EnableFontSmoothing"] = connectionInfo.EnableFontSmoothing;
             dataRow["Expanded"] = false;
@@ -596,8 +623,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             // dataRow["OpeningCommand"] = connectionInfo.OpeningCommand; dublicate?
             dataRow["Panel"] = connectionInfo.Panel;
             dataRow["ParentID"] = connectionInfo.Parent?.ConstantID ?? "";
-            //dataRow["Password"] = _saveFilter.SavePassword ? _cryptographyProvider.Encrypt(connectionInfo.Password?.ConvertToUnsecureString(), _encryptionKey) : "";
-            dataRow["Password"] = _saveFilter.SavePassword ? _cryptographyProvider.Encrypt(connectionInfo.Password, _encryptionKey) : "";
+            dataRow["Password"] = EncryptSecret(dataRow, "Password", logins.Password);
             dataRow["Port"] = connectionInfo.Port;
             dataRow["PositionID"] = _currentNodeIndex;
             dataRow["PluginData"] = PluginConnectionDataSerializer.Serialize(connectionInfo.PluginProperties);
@@ -605,12 +631,12 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             dataRow["PreExtApp"] = connectionInfo.PreExtApp;
             dataRow["Protocol"] = connectionInfo.Protocol;
             dataRow["PuttySession"] = connectionInfo.PuttySession;
-            dataRow["RDGatewayDomain"] = connectionInfo.RDGatewayDomain;
+            dataRow["RDGatewayDomain"] = logins.RDGatewayDomain;
             dataRow["RDGatewayHostname"] = connectionInfo.RDGatewayHostname;
-            dataRow["RDGatewayPassword"] = _saveFilter.SavePassword ? _cryptographyProvider.Encrypt(connectionInfo.RDGatewayPassword, _encryptionKey) : "";
+            dataRow["RDGatewayPassword"] = EncryptSecret(dataRow, "RDGatewayPassword", logins.RDGatewayPassword);
             dataRow["RDGatewayUsageMethod"] = connectionInfo.RDGatewayUsageMethod;
             dataRow["RDGatewayUseConnectionCredentials"] = connectionInfo.RDGatewayUseConnectionCredentials;
-            dataRow["RDGatewayUsername"] = _saveFilter.SaveUsername ? connectionInfo.RDGatewayUsername : "";
+            dataRow["RDGatewayUsername"] = _saveFilter.SaveUsername ? logins.RDGatewayUsername : "";
             dataRow["RDPAlertIdleTimeout"] = connectionInfo.RDPAlertIdleTimeout;
             dataRow["RDPAuthenticationLevel"] = connectionInfo.RDPAuthenticationLevel;
             dataRow["RDPMinutesToIdleTimeout"] = connectionInfo.RDPMinutesToIdleTimeout;
@@ -640,16 +666,16 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             dataRow["UseRestrictedAdmin"] = connectionInfo.UseRestrictedAdmin;
             dataRow["UseVmId"] = connectionInfo.UseVmId;
             dataRow["UserField"] = connectionInfo.UserField;
-            dataRow["Username"] = _saveFilter.SaveUsername ? connectionInfo.Username : "";
+            dataRow["Username"] = _saveFilter.SaveUsername ? logins.Username : "";
             dataRow["VNCAuthMode"] = connectionInfo.VNCAuthMode;
             dataRow["VNCColors"] = connectionInfo.VNCColors;
             dataRow["VNCCompression"] = connectionInfo.VNCCompression;
             dataRow["VNCEncoding"] = connectionInfo.VNCEncoding;
             dataRow["VNCProxyIP"] = connectionInfo.VNCProxyIP;
-            dataRow["VNCProxyPassword"] = _saveFilter.SavePassword ? _cryptographyProvider.Encrypt(connectionInfo.VNCProxyPassword, _encryptionKey) : "";
+            dataRow["VNCProxyPassword"] = EncryptSecret(dataRow, "VNCProxyPassword", logins.VNCProxyPassword);
             dataRow["VNCProxyPort"] = connectionInfo.VNCProxyPort;
             dataRow["VNCProxyType"] = connectionInfo.VNCProxyType;
-            dataRow["VNCProxyUsername"] = _saveFilter.SaveUsername ? connectionInfo.VNCProxyUsername : "";
+            dataRow["VNCProxyUsername"] = _saveFilter.SaveUsername ? logins.VNCProxyUsername : "";
             dataRow["VNCSmartSizeMode"] = connectionInfo.VNCSmartSizeMode;
             dataRow["VNCViewOnly"] = connectionInfo.VNCViewOnly; // TODO: this column can eventually be removed. we now save this property locally
             dataRow["VmId"] = connectionInfo.VmId;

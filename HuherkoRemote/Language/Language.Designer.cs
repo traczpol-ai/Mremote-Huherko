@@ -250,6 +250,62 @@ namespace HuherkoRemote.Resources.Language {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to The encrypted passwords could not be read back from the database correctly. Nothing was changed..
+        /// </summary>
+        internal static string ErrorSqlEncryptionNotVerified {
+            get {
+                return ResourceManager.GetString("ErrorSqlEncryptionNotVerified", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The entries in tblRoot that describe the encryption of the passwords are damaged, or were made by a later version of the program. The connection list was not opened, and nothing was changed..
+        /// </summary>
+        internal static string ErrorSqlEncryptionSettings {
+            get {
+                return ResourceManager.GetString("ErrorSqlEncryptionSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to These stored passwords cannot be decrypted, so nothing was changed. Enter them again in the connections, save, and try again:
+        ///{0}.
+        /// </summary>
+        internal static string ErrorSqlEncryptionUnreadable {
+            get {
+                return ResourceManager.GetString("ErrorSqlEncryptionUnreadable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The master password is not the one of the connection list in the database. Nothing was changed. Load the connections again..
+        /// </summary>
+        internal static string ErrorSqlEncryptionWrongKey {
+            get {
+                return ResourceManager.GetString("ErrorSqlEncryptionWrongKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Some stored passwords in the database are damaged and could not be decrypted. These connections were loaded without them, and the stored values stay as they are until you enter a new password:
+        ///{0}.
+        /// </summary>
+        internal static string ErrorSqlPasswordsUnreadable {
+            get {
+                return ResourceManager.GetString("ErrorSqlPasswordsUnreadable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The value for {0} is too long to be stored encrypted in the database..
+        /// </summary>
+        internal static string ErrorSqlPasswordTooLong {
+            get {
+                return ResourceManager.GetString("ErrorSqlPasswordTooLong", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The file of external tools that could not be read was kept as {0}..
         /// </summary>
         internal static string ExternalToolsFileKept {
@@ -1374,6 +1430,138 @@ namespace HuherkoRemote.Resources.Language {
             }
         }
 
+        /// <summary>
+        ///   Looks up a localized string similar to Password encryption....
+        /// </summary>
+        internal static string SqlEncryptionButton {
+            get {
+                return ResourceManager.GetString("SqlEncryptionButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change the encryption now.
+        /// </summary>
+        internal static string SqlEncryptionChange {
+            get {
+                return ResourceManager.GetString("SqlEncryptionChange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copies of the tables were made before the change and are still in the database: {0}
+        ///
+        ///The passwords in them have the old, weak encryption. Delete the copies as soon as everybody can work with the list: Options &gt; SQL Server &gt; Password encryption. The documentation says how to go back with their help..
+        /// </summary>
+        internal static string SqlEncryptionCopies {
+            get {
+                return ResourceManager.GetString("SqlEncryptionCopies", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete the copies with the old encryption.
+        /// </summary>
+        internal static string SqlEncryptionDeleteCopies {
+            get {
+                return ResourceManager.GetString("SqlEncryptionDeleteCopies", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete these copies of the tables for good? This cannot be undone, and there is no way back to the old encryption afterwards..
+        /// </summary>
+        internal static string SqlEncryptionDeleteCopiesQuestion {
+            get {
+                return ResourceManager.GetString("SqlEncryptionDeleteCopiesQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The passwords in the database have the stronger encryption now..
+        /// </summary>
+        internal static string SqlEncryptionDone {
+            get {
+                return ResourceManager.GetString("SqlEncryptionDone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The encryption of the passwords in the database was not changed..
+        /// </summary>
+        internal static string SqlEncryptionFailed {
+            get {
+                return ResourceManager.GetString("SqlEncryptionFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The passwords in the database have the stronger encryption (AES-256-GCM)..
+        /// </summary>
+        internal static string SqlEncryptionIsCurrent {
+            get {
+                return ResourceManager.GetString("SqlEncryptionIsCurrent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keep the old encryption and do not ask again.
+        /// </summary>
+        internal static string SqlEncryptionKeep {
+            get {
+                return ResourceManager.GetString("SqlEncryptionKeep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keep the copies.
+        /// </summary>
+        internal static string SqlEncryptionKeepCopies {
+            get {
+                return ResourceManager.GetString("SqlEncryptionKeepCopies", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open the connection list of the database first, with an account that may write to it and without the read-only option..
+        /// </summary>
+        internal static string SqlEncryptionNeedsDatabase {
+            get {
+                return ResourceManager.GetString("SqlEncryptionNeedsDatabase", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Encrypt the passwords in the database more strongly?.
+        /// </summary>
+        internal static string SqlEncryptionQuestion {
+            get {
+                return ResourceManager.GetString("SqlEncryptionQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Password encryption.
+        /// </summary>
+        internal static string SqlEncryptionTitle {
+            get {
+                return ResourceManager.GetString("SqlEncryptionTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The passwords in this database have the old, weak encryption. They can be encrypted with AES-256 now.
+        ///
+        ///WARNING: Afterwards no older program can read this list, neither older versions of Huherko Remote nor mRemoteNG. Change it only when everybody who uses the list has this version.
+        ///
+        ///Copies of the tables stay in the database, so that the change can be undone. If you keep the old encryption, everything works as before. You can change it later under Options &gt; SQL Server..
+        /// </summary>
+        internal static string SqlEncryptionWarning {
+            get {
+                return ResourceManager.GetString("SqlEncryptionWarning", resourceCulture);
+            }
+        }
+        
         /// <summary>
         ///   Looks up a localized string similar to Wake up (Wake-on-LAN).
         /// </summary>
@@ -9124,6 +9312,24 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The picture of the VNC session with {0} has not been refreshed for {1} seconds. Connecting again, attempt {2} of {3}..
+        /// </summary>
+        internal static string VncPictureFrozen {
+            get {
+                return ResourceManager.GetString("VncPictureFrozen", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The picture of the VNC session with {0} is still not refreshed after {1} new connections. No more attempts are made. You can reconnect from the menu of the tab..
+        /// </summary>
+        internal static string VncPictureStaysFrozen {
+            get {
+                return ResourceManager.GetString("VncPictureStaysFrozen", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to VNC Refresh Screen Failed!.
         /// </summary>
         internal static string VncRefreshFailed {
@@ -9428,6 +9634,22 @@ namespace HuherkoRemote.Resources.Language {
                 return ResourceManager.GetString("LogOffFailed", resourceCulture);
             }
         }
+        /// <summary>
+        ///   Looks up a localized string similar to A connection value contains a line break, which cmd cannot take as part of an argument. The external tool was not started..
+        /// </summary>
+        internal static string ExternalToolLineBreakInValue {
+            get {
+                return ResourceManager.GetString("ExternalToolLineBreakInValue", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to In the arguments of cmd, a connection value is in front of the command. Put it after /c or /k. The external tool was not started..
+        /// </summary>
+        internal static string ExternalToolValueBeforeCommand {
+            get {
+                return ResourceManager.GetString("ExternalToolValueBeforeCommand", resourceCulture);
+            }
+        }
 
         /// <summary>
         ///   Looks up a localized string similar to The plugin &apos;{0}&apos; is not available. Check in Options &gt; Plugins that it is installed and enabled..
@@ -9642,6 +9864,359 @@ namespace HuherkoRemote.Resources.Language {
         internal static string EarlierDataNotCopied {
             get {
                 return ResourceManager.GetString("EarlierDataNotCopied", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to My login and password.
+        /// </summary>
+        internal static string PersonalLogin {
+            get {
+                return ResourceManager.GetString("PersonalLogin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set or change….
+        /// </summary>
+        internal static string PersonalLoginEdit {
+            get {
+                return ResourceManager.GetString("PersonalLoginEdit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set or change for the RD Gateway….
+        /// </summary>
+        internal static string PersonalLoginEditGateway {
+            get {
+                return ResourceManager.GetString("PersonalLoginEditGateway", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Forget.
+        /// </summary>
+        internal static string PersonalLoginForget {
+            get {
+                return ResourceManager.GetString("PersonalLoginForget", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your own login for "{0}"
+        ///Server: {1}.
+        /// </summary>
+        internal static string PersonalLoginForConnection {
+            get {
+                return ResourceManager.GetString("PersonalLoginForConnection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your own login for the RD Gateway of "{0}"
+        ///Gateway: {1}.
+        /// </summary>
+        internal static string PersonalLoginForGateway {
+            get {
+                return ResourceManager.GetString("PersonalLoginForGateway", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your own login for all connections in "{0}" that have none of their own.
+        /// </summary>
+        internal static string PersonalLoginForFolder {
+            get {
+                return ResourceManager.GetString("PersonalLoginForFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your own login for the RD Gateways of all connections in "{0}" that have none of their own.
+        /// </summary>
+        internal static string PersonalLoginForGatewaysBelow {
+            get {
+                return ResourceManager.GetString("PersonalLoginForGatewaysBelow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remember.
+        /// </summary>
+        internal static string PersonalLoginRemember {
+            get {
+                return ResourceManager.GetString("PersonalLoginRemember", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to It is never written to the shared list. If it is remembered, then only on this computer, protected with your Windows account..
+        /// </summary>
+        internal static string PersonalLoginRememberHelp {
+            get {
+                return ResourceManager.GetString("PersonalLoginRememberHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to It is never written to the shared list. It is remembered only on this computer, protected with your Windows account..
+        /// </summary>
+        internal static string PersonalLoginStoredHelp {
+            get {
+                return ResourceManager.GetString("PersonalLoginStoredHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Send your remembered login to this server?.
+        /// </summary>
+        internal static string PersonalLoginNewServerQuestion {
+            get {
+                return ResourceManager.GetString("PersonalLoginNewServerQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connection: {0}{3}Server: {1}{3}Login: {2}{3}{3}Your login was not used for this server yet: the connection is new, or someone has changed its address in the shared list..
+        /// </summary>
+        internal static string PersonalLoginNewServerDetails {
+            get {
+                return ResourceManager.GetString("PersonalLoginNewServerDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter another login.
+        /// </summary>
+        internal static string PersonalLoginEnterOther {
+            get {
+                return ResourceManager.GetString("PersonalLoginEnterOther", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Send it, this is the right server.
+        /// </summary>
+        internal static string PersonalLoginSend {
+            get {
+                return ResourceManager.GetString("PersonalLoginSend", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to (own login: right-click the connection, My login and password).
+        /// </summary>
+        internal static string PersonalLoginLocked {
+            get {
+                return ResourceManager.GetString("PersonalLoginLocked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to In this database, every user has their own logins. They are kept on the computer of the user and not in the shared list. To set yours, right-click the connection or folder in the tree and choose "My login and password"..
+        /// </summary>
+        internal static string PersonalLoginLockedDescription {
+            get {
+                return ResourceManager.GetString("PersonalLoginLockedDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your remembered logins in {0} could not be read, so you are asked for them again. {1}.
+        /// </summary>
+        internal static string PersonalLoginsUnreadable {
+            get {
+                return ResourceManager.GetString("PersonalLoginsUnreadable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The file is damaged, or it was made with another Windows account or on another computer. It is kept under another name when you have a login remembered again..
+        /// </summary>
+        internal static string PersonalLoginsOtherAccount {
+            get {
+                return ResourceManager.GetString("PersonalLoginsOtherAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your remembered logins could not be changed..
+        /// </summary>
+        internal static string PersonalLoginNotSaved {
+            get {
+                return ResourceManager.GetString("PersonalLoginNotSaved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to In this database, every user has their own logins, but the table tblHuherkoSettings with this setting cannot be read. Ask the administrator of the database for the permission to read it..
+        /// </summary>
+        internal static string PersonalLoginsSettingUnreadable {
+            get {
+                return ResourceManager.GetString("PersonalLoginsSettingUnreadable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The list was not saved: meanwhile someone changed whether the logins in this database are shared. Load the list again and repeat your last change..
+        /// </summary>
+        internal static string ErrorLoginModeChanged {
+            get {
+                return ResourceManager.GetString("ErrorLoginModeChanged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Logins in this database….
+        /// </summary>
+        internal static string LoginMode {
+            get {
+                return ResourceManager.GetString("LoginMode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Should every user have their own logins for the servers in this list?.
+        /// </summary>
+        internal static string LoginModePersonalQuestion {
+            get {
+                return ResourceManager.GetString("LoginModePersonalQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Now the logins in the list are used by everyone. After the change the list stays shared, but every user is asked for their own user name and password. They are kept only on the computer of the user, protected with the Windows account.
+        ///
+        ///This applies to all users of this database. Earlier versions of the program and mRemoteNG still show the list, but cannot save it any more.
+        ///
+        ///The shared passwords are not used then. If they stay in the database, they can be used again after changing back..
+        /// </summary>
+        internal static string LoginModePersonalDetails {
+            get {
+                return ResourceManager.GetString("LoginModePersonalDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change, keep the shared passwords in the database.
+        /// </summary>
+        internal static string LoginModePersonalKeep {
+            get {
+                return ResourceManager.GetString("LoginModePersonalKeep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change and delete the shared passwords from the database.
+        /// </summary>
+        internal static string LoginModePersonalDelete {
+            get {
+                return ResourceManager.GetString("LoginModePersonalDelete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Do not change anything.
+        /// </summary>
+        internal static string LoginModeNoChange {
+            get {
+                return ResourceManager.GetString("LoginModeNoChange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete the shared passwords of all connections from the list?.
+        /// </summary>
+        internal static string LoginModeDeleteQuestion {
+            get {
+                return ResourceManager.GetString("LoginModeDeleteQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Before that, the list is copied to another table in the same database. The user names stay.
+        ///
+        ///Everyone who could open the list may know the passwords. So change them on the servers as well..
+        /// </summary>
+        internal static string LoginModeDeleteDetails {
+            get {
+                return ResourceManager.GetString("LoginModeDeleteDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The shared passwords were deleted from the list..
+        /// </summary>
+        internal static string LoginModeDeleted {
+            get {
+                return ResourceManager.GetString("LoginModeDeleted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The copy of the list with the passwords is the table {0}. Delete that table in the database when you no longer need it.
+        ///
+        ///Change the passwords on the servers as well: everyone who could open the list may know them..
+        /// </summary>
+        internal static string LoginModeDeletedDetails {
+            get {
+                return ResourceManager.GetString("LoginModeDeletedDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Should all users use the logins in the list again?.
+        /// </summary>
+        internal static string LoginModeSharedQuestion {
+            get {
+                return ResourceManager.GetString("LoginModeSharedQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This applies to all users of this database. Passwords that were deleted from the list have to be entered again. The logins that users have on their computers are not used any more, but are not deleted either..
+        /// </summary>
+        internal static string LoginModeSharedDetails {
+            get {
+                return ResourceManager.GetString("LoginModeSharedDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The setting of the database was not changed..
+        /// </summary>
+        internal static string LoginModeFailed {
+            get {
+                return ResourceManager.GetString("LoginModeFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connect with another login.
+        /// </summary>
+        internal static string ConnectWithOtherLogin {
+            get {
+                return ResourceManager.GetString("ConnectWithOtherLogin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Another login for one session of "{0}"
+        ///Server: {1}.
+        /// </summary>
+        internal static string OtherLoginForSession {
+            get {
+                return ResourceManager.GetString("OtherLoginForSession", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to It is only used for this session and is not saved anywhere. If you reconnect the tab, it is used again..
+        /// </summary>
+        internal static string OtherLoginHelp {
+            get {
+                return ResourceManager.GetString("OtherLoginHelp", resourceCulture);
             }
         }
     }

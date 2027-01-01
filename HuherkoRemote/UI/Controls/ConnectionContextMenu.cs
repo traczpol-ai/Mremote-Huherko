@@ -9,6 +9,7 @@ using HuherkoRemote.Connection;
 using HuherkoRemote.Connection.Protocol;
 using HuherkoRemote.Connection.Protocol.RDP;
 using HuherkoRemote.Container;
+using HuherkoRemote.Credential.Personal;
 using HuherkoRemote.Properties;
 using HuherkoRemote.Tools;
 using HuherkoRemote.Tools.Clipboard;
@@ -36,6 +37,7 @@ namespace HuherkoRemote.UI.Controls
         private ToolStripMenuItem _cMenTreeConnect;
         private ToolStripMenuItem _cMenTreeConnectWithOptions;
         private ToolStripMenuItem _cMenTreeConnectWithOptionsConnectToConsoleSession;
+        private ToolStripMenuItem _cMenTreeConnectWithOtherLogin;
         private ToolStripMenuItem _cMenTreeConnectWithOptionsNoCredentials;
         private ToolStripMenuItem _cMenTreeConnectWithOptionsConnectInFullscreen;
         private ToolStripMenuItem _cMenTreeConnectWithOptionsViewOnly;
@@ -68,12 +70,14 @@ namespace HuherkoRemote.UI.Controls
         private ToolStripMenuItem _cMenTreeApplyInheritanceToChildren;
         private ToolStripMenuItem _cMenTreeApplyDefaultInheritance;
         private readonly ConnectionTree.ConnectionTree _connectionTree;
+        private readonly PersonalLoginMenu _personalLoginMenu;
         private readonly List<ToolStripMenuItem> _pluginImportMenuItems = new List<ToolStripMenuItem>();
 
 
         public ConnectionContextMenu(ConnectionTree.ConnectionTree connectionTree)
         {
             _connectionTree = connectionTree;
+            _personalLoginMenu = new PersonalLoginMenu(() => _connectionTree.SelectedNode);
             InitializeComponent();
             ApplyLanguage();
             EnableShortcutKeys();
@@ -95,6 +99,7 @@ namespace HuherkoRemote.UI.Controls
         {
             _cMenTreeConnect = new ToolStripMenuItem();
             _cMenTreeConnectWithOptions = new ToolStripMenuItem();
+            _cMenTreeConnectWithOtherLogin = new ToolStripMenuItem();
             _cMenTreeConnectWithOptionsConnectToConsoleSession = new ToolStripMenuItem();
             _cMenTreeConnectWithOptionsDontConnectToConsoleSession = new ToolStripMenuItem();
             _cMenTreeConnectWithOptionsConnectInFullscreen = new ToolStripMenuItem();
@@ -142,7 +147,10 @@ namespace HuherkoRemote.UI.Controls
             {
                 _cMenTreeConnect,
                 _cMenTreeConnectWithOptions,
+                _cMenTreeConnectWithOtherLogin,
                 _cMenTreeDisconnect,
+                _personalLoginMenu.Login,
+                _personalLoginMenu.Mode,
                 _cMenTreeSep1,
                 _cMenTreeToolsExternalApps,
                 _cMenTreeSep2,
@@ -191,6 +199,13 @@ namespace HuherkoRemote.UI.Controls
             _cMenTreeConnectWithOptions.Name = "_cMenTreeConnectWithOptions";
             _cMenTreeConnectWithOptions.Size = new System.Drawing.Size(199, 22);
             _cMenTreeConnectWithOptions.Text = "Connect (with options)";
+            //
+            // cMenTreeConnectWithOtherLogin
+            //
+            _cMenTreeConnectWithOtherLogin.Name = "_cMenTreeConnectWithOtherLogin";
+            _cMenTreeConnectWithOtherLogin.Size = new System.Drawing.Size(199, 22);
+            _cMenTreeConnectWithOtherLogin.Text = "Connect with another login...";
+            _cMenTreeConnectWithOtherLogin.Click += OnConnectWithOtherLoginClicked;
             //
             // cMenTreeConnectWithOptionsConnectToConsoleSession
             //
@@ -478,6 +493,7 @@ namespace HuherkoRemote.UI.Controls
         {
             _cMenTreeConnect.Text = Language.Connect;
             _cMenTreeConnectWithOptions.Text = Language.ConnectWithOptions;
+            _cMenTreeConnectWithOtherLogin.Text = Language.ConnectWithOtherLogin + "…";
             _cMenTreeConnectWithOptionsConnectToConsoleSession.Text = Language.ConnectToConsoleSession;
             _cMenTreeConnectWithOptionsDontConnectToConsoleSession.Text = Language.DontConnectToConsoleSession;
             _cMenTreeConnectWithOptionsConnectInFullscreen.Text = Language.ConnectInFullscreen;
@@ -485,6 +501,7 @@ namespace HuherkoRemote.UI.Controls
             _cMenTreeConnectWithOptionsChoosePanelBeforeConnecting.Text = Language.ChoosePanelBeforeConnecting;
             _cMenTreeConnectWithOptionsViewOnly.Text = Language.ConnectInViewOnlyMode;
             _cMenTreeDisconnect.Text = Language.Disconnect;
+            _personalLoginMenu.ApplyLanguage();
 
             _cMenTreeToolsExternalApps.Text = Language._Tools;
 
@@ -571,6 +588,8 @@ namespace HuherkoRemote.UI.Controls
                     ShowHideMenuItemsForConnectionNode(_connectionTree.SelectedNode);
                 }
 
+                _cMenTreeConnectWithOtherLogin.Enabled = PersonalLogins.CanUseOtherLogin(_connectionTree.SelectedNode);
+                _personalLoginMenu.Update(_connectionTree.SelectedNode);
                 _cMenInheritanceSubMenu.Enabled = _cMenInheritanceSubMenu.DropDownItems
                     .OfType<ToolStripMenuItem>().Any(i => i.Enabled);
             }
@@ -785,6 +804,16 @@ namespace HuherkoRemote.UI.Controls
                 Runtime.ConnectionInitiator.OpenConnection(selectedNodeAsContainer, ConnectionInfo.Force.DoNotJump);
             else
                 Runtime.ConnectionInitiator.OpenConnection(_connectionTree.SelectedNode, ConnectionInfo.Force.DoNotJump);
+        }
+
+        private void OnConnectWithOtherLoginClicked(object sender, EventArgs e)
+        {
+            ConnectionInfo connection = _connectionTree.SelectedNode;
+            if (!PersonalLogins.CanUseOtherLogin(connection)) return;
+
+            SessionLogins logins = PersonalLogins.AskOnlyForSession(connection);
+            if (logins != null)
+                Runtime.ConnectionInitiator.OpenConnection(connection, ConnectionInfo.Force.DoNotJump, logins: logins);
         }
 
         private void OnConnectToConsoleSessionClicked(object sender, EventArgs e)

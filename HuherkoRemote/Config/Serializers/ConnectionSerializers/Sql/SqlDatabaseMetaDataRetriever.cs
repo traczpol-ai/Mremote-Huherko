@@ -1,7 +1,9 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Data.Common;
 using System.Diagnostics;
 using System.Globalization;
+using System.Linq;
 using System.Runtime.Versioning;
 using System.Security;
 using System.Threading;
@@ -11,7 +13,6 @@ using HuherkoRemote.Config.Serializers.Versioning;
 using HuherkoRemote.Messages;
 using HuherkoRemote.Resources.Language;
 using HuherkoRemote.Security;
-using HuherkoRemote.Security.SymmetricEncryption;
 using HuherkoRemote.Tools;
 using HuherkoRemote.Tree.Root;
 
@@ -73,13 +74,14 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
         public SqlConnectionListMetaData WriteFirstMetaData(IDatabaseConnector databaseConnector)
         {
             bool isCurrent = HasCurrentTables(databaseConnector);
+            if (isCurrent) SqlVersion331To332Upgrader.AddMissingColumns(databaseConnector);
             ConnectionListLock.Run(databaseConnector, transaction =>
             {
                 if (HasRows(databaseConnector, "tblRoot", transaction))
                     return;
                 if (!isCurrent || HasRows(databaseConnector, "tblCons", transaction))
                     throw new InvalidOperationException(Language.ErrorDatabaseIncomplete);
-                WriteDatabaseMetaData(new RootNodeInfo(RootNodeType.Connection), databaseConnector, transaction);
+                WriteDatabaseMetaData(new RootNodeInfo(RootNodeType.Connection), databaseConnector, SqlCryptographyProvider.CreateNew(), transaction);
             });
             return ConnectionListLock.RetryAfterDeadlock(() => ReadMetaData(databaseConnector));
         }
@@ -95,20 +97,30 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             return Convert.ToInt32(ConnectionListLock.RetryAfterDeadlock(command.ExecuteScalar), CultureInfo.InvariantCulture) == 1;
         }
 
-        internal static SqlConnectionListMetaData ReadMetaData(IDatabaseConnector databaseConnector)
+        /// <param name="transaction">The transaction of the connection, if it has one.</param>
+        internal static SqlConnectionListMetaData ReadMetaData(IDatabaseConnector databaseConnector, DbTransaction transaction = null)
         {
             using DbCommand dbCommand = databaseConnector.DbCommand("SELECT * FROM tblRoot");
+            dbCommand.Transaction = transaction;
             using DbDataReader dbDataReader = dbCommand.ExecuteReader();
             if (!dbDataReader.Read())
                 return null;
 
+            // Tables of earlier versions do not have all of them.
+            HashSet<string> columns = Enumerable.Range(0, dbDataReader.FieldCount).Select(dbDataReader.GetName).ToHashSet(StringComparer.OrdinalIgnoreCase);
             return new SqlConnectionListMetaData
             {
                 Name = dbDataReader["Name"] as string ?? "",
                 Protected = dbDataReader["Protected"] as string ?? "",
                 Export = dbDataReader["Export"].Equals(1),
-                ConfVersion = new Version(Convert.ToString(dbDataReader["confVersion"], CultureInfo.InvariantCulture) ?? string.Empty)
+                ConfVersion = new Version(Convert.ToString(dbDataReader["confVersion"], CultureInfo.InvariantCulture) ?? string.Empty),
+                KdfAlgorithm = Text("KdfAlgorithm"),
+                KdfIterations = columns.Contains("KdfIterations") && dbDataReader["KdfIterations"] is int iterations ? iterations : 0,
+                KdfSalt = Text("KdfSalt"),
+                CipherMode = Text("CipherMode")
             };
+
+            string Text(string column) => columns.Contains(column) ? dbDataReader[column] as string ?? "" : "";
         }
 
         /// <param name="table">Our own name of a table, never a value from outside.</param>
@@ -119,47 +131,37 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             return Convert.ToInt64(command.ExecuteScalar(), CultureInfo.InvariantCulture) > 0;
         }
 
+        /// <param name="cryptographyProvider">What the passwords in tblCons are encrypted with.</param>
         /// <param name="transaction">The transaction of the connection, if it has one.</param>
-        public void WriteDatabaseMetaData(RootNodeInfo rootTreeNode, IDatabaseConnector databaseConnector, DbTransaction transaction = null)
+        public void WriteDatabaseMetaData(RootNodeInfo rootTreeNode, IDatabaseConnector databaseConnector, ICryptographyProvider cryptographyProvider, DbTransaction transaction = null)
         {
-            LegacyRijndaelCryptographyProvider cryptographyProvider = new();
+            ArgumentNullException.ThrowIfNull(rootTreeNode);
 
-            string strProtected;
+            // Without a password of its own, PasswordString is the default one.
+            using SecureString password = rootTreeNode.PasswordString.ConvertToSecureString();
+            string strProtected = cryptographyProvider.Encrypt(rootTreeNode.Password ? XmlConnectionsDecryptor.ProtectedMarker : XmlConnectionsDecryptor.NotProtectedMarker, password);
 
-            if (rootTreeNode != null)
-            {
-                if (rootTreeNode.Password)
-                {
-                    SecureString password = rootTreeNode.PasswordString.ConvertToSecureString();
-
-                    strProtected = cryptographyProvider.Encrypt("ThisIsProtected", password);
-                }
-                else
-                {
-                    strProtected = cryptographyProvider.Encrypt("ThisIsNotProtected", Runtime.EncryptionKey);
-                }
-            }
-            else
-            {
-                strProtected = cryptographyProvider.Encrypt("ThisIsNotProtected", Runtime.EncryptionKey);
-            }
+            string version = SqlDatabaseVersionVerifier.VersionFor(rootTreeNode.PersonalLoginsDatabaseId != null).ToString();
 
             databaseConnector.ClearTable("tblRoot", transaction);
 
-            if (rootTreeNode != null)
-            {
-                using DbCommand cmd = databaseConnector.ParameterizedCommand(
-                    "INSERT INTO tblRoot (Name, Export, Protected, ConfVersion) VALUES(@Name, 0, @Protected, @ConfVersion)",
+            SqlCryptographyProvider current = cryptographyProvider as SqlCryptographyProvider;
+            using DbCommand cmd = current == null
+                ? databaseConnector.ParameterizedCommand("INSERT INTO tblRoot (Name, Export, Protected, ConfVersion) VALUES(@Name, 0, @Protected, @ConfVersion)",
                     ("@Name", rootTreeNode.Name),
                     ("@Protected", strProtected),
-                    ("@ConfVersion", SqlDatabaseVersionVerifier.CurrentVersion.ToString()));
-                cmd.Transaction = transaction;
-                cmd.ExecuteNonQuery();
-            }
-            else
-            {
-                Runtime.MessageCollector.AddMessage(MessageClass.ErrorMsg, $"UpdateRootNodeTable: rootTreeNode was null. Could not insert!");
-            }
+                    ("@ConfVersion", version))
+                : databaseConnector.ParameterizedCommand(
+                    "INSERT INTO tblRoot (Name, Export, Protected, ConfVersion, KdfAlgorithm, KdfIterations, KdfSalt, CipherMode) VALUES(@Name, 0, @Protected, @ConfVersion, @KdfAlgorithm, @KdfIterations, @KdfSalt, @CipherMode)",
+                    ("@Name", rootTreeNode.Name),
+                    ("@Protected", strProtected),
+                    ("@ConfVersion", version),
+                    ("@KdfAlgorithm", SqlCryptographyProvider.KdfAlgorithm),
+                    ("@KdfIterations", current.KeyDerivationIterations),
+                    ("@KdfSalt", current.Salt),
+                    ("@CipherMode", current.CipherMode.ToString()));
+            cmd.Transaction = transaction;
+            cmd.ExecuteNonQuery();
         }
 
         /// <summary>
@@ -200,7 +202,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
         /// Every error is passed on: a table that cannot be looked for is not a table that does not exist. The servers do not
         /// show a table to a user without any permission for it, so even the answer "no" does not allow to delete anything.
         /// </summary>
-        private static bool DoesDbTableExist(IDatabaseConnector databaseConnector, string tableName)
+        internal static bool DoesDbTableExist(IDatabaseConnector databaseConnector, string tableName)
         {
             using DbCommand cmd = databaseConnector.ParameterizedCommand(BuildTableExistsQuery(databaseConnector),
                 ("@TableName", tableName),
@@ -453,7 +455,11 @@ CREATE TABLE [dbo].[tblRoot] (
         [Name] [varchar] (2048) NOT NULL,
         [Export] [bit] NOT NULL,
         [Protected] [varchar] (4048) NOT NULL,
-        [ConfVersion] [varchar] (15) NOT NULL
+        [ConfVersion] [varchar] (15) NOT NULL,
+        [KdfAlgorithm] [varchar] (32) NULL,
+        [KdfIterations] [int] NULL,
+        [KdfSalt] [varchar] (64) NULL,
+        [CipherMode] [varchar] (16) NULL
 ) ON [PRIMARY]
 
 ";
@@ -699,7 +705,11 @@ CREATE TABLE IF NOT EXISTS `tblRoot` (
     `Name` varchar(2048) NOT NULL,
     `Export` tinyint NOT NULL,
     `Protected` varchar(4048) NOT NULL,
-    `ConfVersion` varchar(15) NOT NULL
+    `ConfVersion` varchar(15) NOT NULL,
+    `KdfAlgorithm` varchar(32) DEFAULT NULL,
+    `KdfIterations` int DEFAULT NULL,
+    `KdfSalt` varchar(64) DEFAULT NULL,
+    `CipherMode` varchar(16) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 

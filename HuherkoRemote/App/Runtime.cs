@@ -220,6 +220,7 @@ namespace HuherkoRemote.App
                 if (Properties.OptionsDBsPage.Default.UseSQLServer)
                 {
                     ConnectionsService.LastSqlUpdate = DateTime.Now.ToUniversalTime();
+                    SqlEncryptionPrompt.OfferAfterLoad();
                 } 
 				else if (ConnectionsService.ProfileDataProvider is null)
                 {

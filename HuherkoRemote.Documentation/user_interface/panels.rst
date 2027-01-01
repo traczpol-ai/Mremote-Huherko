@@ -50,6 +50,13 @@ The other option in the menu name **Connection Panels** will list all panels
 that are available in Huherko Remote window.
 
 
+Closing Panels
+==============
+
+A panel closes by itself when the last tab in it has closed. The panel **General** always stays open, and an empty panel that
+you have created stays open until a tab in it has been closed.
+
+
 More Options
 ============
 If you right click on the panel there are a few more options that can be set:

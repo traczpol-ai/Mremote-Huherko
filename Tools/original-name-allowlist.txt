@@ -53,6 +53,7 @@ HuherkoRemote.Documentation/registry/* | of mRemoteNG|made for mRemoteNG|and mRe
 *known* | # mRemoteNG SshTransfer known hosts, format \d | First line of the file with SSH host keys
 HuherkoRemote.Documentation/user_interface/ssh_file_transfer.rst | # mRemoteNG SshTransfer known hosts, format \d | First line of the file with SSH host keys
 HuherkoRemote.Plugins.*.cs | mRp\.\w+ | IDs of plugins and keys of their data in connections files
+HuherkoRemote/Credential/Personal/PersonalLogins.cs | mRp\.AWS | ID of a plugin
 HuherkoRemote/Plugins/LegacyPluginDataMigrator.cs | mRp\.AWS\.\w+ | Keys of plugin data in connections files
 HuherkoRemote/UI/Window/ConnectionWindow.cs | mRp\.SshTransfer | ID of a plugin
 HuherkoRemote/Schemas/* | mrng: | Prefix of the XML namespace

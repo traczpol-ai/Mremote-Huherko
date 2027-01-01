@@ -1,5 +1,6 @@
 ﻿using System;
 using System.IO;
+using System.Linq;
 using System.Threading;
 using System.Windows.Forms;
 using HuherkoRemote.App;
@@ -279,6 +280,11 @@ namespace HuherkoRemote.Connection
 
                 if (UsingDatabase)
                     LastSqlUpdate = DateTime.Now.ToUniversalTime();
+
+                // In a file, the logins are saved with the connections again. The passwords of the user do not get there.
+                if (!useDatabase && ProfileDataProvider is null)
+                    foreach (RootNodeInfo root in connectionTreeModel.RootNodes.OfType<RootNodeInfo>())
+                        root.PersonalLoginsDatabaseId = null;
 
                 UsingDatabase = useDatabase;
                 ConnectionFileName = connectionFileName;

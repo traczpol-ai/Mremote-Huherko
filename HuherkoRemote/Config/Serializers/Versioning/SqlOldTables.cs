@@ -42,9 +42,9 @@ namespace HuherkoRemote.Config.Serializers.Versioning
             transaction.Commit();
         }
 
-        /// <summary>The names of the columns of tblCons.</summary>
-        public static HashSet<string> Columns(IDatabaseConnector connector, DbTransaction transaction = null) =>
-            new SqlOldTables(connector, transaction).ReadColumns("tblCons").Keys.ToHashSet(StringComparer.OrdinalIgnoreCase);
+        /// <summary>The names of the columns of a table.</summary>
+        public static HashSet<string> Columns(IDatabaseConnector connector, DbTransaction transaction = null, string table = "tblCons") =>
+            new SqlOldTables(connector, transaction).ReadColumns(table).Keys.ToHashSet(StringComparer.OrdinalIgnoreCase);
 
         private void Complete()
         {

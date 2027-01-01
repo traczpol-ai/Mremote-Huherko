@@ -9,6 +9,7 @@ using System.Windows.Forms;
 using HuherkoRemote.App;
 using HuherkoRemote.Connection;
 using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Credential.Personal;
 using HuherkoRemote.PluginContracts;
 using HuherkoRemote.Plugins;
 using HuherkoRemote.UI;
@@ -84,6 +85,19 @@ namespace HuherkoRemote.Tests.UI.Window
             connectedProtocol.Received(1).Close();
             initiator.Received(1).OpenConnection(connectedInfo, ConnectionInfo.Force.DoNotJump);
             initiator.ReceivedWithAnyArgs(1).OpenConnection(default(ConnectionInfo));
+
+            // A session with a login that is not saved has a copy of the connection. The one in the list is opened again,
+            // with the login that the tab keeps.
+            var copy = new ConnectionInfo { Name = "Connected" };
+            var logins = new SessionLogins { IsOnlyForSession = true };
+            var control = new InterfaceControl(connectedTab, connectedProtocol, copy) { OriginalInfo = connectedInfo, Logins = logins };
+            connectedTab.Tag = control;
+            initiator.ClearReceivedCalls();
+
+            connectionWindow.ReconnectAll(initiator);
+
+            initiator.Received(1).OpenConnection(connectedInfo, ConnectionInfo.Force.DoNotJump, logins: logins);
+            Assert.That(control.ShownInfo, Is.SameAs(connectedInfo));
         }
 
         [Test]
@@ -225,6 +239,133 @@ namespace HuherkoRemote.Tests.UI.Window
             // The main window is used by other tests too, and must not stay in the state of being resized.
             typeof(Form).GetMethod("OnResizeEnd", BindingFlags.NonPublic | BindingFlags.Instance)!.Invoke(FrmMain.Default, [EventArgs.Empty]);
             Assert.That(resizes, Is.EqualTo(1));
+        }
+
+        [TestCase("Servers", 1, 0, true)]
+        [TestCase("Servers", 2, 1, false)]
+        [TestCase("General", 1, 0, false)]
+        public void APanelClosesWithItsLastTab(string panelName, int opened, int left, bool closes)
+        {
+            using Form hostForm = ShowPanel(panelName, out ConnectionWindow panel);
+            ConnectionTab[] tabs = Enumerable.Range(0, opened).Select(i => AddTab(panel, $"Server{i}")).ToArray();
+
+            foreach (ConnectionTab tab in tabs.Skip(left))
+                tab.Close();
+            HandleMessages();
+
+            Assert.That(panel.IsDisposed, Is.EqualTo(closes));
+        }
+
+        [Test]
+        public void APanelMadeEmptyStaysOpen()
+        {
+            using Form hostForm = ShowPanel("Servers", out ConnectionWindow panel);
+            HandleMessages();
+
+            Assert.That(panel.IsDisposed, Is.False);
+        }
+
+        [Test]
+        public void APanelStaysWhileAnotherDocumentIsInIt()
+        {
+            using Form hostForm = ShowPanel("Servers", out ConnectionWindow panel);
+            using var plugin = new DockContent { HideOnClose = true };
+            plugin.Show(panel.connDock, DockState.Document);
+            ConnectionTab tab = AddTab(panel, "Server");
+
+            tab.Close();
+            HandleMessages();
+            Assert.That(panel.IsDisposed, Is.False);
+
+            plugin.Close();
+            HandleMessages();
+            Assert.That(panel.IsDisposed, Is.True);
+        }
+
+        [Test]
+        public void APanelStaysWhileATabIsInAWindowOfItsOwn()
+        {
+            using Form hostForm = ShowPanel("Servers", out ConnectionWindow panel);
+            ConnectionTab tab = AddTab(panel, "Server");
+            ConnectionTab floating = AddTab(panel, "Floating");
+            floating.Show(panel.connDock, DockState.Float);
+
+            tab.Close();
+            HandleMessages();
+
+            Assert.That(panel.IsDisposed, Is.False);
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void APanelStaysForAReconnectUntilItFails(bool reconnects)
+        {
+            using Form hostForm = ShowPanel("Servers", out ConnectionWindow panel);
+            ConnectionTab tab = AddTab(panel, "Server");
+
+            // As Reconnect does, and OpenConnection at its end
+            var placement = panel.PrepareReconnectPlacement(tab);
+            tab.protocolClose = true;
+            tab.Close();
+            HandleMessages();
+            Assert.That(panel.IsDisposed, Is.False);
+            if (reconnects)
+                AddTab(panel, "Server");
+            placement.targetPanePlaceholder!.Close();
+            HandleMessages();
+
+            Assert.That(panel.IsDisposed, Is.EqualTo(!reconnects));
+        }
+
+        [Test]
+        public void ANewTabInTheSameMomentKeepsThePanel()
+        {
+            using Form hostForm = ShowPanel("Servers", out ConnectionWindow panel);
+            ConnectionTab tab = AddTab(panel, "Server");
+
+            tab.Close();
+            AddTab(panel, "Server");
+            HandleMessages();
+
+            Assert.That(panel.IsDisposed, Is.False);
+        }
+
+        private static Form ShowPanel(string name, out ConnectionWindow panel)
+        {
+            var hostForm = new Form
+            {
+                Width = 800,
+                Height = 600,
+                ShowInTaskbar = false,
+                StartPosition = FormStartPosition.Manual,
+                Location = new Point(-10000, -10000)
+            };
+            var dockPanel = new DockPanel
+            {
+                Dock = DockStyle.Fill,
+                DocumentStyle = DocumentStyle.DockingWindow,
+                Theme = new VS2015LightTheme()
+            };
+            hostForm.Controls.Add(dockPanel);
+            hostForm.Show();
+            panel = new ConnectionWindow(new DockContent(), name);
+            panel.Show(dockPanel, DockState.Document);
+            return hostForm;
+        }
+
+        private static ConnectionTab AddTab(ConnectionWindow panel, string name)
+        {
+            ConnectionTab tab = panel.AddConnectionTab(new ConnectionInfo { Name = name });
+            // Without the question whether to close it, which nobody answers here
+            tab.silentClose = true;
+            return tab;
+        }
+
+        // The panel closes with a message of its own, which the end of the tab sends.
+        private static void HandleMessages()
+        {
+            for (int i = 0; i < 5; i++)
+                Application.DoEvents();
         }
 
         [Test]

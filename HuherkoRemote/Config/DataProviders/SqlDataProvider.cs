@@ -125,7 +125,7 @@ namespace HuherkoRemote.Config.DataProviders
         /// code page of the column. Plain ASCII stays varchar, because it is the same in all of them and the server cannot
         /// always use the primary key to look for a Unicode value.
         /// </summary>
-        private static void SendTextAsUnicode(OdbcCommand command)
+        internal static void SendTextAsUnicode(OdbcCommand command)
         {
             if (command == null)
                 return;

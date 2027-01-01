@@ -33,6 +33,9 @@ namespace HuherkoRemote.UI.Window
     {
         internal const string SshTransferPluginId = "mRp.SshTransfer";
 
+        // A protocol reports its end from another thread, also while this window is closing
+        private readonly UiThread _uiThread = new();
+
         private VisualStudioToolStripExtender _vsToolStripExtender;
         private readonly ToolStripRenderer _toolStripProfessionalRenderer = new ToolStripProfessionalRenderer();
         private static readonly Font GeneralPanelHeaderFont = new(SystemFonts.MessageBoxFont.FontFamily, SystemFonts.MessageBoxFont.Size + 2f, FontStyle.Bold);
@@ -61,7 +64,42 @@ namespace HuherkoRemote.UI.Window
             connDock.ShowDocumentIcon = true;
 
             connDock.ActiveContentChanged += ConnDockOnActiveContentChanged;
+            connDock.ContentAdded += (_, e) => e.Content.DockHandler.DockStateChanged += Content_DockStateChanged;
+            connDock.ContentRemoved += (_, e) =>
+            {
+                e.Content.DockHandler.DockStateChanged -= Content_DockStateChanged;
+                CloseWhenEmpty();
+            };
         }
+
+        // Plugin windows and the placeholder of a reconnect that failed are only hidden when they close.
+        private void Content_DockStateChanged(object sender, EventArgs e)
+        {
+            if (((DockContentHandler)sender).DockState == DockState.Hidden)
+                CloseWhenEmpty();
+        }
+
+        /// <summary>
+        /// Closes this panel after the last thing in it has closed, except the General panel. A panel that was made empty stays
+        /// until something has been in it. A session can take a while to leave its tab, so the start of its close is too early.
+        /// </summary>
+        private void CloseWhenEmpty()
+        {
+            if (IsDisposed || Disposing || !IsHandleCreated)
+                return;
+
+            // After the content has left, and after a new tab has taken its place
+            BeginInvoke(() =>
+            {
+                if (IsDisposed || Disposing || IsGeneralPanel || FrmMain.Default.IsClosing || HasVisibleContent())
+                    return;
+                Close();
+            });
+        }
+
+        // Also what is minimized to the bottom or in a window of its own
+        private bool HasVisibleContent() =>
+            connDock.Contents.Any(content => content.DockHandler.DockState is not (DockState.Hidden or DockState.Unknown));
 
         private InterfaceControl GetInterfaceControl()
         {
@@ -237,7 +275,7 @@ namespace HuherkoRemote.UI.Window
                 foreach (InterfaceControl iControl in controlList)
                 {
                     iControl.Protocol.Close();
-                    initiator.OpenConnection(iControl.Info, ConnectionInfo.Force.DoNotJump);
+                    initiator.OpenConnection(iControl.OriginalInfo ?? iControl.Info, ConnectionInfo.Force.DoNotJump, logins: iControl.Logins);
                 }
             }
             catch (Exception ex)
@@ -539,7 +577,7 @@ namespace HuherkoRemote.UI.Window
         {
             InterfaceControl ic = GetInterfaceControl();
             if (ic?.Info == null) return;
-            FrmMain.Default.SelectedConnection = ic.Info;
+            FrmMain.Default.SelectedConnection = ic.ShownInfo;
         }
 
         #endregion
@@ -920,7 +958,7 @@ namespace HuherkoRemote.UI.Window
             {
                 InterfaceControl interfaceControl = GetInterfaceControl();
                 if (interfaceControl == null) return;
-                Runtime.ConnectionInitiator.OpenConnection(interfaceControl.Info, ConnectionInfo.Force.DoNotJump);
+                Runtime.ConnectionInitiator.OpenConnection(interfaceControl.OriginalInfo ?? interfaceControl.Info, ConnectionInfo.Force.DoNotJump, logins: interfaceControl.Logins);
             }
             catch (Exception ex)
             {
@@ -943,7 +981,7 @@ namespace HuherkoRemote.UI.Window
                 var reconnectPlacement = PrepareReconnectPlacement(selectedTab);
 
                 Invoke(new Action(() => Prot_Event_Closed(interfaceControl.Protocol)));
-                Runtime.ConnectionInitiator.OpenConnection(interfaceControl.Info, ConnectionInfo.Force.DoNotJump, this, reconnectPlacement.targetPane, reconnectPlacement.targetContentIndex, reconnectPlacement.targetPanePlaceholder);
+                Runtime.ConnectionInitiator.OpenConnection(interfaceControl.OriginalInfo ?? interfaceControl.Info, ConnectionInfo.Force.DoNotJump, this, reconnectPlacement.targetPane, reconnectPlacement.targetContentIndex, reconnectPlacement.targetPanePlaceholder, interfaceControl.Logins);
             }
             catch (Exception ex)
             {
@@ -989,18 +1027,17 @@ namespace HuherkoRemote.UI.Window
             if (IsDisposed || Disposing || !IsHandleCreated) return;
             tabPage.protocolClose = true;
 
-            if (InvokeRequired)
-            {
-                BeginInvoke(new Action(() =>
-                {
-                    if (tabPage.Disposing || tabPage.IsDisposed) return;
-                    tabPage.Close();
-                }));
-            }
-            else
+            if (_uiThread.IsCurrent)
             {
                 tabPage.Close();
+                return;
             }
+
+            _uiThread.Post(() =>
+            {
+                if (tabPage.Disposing || tabPage.IsDisposed) return;
+                tabPage.Close();
+            });
         }
 
         #endregion

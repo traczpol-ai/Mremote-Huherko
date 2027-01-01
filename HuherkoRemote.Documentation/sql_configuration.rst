@@ -58,6 +58,69 @@ Server name or IP              Meaning
 ``[fe80::1]:1500``             the same with brackets
 ============================== ==============================================
 
+.. _sql_password_encryption:
+
+Encryption of the passwords
+===========================
+The passwords in the database are encrypted with AES-256-GCM. The key is derived from the master password of the list, the password on the
+root node of the connection tree, with PBKDF2-HMAC-SHA256 and 600,000 iterations, as in connections files 3.0. Every value is bound to its
+connection: copied to another connection, or changed, it is refused. Such a password is reported and never sent to a server.
+
+.. note::
+
+   Without a master password the key is a default one, which is public. Only a master password really protects the list.
+
+Names of servers, user names and all other settings are not encrypted. Give only those people access to the database who need the list.
+
+Lists from earlier versions
+---------------------------
+A new database has this encryption from the start. A list that an earlier version made keeps the old, weak encryption until you allow the
+change. Huherko Remote asks once after the list was loaded. The question is also behind Tools - Options - SQL Server -
+"Password encryption...".
+
+.. warning::
+
+   Afterwards no older program can read the list: no earlier version of Huherko Remote, and not the original program either. Change
+   it only when everybody who uses the list has a version that knows the new encryption.
+
+- If you keep the old encryption, everything works as before, and the question does not come back for this database.
+- The change is one transaction. If a password cannot be decrypted, the connection breaks or anything else goes wrong, nothing is changed.
+- The user of the database needs the permission to create tables.
+
+The copies of the tables
+------------------------
+Before the change, the tables are copied within the database to ``tblCons_backup_<time>`` and ``tblRoot_backup_<time>``. **The passwords in
+the copies still have the old encryption.** Delete them as soon as everybody can work with the list: with "Password encryption..." in the
+options, or with ``DROP TABLE``. Backups of the whole database that were made earlier contain the old encryption as well.
+
+To go back, close Huherko Remote on all computers and run this with the names of your copies. Passwords that were changed since then get their
+old values, and connections that were added since then lose theirs.
+
+Microsoft SQL Server::
+
+    BEGIN TRANSACTION;
+    UPDATE tblCons SET Password = '', RDGatewayPassword = '', VNCProxyPassword = '', RDGatewayAccessToken = '';
+    UPDATE c SET Password = b.Password, RDGatewayPassword = b.RDGatewayPassword,
+        VNCProxyPassword = b.VNCProxyPassword, RDGatewayAccessToken = b.RDGatewayAccessToken
+    FROM tblCons c JOIN tblCons_backup_20261227120000 b ON b.ConstantID = c.ConstantID;
+    UPDATE tblRoot SET Protected = (SELECT Protected FROM tblRoot_backup_20261227120000),
+        KdfAlgorithm = NULL, KdfIterations = NULL, KdfSalt = NULL, CipherMode = NULL;
+    COMMIT;
+
+MySQL::
+
+    START TRANSACTION;
+    UPDATE tblCons SET Password = '', RDGatewayPassword = '', VNCProxyPassword = '', RDGatewayAccessToken = '';
+    UPDATE tblCons c JOIN tblCons_backup_20261227120000 b ON b.ConstantID = c.ConstantID
+    SET c.Password = b.Password, c.RDGatewayPassword = b.RDGatewayPassword,
+        c.VNCProxyPassword = b.VNCProxyPassword, c.RDGatewayAccessToken = b.RDGatewayAccessToken;
+    UPDATE tblRoot SET Protected = (SELECT Protected FROM tblRoot_backup_20261227120000),
+        KdfAlgorithm = NULL, KdfIterations = NULL, KdfSalt = NULL, CipherMode = NULL;
+    COMMIT;
+
+The list then has the encryption of earlier versions again. Earlier versions of Huherko Remote can read it, but not save it, because the
+tables have the version 3.3.2.
+
 Steps to configure your SQL Server
 ==================================
 - Create a new Database, for example "HuherkoRemote", on your SQL Server.
@@ -73,3 +136,66 @@ Steps to configure Huherko Remote for SQL
 - Click OK to apply the changes. The main window title should now change to "Huherko Remote - SQL Server".
 - Now click on File - Save to update the tables on your SQL Server with the data from the loaded connections xml file. (Do not click File - New, this doesn't work yet)
 - You should now be able to do everything you were able to do with the XML storage plus see the changes live on another Huherko Remote instance that is connected to the same Database.
+
+.. _sql_personal_logins:
+
+Every user with their own logins
+================================
+Usually everyone who opens the list uses the user names and passwords that are saved in it. A database can also be set so that the list of
+connections is shared, but every user has their own logins for the servers.
+
+To change it, right-click the root of the connection tree and choose "Logins in this database...". The setting is stored in the database
+and applies to everyone who uses it. Shared logins stay the default.
+
+What users see
+--------------
+- When a user opens a connection for the first time, Huherko Remote asks for the user name, the domain and the password. With "Remember"
+  it does not ask again.
+- Right-click a connection or folder and choose "My login and password" to set, change or forget what is remembered. The login of a folder
+  is used for all connections below it that have none of their own. The nearest folder wins. The root of the tree works like a folder.
+- An RD Gateway with a login of its own is asked for separately. An SSH connection that serves as a tunnel uses its own login too.
+- In the Config window, these fields cannot be edited and say where the login is set.
+- A password vault (Delinea Secret Server, Passwordstate, 1Password, Vault/OpenBao) that is set for a connection is used as before and
+  comes first. Its user name stays a shared setting, because it can choose the secret.
+- External tools and plugins get the remembered login for ``%USERNAME%``, ``%PASSWORD%`` and ``%DOMAIN%``. They do not ask for one.
+
+Where the logins are kept
+-------------------------
+They are only in the file ``personalLogins.json`` in the folder with the settings of the user, encrypted by Windows (DPAPI) for this
+Windows account on this computer. They are never written to the database or to the log. On another computer the user enters them again. A
+login without "Remember" is only in memory, until the tab is closed.
+
+The logins belong to the database and to the ID of the connection, not to its name. If a connection is deleted from the list, its login is
+forgotten the next time the list is loaded.
+
+Others can change the shared list. So before a remembered login goes to a server for the first time, because a connection was added to a
+folder or its address was changed, Huherko Remote shows the server and asks. The port, the RD Gateway and the SSH tunnel count as part of
+the address.
+
+The shared passwords
+--------------------
+When you turn this on, you choose what happens to the passwords that are in the list:
+
+- **Keep them.** They are not used any more, but stay in the database, and everyone with access to it can still read them. They are used
+  again if the setting is changed back.
+- **Delete them.** Before that, the list is copied within the database to the table ``tblCons_shared_<time>``. Delete this table when you no
+  longer need it. The user names stay in the list and are suggested to the users.
+
+In both cases, change the passwords on the servers as well: everyone who could open the list may know them.
+
+To put deleted passwords back, change the setting back first, close Huherko Remote on all computers and copy them from the table. The list
+must have the same password as when the copy was made::
+
+    UPDATE tblCons SET
+        Password = (SELECT b.Password FROM tblCons_shared_20261227101500000 b WHERE b.ConstantID = tblCons.ConstantID),
+        RDGatewayPassword = (SELECT b.RDGatewayPassword FROM tblCons_shared_20261227101500000 b WHERE b.ConstantID = tblCons.ConstantID)
+    WHERE ConstantID IN (SELECT ConstantID FROM tblCons_shared_20261227101500000);
+
+Permissions and other programs
+------------------------------
+- Changing the setting creates the table ``tblHuherkoSettings``, so it needs the permission to create tables. All users need the permission to
+  read this table. Without it they get a message instead of the list.
+- The version in ``tblRoot`` gets a fourth number, for example ``3.3.1.1``. Earlier versions of Huherko Remote and the original program do not
+  know it: they still show the list, with the shared passwords if these were kept, and say that the version is not supported. They cannot
+  save the list, so they cannot write a login into it.
+- A file that is exported or saved from such a list contains no passwords.

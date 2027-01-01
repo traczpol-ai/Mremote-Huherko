@@ -4,6 +4,7 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using HuherkoRemote.UI;
 using HuherkoRemote.UI.Tabs;
 using System.Runtime.Versioning;
 
@@ -18,6 +19,7 @@ namespace HuherkoRemote.Connection.Protocol
 
         private ConnectionTab _connectionTab;
         private InterfaceControl _interfaceControl;
+        private UiThread _uiThread;
         private ConnectingEventHandler ConnectingEvent;
         private ConnectedEventHandler ConnectedEvent;
         private DisconnectedEventHandler DisconnectedEvent;
@@ -51,6 +53,7 @@ namespace HuherkoRemote.Connection.Protocol
             set
             {
                 _interfaceControl = value;
+                _uiThread = new UiThread();
 
                 if (_interfaceControl.Parent is ConnectionTab ct)
                     ConnectionTab = ct;
@@ -168,49 +171,14 @@ namespace HuherkoRemote.Connection.Protocol
             t.Start();
         }
 
+        // The handlers of Closed can take long, because a tool may run after the connection.
         private void CloseBG()
         {
             ClosedEvent?.Invoke(this);
             try
             {
                 tmrReconnect.Enabled = false;
-
-                if (Control != null)
-                {
-                    try
-                    {
-                        DisposeControl();
-                    }
-                    catch (Exception ex)
-                    {
-                        Runtime.MessageCollector?.AddExceptionStackTrace(
-                            "Couldn't dispose control, probably form is already closed (Connection.Protocol.Base)", ex);
-                    }
-                }
-
-                if (_interfaceControl == null) return;
-
-                try
-                {
-                    if (_interfaceControl.Parent == null) return;
-
-                    if (_interfaceControl.Parent.Tag != null)
-                    {
-                        SetTagToNothing();
-                    }
-
-                    DisposeInterface();
-                }
-                catch (Exception ex)
-                {
-                    // Closing the tab disposes its controls on the UI thread at the same time. Then nothing is left to do.
-                    if (ex is ObjectDisposedException || _interfaceControl.Disposing || _interfaceControl.IsDisposed)
-                        return;
-
-                    Runtime.MessageCollector?.AddExceptionStackTrace(
-                        "Couldn't set InterfaceControl.Parent.Tag or Dispose Interface, " +
-                        "probably form is already closed (Connection.Protocol.Base)", ex);
-                }
+                _uiThread?.Post(DisposeInterface);
             }
             catch (Exception ex)
             {
@@ -219,59 +187,23 @@ namespace HuherkoRemote.Connection.Protocol
             }
         }
 
-        private delegate void DisposeInterfaceCB();
-
+        /// <summary>
+        /// Disposes the <see cref="InterfaceControl"/> and the <see cref="Control"/> in it, unless closing the tab has already
+        /// done that. Only for the UI thread, so that the tab cannot close at the same time.
+        /// </summary>
         private void DisposeInterface()
         {
-            if (_interfaceControl.IsDisposed)
+            try
             {
-                return;
-            }
-            if (_interfaceControl.InvokeRequired)
-            {
-                DisposeInterfaceCB s = new(DisposeInterface);
-                _interfaceControl.Invoke(s);
-            }
-            else
-            {
+                if (_interfaceControl.IsDisposed || _interfaceControl.Disposing) return;
+
+                if (_interfaceControl.Parent is { } parent && parent.Tag == _interfaceControl)
+                    parent.Tag = null;
                 _interfaceControl.Dispose();
             }
-        }
-
-        private delegate void SetTagToNothingCB();
-
-        private void SetTagToNothing()
-        {
-            if (!_interfaceControl.IsAccessible || _interfaceControl.IsDisposed ||
-                !_interfaceControl.Parent.IsAccessible || _interfaceControl.Parent.IsDisposed)
-            { return; }
-
-            if (_interfaceControl.Parent.InvokeRequired)
+            catch (Exception ex)
             {
-                SetTagToNothingCB s = new(SetTagToNothing);
-                _interfaceControl.Parent.Invoke(s);
-            }
-            else
-            {
-                _interfaceControl.Parent.Tag = null;
-            }
-        }
-
-        private delegate void DisposeControlCB();
-
-        private void DisposeControl()
-        {
-            // do not attempt to dispose the control if the control is already closed, closing or disposed
-            if (Control == null || !Control.IsAccessible || Control.IsDisposed) { return; }
-
-            if (Control.InvokeRequired)
-            {
-                DisposeControlCB s = new(DisposeControl);
-                Control.Invoke(s);
-            }
-            else
-            {
-                Control.Dispose();
+                Runtime.MessageCollector?.AddExceptionStackTrace("Couldn't dispose the InterfaceControl (Connection.Protocol.Base)", ex);
             }
         }
 

@@ -2,6 +2,7 @@ using System.Linq;
 using System.Runtime.Versioning;
 using System.Threading;
 using HuherkoRemote.Connection;
+using HuherkoRemote.Credential.Personal;
 using HuherkoRemote.Messages;
 using HuherkoRemote.Resources.Language;
 using HuherkoRemote.Tree;
@@ -52,14 +53,14 @@ namespace HuherkoRemote.Security
             RootNodeInfo root = connectionTree?.RootNodes.OfType<RootNodeInfo>().FirstOrDefault(node => node.Type == RootNodeType.Connection);
             if (root == null || root.PasswordString != root.DefaultPassword) return false;
 
-            return root.GetRecursiveChildList().Any(HasStoredPassword);
+            return root.GetRecursiveChildList().Any(connection => HasStoredPassword(SharedLogins.ToSave(connection, root.PersonalLoginsDatabaseId != null)));
         }
 
-        private static bool HasStoredPassword(ConnectionInfo connection) =>
-            !string.IsNullOrEmpty(connection.Password)
-            || !string.IsNullOrEmpty(connection.RDGatewayPassword)
-            || !string.IsNullOrEmpty(connection.VNCProxyPassword)
-            || !string.IsNullOrEmpty(connection.RDGatewayAccessToken);
+        private static bool HasStoredPassword(SharedLogins stored) =>
+            !string.IsNullOrEmpty(stored.Password)
+            || !string.IsNullOrEmpty(stored.RDGatewayPassword)
+            || !string.IsNullOrEmpty(stored.VNCProxyPassword)
+            || !string.IsNullOrEmpty(stored.RDGatewayAccessToken);
 
         internal static void Reset()
         {

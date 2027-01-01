@@ -2091,6 +2091,12 @@ Huherko Remote will now quit and begin with the installation.</value>
   <data name="VncConnectionDisconnectFailed" xml:space="preserve">
     <value>VNC disconnect failed!</value>
   </data>
+  <data name="VncPictureFrozen" xml:space="preserve">
+    <value>The picture of the VNC session with {0} has not been refreshed for {1} seconds. Connecting again, attempt {2} of {3}.</value>
+  </data>
+  <data name="VncPictureStaysFrozen" xml:space="preserve">
+    <value>The picture of the VNC session with {0} is still not refreshed after {1} new connections. No more attempts are made. You can reconnect from the menu of the tab.</value>
+  </data>
   <data name="VncRefreshFailed" xml:space="preserve">
     <value>VNC Refresh Screen Failed!</value>
   </data>
@@ -3675,6 +3681,12 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
   <data name="LogOffFailed" xml:space="preserve">
     <value>Could not log off {0}</value>
   </data>
+  <data name="ExternalToolLineBreakInValue" xml:space="preserve">
+    <value>A connection value contains a line break, which cmd cannot take as part of an argument. The external tool was not started.</value>
+  </data>
+  <data name="ExternalToolValueBeforeCommand" xml:space="preserve">
+    <value>In the arguments of cmd, a connection value is in front of the command. Put it after /c or /k. The external tool was not started.</value>
+  </data>
   <data name="PluginNotAvailable" xml:space="preserve">
     <value>The plugin '{0}' is not available. Check in Options &gt; Plugins that it is installed and enabled.</value>
   </data>
@@ -3740,5 +3752,198 @@ Close mRemoteNG and try again. If you cancel, the program ends and the next star
   </data>
   <data name="MultiSshCommandNotSent" xml:space="preserve">
     <value>The command was not sent completely to {0}, and Enter was not pressed there. Check the command line of that session before you go on.</value>
+  </data>
+  <data name="PersonalLogin" xml:space="preserve">
+    <value>My login and password</value>
+  </data>
+  <data name="PersonalLoginEdit" xml:space="preserve">
+    <value>Set or change…</value>
+  </data>
+  <data name="PersonalLoginEditGateway" xml:space="preserve">
+    <value>Set or change for the RD Gateway…</value>
+  </data>
+  <data name="PersonalLoginForget" xml:space="preserve">
+    <value>Forget</value>
+  </data>
+  <data name="PersonalLoginForConnection" xml:space="preserve">
+    <value>Your own login for "{0}"
+Server: {1}</value>
+  </data>
+  <data name="PersonalLoginForGateway" xml:space="preserve">
+    <value>Your own login for the RD Gateway of "{0}"
+Gateway: {1}</value>
+  </data>
+  <data name="PersonalLoginForFolder" xml:space="preserve">
+    <value>Your own login for all connections in "{0}" that have none of their own</value>
+  </data>
+  <data name="PersonalLoginForGatewaysBelow" xml:space="preserve">
+    <value>Your own login for the RD Gateways of all connections in "{0}" that have none of their own</value>
+  </data>
+  <data name="PersonalLoginRemember" xml:space="preserve">
+    <value>Remember</value>
+  </data>
+  <data name="PersonalLoginRememberHelp" xml:space="preserve">
+    <value>It is never written to the shared list. If it is remembered, then only on this computer, protected with your Windows account.</value>
+  </data>
+  <data name="PersonalLoginStoredHelp" xml:space="preserve">
+    <value>It is never written to the shared list. It is remembered only on this computer, protected with your Windows account.</value>
+  </data>
+  <data name="PersonalLoginNewServerQuestion" xml:space="preserve">
+    <value>Send your remembered login to this server?</value>
+  </data>
+  <data name="PersonalLoginNewServerDetails" xml:space="preserve">
+    <value>Connection: {0}{3}Server: {1}{3}Login: {2}{3}{3}Your login was not used for this server yet: the connection is new, or someone has changed its address in the shared list.</value>
+  </data>
+  <data name="PersonalLoginEnterOther" xml:space="preserve">
+    <value>Enter another login</value>
+  </data>
+  <data name="PersonalLoginSend" xml:space="preserve">
+    <value>Send it, this is the right server</value>
+  </data>
+  <data name="PersonalLoginLocked" xml:space="preserve">
+    <value>(own login: right-click the connection, My login and password)</value>
+  </data>
+  <data name="PersonalLoginLockedDescription" xml:space="preserve">
+    <value>In this database, every user has their own logins. They are kept on the computer of the user and not in the shared list. To set yours, right-click the connection or folder in the tree and choose "My login and password".</value>
+  </data>
+  <data name="PersonalLoginsUnreadable" xml:space="preserve">
+    <value>Your remembered logins in {0} could not be read, so you are asked for them again. {1}</value>
+  </data>
+  <data name="PersonalLoginsOtherAccount" xml:space="preserve">
+    <value>The file is damaged, or it was made with another Windows account or on another computer. It is kept under another name when you have a login remembered again.</value>
+  </data>
+  <data name="PersonalLoginNotSaved" xml:space="preserve">
+    <value>Your remembered logins could not be changed.</value>
+  </data>
+  <data name="PersonalLoginsSettingUnreadable" xml:space="preserve">
+    <value>In this database, every user has their own logins, but the table tblHuherkoSettings with this setting cannot be read. Ask the administrator of the database for the permission to read it.</value>
+  </data>
+  <data name="ErrorLoginModeChanged" xml:space="preserve">
+    <value>The list was not saved: meanwhile someone changed whether the logins in this database are shared. Load the list again and repeat your last change.</value>
+  </data>
+  <data name="LoginMode" xml:space="preserve">
+    <value>Logins in this database…</value>
+  </data>
+  <data name="LoginModePersonalQuestion" xml:space="preserve">
+    <value>Should every user have their own logins for the servers in this list?</value>
+  </data>
+  <data name="LoginModePersonalDetails" xml:space="preserve">
+    <value>Now the logins in the list are used by everyone. After the change the list stays shared, but every user is asked for their own user name and password. They are kept only on the computer of the user, protected with the Windows account.
+
+This applies to all users of this database. Earlier versions of the program and mRemoteNG still show the list, but cannot save it any more.
+
+The shared passwords are not used then. If they stay in the database, they can be used again after changing back.</value>
+  </data>
+  <data name="LoginModePersonalKeep" xml:space="preserve">
+    <value>Change, keep the shared passwords in the database</value>
+  </data>
+  <data name="LoginModePersonalDelete" xml:space="preserve">
+    <value>Change and delete the shared passwords from the database</value>
+  </data>
+  <data name="LoginModeNoChange" xml:space="preserve">
+    <value>Do not change anything</value>
+  </data>
+  <data name="LoginModeDeleteQuestion" xml:space="preserve">
+    <value>Delete the shared passwords of all connections from the list?</value>
+  </data>
+  <data name="LoginModeDeleteDetails" xml:space="preserve">
+    <value>Before that, the list is copied to another table in the same database. The user names stay.
+
+Everyone who could open the list may know the passwords. So change them on the servers as well.</value>
+  </data>
+  <data name="LoginModeDeleted" xml:space="preserve">
+    <value>The shared passwords were deleted from the list.</value>
+  </data>
+  <data name="LoginModeDeletedDetails" xml:space="preserve">
+    <value>The copy of the list with the passwords is the table {0}. Delete that table in the database when you no longer need it.
+
+Change the passwords on the servers as well: everyone who could open the list may know them.</value>
+  </data>
+  <data name="LoginModeSharedQuestion" xml:space="preserve">
+    <value>Should all users use the logins in the list again?</value>
+  </data>
+  <data name="LoginModeSharedDetails" xml:space="preserve">
+    <value>This applies to all users of this database. Passwords that were deleted from the list have to be entered again. The logins that users have on their computers are not used any more, but are not deleted either.</value>
+  </data>
+  <data name="LoginModeFailed" xml:space="preserve">
+    <value>The setting of the database was not changed.</value>
+  </data>
+  <data name="ConnectWithOtherLogin" xml:space="preserve">
+    <value>Connect with another login</value>
+  </data>
+  <data name="OtherLoginForSession" xml:space="preserve">
+    <value>Another login for one session of "{0}"
+Server: {1}</value>
+  </data>
+  <data name="OtherLoginHelp" xml:space="preserve">
+    <value>It is only used for this session and is not saved anywhere. If you reconnect the tab, it is used again.</value>
+  </data>
+  <data name="ErrorSqlEncryptionNotVerified" xml:space="preserve">
+    <value>The encrypted passwords could not be read back from the database correctly. Nothing was changed.</value>
+  </data>
+  <data name="ErrorSqlEncryptionSettings" xml:space="preserve">
+    <value>The entries in tblRoot that describe the encryption of the passwords are damaged, or were made by a later version of the program. The connection list was not opened, and nothing was changed.</value>
+  </data>
+  <data name="ErrorSqlEncryptionUnreadable" xml:space="preserve">
+    <value>These stored passwords cannot be decrypted, so nothing was changed. Enter them again in the connections, save, and try again:
+{0}</value>
+  </data>
+  <data name="ErrorSqlEncryptionWrongKey" xml:space="preserve">
+    <value>The master password is not the one of the connection list in the database. Nothing was changed. Load the connections again.</value>
+  </data>
+  <data name="ErrorSqlPasswordsUnreadable" xml:space="preserve">
+    <value>Some stored passwords in the database are damaged and could not be decrypted. These connections were loaded without them, and the stored values stay as they are until you enter a new password:
+{0}</value>
+  </data>
+  <data name="ErrorSqlPasswordTooLong" xml:space="preserve">
+    <value>The value for {0} is too long to be stored encrypted in the database.</value>
+  </data>
+  <data name="SqlEncryptionButton" xml:space="preserve">
+    <value>Password encryption...</value>
+  </data>
+  <data name="SqlEncryptionChange" xml:space="preserve">
+    <value>Change the encryption now</value>
+  </data>
+  <data name="SqlEncryptionCopies" xml:space="preserve">
+    <value>Copies of the tables were made before the change and are still in the database: {0}
+
+The passwords in them have the old, weak encryption. Delete the copies as soon as everybody can work with the list: Options &gt; SQL Server &gt; Password encryption. The documentation says how to go back with their help.</value>
+  </data>
+  <data name="SqlEncryptionDeleteCopies" xml:space="preserve">
+    <value>Delete the copies with the old encryption</value>
+  </data>
+  <data name="SqlEncryptionDeleteCopiesQuestion" xml:space="preserve">
+    <value>Delete these copies of the tables for good? This cannot be undone, and there is no way back to the old encryption afterwards.</value>
+  </data>
+  <data name="SqlEncryptionDone" xml:space="preserve">
+    <value>The passwords in the database have the stronger encryption now.</value>
+  </data>
+  <data name="SqlEncryptionFailed" xml:space="preserve">
+    <value>The encryption of the passwords in the database was not changed.</value>
+  </data>
+  <data name="SqlEncryptionIsCurrent" xml:space="preserve">
+    <value>The passwords in the database have the stronger encryption (AES-256-GCM).</value>
+  </data>
+  <data name="SqlEncryptionKeep" xml:space="preserve">
+    <value>Keep the old encryption and do not ask again</value>
+  </data>
+  <data name="SqlEncryptionKeepCopies" xml:space="preserve">
+    <value>Keep the copies</value>
+  </data>
+  <data name="SqlEncryptionNeedsDatabase" xml:space="preserve">
+    <value>Open the connection list of the database first, with an account that may write to it and without the read-only option.</value>
+  </data>
+  <data name="SqlEncryptionQuestion" xml:space="preserve">
+    <value>Encrypt the passwords in the database more strongly?</value>
+  </data>
+  <data name="SqlEncryptionTitle" xml:space="preserve">
+    <value>Password encryption</value>
+  </data>
+  <data name="SqlEncryptionWarning" xml:space="preserve">
+    <value>The passwords in this database have the old, weak encryption. They can be encrypted with AES-256 now.
+
+WARNING: Afterwards no older program can read this list, neither older versions of Huherko Remote nor mRemoteNG. Change it only when everybody who uses the list has this version.
+
+Copies of the tables stay in the database, so that the change can be undone. If you keep the old encryption, everything works as before. You can change it later under Options &gt; SQL Server.</value>
   </data>
 </root>

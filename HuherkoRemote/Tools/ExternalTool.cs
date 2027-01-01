@@ -9,8 +9,10 @@ using HuherkoRemote.App;
 using HuherkoRemote.Connection;
 using HuherkoRemote.Connection.Protocol;
 using HuherkoRemote.Container;
+using HuherkoRemote.Credential.Personal;
 using HuherkoRemote.Messages;
 using HuherkoRemote.Resources.Language;
+using HuherkoRemote.Tools.Cmdline;
 
 // ReSharper disable ArrangeAccessorOwnerBody
 
@@ -135,6 +137,7 @@ namespace HuherkoRemote.Tools
                     return;
                 }
 
+                ConnectionInfo = PersonalLogins.WithRememberedLogin(ConnectionInfo);
                 if (TryIntegrate)
                     StartIntegrated();
                 else
@@ -170,8 +173,26 @@ namespace HuherkoRemote.Tools
             // When false, we use UseShellExecute = false for better security with ArgumentList
             process.StartInfo.UseShellExecute = RunElevated;
             process.StartInfo.FileName = parsedFileName;
-            
-            if (RunElevated)
+
+            string parsedWorkingDir = WorkingDir == "" ? "" : argParser.ParseArguments(WorkingDir);
+
+            if (argParser.TryParseForCmd(Arguments, parsedFileName, parsedWorkingDir, out string cmdArguments))
+            {
+                process.StartInfo.Arguments = cmdArguments;
+                if (RunElevated)
+                {
+                    process.StartInfo.Verb = "runas";
+                    if (CmdCommandLine.IsBatchFile(parsedFileName))
+                    {
+                        const int fileNotFound = 2;
+                        // Windows would run the file with "cmd.exe /C", which takes quotation marks away from the arguments.
+                        string batchFile = CmdCommandLine.FindFile(parsedFileName, parsedWorkingDir) ?? throw new Win32Exception(fileNotFound);
+                        process.StartInfo.FileName = Path.Combine(Environment.SystemDirectory, "cmd.exe");
+                        process.StartInfo.Arguments = CmdCommandLine.ForCmdRunningBatchFile(batchFile, cmdArguments);
+                    }
+                }
+            }
+            else if (RunElevated)
             {
                 // With UseShellExecute = true, we must use Arguments property, not ArgumentList.
                 // Connection values that would change the argument boundaries are refused.
@@ -190,7 +211,6 @@ namespace HuherkoRemote.Tools
             
             if (WorkingDir != "") 
             {
-                string parsedWorkingDir = argParser.ParseArguments(WorkingDir);
                 PathValidator.ValidatePathOrThrow(parsedWorkingDir, nameof(WorkingDir));
                 process.StartInfo.WorkingDirectory = parsedWorkingDir;
             }

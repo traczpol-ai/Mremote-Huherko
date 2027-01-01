@@ -5,6 +5,7 @@ using System.Windows.Forms;
 using HuherkoRemote.App;
 using HuherkoRemote.Connection.Protocol;
 using HuherkoRemote.Container;
+using HuherkoRemote.Credential.Personal;
 using HuherkoRemote.Messages;
 using HuherkoRemote.PluginContracts;
 using HuherkoRemote.Properties;
@@ -22,13 +23,21 @@ namespace HuherkoRemote.Connection
     public class ConnectionInitiator : IConnectionInitiator
     {
         private readonly PanelAdder _panelAdder = new();
+        // Every protocol removes itself from its own thread when it closes, so several can do that at once
         private readonly List<string> _activeConnections = [];
 
         // The tabs of connections that are still being opened, before their protocol is attached, with the
         // connection from the tree that each one opens
         private readonly Dictionary<ConnectionTab, ConnectionInfo> _openingTabs = new();
 
-        public IEnumerable<string> ActiveConnections => _activeConnections;
+        public IEnumerable<string> ActiveConnections
+        {
+            get
+            {
+                lock (_activeConnections)
+                    return _activeConnections.ToArray();
+            }
+        }
 
         public bool SwitchToOpenConnection(ConnectionInfo connectionInfo)
         {
@@ -77,7 +86,8 @@ namespace HuherkoRemote.Connection
             ConnectionWindow conForm = null,
             DockPane targetPane = null,
             int? targetContentIndex = null,
-            DockContent? targetPanePlaceholder = null)
+            DockContent? targetPanePlaceholder = null,
+            SessionLogins logins = null)
         {
             if (connectionInfo == null)
                 return;
@@ -107,7 +117,14 @@ namespace HuherkoRemote.Connection
                         return;
                 }
 
-                // Before anything is read or connected
+                // A login that is not saved with the connection gets into a copy of it for the session.
+                // connectionInfoOriginal points to the connection in the tree in either case, for where it is needed later on.
+                if (!PersonalLogins.Resolve(connectionInfo, FindSshTunnel(connectionInfo), force, logins, out SessionLogins sessionLogins))
+                    return;
+                ConnectionInfo connectionInfoOriginal = connectionInfo;
+                connectionInfo = PersonalLogins.Apply(connectionInfo, sessionLogins);
+
+                // Before anything is read or connected. The copy does not read a secret if the user has typed the login.
                 if (!VaultSecretConsent.Allow(connectionInfo, force, FindSshTunnel,
                                               () => Runtime.ConnectionsService.ConnectionTreeModel?.GetRecursiveChildList() ?? []))
                     return;
@@ -123,8 +140,6 @@ namespace HuherkoRemote.Connection
 
                 // Handle connection through SSH tunnel:
                 // in case of connection through SSH tunnel, connectionInfo gets cloned, so that modification of its name, hostname and port do not modify the original connection info
-                // connectionInfoOriginal points to the original connection info in either case, for where its needed later on.
-                ConnectionInfo connectionInfoOriginal = connectionInfo;
                 ConnectionInfo connectionInfoSshTunnel = null; // SSH tunnel connection info will be set if SSH tunnel connection is configured, can be found and connected.
                 if (!string.IsNullOrEmpty(connectionInfoOriginal.SSHTunnelConnectionName))
                 {
@@ -146,11 +161,11 @@ namespace HuherkoRemote.Connection
                         $"{localSshTunnelPort} will be used as local tunnel port. Establishing SSH connection to '{connectionInfoSshTunnel.Hostname}' with additional tunnel options for target connection ...");
 
                     // clone SSH tunnel connection as tunnel options will be added to it, and those changes shall not be saved to the configuration
-                    connectionInfoSshTunnel = connectionInfoSshTunnel.Clone();
+                    connectionInfoSshTunnel = PersonalLogins.Apply(connectionInfoSshTunnel, sessionLogins?.Tunnel).Clone();
                     connectionInfoSshTunnel.SSHOptions += " -L " + localSshTunnelPort + ":" + connectionInfoOriginal.Hostname + ":" + connectionInfoOriginal.Port;
 
                     // clone target connection info as its hostname will be changed to localhost and port to local tunnel port to establish connection through tunnel, and those changes shall not be saved to the configuration
-                    connectionInfo = connectionInfoOriginal.Clone();
+                    connectionInfo = connectionInfo.Clone();
                     connectionInfo.Name += " via " + connectionInfoSshTunnel.Name;
                     connectionInfo.Hostname = "localhost";
                     connectionInfo.Port = localSshTunnelPort;
@@ -263,6 +278,7 @@ namespace HuherkoRemote.Connection
                 newProtocol.InterfaceControl.OriginalInfo = connectionInfoOriginal;
                 // SSH tunnel connection is stored in Interface Control to be used in log messages etc
                 newProtocol.InterfaceControl.SSHTunnelInfo = connectionInfoSshTunnel;
+                newProtocol.InterfaceControl.Logins = sessionLogins;
 
                 if (newProtocol.Initialize() == false)
                 {
@@ -277,8 +293,10 @@ namespace HuherkoRemote.Connection
                 }
 
                 connectionInfoOriginal.OpenConnections.Add(newProtocol);
-                _activeConnections.Add(connectionInfo.ConstantID);
-                FrmMain.Default.SelectedConnection = connectionInfo;
+                // A copy has an ID of its own, which nobody would find in the list.
+                lock (_activeConnections)
+                    _activeConnections.Add(connectionInfoOriginal.ConstantID);
+                FrmMain.Default.SelectedConnection = newProtocol.InterfaceControl.ShownInfo;
             }
             catch (ConnectionAddressException ex)
             {
@@ -298,12 +316,12 @@ namespace HuherkoRemote.Connection
             }
         }
 
-        private ConnectionInfo FindSshTunnel(ConnectionInfo connectionInfo) => string.IsNullOrEmpty(connectionInfo.SSHTunnelConnectionName)
+        internal static ConnectionInfo FindSshTunnel(ConnectionInfo connectionInfo) => string.IsNullOrEmpty(connectionInfo.SSHTunnelConnectionName)
             ? null
-            : getSSHConnectionInfoByName(Runtime.ConnectionsService.ConnectionTreeModel.RootNodes, connectionInfo.SSHTunnelConnectionName);
+            : getSSHConnectionInfoByName(Runtime.ConnectionsService.ConnectionTreeModel?.RootNodes ?? [], connectionInfo.SSHTunnelConnectionName);
 
         // recursively traverse the tree to find ConnectionInfo of a specific name
-        private ConnectionInfo getSSHConnectionInfoByName(IEnumerable<ConnectionInfo> rootnodes, string SSHTunnelConnectionName)
+        private static ConnectionInfo getSSHConnectionInfoByName(IEnumerable<ConnectionInfo> rootnodes, string SSHTunnelConnectionName)
         {
             ConnectionInfo result = null;
             foreach (ConnectionInfo node in rootnodes)
@@ -371,7 +389,8 @@ namespace HuherkoRemote.Connection
 
         private ConnectionWindow SetConnectionForm(ConnectionWindow conForm, string connectionPanel)
         {
-            ConnectionWindow connectionForm = conForm ?? Runtime.WindowList.FromString(connectionPanel) as ConnectionWindow;
+            // The panel can have closed while the address was looked up
+            ConnectionWindow connectionForm = conForm is { IsDisposed: false } ? conForm : Runtime.WindowList.FromString(connectionPanel) as ConnectionWindow;
 
             if (connectionForm == null)
             {
@@ -489,12 +508,13 @@ namespace HuherkoRemote.Connection
                 if (openConnections.Contains(prot))
                 {
                     openConnections.Remove(prot);
-                    _activeConnections.Remove(prot.InterfaceControl.Info.ConstantID);
+                    lock (_activeConnections)
+                        _activeConnections.Remove(prot.InterfaceControl.OriginalInfo.ConstantID);
                 }
 
                 if (prot.InterfaceControl.Info.PostExtApp == "") return;
                 Tools.ExternalTool extA = Runtime.ExternalToolsService.GetExtAppByName(prot.InterfaceControl.Info.PostExtApp);
-                extA?.Start(prot.InterfaceControl.OriginalInfo);
+                extA?.Start(PersonalLogins.Apply(prot.InterfaceControl.OriginalInfo, prot.InterfaceControl.Logins));
             }
             catch (Exception ex)
             {

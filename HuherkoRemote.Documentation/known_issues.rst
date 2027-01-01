@@ -122,6 +122,13 @@ Unfortunately, the only way around this limitation is to use an open source
 implementation of VNC server such as `TightVNC <http://tightvnc.com/>`_
 or `UltraVNC <http://www.uvnc.com/>`_
 
+The picture of a VNC session no longer changes
+==============================================
+When the picture has not been refreshed for a minute although the server is still connected, Huherko Remote connects the session
+again and says so in the notifications. After three attempts without success it stops. You can then use
+:menuselection:`Reconnect` in the menu of the tab. A remote screen on which nothing happens is refreshed all the same and is not
+connected again. A connection that is lost, or that the server refuses, closes the tab as before.
+
 Cannot click some UI elements in an RDP connection window.
 ==========================================================
 It may seem like some elements are not clickable along the top

@@ -70,9 +70,15 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - the registry policies for the startup mode and the log file apply as documented: `Minimized` and `FullScreen` replace the mode chosen by the user, and `LogFilePath` has no effect when `LogToApplicationDirectory` is `true`. The Connections page of the options also tells when only the policy for renaming is set
 - fixed the first start of several users on the same new SQL Server database failing for one of them with a deadlock error
 - a connections file with an unknown cipher number and an external tools file with an unknown XML version are refused with the reason
+- fixed the error "Error creating window handle" when many sessions are closed quickly
+- #2160: a panel other than General closes when the last tab in it has closed
+- #3044: values with a comma, semicolon, equals sign or space are no longer split into several arguments when an external tool is a batch file or cmd
+- reconnecting a tab that goes through an SSH tunnel opens the connection from the list again instead of a copy with the address of the closed tunnel
 - #3696: the connection frame color is visible again. The window of the session covered it
 - fixed the self-contained version for ARM64 having the notices of Windows Forms and WPF in a folder named after x64
 ### Security
+- passwords in the SQL database are encrypted with AES-256-GCM and a key derived with PBKDF2-HMAC-SHA256 (600,000 iterations), instead of a key made with a single MD5 (CVE-2026-87868). New databases use it at once. For an existing list Huherko Remote asks first, because older programs, mRemoteNG included, cannot read the list afterwards; copies of the tables are kept in the database until you delete them
+- a stored password in the database that is damaged is reported and no longer used as if it were the password
 - Huherko Remote does not check for updates, because it has no update server of its own yet. It never uses the one of mRemoteNG and never offers a mRemoteNG build. An administrator can set an HTTPS server as `UpdateAddress` in `HuherkoRemote.dll.config`
 - the nightly build workflow no longer publishes anything by itself: it is started by hand and creates a draft
 - before a secret from a password vault is sent to a server for the first time, the program shows both and asks. All connections that are in the list can be allowed at once
@@ -93,6 +99,9 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - a mistake in one registry policy no longer switches off the other policies of the same options page, and the program warns about the value it cannot use
 - the database settings of an administrator are shown and locked in both views of the SQL Server options page
 ### Added
+- a shared list in SQL Server or MySQL can be set so that every user has their own logins for the servers. They are kept only on the computer of the user, protected with the Windows account, and never get into the database
+- #1302: "Connect with another login" in the menu of a connection asks for a user name, a domain and a password that are used for one session and not saved
+- a VNC session whose picture is no longer refreshed is connected again, up to three times
 - the MSI installer and the ZIP files now contain the licenses and notices of all components in the folder `Licenses`, with the license files of every package and, in the self-contained version, of the .NET runtime
 - the About window and `Licenses\README.txt` lead to the source code of exactly this build
 - every pull request is checked for packages with known vulnerabilities, for missing licenses and notices, and with CodeQL
