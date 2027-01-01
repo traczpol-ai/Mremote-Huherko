@@ -41,6 +41,7 @@ namespace HuherkoRemote.App
                 StopPuttySessionWatcher();
                 DisposeNotificationAreaIcon();
                 SaveConnections();
+                Runtime.ConnectionsService.KeepOwnVersionAtExit();
                 Runtime.ConnectionsService.BackUpAtExit();
                 (Runtime.ConnectionsService.ProfileDataProvider as IDisposable)?.Dispose();
                 Runtime.UserProfileStore?.Dispose();

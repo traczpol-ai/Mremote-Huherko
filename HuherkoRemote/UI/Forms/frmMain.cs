@@ -14,6 +14,7 @@ using HuherkoRemote.Messages;
 using HuherkoRemote.Messages.MessageWriters;
 using HuherkoRemote.Themes;
 using HuherkoRemote.Tools;
+using HuherkoRemote.Tree;
 using HuherkoRemote.UI.Menu;
 using HuherkoRemote.UI.Tabs;
 using HuherkoRemote.UI.Dialogs;
@@ -108,7 +109,7 @@ namespace HuherkoRemote.UI.Forms
         private readonly IList<IMessageWriter> _messageWriters = [];
         private readonly ThemeManager _themeManager;
         private readonly FileBackupPruner _backupPruner = new();
-        private readonly UnsavedConnectionChanges _unsavedChanges = new(Runtime.ConnectionsService);
+        private bool _isAskingAboutConflict;
         public static FrmOptions OptionsForm;
 
         /// <summary>
@@ -289,6 +290,7 @@ namespace HuherkoRemote.UI.Forms
 
             Runtime.ConnectionsService.ConnectionsLoaded += ConnectionsServiceOnConnectionsLoaded;
             Runtime.ConnectionsService.ConnectionsSaved += ConnectionsServiceOnConnectionsSaved;
+            Runtime.ConnectionsService.FileConflict += ConnectionsServiceOnFileConflict;
 
             // Initialize panel binding for Connections and Config panels
             UI.Panels.PanelBinder.Instance.Initialize();
@@ -425,9 +427,48 @@ namespace HuherkoRemote.UI.Forms
             // At exit it stays in the settings for the next start.
             if (IsClosing) return;
 
-            string notice = FormatCopyNotice.Take();
-            if (notice != null)
+            foreach (string notice in new[] { FormatCopyNotice.Take(), OwnVersionNotice.Take() }.OfType<string>())
                 MessageBox.Show(this, notice, GeneralAppInfo.ProductName, MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        // Posted, so the save, which can be on another thread, does not wait for the answer.
+        private void ConnectionsServiceOnFileConflict(object sender, EventArgs e)
+        {
+            if (!IsClosing && IsHandleCreated) BeginInvoke((MethodInvoker)AskAboutFileConflict);
+        }
+
+        private async void AskAboutFileConflict()
+        {
+            if (_isAskingAboutConflict) return;
+            _isAskingAboutConflict = true;
+            try
+            {
+                ConnectionTreeModel connections = Runtime.ConnectionsService.ConnectionTreeModel;
+                if (!await WhenReadyForQuestionsAsync() || !Runtime.ConnectionsService.HasFileConflict) return;
+
+                TaskAnswer answer = new TaskPrompt(string.Format(Language.ConnectionsFileConflict, Path.GetFileName(Runtime.ConnectionsService.ConnectionFileName)))
+                {
+                    Content = Language.ConnectionsFileConflictContent,
+                    Commands = [Language.ConnectionsFileConflictKeepCopy, Language.ConnectionsFileConflictReload, Language.ConnectionsFileConflictOverwrite, Language.ConnectionsFileConflictLater],
+                    Icon = MessageBoxIcon.Warning
+                }.Show(this);
+                if (!ReferenceEquals(connections, Runtime.ConnectionsService.ConnectionTreeModel)) return;
+                Runtime.ConnectionsService.ResolveFileConflict(answer.Command switch
+                {
+                    0 => ConnectionsFileConflictAnswer.KeepCopyAndReload,
+                    1 => ConnectionsFileConflictAnswer.Reload,
+                    2 => ConnectionsFileConflictAnswer.Overwrite,
+                    _ => ConnectionsFileConflictAnswer.Later
+                });
+            }
+            catch (Exception ex)
+            {
+                Runtime.MessageCollector.AddExceptionMessage(Language.ConnectionsFileConflictFailed, ex, logOnly: false);
+            }
+            finally
+            {
+                _isAskingAboutConflict = false;
+            }
         }
 
         private void SetMenuDependencies()
@@ -712,11 +753,11 @@ namespace HuherkoRemote.UI.Forms
 
         private void TmrAutoSave_Tick(object sender, EventArgs e)
         {
-            if (!_unsavedChanges.Exist)
+            if (!Runtime.ConnectionsService.UnsavedChanges.Exist)
                 return;
 
             Runtime.MessageCollector.AddMessage(MessageClass.DebugMsg, "Doing AutoSave");
-            Runtime.ConnectionsService.SaveConnectionsAsync();
+            Runtime.ConnectionsService.SaveConnectionsAsync(reason: ConnectionsSaveReason.Save | ConnectionsSaveReason.Timer);
         }
 
         #endregion

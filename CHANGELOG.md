@@ -77,6 +77,7 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - reconnecting a tab that goes through an SSH tunnel opens the connection from the list again instead of a copy with the address of the closed tunnel
 - #3696: the connection frame color is visible again. The window of the session covered it
 - fixed the self-contained version for ARM64 having the notices of Windows Forms and WPF in a folder named after x64
+- #2843: a connections file that another program or computer has changed is no longer overwritten. You choose which version to open, and the other one can be kept as a copy
 ### Security
 - a connections file that was changed without its master password is recognized. The list still opens, but no saved login is used and no tool is started before you have confirmed where it goes
 - in the portable edition, the passwords in the options are protected by the master password of the connection list. Earlier ones are converted when a list is opened. With a database, the program asks for the master password before it connects
@@ -107,6 +108,7 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - with a SQL database, the policies that forbid to save passwords or user names also apply to those of the RD Gateway and the VNC proxy
 - a mistake in one registry policy no longer switches off the other policies of the same options page, and the program warns about the value it cannot use
 - the database settings of an administrator are shown and locked in both views of the SQL Server options page
+- #2419: passwords are no longer selected for export at first, and the export asks before it writes them to a CSV file, where everybody can read them
 ### Removed
 - three fields of the advanced options of the SQL Server page that had no effect and no counterpart in the ODBC driver: "Microsoft Entra Default", the text box beside "Enclave attestation" and "Choose schema"
 ### Added
@@ -124,6 +126,9 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - the AWS region of a connection is chosen from a list and used to look up the EC2 instance. The default region and your own regions are in Options > Connections. A saved region that is not on the list is kept and used
 - #774: the title of an SSH or Telnet terminal can be shown on its tab, after the name of the connection (Options > Tabs & Panels, off by default)
 - #1291: while a variable such as `%Hostname%` is typed in External Tools, the program offers the matching ones
+- #895: WinBox (MikroTik) as a protocol. You choose your own WinBox program in the options
+- connections can be imported from .rdm and .xml exports of Remote Desktop Manager
+- #3723: RDP connections can log in with a Microsoft Entra account. Databases get version 3.3.4 of the tables; earlier versions show such a list, but do not save to it
 - each release archive comes with a list of its components (SBOM, CycloneDX) and a file with checksums
 ### Removed
 - the programs of Visual Studio and Sysinternals in `Tools/exes`, and packages that nothing used, such as OpenTelemetry

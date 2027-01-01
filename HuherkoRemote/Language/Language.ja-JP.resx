@@ -2035,8 +2035,8 @@ Huherko Remoteを終了してインストールを開始します</value>
   <data name="FilterSecureCRT" xml:space="preserve">
     <value>SecureCRT ファイル</value>
   </data>
-  <data name="FilterRemoteDesktopManagerCsv" xml:space="preserve">
-    <value>Remote Desktop Manager CSV ファイル</value>
+  <data name="FilterRemoteDesktopManager" xml:space="preserve">
+    <value>Remote Desktop Manager ファイル (*.rdm;*.xml;*.csv)</value>
   </data>
   <data name="FrameColorBlue" xml:space="preserve">
     <value>青</value>

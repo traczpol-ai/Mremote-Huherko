@@ -1852,6 +1852,60 @@ namespace HuherkoRemote.Resources.Language {
                 return ResourceManager.GetString("RdmImportMissingColumn", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The file has no entries that can be read. An export that is protected with a password cannot be imported: export it from Remote Desktop Manager without one..
+        /// </summary>
+        internal static string RdmImportNoEntries {
+            get {
+                return ResourceManager.GetString("RdmImportNoEntries", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to the folder has no name.
+        /// </summary>
+        internal static string RdmImportNoName {
+            get {
+                return ResourceManager.GetString("RdmImportNoName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This is not an export of Remote Desktop Manager that can be read..
+        /// </summary>
+        internal static string RdmImportNotAnExport {
+            get {
+                return ResourceManager.GetString("RdmImportNotAnExport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Passwords of Remote Desktop Manager that were not imported, because it encrypts them: {0}. Enter them in the connections, or use a CSV export..
+        /// </summary>
+        internal static string RdmImportPasswordsSkipped {
+            get {
+                return ResourceManager.GetString("RdmImportPasswordsSkipped", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to its folder is nested more than {0} levels deep.
+        /// </summary>
+        internal static string RdmImportTooDeep {
+            get {
+                return ResourceManager.GetString("RdmImportTooDeep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is larger than {1} MB and was not imported..
+        /// </summary>
+        internal static string RdmImportTooLarge {
+            get {
+                return ResourceManager.GetString("RdmImportTooLarge", resourceCulture);
+            }
+        }
 
         /// <summary>
         ///   Looks up a localized string similar to The CSV file has a quotation mark that is never closed.
@@ -2832,6 +2886,91 @@ namespace HuherkoRemote.Resources.Language {
         internal static string ConnectionsFileFormatCopyKept {
             get {
                 return ResourceManager.GetString("ConnectionsFileFormatCopyKept", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} was changed by another program or computer after you opened it. Your version was not written to it..
+        /// </summary>
+        internal static string ConnectionsFileConflict {
+            get {
+                return ResourceManager.GetString("ConnectionsFileConflict", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No version has been lost. Changes that you have not saved exist only in this window. What should happen with the two versions?.
+        /// </summary>
+        internal static string ConnectionsFileConflictContent {
+            get {
+                return ResourceManager.GetString("ConnectionsFileConflictContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The two versions of the connections file could not be dealt with. The open connections were kept as they are..
+        /// </summary>
+        internal static string ConnectionsFileConflictFailed {
+            get {
+                return ResourceManager.GetString("ConnectionsFileConflictFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save my version as a copy and open the changed file.
+        /// </summary>
+        internal static string ConnectionsFileConflictKeepCopy {
+            get {
+                return ResourceManager.GetString("ConnectionsFileConflictKeepCopy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Decide later.
+        /// </summary>
+        internal static string ConnectionsFileConflictLater {
+            get {
+                return ResourceManager.GetString("ConnectionsFileConflictLater", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The other version of the connections file was kept as:
+        ///{0}.
+        /// </summary>
+        internal static string ConnectionsFileConflictOtherKept {
+            get {
+                return ResourceManager.GetString("ConnectionsFileConflictOtherKept", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save my version in the file and keep the other one as a copy.
+        /// </summary>
+        internal static string ConnectionsFileConflictOverwrite {
+            get {
+                return ResourceManager.GetString("ConnectionsFileConflictOverwrite", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Another program had changed the connections file, so your version was saved as a copy:
+        ///{0}
+        ///
+        ///The copy has the same master password..
+        /// </summary>
+        internal static string ConnectionsFileConflictOwnKept {
+            get {
+                return ResourceManager.GetString("ConnectionsFileConflictOwnKept", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open the changed file and discard my unsaved changes.
+        /// </summary>
+        internal static string ConnectionsFileConflictReload {
+            get {
+                return ResourceManager.GetString("ConnectionsFileConflictReload", resourceCulture);
             }
         }
         
@@ -4155,6 +4294,33 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Save the passwords so that everybody can read them?.
+        /// </summary>
+        internal static string ExportReadablePasswords {
+            get {
+                return ResourceManager.GetString("ExportReadablePasswords", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save the passwords as readable text.
+        /// </summary>
+        internal static string ExportReadablePasswordsConfirm {
+            get {
+                return ResourceManager.GetString("ExportReadablePasswordsConfirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A CSV file is not encrypted. Whoever gets the file has the passwords of all exported connections. In an XML file they are encrypted with your master password..
+        /// </summary>
+        internal static string ExportReadablePasswordsContent {
+            get {
+                return ResourceManager.GetString("ExportReadablePasswordsContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Export the currently selected connection.
         /// </summary>
         internal static string ExportSelectedConnection {
@@ -4362,11 +4528,11 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Remote Desktop Manager Files (*.csv).
+        ///   Looks up a localized string similar to Remote Desktop Manager Files (*.rdm;*.xml;*.csv).
         /// </summary>
-        internal static string FilterRemoteDesktopManagerCsv {
+        internal static string FilterRemoteDesktopManager {
             get {
-                return ResourceManager.GetString("FilterRemoteDesktopManagerCsv", resourceCulture);
+                return ResourceManager.GetString("FilterRemoteDesktopManager", resourceCulture);
             }
         }
         
@@ -7000,6 +7166,15 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Log in with a Microsoft Entra account, as with "Use a web account to sign in to the remote computer" in Remote Desktop Connection. Windows asks for the account or uses the one it has; the user name and password of this connection are not used. The remote computer must be joined to Microsoft Entra and be given by its name, not its IP address. Needs Windows 10 20H2 or later with the updates of October 2022 on both computers. Takes the place of Restricted Admin and Remote Credential Guard..
+        /// </summary>
+        internal static string PropertyDescriptionUseEntraSso {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionUseEntraSso", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Use the redirection server name instead of the connection hostname for RDP connections..
         /// </summary>
         internal static string PropertyDescriptionUseRedirectionServerName {
@@ -7806,6 +7981,24 @@ namespace HuherkoRemote.Resources.Language {
         internal static string RdpGatewayUsername {
             get {
                 return ResourceManager.GetString("RdpGatewayUsername", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Logging in with Microsoft Entra needs the name of the remote computer as it is in Microsoft Entra. It does not work with an IP address or through an SSH tunnel..
+        /// </summary>
+        internal static string RdpEntraNeedsName {
+            get {
+                return ResourceManager.GetString("RdpEntraNeedsName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Windows on this computer cannot log in to remote computers with Microsoft Entra, so no connection was made. It needs Windows 10 20H2 or later with the updates of October 2022. To connect with a user name and password, turn off "Log In with Microsoft Entra" in the connection..
+        /// </summary>
+        internal static string RdpEntraNotSupported {
+            get {
+                return ResourceManager.GetString("RdpEntraNotSupported", resourceCulture);
             }
         }
         
@@ -9577,6 +9770,15 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Log In with Microsoft Entra.
+        /// </summary>
+        internal static string UseEntraSso {
+            get {
+                return ResourceManager.GetString("UseEntraSso", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Use Redirection Server Name.
         /// </summary>
         internal static string UseRedirectionServerName {
@@ -10275,6 +10477,105 @@ namespace HuherkoRemote.Resources.Language {
         internal static string Wsl {
             get {
                 return ResourceManager.GetString("Wsl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WinBox (MikroTik).
+        /// </summary>
+        internal static string WinBox {
+            get {
+                return ResourceManager.GetString("WinBox", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WinBox cannot use this address. Enter a name, an IP address or the MAC address of the router..
+        /// </summary>
+        internal static string WinBoxInvalidAddress {
+            get {
+                return ResourceManager.GetString("WinBoxInvalidAddress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The login was not given to WinBox. It needs a user name and a password, and neither may begin with a hyphen. Log in in the WinBox window..
+        /// </summary>
+        internal static string WinBoxLoginNotPassed {
+            get {
+                return ResourceManager.GetString("WinBoxLoginNotPassed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose the WinBox program first: Options, Advanced. Huherko Remote does not contain it; you get it from MikroTik..
+        /// </summary>
+        internal static string WinBoxNotChosen {
+            get {
+                return ResourceManager.GetString("WinBoxNotChosen", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Password for WinBox:.
+        /// </summary>
+        internal static string WinBoxPassword {
+            get {
+                return ResourceManager.GetString("WinBoxPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ask each time.
+        /// </summary>
+        internal static string WinBoxPasswordAsk {
+            get {
+                return ResourceManager.GetString("WinBoxPasswordAsk", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pass it on the command line.
+        /// </summary>
+        internal static string WinBoxPasswordCommandLine {
+            get {
+                return ResourceManager.GetString("WinBoxPasswordCommandLine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Give the saved password to WinBox?.
+        /// </summary>
+        internal static string WinBoxPasswordQuestion {
+            get {
+                return ResourceManager.GetString("WinBoxPasswordQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WinBox only accepts it on its command line. As long as WinBox runs, other programs in your Windows account can read it there..
+        /// </summary>
+        internal static string WinBoxPasswordQuestionContent {
+            get {
+                return ResourceManager.GetString("WinBoxPasswordQuestionContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to I type it in WinBox.
+        /// </summary>
+        internal static string WinBoxPasswordType {
+            get {
+                return ResourceManager.GetString("WinBoxPasswordType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WinBox program for MikroTik routers:.
+        /// </summary>
+        internal static string WinBoxProgram {
+            get {
+                return ResourceManager.GetString("WinBoxProgram", resourceCulture);
             }
         }
         

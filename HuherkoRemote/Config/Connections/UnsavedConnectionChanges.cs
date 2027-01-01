@@ -3,6 +3,7 @@ using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Runtime.Versioning;
 using HuherkoRemote.Connection;
+using HuherkoRemote.Container;
 using HuherkoRemote.Tree;
 
 namespace HuherkoRemote.Config.Connections
@@ -19,7 +20,12 @@ namespace HuherkoRemote.Config.Connections
         // Saves can end on another thread.
         private volatile bool _exist;
 
+        private volatile bool _existInConnections;
+
         public bool Exist => _exist;
+
+        /// <summary>Whether there is more than folders that were expanded or collapsed.</summary>
+        internal bool ExistInConnections => _existInConnections;
 
         public UnsavedConnectionChanges(ConnectionsService connectionsService)
         {
@@ -33,12 +39,14 @@ namespace HuherkoRemote.Config.Connections
         {
             Follow(args.NewConnectionTreeModel);
             _exist = false;
+            _existInConnections = false;
         }
 
         private void OnSaved(object sender, ConnectionsSavedEventArgs args)
         {
-            if (ReferenceEquals(args.ModelThatWasSaved, _model))
-                _exist = false;
+            if (!ReferenceEquals(args.ModelThatWasSaved, _model)) return;
+            _exist = false;
+            _existInConnections = false;
         }
 
         private void Follow(ConnectionTreeModel model)
@@ -56,13 +64,18 @@ namespace HuherkoRemote.Config.Connections
             _model.PropertyChanged += OnPropertyChanged;
         }
 
-        private void OnCollectionChanged(object sender, NotifyCollectionChangedEventArgs args) => _exist = true;
+        private void OnCollectionChanged(object sender, NotifyCollectionChangedEventArgs args)
+        {
+            _exist = true;
+            _existInConnections = true;
+        }
 
         private void OnPropertyChanged(object sender, PropertyChangedEventArgs args)
         {
             // Opening and closing a session changes nothing that is saved.
-            if (args.PropertyName != nameof(ConnectionInfo.OpenConnections))
-                _exist = true;
+            if (args.PropertyName == nameof(ConnectionInfo.OpenConnections)) return;
+            _exist = true;
+            if (args.PropertyName != nameof(ContainerInfo.IsExpanded)) _existInConnections = true;
         }
     }
 }

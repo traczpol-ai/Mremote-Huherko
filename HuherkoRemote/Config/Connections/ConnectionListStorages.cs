@@ -54,8 +54,14 @@ namespace HuherkoRemote.Config.Connections
             OptionsSecurityPage.Default.UseDpapiProtection = false;
             try
             {
-                new XmlConnectionsSaver(filePath, new SaveFilter()).Save(connections);
+                new XmlConnectionsSaver(filePath, new SaveFilter()) { IsOpenFile = true }.Save(connections);
                 Verify(connections, masterPassword);
+            }
+            catch (ConnectionsFileChangedException)
+            {
+                // The file is not as it was read. Another program has just saved it, so nothing is put back.
+                OptionsSecurityPage.Default.UseDpapiProtection = useDpapi;
+                throw;
             }
             catch
             {

@@ -49,6 +49,26 @@ Crash Information
 - Check `%LOCALAPPDATA%\CrashDumps <https://msdn.microsoft.com/en-us/library/windows/desktop/bb787181(v=vs.85).aspx>`_ for any HuherkoRemote.exe.*.dmp files
 - Attach the Error Reports, Dumps and the log to a new `Issue <https://github.com/traczpol-ai/Mremote-Huherko/issues>`_
 
+The Connections File Was Changed by Another Program
+===================================================
+
+The same connections file can be open in two windows of Huherko Remote, on two computers, or in a folder that OneDrive or a similar
+program synchronizes. Before saving, Huherko Remote checks whether the file still contains what it read or last saved. If somebody
+else has changed it, the file is not overwritten and you choose what happens:
+
+- **Save my version as a copy and open the changed file**
+- **Open the changed file and discard my unsaved changes**
+- **Save my version in the file and keep the other one as a copy**
+- **Decide later**: nothing is written. You are asked again when you save, or when the file changes once more.
+
+The copies are beside the connections file and are named `confCons.conflict-YYYYMMDD-HHmmss.xml`. If that folder cannot be written to,
+they are in the folder with the settings. They have the master password of their version and can be opened with **File - Open Connection File**.
+
+If you close the program before you have decided, your changes are saved as such a copy, and the next start tells you where it is.
+
+Only the connections count. Another date of the file, or the same connections saved again by another window, are no change.
+Huherko Remote does not merge the two versions. For a list that several people change at the same time, use a :doc:`database <sql_configuration>`.
+
 Backup and Recovery
 ===================
 

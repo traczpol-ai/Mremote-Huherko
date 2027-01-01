@@ -264,3 +264,9 @@ Advanced
    * - Ask before logging off a session
      - On
      - Asks before **Log off** ends a session (see :ref:`log-off-a-session`). Ticking "Do not show this message again" when answering Yes turns this off; tick it here to be asked again.
+   * - WinBox program for MikroTik routers
+     -
+     - The WinBox that **WinBox (MikroTik)** connections start. See :doc:`/protocols/winbox`.
+   * - Password for WinBox
+     - Ask each time
+     - Whether the saved password is given to WinBox on its command line.

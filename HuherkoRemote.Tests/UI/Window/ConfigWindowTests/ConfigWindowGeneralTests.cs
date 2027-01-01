@@ -255,6 +255,7 @@ namespace HuherkoRemote.Tests.UI.Window.ConfigWindowTests
                         nameof(ConnectionInfo.UseCredSsp),
                         nameof(ConnectionInfo.UseRestrictedAdmin),
                         nameof(ConnectionInfo.UseRCG),
+                        nameof(ConnectionInfo.UseEntraSso),
                         nameof(ConnectionInfo.UseRedirectionServerName),
                         nameof(ConnectionInfo.RDGatewayUsageMethod),
                         nameof(ConnectionInfo.Resolution),
@@ -362,6 +363,14 @@ namespace HuherkoRemote.Tests.UI.Window.ConfigWindowTests
                 case ProtocolType.AnyDesk:
                     expectedProperties.AddRange(new[]
                     {
+                        nameof(ConnectionInfo.Password),
+                        nameof(ConnectionInfo.Port),
+                    });
+                    break;
+                case ProtocolType.WinBox:
+                    expectedProperties.AddRange(new[]
+                    {
+                        nameof(ConnectionInfo.Username),
                         nameof(ConnectionInfo.Password),
                         nameof(ConnectionInfo.Port),
                     });

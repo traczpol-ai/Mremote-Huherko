@@ -156,7 +156,8 @@ namespace HuherkoRemote.UI.Menu
                 switch (msgBoxResult)
                 {
                     case DialogResult.Yes:
-                        Runtime.ConnectionsService.SaveConnections();
+                        // The reason was shown. The changes would be lost otherwise.
+                        if (!Runtime.ConnectionsService.SaveConnections()) return;
                         break;
                     case DialogResult.Cancel:
                         return;

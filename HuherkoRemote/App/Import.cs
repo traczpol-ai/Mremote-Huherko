@@ -27,7 +27,7 @@ namespace HuherkoRemote.App
                     openFileDialog.Multiselect = true;
 
                     List<string> fileTypes = new();
-                    fileTypes.AddRange(new[] {Language.FilterAllImportable, "*.xml;*.rdp;*.rdg;*.dat;*.csv;*.rtsz"});
+                    fileTypes.AddRange(new[] {Language.FilterAllImportable, "*.xml;*.rdp;*.rdg;*.dat;*.csv;*.rtsz;*.rdm"});
                     fileTypes.AddRange(new[] {Language.FilterConnectionsXml, "*.xml"});
                     fileTypes.AddRange(new[] {Language.FilterConnectionsCsv, "*.csv"});
                     fileTypes.AddRange(new[] {Language.FilterRDP, "*.rdp"});
@@ -36,6 +36,7 @@ namespace HuherkoRemote.App
                     fileTypes.AddRange(new[] {Language.FilterAll, "*.*"});
                     fileTypes.AddRange(new[] { Language.FilterSecureCRT, "*.crt" });
                     fileTypes.AddRange(new[] { Language.FilterRoyalTs, "*.rtsz" });
+                    fileTypes.AddRange(new[] { Language.FilterRemoteDesktopManager, "*.rdm;*.xml;*.csv" });
 
                     openFileDialog.Filter = string.Join("|", fileTypes.ToArray());
 
@@ -56,7 +57,7 @@ namespace HuherkoRemote.App
             }
         }
 
-        public static void ImportFromRemoteDesktopManagerCsv(ContainerInfo importDestinationContainer)
+        public static void ImportFromRemoteDesktopManager(ContainerInfo importDestinationContainer)
         {
             try
             {
@@ -70,7 +71,7 @@ namespace HuherkoRemote.App
                         openFileDialog.Multiselect = false;
 
                         List<string> fileTypes = new();
-                        fileTypes.AddRange(new[] {Language.FilterRemoteDesktopManagerCsv, "*.csv"});
+                        fileTypes.AddRange(new[] {Language.FilterRemoteDesktopManager, "*.rdm;*.xml;*.csv"});
 
                         openFileDialog.Filter = string.Join("|", fileTypes.ToArray());
 
@@ -84,7 +85,7 @@ namespace HuherkoRemote.App
             }
             catch (Exception ex)
             {
-                Runtime.MessageCollector.AddExceptionMessage("App.Import.ImportFromRemoteDesktopManagerCsv() failed.", ex, logOnly: false);
+                Runtime.MessageCollector.AddExceptionMessage("Unable to import from Remote Desktop Manager.", ex, logOnly: false);
             }
         }
 
@@ -171,7 +172,9 @@ namespace HuherkoRemote.App
             switch (extension.ToLowerInvariant())
             {
                 case ".xml":
-                    return new NativeXmlImporter();
+                    return RemoteDesktopManagerImporter.IsXmlExport(fileName) ? new RemoteDesktopManagerImporter() : new NativeXmlImporter();
+                case ".rdm":
+                    return new RemoteDesktopManagerImporter();
                 case ".csv":
                     return new NativeCsvImporter();
                 case ".rdp":

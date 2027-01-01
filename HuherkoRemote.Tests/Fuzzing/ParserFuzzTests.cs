@@ -152,6 +152,13 @@ public class ParserFuzzTests
     }
 
     [Test]
+    public void RemoteDesktopManagerXml()
+    {
+        Fuzz.Run("Remote Desktop Manager XML", random => Damage.Xml(random, RemoteDesktopManagerDeserializerTests.Document),
+                 xml => new RemoteDesktopManagerDeserializer().Deserialize(SecureXmlHelper.LoadXmlFromString(xml)));
+    }
+
+    [Test]
     public void RoyalTsWithAnyParents()
     {
         Fuzz.Run("Royal TS parents", random =>

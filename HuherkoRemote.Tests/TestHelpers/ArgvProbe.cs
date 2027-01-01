@@ -44,17 +44,20 @@ static class Probe
     public string Path { get; }
     private string ReportPath => Path + ".report";
 
-    public static ArgvProbe Create()
+    public static ArgvProbe Create() => Create(Source);
+
+    /// <param name="source">Another program in place of the one that records its arguments.</param>
+    public static ArgvProbe Create(string source)
     {
         ArgvProbe probe = new(System.IO.Path.Combine(System.IO.Path.GetTempPath(), $"huherko probe {Guid.NewGuid():N}"));
         Directory.CreateDirectory(probe.Folder);
-        string source = System.IO.Path.Combine(probe.Folder, "probe.cs");
-        File.WriteAllText(source, Source);
+        string sourceFile = System.IO.Path.Combine(probe.Folder, "probe.cs");
+        File.WriteAllText(sourceFile, source);
 
         string compiler = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows),
                                                  @"Microsoft.NET\Framework64\v4.0.30319\csc.exe");
         ProcessStartInfo startInfo = new(compiler) { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true };
-        foreach (string argument in new[] { "/nologo", "/target:winexe", $"/out:{probe.Path}", source })
+        foreach (string argument in new[] { "/nologo", "/target:winexe", $"/out:{probe.Path}", sourceFile })
             startInfo.ArgumentList.Add(argument);
 
         using Process process = Process.Start(startInfo)!;

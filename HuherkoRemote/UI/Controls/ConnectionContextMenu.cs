@@ -1039,7 +1039,7 @@ namespace HuherkoRemote.UI.Controls
             else
                 selectedNodeAsContainer =
                     _connectionTree.SelectedNode as ContainerInfo ?? _connectionTree.SelectedNode.Parent;
-            Import.ImportFromRemoteDesktopManagerCsv(selectedNodeAsContainer);
+            Import.ImportFromRemoteDesktopManager(selectedNodeAsContainer);
         }
 
         private void OnImportActiveDirectoryClicked(object sender, EventArgs e)

@@ -8,6 +8,7 @@ using HuherkoRemote.Connection.Protocol;
 using HuherkoRemote.Connection.Protocol.Http;
 using HuherkoRemote.Connection.Protocol.PowerShell;
 using HuherkoRemote.Connection.Protocol.Terminal;
+using HuherkoRemote.Connection.Protocol.WinBox;
 using HuherkoRemote.Connection.Protocol.WSL;
 using HuherkoRemote.Connection.Protocol.RAW;
 using HuherkoRemote.Connection.Protocol.RDP;
@@ -367,6 +368,8 @@ namespace HuherkoRemote.Connection
                         return (int)ProtocolWSL.Defaults.Port;
                     case ProtocolType.Terminal:
                         return (int)ProtocolTerminal.Defaults.Port;
+                    case ProtocolType.WinBox:
+                        return WinBoxProgram.DefaultPort;
                     case ProtocolType.IntApp:
                         return (int)IntegratedProgram.Defaults.Port;
                 }
@@ -416,6 +419,7 @@ namespace HuherkoRemote.Connection
             UseCredSsp = Settings.Default.ConDefaultUseCredSsp;
             UseRestrictedAdmin = Settings.Default.ConDefaultUseRestrictedAdmin;
             UseRCG = Settings.Default.ConDefaultUseRCG;
+            UseEntraSso = Settings.Default.ConDefaultUseEntraSso;
             UseRedirectionServerName = Settings.Default.ConDefaultUseRedirectionServerName;
             UseVmId = Settings.Default.ConDefaultUseVmId;
             UseEnhancedMode = Settings.Default.ConDefaultUseEnhancedMode;

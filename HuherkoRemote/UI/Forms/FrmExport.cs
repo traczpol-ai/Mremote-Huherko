@@ -8,6 +8,7 @@ using HuherkoRemote.Container;
 using HuherkoRemote.Themes;
 using HuherkoRemote.Resources.Language;
 using HuherkoRemote.Security;
+using HuherkoRemote.UI.Dialogs;
 using System.Runtime.Versioning;
 
 namespace HuherkoRemote.UI.Forms
@@ -16,6 +17,9 @@ namespace HuherkoRemote.UI.Forms
     public partial class FrmExport
     {
         private ThemeManager _themeManager;
+
+        /// <summary>Asks before passwords are written to a file that anybody can read. Replaced by tests.</summary>
+        internal Func<bool> ConfirmReadablePasswords { get; set; }
 
         #region Public Properties
 
@@ -134,6 +138,7 @@ namespace HuherkoRemote.UI.Forms
         public FrmExport()
         {
             InitializeComponent();
+            ConfirmReadablePasswords = AskForReadablePasswords;
             Icon = Resources.ImageConverter.GetImageAsIcon(Properties.Resources.Export_16x);
             FontOverrider.FontOverride(this);
             SelectedFolder = null;
@@ -141,7 +146,8 @@ namespace HuherkoRemote.UI.Forms
             btnOK.Enabled = false;
             SaveFilter exportFilter = new SaveFilter().RestrictForExport();
             chkPassword.Enabled = exportFilter.SavePassword;
-            chkPassword.Checked = exportFilter.SavePassword;
+            // The file is often for somebody else, so passwords only get there when the user asks for them.
+            chkPassword.Checked = false;
             chkUsername.Enabled = exportFilter.SaveUsername;
             chkUsername.Checked = exportFilter.SaveUsername;
         }
@@ -199,8 +205,17 @@ namespace HuherkoRemote.UI.Forms
 
         private void btnOK_Click(object sender, EventArgs e)
         {
+            if (IncludePassword && SaveFormat == SaveFormat.mRCSV && !ConfirmReadablePasswords()) return;
             DialogResult = DialogResult.OK;
         }
+
+        private bool AskForReadablePasswords() => new TaskPrompt(Language.ExportReadablePasswords)
+        {
+            Content = Language.ExportReadablePasswordsContent,
+            // The safe choice comes first, where the focus starts, and is the one without an answer.
+            Commands = [Language._Cancel, Language.ExportReadablePasswordsConfirm],
+            Icon = MessageBoxIcon.Warning
+        }.Show(this).Command == 1;
 
         private void btnCancel_Click(object sender, EventArgs e)
         {

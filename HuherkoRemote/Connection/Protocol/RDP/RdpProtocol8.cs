@@ -57,11 +57,12 @@ namespace HuherkoRemote.Connection.Protocol.RDP
             SystemEvents.DisplaySettingsChanged += OnDisplaySettingsChanged;
 
             // https://learn.microsoft.com/en-us/windows/win32/termserv/imsrdpextendedsettings-property
-            if (connectionInfo.UseRestrictedAdmin)
+            // Microsoft Entra takes the place of both.
+            if (connectionInfo.UseRestrictedAdmin && !connectionInfo.UseEntraSso)
             {
                 SetExtendedProperty("RestrictedLogon", true);
             }
-            else if (connectionInfo.UseRCG)
+            else if (connectionInfo.UseRCG && !connectionInfo.UseEntraSso)
             {
                 if (ShouldDisableCredentialsDelegation(connectionInfo.Username))
                 {

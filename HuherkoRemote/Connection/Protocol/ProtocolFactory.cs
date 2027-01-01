@@ -12,6 +12,7 @@ using HuherkoRemote.Connection.Protocol.PowerShell;
 using HuherkoRemote.Connection.Protocol.WSL;
 using HuherkoRemote.Connection.Protocol.Terminal;
 using HuherkoRemote.Connection.Protocol.AnyDesk;
+using HuherkoRemote.Connection.Protocol.WinBox;
 using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 
@@ -72,6 +73,8 @@ namespace HuherkoRemote.Connection.Protocol
                     return new ProtocolTerminal(connectionInfo);
                 case ProtocolType.AnyDesk:
                     return new ProtocolAnyDesk(connectionInfo);
+                case ProtocolType.WinBox:
+                    return new ProtocolWinBox();
                 case ProtocolType.IntApp:
                     if (connectionInfo.ExtApp == "")
                     {

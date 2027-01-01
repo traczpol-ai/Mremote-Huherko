@@ -1,5 +1,4 @@
 ﻿using HuherkoRemote.App;
-using HuherkoRemote.Config.DataProviders;
 using HuherkoRemote.Connection;
 using HuherkoRemote.Messages;
 using HuherkoRemote.Security;
@@ -36,14 +35,27 @@ namespace HuherkoRemote.Config.Connections
 
         public ConnectionTreeModel Load()
         {
-            FileDataProvider dataProvider = new(_connectionFilePath);
-            string xmlString = dataProvider.Load();
+            ConnectionsFileVersion version = ReadFile();
             XmlConnectionsDeserializer deserializer = new(AuthenticationRequestor ?? PromptForPassword);
-            ConnectionTreeModel connectionTree = deserializer.Deserialize(xmlString);
+            ConnectionTreeModel connectionTree = deserializer.Deserialize(version?.Text ?? "");
+            if (connectionTree != null) connectionTree.FileVersion = version;
             if (connectionTree != null && ConnectionListTrust.Confirm(connectionTree.RootNodes.OfType<RootNodeInfo>().First(), Path.GetFileName(_connectionFilePath), _connectionFilePath))
                 SaveWithNewMark(connectionTree);
             DefaultKeyWarning.ForConnectionsFile(connectionTree, deserializer.IsDpapiProtected, Runtime.MessageCollector);
             return connectionTree;
+        }
+
+        private ConnectionsFileVersion ReadFile()
+        {
+            try
+            {
+                return ConnectionsFileVersion.Read(_connectionFilePath);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                Runtime.MessageCollector.AddExceptionStackTrace($"Failed to load file {_connectionFilePath}", ex);
+                return null;
+            }
         }
 
         // Otherwise the next start would ask again.
@@ -51,7 +63,7 @@ namespace HuherkoRemote.Config.Connections
         {
             try
             {
-                new XmlConnectionsSaver(_connectionFilePath, new SaveFilter()).Save(connectionTree);
+                new XmlConnectionsSaver(_connectionFilePath, new SaveFilter()) { IsOpenFile = true }.Save(connectionTree);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {

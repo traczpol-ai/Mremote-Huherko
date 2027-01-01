@@ -2280,8 +2280,8 @@
   <data name="ShowForUser" xml:space="preserve">
     <value>பயனருக்காக காட்டு</value>
   </data>
-  <data name="FilterRemoteDesktopManagerCsv" xml:space="preserve">
-    <value>தொலைநிலை பணிமேடை மேலாளர் கோப்புகள் (*.csv)</value>
+  <data name="FilterRemoteDesktopManager" xml:space="preserve">
+    <value>தொலைநிலை பணிமேடை மேலாளர் கோப்புகள் (*.rdm;*.xml;*.csv)</value>
   </data>
   <data name="FileMenu" xml:space="preserve">
     <value>கோப்பு பட்டியல்</value>

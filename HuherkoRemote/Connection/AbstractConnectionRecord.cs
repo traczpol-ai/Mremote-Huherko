@@ -61,6 +61,7 @@ namespace HuherkoRemote.Connection
         private bool _useCredSsp;
         private bool _useRestrictedAdmin;
         private bool _useRCG;
+        private bool _useEntraSso;
         private bool _useVmId;
         private bool _useRedirectionServerName;
 
@@ -251,7 +252,7 @@ namespace HuherkoRemote.Connection
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Connection), 2),
          LocalizedAttributes.LocalizedDisplayName(nameof(Language.Username)),
          LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionUsername)),
-         AttributeUsedInProtocol(ProtocolType.RDP, ProtocolType.SSH1, ProtocolType.SSH2, ProtocolType.HTTP, ProtocolType.HTTPS, ProtocolType.IntApp)]
+         AttributeUsedInProtocol(ProtocolType.RDP, ProtocolType.SSH1, ProtocolType.SSH2, ProtocolType.HTTP, ProtocolType.HTTPS, ProtocolType.WinBox, ProtocolType.IntApp)]
         public virtual string Username
         {
             get => GetPropertyValue("Username", _username);
@@ -543,6 +544,17 @@ namespace HuherkoRemote.Connection
         {
             get => GetPropertyValue("UseRCG", _useRCG);
             set => SetField(ref _useRCG, value, "UseRCG");
+        }
+
+        [LocalizedAttributes.LocalizedCategory(nameof(Language.Protocol), 3),
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.UseEntraSso)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionUseEntraSso)),
+         TypeConverter(typeof(MiscTools.YesNoTypeConverter)),
+         AttributeUsedInProtocol(ProtocolType.RDP)]
+        public bool UseEntraSso
+        {
+            get => GetPropertyValue("UseEntraSso", _useEntraSso);
+            set => SetField(ref _useEntraSso, value, "UseEntraSso");
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Protocol), 3),

@@ -42,6 +42,10 @@ namespace HuherkoRemote.Connection.Protocol.RDP
         private readonly DisplayProperties _displayProperties;
         protected readonly FrmMain _frmMain = FrmMain.Default;
         protected bool loginComplete;
+        private bool _wasEntraLoginRetried;
+
+        /// <summary>UI_ERR_NORMAL_DISCONNECT</summary>
+        private const int NormalDisconnect = 0xB08;
         private bool _alertOnIdleDisconnect;
         // Read from 1Password by ReadExternalCredentialsAsync, and used once by SetCredentials and SetRdGateway
         private ExternalConnectors.OP.OnePasswordRead _onePasswordRead;
@@ -177,7 +181,7 @@ namespace HuherkoRemote.Connection.Protocol.RDP
         {
             if (Force.HasFlag(ConnectionInfo.Force.NoCredentials)) return;
 
-            if (info.ExternalCredentialProvider == ExternalCredentialProvider.OnePassword)
+            if (info.ExternalCredentialProvider == ExternalCredentialProvider.OnePassword && !info.UseEntraSso)
                 _onePasswordRead = await ExternalConnectors.OP.OnePasswordCli.ReadPasswordAsync($"{info.UserViaAPI}");
 
             // The gateway's provider does not depend on the connection's: a gateway can use 1Password on a
@@ -203,6 +207,7 @@ namespace HuherkoRemote.Connection.Protocol.RDP
                 if (RdpVersion < Versions.RDC61) return false; // only RDP versions 6.1 and greater are supported; minimum dll version checked, MSTSCLIB is not capable 
 
                 SetRdpClientProperties();
+                if (connectionInfo.UseEntraSso && !EnableEntraLogin()) return false;
 
                 lock (LiveSessions)
                     LiveSessions.Add(this);
@@ -256,6 +261,7 @@ namespace HuherkoRemote.Connection.Protocol.RDP
         public override bool Connect()
         {
             loginComplete = false;
+            _wasEntraLoginRetried = false;
             SetEventHandlers();
 
             try
@@ -734,7 +740,8 @@ namespace HuherkoRemote.Connection.Protocol.RDP
         {
             try
             {
-                if (Force.HasFlag(ConnectionInfo.Force.NoCredentials))
+                // Windows asks for the Microsoft Entra account, or takes the one it already has.
+                if (Force.HasFlag(ConnectionInfo.Force.NoCredentials) || connectionInfo.UseEntraSso)
                 {
                     return;
                 }
@@ -1083,6 +1090,62 @@ namespace HuherkoRemote.Connection.Protocol.RDP
             }
         }
 
+        /// <summary>
+        /// Whether Windows can log in to a remote computer with Microsoft Entra. Windows 10 20H2 is the first one that can, with the
+        /// updates of October 2022. Without them, only the RDP control knows.
+        /// https://learn.microsoft.com/windows-server/remote/remote-desktop-services/clients/remote-desktop-connection-single-sign-on
+        /// </summary>
+        internal static bool CanHaveEntraLogin(Version windows) => windows >= new Version(10, 0, 19042);
+
+        /// <returns>False if this computer cannot do it. It must not connect then: the server would get another login.</returns>
+        private bool EnableEntraLogin()
+        {
+            try
+            {
+                if (!CanHaveEntraLogin(Environment.OSVersion.Version)) throw new NotSupportedException(Environment.OSVersion.VersionString);
+
+                object isEnabled = true;
+                // ReSharper disable once UseIndexedProperty
+                ((IMsRdpExtendedSettings)_rdpClient).set_Property("EnableRdsAadAuth", ref isEnabled);
+                // Both are needed for it, whatever the connection says.
+                _rdpClient.AdvancedSettings7.EnableCredSspSupport = true;
+                if (connectionInfo.RDPAuthenticationLevel == AuthenticationLevel.NoAuth)
+                    _rdpClient.AdvancedSettings5.AuthenticationLevel = (uint)AuthenticationLevel.WarnOnFailedAuth;
+            }
+            catch (Exception ex)
+            {
+                Runtime.MessageCollector.AddExceptionMessage(Language.RdpEntraNotSupported, ex, logOnly: false);
+                return false;
+            }
+
+            if (Uri.CheckHostName(connectionInfo.Hostname) is UriHostNameType.IPv4 or UriHostNameType.IPv6 || InterfaceControl.SSHTunnelInfo != null)
+                Runtime.MessageCollector.AddMessage(MessageClass.WarningMsg, Language.RdpEntraNeedsName);
+            return true;
+        }
+
+        /// <summary>
+        /// The server can give up while the user still logs in to Microsoft Entra for the first time. The second attempt has the
+        /// account already.
+        /// </summary>
+        internal static bool ShouldRetryEntraLogin(ConnectionInfo info, bool wasLoggedIn, bool wasRetried, int disconnectReason) =>
+            info.UseEntraSso && !wasLoggedIn && !wasRetried && disconnectReason != NormalDisconnect;
+
+        private void RetryEntraLogin()
+        {
+            try
+            {
+                if (Control is not { IsDisposed: false }) return;
+                // The port can belong to another program if the tunnel has ended.
+                if (InterfaceControl.IsTunnelReady?.Invoke() == false) Close();
+                else _rdpClient.Connect();
+            }
+            catch (Exception ex)
+            {
+                Runtime.MessageCollector.AddExceptionMessage(Language.ConnectionOpenFailed, ex, logOnly: false);
+                Close();
+            }
+        }
+
         private void SetLoadBalanceInfo()
         {
             if (string.IsNullOrEmpty(connectionInfo.LoadBalanceInfo))
@@ -1140,8 +1203,16 @@ namespace HuherkoRemote.Connection.Protocol.RDP
 
         private void RDPEvent_OnDisconnected(int discReason)
         {
-            const int UI_ERR_NORMAL_DISCONNECT = 0xB08;
-            if (discReason != UI_ERR_NORMAL_DISCONNECT)
+            if (ShouldRetryEntraLogin(connectionInfo, loginComplete, _wasEntraLoginRetried, discReason))
+            {
+                _wasEntraLoginRetried = true;
+                Runtime.MessageCollector.AddMessage(MessageClass.InformationMsg, $"The login with Microsoft Entra failed ({discReason}), trying once more", true);
+                // After this event: the control is still disconnecting.
+                Control.BeginInvoke(RetryEntraLogin);
+                return;
+            }
+
+            if (discReason != NormalDisconnect)
             {
                 string reason = _rdpClient.GetErrorDescription((uint)discReason, (uint)_rdpClient.ExtendedDisconnectReason);
                 Event_Disconnected(this, reason, discReason);

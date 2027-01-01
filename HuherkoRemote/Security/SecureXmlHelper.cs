@@ -64,6 +64,14 @@ namespace HuherkoRemote.Security
             }
         }
 
+        /// <summary>Reads no more of the file than its first element.</summary>
+        /// <exception cref="XmlException">The content is not XML.</exception>
+        internal static string ReadRootName(string filePath)
+        {
+            using XmlReader reader = XmlReader.Create(filePath, CreateSecureReaderSettings());
+            return reader.MoveToContent() == XmlNodeType.Element ? reader.LocalName : "";
+        }
+
         private static XmlDocument Load(XmlReader reader)
         {
             XmlDocument xmlDocument = CreateSecureXmlDocument();

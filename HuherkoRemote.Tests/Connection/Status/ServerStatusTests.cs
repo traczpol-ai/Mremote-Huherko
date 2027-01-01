@@ -28,6 +28,7 @@ public class ServerStatusTests
     [TestCase(ProtocolType.VNC, true)]
     [TestCase(ProtocolType.SSH2, true)]
     [TestCase(ProtocolType.HTTPS, true)]
+    [TestCase(ProtocolType.WinBox, true)]
     [TestCase(ProtocolType.PowerShell, false)]
     [TestCase(ProtocolType.WSL, false)]
     [TestCase(ProtocolType.Terminal, false)]
