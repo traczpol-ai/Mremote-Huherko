@@ -23,9 +23,17 @@ The same dialog also reads files from other tools:
   connections, with their hosts, ports, usernames and descriptions. Passwords are not imported,
   because Royal TS stores them encrypted with the document's key. A document larger than 100 MB, or one that is
   compressed far more than text can be, is refused.
+- **Remote Desktop Manager** exports (``*.rdm`` and ``*.xml``, see below)
 
-A CSV export of **Remote Desktop Manager** has its own item in the import menu. RDP and SSH entries are imported
-with their groups as folders. Entries that cannot be imported, for example of another type, are listed in a message.
+**Remote Desktop Manager** also has its own item in the import menu, which reads the exports as ``.rdm``, ``.xml`` and ``.csv``. The
+groups become folders.
+
+- From ``.rdm`` and ``.xml``: RDP, SSH, Telnet, VNC and web entries with their addresses, ports, usernames, descriptions and the
+  common RDP options. Passwords are not imported, because Remote Desktop Manager encrypts them; a message says how many there
+  were. An export that is protected with a password cannot be read, and neither can a file larger than 100 MB.
+- From ``.csv``: RDP and SSH entries, with the passwords if they were exported.
+
+Entries that cannot be imported, for example of another type, are listed in a message with the reason.
 
 Import from Active Directory
 ----------------------------

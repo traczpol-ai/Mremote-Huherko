@@ -789,6 +789,24 @@ Więcj informacji w aktykule Wsparcia Windows na stronie https://support.microso
   <data name="RdmImportMissingColumn" xml:space="preserve">
     <value>W pliku nie ma kolumny „{0}”. Wyeksportuj wpisy z Remote Desktop Manager jako CSV rozdzielany przecinkami.</value>
   </data>
+  <data name="RdmImportNoEntries" xml:space="preserve">
+    <value>W pliku nie ma wpisów, które można odczytać. Eksportu chronionego hasłem nie da się zaimportować: wyeksportuj go z Remote Desktop Manager bez hasła.</value>
+  </data>
+  <data name="RdmImportNoName" xml:space="preserve">
+    <value>folder nie ma nazwy</value>
+  </data>
+  <data name="RdmImportNotAnExport" xml:space="preserve">
+    <value>To nie jest eksport z Remote Desktop Manager, który można odczytać.</value>
+  </data>
+  <data name="RdmImportPasswordsSkipped" xml:space="preserve">
+    <value>Hasła z Remote Desktop Manager, których nie zaimportowano, bo są przez niego zaszyfrowane: {0}. Wpisz je w połączeniach albo użyj eksportu CSV.</value>
+  </data>
+  <data name="RdmImportTooDeep" xml:space="preserve">
+    <value>jego folder jest zagnieżdżony głębiej niż {0} poziomów</value>
+  </data>
+  <data name="RdmImportTooLarge" xml:space="preserve">
+    <value>Plik {0} jest większy niż {1} MB i nie został zaimportowany.</value>
+  </data>
   <data name="RdmImportUnclosedQuote" xml:space="preserve">
     <value>W pliku CSV jest cudzysłów, który nie został zamknięty.</value>
   </data>
@@ -2858,8 +2876,8 @@ Kanał nocny obejmuje wersje alfa, beta i RC (gotowe do wydania).</value>
   <data name="ShowForUser" xml:space="preserve">
     <value>Pokaż dla użytkownika</value>
   </data>
-  <data name="FilterRemoteDesktopManagerCsv" xml:space="preserve">
-    <value>Menedżer plików Zdalnego Pulpitu (*.csv)</value>
+  <data name="FilterRemoteDesktopManager" xml:space="preserve">
+    <value>Pliki Remote Desktop Manager (*.rdm;*.xml;*.csv)</value>
   </data>
   <data name="FileMenu" xml:space="preserve">
     <value>Menu Plik</value>

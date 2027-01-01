@@ -795,6 +795,24 @@ See the Microsoft Support article at http://support.microsoft.com/kb/811833 for 
   <data name="RdmImportMissingColumn" xml:space="preserve">
     <value>The file has no "{0}" column. Export the entries from Remote Desktop Manager as CSV, separated by commas.</value>
   </data>
+  <data name="RdmImportNoEntries" xml:space="preserve">
+    <value>The file has no entries that can be read. An export that is protected with a password cannot be imported: export it from Remote Desktop Manager without one.</value>
+  </data>
+  <data name="RdmImportNoName" xml:space="preserve">
+    <value>the folder has no name</value>
+  </data>
+  <data name="RdmImportNotAnExport" xml:space="preserve">
+    <value>This is not an export of Remote Desktop Manager that can be read.</value>
+  </data>
+  <data name="RdmImportPasswordsSkipped" xml:space="preserve">
+    <value>Passwords of Remote Desktop Manager that were not imported, because it encrypts them: {0}. Enter them in the connections, or use a CSV export.</value>
+  </data>
+  <data name="RdmImportTooDeep" xml:space="preserve">
+    <value>its folder is nested more than {0} levels deep</value>
+  </data>
+  <data name="RdmImportTooLarge" xml:space="preserve">
+    <value>{0} is larger than {1} MB and was not imported.</value>
+  </data>
   <data name="RdmImportUnclosedQuote" xml:space="preserve">
     <value>The CSV file has a quotation mark that is never closed.</value>
   </data>
@@ -2936,8 +2954,8 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
   <data name="ShowForUser" xml:space="preserve">
     <value>Show for user</value>
   </data>
-  <data name="FilterRemoteDesktopManagerCsv" xml:space="preserve">
-    <value>Remote Desktop Manager Files (*.csv)</value>
+  <data name="FilterRemoteDesktopManager" xml:space="preserve">
+    <value>Remote Desktop Manager Files (*.rdm;*.xml;*.csv)</value>
   </data>
   <data name="FileMenu" xml:space="preserve">
     <value>File menu</value>

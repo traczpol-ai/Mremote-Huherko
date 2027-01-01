@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.Versioning;
+using HuherkoRemote.Config.Import;
 using HuherkoRemote.Connection;
 using HuherkoRemote.Connection.Protocol;
 using HuherkoRemote.Container;
@@ -52,6 +53,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv.RemoteDeskt
                     throw new FormatException(string.Format(Language.RdmImportMissingColumn, required));
 
             ContainerInfo root = new();
+            RdmFolders folders = new(root);
             ContainerInfo unsortedConnections = new() { Name = "Unsorted" };
 
             for (int recordNumber = 1; recordNumber < records.Count; recordNumber++)
@@ -59,8 +61,8 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv.RemoteDeskt
                 (ConnectionInfo connection, string group) = ParseConnectionInfo(headers, records[recordNumber], recordNumber);
                 if (connection == null) continue;
 
-                string[] path = group.Split('\\', StringSplitOptions.RemoveEmptyEntries);
-                ContainerInfo container = path.Length == 0 ? unsortedConnections : path.Aggregate(root, GetOrAddFolder);
+                string[] path = RdmFolders.Split(group);
+                ContainerInfo container = path.Length == 0 ? unsortedConnections : folders.GetOrAdd(path);
                 container.AddChild(connection);
             }
 
@@ -90,6 +92,9 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv.RemoteDeskt
             string host = Field("Host").Trim();
             if (Uri.CheckHostName(host) == UriHostNameType.Unknown)
                 return Skip(name, string.Format(Language.RdmImportInvalidHost, host));
+
+            if (RdmFolders.Split(Field("Group")).Length > RdmFolders.MaxDepth)
+                return Skip(name, string.Format(Language.RdmImportTooDeep, RdmFolders.MaxDepth));
 
             string typeName = Field("ConnectionType").Trim();
             RemoteDesktopManagerConnectionInfo connectionType = _connectionTypes.FirstOrDefault(x => x.Name == typeName);
@@ -126,18 +131,6 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv.RemoteDeskt
                 _skippedEntries.Add($"{entry}: {reason}");
                 return (null, null);
             }
-        }
-
-        private static ContainerInfo GetOrAddFolder(ContainerInfo parent, string name)
-        {
-            ContainerInfo folder = parent.Children.OfType<ContainerInfo>().FirstOrDefault(x => x.Name == name);
-            if (folder == null)
-            {
-                folder = new ContainerInfo { Name = name };
-                parent.AddChild(folder);
-            }
-
-            return folder;
         }
     }
 

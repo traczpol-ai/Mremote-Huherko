@@ -2166,8 +2166,8 @@ Nattliga kanalen inkluderar Alfa, Betor &amp; Utgåvokandidater.</value>
   <data name="ShowForUser" xml:space="preserve">
     <value>Visa för användare</value>
   </data>
-  <data name="FilterRemoteDesktopManagerCsv" xml:space="preserve">
-    <value>Remote Desktop Manager-filer (*.csv)</value>
+  <data name="FilterRemoteDesktopManager" xml:space="preserve">
+    <value>Remote Desktop Manager-filer (*.rdm;*.xml;*.csv)</value>
   </data>
   <data name="Gateway" xml:space="preserve">
     <value>Nätverksnod (gateway)</value>
