@@ -86,6 +86,15 @@ namespace HuherkoRemote.Credential.Personal
             return true;
         }
 
+        /// <summary>Whether a new session of the connection would ask something.</summary>
+        internal static bool NeedsAnswer(ConnectionInfo info, ConnectionInfo tunnel) =>
+            (tunnel != null && NeedsAnswer(tunnel, null)) || Enum.GetValues<PersonalLoginKind>().Any(kind =>
+            {
+                if (DatabaseOf(info) is not { } databaseId || !CanUse(info, kind)) return false;
+                StoredLogin stored = FindNearest(info, databaseId, kind);
+                return stored == null ? NeedsLogin(info, kind) : !stored.Approvals.Contains(Approval(info, Destination(info, tunnel, kind)));
+            });
+
         /// <summary>A copy of the connection with the logins of the session, or the connection itself if it needs none.</summary>
         internal static ConnectionInfo Apply(ConnectionInfo info, SessionLogins logins)
         {

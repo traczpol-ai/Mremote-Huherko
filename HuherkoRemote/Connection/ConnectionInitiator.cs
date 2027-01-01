@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using HuherkoRemote.App;
 using HuherkoRemote.Connection.Protocol;
@@ -87,15 +88,47 @@ namespace HuherkoRemote.Connection
             DockPane targetPane = null,
             int? targetContentIndex = null,
             DockContent? targetPanePlaceholder = null,
-            SessionLogins logins = null)
+            SessionLogins logins = null) =>
+            await OpenConnectionAsync(connectionInfo, force, conForm, targetPane, targetContentIndex, targetPanePlaceholder, logins, null);
+
+        /// <summary>
+        /// How long a connection of the previous session can keep the others waiting. RDP gives up by itself after its timeout,
+        /// and the SSH tunnel before it can take a minute.
+        /// </summary>
+        internal Func<TimeSpan> LongestAttempt { get; init; } = () => TimeSpan.FromSeconds(Math.Max(Settings.Default.ConRDPOverallConnectionTimeout, 20) + 90);
+
+        public async Task<ReopenResult> ReopenConnectionAsync(ConnectionInfo connectionInfo, ReopenRequest request)
+        {
+            ReopenAttempt attempt = new(request);
+            _ = OpenConnectionAsync(connectionInfo, ConnectionInfo.Force.None, null, null, null, null, null, attempt);
+            while (!attempt.Result.IsCompleted)
+            {
+                TimeSpan left = LongestAttempt() - attempt.Elapsed;
+                if (left <= TimeSpan.Zero)
+                    attempt.Abandon();
+                else
+                    // While a window waits for the user, the rest stays the same and is counted from the start again.
+                    await Task.WhenAny(attempt.Result, Task.Delay(left + TimeSpan.FromMilliseconds(50)));
+            }
+
+            return await attempt.Result;
+        }
+
+        /// <param name="attempt">For a connection of the previous session, otherwise null</param>
+        private async Task OpenConnectionAsync(ConnectionInfo connectionInfo, ConnectionInfo.Force force, ConnectionWindow conForm, DockPane targetPane,
+                                               int? targetContentIndex, DockContent targetPanePlaceholder, SessionLogins logins, ReopenAttempt attempt)
         {
             if (connectionInfo == null)
+            {
+                attempt?.OpeningHasEnded();
                 return;
+            }
 
             ConnectionTab openingTab = null;
             try
             {
                 await Runtime.PluginService.ResolveConnectionAddressAsync(connectionInfo);
+                if (attempt != null && (attempt.IsAbandoned || !await attempt.IsReadyAsync())) return;
 
                 if (string.IsNullOrEmpty(connectionInfo.Hostname))
                 {
@@ -119,8 +152,19 @@ namespace HuherkoRemote.Connection
 
                 // A login that is not saved with the connection gets into a copy of it for the session.
                 // connectionInfoOriginal points to the connection in the tree in either case, for where it is needed later on.
-                if (!PersonalLogins.Resolve(connectionInfo, FindSshTunnel(connectionInfo), force, logins, out SessionLogins sessionLogins))
+                if (attempt is { Request.MayAsk: false } && NeedsAnswer(connectionInfo, force, attempt.Request.PanelName))
+                {
+                    attempt.End(ReopenResult.NeedsAnswer);
                     return;
+                }
+
+                using IDisposable questions = attempt?.WaitForUser();
+                if (!PersonalLogins.Resolve(connectionInfo, FindSshTunnel(connectionInfo), force, logins, out SessionLogins sessionLogins))
+                {
+                    attempt?.End(ReopenResult.Cancelled);
+                    return;
+                }
+
                 ConnectionInfo connectionInfoOriginal = connectionInfo;
                 connectionInfo = PersonalLogins.Apply(connectionInfo, sessionLogins);
 
@@ -133,9 +177,15 @@ namespace HuherkoRemote.Connection
                 StartPreConnectionExternalApp(connectionInfo);
 
                 ProtocolFactory protocolFactory = new();
-                string connectionPanel = SetConnectionPanel(connectionInfo, force);
-                if (string.IsNullOrEmpty(connectionPanel)) return;
-                ConnectionWindow connectionForm = SetConnectionForm(conForm, connectionPanel);
+                string connectionPanel = attempt?.Request.PanelName ?? SetConnectionPanel(connectionInfo, force);
+                if (string.IsNullOrEmpty(connectionPanel))
+                {
+                    attempt?.End(ReopenResult.Cancelled);
+                    return;
+                }
+
+                questions?.Dispose();
+                ConnectionWindow connectionForm = SetConnectionForm(conForm, connectionPanel, attempt?.Request.FloatingPanel);
                 Control connectionContainer = null;
 
                 // Handle connection through SSH tunnel:
@@ -188,7 +238,7 @@ namespace HuherkoRemote.Connection
                     // The UI thread stays free while credentials are read from 1Password (#3628), so the tab can be closed meanwhile.
                     // The protocol is attached to the tab only afterwards, so that nothing in the UI reaches it before Initialize.
                     await protocolSshTunnel.ReadExternalCredentialsAsync(connectionInfoSshTunnel);
-                    if (connectionContainer.IsDisposed) return;
+                    if (connectionContainer.IsDisposed || CloseIfAbandoned(attempt, connectionContainer)) return;
 
                     BuildConnectionInterfaceController(connectionInfoSshTunnel, protocolSshTunnel, connectionContainer);
                     protocolSshTunnel.InterfaceControl.OriginalInfo = connectionInfoSshTunnel;
@@ -217,6 +267,8 @@ namespace HuherkoRemote.Connection
                     System.Diagnostics.Stopwatch stopwatch = System.Diagnostics.Stopwatch.StartNew();
                     while (stopwatch.ElapsedMilliseconds < 60000)
                     {
+                        if (CloseIfAbandoned(attempt, connectionContainer)) return;
+
                         // confirm that SSH connection is still active
                         // works only if putty is connfigured to always close window on exit
                         // else, if connection attempt fails, window remains open and putty process remains running, and we cannot know that connection is already doomed
@@ -259,6 +311,7 @@ namespace HuherkoRemote.Connection
                 }
 
                 ProtocolBase newProtocol = protocolFactory.CreateProtocol(connectionInfo);
+                attempt?.Watch(newProtocol);
                 SetConnectionFormEventHandlers(newProtocol, connectionForm);
                 SetConnectionEventHandlers(newProtocol);
                 // in case of connection through SSH tunnel the container is already defined and must be use, else it needs to be created here
@@ -270,7 +323,7 @@ namespace HuherkoRemote.Connection
                 // The UI thread stays free while credentials are read from 1Password (#3628), so the tab can be closed meanwhile.
                 // The protocol is attached to the tab only afterwards, so that nothing in the UI reaches it before Initialize.
                 await newProtocol.ReadExternalCredentialsAsync(connectionInfo);
-                if (connectionContainer.IsDisposed) return;
+                if (connectionContainer.IsDisposed || CloseIfAbandoned(attempt, connectionContainer)) return;
 
                 BuildConnectionInterfaceController(connectionInfo, newProtocol, connectionContainer);
                 // in case of connection through SSH tunnel the connectionInfo was modified but connectionInfoOriginal in all cases retains the original info
@@ -296,6 +349,7 @@ namespace HuherkoRemote.Connection
                 // A copy has an ID of its own, which nobody would find in the list.
                 lock (_activeConnections)
                     _activeConnections.Add(connectionInfoOriginal.ConstantID);
+                attempt?.ConnectingHasStarted();
                 FrmMain.Default.SelectedConnection = newProtocol.InterfaceControl.ShownInfo;
             }
             catch (ConnectionAddressException ex)
@@ -309,6 +363,7 @@ namespace HuherkoRemote.Connection
             }
             finally
             {
+                attempt?.OpeningHasEnded();
                 if (openingTab != null)
                     _openingTabs.Remove(openingTab);
                 if (targetPanePlaceholder is { IsDisposed: false })
@@ -371,6 +426,26 @@ namespace HuherkoRemote.Connection
             return null;
         }
 
+        private static bool NeedsAnswer(ConnectionInfo connectionInfo, ConnectionInfo.Force force, string panelName)
+        {
+            ConnectionInfo tunnel = FindSshTunnel(connectionInfo);
+            return PersonalLogins.NeedsAnswer(connectionInfo, tunnel)
+                || VaultSecretConsent.NeedsAnswer(connectionInfo, force, tunnel)
+                || (string.IsNullOrEmpty(panelName) && Properties.OptionsTabsPanelsPage.Default.AlwaysShowPanelSelectionDlg);
+        }
+
+        private static bool CloseIfAbandoned(ReopenAttempt attempt, Control connectionContainer)
+        {
+            if (attempt is not { IsAbandoned: true }) return false;
+            if (connectionContainer is ConnectionTab { IsDisposed: false } tab)
+            {
+                tab.silentClose = true;
+                tab.Close();
+            }
+
+            return true;
+        }
+
         private static string SetConnectionPanel(ConnectionInfo connectionInfo, ConnectionInfo.Force force)
         {
             if (connectionInfo.Panel != "" && !force.HasFlag(ConnectionInfo.Force.OverridePanel) && !Properties.OptionsTabsPanelsPage.Default.AlwaysShowPanelSelectionDlg)
@@ -387,14 +462,16 @@ namespace HuherkoRemote.Connection
                 : null;
         }
 
-        private ConnectionWindow SetConnectionForm(ConnectionWindow conForm, string connectionPanel)
+        private ConnectionWindow SetConnectionForm(ConnectionWindow conForm, string connectionPanel, FloatingPanelPlacement floating)
         {
             // The panel can have closed while the address was looked up
             ConnectionWindow connectionForm = conForm is { IsDisposed: false } ? conForm : Runtime.WindowList.FromString(connectionPanel) as ConnectionWindow;
 
             if (connectionForm == null)
             {
-                connectionForm = _panelAdder.AddPanel(connectionPanel, showImmediately: true);
+                connectionForm = _panelAdder.AddPanel(connectionPanel, showImmediately: floating == null);
+                if (floating != null)
+                    connectionForm.ShowFloating(FrmMain.Default.pnlDock, floating);
             }
             else
             {

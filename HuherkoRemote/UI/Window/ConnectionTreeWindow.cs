@@ -16,6 +16,8 @@ using HuherkoRemote.Tree.Root;
 using HuherkoRemote.UI.Controls;
 using HuherkoRemote.UI.Controls.ConnectionTree;
 using HuherkoRemote.UI.Dialogs;
+using HuherkoRemote.UI.Forms;
+using HuherkoRemote.UI.Panels;
 using WeifenLuo.WinFormsUI.Docking;
 using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
@@ -167,7 +169,8 @@ namespace HuherkoRemote.UI.Window
             // OptionsAdvancedPage.NoReconnect is the "reconnect automatically when disconnected" option,
             // not a reason to skip the previous sessions (#3178)
             if (Properties.OptionsStartupExitPage.Default.OpenConsFromLastSession && !Runtime.NoReconnectToPreviousSessions)
-                actions.Add(new PreviousSessionOpener(Runtime.ConnectionInitiator));
+                actions.Add(new PreviousSessionOpener(Runtime.ConnectionInitiator, () => SessionPanelStore.ForSettingsFolder().Load(),
+                                                      () => FrmMain.Default.WhenReadyForQuestionsAsync()));
 
             ConnectionTree.PostSetupActions = actions;
         }

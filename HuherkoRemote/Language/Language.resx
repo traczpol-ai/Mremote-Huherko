@@ -459,6 +459,9 @@
   <data name="ConnectionOpenFailedNoHostname" xml:space="preserve">
     <value>Cannot open connection: No hostname specified!</value>
   </data>
+  <data name="PreviousSessionNotAsked" xml:space="preserve">
+    <value>{0} more connections from the last session were not opened, because they need a login or an answer and you cancelled the question before. Open them from the list when you need them.</value>
+  </data>
   <data name="Connections" xml:space="preserve">
     <value>Connections</value>
   </data>

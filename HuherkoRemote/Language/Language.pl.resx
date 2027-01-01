@@ -453,6 +453,9 @@
   <data name="ConnectionOpenFailedNoHostname" xml:space="preserve">
     <value>Nie można otworzyć połączenia: nie określono nazwy hosta!</value>
   </data>
+  <data name="PreviousSessionNotAsked" xml:space="preserve">
+    <value>Nie otwarto jeszcze {0} połączeń z poprzedniej sesji, bo wymagają loginu albo odpowiedzi, a wcześniejsze pytanie zostało anulowane. Otwórz je z listy, gdy będą potrzebne.</value>
+  </data>
   <data name="Connections" xml:space="preserve">
     <value>Połączenia</value>
   </data>
