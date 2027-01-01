@@ -121,7 +121,7 @@ public class RemoteDesktopManagerDeserializerTests
             "#7 shared login: " + string.Format(Language.RdmImportUnsupportedType, "Credential"),
             "#8 variable: " + string.Format(Language.RdmImportInvalidHost, "$HOST$")
         }));
-        Assert.That(root.GetRecursiveChildList().Select(node => node.Password), Is.All.Empty);
+        Assert.That(root.GetRecursiveChildList().Select(node => node.Password ?? ""), Is.All.Empty);
     }
 
     [Test]
