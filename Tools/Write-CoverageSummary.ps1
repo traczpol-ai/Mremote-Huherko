@@ -24,6 +24,7 @@ foreach ($report in $reports) {
         $name = $package
         # The program is one large project, so its folders are shown one by one.
         if ($package -eq 'HuherkoRemote' -and $file -match '(?:^|/)HuherkoRemote/([^/]+)/') { $name = "$package|$($Matches[1])" }
+        elseif ($package -eq 'HuherkoRemote' -and $file -match '^([^/:]+)/') { $name = "$package|$($Matches[1])" }
         elseif ($package -eq 'HuherkoRemote') { $name = "$package|(other)" }
         if (!$areas.ContainsKey($name)) { $areas[$name] = [System.Collections.Generic.Dictionary[string, bool]]::new() }
         $area = $areas[$name]

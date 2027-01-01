@@ -332,8 +332,13 @@ jobs:
         if: ${{ !cancelled() && inputs.load-tests && steps.build_tests.outcome == 'success' }}
         run: |
           $reports = Join-Path $env:RUNNER_TEMP 'coverage\reports'
+          # The test platform keeps a second copy of every report in a folder "In".
+          Get-ChildItem $reports, (Join-Path $env:RUNNER_TEMP 'test-results') -Filter coverage.cobertura.xml -File -Recurse |
+            Where-Object FullName -match '\\In\\' | Remove-Item
+          $number = 0
           Get-ChildItem (Join-Path $env:RUNNER_TEMP 'test-results') -Filter coverage.cobertura.xml -File -Recurse | ForEach-Object {
-            $folder = New-Item (Join-Path $reports "plugin-$($_.Directory.Name)") -ItemType Directory
+            $number++
+            $folder = New-Item (Join-Path $reports "plugin-$number") -ItemType Directory
             Copy-Item $_.FullName $folder
           }
           .\Tools\Write-CoverageSummary.ps1 -ReportDir $reports -OutputPath (Join-Path $env:RUNNER_TEMP 'coverage\coverage.md') | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append

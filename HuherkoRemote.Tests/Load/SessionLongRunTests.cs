@@ -91,6 +91,8 @@ public partial class SessionLoadTests
             PumpUntil(() => elapsed.Elapsed >= pause, "the next round");
         }
 
+        // Also in the log: the artifact is deleted after some time.
+        TestContext.Out.WriteLine(File.ReadAllText(samplesFile));
         ProcessUsage first = samples.First(sample => sample.Time >= warmUp).Usage;
         ProcessUsage last = samples[^1].Usage;
         double hours = (samples[^1].Time - samples.First(sample => sample.Time >= warmUp).Time).TotalHours;
