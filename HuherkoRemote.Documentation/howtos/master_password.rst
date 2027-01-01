@@ -37,6 +37,27 @@ Changing the master password
 Select the root node of the connection tree and set **Password protect** to *No*. The master password cannot be turned off, so Huherko
 Remote asks for another one instead. The list is saved with it. Earlier copies keep the old one.
 
+If the file was changed outside Huherko Remote
+==============================================
+The master password protects the passwords in a connections file, but the names of the servers in it can be read and changed, unless the whole
+file is encrypted (**Options → Security**). Somebody who can write to the file could enter another server, which would then get your
+saved password. Huherko Remote therefore marks every file that it saves, and only the master password can make a valid mark.
+
+If the file no longer matches its mark, for example a server, an inherited setting, a credential source or an external tool, the program says so
+when it opens the file:
+
+- **Open it and ask before each connection:** All connections are there, and nothing is deleted. Before one is used, you see where your login
+  would go and what would be started. This stays so at the next start, also after the list was saved.
+- **Trust the file as it is now:** Right if you edited the file yourself, restored an older copy, or saved it with an earlier version. The file gets a
+  new mark.
+
+A file from the original program or an earlier version has no mark. It opens as before and gets one when it is saved. After that, an earlier copy in
+its place is asked about on this computer. On another computer, such a copy cannot be told from a file that never had a mark, so delete old copies
+on shared folders. Files that an administrator protects with DPAPI are marked too; earlier versions cannot open those any more.
+
+Lists in a database have no such mark. Each password there only works for its own connection, but whoever can change the table can enter another
+server. Give write access only to people you trust.
+
 Unlocking with Windows Hello
 ============================
 After you have typed the master password, Huherko Remote offers to use Windows Hello on this computer: your face, fingerprint or PIN

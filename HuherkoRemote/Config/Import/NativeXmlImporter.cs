@@ -6,9 +6,11 @@ using System.Security;
 using HuherkoRemote.App;
 using HuherkoRemote.Config.DataProviders;
 using HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml;
+using HuherkoRemote.Connection;
 using HuherkoRemote.Container;
 using HuherkoRemote.Messages;
 using HuherkoRemote.Tools;
+using HuherkoRemote.Tree.Root;
 
 
 namespace HuherkoRemote.Config.Import
@@ -62,6 +64,12 @@ namespace HuherkoRemote.Config.Import
                 else
                     Runtime.MessageCollector.AddMessage(MessageClass.InformationMsg,
                                                         $"Import cancelled. No password was entered. Path: {fileName}");
+                return;
+            }
+
+            if (!ConnectionListTrust.AllowImport(connectionTreeModel.RootNodes.OfType<RootNodeInfo>().First(), Path.GetFileName(fileName)))
+            {
+                Runtime.MessageCollector.AddMessage(MessageClass.InformationMsg, $"Import cancelled, because the file was changed. Path: {fileName}");
                 return;
             }
 

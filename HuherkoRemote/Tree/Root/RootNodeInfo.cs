@@ -83,6 +83,9 @@ namespace HuherkoRemote.Tree.Root
         /// </summary>
         internal string PersonalLoginsDatabaseId { get; set; }
 
+        /// <summary>What is known about the file the list was read from.</summary>
+        internal ConnectionListContent Content { get; set; }
+
         public override TreeNodeType GetTreeNodeType()
         {
             return Type == RootNodeType.Connection

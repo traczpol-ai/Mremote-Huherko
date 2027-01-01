@@ -2,6 +2,7 @@
 using System.Linq;
 using HuherkoRemote.App;
 using HuherkoRemote.Config.DataProviders;
+using HuherkoRemote.Connection;
 using HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml;
 using HuherkoRemote.Messages;
 using HuherkoRemote.Security;
@@ -54,6 +55,8 @@ namespace HuherkoRemote.Config.Connections
 
             FileDataProviderWithRollingBackup fileDataProvider = new(_connectionFileName, BackupFiles.IsDue(_reason));
             fileDataProvider.Save(xml);
+            if (cryptographyProvider is DpapiCryptographyProvider || rootNode.PasswordString != rootNode.DefaultPassword)
+                ConnectionListTrust.Remember(_connectionFileName);
 
             // Only now: while saving fails, every autosave gets here with the same copy.
             if (formatCopy != null)

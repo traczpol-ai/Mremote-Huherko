@@ -78,6 +78,8 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - #3696: the connection frame color is visible again. The window of the session covered it
 - fixed the self-contained version for ARM64 having the notices of Windows Forms and WPF in a folder named after x64
 ### Security
+- a connections file that was changed without its master password is recognized. The list still opens, but no saved login is used and no tool is started before you have confirmed where it goes
+- in the portable edition, the passwords in the options are protected by the master password of the connection list. Earlier ones are converted when a list is opened. With a database, the program asks for the master password before it connects
 - before a connection through an SSH tunnel is opened, the program checks that the local port belongs to the PuTTY of that tunnel, and refuses to connect when another program has taken it
 - the import of a Royal TS document has limits for its size (100 MB) and its compression, and every import says why it refused a file
 - every connection list, file or database, needs a master password now, and Huherko Remote asks for it at every start. A list without one gets it when it is opened, after a copy was made; if you do not set one, the list is closed unchanged. Nothing is saved with the public default key any more
@@ -105,7 +107,11 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - with a SQL database, the policies that forbid to save passwords or user names also apply to those of the RD Gateway and the VNC proxy
 - a mistake in one registry policy no longer switches off the other policies of the same options page, and the program warns about the value it cannot use
 - the database settings of an administrator are shown and locked in both views of the SQL Server options page
+### Removed
+- three fields of the advanced options of the SQL Server page that had no effect and no counterpart in the ODBC driver: "Microsoft Entra Default", the text box beside "Enclave attestation" and "Choose schema"
 ### Added
+- the advanced options of the SQL Server page work: time-outs, network protocol, packet size, encryption, host name in the certificate, MARS, Always Encrypted with secure enclaves, sign-in with Microsoft Entra, and a setup that checks or creates the database, its tables and a user. Every option has a policy for administrators
+- VNC connections have an option for sending the clipboard to the server. It is off for new connections; earlier connections go on sending it. Text copied on the server still replaces the clipboard
 - View > Connection Search: a dockable window that lists the connections that match a text. It shows no logins, passwords or descriptions
 - #926: User Fields: fields of your own (Name=Value) that external tools use as variables. Databases get version 3.3.3 of the tables; earlier versions show such a list, but do not save to it
 - Options > Connections: show in the connection tree whether servers are available, by trying the port of each visible connection. Turned off by default; administrators can set it with ShowServerStatus

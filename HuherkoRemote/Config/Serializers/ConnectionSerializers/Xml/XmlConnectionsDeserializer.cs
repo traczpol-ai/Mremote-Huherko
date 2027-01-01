@@ -108,6 +108,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml
                     }
                 }
 
+                _rootNodeInfo.Content = CheckMark(rootXmlElement);
                 AddNodesFromXmlRecursive(_xmlDocument.DocumentElement, _rootNodeInfo);
                 if (_withoutServerCheck.Count > 0)
                     Runtime.MessageCollector.AddMessage(MessageClass.WarningMsg, string.Format(Language.XmlRdpServerCheckMissing, _withoutServerCheck.Count));
@@ -131,6 +132,16 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml
                 _fileKeyProvider?.Dispose();
                 _fileKeyProvider = null;
             }
+        }
+
+        /// <summary>Whether the file is as this program saved it, once its password is known.</summary>
+        private ConnectionListContent CheckMark(XmlElement root)
+        {
+            // Earlier formats have no mark and no encryption that would protect one.
+            if (_confVersion < 2.6) return ConnectionListContent.NotMarked;
+            string value = _decryptor.Decrypt(root.GetAttribute("Protected"));
+            using XmlNodeReader reader = new(root);
+            return ConnectionsFileMark.Check(value, reader);
         }
 
         /// <summary>False when the whole file is encrypted and was not decrypted.</summary>

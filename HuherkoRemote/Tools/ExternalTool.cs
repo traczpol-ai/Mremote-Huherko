@@ -137,6 +137,9 @@ namespace HuherkoRemote.Tools
                     return;
                 }
 
+                // Its arguments can contain the password and the server.
+                if (!ConnectionListTrust.Allow(startConnectionInfo)) return;
+
                 ConnectionInfo = PersonalLogins.WithRememberedLogin(ConnectionInfo);
                 if (TryIntegrate)
                     StartIntegrated();

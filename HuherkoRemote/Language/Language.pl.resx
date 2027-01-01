@@ -3830,6 +3830,38 @@ Jeśli go nie ustawisz, plik pozostanie bez zmian i nie zostanie otwarty.</value
   <data name="WindowsHelloWaiting" xml:space="preserve">
     <value>Potwierdź swoją tożsamość w Windows Hello.</value>
   </data>
+  <data name="ConnectionsFileChanged" xml:space="preserve">
+    <value>Plik {0} zmieniono poza Huherko Remote.</value>
+  </data>
+  <data name="ConnectionsFileChangedContent" xml:space="preserve">
+    <value>Nie zgadza się już z tym, co zapisano z Twoim hasłem głównym. Ktoś mógł wpisać inny serwer, który dostałby wtedy Twoje zapisane hasło.
+
+Jeśli plik zmieniono za Twoją wiedzą, przywrócono starszą kopię albo zapisała go wcześniejsza wersja, możesz mu zaufać. W przeciwnym razie otwórz go bez zaufania: wszystkie połączenia są na miejscu, ale przed użyciem każdego pojawi się pytanie. Nic nie zostanie usunięte.</value>
+  </data>
+  <data name="ConnectionsFileChangedImport" xml:space="preserve">
+    <value>Nie zgadza się już z tym, co zapisano z jego hasłem głównym. Ktoś mógł wpisać inny serwer, który dostałby wtedy zapisane hasło. Po imporcie nie da się już tego rozpoznać.</value>
+  </data>
+  <data name="ConnectionsFileImport" xml:space="preserve">
+    <value>Importuj mimo to</value>
+  </data>
+  <data name="ConnectionsFileAskEachTime" xml:space="preserve">
+    <value>Otwórz i pytaj przed każdym połączeniem</value>
+  </data>
+  <data name="ConnectionsFileTrust" xml:space="preserve">
+    <value>Zaufaj plikowi w obecnej postaci</value>
+  </data>
+  <data name="ConnectionFromChangedFileQuestion" xml:space="preserve">
+    <value>Użyć tego połączenia?</value>
+  </data>
+  <data name="ConnectionFromChangedFile" xml:space="preserve">
+    <value>Plik z połączeniem „{0}” zmieniono poza Huherko Remote. Sprawdź, dokąd trafi Twój login i co zostanie uruchomione:</value>
+  </data>
+  <data name="ConnectionFromChangedFileConnect" xml:space="preserve">
+    <value>Dane są poprawne, połącz</value>
+  </data>
+  <data name="ConnectionFromChangedFileRefused" xml:space="preserve">
+    <value>Połączenie anulowane: {0} pochodzi z pliku zmienionego poza Huherko Remote.</value>
+  </data>
   <data name="SshTunnelPortTaken" xml:space="preserve">
     <value>Połączenie z {0} przez tunel SSH {1} nie zostało otwarte, bo port lokalny {2} nie należy do tunelu. Tunel się zakończył albo portu używa inny program na tym komputerze. Nic nie wysłano. Spróbuj ponownie: za każdym razem wybierany jest inny port.</value>
   </data>
