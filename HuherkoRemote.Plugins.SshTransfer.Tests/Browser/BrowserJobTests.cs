@@ -170,13 +170,13 @@ public class BrowserJobTests
         Assert.That(report.Failures.Single(), Does.EndWith(Texts.TooDeep));
     }
 
-    [TestCase(OverwriteAnswer.Skip, "old", 0, 1)]
-    [TestCase(OverwriteAnswer.Overwrite, "new", 1, 0)]
-    public void AnExistingFileIsReplacedOnlyIfTheUserWantsIt(OverwriteAnswer answer, string expected, int done, int skipped)
+    [TestCase(nameof(OverwriteAnswer.Skip), "old", 0, 1)]
+    [TestCase(nameof(OverwriteAnswer.Overwrite), "new", 1, 0)]
+    public void AnExistingFileIsReplacedOnlyIfTheUserWantsIt(string answer, string expected, int done, int skipped)
     {
         string path = LocalFile("old", "a.txt");
         _remote.File("/a.txt", "new");
-        _prompts.Overwrite = answer;
+        _prompts.Overwrite = Enum.Parse<OverwriteAnswer>(answer);
 
         OperationReport report = Download(_remote.Entry("/a.txt"));
 
@@ -185,14 +185,14 @@ public class BrowserJobTests
         Assert.That((report.Done, report.Skipped), Is.EqualTo((done, skipped)));
     }
 
-    [TestCase(OverwriteAnswer.SkipAll, "old")]
-    [TestCase(OverwriteAnswer.OverwriteAll, "new")]
-    public void AnAnswerForAllFilesIsAskedOnce(OverwriteAnswer answer, string expected)
+    [TestCase(nameof(OverwriteAnswer.SkipAll), "old")]
+    [TestCase(nameof(OverwriteAnswer.OverwriteAll), "new")]
+    public void AnAnswerForAllFilesIsAskedOnce(string answer, string expected)
     {
         LocalFile("old", "a.txt");
         LocalFile("old", "b.txt");
         _remote.File("/a.txt", "new").File("/b.txt", "new");
-        _prompts.Overwrite = answer;
+        _prompts.Overwrite = Enum.Parse<OverwriteAnswer>(answer);
 
         Download(_remote.Entry("/a.txt"), _remote.Entry("/b.txt"));
 
@@ -323,13 +323,13 @@ public class BrowserJobTests
         Assert.That(report.Failed, Is.Zero);
     }
 
-    [TestCase("a.txt", OverwriteAnswer.Skip, "old")]
-    [TestCase("a.txt", OverwriteAnswer.Overwrite, "new")]
-    [TestCase("A.TXT", OverwriteAnswer.Skip, "old")]
-    public void AnExistingRemoteFileIsReplacedOnlyIfTheUserWantsIt(string existing, OverwriteAnswer answer, string expected)
+    [TestCase("a.txt", nameof(OverwriteAnswer.Skip), "old")]
+    [TestCase("a.txt", nameof(OverwriteAnswer.Overwrite), "new")]
+    [TestCase("A.TXT", nameof(OverwriteAnswer.Skip), "old")]
+    public void AnExistingRemoteFileIsReplacedOnlyIfTheUserWantsIt(string existing, string answer, string expected)
     {
         _remote.File("/" + existing, "old");
-        _prompts.Overwrite = answer;
+        _prompts.Overwrite = Enum.Parse<OverwriteAnswer>(answer);
 
         Upload("/", LocalFile("new", "a.txt"));
 

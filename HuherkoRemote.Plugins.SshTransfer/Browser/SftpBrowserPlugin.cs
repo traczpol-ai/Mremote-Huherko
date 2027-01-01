@@ -10,7 +10,7 @@ public sealed class SftpBrowserPlugin : IToolWindowPlugin
     private IPluginContext? _context;
     private SftpBrowserControl? _control;
 
-    public string Id => "mRp.SftpBrowser";
+    public string Id => "Huherko.SftpBrowser";
 
     public string DisplayName => Title;
 
@@ -18,7 +18,13 @@ public sealed class SftpBrowserPlugin : IToolWindowPlugin
 
     public Version MinimumHostVersion { get; } = new(1, 0, 0);
 
-    public ToolWindowRegistration ToolWindow => new()
+    public ToolWindowRegistration ToolWindow => CreateToolWindow();
+
+    private IPluginContext Context => _context ?? throw new InvalidOperationException("Plugin has not been initialized.");
+
+    private string Title => new BrowserTexts(Context.Resources.GetString).Title;
+
+    private ToolWindowRegistration CreateToolWindow() => new()
     {
         Icon = Context.Resources.GetImage("FolderClosed_16x"),
         MenuText = Title,
@@ -27,10 +33,6 @@ public sealed class SftpBrowserPlugin : IToolWindowPlugin
         SortOrder = 151,
         WindowTitle = Title,
     };
-
-    private IPluginContext Context => _context ?? throw new InvalidOperationException("Plugin has not been initialized.");
-
-    private string Title => new BrowserTexts(Context.Resources.GetString).Title;
 
     public void Initialize(IPluginContext context)
     {

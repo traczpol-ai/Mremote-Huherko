@@ -32,7 +32,7 @@ namespace HuherkoRemote.UI.Window
     public partial class ConnectionWindow : BaseWindow
     {
         internal const string SshTransferPluginId = "mRp.SshTransfer";
-        internal const string SftpBrowserPluginId = "mRp.SftpBrowser";
+        internal const string SftpBrowserPluginId = "Huherko.SftpBrowser";
 
         // A protocol reports its end from another thread, also while this window is closing
         private readonly UiThread _uiThread = new();

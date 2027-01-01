@@ -40,8 +40,8 @@ A plugin is not loaded if its ID is in the list of disabled plugins, if it needs
 
 Contains two plugins, which use the same code to connect:
 
-- `mRp.SshTransfer` uploads one file at a time over SCP or SFTP. The user documentation is in [ssh_file_transfer.rst](../HuherkoRemote.Documentation/user_interface/ssh_file_transfer.rst).
-- `mRp.SftpBrowser` shows the files of a server and downloads, uploads, renames and deletes them over SFTP. The user documentation is in [sftp_browser.rst](../HuherkoRemote.Documentation/user_interface/sftp_browser.rst). Its code is in the folder `Browser`. Names from the server are not trusted: `LocalName` decides which of them can be local files.
+- SSH File Transfer uploads one file at a time over SCP or SFTP. The user documentation is in [ssh_file_transfer.rst](../HuherkoRemote.Documentation/user_interface/ssh_file_transfer.rst).
+- SFTP Files (`Huherko.SftpBrowser`) shows the files of a server and downloads, uploads, renames and deletes them over SFTP. The user documentation is in [sftp_browser.rst](../HuherkoRemote.Documentation/user_interface/sftp_browser.rst). Its code is in the folder `Browser`. Names from the server are not trusted: `LocalName` decides which of them can be local files.
 
 - **Dependencies:** SSH.NET is a dependency of the app too and is in its `Assemblies` folder, so the plugin has no other files. Build both from the same sources, so that the versions match.
 - **Authentication:** user name and password only. There is no support for private keys, SSH agents or keyboard-interactive authentication.
