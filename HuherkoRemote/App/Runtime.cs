@@ -126,6 +126,8 @@ namespace HuherkoRemote.App
                     profile.Id,
                     new CryptoProviderFactoryFromSettings().Build(),
                     password);
+                // The password of the profile protects its connections, so it takes the place of a master password here too.
+                OptionPasswords.UseMasterPassword(password, MessageCollector);
                 return true;
             }
             catch (Exception ex)

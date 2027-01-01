@@ -1,9 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Linq;
 using System.Runtime.Versioning;
+using System.Security;
 using System.Security.Cryptography;
 using System.Text;
+using System.Threading;
 using HuherkoRemote.App;
 using HuherkoRemote.Messages;
 using HuherkoRemote.Resources.Language;
@@ -19,8 +22,9 @@ namespace HuherkoRemote.Security
     /// with DPAPI for the current Windows user, which suits user.config, kept per user and per
     /// machine anyway. The old form is still read: values saved by an earlier version, and the
     /// ones an administrator put in the registry before it could take them protected with DPAPI
-    /// for the machine. Portable builds keep the old form, since their settings travel with the
-    /// executable to other machines and users.
+    /// for the machine. The settings of portable builds travel with the executable to other machines
+    /// and users, so there the master password of the connection list protects them, see
+    /// <see cref="OptionPasswordKeys"/>. As long as no list is open, a new password is only kept in memory.
     /// </summary>
     [SupportedOSPlatform("windows")]
     public static class OptionPasswords
@@ -41,12 +45,55 @@ namespace HuherkoRemote.Security
         /// <summary>The registry values already reported in this session, so each is reported once.</summary>
         private static readonly HashSet<string> ReportedRegistryValues = new(StringComparer.Ordinal);
 
-        public static string Protect(string plainText) => Protect(plainText, Runtime.IsPortableEdition);
+        private const string KeyPrefix = "master:";
+
+        /// <summary>Stands for a password that is only in memory. In a later session it reads as none.</summary>
+        private const string SessionPrefix = "session:";
+
+        private static readonly Lock Gate = new();
+
+        /// <summary>The passwords of stored values that cannot be read, or not yet.</summary>
+        private static readonly Dictionary<string, string> InMemory = new(StringComparer.Ordinal);
+
+        // Of the open list. The keys are only derived from it when a password is there to be protected.
+        private static SecureString? _masterPassword;
+
+        /// <summary>Replaced by tests.</summary>
+        internal static Func<bool> IsPortable { get; set; } = () => Runtime.IsPortableEdition;
+
+        internal static OptionPasswordKeys Keys { get; set; } = NewKeys();
+
+        internal static OptionPasswordKeys NewKeys() => new(
+            () => Properties.OptionsSecurityPage.Default.OptionPasswordKeys,
+            value =>
+            {
+                Properties.OptionsSecurityPage.Default.OptionPasswordKeys = value;
+                Properties.OptionsSecurityPage.Default.Save();
+            });
+
+        /// <summary>As when the program starts, for tests.</summary>
+        internal static void ForgetSession()
+        {
+            lock (Gate)
+            {
+                InMemory.Clear();
+                _masterPassword = null;
+                Keys = NewKeys();
+            }
+        }
+
+        public static string Protect(string plainText) => Protect(plainText, IsPortable());
+
+        /// <param name="stored">
+        /// What the options hold now. If it cannot be read yet, a page shows no password, and saving that page must not delete it.
+        /// </param>
+        public static string Protect(string plainText, string stored) =>
+            string.IsNullOrEmpty(plainText) && IsLocked(stored) ? stored : Protect(plainText);
 
         internal static string Protect(string plainText, bool portable)
         {
             if (string.IsNullOrEmpty(plainText)) return "";
-            if (portable) return OldForm(plainText);
+            if (portable) return WithKey(plainText);
 
             try
             {
@@ -61,16 +108,132 @@ namespace HuherkoRemote.Security
             }
         }
 
+        private static string WithKey(string plainText)
+        {
+            lock (Gate)
+            {
+                if (!Keys.IsOpen && _masterPassword != null)
+                    Keys.Attach(_masterPassword.ConvertToUnsecureString());
+                if (Keys.IsOpen) return KeyPrefix + Keys.Protect(plainText);
+
+                string token = SessionPrefix + Guid.NewGuid().ToString("N");
+                InMemory[token] = plainText;
+                Runtime.MessageCollector.AddMessage(MessageClass.WarningMsg, Language.OptionPasswordOnlyInMemory);
+                return token;
+            }
+        }
+
+        /// <summary>Whether the value holds a password that only the master password of another list, or of one not yet open, can open.</summary>
+        public static bool IsLocked(string stored)
+        {
+            if (stored?.StartsWith(KeyPrefix, StringComparison.Ordinal) != true) return false;
+            lock (Gate)
+                return !InMemory.ContainsKey(stored) && !Keys.CanOpen(stored[KeyPrefix.Length..]);
+        }
+
+        /// <summary>For a password that is needed to open the list: tries its master password.</summary>
+        internal static bool Unlock(string stored, SecureString masterPassword)
+        {
+            lock (Gate)
+                Keys.Open(masterPassword.ConvertToUnsecureString());
+            return !IsLocked(stored);
+        }
+
+        /// <summary>The user typed the password, because the stored one cannot be read.</summary>
+        internal static void UseInThisSession(string stored, string plainText)
+        {
+            lock (Gate)
+                InMemory[stored] = plainText;
+        }
+
+        /// <summary>
+        /// A list was opened. Its master password protects the passwords in the options from now on, also those that were
+        /// stored under the public key or are only in memory. Never throws.
+        /// </summary>
+        internal static void UseMasterPassword(SecureString masterPassword, MessageCollector messageCollector)
+        {
+            if (!IsPortable()) return;
+
+            try
+            {
+                lock (Gate)
+                {
+                    // A shared list is loaded again after each change of another user. The derivation of the key is slow on purpose.
+                    bool isKnown = Keys.IsOpen && _masterPassword?.ConvertToUnsecureString() == masterPassword.ConvertToUnsecureString();
+                    _masterPassword = masterPassword.Copy();
+                    if (!isKnown && Keys.IsEmpty && StoredPasswords().All(stored => string.IsNullOrEmpty((string)stored.Settings[stored.Name]))) return;
+                    if (!isKnown) Keys.Attach(masterPassword.ConvertToUnsecureString());
+                }
+
+                bool isLocked = false;
+                foreach ((ApplicationSettingsBase settings, string name) in StoredPasswords())
+                {
+                    string stored = (string)settings[name];
+                    SaveIfChanged(settings, name, MoveToKey(stored));
+                    isLocked |= IsLocked(stored);
+                }
+
+                if (isLocked) messageCollector.AddMessage(MessageClass.WarningMsg, Language.OptionPasswordsOfAnotherList);
+            }
+            catch (Exception ex)
+            {
+                messageCollector.AddExceptionMessage("Protecting the passwords kept in the options failed", ex);
+            }
+        }
+
+        /// <summary>The master password of the open list is changed.</summary>
+        internal static void ChangeMasterPassword(SecureString former, SecureString masterPassword)
+        {
+            if (!IsPortable()) return;
+            lock (Gate)
+            {
+                if (!Keys.IsEmpty) Keys.Replace(former.ConvertToUnsecureString(), masterPassword.ConvertToUnsecureString());
+                _masterPassword = masterPassword.Copy();
+            }
+        }
+
+        private static string MoveToKey(string stored)
+        {
+            // Protected for a Windows user or a computer, for example by an administrator, or under a key already
+            if (string.IsNullOrEmpty(stored) || IsProtected(stored) || IsProtectedForAComputer(stored) || IsLocked(stored)) return stored;
+            lock (Gate)
+                if (stored.StartsWith(KeyPrefix, StringComparison.Ordinal) && !InMemory.ContainsKey(stored)) return stored;
+
+            try
+            {
+                return Protect(Unprotect(stored), portable: true);
+            }
+            catch (EncryptionException)
+            {
+                // Not readable as the old form either: left for whoever reads it to report.
+                return stored;
+            }
+        }
+
+        private static (ApplicationSettingsBase Settings, string Name)[] StoredPasswords() =>
+        [
+            (Properties.OptionsDBsPage.Default, nameof(Properties.OptionsDBsPage.SQLPass)),
+            (Properties.OptionsUpdatesPage.Default, nameof(Properties.OptionsUpdatesPage.UpdateProxyAuthPass)),
+            (Properties.OptionsCredentialsPage.Default, nameof(Properties.OptionsCredentialsPage.DefaultPassword))
+        ];
+
         private static string OldForm(string plainText) =>
             new LegacyRijndaelCryptographyProvider().Encrypt(plainText, Runtime.EncryptionKey);
 
         /// <summary>
-        /// The password in clear. A value protected for another user or on another machine reads
-        /// as no password at all; a value in the old form that cannot be decrypted throws, as before.
+        /// The password in clear. A value protected for another user, on another machine or by a list that is not
+        /// open reads as no password at all; a value in the old form that cannot be decrypted throws, as before.
         /// </summary>
         public static string Unprotect(string stored)
         {
             if (string.IsNullOrEmpty(stored)) return "";
+            lock (Gate)
+            {
+                if (InMemory.TryGetValue(stored, out string? typed)) return typed;
+                if (stored.StartsWith(KeyPrefix, StringComparison.Ordinal)) return Keys.Unprotect(stored[KeyPrefix.Length..]) ?? "";
+                if (stored.StartsWith(SessionPrefix, StringComparison.Ordinal)) return "";
+            }
+
             if (IsProtectedForAComputer(stored))
                 return UnprotectDpapi(stored.Substring(ComputerDpapiPrefix.Length), RegistryEntropy, DataProtectionScope.LocalMachine);
             if (!IsProtected(stored)) return new LegacyRijndaelCryptographyProvider().Decrypt(stored, Runtime.EncryptionKey);
@@ -186,18 +349,13 @@ namespace HuherkoRemote.Security
         /// </summary>
         public static void ProtectStoredPasswords(MessageCollector messageCollector)
         {
-            if (Runtime.IsPortableEdition) return;
+            // There, this waits for the master password.
+            if (IsPortable()) return;
 
             try
             {
-                string sql = Reprotect(Properties.OptionsDBsPage.Default.SQLPass);
-                SaveIfChanged(Properties.OptionsDBsPage.Default, nameof(Properties.OptionsDBsPage.SQLPass), sql);
-
-                string proxy = Reprotect(Properties.OptionsUpdatesPage.Default.UpdateProxyAuthPass);
-                SaveIfChanged(Properties.OptionsUpdatesPage.Default, nameof(Properties.OptionsUpdatesPage.UpdateProxyAuthPass), proxy);
-
-                string credentials = Reprotect(Properties.OptionsCredentialsPage.Default.DefaultPassword);
-                SaveIfChanged(Properties.OptionsCredentialsPage.Default, nameof(Properties.OptionsCredentialsPage.DefaultPassword), credentials);
+                foreach ((ApplicationSettingsBase settings, string name) in StoredPasswords())
+                    SaveIfChanged(settings, name, Reprotect((string)settings[name]));
             }
             catch (Exception ex)
             {

@@ -4067,4 +4067,16 @@ If you do not set one, the file stays as it is and is not opened.</value>
   <data name="WindowsHelloWaiting" xml:space="preserve">
     <value>Confirm with Windows Hello that it is you.</value>
   </data>
+  <data name="OptionPasswordOnlyInMemory" xml:space="preserve">
+    <value>The password in the options is only kept until the program ends. In the portable edition the master password of the connection list protects it, so open a list with a master password first and save the options again.</value>
+  </data>
+  <data name="OptionPasswordsOfAnotherList" xml:space="preserve">
+    <value>Passwords in the options are protected by the master password of another connection list. Open that list once to use them with this one too, or enter them again in the options.</value>
+  </data>
+  <data name="DatabaseLoginNeeded" xml:space="preserve">
+    <value>The database needs the password of its login.</value>
+  </data>
+  <data name="DatabaseLoginOf" xml:space="preserve">
+    <value>login {0} of {1}</value>
+  </data>
 </root>

@@ -18,6 +18,7 @@ internal sealed class FakeMasterPasswordWindows : IMasterPasswordWindows
     public string Copy { get; private set; }
 
     public SecureString AskExisting(ConnectionListIdentity list) => Next("existing");
+    public SecureString AskDatabaseLogin(ConnectionListIdentity list, string user) => Next("login");
     public SecureString AskNew(ConnectionListIdentity list, bool isNewList) => Next(isNewList ? "new list" : "new");
     public SecureString AskChanged(ConnectionListIdentity list) => Next("changed");
     public void RefuseDefault() => Shown.Add("default refused");

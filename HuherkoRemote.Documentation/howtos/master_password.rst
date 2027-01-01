@@ -60,6 +60,19 @@ This keeps others from using the program on your unlocked computer. It does not 
 exit it if you need that. A window of a full-screen remote desktop connection may stay visible, but cannot be used until you have
 unlocked the program.
 
+Passwords in the options
+========================
+The options hold passwords too: the login of the database, of the update proxy and of the default credentials. The installed edition protects
+them with DPAPI for your Windows account. The portable edition has no account to rely on, so there the master password protects them:
+
+- They are encrypted with a random key, and the key with the master password of the list that is open. Passwords from earlier versions, which
+  everybody could decrypt, are converted when you open a list.
+- With a database, Huherko Remote asks for the master password before it connects, because the login is protected by it. If the master password
+  was changed by somebody else in the meantime, cancel the question and type the password of the login.
+- If you work with several lists, open the other one in the same session once. From then on both master passwords open the passwords.
+- Without a master password, that is before a list is open, a password in the options is only kept until the program ends. A message says so.
+- Earlier versions cannot read these passwords. After going back to one, enter them again.
+
 User profiles and DPAPI
 =======================
 - The connections of a user profile are encrypted with the password of the profile, which is asked for at the start. There is no
