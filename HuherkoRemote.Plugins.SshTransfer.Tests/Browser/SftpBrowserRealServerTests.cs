@@ -158,7 +158,8 @@ public class SftpBrowserRealServerTests
     [Test]
     public void OfALinkOnlyTheLinkIsRenamedAndDeleted()
     {
-        Upload(LocalFile("keep/file", 10));
+        LocalFile("keep/file", 10);
+        Upload(_temp.File("keep"));
         string target = Entry("keep").FullPath;
         CreateLink("link", "keep", target);
         RemoteEntry link = Entry("link");
