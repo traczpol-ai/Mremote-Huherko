@@ -2,10 +2,15 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
+using Org.BouncyCastle.Crypto;
+using Org.BouncyCastle.Crypto.Parameters;
+using Org.BouncyCastle.Security;
 using Renci.SshNet;
 using Renci.SshNet.Common;
+using Renci.SshNet.Security;
 
 namespace HuherkoRemote.Plugins.SshTransfer.Login;
 
@@ -94,8 +99,35 @@ internal sealed class LoginPreparer(IPassphrasePrompt prompt, IReadOnlyList<ISsh
 
     private static PrivateKeyFile Open(byte[] content, string? passphrase)
     {
+        if (ReadEd25519InPkcs8(Encoding.UTF8.GetString(content), passphrase) is { } key)
+        {
+            return new PrivateKeyFile(key);
+        }
+
         using MemoryStream stream = new(content);
         return new PrivateKeyFile(stream, passphrase);
+    }
+
+    /// <summary>
+    /// SSH.NET 2026.0.1 takes the header inside an Ed25519 key in PKCS#8 format, which 1Password exports, for a part of the key,
+    /// and the server then refuses it.
+    /// </summary>
+    private static ED25519Key? ReadEd25519InPkcs8(string text, string? passphrase)
+    {
+        if (!PemEncoding.TryFind(text, out PemFields fields))
+        {
+            return null;
+        }
+
+        byte[] data = Convert.FromBase64String(text[fields.Base64Data]);
+        AsymmetricKeyParameter? key = text[fields.Label] switch
+        {
+            "PRIVATE KEY" => PrivateKeyFactory.CreateKey(data),
+            "ENCRYPTED PRIVATE KEY" => PrivateKeyFactory.DecryptKey((passphrase ?? string.Empty).ToCharArray(), data),
+            _ => null,
+        };
+        Array.Clear(data);
+        return key is Ed25519PrivateKeyParameters ed25519 ? new ED25519Key(ed25519.GetEncoded()) : null;
     }
 
     private static PrivateKeyFile? TryOpen(byte[] content, string passphrase)
