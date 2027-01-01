@@ -324,7 +324,7 @@ namespace HuherkoRemote.Credential.Personal
         private static bool NeedsLogin(ConnectionInfo info, PersonalLoginKind kind) =>
             kind == PersonalLoginKind.Gateway || info.Protocol switch
             {
-                ProtocolType.RDP => !info.UseRestrictedAdmin && !info.UseRCG,
+                ProtocolType.RDP => !info.UseRestrictedAdmin && !info.UseRCG && !info.UseEntraSso,
                 ProtocolType.SSH1 or ProtocolType.SSH2 or ProtocolType.VNC or ProtocolType.ARD or ProtocolType.PowerShell or ProtocolType.AnyDesk
                     or ProtocolType.WinBox => true,
                 _ => false

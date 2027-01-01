@@ -223,9 +223,11 @@
     <xs:attribute name="EC2InstanceId" type="xs:string" use="optional" />
     <xs:attribute name="EC2Region" type="xs:string" use="optional" />
     <xs:attribute name="UseRCG" type="xs:boolean" use="optional" />
+    <xs:attribute name="UseEntraSso" type="xs:boolean" use="optional" />
     <xs:attribute name="UseRestrictedAdmin" type="xs:boolean" use="optional" />
     <xs:attribute name="UseRedirectionServerName" type="xs:boolean" use="required" />
     <xs:attribute name="InheritUseRCG" type="xs:boolean" use="optional" />
+    <xs:attribute name="InheritUseEntraSso" type="xs:boolean" use="optional" />
     <xs:attribute name="InheritUseRestrictedAdmin" type="xs:boolean" use="optional" />
     <xs:attribute name="InheritUseRedirectionServerName" type="xs:boolean" use="optional" />
 

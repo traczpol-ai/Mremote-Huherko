@@ -255,6 +255,7 @@ namespace HuherkoRemote.Tests.UI.Window.ConfigWindowTests
                         nameof(ConnectionInfo.UseCredSsp),
                         nameof(ConnectionInfo.UseRestrictedAdmin),
                         nameof(ConnectionInfo.UseRCG),
+                        nameof(ConnectionInfo.UseEntraSso),
                         nameof(ConnectionInfo.UseRedirectionServerName),
                         nameof(ConnectionInfo.RDGatewayUsageMethod),
                         nameof(ConnectionInfo.Resolution),

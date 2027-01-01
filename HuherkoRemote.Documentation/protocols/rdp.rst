@@ -32,6 +32,8 @@ RDP 6
 	  - Load balancing information can be provided to load balancing routers to route RDP connection requests.
 	* - Use CredSSP
 	  - Allows you to user Credential Security Support Provider (CredSSP) for authentication if it is available.
+	* - Log In with Microsoft Entra
+	  - Log in with a Microsoft Entra account, as with "Use a web account to sign in to the remote computer" in Remote Desktop Connection. See :ref:`rdp-entra`.
 	* - Use Gateway
 	  - Specify whether you would like to use an RD Gateway server. Possible values are ``Never``, ``Always``, ``Detect``
 	* - Gateway Hostname
@@ -154,3 +156,24 @@ Shift/Ctrl combinations still behave differently on the latest build, compare
 the same shortcut in Microsoft's Remote Desktop client with the same keyboard
 redirection setting, and report the exact shortcut, local/remote Windows
 versions, keyboard layouts, and Huherko Remote version.
+
+
+.. _rdp-entra:
+
+Logging in with Microsoft Entra
+===============================
+
+With **Log In with Microsoft Entra**, Windows asks for the account in a window of its own, with multi-factor authentication if your
+organization requires it, or uses the account that is already signed in. The username, the password and the password vault of the
+connection are not used. An RD Gateway still uses its own settings.
+
+- The remote computer must be joined to Microsoft Entra, also as a hybrid join.
+- Enter its name as it is in Microsoft Entra. An IP address and an SSH tunnel do not work.
+- Both computers need Windows 11, Windows Server 2022 or later, or Windows 10 20H2 or later, with the updates of October 2022.
+
+If Windows on your computer is too old, Huherko Remote says so and does not connect. It does not fall back to the password.
+The option uses CredSSP, and warns about a server that cannot be verified even if the connection says to always connect. It takes the
+place of Restricted Admin and Remote Credential Guard. If the first attempt fails while you are still logging in, Huherko Remote tries
+once more on its own.
+
+Files of Remote Desktop Connection (``.rdp``) with ``enablerdsaadauth:i:1`` are imported with this option.

@@ -732,6 +732,8 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml
                     connectionInfo.Inheritance.Color = xmlnode.GetAttributeAsBool("InheritColor");
                     connectionInfo.RedirectWebAuthn = xmlnode.GetAttributeAsBool("RedirectWebAuthn");
                     connectionInfo.Inheritance.RedirectWebAuthn = xmlnode.GetAttributeAsBool("InheritRedirectWebAuthn");
+                    connectionInfo.UseEntraSso = xmlnode.GetAttributeAsBool("UseEntraSso");
+                    connectionInfo.Inheritance.UseEntraSso = xmlnode.GetAttributeAsBool("InheritUseEntraSso");
                 }
 
                 // Missing from files saved before the option existed, whatever their version: keep the type

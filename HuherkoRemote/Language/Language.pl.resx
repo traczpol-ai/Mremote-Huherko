@@ -1377,6 +1377,9 @@ Jeśli napotkasz na taki błąd, należy utworzyć nowy plik połączenia!</valu
   <data name="PropertyDescriptionUseRCG" xml:space="preserve">
     <value>Użyj Zdalnej Ochrony Poświadczeń, aby tunelować autoryzację w miejscu docelowym z powrotem do źródła za pośrednictwem kanału RDP.</value>
   </data>
+  <data name="PropertyDescriptionUseEntraSso" xml:space="preserve">
+    <value>Logowanie kontem Microsoft Entra, jak „Użyj konta internetowego do zalogowania się na komputerze zdalnym” w Podłączaniu pulpitu zdalnego. Windows pyta o konto albo bierze to, które już ma; nazwa użytkownika i hasło z tego połączenia nie są używane. Komputer zdalny musi być dołączony do Microsoft Entra i podany z nazwy, a nie adresem IP. Na obu komputerach potrzebny jest Windows 10 20H2 lub nowszy z aktualizacjami z października 2022. Zastępuje ograniczony tryb administratora i zdalną ochronę poświadczeń.</value>
+  </data>
   <data name="PropertyDescriptionUseRedirectionServerName" xml:space="preserve">
     <value>Użyj nazwy serwera przekierowania zamiast nazwy hosta połączenia dla połączeń RDP.</value>
   </data>
@@ -1533,6 +1536,12 @@ Jeśli napotkasz na taki błąd, należy utworzyć nowy plik połączenia!</valu
   <data name="RdpGatewayUsername" xml:space="preserve">
     <value>Użytkownik bramy RDP</value>
   </data>
+  <data name="RdpEntraNeedsName" xml:space="preserve">
+    <value>Logowanie kontem Microsoft Entra wymaga nazwy komputera zdalnego takiej jak w Microsoft Entra. Nie działa z adresem IP ani przez tunel SSH.</value>
+  </data>
+  <data name="RdpEntraNotSupported" xml:space="preserve">
+    <value>Windows na tym komputerze nie umie logować do komputerów zdalnych kontem Microsoft Entra, więc nie połączono. Potrzebny jest Windows 10 20H2 lub nowszy z aktualizacjami z października 2022. Aby połączyć się nazwą użytkownika i hasłem, wyłącz w połączeniu „Logowanie kontem Microsoft Entra”.</value>
+  </data>
   <data name="DiskDrives" xml:space="preserve">
     <value>Dyski</value>
   </data>
@@ -1574,6 +1583,9 @@ Jeśli napotkasz na taki błąd, należy utworzyć nowy plik połączenia!</valu
   </data>
   <data name="UseRCG" xml:space="preserve">
     <value>Użyj Zdalnej Ochrony Poświadczeń</value>
+  </data>
+  <data name="UseEntraSso" xml:space="preserve">
+    <value>Logowanie kontem Microsoft Entra</value>
   </data>
   <data name="UseRedirectionServerName" xml:space="preserve">
     <value>Użyj nazwy serwera przekierowania</value>

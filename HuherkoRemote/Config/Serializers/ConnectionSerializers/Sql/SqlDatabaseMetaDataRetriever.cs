@@ -91,6 +91,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
         {
             SqlVersion331To332Upgrader.AddMissingColumns(databaseConnector);
             SqlVersion332To333Upgrader.AddMissingColumns(databaseConnector);
+            SqlVersion333To334Upgrader.AddMissingColumns(databaseConnector);
         }
 
         /// <summary>Whether tblCons is recent enough for <see cref="AddMissingColumns"/>, for the case that tblRoot does not say it.</summary>
@@ -457,6 +458,8 @@ CREATE TABLE [dbo].[tblCons] (
     [InheritVNCRedirectClipboard] bit NULL,
     [UserFields] varchar(max) NULL,
     [InheritUserFields] bit NOT NULL DEFAULT 0,
+    [UseEntraSso] bit NULL,
+    [InheritUseEntraSso] bit NOT NULL DEFAULT 0,
 ) ON [PRIMARY]
 
 if object_id(N'[dbo].[tblRoot]') is null
@@ -700,6 +703,8 @@ CREATE TABLE IF NOT EXISTS `tblCons` (
     `InheritVNCRedirectClipboard` tinyint DEFAULT NULL,
     `UserFields` longtext,
     `InheritUserFields` tinyint NOT NULL DEFAULT 0,
+    `UseEntraSso` tinyint DEFAULT NULL,
+    `InheritUseEntraSso` tinyint NOT NULL DEFAULT 0,
     PRIMARY KEY (`ConstantID`),
     UNIQUE KEY `ID_UNIQUE` (`ID`),
     UNIQUE KEY `ConstantID_UNIQUE` (`ConstantID`)

@@ -280,6 +280,9 @@ public class PersonalLoginsTests
         _connection.Protocol = ProtocolType.RDP;
         _connection.UseRCG = true;
         Assert.That(Resolve(_connection, out _), Is.True);
+        _connection.UseRCG = false;
+        _connection.UseEntraSso = true;
+        Assert.That(Resolve(_connection, out _), Is.True);
         Assert.That(_user.Questions, Is.Empty);
     }
 

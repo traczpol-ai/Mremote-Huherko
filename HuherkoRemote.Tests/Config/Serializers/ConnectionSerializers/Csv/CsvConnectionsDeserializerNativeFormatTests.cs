@@ -211,6 +211,7 @@ namespace HuherkoRemote.Tests.Config.Serializers.ConnectionSerializers.Csv
                 UseCredSsp = true,
                 UseRestrictedAdmin = true,
                 UseRCG = true,
+                UseEntraSso = true,
                 UseVmId = false,
                 UseEnhancedMode = false,
                 RenderingEngine = HTTPBase.RenderingEngine.EdgeChromium,

@@ -114,6 +114,27 @@ public class XmlConnectionsRoundTripTests
 
     [Test]
     [Apartment(ApartmentState.STA)]
+    public void TheEntraLoginAndItsInheritanceAreLoadedBack([Values] bool isFromEarlierVersion)
+    {
+        _connection.Parent.UseEntraSso = true;
+        ConnectionInfo inheriting = _connection.Parent.Children.Single(connection => connection.Name == "con2");
+        inheriting.Inheritance.UseEntraSso = true;
+        var xml = SecureXmlHelper.LoadXmlFromString(SaveLikeTheApp());
+        if (isFromEarlierVersion)
+            foreach (System.Xml.XmlElement node in xml.SelectNodes("//Node"))
+            {
+                node.RemoveAttribute("UseEntraSso");
+                node.RemoveAttribute("InheritUseEntraSso");
+            }
+
+        ConnectionTreeModel loaded = new XmlConnectionsDeserializer(() => _root.PasswordString.ConvertToSecureString()).Deserialize(xml.OuterXml);
+
+        Assert.That(loaded.GetRecursiveChildList().Where(node => node.UseEntraSso).Select(node => node.Name),
+                    Is.EquivalentTo(isFromEarlierVersion ? [] : new[] { "folder", "con2" }));
+    }
+
+    [Test]
+    [Apartment(ApartmentState.STA)]
     public void FileWithoutRedirectWebAuthnAttributesLoadsWithItDisabled()
     {
         // A 2.9 file written before the attribute existed has neither attribute.

@@ -165,6 +165,8 @@ public class DataTableSerializerTests
     [TestCase("InheritEnvironmentTags")]
     [TestCase("UserFields")]
     [TestCase("InheritUserFields")]
+    [TestCase("UseEntraSso")]
+    [TestCase("InheritUseEntraSso")]
     [TestCase("RDGatewayExternalCredentialProvider")]
     [TestCase("RDGatewayUserViaAPI")]
     public void SerializingSucceedsWhenTheDatabaseLacksAColumn(string missingColumn)
