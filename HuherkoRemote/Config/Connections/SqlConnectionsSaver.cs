@@ -95,11 +95,26 @@ namespace HuherkoRemote.Config.Connections
                     bool isSameKey = current != null && SqlCryptographyProvider.IsKeyOf(current, cryptoProvider, key);
                     if (ExpectedKey != null && current != null && !SqlCryptographyProvider.IsKeyOf(current, cryptoProvider, ExpectedKey))
                         throw new MasterPasswordRequiredException(Language.ErrorSqlMasterPasswordSetByOther);
+                    ICryptographyProvider storedProvider = cryptoProvider;
                     // A new master password gets a new salt. A list with the encryption of earlier versions keeps it.
                     if (current != null && !isSameKey && !current.HasEarlierEncryption)
                         cryptoProvider = SqlCryptographyProvider.CreateNew();
 
-                    UpdateConnectionsTable(rootTreeNode, dbConnector, transaction, cryptoProvider, key, isSameKey);
+                    UpdateConnectionsTable(rootTreeNode, dbConnector, transaction, cryptoProvider, key, isSameKey, ExpectedKey == null ? null : IsUnreadable);
+
+                    bool IsUnreadable(string stored, string constantId, string column)
+                    {
+                        try
+                        {
+                            SqlCryptographyProvider.DecryptSecret(storedProvider, stored, ExpectedKey, constantId, column);
+                            return false;
+                        }
+                        catch (EncryptionException)
+                        {
+                            return true;
+                        }
+                    }
+
                     // Last, because other clients cannot even look for a table that is being truncated until the commit.
                     metaDataRetriever.WriteDatabaseMetaData(rootTreeNode, dbConnector, cryptoProvider, transaction);
                     UpdateUpdatesTable(dbConnector, transaction);
@@ -141,12 +156,12 @@ namespace HuherkoRemote.Config.Connections
         }
 
         private void UpdateConnectionsTable(RootNodeInfo rootTreeNode, IDatabaseConnector databaseConnector, DbTransaction transaction,
-                                            ICryptographyProvider cryptoProvider, SecureString key, bool isSameKey)
+                                            ICryptographyProvider cryptoProvider, SecureString key, bool isSameKey, Func<string, string, string, bool> isUnreadable)
         {
             SqlDataProvider dataProvider = new(databaseConnector);
             DataTable currentDataTable = dataProvider.Load(transaction);
 
-            DataTableSerializer serializer = new(_saveFilter, cryptoProvider, key, rootTreeNode.PersonalLoginsDatabaseId != null) { HasStoredSecretsOfThisKey = isSameKey };
+            DataTableSerializer serializer = new(_saveFilter, cryptoProvider, key, rootTreeNode.PersonalLoginsDatabaseId != null) { HasStoredSecretsOfThisKey = isSameKey, IsUnreadable = isUnreadable };
             serializer.SetSourceDataTable(currentDataTable);
 
             DataTable dataTable = serializer.Serialize(rootTreeNode);
