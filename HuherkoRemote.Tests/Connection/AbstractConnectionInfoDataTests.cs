@@ -555,7 +555,7 @@ public class AbstractConnectionInfoDataTests
     {
         var wasCalled = false;
         _testAbstractConnectionInfoData.PropertyChanged += (sender, args) => wasCalled = true;
-        _testAbstractConnectionInfoData.VNCRedirectClipboard = !_testAbstractConnectionInfoData.VNCRedirectClipboard;
+        _testAbstractConnectionInfoData.VNCRedirectClipboard = true;
         Assert.That(wasCalled, Is.True);
     }
 }
