@@ -2371,6 +2371,60 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Connection Search.
+        /// </summary>
+        internal static string ConnectionSearch {
+            get {
+                return ResourceManager.GetString("ConnectionSearch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Found: {0}.
+        /// </summary>
+        internal static string ConnectionSearchCount {
+            get {
+                return ResourceManager.GetString("ConnectionSearchCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Folder.
+        /// </summary>
+        internal static string ConnectionSearchFolder {
+            get {
+                return ResourceManager.GetString("ConnectionSearchFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Name, address, description or folder.
+        /// </summary>
+        internal static string ConnectionSearchPrompt {
+            get {
+                return ResourceManager.GetString("ConnectionSearchPrompt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show in the Connections window.
+        /// </summary>
+        internal static string ConnectionSearchShowInTree {
+            get {
+                return ResourceManager.GetString("ConnectionSearchShowInTree", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The first {0} of {1}. Type more to find the others..
+        /// </summary>
+        internal static string ConnectionSearchTooMany {
+            get {
+                return ResourceManager.GetString("ConnectionSearchTooMany", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Daily.
         /// </summary>
         internal static string ConnectionsBackupFrequencyDaily {

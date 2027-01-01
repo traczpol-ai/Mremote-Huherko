@@ -362,6 +362,23 @@ namespace HuherkoRemote.UI.Window
             ConnectionTree.EnsureModelVisible(connectionInfo);
         }
 
+        /// <summary>Opens this window if necessary and selects the connection, also if the search text has hidden it.</summary>
+        internal void ShowConnection(ConnectionInfo connectionInfo)
+        {
+            Show(DockPanel ?? FrmMain.Default.pnlDock);
+            if (DockPanel != null && DockState is DockState.DockLeftAutoHide or DockState.DockRightAutoHide or DockState.DockTopAutoHide or DockState.DockBottomAutoHide)
+                DockPanel.ActiveAutoHideContent = this;
+            Activate();
+            JumpToNode(connectionInfo);
+            if (ConnectionTree.SelectedNode != connectionInfo)
+            {
+                ConnectionTree.RemoveFilter();
+                JumpToNode(connectionInfo);
+            }
+
+            ConnectionTree.Focus();
+        }
+
         private void ExpandParentsRecursive(ConnectionInfo connectionInfo)
         {
             while (true)

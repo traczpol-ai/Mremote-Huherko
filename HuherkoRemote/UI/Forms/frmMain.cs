@@ -364,6 +364,7 @@ namespace HuherkoRemote.UI.Forms
             AppWindows.TreeForm?.RefreshUiLanguage();
             AppWindows.ConfigForm?.RefreshUiLanguage();
             AppWindows.ErrorsForm?.RefreshUiLanguage();
+            AppWindows.ExistingSearchForm?.RefreshUiLanguage();
             AppWindows.UpdateForm?.RefreshUiLanguage();
             AppWindows.OptionsFormWindow?.RefreshUiLanguage();
             Runtime.NotificationAreaIcon?.RefreshUiLanguage();
@@ -1006,6 +1007,8 @@ namespace HuherkoRemote.UI.Forms
             AppWindows.ConfigForm.Activate();
             AppWindows.ErrorsForm.Show(pnlDock, DockState.DockBottomAutoHide);
             viewMenu._mMenViewErrorsAndInfos.Checked = true;
+            if (AppWindows.ExistingSearchForm is { DockPanel: not null } searchForm)
+                searchForm.Hide();
 
             ShowFileMenu();
 
