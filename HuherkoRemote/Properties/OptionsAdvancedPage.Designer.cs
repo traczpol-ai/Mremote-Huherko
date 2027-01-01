@@ -166,5 +166,29 @@ namespace HuherkoRemote.Properties {
                 this["ConfirmSessionLogOff"] = value;
             }
         }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string WinBoxPath {
+            get {
+                return ((string)(this["WinBoxPath"]));
+            }
+            set {
+                this["WinBoxPath"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int WinBoxPasswordUse {
+            get {
+                return ((int)(this["WinBoxPasswordUse"]));
+            }
+            set {
+                this["WinBoxPasswordUse"] = value;
+            }
+        }
     }
 }

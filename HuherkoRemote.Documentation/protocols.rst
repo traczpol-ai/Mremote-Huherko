@@ -9,4 +9,5 @@ Huherko Remote supports several remote connection protocols. See each page for m
 
    protocols/anydesk.rst
    protocols/rdp.rst
+   protocols/winbox.rst
    

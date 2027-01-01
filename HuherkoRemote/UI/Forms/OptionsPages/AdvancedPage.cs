@@ -8,6 +8,7 @@ using HuherkoRemote.App;
 using HuherkoRemote.App.Info;
 using HuherkoRemote.Config.Putty;
 using HuherkoRemote.Connection.Protocol;
+using HuherkoRemote.Connection.Protocol.WinBox;
 using HuherkoRemote.Container;
 using HuherkoRemote.Properties;
 using HuherkoRemote.Tools;
@@ -59,6 +60,14 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             chkUseUserProfiles.Text = Language.UseUserProfiles;
             chkConfirmSessionLogOff.Text = Language.AskBeforeLogOff;
             lblUVNCSCPort.Text = Language.UltraVNCSCListeningPort;
+            lblWinBoxPath.Text = Language.WinBoxProgram;
+            btnBrowseWinBoxPath.Text = Language._Browse;
+            lblWinBoxPassword.Text = Language.WinBoxPassword;
+            // In the order of WinBoxPasswordUse
+            int passwordUse = cboWinBoxPassword.SelectedIndex;
+            cboWinBoxPassword.Items.Clear();
+            cboWinBoxPassword.Items.AddRange([Language.WinBoxPasswordAsk, Language.WinBoxPasswordCommandLine, Language.WinBoxPasswordType]);
+            cboWinBoxPassword.SelectedIndex = passwordUse;
         }
 
         public override void LoadSettings()
@@ -81,6 +90,10 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             // Unticked by "Don't ask again" in the log off confirmation; ticking it again
             // brings the confirmation (and its "Don't ask again" choice) back.
             chkConfirmSessionLogOff.Checked = Properties.OptionsAdvancedPage.Default.ConfirmSessionLogOff;
+
+            txtWinBoxPath.Text = Properties.OptionsAdvancedPage.Default.WinBoxPath;
+            int passwordUse = Properties.OptionsAdvancedPage.Default.WinBoxPasswordUse;
+            cboWinBoxPassword.SelectedIndex = Enum.IsDefined((WinBoxPasswordUse)passwordUse) ? passwordUse : (int)WinBoxPasswordUse.Ask;
         }
 
         public override void SaveSettings()
@@ -126,6 +139,8 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             Properties.OptionsAdvancedPage.Default.UVNCSCPort = (int)numUVNCSCPort.Value;
             Properties.OptionsAdvancedPage.Default.UseUserProfiles = chkUseUserProfiles.Checked;
             Properties.OptionsAdvancedPage.Default.ConfirmSessionLogOff = chkConfirmSessionLogOff.Checked;
+            Properties.OptionsAdvancedPage.Default.WinBoxPath = txtWinBoxPath.Text.Trim();
+            Properties.OptionsAdvancedPage.Default.WinBoxPasswordUse = Math.Max(cboWinBoxPassword.SelectedIndex, (int)WinBoxPasswordUse.Ask);
         }
 
         #endregion
@@ -160,6 +175,15 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
                 txtCustomPuttyPath.Text = openFileDialog.FileName;
                 SetPuttyLaunchButtonEnabled();
             }
+        }
+
+        private void btnBrowseWinBoxPath_Click(object sender, EventArgs e)
+        {
+            using OpenFileDialog openFileDialog = new()
+            {
+                Filter = $@"{Language.FilterApplication}|*.exe", CheckFileExists = true, RestoreDirectory = true
+            };
+            if (openFileDialog.ShowDialog() == DialogResult.OK) txtWinBoxPath.Text = openFileDialog.FileName;
         }
 
         private void btnLaunchPutty_Click(object sender, EventArgs e)
