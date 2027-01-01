@@ -166,7 +166,8 @@ public abstract partial class SqlPasswordEncryptionTests
             AssertRights(false);
             Execute($"GRANT DROP ON {_database}.{copy.Tables[0]} TO '{user}'@'localhost'");
             AssertRights(false);
-            Execute($"GRANT DROP ON `{_database.Replace("_", @"\_")}`.* TO '{user}'@'localhost'");
+            // MySQL uses only one of the permissions for a database, and prefers the name without a pattern.
+            Execute($"GRANT SELECT, DROP ON `{_database.Replace("_", @"\_")}`.* TO '{user}'@'localhost'");
             AssertRights(true);
         }
         finally
