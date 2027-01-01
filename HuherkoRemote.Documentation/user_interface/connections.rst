@@ -72,6 +72,7 @@ or float, and the program opens it again in the same place. The tree stays as it
 The list shows the name, the folder, the address and the protocol. Logins and the user field are neither shown nor searched. A
 description is searched but not shown, because it may contain something that is not meant for everyone who sees your screen.
 =======
+
 Status of the servers
 =====================
 
