@@ -731,7 +731,7 @@ public partial class SqlServerIntegrationTests(string driver)
         while ((int)Query($"SELECT COUNT(*) FROM sys.dm_tran_locks WHERE resource_database_id = DB_ID('{_database}') AND request_status = 'WAIT'") == 0)
         {
             Assert.That(task.IsFaulted, Is.False, () => task.Exception!.ToString());
-            Assert.That(watch.Elapsed, Is.LessThan(TimeSpan.FromSeconds(20)), "The action does not wait for the other client.");
+            Assert.That(watch.Elapsed, Is.LessThan(TimeSpan.FromSeconds(20)), () => $"The action does not wait for the other client, it is {task.Status}.");
             System.Threading.Thread.Sleep(50);
         }
     }

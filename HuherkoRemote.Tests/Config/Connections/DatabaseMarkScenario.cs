@@ -36,7 +36,7 @@ internal static class DatabaseMarkScenario
         "UPDATE tblCons SET Hostname = 'other.example' WHERE Name = 'srv'",
         "UPDATE tblCons SET Port = 2222 WHERE Name = 'srv'",
         "UPDATE tblCons SET Hostname = 'other.example' WHERE Name = 'folder'",
-        "UPDATE tblCons SET InheritHostname = 1 WHERE Name = 'srv'",
+        "UPDATE tblCons SET InheritPort = 1 WHERE Name = 'srv'",
         "UPDATE tblCons SET InheritPassword = 0 WHERE Name = 'inheriting'",
         "UPDATE tblCons SET ParentID = 'b0000000-0000-4000-8000-000000000000' WHERE Name = 'srv'",
         "UPDATE tblCons SET PositionID = 99 WHERE Name = 'srv'",
