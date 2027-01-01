@@ -4348,4 +4348,32 @@ Użyć mimo to?</value>
 
 {1}</value>
   </data>
+  <data name="ConnectionsDatabaseChanged" xml:space="preserve">
+    <value>Listę połączeń w bazie zmieniono poza Huherko Remote: {0}</value>
+  </data>
+  <data name="ConnectionsDatabaseChangedContent" xml:space="preserve">
+    <value>Nie zgadza się już z tym, co zapisano z hasłem głównym. Ktoś mógł wpisać inny serwer, który dostałby wtedy Twoje zapisane hasło.
+
+Jeśli tabele celowo zmieniono za Twoją wiedzą albo zrobił to administrator, możesz zaufać liście. W przeciwnym razie otwórz ją bez zaufania: wszystkie połączenia są na miejscu, ale przed użyciem każdego pojawi się pytanie. Nic nie zostanie usunięte.</value>
+  </data>
+  <data name="ConnectionsDatabaseOlder" xml:space="preserve">
+    <value>Lista połączeń w bazie jest starsza niż ta, którą ten komputer widział ostatnio: {0}</value>
+  </data>
+  <data name="ConnectionsDatabaseOlderContent" xml:space="preserve">
+    <value>Zapisano ją z hasłem głównym, ale wcześniej. To normalne, jeśli administrator przywrócił kopię zapasową. W innym przypadku ktoś mógł przywrócić dawne serwery, które dostałyby wtedy Twoje zapisane hasło.
+
+Jeśli nie masz pewności, zapytaj administratora. Listę można otworzyć bez zaufania: przed użyciem każdego połączenia pojawi się pytanie. Nic nie zostanie usunięte.</value>
+  </data>
+  <data name="ConnectionsDatabaseTrust" xml:space="preserve">
+    <value>Zaufaj liście w obecnej postaci</value>
+  </data>
+  <data name="ConnectionsListTrust" xml:space="preserve">
+    <value>Zaufaj całej liście w obecnej postaci</value>
+  </data>
+  <data name="ConnectionFromChangedDatabase" xml:space="preserve">
+    <value>Połączenie „{0}” pochodzi z bazy, którą zmieniono poza Huherko Remote albo która jest starszą kopią. Sprawdź, dokąd trafi Twój login i co zostanie uruchomione:</value>
+  </data>
+  <data name="ConnectionFromChangedDatabaseRefused" xml:space="preserve">
+    <value>Połączenie anulowane: {0} pochodzi z bazy, którą zmieniono poza Huherko Remote albo która jest starszą kopią.</value>
+  </data>
 </root>

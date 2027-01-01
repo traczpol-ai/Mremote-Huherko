@@ -114,6 +114,31 @@ connection: copied to another connection, or changed, it is refused. Such a pass
 
 Names of servers, user names and all other settings are not encrypted. Give only those people access to the database who need the list.
 
+.. _sql_list_mark:
+
+If the list was changed outside Huherko Remote
+----------------------------------------------
+Somebody who can write to the tables could enter another server, which would then get your saved password. Every save therefore marks the whole
+list: servers, order, inheritance, external tools, options, fields of plugins and the setting for logins of every user. Only the master
+password can make a valid mark.
+
+- **The list does not match its mark:** The program says so when it opens the list. You can trust the list, or open it and be asked before each
+  connection is used. Nothing is deleted. A save from a list that nobody has trusted yet does not make it a trusted one, for anybody.
+- **The list is older than the one this computer has seen last,** for example because a backup was restored: Everybody who had seen
+  the later list is asked once. After "Trust the list as it is now", everything goes on as before.
+- **While you work,** a change by somebody else opens no window. There is a message, and the connections ask before they are used.
+- **A list from before this feature** gets its mark with the first save. From then on, a computer that has seen the mark notices if it is missing.
+
+Limits:
+
+- A list without a master password, or with the encryption of earlier versions, has no mark. Everybody could make a valid one there.
+- A computer that opens the list for the first time cannot tell an older copy, which was valid once, from the latest one.
+- Who knows the master password can change everything. Write access is still something for people who maintain the list. With "Read only" and a user
+  who may only read, a list can be used without it.
+- If a read-only connection is answered by replicas that are behind each other, the list can look older for a moment.
+
+Programs from before version 3.3.5 of the tables cannot open a marked list: they say that the master password is wrong.
+
 Lists from earlier versions
 ---------------------------
 A new database has this encryption from the start. A list that an earlier version made keeps the old, weak encryption until you allow the

@@ -241,6 +241,24 @@ namespace HuherkoRemote.Resources.Language {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to The connection &quot;{0}&quot; is in a database that was changed outside Huherko Remote or is an older copy. Check where your login would be sent and what would be started:.
+        /// </summary>
+        internal static string ConnectionFromChangedDatabase {
+            get {
+                return ResourceManager.GetString("ConnectionFromChangedDatabase", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connection cancelled: {0} is in a database that was changed outside Huherko Remote or is an older copy..
+        /// </summary>
+        internal static string ConnectionFromChangedDatabaseRefused {
+            get {
+                return ResourceManager.GetString("ConnectionFromChangedDatabaseRefused", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The file with the connection &quot;{0}&quot; was changed outside Huherko Remote. Check where your login would be sent and what would be started:.
         /// </summary>
         internal static string ConnectionFromChangedFile {
@@ -273,6 +291,55 @@ namespace HuherkoRemote.Resources.Language {
         internal static string ConnectionFromChangedFileRefused {
             get {
                 return ResourceManager.GetString("ConnectionFromChangedFileRefused", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The connection list in the database was changed outside Huherko Remote: {0}.
+        /// </summary>
+        internal static string ConnectionsDatabaseChanged {
+            get {
+                return ResourceManager.GetString("ConnectionsDatabaseChanged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to It no longer matches what was saved with the master password. Somebody could have entered another server, which would then get your saved password.
+        ///
+        ///If you or your administrator changed the tables on purpose, you can trust the list. Otherwise open it without trusting it: the connections are all there, but you are asked before each one is used. Nothing is deleted..
+        /// </summary>
+        internal static string ConnectionsDatabaseChangedContent {
+            get {
+                return ResourceManager.GetString("ConnectionsDatabaseChangedContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The connection list in the database is older than the one this computer has seen last: {0}.
+        /// </summary>
+        internal static string ConnectionsDatabaseOlder {
+            get {
+                return ResourceManager.GetString("ConnectionsDatabaseOlder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to It was saved with the master password, but at an earlier time. That is normal if your administrator restored a backup. Otherwise somebody could have brought back old servers, which would then get your saved password.
+        ///
+        ///Ask your administrator if you are not sure. You can open the list without trusting it: you are asked before each connection is used. Nothing is deleted..
+        /// </summary>
+        internal static string ConnectionsDatabaseOlderContent {
+            get {
+                return ResourceManager.GetString("ConnectionsDatabaseOlderContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Trust the list as it is now.
+        /// </summary>
+        internal static string ConnectionsDatabaseTrust {
+            get {
+                return ResourceManager.GetString("ConnectionsDatabaseTrust", resourceCulture);
             }
         }
         
@@ -329,6 +396,15 @@ namespace HuherkoRemote.Resources.Language {
         internal static string ConnectionsFileTrust {
             get {
                 return ResourceManager.GetString("ConnectionsFileTrust", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Trust the whole list as it is now.
+        /// </summary>
+        internal static string ConnectionsListTrust {
+            get {
+                return ResourceManager.GetString("ConnectionsListTrust", resourceCulture);
             }
         }
         

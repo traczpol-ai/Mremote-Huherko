@@ -24,6 +24,7 @@ public class TestRunSetup
     public void AnswerNoQuestionsAboutChangedFiles()
     {
         ConnectionListTrust.AskForList = name => throw new InvalidOperationException($"The test did not expect that {name} was changed.");
+        ConnectionListTrust.AskForDatabase = (title, _) => throw new InvalidOperationException($"The test did not expect this: {title}");
         ConnectionListTrust.AskForImport = ConnectionListTrust.AskForList;
         ConnectionListTrust.AskForConnection = text => throw new InvalidOperationException($"The test did not expect a question: {text}");
     }
