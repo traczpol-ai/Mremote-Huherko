@@ -2,7 +2,9 @@
 using System.Data;
 using System.Data.Common;
 using System.Data.Odbc;
+using System.Threading;
 using HuherkoRemote.Config.DatabaseConnectors;
+using HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql;
 using HuherkoRemote.Messages;
 using HuherkoRemote.App;
 using MySql.Data.MySqlClient;
@@ -47,14 +49,58 @@ namespace HuherkoRemote.Config.DataProviders
             return dataTable;
         }
 
-        private DataTable LoadFromSqlServer(DbTransaction transaction)
+        /// <summary>The list and the row of tblRoot that belongs to it, also while another client saves. Needs no more than the permission to read.</summary>
+        internal (DataTable Rows, SqlConnectionListMetaData MetaData) LoadWithMetaData()
+        {
+            if (!DatabaseConnector.IsConnected) OpenConnection();
+            const int attempts = 5;
+            for (int attempt = 1; ; attempt++)
+            {
+                try
+                {
+                    return ConnectionListLock.RetryAfterDeadlock(ReadBoth);
+                }
+                // Another client has just added columns.
+                catch (MySqlException ex) when (ex.Number == MySqlTableChanged && attempt < attempts)
+                {
+                    Thread.Sleep(100);
+                }
+            }
+        }
+
+        private const int MySqlTableChanged = 1412;
+
+        private (DataTable, SqlConnectionListMetaData) ReadBoth()
+        {
+            if (DatabaseConnector is MSSqlDatabaseConnector)
+            {
+                // A save locks tblCons first and writes tblRoot last. As long as we hold tblCons, both stay as they are.
+                using DbTransaction transaction = DatabaseConnector.DbConnection().BeginTransaction(System.Data.IsolationLevel.ReadCommitted);
+                DataTable rows = LoadFromSqlServer((OdbcTransaction)transaction, "TABLOCK, HOLDLOCK");
+                return (rows, SqlDatabaseMetaDataRetriever.ReadMetaData(DatabaseConnector, transaction));
+            }
+
+            // In InnoDB, everything in the transaction is read as it was at the first command.
+            using DbTransaction snapshot = DatabaseConnector.DbConnection().BeginTransaction(System.Data.IsolationLevel.RepeatableRead);
+            DataTable table = new();
+            using (DbCommand command = DatabaseConnector.DbCommand("SELECT * FROM tblCons ORDER BY PositionID ASC"))
+            {
+                command.Transaction = snapshot;
+                using DbDataReader reader = command.ExecuteReader();
+                if (reader.HasRows) table.Load(reader);
+            }
+
+            return (table, SqlDatabaseMetaDataRetriever.ReadMetaData(DatabaseConnector, snapshot));
+        }
+
+        private DataTable LoadFromSqlServer(DbTransaction transaction, string hints = "TABLOCK")
         {
             if (!DatabaseConnector.IsConnected)
                 OpenConnection();
 
             DataTable dataTable = new();
             // Without the lock of the table, rows are missing if another client saves while they are read.
-            using OdbcCommand selectCommand = (OdbcCommand)DatabaseConnector.DbCommand("SELECT * FROM tblCons WITH (TABLOCK) ORDER BY PositionID ASC");
+            using OdbcCommand selectCommand = (OdbcCommand)DatabaseConnector.DbCommand($"SELECT * FROM tblCons WITH ({hints}) ORDER BY PositionID ASC");
             selectCommand.Transaction = (OdbcTransaction)transaction;
             using OdbcDataAdapter dataAdapter = new(selectCommand);
             dataAdapter.FillSchema(dataTable, SchemaType.Source);

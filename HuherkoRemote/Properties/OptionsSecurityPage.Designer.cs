@@ -109,6 +109,18 @@ namespace HuherkoRemote.Properties {
 
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string MarkedDatabases {
+            get {
+                return ((string)(this["MarkedDatabases"]));
+            }
+            set {
+                this["MarkedDatabases"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("True")]
         public bool UseWindowsHello {
             get {

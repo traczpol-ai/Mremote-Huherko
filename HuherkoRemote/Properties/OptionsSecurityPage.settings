@@ -20,6 +20,9 @@
     <Setting Name="OptionPasswordKeys" Type="System.String" Scope="User">
       <Value Profile="(Default)" />
     </Setting>
+    <Setting Name="MarkedDatabases" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
     <Setting Name="MarkedConnectionFiles" Type="System.String" Scope="User">
       <Value Profile="(Default)" />
     </Setting>

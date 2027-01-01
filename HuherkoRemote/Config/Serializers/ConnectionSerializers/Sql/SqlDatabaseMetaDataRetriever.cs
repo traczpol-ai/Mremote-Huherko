@@ -141,13 +141,13 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
 
         /// <param name="cryptographyProvider">What the passwords in tblCons are encrypted with.</param>
         /// <param name="transaction">The transaction of the connection, if it has one.</param>
-        public void WriteDatabaseMetaData(RootNodeInfo rootTreeNode, IDatabaseConnector databaseConnector, ICryptographyProvider cryptographyProvider, DbTransaction transaction = null)
+        public void WriteDatabaseMetaData(RootNodeInfo rootTreeNode, IDatabaseConnector databaseConnector, ICryptographyProvider cryptographyProvider, DbTransaction transaction = null, string mark = "")
         {
             ArgumentNullException.ThrowIfNull(rootTreeNode);
 
             // Without a password of its own, PasswordString is the default one.
             using SecureString password = rootTreeNode.PasswordString.ConvertToSecureString();
-            string strProtected = cryptographyProvider.Encrypt(rootTreeNode.Password ? XmlConnectionsDecryptor.ProtectedMarker : XmlConnectionsDecryptor.NotProtectedMarker, password);
+            string strProtected = cryptographyProvider.Encrypt(rootTreeNode.Password ? XmlConnectionsDecryptor.ProtectedMarker + mark : XmlConnectionsDecryptor.NotProtectedMarker, password);
 
             string version = SqlDatabaseVersionVerifier.VersionFor(rootTreeNode.PersonalLoginsDatabaseId != null).ToString();
 
