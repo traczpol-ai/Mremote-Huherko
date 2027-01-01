@@ -48,4 +48,4 @@ Notes
 - When the tab is closed, WinBox gets three seconds to save its workspace, and is ended after that.
 - If WinBox updates itself, it starts anew outside of the tab, and the tab is closed.
 - Connections over a RoMON agent are not supported.
-- Versions of Huherko Remote before this protocol, and mRemoteNG, show such a connection as another protocol.
+- Programs that do not know this protocol, such as earlier versions of Huherko Remote, show such a connection as another one.
