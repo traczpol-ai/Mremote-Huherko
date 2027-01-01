@@ -500,6 +500,8 @@ namespace HuherkoRemote.UI.Forms
             // Close the splash screen now that the main window is already visible, then
             // prompt for the profile password before the connection set is loaded.
             ProgramRoot.CloseSplash();
+            // The window can wait a long time for the master password, and would have no name in the taskbar until then.
+            UpdateWindowTitle();
             new CredsAndConsSetup().LoadCredsAndCons();
             ShowFormatCopyNotice();
 

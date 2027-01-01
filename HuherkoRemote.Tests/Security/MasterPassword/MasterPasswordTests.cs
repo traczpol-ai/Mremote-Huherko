@@ -42,6 +42,8 @@ public class MasterPasswordTests
         _wasLoaded = Runtime.ConnectionsService.IsConnectionsFileLoaded;
         OptionsSecurityPage.Default.UseDpapiProtection = false;
         OptionsSecurityPage.Default.UseWindowsHello = true;
+        // Other tests leave copies here that nobody was told about.
+        OptionsBackupPage.Default.PendingFormatCopyNotice = "";
         _folder = Directory.CreateTempSubdirectory("huherko-master-password-").FullName;
         _file = Path.Combine(_folder, "confCons.xml");
         _windows = new FakeMasterPasswordWindows();
