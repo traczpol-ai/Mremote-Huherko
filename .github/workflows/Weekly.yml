@@ -1,18 +1,29 @@
-# The tests of HuherkoRemote.Tests/Load: large files, up to 250 sessions at once, and handles, threads and memory which stay
-# behind. The numbers are in the summary of the run and in the artifact "load-results".
+# The tests of HuherkoRemote.Tests/Load: large files, up to 500 sessions at once, and handles, threads and memory which stay
+# behind. Also measures how much of the code the tests run. The numbers are in the summary of the run and in the artifacts
+# "load-results" and "coverage".
+#
+# Started by hand with a number of hours, it only keeps sessions open for that time instead. A hosted runner ends every job
+# after 6 hours, which include the build, so 8 or 24 hours need a computer of our own: build the tests there, set
+# HUHERKO_LOAD_RESULTS and HUHERKO_LONG_RUN_HOURS, and run dotnet test with --filter TestCategory=LongRun.
 name: Weekly stress test
 
 on:
   schedule:
     - cron: '41 2 * * 6'
   workflow_dispatch:
+    inputs:
+      long-run-hours:
+        description: Keep sessions open for this many hours, instead of the usual tests
+        type: choice
+        default: 'no'
+        options: ['no', '1', '4', '5.5']
 
 permissions:
   contents: read
 
 # A run that takes longer than expected is not joined by a second one.
 concurrency:
-  group: ${{ github.workflow }}-scheduled
+  group: ${{ github.workflow }}-${{ inputs.long-run-hours || 'scheduled' }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -20,4 +31,5 @@ jobs:
     name: Validate
     uses: ./.github/workflows/Validate.yml
     with:
-      load-tests: true
+      load-tests: ${{ !inputs.long-run-hours || inputs.long-run-hours == 'no' }}
+      long-run-hours: ${{ inputs.long-run-hours != 'no' && inputs.long-run-hours || '' }}

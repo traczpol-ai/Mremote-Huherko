@@ -30,7 +30,7 @@ namespace HuherkoRemote.Tests.Load;
 [SupportedOSPlatform("windows")]
 public abstract class LoadTest
 {
-    private static readonly string ResultFolder = Environment.GetEnvironmentVariable("HUHERKO_LOAD_RESULTS") ?? "";
+    protected static readonly string ResultFolder = Environment.GetEnvironmentVariable("HUHERKO_LOAD_RESULTS") ?? "";
     private static readonly List<Measurement> Measurements = [];
 
     [OneTimeSetUp]

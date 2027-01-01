@@ -18,8 +18,11 @@ on:
         description: Another number gives other damaged inputs
         type: string
       load-tests:
-        description: Also run the load tests
+        description: Also run the load tests, and measure how much of the code the tests run
         type: boolean
+      long-run-hours:
+        description: Only keep sessions open for this many hours and measure the program meanwhile
+        type: string
 
 permissions:
   contents: read
@@ -37,7 +40,7 @@ defaults:
 jobs:
   names:
     name: Name of the original project
-    if: ${{ !inputs.fuzz-iterations && !inputs.load-tests }}
+    if: ${{ !inputs.fuzz-iterations && !inputs.load-tests && !inputs.long-run-hours }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -78,7 +81,8 @@ jobs:
     # "windows-2025" provides Visual Studio 18.12+ and the .NET 11 SDK. The
     # "windows-2025-vs2026" alias is scheduled for deprecation.
     runs-on: windows-2025
-    timeout-minutes: ${{ (inputs.fuzz-iterations || inputs.load-tests) && 150 || 45 }}
+    # 360 minutes is the most a hosted runner gives.
+    timeout-minutes: ${{ inputs.long-run-hours && 360 || (inputs.fuzz-iterations || inputs.load-tests) && 180 || 45 }}
 
     steps:
       - name: Checkout
@@ -170,6 +174,7 @@ jobs:
 
       # A server with an empty folder for its data, reachable from this computer only.
       - name: Start MySQL
+        if: ${{ !inputs.long-run-hours }}
         run: |
           $command = Get-Command mysqld -ErrorAction Ignore
           $mysqld = if ($command) { $command.Source } else {
@@ -189,6 +194,7 @@ jobs:
 
       # The SQL Server tests use the LocalDB and the ODBC driver of the runner image.
       - name: Run tests
+        if: ${{ !inputs.long-run-hours }}
         env:
           HUHERKO_TEST_SQLSERVER: '(localdb)\MSSQLLocalDB'
           HUHERKO_TEST_MYSQL: '127.0.0.1:33306'
@@ -220,7 +226,7 @@ jobs:
           HUHERKO_LOAD_RESULTS: ${{ runner.temp }}\load-results
         run: |
           dotnet test HuherkoRemote.Tests\HuherkoRemote.Tests.csproj -c Release -p:Platform=x64 --no-build `
-            --filter TestCategory=Load `
+            --filter 'TestCategory=Load&TestCategory!=LongRun' `
             --results-directory (Join-Path $env:RUNNER_TEMP 'test-results') `
             --logger 'trx;LogFileName=Load.trx' --logger 'console;verbosity=normal' `
             --blame-hang-timeout 20m --blame-hang-dump-type none `
@@ -229,8 +235,26 @@ jobs:
           Get-Content "$env:HUHERKO_LOAD_RESULTS\load-results.md" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
           if ($exitCode -ne 0) { throw "Load tests failed with exit code $exitCode" }
 
+      # Sessions are opened, used and closed all the time. The numbers of every minute are in long-run.csv.
+      - name: Keep sessions open
+        if: ${{ inputs.long-run-hours }}
+        env:
+          HUHERKO_LOAD_RESULTS: ${{ runner.temp }}\load-results
+          HUHERKO_LONG_RUN_HOURS: ${{ inputs.long-run-hours }}
+        run: |
+          $minutes = [int]([double]::Parse($env:HUHERKO_LONG_RUN_HOURS, [cultureinfo]::InvariantCulture) * 60) + 15
+          dotnet test HuherkoRemote.Tests\HuherkoRemote.Tests.csproj -c Release -p:Platform=x64 --no-build `
+            --filter TestCategory=LongRun `
+            --results-directory (Join-Path $env:RUNNER_TEMP 'test-results') `
+            --logger 'trx;LogFileName=LongRun.trx' --logger 'console;verbosity=normal' `
+            --blame-hang-timeout "${minutes}m" --blame-hang-dump-type none `
+            '--' RunConfiguration.TreatNoTestsAsError=true
+          $exitCode = $LASTEXITCODE
+          Get-Content "$env:HUHERKO_LOAD_RESULTS\load-results.md" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
+          if ($exitCode -ne 0) { throw "The long run failed with exit code $exitCode" }
+
       - name: Upload the results of the load tests
-        if: ${{ !cancelled() && inputs.load-tests }}
+        if: ${{ always() && (inputs.load-tests || inputs.long-run-hours) }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: load-results
@@ -238,8 +262,25 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
+      # The same tests once more, because the counters that coverlet puts into the code make them slower. They passed or failed
+      # above already, so a test that only fails here is named but does not fail the run.
+      - name: Measure the coverage
+        if: ${{ !cancelled() && inputs.load-tests && steps.build_tests.outcome == 'success' }}
+        env:
+          HUHERKO_TEST_SQLSERVER: '(localdb)\MSSQLLocalDB'
+          HUHERKO_TEST_MYSQL: '127.0.0.1:33306'
+          HUHERKO_FUZZ_ITERATIONS: '300'
+        run: |
+          dotnet test HuherkoRemote.Tests\HuherkoRemote.Tests.csproj -c Release -p:Platform=x64 --no-build `
+            --settings HuherkoRemote.Tests\coverage.runsettings --collect 'XPlat Code Coverage' `
+            --results-directory (Join-Path $env:RUNNER_TEMP 'coverage\reports') `
+            --blame-hang-timeout 20m --blame-hang-dump-type none
+          Write-Host "The tests ended with exit code $LASTEXITCODE"
+          exit 0
+
       # The closed libraries of Microsoft for SQL Server must not come back, for example through another package.
       - name: Check that no closed SQL Server library is included
+        if: ${{ !inputs.long-run-hours }}
         run: |
           $files = @(Get-ChildItem HuherkoRemote\bin\x64\Release -File -Recurse)
           $closed = @($files | Where-Object Name -match '^(Microsoft\.Data\.SqlClient|msodbcsql|sni\.dll)')
@@ -253,7 +294,7 @@ jobs:
       # when an earlier build or test step has failed. The job still fails.
       - name: Build plugins solution
         id: build_plugins
-        if: ${{ !cancelled() && steps.msbuild_env.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.msbuild_env.outcome == 'success' && !inputs.long-run-hours }}
         run: |
           dotnet restore HuherkoRemote.Plugins.sln -p:Configuration=Release -p:Platform=x64
           if ($LASTEXITCODE -ne 0) { throw "Plugin restore failed with exit code $LASTEXITCODE" }
@@ -268,19 +309,44 @@ jobs:
           $testProjects = @($solutionProjects | Where-Object { $_ -like '*.Tests.csproj' })
           if ($testProjects.Count -eq 0) { throw "No test projects found in HuherkoRemote.Plugins.sln" }
 
+          $coverage = @()
+          if ('${{ inputs.load-tests }}' -eq 'true') {
+            $coverage = '--settings', 'HuherkoRemote.Tests\coverage.runsettings', '--collect', 'XPlat Code Coverage'
+          }
           $failed = @()
           foreach ($project in $testProjects) {
             $name = [System.IO.Path]::GetFileNameWithoutExtension($project)
             Write-Host "Testing $name"
             dotnet test $project -c Release -p:Platform=x64 --no-build `
               --results-directory (Join-Path $env:RUNNER_TEMP 'test-results') `
-              --logger "trx;LogFileName=$name.trx" `
+              --logger "trx;LogFileName=$name.trx" @coverage `
               --blame-hang-timeout 5m --blame-hang-dump-type none `
               '--' RunConfiguration.TreatNoTestsAsError=true
             if ($LASTEXITCODE -ne 0) { $failed += "$name (exit code $LASTEXITCODE)" }
           }
 
           if ($failed.Count -gt 0) { throw "Plugin tests failed: $($failed -join ', ')" }
+
+      - name: Write the coverage
+        if: ${{ !cancelled() && inputs.load-tests && steps.build_tests.outcome == 'success' }}
+        run: |
+          $reports = Join-Path $env:RUNNER_TEMP 'coverage\reports'
+          Get-ChildItem (Join-Path $env:RUNNER_TEMP 'test-results') -Filter coverage.cobertura.xml -File -Recurse | ForEach-Object {
+            $folder = New-Item (Join-Path $reports "plugin-$($_.Directory.Name)") -ItemType Directory
+            Copy-Item $_.FullName $folder
+          }
+          .\Tools\Write-CoverageSummary.ps1 -ReportDir $reports -OutputPath (Join-Path $env:RUNNER_TEMP 'coverage\coverage.md') | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
+
+      - name: Upload the coverage
+        if: ${{ !cancelled() && inputs.load-tests }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage
+          path: |
+            ${{ runner.temp }}/coverage/coverage.md
+            ${{ runner.temp }}/coverage/**/coverage.cobertura.xml
+          if-no-files-found: error
+          retention-days: 90
 
       # Checks the notices and the license of every package in the application and its plugins.
       - name: Check license compliance
@@ -324,7 +390,7 @@ jobs:
           }
 
       - name: Upload license report
-        if: always()
+        if: ${{ always() && !inputs.long-run-hours }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: license-report
@@ -343,7 +409,7 @@ jobs:
 
   self-contained:
     name: Self-contained build (x64)
-    if: ${{ !inputs.fuzz-iterations && !inputs.load-tests }}
+    if: ${{ !inputs.fuzz-iterations && !inputs.load-tests && !inputs.long-run-hours }}
     # "windows-2025" provides Visual Studio 18.12+ and the .NET 11 SDK. The
     # "windows-2025-vs2026" alias is scheduled for deprecation.
     runs-on: windows-2025
@@ -487,12 +553,12 @@ jobs:
 
   wix:
     name: WiX
-    if: ${{ !inputs.fuzz-iterations && !inputs.load-tests }}
+    if: ${{ !inputs.fuzz-iterations && !inputs.load-tests && !inputs.long-run-hours }}
     uses: ./.github/workflows/Build_WiX.yml
 
   installer:
     name: Installer (x64, non-blocking)
-    if: ${{ !inputs.fuzz-iterations && !inputs.load-tests }}
+    if: ${{ !inputs.fuzz-iterations && !inputs.load-tests && !inputs.long-run-hours }}
     needs: wix
     runs-on: windows-2025
     timeout-minutes: 75
