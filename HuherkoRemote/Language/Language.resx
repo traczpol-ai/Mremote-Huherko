@@ -462,6 +462,24 @@
   <data name="Connections" xml:space="preserve">
     <value>Connections</value>
   </data>
+  <data name="ConnectionSearch" xml:space="preserve">
+    <value>Connection Search</value>
+  </data>
+  <data name="ConnectionSearchCount" xml:space="preserve">
+    <value>Found: {0}</value>
+  </data>
+  <data name="ConnectionSearchFolder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="ConnectionSearchPrompt" xml:space="preserve">
+    <value>Name, address, description or folder</value>
+  </data>
+  <data name="ConnectionSearchShowInTree" xml:space="preserve">
+    <value>Show in the Connections window</value>
+  </data>
+  <data name="ConnectionSearchTooMany" xml:space="preserve">
+    <value>The first {0} of {1}. Type more to find the others.</value>
+  </data>
   <data name="ConnectionSetDefaultPortFailed" xml:space="preserve">
     <value>Couldn't set default port!</value>
   </data>

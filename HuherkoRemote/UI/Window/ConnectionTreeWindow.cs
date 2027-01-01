@@ -16,6 +16,7 @@ using HuherkoRemote.Tree.Root;
 using HuherkoRemote.UI.Controls;
 using HuherkoRemote.UI.Controls.ConnectionTree;
 using HuherkoRemote.UI.Dialogs;
+using HuherkoRemote.UI.Forms;
 using WeifenLuo.WinFormsUI.Docking;
 using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
@@ -357,6 +358,23 @@ namespace HuherkoRemote.UI.Window
             ExpandParentsRecursive(connectionInfo);
             ConnectionTree.SelectObject(connectionInfo);
             ConnectionTree.EnsureModelVisible(connectionInfo);
+        }
+
+        /// <summary>Opens this window if necessary and selects the connection, also if the search text has hidden it.</summary>
+        internal void ShowConnection(ConnectionInfo connectionInfo)
+        {
+            Show(DockPanel ?? FrmMain.Default.pnlDock);
+            if (DockPanel != null && DockState is DockState.DockLeftAutoHide or DockState.DockRightAutoHide or DockState.DockTopAutoHide or DockState.DockBottomAutoHide)
+                DockPanel.ActiveAutoHideContent = this;
+            Activate();
+            JumpToNode(connectionInfo);
+            if (ConnectionTree.SelectedNode != connectionInfo)
+            {
+                ConnectionTree.RemoveFilter();
+                JumpToNode(connectionInfo);
+            }
+
+            ConnectionTree.Focus();
         }
 
         private void ExpandParentsRecursive(ConnectionInfo connectionInfo)

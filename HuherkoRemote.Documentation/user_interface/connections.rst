@@ -58,6 +58,21 @@ Works like a sort or a refresh to get connection in ascending order.
 (Descending order is note supported yet) When you have been moving around in the tree of connections,
 just click this item to refresh the list and get everything in ascending ordering.
 
+Connection Search
+=================
+
+:menuselection:`View --> Connection Search` opens a window that lists the connections that match a text. It can be docked at any edge
+or float, and the program opens it again in the same place. The tree stays as it is.
+
+- Every word must be in the name, the address, the description or the name of a folder of the connection. So ``oslo web`` finds
+  the connection *web01* in the folder *Oslo*.
+- :kbd:`Enter` connects to the selected result, and so does a double-click. :kbd:`Down` goes from the text to the results,
+  :kbd:`Esc` back to the text, and there it clears it.
+- Right-click a result to find it in the tree.
+
+The list shows the name, the folder, the address and the protocol. Logins and the user field are neither shown nor searched. A
+description is searched but not shown, because it may contain something that is not meant for everyone who sees your screen.
+
 .. _log-off-a-session:
 
 Log off a session

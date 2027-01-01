@@ -456,6 +456,24 @@
   <data name="Connections" xml:space="preserve">
     <value>Połączenia</value>
   </data>
+  <data name="ConnectionSearch" xml:space="preserve">
+    <value>Szukanie połączeń</value>
+  </data>
+  <data name="ConnectionSearchCount" xml:space="preserve">
+    <value>Znaleziono: {0}</value>
+  </data>
+  <data name="ConnectionSearchFolder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="ConnectionSearchPrompt" xml:space="preserve">
+    <value>Nazwa, adres, opis lub folder</value>
+  </data>
+  <data name="ConnectionSearchShowInTree" xml:space="preserve">
+    <value>Pokaż w oknie Połączenia</value>
+  </data>
+  <data name="ConnectionSearchTooMany" xml:space="preserve">
+    <value>Pierwsze {0} z {1}. Wpisz więcej, aby znaleźć pozostałe.</value>
+  </data>
   <data name="ConnectionSetDefaultPortFailed" xml:space="preserve">
     <value>Nie można ustawić domyślnego portu!</value>
   </data>
