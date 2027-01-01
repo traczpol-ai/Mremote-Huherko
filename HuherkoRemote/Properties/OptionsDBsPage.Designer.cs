@@ -121,6 +121,18 @@ namespace HuherkoRemote.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string SQLOldCopyReminders {
+            get {
+                return ((string)(this["SQLOldCopyReminders"]));
+            }
+            set {
+                this["SQLOldCopyReminders"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("0")]
         public int SQLConnectTimeout {
             get {

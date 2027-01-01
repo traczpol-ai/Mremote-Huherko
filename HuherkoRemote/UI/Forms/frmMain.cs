@@ -547,6 +547,7 @@ namespace HuherkoRemote.UI.Forms
             UpdateWindowTitle();
             new CredsAndConsSetup().LoadCredsAndCons();
             ShowFormatCopyNotice();
+            _ = new SqlOldCopiesReminder(IsQuiet, () => IsClosing || IsDisposed, this).RunAsync();
 
             PromptForUpdatesPreference();
             await CheckForUpdates();
@@ -642,6 +643,16 @@ namespace HuherkoRemote.UI.Forms
 
             return false;
         }
+
+        /// <summary>
+        /// Whether a window that the user did not ask for would disturb nothing: somebody is there and looks at this window, but
+        /// is not typing, for example into a session, and no session of the last time is still to be opened.
+        /// </summary>
+        private bool IsQuiet() =>
+            !IsClosing && !IsDisposed && IsHandleCreated && Visible && WindowState != FormWindowState.Minimized && !Fullscreen.Value
+            && !SessionLock.IsUserAway && NativeMethods.IsWindowEnabled(Handle) && NativeMethods.GetForegroundWindow() == Handle
+            && NativeMethods.GetIdleTime() >= TimeSpan.FromSeconds(3)
+            && Runtime.ConnectionsService.ConnectionTreeModel?.GetRecursiveChildList().Any(node => node.IsWaitingToReopen) != true;
 
         private void FrmMain_FormClosing(object sender, FormClosingEventArgs e)
         {
