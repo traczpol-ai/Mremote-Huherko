@@ -10279,6 +10279,105 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to WinBox (MikroTik).
+        /// </summary>
+        internal static string WinBox {
+            get {
+                return ResourceManager.GetString("WinBox", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WinBox cannot use this address. Enter a name, an IP address or the MAC address of the router..
+        /// </summary>
+        internal static string WinBoxInvalidAddress {
+            get {
+                return ResourceManager.GetString("WinBoxInvalidAddress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The login was not given to WinBox. It needs a user name and a password, and neither may begin with a hyphen. Log in in the WinBox window..
+        /// </summary>
+        internal static string WinBoxLoginNotPassed {
+            get {
+                return ResourceManager.GetString("WinBoxLoginNotPassed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose the WinBox program first: Options, Advanced. Huherko Remote does not contain it; you get it from MikroTik..
+        /// </summary>
+        internal static string WinBoxNotChosen {
+            get {
+                return ResourceManager.GetString("WinBoxNotChosen", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Password for WinBox:.
+        /// </summary>
+        internal static string WinBoxPassword {
+            get {
+                return ResourceManager.GetString("WinBoxPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ask each time.
+        /// </summary>
+        internal static string WinBoxPasswordAsk {
+            get {
+                return ResourceManager.GetString("WinBoxPasswordAsk", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pass it on the command line.
+        /// </summary>
+        internal static string WinBoxPasswordCommandLine {
+            get {
+                return ResourceManager.GetString("WinBoxPasswordCommandLine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Give the saved password to WinBox?.
+        /// </summary>
+        internal static string WinBoxPasswordQuestion {
+            get {
+                return ResourceManager.GetString("WinBoxPasswordQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WinBox only accepts it on its command line. As long as WinBox runs, other programs in your Windows account can read it there..
+        /// </summary>
+        internal static string WinBoxPasswordQuestionContent {
+            get {
+                return ResourceManager.GetString("WinBoxPasswordQuestionContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to I type it in WinBox.
+        /// </summary>
+        internal static string WinBoxPasswordType {
+            get {
+                return ResourceManager.GetString("WinBoxPasswordType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WinBox program for MikroTik routers:.
+        /// </summary>
+        internal static string WinBoxProgram {
+            get {
+                return ResourceManager.GetString("WinBoxProgram", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The connection "{0}" in the connections file contains other entries, which only a folder can do.
         /// </summary>
         internal static string XmlConnectionHasNodes {

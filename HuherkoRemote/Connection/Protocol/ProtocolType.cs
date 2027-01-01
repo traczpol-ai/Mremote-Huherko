@@ -47,6 +47,9 @@ namespace HuherkoRemote.Connection.Protocol
         [LocalizedAttributes.LocalizedDescription(nameof(Language.AnyDesk))]
         AnyDesk = 14,
 
+        [LocalizedAttributes.LocalizedDescription(nameof(Language.WinBox))]
+        WinBox = 15,
+
         [LocalizedAttributes.LocalizedDescription(nameof(Language.ExternalTool))]
         IntApp = 20
     }

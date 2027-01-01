@@ -19,7 +19,7 @@ Huherko Remote keeps the connections to your servers and devices in one tree and
 
 ## Features
 
-- **Protocols:** RDP, VNC, Apple Remote Desktop (ARD), SSH, Telnet, HTTP/HTTPS, rlogin, raw sockets, PowerShell remoting and AnyDesk
+- **Protocols:** RDP, VNC, Apple Remote Desktop (ARD), SSH, Telnet, HTTP/HTTPS, rlogin, raw sockets, PowerShell remoting, AnyDesk and WinBox (MikroTik)
 - **Organization:** folders with inheritance, search, tabs, panels that can be docked, themes, quick connect
 - **Storage:** an encrypted connections file, or a shared database in Microsoft SQL Server or MySQL
 - **Credentials:** 1Password, Delinea Secret Server, Passwordstate, HashiCorp Vault and OpenBao

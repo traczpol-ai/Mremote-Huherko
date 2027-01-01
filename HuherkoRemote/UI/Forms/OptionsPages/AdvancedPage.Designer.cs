@@ -46,6 +46,11 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             chkShowPuttySessionsInTree = new HuherkoCheckBox();
             chkUseUserProfiles = new HuherkoCheckBox();
             chkConfirmSessionLogOff = new HuherkoCheckBox();
+            lblWinBoxPath = new HuherkoLabel();
+            txtWinBoxPath = new HuherkoTextBox();
+            btnBrowseWinBoxPath = new HuherkoButton();
+            lblWinBoxPassword = new HuherkoLabel();
+            cboWinBoxPassword = new HuherkoComboBox();
             ((System.ComponentModel.ISupportInitialize)numPuttyWaitTime).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numUVNCSCPort).BeginInit();
             SuspendLayout();
@@ -246,10 +251,63 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             chkConfirmSessionLogOff.Text = "Ask before logging off a session";
             chkConfirmSessionLogOff.UseVisualStyleBackColor = true;
             //
+            // lblWinBoxPath
+            //
+            lblWinBoxPath.AutoSize = true;
+            lblWinBoxPath.Location = new System.Drawing.Point(6, 342);
+            lblWinBoxPath.Name = "lblWinBoxPath";
+            lblWinBoxPath.Size = new System.Drawing.Size(200, 13);
+            lblWinBoxPath.TabIndex = 16;
+            lblWinBoxPath.Text = "WinBox program for MikroTik routers:";
+            //
+            // txtWinBoxPath
+            //
+            txtWinBoxPath.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            txtWinBoxPath.Font = new System.Drawing.Font("Segoe UI", 8.25F);
+            txtWinBoxPath.Location = new System.Drawing.Point(27, 362);
+            txtWinBoxPath.Name = "txtWinBoxPath";
+            txtWinBoxPath.Size = new System.Drawing.Size(346, 22);
+            txtWinBoxPath.TabIndex = 17;
+            //
+            // btnBrowseWinBoxPath
+            //
+            btnBrowseWinBoxPath._mice = HuherkoButton.MouseState.OUT;
+            btnBrowseWinBoxPath.Location = new System.Drawing.Point(379, 361);
+            btnBrowseWinBoxPath.Name = "btnBrowseWinBoxPath";
+            btnBrowseWinBoxPath.Size = new System.Drawing.Size(122, 25);
+            btnBrowseWinBoxPath.TabIndex = 18;
+            btnBrowseWinBoxPath.Text = "Browse...";
+            btnBrowseWinBoxPath.UseVisualStyleBackColor = true;
+            btnBrowseWinBoxPath.Click += btnBrowseWinBoxPath_Click;
+            //
+            // lblWinBoxPassword
+            //
+            lblWinBoxPassword.AutoSize = true;
+            lblWinBoxPassword.Location = new System.Drawing.Point(24, 393);
+            lblWinBoxPassword.Name = "lblWinBoxPassword";
+            lblWinBoxPassword.Size = new System.Drawing.Size(120, 13);
+            lblWinBoxPassword.TabIndex = 19;
+            lblWinBoxPassword.Text = "Password for WinBox:";
+            //
+            // cboWinBoxPassword
+            //
+            cboWinBoxPassword._mice = HuherkoComboBox.MouseState.HOVER;
+            cboWinBoxPassword.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            cboWinBoxPassword.FormattingEnabled = true;
+            cboWinBoxPassword.Location = new System.Drawing.Point(227, 390);
+            cboWinBoxPassword.Name = "cboWinBoxPassword";
+            cboWinBoxPassword.Size = new System.Drawing.Size(274, 21);
+            cboWinBoxPassword.TabIndex = 20;
+            //
             // AdvancedPage
             //
             AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            Controls.Add(lblWinBoxPath);
+            Controls.Add(txtWinBoxPath);
+            Controls.Add(btnBrowseWinBoxPath);
+            Controls.Add(lblWinBoxPassword);
+            Controls.Add(cboWinBoxPassword);
             Controls.Add(chkConfirmSessionLogOff);
             Controls.Add(chkUseUserProfiles);
             Controls.Add(chkShowPuttySessionsInTree);
@@ -293,6 +351,11 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
         internal HuherkoCheckBox chkShowPuttySessionsInTree;
         internal HuherkoCheckBox chkUseUserProfiles;
         internal HuherkoCheckBox chkConfirmSessionLogOff;
+        internal HuherkoLabel lblWinBoxPath;
+        internal HuherkoTextBox txtWinBoxPath;
+        internal HuherkoButton btnBrowseWinBoxPath;
+        internal HuherkoLabel lblWinBoxPassword;
+        internal HuherkoComboBox cboWinBoxPassword;
         //Required by the Windows Form Designer
         private System.ComponentModel.Container components = null;
     }

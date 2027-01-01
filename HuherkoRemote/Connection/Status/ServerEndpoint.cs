@@ -34,7 +34,7 @@ namespace HuherkoRemote.Connection.Status
                 ProtocolType.RDP => info.RDGatewayUsageMethod == RDGatewayUsageMethod.Never,
                 ProtocolType.VNC or ProtocolType.ARD => info.VNCProxyType == ProtocolVNC.ProxyType.ProxyNone,
                 ProtocolType.SSH1 or ProtocolType.SSH2 or ProtocolType.Telnet or ProtocolType.Rlogin or ProtocolType.RAW
-                    or ProtocolType.HTTP or ProtocolType.HTTPS => true,
+                    or ProtocolType.HTTP or ProtocolType.HTTPS or ProtocolType.WinBox => true,
                 _ => false
             };
             if (!isDirect || !string.IsNullOrEmpty(info.SSHTunnelConnectionName)) return null;

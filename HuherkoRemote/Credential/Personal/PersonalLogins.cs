@@ -325,7 +325,8 @@ namespace HuherkoRemote.Credential.Personal
             kind == PersonalLoginKind.Gateway || info.Protocol switch
             {
                 ProtocolType.RDP => !info.UseRestrictedAdmin && !info.UseRCG,
-                ProtocolType.SSH1 or ProtocolType.SSH2 or ProtocolType.VNC or ProtocolType.ARD or ProtocolType.PowerShell or ProtocolType.AnyDesk => true,
+                ProtocolType.SSH1 or ProtocolType.SSH2 or ProtocolType.VNC or ProtocolType.ARD or ProtocolType.PowerShell or ProtocolType.AnyDesk
+                    or ProtocolType.WinBox => true,
                 _ => false
             };
 
