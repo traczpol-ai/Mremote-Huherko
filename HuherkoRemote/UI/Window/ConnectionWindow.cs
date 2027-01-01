@@ -42,6 +42,9 @@ namespace HuherkoRemote.UI.Window
 
         public bool IsGeneralPanel => string.Equals(TabText, PanelAdder.DefaultPanelName, StringComparison.OrdinalIgnoreCase);
 
+        /// <summary>The name as the user typed it. The text has a second one after each &amp;.</summary>
+        internal string PanelName => Text.Replace("&&", "&");
+
         #region Public Methods
 
         public ConnectionWindow(DockContent panel, string formText = "")
@@ -352,6 +355,14 @@ namespace HuherkoRemote.UI.Window
                         break;
                     }
             }
+        }
+
+        /// <summary>Shows the panel in a window of its own, where it was before.</summary>
+        internal void ShowFloating(DockPanel dockPanel, FloatingPanelPlacement placement)
+        {
+            Show(dockPanel, FloatWindowBounds.KeepOnScreen(placement.Bounds));
+            if (placement.IsMaximized && DockHandler.FloatPane?.FloatWindow is { } floatWindow)
+                floatWindow.WindowState = FormWindowState.Maximized;
         }
 
         private void StopFollowingMainWindow()

@@ -453,8 +453,29 @@
   <data name="ConnectionOpenFailedNoHostname" xml:space="preserve">
     <value>Nie można otworzyć połączenia: nie określono nazwy hosta!</value>
   </data>
+  <data name="PreviousSessionNotAsked" xml:space="preserve">
+    <value>Nie otwarto jeszcze {0} połączeń z poprzedniej sesji, bo wymagają loginu albo odpowiedzi, a wcześniejsze pytanie zostało anulowane. Otwórz je z listy, gdy będą potrzebne.</value>
+  </data>
   <data name="Connections" xml:space="preserve">
     <value>Połączenia</value>
+  </data>
+  <data name="ConnectionSearch" xml:space="preserve">
+    <value>Szukanie połączeń</value>
+  </data>
+  <data name="ConnectionSearchCount" xml:space="preserve">
+    <value>Znaleziono: {0}</value>
+  </data>
+  <data name="ConnectionSearchFolder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="ConnectionSearchPrompt" xml:space="preserve">
+    <value>Nazwa, adres, opis lub folder</value>
+  </data>
+  <data name="ConnectionSearchShowInTree" xml:space="preserve">
+    <value>Pokaż w oknie Połączenia</value>
+  </data>
+  <data name="ConnectionSearchTooMany" xml:space="preserve">
+    <value>Pierwsze {0} z {1}. Wpisz więcej, aby znaleźć pozostałe.</value>
   </data>
   <data name="ConnectionSetDefaultPortFailed" xml:space="preserve">
     <value>Nie można ustawić domyślnego portu!</value>
@@ -2988,6 +3009,12 @@ Kanał nocny obejmuje wersje alfa, beta i RC (gotowe do wydania).</value>
   <data name="SlowClickRenameEnabled" xml:space="preserve">
     <value>Zmieniaj nazwy powolnym dwukrotnym kliknięciem (jak w Eksploratorze)</value>
   </data>
+  <data name="ShowServerStatus" xml:space="preserve">
+    <value>Pokazuj w drzewie połączeń, czy serwery są dostępne</value>
+  </data>
+  <data name="ShowServerStatusHelp" xml:space="preserve">
+    <value>Mniej więcej co minutę sprawdzany jest port każdego widocznego połączenia. Serwery widzą te próby połączenia, mogą je zapisać albo zablokować Twój komputer. Zielona kropka: dostępny. Czerwony krzyżyk: brak odpowiedzi. Bez znaku: nieznany, na przykład przez tunel SSH.</value>
+  </data>
   <data name="DisableRefocus" xml:space="preserve">
     <value>Wyłącz przywracanie fokusu</value>
   </data>
@@ -3802,6 +3829,15 @@ Jeśli go nie ustawisz, plik pozostanie bez zmian i nie zostanie otwarty.</value
   </data>
   <data name="WindowsHelloWaiting" xml:space="preserve">
     <value>Potwierdź swoją tożsamość w Windows Hello.</value>
+  </data>
+  <data name="SshTunnelPortTaken" xml:space="preserve">
+    <value>Połączenie z {0} przez tunel SSH {1} nie zostało otwarte, bo port lokalny {2} nie należy do tunelu. Tunel się zakończył albo portu używa inny program na tym komputerze. Nic nie wysłano. Spróbuj ponownie: za każdym razem wybierany jest inny port.</value>
+  </data>
+  <data name="RoyalTsDocumentTooLarge" xml:space="preserve">
+    <value>Dokument Royal TS „{0}” nie został zaimportowany, bo jego zawartość ma ponad {1} MB.</value>
+  </data>
+  <data name="RoyalTsDocumentTooCompressed" xml:space="preserve">
+    <value>Dokument Royal TS „{0}” nie został zaimportowany. Jest skompresowany ponad {1}:1, co nie zdarza się w prawdziwym dokumencie, więc plik jest uszkodzony albo nie pochodzi z Royal TS.</value>
   </data>
   <data name="OptionPasswordOnlyInMemory" xml:space="preserve">
     <value>Hasło z opcji jest pamiętane tylko do zamknięcia programu. W wersji przenośnej chroni je hasło główne listy połączeń, więc najpierw otwórz listę z hasłem głównym i zapisz opcje ponownie.</value>

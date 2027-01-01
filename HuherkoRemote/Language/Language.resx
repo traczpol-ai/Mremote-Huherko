@@ -459,8 +459,29 @@
   <data name="ConnectionOpenFailedNoHostname" xml:space="preserve">
     <value>Cannot open connection: No hostname specified!</value>
   </data>
+  <data name="PreviousSessionNotAsked" xml:space="preserve">
+    <value>{0} more connections from the last session were not opened, because they need a login or an answer and you cancelled the question before. Open them from the list when you need them.</value>
+  </data>
   <data name="Connections" xml:space="preserve">
     <value>Connections</value>
+  </data>
+  <data name="ConnectionSearch" xml:space="preserve">
+    <value>Connection Search</value>
+  </data>
+  <data name="ConnectionSearchCount" xml:space="preserve">
+    <value>Found: {0}</value>
+  </data>
+  <data name="ConnectionSearchFolder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="ConnectionSearchPrompt" xml:space="preserve">
+    <value>Name, address, description or folder</value>
+  </data>
+  <data name="ConnectionSearchShowInTree" xml:space="preserve">
+    <value>Show in the Connections window</value>
+  </data>
+  <data name="ConnectionSearchTooMany" xml:space="preserve">
+    <value>The first {0} of {1}. Type more to find the others.</value>
   </data>
   <data name="ConnectionSetDefaultPortFailed" xml:space="preserve">
     <value>Couldn't set default port!</value>
@@ -3126,6 +3147,12 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
   <data name="SlowClickRenameEnabled" xml:space="preserve">
     <value>Rename items using slow double-click (Explorer style)</value>
   </data>
+  <data name="ShowServerStatus" xml:space="preserve">
+    <value>Show in the connection tree whether servers are available</value>
+  </data>
+  <data name="ShowServerStatusHelp" xml:space="preserve">
+    <value>About once a minute the port of each visible connection is tried. The servers see these connection attempts, and may log them or block your computer. Green dot: available. Red cross: no answer. No mark: not known, for example through an SSH tunnel.</value>
+  </data>
   <data name="DisableRefocus" xml:space="preserve">
     <value>Disable Refocus</value>
   </data>
@@ -4066,6 +4093,15 @@ If you do not set one, the file stays as it is and is not opened.</value>
   </data>
   <data name="WindowsHelloWaiting" xml:space="preserve">
     <value>Confirm with Windows Hello that it is you.</value>
+  </data>
+  <data name="SshTunnelPortTaken" xml:space="preserve">
+    <value>The connection to {0} through the SSH tunnel {1} was not opened, because the local port {2} does not belong to the tunnel. The tunnel has ended, or another program on this computer uses the port. Nothing was sent. Try again: another port is chosen each time.</value>
+  </data>
+  <data name="RoyalTsDocumentTooLarge" xml:space="preserve">
+    <value>The Royal TS document "{0}" was not imported, because its content is larger than {1} MB.</value>
+  </data>
+  <data name="RoyalTsDocumentTooCompressed" xml:space="preserve">
+    <value>The Royal TS document "{0}" was not imported. It is compressed more than {1}:1, which no real document is, so the file is damaged or was not made by Royal TS.</value>
   </data>
   <data name="OptionPasswordOnlyInMemory" xml:space="preserve">
     <value>The password in the options is only kept until the program ends. In the portable edition the master password of the connection list protects it, so open a list with a master password first and save the options again.</value>

@@ -69,6 +69,15 @@ namespace HuherkoRemote.Connection
         [Browsable(false)]
         public bool PleaseConnect { get; set; }
 
+        /// <summary>It was open in the previous session and has not had its turn yet, see <see cref="PreviousSessionOpener"/>.</summary>
+        internal bool IsWaitingToReopen { get; set; }
+
+        /// <summary>
+        /// Whether the next session starts with this connection. While the previous one is being restored, the list is saved
+        /// with every connection that opens, and must keep the others.
+        /// </summary>
+        internal bool BelongsToSession => OpenConnections.Count > 0 || IsWaitingToReopen;
+
         [Browsable(false)]
         public IReadOnlyDictionary<string, string> PluginProperties => _pluginProperties;
 

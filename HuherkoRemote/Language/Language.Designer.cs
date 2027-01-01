@@ -1787,6 +1787,24 @@ namespace HuherkoRemote.Resources.Language {
                 return ResourceManager.GetString("RdmImportWrongFieldCount", resourceCulture);
             }
         }
+        /// <summary>
+        ///   Looks up a localized string similar to The Royal TS document &quot;{0}&quot; was not imported. It is compressed more than {1}:1, which no real document is, so the file is damaged or was not made by Royal TS..
+        /// </summary>
+        internal static string RoyalTsDocumentTooCompressed {
+            get {
+                return ResourceManager.GetString("RoyalTsDocumentTooCompressed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Royal TS document &quot;{0}&quot; was not imported, because its content is larger than {1} MB..
+        /// </summary>
+        internal static string RoyalTsDocumentTooLarge {
+            get {
+                return ResourceManager.GetString("RoyalTsDocumentTooLarge", resourceCulture);
+            }
+        }
+        
 
         /// <summary>
         ///   Looks up a localized string similar to Your open connections go on in the background. Closing the program ends them..
@@ -1982,6 +2000,15 @@ namespace HuherkoRemote.Resources.Language {
         internal static string SqlEncryptionWarning {
             get {
                 return ResourceManager.GetString("SqlEncryptionWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The connection to {0} through the SSH tunnel {1} was not opened, because the local port {2} does not belong to the tunnel. The tunnel has ended, or another program on this computer uses the port. Nothing was sent. Try again: another port is chosen each time..
+        /// </summary>
+        internal static string SshTunnelPortTaken {
+            get {
+                return ResourceManager.GetString("SshTunnelPortTaken", resourceCulture);
             }
         }
         
@@ -2555,6 +2582,15 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} more connections from the last session were not opened, because they need a login or an answer and you cancelled the question before. Open them from the list when you need them..
+        /// </summary>
+        internal static string PreviousSessionNotAsked {
+            get {
+                return ResourceManager.GetString("PreviousSessionNotAsked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Connection Panels.
         /// </summary>
         internal static string ConnectionPanels {
@@ -2578,6 +2614,60 @@ namespace HuherkoRemote.Resources.Language {
         internal static string Connections {
             get {
                 return ResourceManager.GetString("Connections", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connection Search.
+        /// </summary>
+        internal static string ConnectionSearch {
+            get {
+                return ResourceManager.GetString("ConnectionSearch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Found: {0}.
+        /// </summary>
+        internal static string ConnectionSearchCount {
+            get {
+                return ResourceManager.GetString("ConnectionSearchCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Folder.
+        /// </summary>
+        internal static string ConnectionSearchFolder {
+            get {
+                return ResourceManager.GetString("ConnectionSearchFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Name, address, description or folder.
+        /// </summary>
+        internal static string ConnectionSearchPrompt {
+            get {
+                return ResourceManager.GetString("ConnectionSearchPrompt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show in the Connections window.
+        /// </summary>
+        internal static string ConnectionSearchShowInTree {
+            get {
+                return ResourceManager.GetString("ConnectionSearchShowInTree", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The first {0} of {1}. Type more to find the others..
+        /// </summary>
+        internal static string ConnectionSearchTooMany {
+            get {
+                return ResourceManager.GetString("ConnectionSearchTooMany", resourceCulture);
             }
         }
         
@@ -8544,6 +8634,24 @@ namespace HuherkoRemote.Resources.Language {
         internal static string SlowClickRenameEnabled {
             get {
                 return ResourceManager.GetString("SlowClickRenameEnabled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show in the connection tree whether servers are available.
+        /// </summary>
+        internal static string ShowServerStatus {
+            get {
+                return ResourceManager.GetString("ShowServerStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to About once a minute the port of each visible connection is tried. The servers see these connection attempts, and may log them or block your computer. Green dot: available. Red cross: no answer. No mark: not known, for example through an SSH tunnel..
+        /// </summary>
+        internal static string ShowServerStatusHelp {
+            get {
+                return ResourceManager.GetString("ShowServerStatusHelp", resourceCulture);
             }
         }
         

@@ -9,6 +9,7 @@ using System.Windows.Forms;
 using HuherkoRemote.App;
 using HuherkoRemote.Config.Putty;
 using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Status;
 using HuherkoRemote.Container;
 using HuherkoRemote.Properties;
 using HuherkoRemote.Themes;
@@ -67,6 +68,12 @@ namespace HuherkoRemote.UI.Controls.ConnectionTree
         private const int MaxAnimationDurationMs = 180;
         private const int MinRowsPerTick = 1;
         private readonly Timer _expandCollapseAnimationTimer = new() { Interval = 15 };
+
+        /// <summary>Gives the status that is shown at the icon of a connection. Null shows none.</summary>
+        internal Func<ConnectionInfo, ServerStatus> ServerStatusOf
+        {
+            set => _statusImageList.StatusOf = value;
+        }
 
         public ConnectionInfo SelectedNode => (ConnectionInfo)SelectedObject;
 

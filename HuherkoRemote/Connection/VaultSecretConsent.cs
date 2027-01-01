@@ -48,12 +48,7 @@ namespace HuherkoRemote.Connection
         internal static bool Allow(ConnectionInfo info, ConnectionInfo.Force force, Func<ConnectionInfo, ConnectionInfo> tunnelOf,
                                    Func<IEnumerable<ConnectionInfo>> list)
         {
-            ConnectionInfo tunnel = tunnelOf(info);
-            IEnumerable<SecretUse> uses = Find(info, force, tunnel);
-            if (tunnel != null)
-                uses = Find(tunnel, ConnectionInfo.Force.None, null).Concat(uses);
-
-            foreach (SecretUse use in uses)
+            foreach (SecretUse use in FindWithTunnel(info, force, tunnelOf(info)))
             {
                 if (Allowed().Contains(use.Key)) continue;
 
@@ -75,6 +70,16 @@ namespace HuherkoRemote.Connection
 
             return true;
         }
+
+        /// <summary>Whether <see cref="Allow"/> would ask something.</summary>
+        internal static bool NeedsAnswer(ConnectionInfo info, ConnectionInfo.Force force, ConnectionInfo tunnel)
+        {
+            HashSet<string> allowed = Allowed();
+            return FindWithTunnel(info, force, tunnel).Any(use => !allowed.Contains(use.Key));
+        }
+
+        private static IEnumerable<SecretUse> FindWithTunnel(ConnectionInfo info, ConnectionInfo.Force force, ConnectionInfo tunnel) =>
+            tunnel == null ? Find(info, force, null) : Find(tunnel, ConnectionInfo.Force.None, null).Concat(Find(info, force, tunnel));
 
         /// <summary>
         /// The secrets that the connection reads, under the same conditions as <see cref="RdpProtocol"/> and

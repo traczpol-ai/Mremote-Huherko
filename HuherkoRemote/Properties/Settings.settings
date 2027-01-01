@@ -626,6 +626,9 @@
     <Setting Name="SlowClickRenameEnabled" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">False</Value>
     </Setting>
+    <Setting Name="ShowServerStatus" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
     <Setting Name="ConDefaultRDGatewayAccessToken" Type="System.String" Scope="User">
       <Value Profile="(Default)" />
     </Setting>

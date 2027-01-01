@@ -208,6 +208,7 @@ public class AdministratorPolicyTests
             .. connections.YesNo("PlaceSearchBarAboveConnectionTree", "PlaceSearchBarAboveConnectionTree", "chkPlaceSearchBarAboveConnectionTree"),
             .. connections.YesNo("DoNotTrimUsername", "DoNotTrimUsername", "chkDoNotTrimUsername"),
             .. connections.YesNo("SlowClickRenameEnabled", "SlowClickRenameEnabled", "chkSlowClickRename"),
+            .. connections.YesNo("ShowServerStatus", "ShowServerStatus", "chkShowServerStatus"),
             connections.Value("RdpReconnectionCount", 7, "RdpReconnectionCount", 5, 7, none, ("numRdpReconnectionCount", 7)),
             connections.Value("ConRDPOverallConnectionTimeout", 60, "ConRDPOverallConnectionTimeout", 20, 60, none, ("numRDPConTimeout", 60)),
             (connections with { Settings = OptionsBackupPage.Default }).Value("AutoSaveEveryMinutes", 15, "AutoSaveEveryMinutes", 0, 15, none, ("numAutoSave", 15)),

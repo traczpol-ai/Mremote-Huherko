@@ -57,6 +57,20 @@ A panel closes by itself when the last tab in it has closed. The panel **General
 you have created stays open until a tab in it has been closed.
 
 
+Connections of the Last Session
+===============================
+
+If :menuselection:`Tools --> Options --> Startup/Exit --> Reconnect to previously opened sessions on startup` is turned on,
+every connection that was open when the program closed opens again in the panel it was in, also if that is not the panel in its
+properties. Panels that had a window of their own get it back in the same place. This is kept on your computer, in the file
+``sessionPanels.xml`` in the settings folder, and does not change the list of connections.
+
+The connections open one after another. The next one starts as soon as the one before is connected, has failed or did not
+answer in time, so there is only one window at a time that asks for a login. It also waits while the computer is locked or
+another window of the program needs an answer. If you cancel one of these questions, the connections that would ask something
+stay closed, and the others still open. If you close the program before all have been opened, the rest opens the next time.
+
+
 More Options
 ============
 If you right click on the panel there are a few more options that can be set:
