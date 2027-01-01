@@ -164,6 +164,8 @@ public class AdministratorPolicyTests
 
             .. security.YesNo("EncryptCompleteConnectionsFile", "EncryptCompleteConnectionsFile", "chkEncryptCompleteFile"),
             .. security.YesNo("UseDpapiProtection", "UseDpapiProtection", "chkUseDpapiProtection"),
+            .. security.YesNo("UseWindowsHello", "UseWindowsHello", "chkUseWindowsHello"),
+            .. security.YesNo("LockWithComputer", "LockWithComputer", "chkLockWithComputer"),
             security.Value("EncryptionEngine", "Serpent", "EncryptionEngine", BlockCipherEngines.AES, BlockCipherEngines.Serpent, none, ("comboBoxEncryptionEngine", "Serpent")),
             security.Value("EncryptionBlockCipherMode", "EAX", "EncryptionBlockCipherMode", BlockCipherModes.GCM, BlockCipherModes.EAX, none, ("comboBoxBlockCipher", "EAX")),
             security.Value("EncryptionKeyDerivationIterations", 20000, "EncryptionKeyDerivationIterations", 10000, 20000, none, ("numberBoxKdfIterations", 20000)),

@@ -250,6 +250,15 @@ namespace HuherkoRemote.Resources.Language {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to The list could not be read back correctly after it was saved with the master password..
+        /// </summary>
+        internal static string ErrorMasterPasswordNotVerified {
+            get {
+                return ResourceManager.GetString("ErrorMasterPasswordNotVerified", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The encrypted passwords could not be read back from the database correctly. Nothing was changed..
         /// </summary>
         internal static string ErrorSqlEncryptionNotVerified {
@@ -283,6 +292,15 @@ namespace HuherkoRemote.Resources.Language {
         internal static string ErrorSqlEncryptionWrongKey {
             get {
                 return ResourceManager.GetString("ErrorSqlEncryptionWrongKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Another user has just set or changed the master password of this list. Your entry was not saved. Ask for the master password and open the list again..
+        /// </summary>
+        internal static string ErrorSqlMasterPasswordSetByOther {
+            get {
+                return ResourceManager.GetString("ErrorSqlMasterPasswordSetByOther", resourceCulture);
             }
         }
         
@@ -323,6 +341,211 @@ namespace HuherkoRemote.Resources.Language {
             }
         }
 
+        /// <summary>
+        ///   Looks up a localized string similar to Ask for the master password again after the computer was locked (open connections stay open).
+        /// </summary>
+        internal static string LockWithComputer {
+            get {
+                return ResourceManager.GetString("LockWithComputer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Master password.
+        /// </summary>
+        internal static string MasterPassword {
+            get {
+                return ResourceManager.GetString("MasterPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change the master password.
+        /// </summary>
+        internal static string MasterPasswordChange {
+            get {
+                return ResourceManager.GetString("MasterPasswordChange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete the copy (the new file was read back correctly).
+        /// </summary>
+        internal static string MasterPasswordDeleteCopy {
+            get {
+                return ResourceManager.GetString("MasterPasswordDeleteCopy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} has a master password now..
+        /// </summary>
+        internal static string MasterPasswordDone {
+            get {
+                return ResourceManager.GetString("MasterPasswordDone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Everybody who uses this list needs the master password from now on. A copy of the list, with the same master password, is in this file:
+        ///{0}
+        ///
+        ///Keep the master password in a safe place. Without it, nobody can read the stored passwords..
+        /// </summary>
+        internal static string MasterPasswordDoneDatabase {
+            get {
+                return ResourceManager.GetString("MasterPasswordDoneDatabase", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The file as it was before is kept as:
+        ///{0}
+        ///
+        ///The passwords in this copy, and in earlier backups, are still not protected: anyone who gets them can read the passwords.
+        ///
+        ///Keep the master password in a safe place. Without it, nobody can read the stored passwords..
+        /// </summary>
+        internal static string MasterPasswordDoneFile {
+            get {
+                return ResourceManager.GetString("MasterPasswordDoneFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This is the default password, which everybody can look up. Choose another one..
+        /// </summary>
+        internal static string MasterPasswordIsDefault {
+            get {
+                return ResourceManager.GetString("MasterPasswordIsDefault", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keep the copy.
+        /// </summary>
+        internal static string MasterPasswordKeepCopy {
+            get {
+                return ResourceManager.GetString("MasterPasswordKeepCopy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This program needs a master password.
+        /// </summary>
+        internal static string MasterPasswordNeeded {
+            get {
+                return ResourceManager.GetString("MasterPasswordNeeded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The connection list &quot;{0}&quot; has none. Its passwords are encrypted with a default key that everybody can look up.
+        ///
+        ///Set a master password now. Everybody who uses this shared list, with this program or another one, needs it from then on: agree on it first. A copy of the list is made before.
+        ///
+        ///If you do not set one, the list stays as it is and is not opened..
+        /// </summary>
+        internal static string MasterPasswordNeededDatabase {
+            get {
+                return ResourceManager.GetString("MasterPasswordNeededDatabase", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The connection list &quot;{0}&quot; has none. It may have been protected only with a default key that everybody can look up, or only by your Windows account.
+        ///
+        ///Set a master password now. Your connections and passwords stay, and a copy of the file is made before. Older programs cannot open the file afterwards.
+        ///
+        ///If you do not set one, the file stays as it is and is not opened..
+        /// </summary>
+        internal static string MasterPasswordNeededFile {
+            get {
+                return ResourceManager.GetString("MasterPasswordNeededFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to It protects the passwords of the connections that you are going to save. The program asks for it at every start..
+        /// </summary>
+        internal static string MasterPasswordNeededNew {
+            get {
+                return ResourceManager.GetString("MasterPasswordNeededNew", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not now: close the list without changes.
+        /// </summary>
+        internal static string MasterPasswordNotNow {
+            get {
+                return ResourceManager.GetString("MasterPasswordNotNow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to &quot;{0}&quot; could not be saved with the master password..
+        /// </summary>
+        internal static string MasterPasswordNotSaved {
+            get {
+                return ResourceManager.GetString("MasterPasswordNotSaved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The stored list is as it was, without a master password. You can use the connections. The program tries again with the next save..
+        /// </summary>
+        internal static string MasterPasswordNotSavedContent {
+            get {
+                return ResourceManager.GetString("MasterPasswordNotSavedContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The master password cannot be turned off. You can change it..
+        /// </summary>
+        internal static string MasterPasswordOnlyChange {
+            get {
+                return ResourceManager.GetString("MasterPasswordOnlyChange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to &quot;{0}&quot; has no master password and cannot be changed..
+        /// </summary>
+        internal static string MasterPasswordReadOnly {
+            get {
+                return ResourceManager.GetString("MasterPasswordReadOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The list is read-only, so no master password can be set. Its passwords are encrypted with a default key that everybody can look up. The list is opened, but nothing is saved to it..
+        /// </summary>
+        internal static string MasterPasswordReadOnlyContent {
+            get {
+                return ResourceManager.GetString("MasterPasswordReadOnlyContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The connection list was not opened, because it has no master password. Nothing was changed..
+        /// </summary>
+        internal static string MasterPasswordRequired {
+            get {
+                return ResourceManager.GetString("MasterPasswordRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set the master password.
+        /// </summary>
+        internal static string MasterPasswordSet {
+            get {
+                return ResourceManager.GetString("MasterPasswordSet", resourceCulture);
+            }
+        }
+        
         /// <summary>
         ///   Looks up a localized string similar to Minimise.
         /// </summary>
@@ -1431,6 +1654,33 @@ namespace HuherkoRemote.Resources.Language {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Your open connections go on in the background. Closing the program ends them..
+        /// </summary>
+        internal static string SessionLockedContent {
+            get {
+                return ResourceManager.GetString("SessionLockedContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter the master password.
+        /// </summary>
+        internal static string SessionLockedEnterPassword {
+            get {
+                return ResourceManager.GetString("SessionLockedEnterPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The program is locked..
+        /// </summary>
+        internal static string SessionLockedInstruction {
+            get {
+                return ResourceManager.GetString("SessionLockedInstruction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Password encryption....
         /// </summary>
         internal static string SqlEncryptionButton {
@@ -1559,6 +1809,15 @@ namespace HuherkoRemote.Resources.Language {
         internal static string SqlEncryptionWarning {
             get {
                 return ResourceManager.GetString("SqlEncryptionWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Offer Windows Hello to unlock the master password on this computer.
+        /// </summary>
+        internal static string UseWindowsHello {
+            get {
+                return ResourceManager.GetString("UseWindowsHello", resourceCulture);
             }
         }
         
@@ -9402,6 +9661,15 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The connections were not saved, because the list has no master password..
+        /// </summary>
+        internal static string WarningNotSavedWithoutMasterPassword {
+            get {
+                return ResourceManager.GetString("WarningNotSavedWithoutMasterPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Warnings.
         /// </summary>
         internal static string Warnings {
@@ -9488,6 +9756,69 @@ namespace HuherkoRemote.Resources.Language {
         internal static string Windows {
             get {
                 return ResourceManager.GetString("Windows", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Windows Hello was not set up. The program goes on asking for the master password..
+        /// </summary>
+        internal static string WindowsHelloFailed {
+            get {
+                return ResourceManager.GetString("WindowsHelloFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unlock with Windows Hello from now on?.
+        /// </summary>
+        internal static string WindowsHelloOffer {
+            get {
+                return ResourceManager.GetString("WindowsHelloOffer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to On this computer, your face, fingerprint or PIN can take the place of typing the master password. The master password stays valid. You need it on other computers, in remote desktop sessions and if Windows Hello is reset..
+        /// </summary>
+        internal static string WindowsHelloOfferContent {
+            get {
+                return ResourceManager.GetString("WindowsHelloOfferContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Always ask for the master password.
+        /// </summary>
+        internal static string WindowsHelloOfferNever {
+            get {
+                return ResourceManager.GetString("WindowsHelloOfferNever", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use Windows Hello.
+        /// </summary>
+        internal static string WindowsHelloOfferYes {
+            get {
+                return ResourceManager.GetString("WindowsHelloOfferYes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter the master password instead.
+        /// </summary>
+        internal static string WindowsHelloUsePassword {
+            get {
+                return ResourceManager.GetString("WindowsHelloUsePassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Confirm with Windows Hello that it is you..
+        /// </summary>
+        internal static string WindowsHelloWaiting {
+            get {
+                return ResourceManager.GetString("WindowsHelloWaiting", resourceCulture);
             }
         }
         

@@ -27,11 +27,14 @@ namespace HuherkoRemote.Config.Connections
             _connectionFilePath = connectionFilePath;
         }
 
+        /// <summary>Asks for the password of the file.</summary>
+        internal Func<Optional<SecureString>> AuthenticationRequestor { get; init; }
+
         public ConnectionTreeModel Load()
         {
             FileDataProvider dataProvider = new(_connectionFilePath);
             string xmlString = dataProvider.Load();
-            XmlConnectionsDeserializer deserializer = new(PromptForPassword);
+            XmlConnectionsDeserializer deserializer = new(AuthenticationRequestor ?? PromptForPassword);
             ConnectionTreeModel connectionTree = deserializer.Deserialize(xmlString);
             DefaultKeyWarning.ForConnectionsFile(connectionTree, deserializer.IsDpapiProtected, Runtime.MessageCollector);
             return connectionTree;

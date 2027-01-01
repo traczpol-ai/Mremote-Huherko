@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Runtime.Versioning;
 using System.Threading;
+using HuherkoRemote.App;
 using HuherkoRemote.Connection;
 using HuherkoRemote.Credential.Personal;
 using HuherkoRemote.Messages;
@@ -16,6 +17,7 @@ namespace HuherkoRemote.Security
     /// Notifications panel, once a session for the connections file and once for the database,
     /// when the list has passwords stored in it: after a load, or after a save, since a password
     /// added or a root password taken off during the session is saved under the default key too.
+    /// With a <see cref="MasterPassword.MasterPasswordGate"/>, as in the application, the user is asked for a password instead.
     /// </summary>
     [SupportedOSPlatform("windows")]
     public static class DefaultKeyWarning
@@ -28,6 +30,7 @@ namespace HuherkoRemote.Security
         /// <param name="messageCollector">Where the warning goes.</param>
         public static void ForConnectionsFile(ConnectionTreeModel connectionTree, bool dpapiProtected, MessageCollector messageCollector)
         {
+            if (Runtime.ConnectionsService.MasterPassword != null) return;
             if (dpapiProtected || Volatile.Read(ref _connectionsFileWarned) == 1 || !Applies(connectionTree)) return;
             if (Interlocked.Exchange(ref _connectionsFileWarned, 1) == 1) return;
 
@@ -38,6 +41,7 @@ namespace HuherkoRemote.Security
         /// <param name="messageCollector">Where the warning goes.</param>
         public static void ForDatabase(ConnectionTreeModel connectionTree, MessageCollector messageCollector)
         {
+            if (Runtime.ConnectionsService.MasterPassword != null) return;
             if (Volatile.Read(ref _databaseWarned) == 1 || !Applies(connectionTree)) return;
             if (Interlocked.Exchange(ref _databaseWarned, 1) == 1) return;
 

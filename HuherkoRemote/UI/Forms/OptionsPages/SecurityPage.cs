@@ -48,6 +48,8 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             base.ApplyLanguage();
             chkEncryptCompleteFile.Text = Language.EncryptCompleteConnectionFile;
             chkUseDpapiProtection.Text = Language.UseDpapiProtection;
+            chkUseWindowsHello.Text = Language.UseWindowsHello;
+            chkLockWithComputer.Text = Language.LockWithComputer;
             labelBlockCipher.Text = Language.EncryptionBlockCipherMode;
             labelEncryptionEngine.Text = Language.EncryptionEngine;
             labelKdfIterations.Text = Language.EncryptionKeyDerivationIterations;
@@ -63,6 +65,8 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
         {
             chkEncryptCompleteFile.Checked = Properties.OptionsSecurityPage.Default.EncryptCompleteConnectionsFile;
             chkUseDpapiProtection.Checked = Properties.OptionsSecurityPage.Default.UseDpapiProtection;
+            chkUseWindowsHello.Checked = Properties.OptionsSecurityPage.Default.UseWindowsHello;
+            chkLockWithComputer.Checked = Properties.OptionsSecurityPage.Default.LockWithComputer;
             comboBoxEncryptionEngine.Text = Enum.GetName(typeof(BlockCipherEngines), Properties.OptionsSecurityPage.Default.EncryptionEngine);
             comboBoxBlockCipher.Text =
                 Enum.GetName(typeof(BlockCipherModes), Properties.OptionsSecurityPage.Default.EncryptionBlockCipherMode);
@@ -74,6 +78,10 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
         {
             Properties.OptionsSecurityPage.Default.EncryptCompleteConnectionsFile = chkEncryptCompleteFile.Checked;
             Properties.OptionsSecurityPage.Default.UseDpapiProtection = chkUseDpapiProtection.Checked;
+            Properties.OptionsSecurityPage.Default.UseWindowsHello = chkUseWindowsHello.Checked;
+            Properties.OptionsSecurityPage.Default.LockWithComputer = chkLockWithComputer.Checked;
+            if (!chkUseWindowsHello.Checked)
+                Runtime.ConnectionsService.MasterPassword?.Hello.ForgetAll();
             Properties.OptionsSecurityPage.Default.EncryptionEngine = (BlockCipherEngines)comboBoxEncryptionEngine.SelectedItem;
             Properties.OptionsSecurityPage.Default.EncryptionBlockCipherMode = (BlockCipherModes)comboBoxBlockCipher.SelectedItem;
             Properties.OptionsSecurityPage.Default.EncryptionKeyDerivationIterations = (int)numberBoxKdfIterations.Value;
@@ -123,6 +131,15 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             if (pageRegSettingsInstance.UseDpapiProtection.IsSet)
                 DisableControl(chkUseDpapiProtection);
 
+            // Every list needs a master password, so only an administrator can choose DPAPI instead.
+            chkUseDpapiProtection.Visible = pageRegSettingsInstance.UseDpapiProtection.IsSet;
+
+            if (pageRegSettingsInstance.UseWindowsHello.IsSet)
+                DisableControl(chkUseWindowsHello);
+
+            if (pageRegSettingsInstance.LockWithComputer.IsSet)
+                DisableControl(chkLockWithComputer);
+
             if (pageRegSettingsInstance.EncryptionEngine.IsSet)
                 DisableControl(comboBoxEncryptionEngine);
 
@@ -140,6 +157,8 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
         {
             return pageRegSettingsInstance.EncryptCompleteConnectionsFile.IsSet
                 || pageRegSettingsInstance.UseDpapiProtection.IsSet
+                || pageRegSettingsInstance.UseWindowsHello.IsSet
+                || pageRegSettingsInstance.LockWithComputer.IsSet
                 || pageRegSettingsInstance.EncryptionEngine.IsSet
                 || pageRegSettingsInstance.EncryptionBlockCipherMode.IsSet
                 || pageRegSettingsInstance.EncryptionKeyDerivationIterations.IsSet;

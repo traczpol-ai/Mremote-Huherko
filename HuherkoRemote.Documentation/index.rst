@@ -37,6 +37,7 @@ from mRemoteNG to Huherko Remote is described in :doc:`upgrade_from_mremoteng`.
    howtos/bulk_connections.rst
    howtos/vmrdp.rst
    howtos/credvault.rst
+   howtos/master_password.rst
    howtos/dpapi_protection.rst
    howtos/dynamic_host.rst
    howtos/cyberark-psm.rst

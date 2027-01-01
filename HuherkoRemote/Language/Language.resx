@@ -3946,4 +3946,125 @@ WARNING: Afterwards no older program can read this list, neither older versions 
 
 Copies of the tables stay in the database, so that the change can be undone. If you keep the old encryption, everything works as before. You can change it later under Options &gt; SQL Server.</value>
   </data>
+  <data name="ErrorMasterPasswordNotVerified" xml:space="preserve">
+    <value>The list could not be read back correctly after it was saved with the master password.</value>
+  </data>
+  <data name="ErrorSqlMasterPasswordSetByOther" xml:space="preserve">
+    <value>Another user has just set or changed the master password of this list. Your entry was not saved. Ask for the master password and open the list again.</value>
+  </data>
+  <data name="LockWithComputer" xml:space="preserve">
+    <value>Ask for the master password again after the computer was locked (open connections stay open)</value>
+  </data>
+  <data name="MasterPassword" xml:space="preserve">
+    <value>Master password</value>
+  </data>
+  <data name="MasterPasswordChange" xml:space="preserve">
+    <value>Change the master password</value>
+  </data>
+  <data name="MasterPasswordDeleteCopy" xml:space="preserve">
+    <value>Delete the copy (the new file was read back correctly)</value>
+  </data>
+  <data name="MasterPasswordDone" xml:space="preserve">
+    <value>{0} has a master password now.</value>
+  </data>
+  <data name="MasterPasswordDoneDatabase" xml:space="preserve">
+    <value>Everybody who uses this list needs the master password from now on. A copy of the list, with the same master password, is in this file:
+{0}
+
+Keep the master password in a safe place. Without it, nobody can read the stored passwords.</value>
+  </data>
+  <data name="MasterPasswordDoneFile" xml:space="preserve">
+    <value>The file as it was before is kept as:
+{0}
+
+The passwords in this copy, and in earlier backups, are still not protected: anyone who gets them can read the passwords.
+
+Keep the master password in a safe place. Without it, nobody can read the stored passwords.</value>
+  </data>
+  <data name="MasterPasswordIsDefault" xml:space="preserve">
+    <value>This is the default password, which everybody can look up. Choose another one.</value>
+  </data>
+  <data name="MasterPasswordKeepCopy" xml:space="preserve">
+    <value>Keep the copy</value>
+  </data>
+  <data name="MasterPasswordNeeded" xml:space="preserve">
+    <value>This program needs a master password</value>
+  </data>
+  <data name="MasterPasswordNeededDatabase" xml:space="preserve">
+    <value>The connection list "{0}" has none. Its passwords are encrypted with a default key that everybody can look up.
+
+Set a master password now. Everybody who uses this shared list, with this program or another one, needs it from then on: agree on it first. A copy of the list is made before.
+
+If you do not set one, the list stays as it is and is not opened.</value>
+  </data>
+  <data name="MasterPasswordNeededFile" xml:space="preserve">
+    <value>The connection list "{0}" has none. It may have been protected only with a default key that everybody can look up, or only by your Windows account.
+
+Set a master password now. Your connections and passwords stay, and a copy of the file is made before. Older programs cannot open the file afterwards.
+
+If you do not set one, the file stays as it is and is not opened.</value>
+  </data>
+  <data name="MasterPasswordNeededNew" xml:space="preserve">
+    <value>It protects the passwords of the connections that you are going to save. The program asks for it at every start.</value>
+  </data>
+  <data name="MasterPasswordNotNow" xml:space="preserve">
+    <value>Not now: close the list without changes</value>
+  </data>
+  <data name="MasterPasswordNotSaved" xml:space="preserve">
+    <value>"{0}" could not be saved with the master password.</value>
+  </data>
+  <data name="MasterPasswordNotSavedContent" xml:space="preserve">
+    <value>The stored list is as it was, without a master password. You can use the connections. The program tries again with the next save.</value>
+  </data>
+  <data name="MasterPasswordOnlyChange" xml:space="preserve">
+    <value>The master password cannot be turned off. You can change it.</value>
+  </data>
+  <data name="MasterPasswordReadOnly" xml:space="preserve">
+    <value>"{0}" has no master password and cannot be changed.</value>
+  </data>
+  <data name="MasterPasswordReadOnlyContent" xml:space="preserve">
+    <value>The list is read-only, so no master password can be set. Its passwords are encrypted with a default key that everybody can look up. The list is opened, but nothing is saved to it.</value>
+  </data>
+  <data name="MasterPasswordRequired" xml:space="preserve">
+    <value>The connection list was not opened, because it has no master password. Nothing was changed.</value>
+  </data>
+  <data name="MasterPasswordSet" xml:space="preserve">
+    <value>Set the master password</value>
+  </data>
+  <data name="SessionLockedContent" xml:space="preserve">
+    <value>Your open connections go on in the background. Closing the program ends them.</value>
+  </data>
+  <data name="SessionLockedEnterPassword" xml:space="preserve">
+    <value>Enter the master password</value>
+  </data>
+  <data name="SessionLockedInstruction" xml:space="preserve">
+    <value>The program is locked.</value>
+  </data>
+  <data name="UseWindowsHello" xml:space="preserve">
+    <value>Offer Windows Hello to unlock the master password on this computer</value>
+  </data>
+  <data name="WarningNotSavedWithoutMasterPassword" xml:space="preserve">
+    <value>The connections were not saved, because the list has no master password.</value>
+  </data>
+  <data name="WindowsHelloFailed" xml:space="preserve">
+    <value>Windows Hello was not set up. The program goes on asking for the master password.</value>
+  </data>
+  <data name="WindowsHelloOffer" xml:space="preserve">
+    <value>Unlock with Windows Hello from now on?</value>
+  </data>
+  <data name="WindowsHelloOfferContent" xml:space="preserve">
+    <value>On this computer, your face, fingerprint or PIN can take the place of typing the master password. The master password stays valid. You need it on other computers, in remote desktop sessions and if Windows Hello is reset.</value>
+  </data>
+  <data name="WindowsHelloOfferNever" xml:space="preserve">
+    <value>Always ask for the master password</value>
+  </data>
+  <data name="WindowsHelloOfferYes" xml:space="preserve">
+    <value>Use Windows Hello</value>
+  </data>
+  <data name="WindowsHelloUsePassword" xml:space="preserve">
+    <value>Enter the master password instead</value>
+  </data>
+  <data name="WindowsHelloWaiting" xml:space="preserve">
+    <value>Confirm with Windows Hello that it is you.</value>
+  </data>
 </root>

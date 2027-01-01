@@ -40,6 +40,7 @@ HuherkoRemote.Documentation/index.rst | mRemoteNG( team)? | Origin of the docume
 HuherkoRemote.Documentation/contact_mail.rst | mRemoteNG | Difference between the projects
 HuherkoRemote.Documentation/troubleshooting.rst | not in those of mRemoteNG | Takeover of the data
 HuherkoRemote.Documentation/known_issues.rst | .* | Problems of old versions of mRemoteNG
+HuherkoRemote.Documentation/howtos/master_password.rst | versions and mRemoteNG used|taken over from mRemoteNG | Takeover of the data
 HuherkoRemote.Documentation/howtos/bulk_connections.rst | mRemoteNG v1\.75 | Version for which the script was written
 HuherkoRemote.Documentation/protocols/rdp.rst | mRemoteNG v1\.7\d | Versions of mRemoteNG
 HuherkoRemote.Documentation/user_interface/main_window.rst | mRemoteNG 1\.77 first launch | Title of an old picture

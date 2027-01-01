@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Security;
@@ -13,11 +14,14 @@ using HuherkoRemote.Config.Connections;
 using HuherkoRemote.Config.DatabaseConnectors;
 using HuherkoRemote.Config.DataProviders;
 using HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql;
+using HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml;
 using HuherkoRemote.Config.Serializers.Versioning;
 using HuherkoRemote.Connection;
 using HuherkoRemote.Properties;
 using HuherkoRemote.Security;
+using HuherkoRemote.Security.MasterPassword;
 using HuherkoRemote.Security.SymmetricEncryption;
+using HuherkoRemote.Tests.Security.MasterPassword;
 using HuherkoRemote.Tests.TestHelpers;
 using HuherkoRemote.Tree;
 using HuherkoRemote.Tree.Root;
@@ -444,6 +448,69 @@ public abstract class SqlPasswordEncryptionTests
         Assert.Throws<EncryptionException>(() => Save(Tree(null, connection)));
 
         Assert.That(Load().Single().Password, Has.Length.EqualTo(720));
+    }
+
+    [Test]
+    public void AListWithoutAMasterPasswordGetsOneAndKeepsItsEncryption([Values] bool earlierEncryption)
+    {
+        ConnectionInfo connection = Connection("a");
+        if (earlierEncryption) MakeEarlierList(null, connection);
+        else Save(Tree(null, connection));
+
+        string copy = SetMasterPassword(LoadTree(null), MasterPassword);
+
+        try
+        {
+            AssertSameSecrets(connection, Connections(LoadTree(MasterPassword)).Single());
+            Assert.That(StoredSecrets(), earlierEncryption ? Has.None.StartsWith("v2:") : Has.All.StartsWith("v2:"));
+            ConnectionTreeModel copied = new XmlConnectionsDeserializer(() => Key(MasterPassword)).Deserialize(File.ReadAllText(copy), true);
+            Assert.That(Root(copied).Password, Is.True);
+            AssertSameSecrets(connection, Connections(copied).Single());
+        }
+        finally
+        {
+            File.Delete(copy);
+        }
+    }
+
+    // The user was told that the damaged value stays until a new password is entered.
+    [Test]
+    public void AMasterPasswordDoesNotDeleteADamagedValue([Values] bool earlierEncryption)
+    {
+        if (earlierEncryption) MakeEarlierList(null, Connection("good"), Connection("damaged"));
+        else Save(Tree(null, Connection("good"), Connection("damaged")));
+        string damaged = earlierEncryption ? "AAAAAAAAAAAAAAAAAAAAAAAAAAAA" : "v2:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
+        Execute($"UPDATE tblCons SET Password = '{damaged}' WHERE Name = 'damaged'");
+
+        File.Delete(SetMasterPassword(LoadTree(null), MasterPassword));
+
+        Assert.That(Scalar("SELECT Password FROM tblCons WHERE Name = 'damaged'"), Is.EqualTo(damaged));
+        List<ConnectionInfo> loaded = Connections(LoadTree(MasterPassword));
+        Assert.That(loaded.Single(c => c.Name == "good").Password, Is.EqualTo("password good"));
+        Assert.That(loaded.Single(c => c.Name == "damaged").RDGatewayPassword, Is.EqualTo("gateway damaged"));
+    }
+
+    // Both opened the list before one of them set the master password.
+    [Test]
+    public void TheMasterPasswordOfAnotherUserIsNotReplaced()
+    {
+        ConnectionInfo connection = Connection("a");
+        Save(Tree(null, connection));
+        ConnectionTreeModel later = LoadTree(null);
+        File.Delete(SetMasterPassword(LoadTree(null), MasterPassword));
+
+        Assert.Throws<MasterPasswordRequiredException>(() => SetMasterPassword(later, "another"));
+
+        AssertSameSecrets(connection, Connections(LoadTree(MasterPassword)).Single());
+    }
+
+    private static string SetMasterPassword(ConnectionTreeModel tree, string password)
+    {
+        FakeMasterPasswordWindows windows = new();
+        windows.Typed.Enqueue(password);
+        HelloUnlock hello = new(new FakeWindowsHello { IsAvailable = false }, Path.Combine(Path.GetTempPath(), $"huherko-hello-{Guid.NewGuid():N}.json"));
+        SqlConnectionsSaver saver = new(new SaveFilter(), new LocalConnectionPropertiesXmlSerializer(), new InMemoryStringDataProvider("")) { ExpectedKey = Key(null) };
+        return new MasterPasswordGate(windows, hello, () => false).Protect(tree, ConnectionListIdentity.ForDatabase(), new DatabaseStorage(saver, Path.GetTempPath()));
     }
 
     // 0: keep, 1: change, -1: the window was closed

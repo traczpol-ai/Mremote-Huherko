@@ -447,6 +447,9 @@ jobs:
           $hashes = 'confCons.xml', 'mRemoteNG.settings', 'mremoteng.keystore.json' | ForEach-Object { Get-FileHash "$folder\$_" }
 
           $app = Start-Process "$folder\HuherkoRemote.exe" -PassThru
+          # The list has no master password yet.
+          . .\Tools\MasterPasswordDialog.ps1
+          Set-MasterPassword $app.Id "made-up $([guid]::NewGuid())" -HasList
           Start-Sleep -Seconds 30
           $app.Refresh()
           if ($app.HasExited) { throw "The application ended by itself with exit code $($app.ExitCode)" }
@@ -456,7 +459,9 @@ jobs:
           $app.WaitForExit(60000) | Out-Null
           if ($title -notlike 'Huherko Remote - confCons.xml*') { throw 'The application did not open the connections' }
 
-          foreach ($file in $hashes) { if ((Get-FileHash $file.Path).Hash -ne $file.Hash) { throw "$($file.Path) was changed" } }
+          if ((Get-FileHash "$folder\confCons.xml.v2.9.bak").Hash -ne $hashes[0].Hash) { throw 'The copy of the connections file is another one' }
+          if ((Get-FileHash $hashes[0].Path).Hash -eq $hashes[0].Hash) { throw 'The connections file has no master password' }
+          foreach ($file in $hashes[1..2]) { if ((Get-FileHash $file.Path).Hash -ne $file.Hash) { throw "$($file.Path) was changed" } }
           if (!(Test-Path "$folder\HuherkoRemote.keystore.json")) { throw 'The keystore was not copied' }
           $value = ([xml](Get-Content "$folder\HuherkoRemote.settings" -Raw)).SelectSingleNode("//setting[@name='StartOnScreen']").InnerText
           if ($value -ne '3') { throw "The option has the value '$value'" }
