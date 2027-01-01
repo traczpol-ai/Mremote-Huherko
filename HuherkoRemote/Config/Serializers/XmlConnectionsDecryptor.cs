@@ -124,7 +124,7 @@ namespace HuherkoRemote.Config.Serializers
         /// value of a connections file and of the SQL root table.
         /// </summary>
         internal static bool IsProtectionMarker(string content) =>
-            content is ProtectedMarker or NotProtectedMarker;
+            ConnectionsFileMark.MarkerOf(content) is ProtectedMarker or NotProtectedMarker;
 
         /// <summary>
         /// Whether the text starts as an XML document does, up to its root element. The rest is not

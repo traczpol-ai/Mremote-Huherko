@@ -86,6 +86,12 @@ namespace HuherkoRemote.Tree.Root
         /// <summary>What is known about the file the list was read from.</summary>
         internal ConnectionListContent Content { get; set; }
 
+        /// <summary>The mark that a list in a database had when it was loaded or saved last, or null.</summary>
+        internal Config.Serializers.ConnectionSerializers.Sql.SqlListMark.Mark DatabaseMark { get; set; }
+
+        /// <summary>For a changed list in a database: makes it a trusted one. Null for a file, which only has to be saved.</summary>
+        internal Action AcceptContent { get; set; }
+
         public override TreeNodeType GetTreeNodeType()
         {
             return Type == RootNodeType.Connection

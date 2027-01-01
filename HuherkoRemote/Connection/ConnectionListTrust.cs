@@ -11,6 +11,7 @@ using HuherkoRemote.App;
 using HuherkoRemote.Messages;
 using HuherkoRemote.Properties;
 using HuherkoRemote.Resources.Language;
+using HuherkoRemote.Security.MasterPassword;
 using HuherkoRemote.Tree.Root;
 using HuherkoRemote.UI.Dialogs;
 
@@ -34,6 +35,12 @@ namespace HuherkoRemote.Connection
 
         // Of connections in a list that is not trusted, until the program ends
         private static readonly HashSet<string> Allowed = new(StringComparer.Ordinal);
+
+        private static readonly HashSet<string> OpenedDatabases = new(StringComparer.Ordinal);
+        private static readonly HashSet<string> ReportedDatabases = new(StringComparer.Ordinal);
+
+        /// <summary>Gets the title and whether the list is only older, and asks whether the user trusts it. Replaced by tests.</summary>
+        internal static Func<string, bool, bool> AskForDatabase { get; set; } = ShowDatabaseQuestion;
 
         /// <summary>Asks whether the user trusts the whole file. Replaced by tests.</summary>
         internal static Func<string, bool> AskForList { get; set; } = ShowListQuestion;
@@ -75,21 +82,47 @@ namespace HuherkoRemote.Connection
             lock (Allowed)
                 if (Allowed.Contains(key)) return true;
 
-            switch (AskForConnection(Describe(connection, tunnel)))
+            switch (AskForConnection(Describe(connection, tunnel, root.AcceptContent != null)))
             {
                 case Answer.TrustList:
                     root.Content = ConnectionListContent.NotMarked;
                     // With a new mark, or the next start would ask again.
-                    if (Runtime.ConnectionsService.ConnectionTreeModel?.RootNodes.Contains(root) == true)
+                    if (root.AcceptContent != null)
+                        root.AcceptContent();
+                    else if (Runtime.ConnectionsService.ConnectionTreeModel?.RootNodes.Contains(root) == true)
                         Runtime.ConnectionsService.SaveConnectionsAsync();
                     return true;
                 case Answer.Once:
                     lock (Allowed) Allowed.Add(key);
                     return true;
                 default:
-                    Runtime.MessageCollector.AddMessage(MessageClass.InformationMsg, string.Format(Language.ConnectionFromChangedFileRefused, connection.Name));
+                    Runtime.MessageCollector.AddMessage(MessageClass.InformationMsg, string.Format(root.AcceptContent != null ? Language.ConnectionFromChangedDatabaseRefused : Language.ConnectionFromChangedFileRefused, connection.Name));
                     return false;
             }
+        }
+
+        /// <summary>
+        /// The same for a list in a database. Only asks when the list is opened: it is loaded again after every change of another
+        /// user, which must not open a window. From then on, each connection asks.
+        /// </summary>
+        /// <param name="isOlder">The list fits its mark, but an earlier copy of the database was restored.</param>
+        internal static void ConfirmDatabase(RootNodeInfo root, ConnectionListIdentity list, bool isOlder)
+        {
+            bool isOpened;
+            lock (Allowed) isOpened = !OpenedDatabases.Add(list.Key);
+            if (root.Content != ConnectionListContent.Changed)
+            {
+                lock (Allowed) ReportedDatabases.Remove(list.Key);
+                return;
+            }
+
+            bool isNew;
+            lock (Allowed) isNew = ReportedDatabases.Add(list.Key);
+            string title = string.Format(isOlder ? Language.ConnectionsDatabaseOlder : Language.ConnectionsDatabaseChanged, list.Name);
+            if (isNew) Runtime.MessageCollector.AddMessage(MessageClass.WarningMsg, title);
+            if (isOpened || !AskForDatabase(title, isOlder)) return;
+            root.Content = ConnectionListContent.NotMarked;
+            root.AcceptContent();
         }
 
         /// <summary>After a file was saved with a mark.</summary>
@@ -106,7 +139,12 @@ namespace HuherkoRemote.Connection
 
         internal static void ForgetAnswers()
         {
-            lock (Allowed) Allowed.Clear();
+            lock (Allowed)
+            {
+                Allowed.Clear();
+                OpenedDatabases.Clear();
+                ReportedDatabases.Clear();
+            }
         }
 
         private static string[] Remembered() =>
@@ -131,11 +169,11 @@ namespace HuherkoRemote.Connection
             connection.ExternalCredentialProvider.ToString(), connection.UserViaAPI, tunnel?.Hostname, tunnel?.Port.ToString(), tunnel?.SSHOptions
         ];
 
-        private static string Describe(ConnectionInfo connection, ConnectionInfo tunnel)
+        private static string Describe(ConnectionInfo connection, ConnectionInfo tunnel, bool isDatabase)
         {
             List<string> lines =
             [
-                string.Format(Language.ConnectionFromChangedFile, Printable(connection.Name)), "",
+                string.Format(isDatabase ? Language.ConnectionFromChangedDatabase : Language.ConnectionFromChangedFile, Printable(connection.Name)), "",
                 $"{Language.Hostname}: {Printable(connection.Hostname)}:{connection.Port}"
             ];
             Add(Language.SshTunnel, tunnel?.Hostname);
@@ -173,6 +211,17 @@ namespace HuherkoRemote.Connection
             return answer.Command == 1;
         }
 
+        private static bool ShowDatabaseQuestion(string title, bool isOlder)
+        {
+            ProgramRoot.CloseSplash();
+            return new TaskPrompt(title)
+            {
+                Content = isOlder ? Language.ConnectionsDatabaseOlderContent : Language.ConnectionsDatabaseChangedContent,
+                Commands = [Language.ConnectionsFileAskEachTime, Language.ConnectionsDatabaseTrust],
+                Icon = MessageBoxIcon.Warning
+            }.Show().Command == 1;
+        }
+
         private static bool ShowImportQuestion(string name) => new TaskPrompt(string.Format(Language.ConnectionsFileChanged, name))
         {
             Content = Language.ConnectionsFileChangedImport,
@@ -185,7 +234,7 @@ namespace HuherkoRemote.Connection
             TaskAnswer answer = new TaskPrompt(Language.ConnectionFromChangedFileQuestion)
             {
                 Content = text,
-                Commands = [Language.VaultSecretRefuse, Language.ConnectionFromChangedFileConnect, Language.ConnectionsFileTrust],
+                Commands = [Language.VaultSecretRefuse, Language.ConnectionFromChangedFileConnect, Language.ConnectionsListTrust],
                 Icon = MessageBoxIcon.Warning
             }.Show();
             return answer.Command switch

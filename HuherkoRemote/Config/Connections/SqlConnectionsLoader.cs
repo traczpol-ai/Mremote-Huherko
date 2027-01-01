@@ -9,12 +9,14 @@ using HuherkoRemote.Config.DataProviders;
 using HuherkoRemote.Config.Serializers;
 using HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql;
 using HuherkoRemote.Config.Serializers.Versioning;
+using HuherkoRemote.Connection;
 using HuherkoRemote.Container;
 using HuherkoRemote.Credential.Personal;
 using HuherkoRemote.Messages;
 using HuherkoRemote.Resources.Language;
 using HuherkoRemote.Security;
 using HuherkoRemote.Security.Authentication;
+using HuherkoRemote.Security.MasterPassword;
 using HuherkoRemote.Tools;
 using HuherkoRemote.Tree;
 using HuherkoRemote.Tree.Root;
@@ -52,27 +54,43 @@ namespace HuherkoRemote.Config.Connections
             databaseVersionVerifier.VerifyDatabaseVersion(metaData.ConfVersion);
 
             string personalLoginsDatabaseId = SqlPersonalLogins.ReadDatabaseId(connector);
+            ConnectionListIdentity list = ConnectionListIdentity.ForDatabase();
+            SqlListMemory.Entry known;
             System.Data.DataTable dataTable;
             for (int attempt = 1; ; attempt++)
             {
-                dataTable = dataProvider.Load();
+                known = SqlListMemory.Find(list);
+                (dataTable, SqlConnectionListMetaData stored) = dataProvider.LoadWithMetaData();
 
                 // Another client may have changed the encryption or the master password before the connections were read.
-                SqlConnectionListMetaData after = metaDataRetriever.GetDatabaseMetaData(connector);
-                if (after == null || after.Protected == metaData.Protected)
-                    break;
-                bool isSameKey = after.KdfAlgorithm == metaData.KdfAlgorithm && after.KdfSalt == metaData.KdfSalt && after.KdfIterations == metaData.KdfIterations
-                                 && SqlCryptographyProvider.IsKeyOf(after, SqlCryptographyProvider.For(after), decryptionKey);
-                metaData = after;
-                if (isSameKey)
+                if (stored != null)
+                {
+                    decryptionKey = KeyFor(stored, decryptionKey);
+                    metaData = stored;
+                }
+
+                // The same for the logins of every user.
+                string loginMode = SqlPersonalLogins.ReadDatabaseId(connector);
+                if (loginMode == personalLoginsDatabaseId)
                     break;
                 if (attempt == MaxAttempts)
                     throw new TimeoutException(Language.ErrorDatabaseSetupLocked);
-                decryptionKey = KeyFor(metaData, decryptionKey);
+                personalLoginsDatabaseId = loginMode;
             }
 
-            DataTableDeserializer deserializer = new(SqlCryptographyProvider.For(metaData), decryptionKey, personalLoginsDatabaseId);
+            ICryptographyProvider cryptographyProvider = SqlCryptographyProvider.For(metaData);
+            // Before the connections are made from the rows.
+            SqlListMark.State state = SqlListMark.Check(connector, metaData, cryptographyProvider, decryptionKey, dataTable, personalLoginsDatabaseId, known);
+
+            DataTableDeserializer deserializer = new(cryptographyProvider, decryptionKey, personalLoginsDatabaseId);
             ConnectionTreeModel connectionTree = deserializer.Deserialize(dataTable);
+            RootNodeInfo root = connectionTree.RootNodes.OfType<RootNodeInfo>().First();
+            root.Content = state.Content;
+            root.DatabaseMark = state.Mark;
+            if (state.Content == ConnectionListContent.Unchanged) SqlListMemory.Remember(list, state.Mark.ListId, state.Mark.Save);
+            string acceptedMode = personalLoginsDatabaseId;
+            if (state.Content == ConnectionListContent.Changed) root.AcceptContent = () => SqlListMark.Accept(state, decryptionKey, acceptedMode, list);
+            ConnectionListTrust.ConfirmDatabase(root, list, state.IsOlder);
             ReportUnreadableSecrets(deserializer.UnreadableSecrets);
             ApplyLocalConnectionProperties(connectionTree.RootNodes.First(i => i is RootNodeInfo));
             if (personalLoginsDatabaseId != null)
