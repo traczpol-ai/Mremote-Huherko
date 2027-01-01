@@ -4100,6 +4100,9 @@ If you do not set one, the file stays as it is and is not opened.</value>
   <data name="WindowsHelloWaiting" xml:space="preserve">
     <value>Confirm with Windows Hello that it is you.</value>
   </data>
+  <data name="SshTunnelPortTaken" xml:space="preserve">
+    <value>The connection to {0} through the SSH tunnel {1} was not opened, because the local port {2} does not belong to the tunnel. The tunnel has ended, or another program on this computer uses the port. Nothing was sent. Try again: another port is chosen each time.</value>
+  </data>
   <data name="RoyalTsDocumentTooLarge" xml:space="preserve">
     <value>The Royal TS document "{0}" was not imported, because its content is larger than {1} MB.</value>
   </data>

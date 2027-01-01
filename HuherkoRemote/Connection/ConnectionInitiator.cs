@@ -10,6 +10,7 @@ using HuherkoRemote.Credential.Personal;
 using HuherkoRemote.Messages;
 using HuherkoRemote.PluginContracts;
 using HuherkoRemote.Properties;
+using HuherkoRemote.Tools;
 using HuherkoRemote.UI.Forms;
 using HuherkoRemote.UI.Panels;
 using HuherkoRemote.UI.Tabs;
@@ -190,6 +191,7 @@ namespace HuherkoRemote.Connection
 
                 // Handle connection through SSH tunnel:
                 // in case of connection through SSH tunnel, connectionInfo gets cloned, so that modification of its name, hostname and port do not modify the original connection info
+                PuttyBase puttyBaseSshTunnel = null;
                 ConnectionInfo connectionInfoSshTunnel = null; // SSH tunnel connection info will be set if SSH tunnel connection is configured, can be found and connected.
                 if (!string.IsNullOrEmpty(connectionInfoOriginal.SSHTunnelConnectionName))
                 {
@@ -222,7 +224,8 @@ namespace HuherkoRemote.Connection
 
                     // connect the SSH connection to setup the tunnel
                     ProtocolBase protocolSshTunnel = protocolFactory.CreateProtocol(connectionInfoSshTunnel);
-                    if (!(protocolSshTunnel is PuttyBase puttyBaseSshTunnel))
+                    puttyBaseSshTunnel = protocolSshTunnel as PuttyBase;
+                    if (puttyBaseSshTunnel == null)
                     {
                         Runtime.MessageCollector.AddMessage(MessageClass.WarningMsg,
                             string.Format(Language.SshTunnelIsNotPutty, connectionInfoOriginal.Name, connectionInfoSshTunnel.Name));
@@ -262,8 +265,9 @@ namespace HuherkoRemote.Connection
                     Runtime.MessageCollector.AddMessage(MessageClass.DebugMsg,
                         "Putty started for SSH connection for tunnel. Waiting for local tunnel port to become available ...");
 
-                    // wait until SSH tunnel connection is ready, by checking if local port can be connected to, but max 60 sec.
-                    System.Net.Sockets.Socket testsock = new(System.Net.Sockets.SocketType.Stream, System.Net.Sockets.ProtocolType.Tcp);
+                    // wait until SSH tunnel connection is ready, that is until PuTTY listens on the local port, but max 60 sec.
+                    // The port was free only a moment ago. On a server with several users another program can have taken it since,
+                    // and would get the connection with its password. So connecting to the port is no proof.
                     System.Diagnostics.Stopwatch stopwatch = System.Diagnostics.Stopwatch.StartNew();
                     while (stopwatch.ElapsedMilliseconds < 60000)
                     {
@@ -282,16 +286,17 @@ namespace HuherkoRemote.Connection
                             return;
                         }
 
-                        try
+                        LocalPortState portState = puttyBaseSshTunnel.GetTunnelPortState(localSshTunnelPort);
+                        if (portState == LocalPortState.Expected) break;
+                        if (portState == LocalPortState.Other)
                         {
-                            testsock.Connect(System.Net.IPAddress.Loopback, localSshTunnelPort);
-                            testsock.Close();
-                            break;
+                            protocolSshTunnel.Close();
+                            Runtime.MessageCollector.AddMessage(MessageClass.ErrorMsg,
+                                string.Format(Language.SshTunnelPortTaken, connectionInfoOriginal.Name, connectionInfoSshTunnel.Name, localSshTunnelPort));
+                            return;
                         }
-                        catch
-                        {
-                            await System.Threading.Tasks.Task.Delay(1000);
-                        }
+
+                        await System.Threading.Tasks.Task.Delay(200);
                     }
 
                     if (stopwatch.ElapsedMilliseconds >= 60000)
@@ -332,10 +337,21 @@ namespace HuherkoRemote.Connection
                 // SSH tunnel connection is stored in Interface Control to be used in log messages etc
                 newProtocol.InterfaceControl.SSHTunnelInfo = connectionInfoSshTunnel;
                 newProtocol.InterfaceControl.Logins = sessionLogins;
+                if (puttyBaseSshTunnel != null)
+                    newProtocol.InterfaceControl.IsTunnelReady = () => puttyBaseSshTunnel.GetTunnelPortState(connectionInfo.Port) == LocalPortState.Expected;
 
                 if (newProtocol.Initialize() == false)
                 {
                     newProtocol.Close();
+                    return;
+                }
+
+                // Reading the credentials can take minutes, in which the tunnel can end and its port pass to another program.
+                if (newProtocol.InterfaceControl.IsTunnelReady?.Invoke() == false)
+                {
+                    newProtocol.Close();
+                    Runtime.MessageCollector.AddMessage(MessageClass.ErrorMsg,
+                        string.Format(Language.SshTunnelPortTaken, connectionInfoOriginal.Name, connectionInfoSshTunnel.Name, connectionInfo.Port));
                     return;
                 }
 

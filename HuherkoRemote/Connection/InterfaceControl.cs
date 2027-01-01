@@ -22,6 +22,11 @@ namespace HuherkoRemote.Connection
         // in case the connection is through a SSH tunnel the Info of the SSHTunnelConnection is also saved for reference in log messages etc.
         public ConnectionInfo SSHTunnelInfo { get; set; }
 
+        /// <summary>
+        /// Through an SSH tunnel: whether its local port still belongs to the tunnel. To be asked before every connection to it.
+        /// </summary>
+        internal Func<bool> IsTunnelReady { get; set; }
+
         /// <summary>What the user signed in with, if it is not saved with the connection. For opening the session again.</summary>
         internal SessionLogins Logins { get; set; }
 
