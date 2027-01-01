@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Threading.Tasks;
 using HuherkoRemote.Connection;
 using HuherkoRemote.Credential.Personal;
 using HuherkoRemote.PluginContracts;
@@ -6,7 +7,7 @@ using HuherkoRemote.PluginContracts;
 namespace HuherkoRemote.Plugins;
 
 /// <param name="withLogin">False while the address is looked for, which the remembered login depends on</param>
-internal sealed class PluginConnectionAdapter(ConnectionInfo connectionInfo, bool withLogin = true) : IPluginConnection
+internal sealed class PluginConnectionAdapter(ConnectionInfo connectionInfo, bool withLogin = true) : IPluginConnection, ISshLoginProvider
 {
     private readonly ConnectionInfo _connectionInfo = connectionInfo ?? throw new System.ArgumentNullException(nameof(connectionInfo));
 
@@ -52,6 +53,8 @@ internal sealed class PluginConnectionAdapter(ConnectionInfo connectionInfo, boo
         get => WithLogin.Domain;
         set => _connectionInfo.Domain = value;
     }
+
+    public Task<PluginSshLogin?> ReadSshLoginAsync() => SshLoginReader.ReadAsync(WithLogin);
 
     public string GetPluginProperty(string key, string defaultValue = "")
     {

@@ -123,7 +123,7 @@ namespace HuherkoRemote.Connection.Protocol
             };
         }
 
-        private static bool IsNetworkPath(string path)
+        internal static bool IsNetworkPath(string path)
         {
             return path.Length > 1 && (path[0] is '\\' or '/') && (path[1] is '\\' or '/');
         }
