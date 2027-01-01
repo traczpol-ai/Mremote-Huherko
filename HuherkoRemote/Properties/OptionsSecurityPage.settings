@@ -17,6 +17,9 @@
     <Setting Name="UseDpapiProtection" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">False</Value>
     </Setting>
+    <Setting Name="MarkedConnectionFiles" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
     <Setting Name="UseWindowsHello" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>
     </Setting>

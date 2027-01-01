@@ -4067,4 +4067,36 @@ If you do not set one, the file stays as it is and is not opened.</value>
   <data name="WindowsHelloWaiting" xml:space="preserve">
     <value>Confirm with Windows Hello that it is you.</value>
   </data>
+  <data name="ConnectionsFileChanged" xml:space="preserve">
+    <value>{0} was changed outside Huherko Remote.</value>
+  </data>
+  <data name="ConnectionsFileChangedContent" xml:space="preserve">
+    <value>It no longer matches what was saved with your master password. Somebody could have entered another server, which would then get your saved password.
+
+If you edited the file yourself, restored an older copy or saved it with an earlier version, you can trust it. Otherwise open it without trusting it: your connections are all there, but you are asked before each one is used. Nothing is deleted.</value>
+  </data>
+  <data name="ConnectionsFileChangedImport" xml:space="preserve">
+    <value>It no longer matches what was saved with its master password. Somebody could have entered another server, which would then get a saved password. After the import this cannot be told any more.</value>
+  </data>
+  <data name="ConnectionsFileImport" xml:space="preserve">
+    <value>Import it anyway</value>
+  </data>
+  <data name="ConnectionsFileAskEachTime" xml:space="preserve">
+    <value>Open it and ask before each connection</value>
+  </data>
+  <data name="ConnectionsFileTrust" xml:space="preserve">
+    <value>Trust the file as it is now</value>
+  </data>
+  <data name="ConnectionFromChangedFileQuestion" xml:space="preserve">
+    <value>Use this connection?</value>
+  </data>
+  <data name="ConnectionFromChangedFile" xml:space="preserve">
+    <value>The file with the connection "{0}" was changed outside Huherko Remote. Check where your login would be sent and what would be started:</value>
+  </data>
+  <data name="ConnectionFromChangedFileConnect" xml:space="preserve">
+    <value>The details are right, connect</value>
+  </data>
+  <data name="ConnectionFromChangedFileRefused" xml:space="preserve">
+    <value>Connection cancelled: {0} comes from a file that was changed outside Huherko Remote.</value>
+  </data>
 </root>

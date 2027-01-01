@@ -117,6 +117,10 @@ namespace HuherkoRemote.Connection
                         return;
                 }
 
+                // First of all, because everything below follows what the file says.
+                if (!ConnectionListTrust.Allow(connectionInfo))
+                    return;
+
                 // A login that is not saved with the connection gets into a copy of it for the session.
                 // connectionInfoOriginal points to the connection in the tree in either case, for where it is needed later on.
                 if (!PersonalLogins.Resolve(connectionInfo, FindSshTunnel(connectionInfo), force, logins, out SessionLogins sessionLogins))

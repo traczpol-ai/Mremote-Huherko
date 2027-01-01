@@ -1,10 +1,14 @@
 ﻿using HuherkoRemote.App;
 using HuherkoRemote.Config.DataProviders;
+using HuherkoRemote.Connection;
+using HuherkoRemote.Messages;
 using HuherkoRemote.Security;
 using HuherkoRemote.Tools;
 using HuherkoRemote.Tree;
+using HuherkoRemote.Tree.Root;
 using System;
 using System.IO;
+using System.Linq;
 using System.Security;
 using HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml;
 using System.Runtime.Versioning;
@@ -36,8 +40,23 @@ namespace HuherkoRemote.Config.Connections
             string xmlString = dataProvider.Load();
             XmlConnectionsDeserializer deserializer = new(AuthenticationRequestor ?? PromptForPassword);
             ConnectionTreeModel connectionTree = deserializer.Deserialize(xmlString);
+            if (connectionTree != null && ConnectionListTrust.Confirm(connectionTree.RootNodes.OfType<RootNodeInfo>().First(), Path.GetFileName(_connectionFilePath), _connectionFilePath))
+                SaveWithNewMark(connectionTree);
             DefaultKeyWarning.ForConnectionsFile(connectionTree, deserializer.IsDpapiProtected, Runtime.MessageCollector);
             return connectionTree;
+        }
+
+        // Otherwise the next start would ask again.
+        private void SaveWithNewMark(ConnectionTreeModel connectionTree)
+        {
+            try
+            {
+                new XmlConnectionsSaver(_connectionFilePath, new SaveFilter()).Save(connectionTree);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                Runtime.MessageCollector.AddExceptionMessage($"{_connectionFilePath} could not be saved", ex, MessageClass.WarningMsg);
+            }
         }
 
         private Optional<SecureString> PromptForPassword()

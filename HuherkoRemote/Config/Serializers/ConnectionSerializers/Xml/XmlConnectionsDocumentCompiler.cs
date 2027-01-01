@@ -2,10 +2,12 @@
 using System.Linq;
 using System.Runtime.Versioning;
 using System.Security;
+using System.Xml;
 using System.Xml.Linq;
 using HuherkoRemote.Connection;
 using HuherkoRemote.Container;
 using HuherkoRemote.Security;
+using HuherkoRemote.Security.SymmetricEncryption;
 using HuherkoRemote.Tree;
 using HuherkoRemote.Tree.Root;
 
@@ -31,11 +33,24 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml
             XElement rootElement = CompileRootNode(rootNodeInfo, fullFileEncryption);
 
             CompileRecursive(serializationTarget, rootElement);
+            SetMark(rootNodeInfo, rootElement);
             XDeclaration xmlDeclaration = new("1.0", "utf-8", null);
             XDocument xmlDocument = new(xmlDeclaration, rootElement);
             if (fullFileEncryption)
                 xmlDocument = new XmlConnectionsDocumentEncryptor(_cryptographyProvider).EncryptDocument(xmlDocument, _encryptionKey);
             return xmlDocument;
+        }
+
+        private void SetMark(RootNodeInfo rootNodeInfo, XElement rootElement)
+        {
+            bool isDpapi = _cryptographyProvider is DpapiCryptographyProvider;
+            // Under the default key, which everybody knows, a mark would prove nothing.
+            if (!isDpapi && rootNodeInfo.PasswordString == rootNodeInfo.DefaultPassword) return;
+
+            using XmlReader reader = rootElement.CreateReader();
+            string marker = rootNodeInfo.PasswordString == rootNodeInfo.DefaultPassword ? XmlConnectionsDecryptor.NotProtectedMarker : XmlConnectionsDecryptor.ProtectedMarker;
+            rootElement.SetAttributeValue("Protected",
+                _cryptographyProvider.Encrypt(ConnectionsFileMark.Create(marker, reader, rootNodeInfo.Content), _encryptionKey));
         }
 
         private void CompileRecursive(ConnectionInfo serializationTarget, XContainer parentElement)

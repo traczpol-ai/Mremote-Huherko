@@ -3,6 +3,7 @@ using System.IO;
 using System.Runtime.Versioning;
 using System.Security;
 using System.Xml;
+using HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml;
 using HuherkoRemote.Security;
 using HuherkoRemote.Security.Authentication;
 using HuherkoRemote.Security.Factories;
@@ -162,7 +163,7 @@ namespace HuherkoRemote.Config.Serializers
                 throw new EncryptionException("The DPAPI-protected connections file is missing its root protection marker.");
 
             string decryptedMarker = _cryptographyProvider.Decrypt(protectedString, null);
-            if (decryptedMarker != NotProtectedMarker)
+            if (ConnectionsFileMark.MarkerOf(decryptedMarker) != NotProtectedMarker)
                 throw new EncryptionException("The DPAPI-protected connections file has an invalid root protection marker.");
         }
 

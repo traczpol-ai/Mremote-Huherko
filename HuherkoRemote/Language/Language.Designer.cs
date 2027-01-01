@@ -241,6 +241,98 @@ namespace HuherkoRemote.Resources.Language {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to The file with the connection &quot;{0}&quot; was changed outside Huherko Remote. Check where your login would be sent and what would be started:.
+        /// </summary>
+        internal static string ConnectionFromChangedFile {
+            get {
+                return ResourceManager.GetString("ConnectionFromChangedFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The details are right, connect.
+        /// </summary>
+        internal static string ConnectionFromChangedFileConnect {
+            get {
+                return ResourceManager.GetString("ConnectionFromChangedFileConnect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use this connection?.
+        /// </summary>
+        internal static string ConnectionFromChangedFileQuestion {
+            get {
+                return ResourceManager.GetString("ConnectionFromChangedFileQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connection cancelled: {0} comes from a file that was changed outside Huherko Remote..
+        /// </summary>
+        internal static string ConnectionFromChangedFileRefused {
+            get {
+                return ResourceManager.GetString("ConnectionFromChangedFileRefused", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open it and ask before each connection.
+        /// </summary>
+        internal static string ConnectionsFileAskEachTime {
+            get {
+                return ResourceManager.GetString("ConnectionsFileAskEachTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} was changed outside Huherko Remote..
+        /// </summary>
+        internal static string ConnectionsFileChanged {
+            get {
+                return ResourceManager.GetString("ConnectionsFileChanged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to It no longer matches what was saved with your master password. Somebody could have entered another server, which would then get your saved password.
+        ///
+        ///If you edited the file yourself, restored an older copy or saved it with an earlier version, you can trust it. Otherwise open it without trusting it: your connections are all there, but you are asked before each one is used. Nothing is deleted..
+        /// </summary>
+        internal static string ConnectionsFileChangedContent {
+            get {
+                return ResourceManager.GetString("ConnectionsFileChangedContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to It no longer matches what was saved with its master password. Somebody could have entered another server, which would then get a saved password. After the import this cannot be told any more..
+        /// </summary>
+        internal static string ConnectionsFileChangedImport {
+            get {
+                return ResourceManager.GetString("ConnectionsFileChangedImport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Import it anyway.
+        /// </summary>
+        internal static string ConnectionsFileImport {
+            get {
+                return ResourceManager.GetString("ConnectionsFileImport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Trust the file as it is now.
+        /// </summary>
+        internal static string ConnectionsFileTrust {
+            get {
+                return ResourceManager.GetString("ConnectionsFileTrust", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Entry {0} of the CSV file has fewer fields than the header, or the file has no Parent column.
         /// </summary>
         internal static string CsvEntryIncomplete {
