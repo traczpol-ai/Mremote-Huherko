@@ -2335,6 +2335,15 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} more connections from the last session were not opened, because they need a login or an answer and you cancelled the question before. Open them from the list when you need them..
+        /// </summary>
+        internal static string PreviousSessionNotAsked {
+            get {
+                return ResourceManager.GetString("PreviousSessionNotAsked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Connection Panels.
         /// </summary>
         internal static string ConnectionPanels {

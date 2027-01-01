@@ -25,6 +25,8 @@ namespace HuherkoRemote.Security.MasterPassword
     {
         private static SessionLock _started;
 
+        private static bool _isComputerLocked;
+
         private Key _key;
         private bool _isAsking;
 
@@ -32,6 +34,9 @@ namespace HuherkoRemote.Security.MasterPassword
         internal sealed record Key(string Name, Func<SecureString, bool> IsCorrect, Func<SecureString> UnlockWithHello);
 
         public bool IsLocked => _key != null;
+
+        /// <summary>Whether nobody can answer a question now. The computer counts also if the program does not lock with it.</summary>
+        public static bool IsUserAway => _isComputerLocked || _started?.IsLocked == true;
 
         /// <summary>For the application, from the thread of its windows.</summary>
         public static void Start()
@@ -85,9 +90,11 @@ namespace HuherkoRemote.Security.MasterPassword
             switch (e.Reason)
             {
                 case SessionSwitchReason.SessionLock:
+                    _isComputerLocked = true;
                     _started.Lock();
                     break;
                 case SessionSwitchReason.SessionUnlock:
+                    _isComputerLocked = false;
                     // After Windows has finished with the event, because the window stays open for as long as the user needs.
                     FrmMain.Default.BeginInvoke(_started.Unlock);
                     break;
