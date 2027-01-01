@@ -150,8 +150,7 @@ public partial class SqlServerIntegrationTests
         string file = ((OdbcConnection)connector.DbConnection()).Driver;
         string path = System.IO.Path.Combine(Environment.SystemDirectory, file);
         FileVersionInfo info = FileVersionInfo.GetVersionInfo(path);
-        // 2018.183.1.1 stands for 18.3.1.1
         TestContext.Out.WriteLine($"{file}: {info.FileVersion}, {info.ProductVersion}");
-        return $"{info.FileMinorPart / 10}.{info.FileMinorPart % 10}";
+        return info.ProductVersion;
     }
 }

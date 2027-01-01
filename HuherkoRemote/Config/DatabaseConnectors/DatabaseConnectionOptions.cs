@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Runtime.Versioning;
 using HuherkoRemote.Resources.Language;
 
@@ -121,6 +122,23 @@ namespace HuherkoRemote.Config.DatabaseConnectors
             if (AlwaysEncrypted && SecureEnclaves && Attestation != EnclaveAttestation.None && ValidAttestationUrl() == null)
                 return Language.SqlAttestationUrlInvalid;
             return null;
+        }
+
+        /// <summary>The options that the installed ODBC driver does not know yet, in words for the user, or null.</summary>
+        internal string? DriverProblem(Version? installed)
+        {
+            if (installed == null) return null;
+            List<string> missing = [];
+            Needs(Encryption == DatabaseEncryption.Strict, Language.EncryptionLabel + " Strict", new Version(18, 0));
+            Needs(HostNameInCertificate.Length > 0, Language.HostNameInCertificate, new Version(18, 0));
+            Needs(AlwaysEncrypted && SecureEnclaves && Attestation == EnclaveAttestation.None, Language.EnclaveAttestation + " None", new Version(18, 1));
+            Needs(PacketSize > 0, Language.NetworkPacketSize, new Version(18, 7));
+            return missing.Count == 0 ? null : string.Format(Language.SqlOptionsNeedDriver, installed, string.Join(Environment.NewLine, missing));
+
+            void Needs(bool isUsed, string option, Version version)
+            {
+                if (isUsed && installed < version) missing.Add($"{option}  ->  {version}");
+            }
         }
 
         private static bool IsThisComputer(string server) =>

@@ -1,6 +1,9 @@
 using System;
+using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Runtime.Versioning;
+using System.Security;
 using Microsoft.Win32;
 using HuherkoRemote.Resources.Language;
 
@@ -23,6 +26,21 @@ namespace HuherkoRemote.Config.DatabaseConnectors
 
         /// <summary>The driver to use, or null when none of the supported ones is installed.</summary>
         internal static string? Find() => Names.FirstOrDefault(name => IsInstalled(name));
+
+        /// <summary>The version of the driver that is used, or null if it cannot be told.</summary>
+        internal static Version? FindVersion()
+        {
+            try
+            {
+                using RegistryKey? key = Registry.LocalMachine.OpenSubKey($@"SOFTWARE\ODBC\ODBCINST.INI\{Find()}");
+                string? path = key?.GetValue("Driver") as string;
+                return path != null && File.Exists(path) && Version.TryParse(FileVersionInfo.GetVersionInfo(path).ProductVersion, out Version? version) ? version : null;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or SecurityException)
+            {
+                return null;
+            }
+        }
 
         // Read from the view of this process: a driver only for 32-bit programs cannot be used.
         internal static bool IsRegistered(string name)

@@ -1,4 +1,5 @@
 using System;
+using System.Data.Odbc;
 using System.Linq;
 using HuherkoRemote.Config.DatabaseConnectors;
 using HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql;
@@ -79,6 +80,23 @@ public class DatabaseConnectionOptionsTests
                     Throws.TypeOf<DatabaseOptionException>().With.Message.EqualTo(Language.SqlStrictNeedsDriver18));
     }
 
+    [TestCase("17.10.6.1", 4)]
+    [TestCase("18.0.1.1", 2)]
+    [TestCase("18.3.2.1", 1)]
+    [TestCase("18.7.1.1", 0)]
+    public void OptionsThatTheInstalledDriverDoesNotKnowAreNamed(string version, int unknown)
+    {
+        DatabaseConnectionOptions options = new()
+        {
+            Encryption = DatabaseEncryption.Strict, HostNameInCertificate = "db.example", AlwaysEncrypted = true, SecureEnclaves = true, PacketSize = 8192
+        };
+
+        string problem = options.DriverProblem(Version.Parse(version));
+
+        Assert.That(problem?.Split("->").Length - 1 ?? 0, Is.EqualTo(unknown));
+        Assert.That(new DatabaseConnectionOptions().DriverProblem(Version.Parse(version)), Is.Null);
+    }
+
     [TestCase(DatabaseNetworkProtocol.Default, "sql01", "sql01,1433")]
     [TestCase(DatabaseNetworkProtocol.Tcp, "sql01", "tcp:sql01,1433")]
     [TestCase(DatabaseNetworkProtocol.Tcp, "sql01:1500", "tcp:sql01,1500")]
@@ -138,9 +156,9 @@ public class DatabaseConnectionOptionsTests
 
         Assert.Multiple(() =>
         {
-            Assert.That(connector.DbConnection().ConnectionTimeout, Is.EqualTo(7));
+            Assert.That(((OdbcConnection)connector.DbConnection()).ConnectionTimeout, Is.EqualTo(7));
             Assert.That(connector.DbCommand("x").CommandTimeout, Is.EqualTo(77));
-            Assert.That(usual.DbConnection().ConnectionTimeout, Is.EqualTo(30));
+            Assert.That(((OdbcConnection)usual.DbConnection()).ConnectionTimeout, Is.EqualTo(30));
             Assert.That(usual.DbCommand("x").CommandTimeout, Is.EqualTo(30));
             Assert.That((mySql.ConnectionTimeout, mySql.DefaultCommandTimeout), Is.EqualTo((7u, 77u)));
         });

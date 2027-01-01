@@ -1941,6 +1941,17 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The installed Microsoft ODBC driver {0} does not know these options and ignores them or refuses the connection. They need at least this version:
+        ///
+        ///{1}.
+        /// </summary>
+        internal static string SqlOptionsNeedDriver {
+            get {
+                return ResourceManager.GetString("SqlOptionsNeedDriver", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 0 = the usual size. Otherwise 512 to 32767. Needs Microsoft ODBC Driver 18.7 or later, an earlier one ignores it..
         /// </summary>
         internal static string SqlPacketSizeHint {

@@ -4120,4 +4120,9 @@ Use it anyway?</value>
   <data name="SqlSharedMemoryOnlyLocal" xml:space="preserve">
     <value>MySQL can use shared memory only on this computer. Enter localhost as the server, or choose another network protocol.</value>
   </data>
+  <data name="SqlOptionsNeedDriver" xml:space="preserve">
+    <value>The installed Microsoft ODBC driver {0} does not know these options and ignores them or refuses the connection. They need at least this version:
+
+{1}</value>
+  </data>
 </root>

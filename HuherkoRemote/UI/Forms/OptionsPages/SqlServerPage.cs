@@ -157,6 +157,8 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             DatabaseConnectionOptions options = ReadShownOptions();
             if (chkUseSQLServer.Checked && options.Problem(IsMySql, txtSQLServer.Text) is { } problem)
                 ShowMessage(problem);
+            else
+                WarnAboutDriver(options);
 
             bool sqlServerWasPreviouslyEnabled = Properties.OptionsDBsPage.Default.UseSQLServer;
 
@@ -260,6 +262,13 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             // MySQL has no Microsoft Entra.
             if (IsMySql && EntraTypes.ContainsKey(txtSQLAuthType.SelectedItem as string ?? "") && txtSQLAuthType.Enabled)
                 txtSQLAuthType.SelectedItem = SqlServerAuthentication;
+        }
+
+        // The driver ignores what it does not know. The user should not take the option for one that works.
+        private void WarnAboutDriver(DatabaseConnectionOptions options)
+        {
+            if (chkUseSQLServer.Checked && !IsMySql && options.DriverProblem(SqlServerOdbcDriver.FindVersion()) is { } problem)
+                ShowMessage(problem);
         }
 
         /// <summary>Whether the user accepts a connection that may be neither encrypted nor verified. Replaced by tests.</summary>
@@ -446,6 +455,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
                 return;
             }
 
+            WarnAboutDriver(options);
             string type = SelectedServerType;
             string server = txtSQLServer.Text;
             string database = txtSQLDatabaseName.Text;

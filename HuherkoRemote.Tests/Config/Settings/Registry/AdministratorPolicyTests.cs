@@ -144,6 +144,8 @@ public class AdministratorPolicyTests
         (string, object)[] none = [];
         (string, object)[] custom = [("UseCredentials", "custom")];
         (string, object)[] useDatabase = [("UseSQLServer", "true")];
+        (string, object)[] useEncryption = [.. useDatabase, ("SQLAlwaysEncrypted", "true")];
+        (string, object)[] useEnclaves = [.. useEncryption, ("SQLSecureEnclaves", "true")];
         (string, object)[] useProxy = [("UseProxyForUpdates", "true")];
         (string, object)[] useProxyLogin = [("UseProxyForUpdates", "true"), ("UseProxyAuthentication", "true")];
         string protectedPassword = OptionPasswords.ProtectForThisComputer(Password);
@@ -187,9 +189,9 @@ public class AdministratorPolicyTests
             database.Value("SQLHostNameInCertificate", "db.example", "SQLHostNameInCertificate", "before", "db.example", useDatabase, ("txtSQLHostNameInCertificate", "db.example")),
             .. database.YesNo("SQLMultipleActiveResultSets", "SQLMultipleActiveResultSets", "chkSQLMars", useDatabase),
             .. database.YesNo("SQLAlwaysEncrypted", "SQLAlwaysEncrypted", "chkSQLAlwaysEncrypted", useDatabase),
-            .. database.YesNo("SQLSecureEnclaves", "SQLSecureEnclaves", "chkSQLSecureEnclaves", useDatabase),
-            database.Value("SQLAttestationProtocol", "AzureAttestation", "SQLAttestationProtocol", "", "AzureAttestation", useDatabase, ("cboSQLAttestationProtocol", "Microsoft Azure Attestation")),
-            database.Value("SQLAttestationUrl", "https://attestation.example/", "SQLAttestationUrl", "", "https://attestation.example/", useDatabase, ("txtSQLAttestationUrl", "https://attestation.example/")),
+            .. database.YesNo("SQLSecureEnclaves", "SQLSecureEnclaves", "chkSQLSecureEnclaves", useEncryption),
+            database.Value("SQLAttestationProtocol", "AzureAttestation", "SQLAttestationProtocol", "", "AzureAttestation", useEnclaves, ("cboSQLAttestationProtocol", "Microsoft Azure Attestation")),
+            database.Value("SQLAttestationUrl", "https://attestation.example/", "SQLAttestationUrl", "", "https://attestation.example/", [.. useEnclaves, ("SQLAttestationProtocol", "AzureAttestation")], ("txtSQLAttestationUrl", "https://attestation.example/")),
             database.Value("SQLAuthentication", "EntraInteractive", "SQLAuthentication", "", "EntraInteractive", useDatabase, ("txtSQLAuthType", "Microsoft Entra MFA")),
 
             .. appearance.YesNo("ShowDescriptionTooltipsInConTree", "ShowDescriptionTooltipsInTree", "chkShowDescriptionTooltipsInTree"),

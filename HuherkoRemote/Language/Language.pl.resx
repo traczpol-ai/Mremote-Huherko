@@ -3937,4 +3937,9 @@ Użyć mimo to?</value>
   <data name="ServerCertificateNotTrusted" xml:space="preserve">
     <value>Certyfikat serwera nie jest zaufany. Użyj zaufanego certyfikatu albo zaznacz „Ufaj certyfikatowi serwera” na karcie Bezpieczeństwo (Zaawansowane).</value>
   </data>
+  <data name="SqlOptionsNeedDriver" xml:space="preserve">
+    <value>Zainstalowany sterownik Microsoft ODBC {0} nie zna tych opcji: pominie je albo odrzuci połączenie. Wymagają co najmniej wersji:
+
+{1}</value>
+  </data>
 </root>
