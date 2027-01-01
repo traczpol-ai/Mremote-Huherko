@@ -50,6 +50,7 @@ internal static class Fuzz
         Dictionary<string, string> failures = [];
         int refused = 0;
         int current = first;
+        bool allChecked = false;
         long started = Stopwatch.GetTimestamp();
         long begin = started;
 
@@ -84,6 +85,8 @@ internal static class Fuzz
                     Runtime.MessageCollector.ClearMessages();
                 }
             }
+
+            Volatile.Write(ref allChecked, true);
         }) { IsBackground = true, Name = $"Fuzzing {target}" };
         worker.SetApartmentState(ApartmentState.STA);
         worker.Start();
@@ -92,6 +95,13 @@ internal static class Fuzz
         {
             if (Stopwatch.GetElapsedTime(Volatile.Read(ref started)) > LimitPerInput)
             {
+                // Windows cleans up the windows of the thread after its last input. That is not the time of an input.
+                if (Volatile.Read(ref allChecked))
+                {
+                    TestContext.Out.WriteLine($"Fuzzing {target}: the thread has checked every input, but not ended after {LimitPerInput.TotalSeconds} s");
+                    break;
+                }
+
                 int number = Volatile.Read(ref current);
                 Assert.Fail($"{target}: input {number} of seed {seed} took more than {LimitPerInput.TotalSeconds} s.\n" +
                             $"Input: {Show(create(RandomFor(seed, target, number)))}");

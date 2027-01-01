@@ -10548,6 +10548,69 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The private key from the password vault cannot be used. The connection goes on without it..
+        /// </summary>
+        internal static string VaultKeyUnusable {
+            get {
+                return ResourceManager.GetString("VaultKeyUnusable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The text is not a private key, or it is damaged..
+        /// </summary>
+        internal static string VaultKeyUnreadable {
+            get {
+                return ResourceManager.GetString("VaultKeyUnreadable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The key is encrypted, and its passphrase in the vault is missing or wrong..
+        /// </summary>
+        internal static string VaultKeyPassphrase {
+            get {
+                return ResourceManager.GetString("VaultKeyPassphrase", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This kind of key is not supported. Use Ed25519, ECDSA (nistp256, nistp384 or nistp521) or RSA..
+        /// </summary>
+        internal static string VaultKeyUnsupported {
+            get {
+                return ResourceManager.GetString("VaultKeyUnsupported", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The RSA key is too short. It needs at least 2048 bits..
+        /// </summary>
+        internal static string VaultKeyTooShort {
+            get {
+                return ResourceManager.GetString("VaultKeyTooShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handing the private key from the password vault to PuTTY failed..
+        /// </summary>
+        internal static string VaultKeyPipeFailed {
+            get {
+                return ResourceManager.GetString("VaultKeyPipeFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Another program than the PuTTY of this connection asked for the private key. It did not get it..
+        /// </summary>
+        internal static string VaultKeyPipeRefused {
+            get {
+                return ResourceManager.GetString("VaultKeyPipeRefused", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Verify:.
         /// </summary>
         internal static string Verify {

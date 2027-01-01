@@ -1725,6 +1725,27 @@ If you run into such an error, please create a new connection file!</value>
   <data name="VaultSecretRefused" xml:space="preserve">
     <value>Connection cancelled: the secret was not allowed for {0}.</value>
   </data>
+  <data name="VaultKeyUnusable" xml:space="preserve">
+    <value>The private key from the password vault cannot be used. The connection goes on without it.</value>
+  </data>
+  <data name="VaultKeyUnreadable" xml:space="preserve">
+    <value>The text is not a private key, or it is damaged.</value>
+  </data>
+  <data name="VaultKeyPassphrase" xml:space="preserve">
+    <value>The key is encrypted, and its passphrase in the vault is missing or wrong.</value>
+  </data>
+  <data name="VaultKeyUnsupported" xml:space="preserve">
+    <value>This kind of key is not supported. Use Ed25519, ECDSA (nistp256, nistp384 or nistp521) or RSA.</value>
+  </data>
+  <data name="VaultKeyTooShort" xml:space="preserve">
+    <value>The RSA key is too short. It needs at least 2048 bits.</value>
+  </data>
+  <data name="VaultKeyPipeFailed" xml:space="preserve">
+    <value>Handing the private key from the password vault to PuTTY failed.</value>
+  </data>
+  <data name="VaultKeyPipeRefused" xml:space="preserve">
+    <value>Another program than the PuTTY of this connection asked for the private key. It did not get it.</value>
+  </data>
   <data name="PuttyPasswordPipeTimedOut" xml:space="preserve">
     <value>PuTTY did not read the password pipe in time; the password was not sent.</value>
   </data>
