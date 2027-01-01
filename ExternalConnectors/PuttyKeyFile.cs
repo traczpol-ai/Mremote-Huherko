@@ -25,17 +25,18 @@ internal static class PuttyKeyFile
     public static byte[] Write(Key key)
     {
         // The algorithm of an RSA key is ssh-rsa here, whatever hash the signature uses.
-        byte[] publicBlob = new KeyHostAlgorithm(key.ToString(), key).Data;
+        string algorithm = key.ToString() ?? throw new NotSupportedException("The key has no type.");
+        byte[] publicBlob = new KeyHostAlgorithm(algorithm, key).Data;
         byte[] privateBlob = key switch
         {
             RsaKey rsa => Join(MpInt(rsa.D), MpInt(rsa.P), MpInt(rsa.Q), MpInt(rsa.InverseQ)),
             EcdsaKey { PrivateKey: { } secret } => MpInt(new BigInteger(secret, isUnsigned: true, isBigEndian: true)),
             ED25519Key ed25519 => Prefixed(ed25519.PrivateKey.AsSpan(0, 32)),
-            _ => throw new NotSupportedException($"A key of the type {key} is not supported.")
+            _ => throw new NotSupportedException($"A key of the type {algorithm} is not supported.")
         };
         try
         {
-            return Write(key.ToString(), publicBlob, privateBlob);
+            return Write(algorithm, publicBlob, privateBlob);
         }
         finally
         {
