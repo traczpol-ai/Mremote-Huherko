@@ -22,6 +22,8 @@ For development, `HuherkoRemote.Plugins.sln` has the plugins together with their
 
 A new plugin has to be added to `HuherkoRemote.Plugins.proj` and to the list in `Installer.wixproj`, which stops the installer build if one is missing.
 
+The versions of Huherko Remote started again at 1.0.0. A plugin that asks for 1.78.2 or 1.78.3 is not loaded any more: set its `MinimumHostVersion` to 1.0.0.
+
 ## Where the app looks
 
 The app looks for plugin DLLs in:
@@ -34,7 +36,7 @@ This folder is always used. Folders set in Options > Plugins are searched after 
 
 Close Huherko Remote before you replace a plugin DLL. Plugins are loaded at startup, and again when the Plugins page is saved or refreshed, but the Tools menu shows a newly added plugin only after a restart.
 
-A plugin is not loaded if its ID is in the list of disabled plugins, if it needs a newer version of Huherko Remote, or if another plugin with the same ID was loaded before it. The last two, and every error while loading, are written to the log.
+A plugin is not loaded if its ID is in the list of disabled plugins, if it needs a newer version of Huherko Remote (`MinimumHostVersion`), or if another plugin with the same ID was loaded before it. The last two, and every error while loading, are written to the log.
 
 ## SSH file transfer (`HuherkoRemote.Plugins.SshTransfer.dll`)
 

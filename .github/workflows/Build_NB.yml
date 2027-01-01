@@ -1,20 +1,80 @@
-name: Build_and_Release_NB_MultiDeploy
-# Started by hand only. It creates a draft: nothing is public until someone publishes it.
-# Before publishing, see the open questions in LICENSE_COMPLIANCE.md.
+name: Release
+# Started by hand, on master only. It creates a draft: nothing is public until someone publishes it.
+# Before publishing, see the open questions in LICENSE_COMPLIANCE.md and the list in docs/RELEASING.md.
+#
+# Without "release" it makes a development build, such as 1.0.0-dev.123. Directory.Build.props has the version.
+# The files are signed if the environment "release-signing" has the settings of a service, see docs/CODE_SIGNING.md. Pull requests,
+# also those from forks, cannot start this workflow, so they never get near these settings.
 on:
   workflow_dispatch:
     inputs:
-      release_flag:
-        description: 'Run NB release'
-        required: false
-        default: 'true'
+      release:
+        description: 'Release build: the version has no "-dev"'
+        type: boolean
+        default: false
 
 permissions: {}
-  
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
-  NB-Build-and-Release:
+  version:
+    name: Version
+    runs-on: windows-2025
+    timeout-minutes: 10
     permissions:
       contents: read
+    outputs:
+      build: ${{ steps.version.outputs.build }}
+      version: ${{ steps.version.outputs.version }}
+      tag: ${{ steps.version.outputs.tag }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      # Once for all jobs, so that all files have the same number.
+      - name: Determine the version
+        id: version
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HUHERKO_RELEASE: ${{ inputs.release }}
+        run: |
+          if ($env:GITHUB_REF -ne 'refs/heads/master') { throw "Releases are made from master, not from $env:GITHUB_REF" }
+          $values = (dotnet msbuild HuherkoRemote.PluginContracts\HuherkoRemote.PluginContracts.csproj -getProperty:HUHERKO_BUILD,InformationalVersion,VersionPrefix | ConvertFrom-Json).Properties
+          if ($LASTEXITCODE -ne 0 -or !$values.InformationalVersion) { throw 'The version could not be read' }
+          $tag = "v$($values.InformationalVersion)"
+          if (@(gh api "repos/$env:GITHUB_REPOSITORY/git/matching-refs/tags/$tag" --jq '.[].ref') -contains "refs/tags/$tag") {
+            throw "$tag exists already. The next release needs a higher VersionPrefix in Directory.Build.props"
+          }
+          if ($LASTEXITCODE -ne 0) { throw 'The tags could not be read' }
+          $heading = @(Select-String -Path CHANGELOG.md -Pattern '^## \[(.+?)\]')[0].Matches[0].Groups[1].Value
+          if ($heading -ne $values.VersionPrefix) { throw "CHANGELOG.md starts with $heading instead of $($values.VersionPrefix)" }
+          "build=$($values.HUHERKO_BUILD)", "version=$($values.InformationalVersion)", "tag=$tag" | Tee-Object -FilePath $env:GITHUB_OUTPUT -Append
+
+  wix:
+    name: WiX
+    permissions:
+      contents: read
+    uses: ./.github/workflows/Build_WiX.yml
+
+  build:
+    name: Build ${{ matrix.arch }}-${{ matrix.deploy_suffix }}
+    needs: version
+    permissions:
+      contents: read
+    env:
+      HUHERKO_BUILD: ${{ needs.version.outputs.build }}
+      HUHERKO_RELEASE: ${{ inputs.release }}
     strategy:
       matrix:
         include:
@@ -49,23 +109,8 @@ jobs:
     steps:
       - name: (01) Checkout Repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-        # 2. Auto-detect solution file (Supports legacy .sln modern VS2026 .slnx)
-      - name: (02) Find solution file
-        shell: pwsh
-        run: |
-          Write-Host "Locating solution file (.sln or .slnx)..."
-          $sln = Get-ChildItem -Path . -Filter "*.sln*" -File -Recurse | 
-                 Where-Object { $_.Extension -match '^\.slnx?$' } | 
-                 Select-Object -First 1
-
-          if ($sln) {
-            "SOLUTION_FILE=$($sln.Name)" | Out-File -FilePath $env:GITHUB_ENV -Append
-            Write-Host "Located file: $($sln.Name)" -ForegroundColor Green
-          } else {
-            Write-Host "ERROR: Could not locate a .sln or .slnx file!" -ForegroundColor Red
-            exit 1
-          }
+        with:
+          persist-credentials: false
 
       - name: (02) Install .NET 11 SDK
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
@@ -106,26 +151,6 @@ jobs:
           Write-Host "Resolved MSBuild to $msbuild" -ForegroundColor Green
           Write-Host "Resolved MSBuild SDKs path to $msbuildSdksPath" -ForegroundColor Green
           
-      - name: (04) Install and run dotnet-t4 to transform T4 templates
-        shell: pwsh
-        run: |
-          dotnet tool install --global dotnet-t4 --version 3.0.0
-          if ($LASTEXITCODE -ne 0) { throw "dotnet-t4 installation failed with exit code $LASTEXITCODE" }
-          # Refresh PATH to include global tools
-          $env:PATH += ";$env:USERPROFILE\.dotnet\tools"
-          $ttFile = "$env:GITHUB_WORKSPACE\HuherkoRemote\Properties\AssemblyInfo.tt"
-          $generatedFile = "$env:GITHUB_WORKSPACE\HuherkoRemote\Properties\AssemblyInfo.cs"
-          Write-Host "Transforming T4 template"
-          # Delete the committed file so that the check below only sees what t4 wrote
-          Remove-Item $generatedFile -ErrorAction Ignore
-          # "-p" sets a template parameter; "-P" is another option, an assembly search path
-          t4 $ttFile "-p:platformType=${{ matrix.platform }}"
-          if ($LASTEXITCODE -ne 0) { throw "T4 transformation failed with exit code $LASTEXITCODE" }
-
-          if (!(Test-Path $generatedFile) -or !(Select-String -Path $generatedFile -SimpleMatch 'AssemblyConfiguration("${{ matrix.platform }}")' -Quiet)) {
-            throw "AssemblyInfo.cs does not declare the ${{ matrix.platform }} configuration"
-          }
-  
       - name: (05) Cache NuGet Packages
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -231,62 +256,9 @@ jobs:
             }
           }
                  
-      - name: (10) Release Information
-        id: version
-        shell: pwsh
-        run: |
-          $assemblyInfoPath = "${{ github.workspace }}\HuherkoRemote\Properties\AssemblyInfo.cs"
-          $line = Get-Content $assemblyInfoPath | Where-Object { $_ -match 'AssemblyVersion\("(.+?)"\)' }
-          if ($line -match 'AssemblyVersion\("(?<ver>\d+\.\d+\.\d+)\.(?<build>\d+)"\)') {
-            $version = $matches['ver']
-            $build = $matches['build']
-          } else {
-            throw "Could not extract version and build number"
-          }
-          $date = Get-Date -Format "yyyyMMdd"
-          $zipName = "HuherkoRemote-$date-v$version-NB-$build-${{ matrix.arch }}-${{ matrix.deploy_suffix }}.zip"
-          $tag = "$date-v$version-NB-($build)"
-          $message = git log -1 --pretty=%B
-          echo "message=$message" >> $env:GITHUB_OUTPUT
-          echo "zipname=$zipName" >> $env:GITHUB_OUTPUT
-          echo "version=$version" >> $env:GITHUB_OUTPUT
-          echo "build=$build" >> $env:GITHUB_OUTPUT
-          echo "tag=$tag" >> $env:GITHUB_OUTPUT
-          echo "deployment=${{ matrix.deployment }}" >> $env:GITHUB_OUTPUT
-
-      - name: (11) Extract Changelog Section
-        id: changelog
-        shell: pwsh
-        run: |
-          $changelogPath = "$env:GITHUB_WORKSPACE\CHANGELOG.md"
-          $lines = Get-Content $changelogPath
-      
-          $startIndex = -1
-          for ($i = 0; $i -lt $lines.Count; $i++) {
-            if ($lines[$i] -match '^## \[') {
-              $startIndex = $i
-              break
-            }
-          }
-      
-          if ($startIndex -eq -1) {
-            throw "No version header found in CHANGELOG.md"
-          }
-      
-          $section = @()
-          for ($i = $startIndex + 1; $i -lt $lines.Count; $i++) {
-            if ($lines[$i] -match '^## ') {
-              break
-            }
-            $section += $lines[$i]
-          }
-      
-          $joined = $section -join "`n"
-          echo "log<<EOF" >> $env:GITHUB_OUTPUT
-          echo $joined >> $env:GITHUB_OUTPUT
-          echo "EOF" >> $env:GITHUB_OUTPUT
-                
-      - name: (12) Create Zip File
+      # The list of components for the release. It also checks the licenses of exactly these files. It does not contain the hashes of
+      # our own files, which change when they are signed.
+      - name: (10) Write the SBOM and collect the program
         shell: pwsh
         run: |
           if ('${{ matrix.deployment }}' -eq 'self-contained') {
@@ -294,167 +266,286 @@ jobs:
           } else {
             $sourceDir = "$Env:GITHUB_WORKSPACE\HuherkoRemote\bin\${{ matrix.platform }}\Release"
           }
-          Compress-Archive -Path "$sourceDir\*" -DestinationPath ${{ steps.version.outputs.zipname }}
-          echo "File: ${{ steps.version.outputs.zipname }}"
-          
-          # Show file size
-          $fileSize = (Get-Item ${{ steps.version.outputs.zipname }}).Length / 1MB
-          echo "Size: $([math]::Round($fileSize, 2)) MB"
+          $version = (Get-Item "$sourceDir\HuherkoRemote.exe").VersionInfo
+          if ($version.ProductVersion -ne '${{ needs.version.outputs.version }}') { throw "The program has the version $($version.ProductVersion)" }
 
-      # The list of components for the release. It also checks the licenses of exactly these files.
-      - name: (12b) Write the SBOM
-        shell: pwsh
-        run: |
-          if ('${{ matrix.deployment }}' -eq 'self-contained') {
-            $sourceDir = "$Env:GITHUB_WORKSPACE\HuherkoRemote\bin\${{ matrix.platform }}\${{ matrix.arch }}\Release"
-          } else {
-            $sourceDir = "$Env:GITHUB_WORKSPACE\HuherkoRemote\bin\${{ matrix.platform }}\Release"
-          }
           $data = Join-Path $env:RUNNER_TEMP 'packages.json'
           .\Tools\Test-LicenseCompliance.ps1 -BuildDir $sourceDir -ReportPath (Join-Path $env:RUNNER_TEMP 'license-report.md') -DataPath $data
           if ($LASTEXITCODE -ne 0) { throw 'The license check failed' }
-          $sbom = Join-Path $Env:GITHUB_WORKSPACE ('${{ steps.version.outputs.zipname }}' -replace '\.zip$', '.cdx.json')
-          .\Tools\New-Sbom.ps1 -BuildDir $sourceDir -PackageData $data -OutputPath $sbom -RuntimeIdentifier 'win-${{ matrix.arch }}'
+          $output = New-Item "$env:RUNNER_TEMP\output" -ItemType Directory
+          .\Tools\New-Sbom.ps1 -BuildDir $sourceDir -PackageData $data -OutputPath "$output\HuherkoRemote-${{ needs.version.outputs.version }}-${{ matrix.arch }}-${{ matrix.deploy_suffix }}.cdx.json" -RuntimeIdentifier 'win-${{ matrix.arch }}'
           if ($LASTEXITCODE -ne 0) { throw 'Writing the SBOM failed' }
+          Copy-Item $sourceDir "$output\program" -Recurse
 
-      - name: (13) Upload artifacts for combination
+      - name: (11) Upload the program
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: program-${{ matrix.arch }}-${{ matrix.deploy_suffix }}
+          path: ${{ runner.temp }}/output
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 1
+
+  archive:
+    name: Sign and pack ${{ matrix.arch }}-${{ matrix.deploy_suffix }}
+    needs: [version, build]
+    # Only the jobs in this environment get the settings of the signing service. It can ask for an approval first.
+    environment: release-signing
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    strategy:
+      matrix:
+        include:
+          - { arch: x64, deploy_suffix: FD }
+          - { arch: x64, deploy_suffix: SC }
+          - { arch: arm64, deploy_suffix: FD }
+          - { arch: arm64, deploy_suffix: SC }
+    # A computer of our own only for a certificate that needs one, see docs/CODE_SIGNING.md.
+    runs-on: ${{ vars.SIGNING_RUNNER || 'windows-2025' }}
+    timeout-minutes: 180
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Get the program
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: program-${{ matrix.arch }}-${{ matrix.deploy_suffix }}
+          path: ${{ runner.temp }}/release
+
+      - name: Sign
+        uses: ./.github/actions/sign
+        with:
+          path: ${{ runner.temp }}/release/program
+          name: program-${{ matrix.arch }}-${{ matrix.deploy_suffix }}
+          provider: ${{ vars.SIGNING_PROVIDER }}
+          certificate-thumbprint: ${{ vars.SIGNING_CERTIFICATE_THUMBPRINT }}
+          signpath-api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          signpath-organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          signpath-project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signpath-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG }}
+          azure-client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          azure-subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          azure-endpoint: ${{ vars.AZURE_SIGNING_ENDPOINT }}
+          azure-account: ${{ vars.AZURE_SIGNING_ACCOUNT }}
+          azure-profile: ${{ vars.AZURE_SIGNING_PROFILE }}
+
+      - name: Pack
+        shell: pwsh
+        run: |
+          Compress-Archive -Path "$env:RUNNER_TEMP\release\program\*" -DestinationPath "$env:RUNNER_TEMP\release\HuherkoRemote-${{ needs.version.outputs.version }}-${{ matrix.arch }}-${{ matrix.deploy_suffix }}.zip"
+          if ('${{ matrix.arch }}-${{ matrix.deploy_suffix }}' -eq 'x64-SC') {
+            .\Tools\New-UpdateFile.ps1 -Package "$env:RUNNER_TEMP\release\HuherkoRemote-${{ needs.version.outputs.version }}-x64-SC.zip" -Program "$env:RUNNER_TEMP\release\program\HuherkoRemote.exe" `
+              -Tag '${{ needs.version.outputs.tag }}' -OutputPath "$env:RUNNER_TEMP\release\update-portable.txt"
+          }
+
+      - name: Upload the archive
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-${{ matrix.arch }}-${{ matrix.deploy_suffix }}
           path: |
-            ${{ steps.version.outputs.zipname }}
-            *.cdx.json
+            ${{ runner.temp }}/release/*.zip
+            ${{ runner.temp }}/release/*.cdx.json
+            ${{ runner.temp }}/release/update-portable.txt
           if-no-files-found: error
           retention-days: 1
 
-  Create-Combined-Release:
-    permissions:
-      contents: write
-    needs: NB-Build-and-Release
-    runs-on: windows-2025-vs2026
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Upload the signed program for the installer
+        if: matrix.arch == 'x64' && matrix.deploy_suffix == 'FD'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: installer-input
+          path: ${{ runner.temp }}/release/program
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
 
-      - name: Download all artifacts
+  installer:
+    name: Installer
+    needs: [version, wix, archive]
+    permissions:
+      contents: read
+    runs-on: windows-2025
+    timeout-minutes: 45
+    env:
+      HUHERKO_BUILD: ${{ needs.version.outputs.build }}
+      HUHERKO_RELEASE: ${{ inputs.release }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Get the WiX packages built from source
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          path: artifacts
+          name: wix-packages
+          path: HuherkoRemote.Installer/WiX/packages
 
-      - name: Extract version info
-        id: version
+      - name: Get the signed program
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: installer-input
+          path: ${{ runner.temp }}/program
+
+      - name: Build the installer
         shell: pwsh
         run: |
-          $assemblyInfoPath = "${{ github.workspace }}\HuherkoRemote\Properties\AssemblyInfo.cs"
-          $line = Get-Content $assemblyInfoPath | Where-Object { $_ -match 'AssemblyVersion\("(.+?)"\)' }
-          if ($line -match 'AssemblyVersion\("(?<ver>\d+\.\d+\.\d+)\.(?<build>\d+)"\)') {
-            $version = $matches['ver']
-            $build = $matches['build']
-          } else {
-            throw "Could not extract version and build number"
-          }
-          $date = Get-Date -Format "yyyyMMdd"
-          $tag = "$date-v$version-NB-($build)"
-          $message = git log -1 --pretty=%B
-          echo "version=$version" >> $env:GITHUB_OUTPUT
-          echo "build=$build" >> $env:GITHUB_OUTPUT
-          echo "tag=$tag" >> $env:GITHUB_OUTPUT
-          echo "message=$message" >> $env:GITHUB_OUTPUT
+          dotnet build HuherkoRemote.Installer\Installer\Installer.wixproj -c Release -p:Platform=x64 "-p:HarvestPath=$env:RUNNER_TEMP\program" -p:MSBuildEnableWorkloadResolver=false
+          if ($LASTEXITCODE -ne 0) { throw "Installer build failed with exit code $LASTEXITCODE" }
+          $msi = @(Get-ChildItem HuherkoRemote.Installer\Installer\bin\x64\Release -Filter *.msi -File -Recurse)
+          if ($msi.Count -ne 1) { throw "Expected exactly one MSI file, found $($msi.Count)" }
+          New-Item "$env:RUNNER_TEMP\installer" -ItemType Directory | Out-Null
+          Copy-Item $msi[0].FullName "$env:RUNNER_TEMP\installer\HuherkoRemote-Installer-${{ needs.version.outputs.version }}-x64.msi"
+          Copy-Item "$env:RUNNER_TEMP\program\HuherkoRemote.exe" "$env:RUNNER_TEMP\installer"
+          .\HuherkoRemote.Installer\WiX\Test-WixPackages.ps1
 
-      - name: Extract Changelog
-        id: changelog
+      - name: Upload the unsigned installer
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: installer-unsigned
+          path: ${{ runner.temp }}/installer
+          if-no-files-found: error
+          retention-days: 1
+
+  sign-installer:
+    name: Sign the installer
+    needs: [version, installer]
+    environment: release-signing
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    runs-on: ${{ vars.SIGNING_RUNNER || 'windows-2025' }}
+    timeout-minutes: 180
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Get the installer
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: installer-unsigned
+          path: ${{ runner.temp }}/installer
+
+      # It names the version, and has been signed before.
+      - name: Separate the program from the installer
         shell: pwsh
         run: |
-          $changelogPath = "$env:GITHUB_WORKSPACE\CHANGELOG.md"
-          $lines = Get-Content $changelogPath
-      
-          $startIndex = -1
-          for ($i = 0; $i -lt $lines.Count; $i++) {
-            if ($lines[$i] -match '^## \[') {
-              $startIndex = $i
-              break
-            }
-          }
-      
-          if ($startIndex -eq -1) {
-            throw "No version header found in CHANGELOG.md"
-          }
-      
-          $section = @()
-          for ($i = $startIndex + 1; $i -lt $lines.Count; $i++) {
-            if ($lines[$i] -match '^## ') {
-              break
-            }
-            $section += $lines[$i]
-          }
-      
-          $joined = $section -join "`n"
-          echo "log<<EOF" >> $env:GITHUB_OUTPUT
-          echo $joined >> $env:GITHUB_OUTPUT
-          echo "EOF" >> $env:GITHUB_OUTPUT
+          New-Item "$env:RUNNER_TEMP\msi" -ItemType Directory | Out-Null
+          Move-Item "$env:RUNNER_TEMP\installer\*.msi" "$env:RUNNER_TEMP\msi"
 
-      - name: Collect all release files
+      - name: Sign
+        id: sign
+        uses: ./.github/actions/sign
+        with:
+          path: ${{ runner.temp }}/msi
+          name: installer-x64
+          provider: ${{ vars.SIGNING_PROVIDER }}
+          certificate-thumbprint: ${{ vars.SIGNING_CERTIFICATE_THUMBPRINT }}
+          signpath-api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          signpath-organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          signpath-project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signpath-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG }}
+          azure-client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          azure-subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          azure-endpoint: ${{ vars.AZURE_SIGNING_ENDPOINT }}
+          azure-account: ${{ vars.AZURE_SIGNING_ACCOUNT }}
+          azure-profile: ${{ vars.AZURE_SIGNING_PROFILE }}
+
+      # The installed edition only accepts an update with a signature.
+      - name: Write the update file
+        if: steps.sign.outputs.signed == 'true'
         shell: pwsh
         run: |
-          Get-ChildItem -Path artifacts -Recurse -Include '*.zip', '*.cdx.json' | ForEach-Object {
-            Copy-Item $_.FullName -Destination .
-            echo "Found: $($_.Name)"
-          }
+          .\Tools\New-UpdateFile.ps1 -Package "$env:RUNNER_TEMP\msi\HuherkoRemote-Installer-${{ needs.version.outputs.version }}-x64.msi" -Program "$env:RUNNER_TEMP\installer\HuherkoRemote.exe" `
+            -Tag '${{ needs.version.outputs.tag }}' -OutputPath "$env:RUNNER_TEMP\msi\update.txt"
+
+      - name: Upload the installer
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-installer
+          path: ${{ runner.temp }}/msi
+          if-no-files-found: error
+          retention-days: 1
+
+  draft:
+    name: Create the draft
+    needs: [version, archive, sign-installer]
+    permissions:
+      contents: write
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Get the files
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: release-*
+          merge-multiple: true
+          path: files
 
       # Lets users check a download. It does not replace a signature: who can change the release can change this file.
-      - name: Write the SHA-256 checksums
+      - name: Write the SHA-256 checksums and the text
         shell: pwsh
         run: |
-          $zips = @(Get-ChildItem -Path . -Filter '*.zip' -File | Sort-Object Name)
-          if ($zips.Count -ne 4) { throw "Expected 4 archives, found $($zips.Count)" }
-          $sboms = @(Get-ChildItem -Path . -Filter '*.cdx.json' -File | Sort-Object Name)
-          if ($sboms.Count -ne 4) { throw "Expected 4 SBOM files, found $($sboms.Count)" }
-          $lines = $zips + $sboms | ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant())  $($_.Name)" }
-          [IO.File]::WriteAllText("$PWD\SHA256SUMS.txt", ($lines -join "`n") + "`n")
+          $files = @(Get-ChildItem files -File | Sort-Object Name)
+          $expected = @{ '*.zip' = 4; '*.msi' = 1; '*.cdx.json' = 4 }
+          foreach ($pattern in $expected.Keys) {
+            $count = @($files | Where-Object Name -like $pattern).Count
+            if ($count -ne $expected[$pattern]) { throw "Expected $($expected[$pattern]) files $pattern, found $count" }
+          }
+          $lines = $files | ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant())  $($_.Name)" }
+          [IO.File]::WriteAllText("$PWD\files\SHA256SUMS.txt", ($lines -join "`n") + "`n")
           $lines | Write-Host
 
-      - name: Create combined release
+          $version = '${{ needs.version.outputs.version }}'
+          $notes = "docs\release-notes\$version.md"
+          $text = if (Test-Path $notes) { Get-Content $notes -Raw } else { "Development build $version, for tests. CHANGELOG.md lists the changes." }
+          $signature = (Get-AuthenticodeSignature (Get-ChildItem files -Filter *.msi).FullName).SignerCertificate
+          $signed = if ($signature) { "The program files and the installer are signed by: $($signature.Subject)" } else { '**The program files and the installer are not signed.** Windows may warn about them. / **Pliki programu i instalator nie są podpisane.** Windows może ostrzegać.' }
+          $text += @"
+
+
+          ## Files
+
+          - ``HuherkoRemote-Installer-$version-x64.msi``: installer for 64-bit Windows, needs the .NET 11 Desktop Runtime
+          - ``*-FD.zip``: the same program without an installer, needs the .NET 11 Desktop Runtime
+          - ``*-SC.zip``: portable, with .NET; connections and options stay beside the program
+          - ``*.cdx.json``: lists of the components (SBOM, CycloneDX); ``SHA256SUMS.txt``: checksums
+
+          $signed
+
+          Huherko Remote is based on mRemoteNG 1.78.2 and comes under the GNU General Public License, version 2. The folder ``Licenses`` has the license texts and notices. Source code of this build: https://github.com/$env:GITHUB_REPOSITORY/tree/$env:GITHUB_SHA
+          "@
+          Set-Content text.md $text -Encoding utf8
+
+      - name: Create the draft
         uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tag_name: ${{ steps.version.outputs.tag }}
+          token: ${{ github.token }}
+          tag_name: ${{ needs.version.outputs.tag }}
           target_commitish: ${{ github.sha }}
-          name: "Huherko Remote ${{ steps.version.outputs.version }} NB ${{ steps.version.outputs.build }}"
-          files: |
-            *.zip
-            *.cdx.json
-            SHA256SUMS.txt
+          name: Huherko Remote ${{ needs.version.outputs.version }}
+          files: files/*
           fail_on_unmatched_files: true
-          body: |
-            ## Huherko Remote ${{ steps.version.outputs.version }} NB Build ${{ steps.version.outputs.build }}
-            
-            ### 📦 Available Downloads
-            
-            **Framework-Dependent (FD)** - Requires .NET 11 Runtime installed:
-            - Smaller download size (~15-25 MB)
-            - Requires .NET 11 Desktop Runtime on user machine
-            - Files: `*-FD.zip`
-
-            **Self-Contained (SC)** - Portable, no installation required:
-            - Larger download size (~80-150 MB)
-            - Includes .NET 11 runtime - no installation needed
-            - Files: `*-SC.zip`
-            
-            Both versions are available for **x64** and **ARM64** architectures.
-            
-            ---
-            
-            ### 📝 Changes in this Release
-            ${{ steps.changelog.outputs.log }}
-            
-            ### License
-            Huherko Remote is based on mRemoteNG and comes under the GNU General Public License. The archives
-            contain the license texts and notices in the folder `Licenses`. The `.cdx.json` files list the components (SBOM, CycloneDX). This is the source code of the
-            release: https://github.com/${{ github.repository }}/tree/${{ github.sha }}
-
-            ### 💬 Last Commit Message
-            ${{ steps.version.outputs.message }}
-
+          body_path: text.md
           draft: true
-          prerelease: true
+          prerelease: ${{ !inputs.release }}

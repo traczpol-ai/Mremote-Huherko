@@ -2,20 +2,22 @@
   <?define ProductName = "Huherko Remote" ?>
   <?define Company = "Huherko" ?>
   <!-- Every version of Huherko Remote has this code. It is not the one of mRemoteNG: neither installer replaces the other program. -->
-  <?define UpgradeCode = "352cdbad-256c-42d7-a70e-72953ae8ad2f" ?>
+  <?define UpgradeCode = "9cc31239-12b6-48a5-8101-e2f91f2423cc" ?>
+  <!-- The development builds 1.78.3, from before the versions started again at 1.0.0. They had this code, and nothing else had it. -->
+  <?define DevelopmentUpgradeCode = "352cdbad-256c-42d7-a70e-72953ae8ad2f" ?>
   <?define ProductCode = "*" ?>
-  <!-- Installer.wixproj can set another version for the upgrade test. -->
-  <?ifndef ProductVersion?>
-  <?define ProductVersion = "1.78.3.0" ?>
-  <?endif?>
-  <?define ProductVersionDisplay = "1.78.3-dev" ?>
+  <!-- Installer.wixproj sets ProductVersion, and DevelopmentVersion for a development build. -->
   <?define ProductLanguage = 1033 ?>
   <?define ExeProcessName = "HuherkoRemote.exe" ?>
 
   <?define IGNOREPREREQUISITES = 0 ?>
 
   <?if $(var.Platform) = x64 ?>
+    <?ifdef DevelopmentVersion?>
+    <?define ProductNameWithPlatform = "$(var.ProductName) $(var.DevelopmentVersion) (64 bit)" ?>
+    <?else?>
     <?define ProductNameWithPlatform = "$(var.ProductName) (64 bit)" ?>
+    <?endif?>
     <?define Win64 = "yes" ?>
   <?endif?>
 </Include>

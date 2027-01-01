@@ -3995,7 +3995,7 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
     <value>Huherko Remote has no update server of its own yet, so it does not check for updates. See the project page on GitHub for new versions.</value>
   </data>
   <data name="AboutOrigin" xml:space="preserve">
-    <value>Based on mRemoteNG. This is not an official mRemoteNG release. It comes without any warranty.</value>
+    <value>Based on mRemoteNG 1.78.2. This is not an official mRemoteNG release. It comes without any warranty.</value>
   </data>
   <data name="Details" xml:space="preserve">
     <value>Details</value>

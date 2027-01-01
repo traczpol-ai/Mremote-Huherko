@@ -2,10 +2,14 @@
   <?include $(sys.CURRENTDIR)Includes\Config.wxi?>
   <Package Name="$(var.ProductNameWithPlatform)" Manufacturer="$(var.Company)" Version="$(var.ProductVersion)" UpgradeCode="$(var.UpgradeCode)" Language="1033" InstallerVersion="200" ProductCode="$(var.ProductCode)">
     
-    <!-- Development builds share one version: without AllowSameVersionUpgrades each is installed as a product of its own. -->
+    <!-- Windows Installer ignores the number of the build: without AllowSameVersionUpgrades each is installed as a product of its own. -->
     <MajorUpgrade DowngradeErrorMessage="!(loc.Upgrade_NewerVersionInstalled)" Schedule="afterInstallExecute" AllowSameVersionUpgrades="yes" />
+    <!-- The development builds 1.78.3 count as newer than 1.0.0, so MajorUpgrade would not replace them. -->
+    <Upgrade Id="$(var.DevelopmentUpgradeCode)">
+      <UpgradeVersion Property="DEVELOPMENTBUILDDETECTED" Minimum="0.0.0" IncludeMinimum="yes" MigrateFeatures="yes" />
+    </Upgrade>
     <!-- Replace every file in an upgrade. By default a library with the same or a higher file version stays. -->
-    <SetProperty Id="REINSTALLMODE" Value="amus" Before="CostInitialize" Sequence="execute" Condition="WIX_UPGRADE_DETECTED" />
+    <SetProperty Id="REINSTALLMODE" Value="amus" Before="CostInitialize" Sequence="execute" Condition="WIX_UPGRADE_DETECTED OR DEVELOPMENTBUILDDETECTED" />
     <MediaTemplate EmbedCab="yes" />
     <Property Id="MsiLogging" Value="v" />
     <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />

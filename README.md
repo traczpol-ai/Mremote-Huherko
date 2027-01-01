@@ -32,7 +32,7 @@ The [documentation](HuherkoRemote.Documentation/index.rst) describes all of them
 
 ## Origin
 
-**Huherko Remote is based on [mRemoteNG](https://github.com/mRemoteNG/mRemoteNG)**, which continues mRemote by Felix Deimel. Most
+**Huherko Remote is based on [mRemoteNG](https://github.com/mRemoteNG/mRemoteNG)** 1.78.2, which continues mRemote by Felix Deimel. Most
 of the code was written by the authors of these projects. They are named in [CREDITS.md](CREDITS.md) and in the Git history,
 and their copyright notices and licenses are preserved.
 
@@ -119,7 +119,7 @@ msbuild HuherkoRemote.Installer\Installer\Installer.wixproj /restore /p:Configur
 | `HuherkoRemote.Tests`, `HuherkoRemote.Specs`, `HuherkoRemote.Plugins.*.Tests` | Tests |
 | `HuherkoRemote.Installer` | MSI package and the build of WiX |
 | `HuherkoRemote.Documentation` | Documentation for users |
-| `docs` | Notes for developers: [plugins](docs/PLUGINS.md), [ZIP files](docs/DEPLOYMENT_OPTIONS.md), options, frame colors, panels |
+| `docs` | Notes for developers: [plugins](docs/PLUGINS.md), [ZIP files](docs/DEPLOYMENT_OPTIONS.md), [releases](docs/RELEASING.md), [signing](docs/CODE_SIGNING.md), options, frame colors, panels |
 | `branding`, `licenses`, `Tools` | Graphics, license texts of the components, scripts |
 
 GitHub Actions builds and tests every pull request: the application, the plugins, the self-contained version and the installer, with an

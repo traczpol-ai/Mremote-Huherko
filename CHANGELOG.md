@@ -2,9 +2,9 @@
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-## [1.78.3]
-This is the first version under the name Huherko Remote. It is based on mRemoteNG 1.78.2 and is not an official mRemoteNG
-release. The entries below 1.78.3 are about mRemoteNG and about the changes made to it before the new name.
+## [1.0.0]
+This is the first version under the name Huherko Remote, and its versions start at 1.0.0. It is based on mRemoteNG 1.78.2 and is not an
+official mRemoteNG release. Development builds of it were called 1.78.3; this version replaces them and keeps their options. The entries below 1.0.0 are about mRemoteNG and about the changes made to it before the new name.
 ### Changed
 - the application is now called Huherko Remote in its windows, menus, messages, installer, shortcuts and file properties, and has a logo of its own. The original authors stay named in the About window, the file properties and CREDITS.md
 - the program files, folders, namespaces and registry keys have the new name too: `HuherkoRemote.exe`, `%APPDATA%\Huherko Remote`, `SOFTWARE\HuherkoRemote`. MIGRATION.md lists them, and the names that stay because files, databases and stored passwords depend on them

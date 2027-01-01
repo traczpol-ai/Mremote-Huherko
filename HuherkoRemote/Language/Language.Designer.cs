@@ -11235,7 +11235,7 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Based on mRemoteNG. This is not an official mRemoteNG release. It comes without any warranty..
+        ///   Looks up a localized string similar to Based on mRemoteNG 1.78.2. This is not an official mRemoteNG release. It comes without any warranty..
         /// </summary>
         internal static string AboutOrigin {
             get {

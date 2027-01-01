@@ -66,7 +66,7 @@ Data stored in Windows with DPAPI stays readable, because it belongs to the user
 
 ## Shared SQL databases
 
-Huherko Remote 1.78.3 adds columns to the table `tblCons` in SQL Server and MySQL and sets the version of the database from 3.3 to 3.3.1.
+Huherko Remote 1.0.0 adds columns to the table `tblCons` in SQL Server and MySQL and sets the version of the database from 3.3 to 3.3.1.
 They store what was lost before: the external credential provider and the ID of its secret, the settings for Vault, the access token
 and the credential provider of the RD Gateway, colors, environment tags, the network type and the redirection server name. Nothing
 that is there is changed or deleted. It happens when the first user with permission to change tables opens the database.
