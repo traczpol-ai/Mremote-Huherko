@@ -75,7 +75,7 @@ public class ExternalToolBatchFileTests
 
     private static IEnumerable<TestCaseData> HostileValuesInTemplates()
     {
-        foreach (string template in new[] { "%DESCRIPTION% end", "\"%DESCRIPTION%\" end", "%-DESCRIPTION% end", "\"%-DESCRIPTION%\" end", "\"%!DESCRIPTION%\" end", "x^%DESCRIPTION% end", "x^^%DESCRIPTION% end", "x^^^^^%DESCRIPTION% end", "^^\"%DESCRIPTION%\" end", "^\"%DESCRIPTION%^\" end" })
+        foreach (string template in new[] { "%DESCRIPTION% end", "\"%DESCRIPTION%\" end", "%-DESCRIPTION% end", "\"%-DESCRIPTION%\" end", "\"%!DESCRIPTION%\" end", "x^%DESCRIPTION% end", "x^^%DESCRIPTION% end", "x^^^^^%DESCRIPTION% end", "^^\"%DESCRIPTION%\" end", "^\"%DESCRIPTION%^\" end", "user:%DESCRIPTION%@host end", "\"a b\"%DESCRIPTION% end" })
         foreach (string value in HostileValues)
             yield return new TestCaseData(template, value);
     }
@@ -92,6 +92,21 @@ public class ExternalToolBatchFileTests
         Run("%COMSPEC%", $"/c \"{_batchFile}\" {template}", new ConnectionInfo { Password = value });
 
         Assert.That(ReadOutput(), Is.EqualTo(new[] { value, "end" }));
+    }
+
+    [TestCase("user:%PASSWORD%@host end")]
+    [TestCase("\"user:%PASSWORD%@host\" end")]
+    [TestCase("user:\"%PASSWORD%\"@host end")]
+    public void AValueWithTextAroundItStaysInOneArgument(string template)
+    {
+        string[] expected = ["user:a,b & c@host", "end"];
+        ConnectionInfo connection = new() { Password = "a,b & c" };
+
+        Assert.That(RunBatchFile(template, connection), Is.EqualTo(expected));
+
+        File.Delete(_output);
+        Run("cmd.exe", $"/c call \"{_batchFile}\" {template}", connection);
+        Assert.That(ReadOutput(), Is.EqualTo(expected));
     }
 
     // The way in which cmd /? says that it has to be quoted
