@@ -41,7 +41,8 @@ public class SftpBrowserControlTests
                 return _remote;
             },
             _prompts);
-        _ = _control.List.Handle;
+        _control.CreateControl();
+        Assert.That(_control.IsHandleCreated && _control.List.IsHandleCreated, Is.True);
     }
 
     [TearDown]
