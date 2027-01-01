@@ -38,6 +38,35 @@ Huherko Remote supports the following variables:
 %USERFIELD%
     The custom user field configured for the connection.
 
+Fields of Your Own
+==================
+
+In **User Fields** in the properties of a connection or folder you can define more variables, each in a line of its own or after
+a semicolon:
+
+.. code-block:: text
+
+   AssetTag=4711
+   Site=Oslo
+   Mount="/srv/data;ro"
+
+A tool then gets ``4711`` for %AssetTag%.
+
+- A name begins with an English letter and has only English letters, digits and underscores. Anything else is not a variable.
+- A value that contains a semicolon or a line break goes in quotation marks. Double a quotation mark inside them.
+- A connection inherits all fields of its folder or has all of its own. They are not mixed.
+- The variables above and the environment variables of Windows keep their meaning: a field with such a name is not used. So a list
+  of somebody else cannot change what ``%ProgramFiles%`` is.
+- The fields are saved without encryption, in the connections file, in the database and in exports. Do not enter passwords.
+
+The box for the arguments of an external tool offers the names that are in the list after you have typed a percent sign.
+
+.. note::
+
+   Programs that do not know these fields ignore them in a connections file, and **remove them when they save the file**. This goes for
+   earlier versions of Huherko Remote and for the original program. Databases are protected: such a program still shows the list, but does
+   not save to it.
+
 Environment Variables
 ======================
 

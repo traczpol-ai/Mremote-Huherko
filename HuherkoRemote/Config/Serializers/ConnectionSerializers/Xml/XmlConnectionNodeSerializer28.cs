@@ -91,11 +91,13 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml
             element.Add(new XAttribute("SoundQuality", connectionInfo.SoundQuality.ToString()));
             element.Add(new XAttribute("RedirectAudioCapture", connectionInfo.RedirectAudioCapture.ToString().ToLowerInvariant()));
             element.Add(new XAttribute("RedirectKeys", connectionInfo.RedirectKeys.ToString().ToLowerInvariant()));
-            element.Add(new XAttribute("Connected", (connectionInfo.OpenConnections.Count > 0).ToString().ToLowerInvariant()));
+            element.Add(new XAttribute("Connected", connectionInfo.BelongsToSession.ToString().ToLowerInvariant()));
             element.Add(new XAttribute("PreExtApp", connectionInfo.PreExtApp));
             element.Add(new XAttribute("PostExtApp", connectionInfo.PostExtApp));
             element.Add(new XAttribute("MacAddress", connectionInfo.MacAddress));
             element.Add(new XAttribute("UserField", connectionInfo.UserField));
+            if (!string.IsNullOrEmpty(connectionInfo.UserFields))
+                element.Add(new XAttribute("UserFields", connectionInfo.UserFields));
             element.Add(new XAttribute("EnvironmentTags", connectionInfo.EnvironmentTags));
             element.Add(new XAttribute("Favorite", connectionInfo.Favorite));
             element.Add(new XAttribute("ExtApp", connectionInfo.ExtApp));
@@ -236,6 +238,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml
             AddInheritanceAttribute(element, inheritance.PostExtApp, "InheritPostExtApp");
             AddInheritanceAttribute(element, inheritance.MacAddress, "InheritMacAddress");
             AddInheritanceAttribute(element, inheritance.UserField, "InheritUserField");
+            AddInheritanceAttribute(element, inheritance.UserFields, "InheritUserFields");
             AddInheritanceAttribute(element, inheritance.EnvironmentTags, "InheritEnvironmentTags");
             AddInheritanceAttribute(element, inheritance.Favorite, "InheritFavorite");
             AddInheritanceAttribute(element, inheritance.ExtApp, "InheritExtApp");

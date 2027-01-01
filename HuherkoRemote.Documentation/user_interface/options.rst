@@ -109,6 +109,9 @@ Connections
    * - Filter search matches in connection tree
      - Off
      - Allows you to filter out the connections to which does not match your filter search in the connection tree. If not active the search will only select the filter to which you do search.
+   * - Show in the connection tree whether servers are available
+     - Off
+     - Checks the port of each connection that is visible in the connection tree, about once a minute. The servers see these attempts. See :doc:`connections`.
    * - RDP Reconnect count
      - 5
      - Value in seconds

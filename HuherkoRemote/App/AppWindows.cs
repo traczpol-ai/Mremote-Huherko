@@ -461,6 +461,19 @@ namespace HuherkoRemote.App
 
         internal static ConnectionTreeWindow? ExistingTreeForm => _treeForm;
 
+        /// <summary>Null until it is opened for the first time.</summary>
+        internal static ConnectionSearchWindow? ExistingSearchForm { get; private set; }
+
+        internal static ConnectionSearchWindow SearchForm
+        {
+            get
+            {
+                if (ExistingSearchForm is not { IsDisposed: false })
+                    ExistingSearchForm = new ConnectionSearchWindow();
+                return ExistingSearchForm;
+            }
+        }
+
         internal static ConfigWindow ConfigForm { get; set; } = new ConfigWindow();
         internal static ErrorAndInfoWindow ErrorsForm { get; set; } = new ErrorAndInfoWindow();
         internal static UpdateWindow UpdateForm { get; set; } = new UpdateWindow();

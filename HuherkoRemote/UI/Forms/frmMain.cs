@@ -37,6 +37,7 @@ using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 using HuherkoRemote.Config.Settings.Registry;
 using HuherkoRemote.Security;
+using HuherkoRemote.Security.MasterPassword;
 using System.Threading; // ADDED
 #endregion
 
@@ -363,6 +364,7 @@ namespace HuherkoRemote.UI.Forms
             AppWindows.TreeForm?.RefreshUiLanguage();
             AppWindows.ConfigForm?.RefreshUiLanguage();
             AppWindows.ErrorsForm?.RefreshUiLanguage();
+            AppWindows.ExistingSearchForm?.RefreshUiLanguage();
             AppWindows.UpdateForm?.RefreshUiLanguage();
             AppWindows.OptionsFormWindow?.RefreshUiLanguage();
             Runtime.NotificationAreaIcon?.RefreshUiLanguage();
@@ -583,6 +585,23 @@ namespace HuherkoRemote.UI.Forms
             RefreshUiLanguage();
         }
 
+        /// <summary>
+        /// Waits until nobody is asked anything and the computer is unlocked, so that the connections of the previous session
+        /// do not put their questions on top of others.
+        /// </summary>
+        /// <returns>False if the program closes.</returns>
+        internal async Task<bool> WhenReadyForQuestionsAsync()
+        {
+            while (!IsClosing && !IsDisposed)
+            {
+                // Every window that waits for an answer disables this one.
+                if (!SessionLock.IsUserAway && IsHandleCreated && NativeMethods.IsWindowEnabled(Handle)) return true;
+                await Task.Delay(250);
+            }
+
+            return false;
+        }
+
         private void FrmMain_FormClosing(object sender, FormClosingEventArgs e)
         {
             if (Properties.OptionsAppearancePage.Default.CloseToTray)
@@ -636,6 +655,11 @@ namespace HuherkoRemote.UI.Forms
 
             if (Runtime.WindowList != null)
             {
+                // Before the panels close
+                if (Properties.OptionsStartupExitPage.Default.OpenConsFromLastSession)
+                    SessionPanelStore.ForSettingsFolder().SaveSession(Runtime.WindowList.OfType<ConnectionWindow>(),
+                        Runtime.ConnectionsService.ConnectionTreeModel?.GetRecursiveChildList().Where(node => node.IsWaitingToReopen).Select(node => node.ConstantID) ?? []);
+
                 foreach (BaseWindow window in Runtime.WindowList)
                 {
                     window.Close();
@@ -983,6 +1007,8 @@ namespace HuherkoRemote.UI.Forms
             AppWindows.ConfigForm.Activate();
             AppWindows.ErrorsForm.Show(pnlDock, DockState.DockBottomAutoHide);
             viewMenu._mMenViewErrorsAndInfos.Checked = true;
+            if (AppWindows.ExistingSearchForm is { DockPanel: not null } searchForm)
+                searchForm.Hide();
 
             ShowFileMenu();
 

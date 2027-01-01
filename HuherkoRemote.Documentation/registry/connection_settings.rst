@@ -104,6 +104,19 @@ If ``false``, spaces will not be trimmed.
   - Don't Trim: ``true``
 
 
+Show Server Status
+------------------
+Specifies whether Huherko Remote checks the servers in the connection tree and shows whether they are available. See
+:doc:`/user_interface/connections`. Set it to ``false`` if such connection attempts are not wanted in your network.
+
+- **Value Name:** ``ShowServerStatus``
+- **Value Type:** ``REG_SZ``
+- **Values:**
+
+  - Enable: ``true``
+  - Disable: ``false``
+
+
 RDP Reconnection Count
 ----------------------
 Specifies the number of attempts for RDP reconnections.
@@ -161,6 +174,7 @@ Registry Template
     "UseFilterSearch"="false"
     "PlaceSearchBarAboveConnectionTree"="false"
     "DoNotTrimUsername"="true"
+    "ShowServerStatus"="false"
     "AutoSaveEveryMinutes"=dword:00000010
     "ConRDPOverallConnectionTimeout"=dword:0000012c
     "RdpReconnectionCount"=dword:0000000a

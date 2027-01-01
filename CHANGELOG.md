@@ -24,6 +24,7 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - the MSI installer is built with WiX built from its source code instead of the released packages, whose use is subject to a maintenance fee agreement
 - connections stored in Microsoft SQL Server now need the Microsoft ODBC Driver 18 for SQL Server (17 works too), which has to be installed from [Microsoft](https://learn.microsoft.com/sql/connect/odbc/download-odbc-driver-for-sql-server). It is not part of the installer, because its license does not fit the GPL. Without it a message says so, and settings and connections stay as they are. The SQL Server options, the database and MySQL do not change
 - the EC2 region of a connection had no effect before: the lookup always used eu-central-1. A connection with another region now uses that region. If its instance is in Frankfurt, choose eu-central-1
+- the connections of the last session open one after another, each in the panel it was in, so that only one window at a time asks for a login
 ### Fixed
 - fixed the CSV export and import losing settings of a connection: the ID of a secret in an external credential provider, the Vault settings, the EC2 instance and region, the own list of drives, the access token of the RD Gateway (only if passwords are exported), sound quality and idle timeout, and mixing up three inheritance settings. Files of earlier exports are read with the right columns
 - fixed RSA keys in PKCS#8 format (`BEGIN PRIVATE KEY`, `BEGIN ENCRYPTED PRIVATE KEY`) from Passwordstate and Secret Server not being converted for PuTTY, so that the sign-in with the key failed
@@ -77,6 +78,8 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - #3696: the connection frame color is visible again. The window of the session covered it
 - fixed the self-contained version for ARM64 having the notices of Windows Forms and WPF in a folder named after x64
 ### Security
+- before a connection through an SSH tunnel is opened, the program checks that the local port belongs to the PuTTY of that tunnel, and refuses to connect when another program has taken it
+- the import of a Royal TS document has limits for its size (100 MB) and its compression, and every import says why it refused a file
 - every connection list, file or database, needs a master password now, and Huherko Remote asks for it at every start. A list without one gets it when it is opened, after a copy was made; if you do not set one, the list is closed unchanged. Nothing is saved with the public default key any more
 - Windows Hello can take the place of typing the master password on a computer
 - Huherko Remote hides its windows when the computer is locked and asks for the master password or Windows Hello afterwards. Open connections go on. This can be turned off in Options > Security
@@ -103,6 +106,9 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - a mistake in one registry policy no longer switches off the other policies of the same options page, and the program warns about the value it cannot use
 - the database settings of an administrator are shown and locked in both views of the SQL Server options page
 ### Added
+- View > Connection Search: a dockable window that lists the connections that match a text. It shows no logins, passwords or descriptions
+- #926: User Fields: fields of your own (Name=Value) that external tools use as variables. Databases get version 3.3.3 of the tables; earlier versions show such a list, but do not save to it
+- Options > Connections: show in the connection tree whether servers are available, by trying the port of each visible connection. Turned off by default; administrators can set it with ShowServerStatus
 - a shared list in SQL Server or MySQL can be set so that every user has their own logins for the servers. They are kept only on the computer of the user, protected with the Windows account, and never get into the database
 - #1302: "Connect with another login" in the menu of a connection asks for a user name, a domain and a password that are used for one session and not saved
 - a VNC session whose picture is no longer refreshed is connected again, up to three times

@@ -272,6 +272,12 @@
     <Setting Name="InhDefaultUserField" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">False</Value>
     </Setting>
+    <Setting Name="ConDefaultUserFields" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="InhDefaultUserFields" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
     <Setting Name="ConDefaultEnvironmentTags" Type="System.String" Scope="User">
       <Value Profile="(Default)" />
     </Setting>
@@ -612,6 +618,9 @@
       <Value Profile="(Default)">None</Value>
     </Setting>
     <Setting Name="SlowClickRenameEnabled" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
+    <Setting Name="ShowServerStatus" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">False</Value>
     </Setting>
     <Setting Name="ConDefaultRDGatewayAccessToken" Type="System.String" Scope="User">

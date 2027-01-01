@@ -17,6 +17,7 @@ namespace HuherkoRemote.UI.Menu
         private ToolStripMenuItem _mMenReconnectAll;
         private ToolStripSeparator _mMenViewSep1;
         public ToolStripMenuItem _mMenViewErrorsAndInfos;
+        private ToolStripMenuItem _mMenViewConnectionSearch;
         public ToolStripMenuItem _mMenViewFileMenu;
         private ToolStripMenuItem _mMenViewAddConnectionPanel;
         private ToolStripSeparator _mMenViewSep2;
@@ -49,6 +50,7 @@ namespace HuherkoRemote.UI.Menu
             _mMenViewSep1 = new ToolStripSeparator();
             _mMenViewFileMenu = new ToolStripMenuItem();
             _mMenViewErrorsAndInfos = new ToolStripMenuItem();
+            _mMenViewConnectionSearch = new ToolStripMenuItem();
             _mMenViewResetLayout = new ToolStripMenuItem();
             _mMenViewLockToolbars = new ToolStripMenuItem();
             _mMenViewSep2 = new ToolStripSeparator();
@@ -65,6 +67,7 @@ namespace HuherkoRemote.UI.Menu
             {
                 _mMenViewFileMenu,
                 _mMenViewErrorsAndInfos,
+                _mMenViewConnectionSearch,
                 _mMenViewQuickConnectToolbar,
                 _mMenViewExtAppsToolbar,
                 _mMenViewMultiSshToolbar,
@@ -128,6 +131,14 @@ namespace HuherkoRemote.UI.Menu
             _mMenViewErrorsAndInfos.Text = Language.Notifications;
             _mMenViewErrorsAndInfos.Click += mMenViewErrorsAndInfos_Click;
             // 
+            // mMenViewConnectionSearch
+            // 
+            _mMenViewConnectionSearch.Image = Properties.Resources.Search_16x;
+            _mMenViewConnectionSearch.Name = "mMenViewConnectionSearch";
+            _mMenViewConnectionSearch.Size = new System.Drawing.Size(228, 22);
+            _mMenViewConnectionSearch.Text = Language.ConnectionSearch;
+            _mMenViewConnectionSearch.Click += (_, _) => AppWindows.SearchForm.ShowIn(MainForm.pnlDock);
+            // 
             // mMenViewResetLayout
             // 
             _mMenViewResetLayout.Name = "mMenViewResetLayout";
@@ -188,6 +199,7 @@ namespace HuherkoRemote.UI.Menu
             _mMenViewAddConnectionPanel.Text = Language.AddConnectionPanel;
             _mMenViewConnectionPanels.Text = Language.ConnectionPanels;
             _mMenViewErrorsAndInfos.Text = Language.Notifications;
+            _mMenViewConnectionSearch.Text = Language.ConnectionSearch;
             _mMenViewResetLayout.Text = Language.ResetLayout;
             _mMenViewLockToolbars.Text = Language.LockToolbars;
             _mMenViewQuickConnectToolbar.Text = Language.QuickConnectToolbar;
