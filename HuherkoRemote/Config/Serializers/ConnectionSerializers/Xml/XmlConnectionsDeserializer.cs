@@ -736,6 +736,8 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml
                         connectionInfo.Inheritance.RedirectDiskDrivesCustom = xmlnode.GetAttributeAsBool("InheritRedirectDiskDrivesCustom");
                         connectionInfo.EnvironmentTags = xmlnode.GetAttributeAsString("EnvironmentTags");
                         connectionInfo.Inheritance.EnvironmentTags = xmlnode.GetAttributeAsBool("InheritEnvironmentTags");
+                        connectionInfo.UserFields = xmlnode.GetAttributeAsString("UserFields");
+                        connectionInfo.Inheritance.UserFields = xmlnode.GetAttributeAsBool("InheritUserFields");
                         break;
 
                     case >= 0.5:

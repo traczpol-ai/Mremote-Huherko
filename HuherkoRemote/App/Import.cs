@@ -106,7 +106,9 @@ namespace HuherkoRemote.App
 			        catch (Exception ex)
 			        {
 				        exceptionAction?.Invoke(fileName);
-				        Runtime.MessageCollector.AddExceptionMessage($"Error occurred while importing file '{fileName}'.", ex);
+				        Runtime.MessageCollector.AddExceptionMessage($"Error occurred while importing file '{fileName}'.", ex,
+				                                                     // Says what is wrong with the file, which the user can act on
+				                                                     logOnly: ex is not FileFormatException);
 			        }
 		        }
 	        }

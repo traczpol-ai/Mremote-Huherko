@@ -323,7 +323,10 @@ namespace HuherkoRemote.Tools
                     replacement = _connectionInfo.UserField;
                     break;
                 default:
-                    return original;
+                    // A variable of Windows keeps its value: a list of someone else must not decide what %ProgramFiles% is.
+                    return Environment.GetEnvironmentVariable(variable) == null && UserFields.TryGet(_connectionInfo.UserFields, variable, out string value)
+                        ? value
+                        : original;
             }
 
             return replacement;

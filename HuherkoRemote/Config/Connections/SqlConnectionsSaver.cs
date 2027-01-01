@@ -67,7 +67,7 @@ namespace HuherkoRemote.Config.Connections
                 {
                     if (!metaDataRetriever.HasCurrentTables(dbConnector))
                         throw new InvalidOperationException(Language.ErrorDatabaseIncomplete);
-                    SqlVersion331To332Upgrader.AddMissingColumns(dbConnector);
+                    SqlDatabaseMetaDataRetriever.AddMissingColumns(dbConnector);
                 }
                 else if (!databaseVersionVerifier.VerifyDatabaseVersion(metaData.ConfVersion))
                 {
@@ -145,7 +145,7 @@ namespace HuherkoRemote.Config.Connections
             IEnumerable<LocalConnectionPropertiesModel> a = rootNode.GetRecursiveChildList().Select(info => new LocalConnectionPropertiesModel
             {
                 ConnectionId = info.ConstantID,
-                Connected = info.OpenConnections.Count > 0,
+                Connected = info.BelongsToSession,
                 Expanded = info is ContainerInfo c && c.IsExpanded,
                 Favorite = info.Favorite,
             });

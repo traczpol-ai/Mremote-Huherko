@@ -4,6 +4,7 @@ using System.Runtime.Versioning;
 using System.Windows.Forms;
 using HuherkoRemote.App;
 using HuherkoRemote.Connection;
+using HuherkoRemote.Connection.Status;
 using HuherkoRemote.Container;
 using HuherkoRemote.Tree.Root;
 
@@ -52,9 +53,12 @@ namespace HuherkoRemote.UI
             return GetConnectionIcon(connectionInfo);
         }
 
-        private static string BuildConnectionIconName(string icon, bool connected)
+        /// <summary>Gives the status of a server that there is no connection to. Null shows none.</summary>
+        internal Func<ConnectionInfo, ServerStatus> StatusOf { get; set; }
+
+        private static string BuildConnectionIconName(string icon, bool connected, ServerStatus serverStatus = ServerStatus.Unknown)
         {
-            string status = connected ? "Play" : "Default";
+            string status = connected ? "Play" : serverStatus == ServerStatus.Unknown ? "Default" : serverStatus.ToString();
             return $"Connection_{icon}_{status}";
         }
 
@@ -68,7 +72,8 @@ namespace HuherkoRemote.UI
             }
 
             bool connected = connection.OpenConnections.Count > 0;
-            string name = BuildConnectionIconName(connection.Icon, connected);
+            ServerStatus serverStatus = connected || StatusOf == null ? ServerStatus.Unknown : StatusOf(connection);
+            string name = BuildConnectionIconName(connection.Icon, connected, serverStatus);
             if (ImageList.Images.ContainsKey(name)) return name;
             Icon image = ConnectionIcon.FromString(connection.Icon);
             if (image == null)
@@ -78,7 +83,37 @@ namespace HuherkoRemote.UI
 
             ImageList.Images.Add(BuildConnectionIconName(connection.Icon, false), image);
             ImageList.Images.Add(BuildConnectionIconName(connection.Icon, true), Overlay(image, Properties.Resources.ConnectedOverlay));
+            foreach (ServerStatus status in new[] { ServerStatus.Available, ServerStatus.Unavailable })
+            {
+                using Bitmap mark = DrawMark(status);
+                ImageList.Images.Add(BuildConnectionIconName(connection.Icon, false, status), Overlay(image, mark));
+            }
+
             return name;
+        }
+
+        /// <summary>A dot or a cross, so that the two do not only differ in their color.</summary>
+        private static Bitmap DrawMark(ServerStatus status)
+        {
+            Bitmap mark = new(16, 16);
+            using Graphics graphics = Graphics.FromImage(mark);
+            graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+            if (status == ServerStatus.Available)
+            {
+                graphics.FillEllipse(Brushes.White, 8, 8, 8, 8);
+                using SolidBrush green = new(Color.FromArgb(16, 137, 62));
+                graphics.FillEllipse(green, 9, 9, 6, 6);
+                return mark;
+            }
+
+            foreach ((Color color, float width) in new[] { (Color.White, 4f), (Color.FromArgb(200, 30, 30), 2f) })
+            {
+                using Pen pen = new(color, width);
+                graphics.DrawLine(pen, 9.5f, 9.5f, 14.5f, 14.5f);
+                graphics.DrawLine(pen, 14.5f, 9.5f, 9.5f, 14.5f);
+            }
+
+            return mark;
         }
 
         private static Bitmap Overlay(Icon background, Image foreground)

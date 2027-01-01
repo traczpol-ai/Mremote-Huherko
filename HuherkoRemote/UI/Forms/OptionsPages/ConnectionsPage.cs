@@ -69,6 +69,8 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             chkPlaceSearchBarAboveConnectionTree.Text = Language.PlaceSearchBarAboveConnectionTree;
             chkDoNotTrimUsername.Text = Language.DoNotTrimUsername;
             chkSlowClickRename.Text = Language.SlowClickRenameEnabled;
+            chkShowServerStatus.Text = Language.ShowServerStatus;
+            lblShowServerStatus.Text = Language.ShowServerStatusHelp;
 
             lblRdpReconnectionCount.Text = Language.RdpReconnectCount;
             lblRDPConTimeout.Text = Language.RdpOverallConnectionTimeout;
@@ -96,6 +98,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             chkPlaceSearchBarAboveConnectionTree.Checked = Settings.Default.PlaceSearchBarAboveConnectionTree;
             chkDoNotTrimUsername.Checked = Settings.Default.DoNotTrimUsername;
             chkSlowClickRename.Checked = Settings.Default.SlowClickRenameEnabled;
+            chkShowServerStatus.Checked = Settings.Default.ShowServerStatus;
 
             numRdpReconnectionCount.Value = Convert.ToDecimal(Settings.Default.RdpReconnectionCount);
             numRDPConTimeout.Value = Convert.ToDecimal(Settings.Default.ConRDPOverallConnectionTimeout);
@@ -152,6 +155,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             Properties.Settings.Default.PlaceSearchBarAboveConnectionTree = chkPlaceSearchBarAboveConnectionTree.Checked;
             Properties.Settings.Default.DoNotTrimUsername = chkDoNotTrimUsername.Checked;
             Properties.Settings.Default.SlowClickRenameEnabled = chkSlowClickRename.Checked;
+            Properties.Settings.Default.ShowServerStatus = chkShowServerStatus.Checked;
 
             Properties.Settings.Default.RdpReconnectionCount = (int)numRdpReconnectionCount.Value;
             Properties.Settings.Default.ConRDPOverallConnectionTimeout = (int)numRDPConTimeout.Value;
@@ -256,6 +260,9 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             if (pageRegSettingsInstance.SlowClickRenameEnabled.IsSet)
                 DisableControl(chkSlowClickRename);
 
+            if (pageRegSettingsInstance.ShowServerStatus.IsSet)
+                DisableControl(chkShowServerStatus);
+
             if (pageRegSettingsInstance.RdpReconnectionCount.IsSet)
                 DisableControl(numRdpReconnectionCount);
 
@@ -279,6 +286,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
                 || pageRegSettingsInstance.TrackActiveConnectionInConnectionTree.IsSet
                 || pageRegSettingsInstance.SetHostnameLikeDisplayName.IsSet
                 || pageRegSettingsInstance.SlowClickRenameEnabled.IsSet
+                || pageRegSettingsInstance.ShowServerStatus.IsSet
                 || pageRegSettingsInstance.UseFilterSearch.IsSet
                 || pageRegSettingsInstance.PlaceSearchBarAboveConnectionTree.IsSet
                 || pageRegSettingsInstance.DoNotTrimUsername.IsSet

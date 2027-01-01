@@ -92,6 +92,9 @@ namespace HuherkoRemote.App
             IntPtr hWndNewNext  // handle to next window
         );
 
+        [DllImport("user32.dll")]
+        internal static extern bool IsWindowEnabled(IntPtr hWnd);
+
         [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
         internal static extern bool SetForegroundWindow(IntPtr hWnd);
 

@@ -163,6 +163,8 @@ public class DataTableSerializerTests
     // back and every save threw, so SQL users lost every edit after the first.
     [TestCase("EnvironmentTags")]
     [TestCase("InheritEnvironmentTags")]
+    [TestCase("UserFields")]
+    [TestCase("InheritUserFields")]
     [TestCase("RDGatewayExternalCredentialProvider")]
     [TestCase("RDGatewayUserViaAPI")]
     public void SerializingSucceedsWhenTheDatabaseLacksAColumn(string missingColumn)
