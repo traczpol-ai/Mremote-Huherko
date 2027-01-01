@@ -30,7 +30,8 @@ permissions:
 # One active run per ref. Each pull request has its own ref
 # (refs/pull/<number>/merge), so separate pull requests never cancel each other.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  # A long run goes on beside the others.
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ inputs.long-run-hours }}
   cancel-in-progress: true
 
 defaults:
