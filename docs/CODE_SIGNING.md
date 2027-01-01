@@ -73,7 +73,7 @@ Workflow musi podpisywać na tym komputerze, więc na czas wydania staje się on
 | zmienna **repozytorium** | `SIGNING_RUNNER` | etykieta maszyny, np. `huherko-signing` |
 | zmienna | `SIGNING_PROVIDER` | `certificate-store` |
 
-Sprawdź: jak długo trwa połączenie SimplySign i czy karta nie pyta o PIN przy każdym pliku. Limit to 5000 podpisów miesięcznie; wydanie zużywa ok. 150. Bez runnera można sprawdzić sam podpis na swoim komputerze: `Tools\Signing.ps1 Sign -Staging <folder> -Thumbprint <odcisk>`.
+Sprawdź: jak długo trwa połączenie SimplySign i czy karta nie pyta o PIN przy każdym pliku. Limit to 5000 podpisów miesięcznie; wydanie zużywa ok. 130. Bez runnera można sprawdzić sam podpis na swoim komputerze: `Tools\Signing.ps1 Sign -Staging <folder> -Thumbprint <odcisk>`.
 
 ## Azure Artifact Signing
 

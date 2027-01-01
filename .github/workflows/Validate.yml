@@ -653,7 +653,7 @@ jobs:
           $folder = (Resolve-Path 'HuherkoRemote\bin\x64\Release').Path
           $files = Get-ChildItem $folder -Include *.dll, *.exe -File -Recurse
           $ours = @($files | Where-Object { (Get-AuthenticodeSignature $_.FullName).SignerCertificate.Thumbprint -eq $env:TEST_CERTIFICATE } | ForEach-Object { [System.IO.Path]::GetRelativePath($folder, $_.FullName) })
-          foreach ($file in 'HuherkoRemote.exe', 'HuherkoRemote.dll', 'Assemblies\HuherkoRemote.PluginContracts.dll', 'Assemblies\ExternalConnectors.dll', 'Languages\pl\HuherkoRemote.resources.dll',
+          foreach ($file in 'HuherkoRemote.exe', 'HuherkoRemote.dll', 'Assemblies\HuherkoRemote.PluginContracts.dll', 'ExternalConnectors.dll', 'Languages\pl\HuherkoRemote.resources.dll',
               'Plugins\HuherkoRemote.Plugins.ARD.dll', 'Plugins\HuherkoRemote.Plugins.AWS.dll', 'Plugins\HuherkoRemote.Plugins.MultiAddress.dll', 'Plugins\HuherkoRemote.Plugins.PortScan.dll', 'Plugins\HuherkoRemote.Plugins.SshTransfer.dll') {
             if ($ours -notcontains $file) { throw "$file is not signed" }
           }
