@@ -160,9 +160,15 @@ namespace HuherkoRemote.Security
                 {
                     // A shared list is loaded again after each change of another user. The derivation of the key is slow on purpose.
                     bool isKnown = Keys.IsOpen && _masterPassword?.ConvertToUnsecureString() == masterPassword.ConvertToUnsecureString();
+                    SecureString? former = _masterPassword;
                     _masterPassword = masterPassword.Copy();
                     if (!isKnown && Keys.IsEmpty && StoredPasswords().All(stored => string.IsNullOrEmpty((string)stored.Settings[stored.Name]))) return;
-                    if (!isKnown) Keys.Attach(masterPassword.ConvertToUnsecureString());
+                    if (!isKnown)
+                    {
+                        Keys.Attach(masterPassword.ConvertToUnsecureString());
+                        // The other list that was open in this session gets the keys of this one too.
+                        if (former != null) Keys.Attach(former.ConvertToUnsecureString());
+                    }
                 }
 
                 bool isLocked = false;
