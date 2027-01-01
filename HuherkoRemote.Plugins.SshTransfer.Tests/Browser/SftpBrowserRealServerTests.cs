@@ -158,10 +158,9 @@ public class SftpBrowserRealServerTests
     [Test]
     public void OfALinkOnlyTheLinkIsRenamedAndDeleted()
     {
-        LocalFile("keep/file", 10);
-        Upload(_temp.File("keep"));
-        string target = Entry("keep").FullPath;
-        CreateLink("link", "keep", target);
+        // A link to a file: OpenSSH for Windows refuses to delete a link to a folder.
+        Upload(LocalFile("keep", 10));
+        CreateLink("link", "keep", Entry("keep").FullPath);
         RemoteEntry link = Entry("link");
         Assert.That(link.Kind, Is.EqualTo(RemoteKind.Link));
 
@@ -171,8 +170,8 @@ public class SftpBrowserRealServerTests
         OperationReport report = Change().Delete(_folder, [Entry("renamed")]);
 
         Assert.That(report.Failures, Is.Empty);
-        Assert.That(_files.List(_folder, CancellationToken.None).Entries.Single().Name, Is.EqualTo("keep"));
-        Assert.That(_files.List(target, CancellationToken.None).Entries.Single().Size, Is.EqualTo(10));
+        RemoteEntry left = _files.List(_folder, CancellationToken.None).Entries.Single();
+        Assert.That((left.Name, left.Size), Is.EqualTo(("keep", 10L)));
     }
 
     private void CreateLink(string name, string targetName, string target)
@@ -181,7 +180,7 @@ public class SftpBrowserRealServerTests
         string path = _folder.TrimStart('/').Replace('/', '\\');
         if (Path.IsPathFullyQualified(path) && Directory.Exists(path))
         {
-            Directory.CreateSymbolicLink(Path.Combine(path, name), Path.Combine(path, targetName));
+            File.CreateSymbolicLink(Path.Combine(path, name), Path.Combine(path, targetName));
             return;
         }
 

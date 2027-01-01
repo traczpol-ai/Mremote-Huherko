@@ -52,6 +52,7 @@ What is left out
 - The second of two names in a folder that differ only in upper and lower case.
 - Symbolic links inside a folder that is downloaded, uploaded or deleted. They are not followed: a deletion removes the
   link and never what it leads to. A link that you select yourself is downloaded as the file it leads to.
+  OpenSSH for Windows refuses to delete a link to a folder.
 - Devices, pipes and sockets.
 
 Nothing is written outside of the folder that you chose, also not through a link in it.

@@ -21,12 +21,17 @@ public class SftpBrowserControlTests
     private FakeBrowserPrompts _prompts;
     private List<BrowserLogin> _logins;
     private SynchronizationContext _previousContext;
+    private bool _previousAutoInstall;
     private SftpBrowserControl _control;
 
     [SetUp]
     public void SetUp()
     {
         _previousContext = SynchronizationContext.Current;
+
+        // Otherwise Application.DoEvents removes the context again when it ends.
+        _previousAutoInstall = WindowsFormsSynchronizationContext.AutoInstall;
+        WindowsFormsSynchronizationContext.AutoInstall = false;
         SynchronizationContext.SetSynchronizationContext(new WindowsFormsSynchronizationContext());
         _temp = new TemporaryDirectory();
         _messages = new RecordingMessages();
@@ -50,6 +55,7 @@ public class SftpBrowserControlTests
     {
         _control.Dispose();
         SynchronizationContext.SetSynchronizationContext(_previousContext);
+        WindowsFormsSynchronizationContext.AutoInstall = _previousAutoInstall;
         _temp.Dispose();
     }
 
