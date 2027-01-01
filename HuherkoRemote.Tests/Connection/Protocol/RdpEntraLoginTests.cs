@@ -4,6 +4,8 @@ using System.Windows.Forms;
 using HuherkoRemote.Connection;
 using HuherkoRemote.Connection.Protocol;
 using HuherkoRemote.Connection.Protocol.RDP;
+using HuherkoRemote.Properties;
+using HuherkoRemote.Tests.TestHelpers;
 using NUnit.Framework;
 
 namespace HuherkoRemote.Tests.Connection.Protocol;
@@ -29,11 +31,17 @@ public class RdpEntraLoginTests
 
     // The name of the property is only known to the control of Windows, so it has to be asked. Nothing connects.
     [Test]
+    [NonParallelizable]
     public void TheRdpControlOfThisWindowsAcceptsTheLogin()
     {
         if (!RdpProtocol.CanHaveEntraLogin(Environment.OSVersion.Version)) Assert.Ignore("This Windows is too old.");
 
+        using SettingsSnapshot settings = new();
+        // The handler for it expects the tab of a connection.
+        OptionsStartupExitPage.Default.DisableRefocus = true;
         using Form form = new();
+        // Windows makes the control only in a window that is shown, and Initialize waits for it.
+        form.Show();
         ConnectionInfo info = new() { Hostname = "server.example.invalid", Protocol = ProtocolType.RDP, UseEntraSso = true, Password = "synthetic-not-used" };
         RdpProtocol protocol = new();
         protocol.InterfaceControl = new InterfaceControl(form, protocol, info);
