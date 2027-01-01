@@ -57,6 +57,8 @@ namespace HuherkoRemote.Connection
 
         [ReadOnly(true), Browsable(false)] public override string UserField { get; set; } = string.Empty;
 
+        [ReadOnly(true), Browsable(false)] public override string UserFields { get; set; } = string.Empty;
+
         
 
         [Command(), LocalizedAttributes.LocalizedDisplayName("strPuttySessionSettings")]

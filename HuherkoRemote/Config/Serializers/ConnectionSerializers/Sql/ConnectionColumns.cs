@@ -42,7 +42,8 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             nameof(ConnectionInfo.RDGatewayExternalCredentialProvider),
             nameof(ConnectionInfo.RDGatewayUserViaAPI),
             nameof(ConnectionInfo.NetworkConnectionType),
-            nameof(ConnectionInfo.EnvironmentTags));
+            nameof(ConnectionInfo.EnvironmentTags),
+            nameof(ConnectionInfo.UserFields));
 
         private static readonly PropertyInfo[] InheritanceFlags = Properties(typeof(ConnectionInfoInheritance),
             nameof(ConnectionInfoInheritance.Color),
@@ -56,6 +57,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             nameof(ConnectionInfoInheritance.RDGatewayUserViaAPI),
             nameof(ConnectionInfoInheritance.NetworkConnectionType),
             nameof(ConnectionInfoInheritance.EnvironmentTags),
+            nameof(ConnectionInfoInheritance.UserFields),
             nameof(ConnectionInfoInheritance.Favorite));
 
         /// <summary>Whether NULL can be read from the column.</summary>

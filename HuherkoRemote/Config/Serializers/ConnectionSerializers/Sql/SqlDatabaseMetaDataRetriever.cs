@@ -21,7 +21,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
     [SupportedOSPlatform("windows")]
     public class SqlDatabaseMetaDataRetriever
     {
-        /// <summary>A column that only the current version of tblCons has. Change it together with the version of the tables.</summary>
+        /// <summary>A column of version 3.3.1. What later versions have added, <see cref="AddMissingColumns"/> completes.</summary>
         private const string NewestColumn = "InheritVNCRedirectClipboard";
 
         /// <summary>
@@ -74,7 +74,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
         public SqlConnectionListMetaData WriteFirstMetaData(IDatabaseConnector databaseConnector)
         {
             bool isCurrent = HasCurrentTables(databaseConnector);
-            if (isCurrent) SqlVersion331To332Upgrader.AddMissingColumns(databaseConnector);
+            if (isCurrent) AddMissingColumns(databaseConnector);
             ConnectionListLock.Run(databaseConnector, transaction =>
             {
                 if (HasRows(databaseConnector, "tblRoot", transaction))
@@ -86,7 +86,14 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             return ConnectionListLock.RetryAfterDeadlock(() => ReadMetaData(databaseConnector));
         }
 
-        /// <summary>Whether tblCons has the columns of the current version, for the case that tblRoot does not say it.</summary>
+        /// <summary>For a tblRoot without a row, which does not say the version.</summary>
+        internal static void AddMissingColumns(IDatabaseConnector databaseConnector)
+        {
+            SqlVersion331To332Upgrader.AddMissingColumns(databaseConnector);
+            SqlVersion332To333Upgrader.AddMissingColumns(databaseConnector);
+        }
+
+        /// <summary>Whether tblCons is recent enough for <see cref="AddMissingColumns"/>, for the case that tblRoot does not say it.</summary>
         internal bool HasCurrentTables(IDatabaseConnector databaseConnector)
         {
             using DbCommand command = databaseConnector.ParameterizedCommand(
@@ -448,6 +455,8 @@ CREATE TABLE [dbo].[tblCons] (
     [InheritNetworkConnectionType] bit NOT NULL DEFAULT 0,
     [InheritEnvironmentTags] bit NOT NULL DEFAULT 0,
     [InheritVNCRedirectClipboard] bit NULL,
+    [UserFields] varchar(max) NULL,
+    [InheritUserFields] bit NOT NULL DEFAULT 0,
 ) ON [PRIMARY]
 
 if object_id(N'[dbo].[tblRoot]') is null
@@ -689,6 +698,8 @@ CREATE TABLE IF NOT EXISTS `tblCons` (
     `InheritNetworkConnectionType` tinyint NOT NULL DEFAULT 0,
     `InheritEnvironmentTags` tinyint NOT NULL DEFAULT 0,
     `InheritVNCRedirectClipboard` tinyint DEFAULT NULL,
+    `UserFields` longtext,
+    `InheritUserFields` tinyint NOT NULL DEFAULT 0,
     PRIMARY KEY (`ConstantID`),
     UNIQUE KEY `ID_UNIQUE` (`ID`),
     UNIQUE KEY `ConstantID_UNIQUE` (`ConstantID`)

@@ -1319,6 +1319,9 @@ Jeśli napotkasz na taki błąd, należy utworzyć nowy plik połączenia!</valu
   <data name="PropertyDescriptionUser1" xml:space="preserve">
     <value>Tu możesz wpisać wszelkie informacje jakich potrzebujesz.</value>
   </data>
+  <data name="PropertyDescriptionUserFields" xml:space="preserve">
+    <value>Własne pola dla narzędzi zewnętrznych: Nazwa=Wartość, każde w osobnym wierszu albo po średniku. Nazwa staje się zmienną, na przykład %Nazwa%. Może mieć litery angielskie, cyfry i podkreślenia. Zapis bez szyfrowania, więc nie wpisuj haseł.</value>
+  </data>
   <data name="PropertyDescriptionUserViaAPI" xml:space="preserve">
     <value>Podaj ID użytkownika w zewnętrznym API (np. tajnym serwerze). Jeżeli jest używane - pozostaw puste pola użytkownika/hasła/domeny.</value>
   </data>
@@ -1519,6 +1522,9 @@ Jeśli napotkasz na taki błąd, należy utworzyć nowy plik połączenia!</valu
   </data>
   <data name="UserField" xml:space="preserve">
     <value>Pole użytkownika</value>
+  </data>
+  <data name="UserFields" xml:space="preserve">
+    <value>Pola użytkownika</value>
   </data>
   <data name="EnvironmentTags" xml:space="preserve">
     <value>Znaczniki środowiska</value>

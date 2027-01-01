@@ -6580,6 +6580,15 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Fields of your own for external tools: Name=Value, each in a line of its own or after a semicolon. The name becomes a variable, for example %Name%. It may have English letters, digits and underscores. Saved without encryption, so do not enter passwords..
+        /// </summary>
+        internal static string PropertyDescriptionUserFields {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionUserFields", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Use Remote Credential Guard to tunnel authentication on target back to source through the RDP channel..
         /// </summary>
         internal static string PropertyDescriptionUseRCG {
@@ -9180,6 +9189,15 @@ namespace HuherkoRemote.Resources.Language {
         internal static string UserField {
             get {
                 return ResourceManager.GetString("UserField", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to User Fields.
+        /// </summary>
+        internal static string UserFields {
+            get {
+                return ResourceManager.GetString("UserFields", resourceCulture);
             }
         }
         
