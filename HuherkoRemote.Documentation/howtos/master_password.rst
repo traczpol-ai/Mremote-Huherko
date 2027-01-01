@@ -51,7 +51,7 @@ when it opens the file:
 - **Trust the file as it is now:** Right if you edited the file yourself, restored an older copy, or saved it with an earlier version. The file gets a
   new mark.
 
-A file from mRemoteNG or an earlier version has no mark. It opens as before and gets one when it is saved. After that, an earlier copy in
+A file from the original program or an earlier version has no mark. It opens as before and gets one when it is saved. After that, an earlier copy in
 its place is asked about on this computer. On another computer, such a copy cannot be told from a file that never had a mark, so delete old copies
 on shared folders. Files that an administrator protects with DPAPI are marked too; earlier versions cannot open those any more.
 
