@@ -247,6 +247,11 @@ public class RemoteDesktopConnectionDeserializerTests
         Assert.That(connectionInfo.RedirectWebAuthn, Is.EqualTo(expected));
     }
 
+    [TestCase("1", true)]
+    [TestCase("0", false)]
+    public void EntraLoginImported(string value, bool expected) =>
+        Assert.That(Import("full address:s:host", $"enablerdsaadauth:i:{value}").UseEntraSso, Is.EqualTo(expected));
+
     [Test]
     public void GatewayUsernameAndDomainImported()
     {

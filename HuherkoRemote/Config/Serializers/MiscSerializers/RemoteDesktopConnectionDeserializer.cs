@@ -150,6 +150,9 @@ namespace HuherkoRemote.Config.Serializers.MiscSerializers
                 case "redirectwebauthn":
                     connectionInfo.RedirectWebAuthn = value == "1";
                     break;
+                case "enablerdsaadauth":
+                    connectionInfo.UseEntraSso = value == "1";
+                    break;
                 case "redirectdrives":
                     connectionInfo.RedirectDiskDrives = (value == "1" ? RDPDiskDrives.Local : RDPDiskDrives.None);
                     break;

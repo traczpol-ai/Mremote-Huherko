@@ -321,6 +321,8 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv
                 if (bool.TryParse(connectionCsv[headers.IndexOf("UseRCG")], out bool value))
                     connectionRecord.UseRCG = value;
             }
+            if (headers.Contains("UseEntraSso") && bool.TryParse(connectionCsv[headers.IndexOf("UseEntraSso")], out bool useEntraSso))
+                connectionRecord.UseEntraSso = useEntraSso;
             if (headers.Contains("UseRedirectionServerName"))
             {
                 if (bool.TryParse(connectionCsv[headers.IndexOf("UseRedirectionServerName")], out bool value))
@@ -849,6 +851,8 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv
                 if (bool.TryParse(connectionCsv[headers.IndexOf("InheritUseRCG")], out bool value))
                     connectionRecord.Inheritance.UseRCG = value;
             }
+            if (headers.Contains("InheritUseEntraSso") && bool.TryParse(connectionCsv[headers.IndexOf("InheritUseEntraSso")], out bool inheritUseEntraSso))
+                connectionRecord.Inheritance.UseEntraSso = inheritUseEntraSso;
             if (headers.Contains("InheritUseRedirectionServerName"))
             {
                 if (bool.TryParse(connectionCsv[headers.IndexOf("InheritUseRedirectionServerName")], out bool value))

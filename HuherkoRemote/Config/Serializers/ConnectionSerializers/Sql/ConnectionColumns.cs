@@ -41,6 +41,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             nameof(ConnectionInfo.NetworkConnectionType),
             nameof(ConnectionInfo.EnvironmentTags),
             nameof(ConnectionInfo.UserFields),
+            nameof(ConnectionInfo.UseEntraSso),
             nameof(ConnectionInfo.VNCRedirectClipboard));
 
         private static readonly PropertyInfo[] InheritanceFlags = Properties(typeof(ConnectionInfoInheritance),
@@ -56,6 +57,7 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             nameof(ConnectionInfoInheritance.NetworkConnectionType),
             nameof(ConnectionInfoInheritance.EnvironmentTags),
             nameof(ConnectionInfoInheritance.UserFields),
+            nameof(ConnectionInfoInheritance.UseEntraSso),
             nameof(ConnectionInfoInheritance.VNCRedirectClipboard),
             nameof(ConnectionInfoInheritance.Favorite));
 

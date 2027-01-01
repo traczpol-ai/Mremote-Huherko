@@ -7000,6 +7000,15 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Log in with a Microsoft Entra account, as with "Use a web account to sign in to the remote computer" in Remote Desktop Connection. Windows asks for the account or uses the one it has; the user name and password of this connection are not used. The remote computer must be joined to Microsoft Entra and be given by its name, not its IP address. Needs Windows 10 20H2 or later with the updates of October 2022 on both computers. Takes the place of Restricted Admin and Remote Credential Guard..
+        /// </summary>
+        internal static string PropertyDescriptionUseEntraSso {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionUseEntraSso", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Use the redirection server name instead of the connection hostname for RDP connections..
         /// </summary>
         internal static string PropertyDescriptionUseRedirectionServerName {
@@ -7806,6 +7815,24 @@ namespace HuherkoRemote.Resources.Language {
         internal static string RdpGatewayUsername {
             get {
                 return ResourceManager.GetString("RdpGatewayUsername", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Logging in with Microsoft Entra needs the name of the remote computer as it is in Microsoft Entra. It does not work with an IP address or through an SSH tunnel..
+        /// </summary>
+        internal static string RdpEntraNeedsName {
+            get {
+                return ResourceManager.GetString("RdpEntraNeedsName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Windows on this computer cannot log in to remote computers with Microsoft Entra, so no connection was made. It needs Windows 10 20H2 or later with the updates of October 2022. To connect with a user name and password, turn off "Log In with Microsoft Entra" in the connection..
+        /// </summary>
+        internal static string RdpEntraNotSupported {
+            get {
+                return ResourceManager.GetString("RdpEntraNotSupported", resourceCulture);
             }
         }
         
@@ -9573,6 +9600,15 @@ namespace HuherkoRemote.Resources.Language {
         internal static string UseRCG {
             get {
                 return ResourceManager.GetString("UseRCG", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Log In with Microsoft Entra.
+        /// </summary>
+        internal static string UseEntraSso {
+            get {
+                return ResourceManager.GetString("UseEntraSso", resourceCulture);
             }
         }
         

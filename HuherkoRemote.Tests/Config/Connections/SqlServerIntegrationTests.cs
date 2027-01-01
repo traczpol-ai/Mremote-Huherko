@@ -912,6 +912,7 @@ public partial class SqlServerIntegrationTests(string driver)
     {
         (string Version, string[] Added)[] steps =
         [
+            ("3.3.3", ["UseEntraSso", "InheritUseEntraSso"]),
             ("3.3.2", ["UserFields", "InheritUserFields"]),
             ("3.3", ["Color", "TabColor", "ConnectionFrameColor", "VaultOpenbaoMount", "VaultOpenbaoRole", "VaultOpenbaoSecretEngine",
                 "UseRedirectionServerName", "RDGatewayAccessToken", "RDGatewayExternalCredentialProvider", "RDGatewayUserViaAPI",

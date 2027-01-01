@@ -325,7 +325,7 @@ public partial class MySqlIntegrationTests
             "RDGatewayAccessToken", "RDGatewayExternalCredentialProvider", "RDGatewayUserViaAPI", "NetworkConnectionType", "EnvironmentTags", "VNCRedirectClipboard",
             "InheritColor", "InheritTabColor", "InheritConnectionFrameColor", "InheritUseRedirectionServerName", "InheritRDGatewayAccessToken",
             "InheritNetworkConnectionType", "InheritEnvironmentTags", "InheritVNCRedirectClipboard",
-            "UserFields", "InheritUserFields"
+            "UserFields", "InheritUserFields", "UseEntraSso", "InheritUseEntraSso"
         ];
         Execute(_database, "ALTER TABLE tblCons " + string.Join(", ", columns.Select(column => $"DROP COLUMN {column}")));
     }

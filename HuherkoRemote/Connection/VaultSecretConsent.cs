@@ -101,7 +101,8 @@ namespace HuherkoRemote.Connection
             if (hasGateway)
                 Add(found, info, RdpProtocol.GatewayCredentialProvider(info), info.RDGatewayUserViaAPI, info.RDGatewayUsername, route);
             route.Add(Address(info.Hostname, info.Port));
-            Add(found, info, info.ExternalCredentialProvider, info.UserViaAPI, info.Username, route);
+            // Microsoft Entra gets no password from this program.
+            if (!isRdp || !info.UseEntraSso) Add(found, info, info.ExternalCredentialProvider, info.UserViaAPI, info.Username, route);
             return found;
         }
 

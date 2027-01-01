@@ -115,6 +115,17 @@ public class VaultSecretConsentTests
     }
 
     [Test]
+    public void ALoginWithMicrosoftEntraReadsNoSecretOfTheConnection()
+    {
+        ConnectionInfo info = Rdp("4711", "srv1");
+        info.UseEntraSso = true;
+
+        Assert.That(Allow(info), Is.True);
+
+        Assert.That(_questions, Is.Empty);
+    }
+
+    [Test]
     public void TheMountRoleAndUserNameAreTheSecretOfVault()
     {
         AllowOnce(Vault("web", "root"));

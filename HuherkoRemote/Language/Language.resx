@@ -1340,6 +1340,9 @@ If you run into such an error, please create a new connection file!</value>
   <data name="PropertyDescriptionUseRCG" xml:space="preserve">
     <value>Use Remote Credential Guard to tunnel authentication on target back to source through the RDP channel. Kerberos requests are redirected back to the connecting device, so credentials are never sent to the remote host. Recommended for AD Protected Users accounts where NTLM authentication is disabled. Requires both client and server to be domain-joined.</value>
   </data>
+  <data name="PropertyDescriptionUseEntraSso" xml:space="preserve">
+    <value>Log in with a Microsoft Entra account, as with "Use a web account to sign in to the remote computer" in Remote Desktop Connection. Windows asks for the account or uses the one it has; the user name and password of this connection are not used. The remote computer must be joined to Microsoft Entra and be given by its name, not its IP address. Needs Windows 10 20H2 or later with the updates of October 2022 on both computers. Takes the place of Restricted Admin and Remote Credential Guard.</value>
+  </data>
   <data name="PropertyDescriptionUseRedirectionServerName" xml:space="preserve">
     <value>Use the redirection server name instead of the connection hostname for RDP connections.</value>
   </data>
@@ -1496,6 +1499,12 @@ If you run into such an error, please create a new connection file!</value>
   <data name="RdpGatewayUsername" xml:space="preserve">
     <value>RDP-Gateway Username</value>
   </data>
+  <data name="RdpEntraNeedsName" xml:space="preserve">
+    <value>Logging in with Microsoft Entra needs the name of the remote computer as it is in Microsoft Entra. It does not work with an IP address or through an SSH tunnel.</value>
+  </data>
+  <data name="RdpEntraNotSupported" xml:space="preserve">
+    <value>Windows on this computer cannot log in to remote computers with Microsoft Entra, so no connection was made. It needs Windows 10 20H2 or later with the updates of October 2022. To connect with a user name and password, turn off "Log In with Microsoft Entra" in the connection.</value>
+  </data>
   <data name="DiskDrives" xml:space="preserve">
     <value>Disk Drives</value>
   </data>
@@ -1537,6 +1546,9 @@ If you run into such an error, please create a new connection file!</value>
   </data>
   <data name="UseRCG" xml:space="preserve">
     <value>Use Remote Credential Guard</value>
+  </data>
+  <data name="UseEntraSso" xml:space="preserve">
+    <value>Log In with Microsoft Entra</value>
   </data>
   <data name="UseRedirectionServerName" xml:space="preserve">
     <value>Use Redirection Server Name</value>
