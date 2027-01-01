@@ -12,7 +12,7 @@ internal sealed class SecureTransferService : ITransferService
     /// The default of the library is no limit. An upload sets its own limit, see
     /// <see cref="TransferLimits.Confirmation"/>.
     /// </summary>
-    private static readonly TimeSpan SftpConnectTimeout = TimeSpan.FromSeconds(60);
+    internal static readonly TimeSpan SftpAnswerTimeout = TimeSpan.FromSeconds(60);
 
     private readonly HostEndpoint _endpoint;
     private readonly string _user;
@@ -56,13 +56,16 @@ internal sealed class SecureTransferService : ITransferService
 
         SftpClient = _connector.Connect(
             _endpoint,
-            () => new SftpClient(_endpoint.ConnectHost, _endpoint.Port, _user, _password)
-            {
-                OperationTimeout = SftpConnectTimeout,
-                KeepAliveInterval = TransferLimits.KeepAliveInterval,
-            },
+            () => CreateSftpClient(_endpoint, _user, _password),
             cancellationToken);
     }
+
+    internal static SftpClient CreateSftpClient(HostEndpoint endpoint, string user, string password) =>
+        new(endpoint.ConnectHost, endpoint.Port, user, password)
+        {
+            OperationTimeout = SftpAnswerTimeout,
+            KeepAliveInterval = TransferLimits.KeepAliveInterval,
+        };
 
     // SCP hands the remote path to a shell on the server. The default of SSH.NET puts it in double
     // quotes, in which $(command) and `command` still run.

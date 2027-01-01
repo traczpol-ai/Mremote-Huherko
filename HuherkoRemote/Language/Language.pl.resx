@@ -1999,6 +1999,150 @@ Jeśli napotkasz na taki błąd, należy utworzyć nowy plik połączenia!</valu
   <data name="SshTransferFailed" xml:space="preserve">
     <value>Transfer SSH nie powiódł się.</value>
   </data>
+  <data name="SftpFiles" xml:space="preserve">
+    <value>Pliki SFTP</value>
+  </data>
+  <data name="SftpSize" xml:space="preserve">
+    <value>Rozmiar</value>
+  </data>
+  <data name="SftpModified" xml:space="preserve">
+    <value>Zmodyfikowano</value>
+  </data>
+  <data name="SftpPermissions" xml:space="preserve">
+    <value>Prawa</value>
+  </data>
+  <data name="SftpUp" xml:space="preserve">
+    <value>W górę</value>
+  </data>
+  <data name="SftpRefresh" xml:space="preserve">
+    <value>Odśwież</value>
+  </data>
+  <data name="SftpDownload" xml:space="preserve">
+    <value>Pobierz...</value>
+  </data>
+  <data name="SftpUploadFiles" xml:space="preserve">
+    <value>Wyślij pliki...</value>
+  </data>
+  <data name="SftpUploadFolder" xml:space="preserve">
+    <value>Wyślij folder...</value>
+  </data>
+  <data name="SftpNotConnected" xml:space="preserve">
+    <value>Brak połączenia</value>
+  </data>
+  <data name="SftpConnecting" xml:space="preserve">
+    <value>Łączenie...</value>
+  </data>
+  <data name="SftpListing" xml:space="preserve">
+    <value>Odczyt folderu...</value>
+  </data>
+  <data name="SftpWorking" xml:space="preserve">
+    <value>Trwa operacja...</value>
+  </data>
+  <data name="SftpCancelling" xml:space="preserve">
+    <value>Anulowanie...</value>
+  </data>
+  <data name="SftpCancelled" xml:space="preserve">
+    <value>Anulowano.</value>
+  </data>
+  <data name="SftpItems" xml:space="preserve">
+    <value>Elementów: {0}</value>
+  </data>
+  <data name="SftpSummary" xml:space="preserve">
+    <value>Gotowe: {0}, zachowane: {1}, nieudane: {2}</value>
+  </data>
+  <data name="SftpOperationFailed" xml:space="preserve">
+    <value>Operacja SFTP nie powiodła się.</value>
+  </data>
+  <data name="SftpSomeFailed" xml:space="preserve">
+    <value>Niektóre pliki lub foldery pominięto:</value>
+  </data>
+  <data name="SftpMoreFailures" xml:space="preserve">
+    <value>... i jeszcze {0}</value>
+  </data>
+  <data name="SftpBusy" xml:space="preserve">
+    <value>Okno SFTP pracuje na serwerze {0}. Anuluj operację albo poczekaj na jej koniec i ponownie otwórz drugie połączenie.</value>
+  </data>
+  <data name="SftpDownloadTo" xml:space="preserve">
+    <value>Folder, do którego pobrać</value>
+  </data>
+  <data name="SftpUploadFrom" xml:space="preserve">
+    <value>Folder do wysłania</value>
+  </data>
+  <data name="SftpDeleteQuestion" xml:space="preserve">
+    <value>Usunąć z serwera te elementy ({0})? Foldery zostaną usunięte z całą zawartością. Tego nie można cofnąć.</value>
+  </data>
+  <data name="SftpNewFolderName" xml:space="preserve">
+    <value>Nazwa nowego folderu</value>
+  </data>
+  <data name="SftpNewName" xml:space="preserve">
+    <value>Nowa nazwa</value>
+  </data>
+  <data name="SftpOverwriteTitle" xml:space="preserve">
+    <value>Plik już istnieje</value>
+  </data>
+  <data name="SftpOverwriteText" xml:space="preserve">
+    <value>Zastąpić ten plik?</value>
+  </data>
+  <data name="SftpExistingFile" xml:space="preserve">
+    <value>Istniejący plik</value>
+  </data>
+  <data name="SftpNewFile" xml:space="preserve">
+    <value>Nowy plik</value>
+  </data>
+  <data name="SftpOverwrite" xml:space="preserve">
+    <value>Zastąp</value>
+  </data>
+  <data name="SftpOverwriteAll" xml:space="preserve">
+    <value>Zastąp wszystkie</value>
+  </data>
+  <data name="SftpSkip" xml:space="preserve">
+    <value>Zachowaj</value>
+  </data>
+  <data name="SftpSkipAll" xml:space="preserve">
+    <value>Zachowaj wszystkie</value>
+  </data>
+  <data name="SftpUnusableNames" xml:space="preserve">
+    <value>pominięto elementy o nieprawidłowych nazwach: {0}</value>
+  </data>
+  <data name="SftpUnsafeName" xml:space="preserve">
+    <value>Windows nie pozwala na taką nazwę pliku</value>
+  </data>
+  <data name="SftpSameName" xml:space="preserve">
+    <value>inna nazwa w folderze różni się tylko wielkością liter</value>
+  </data>
+  <data name="SftpIsLink" xml:space="preserve">
+    <value>to jest dowiązanie, które nie jest otwierane</value>
+  </data>
+  <data name="SftpLocalIsLink" xml:space="preserve">
+    <value>folder lokalny jest dowiązaniem do innego miejsca</value>
+  </data>
+  <data name="SftpNotAFile" xml:space="preserve">
+    <value>to jest urządzenie, potok lub gniazdo</value>
+  </data>
+  <data name="SftpOtherKindExists" xml:space="preserve">
+    <value>plik i folder mają tę samą nazwę</value>
+  </data>
+  <data name="SftpTooDeep" xml:space="preserve">
+    <value>foldery są zagnieżdżone zbyt głęboko</value>
+  </data>
+  <data name="SftpChanged" xml:space="preserve">
+    <value>element zmieniono lub usunięto na serwerze. Odśwież folder.</value>
+  </data>
+  <data name="SftpInvalidName" xml:space="preserve">
+    <value>Ta nazwa jest nieprawidłowa.</value>
+  </data>
+  <data name="SftpNameExists" xml:space="preserve">
+    <value>Ta nazwa już istnieje.</value>
+  </data>
+  <data name="SftpPleaseFill" xml:space="preserve">
+    <value>Podaj host, port i użytkownika.</value>
+  </data>
+  <data name="SftpBrowseFiles" xml:space="preserve">
+    <value>Przeglądaj pliki (SFTP)</value>
+  </data>
+  <data name="SftpTunnelHint" xml:space="preserve">
+    <value>To połączenie używa tunelu SSH. Otwórz je i użyj tego samego polecenia w menu jego karty.</value>
+  </data>
   <data name="FirstIp" xml:space="preserve">
     <value>Początkowe IP</value>
   </data>

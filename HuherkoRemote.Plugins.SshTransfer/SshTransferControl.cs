@@ -51,7 +51,7 @@ internal sealed class SshTransferControl : UserControl
         }
 
         _txtHost.Text = connection.Hostname;
-        _txtUser.Text = BuildUserName(connection);
+        _txtUser.Text = SshConnectionSetup.UserName(connection);
         _txtPassword.Text = connection.Password;
         _txtPort.Text = connection.Port > 0 ? connection.Port.ToString() : "22";
 
@@ -62,21 +62,6 @@ internal sealed class SshTransferControl : UserControl
         {
             _radProtScp.Checked = true;
         }
-    }
-
-    private static string BuildUserName(IPluginConnection connection)
-    {
-        if (string.IsNullOrWhiteSpace(connection.Domain))
-        {
-            return connection.Username;
-        }
-
-        if (string.IsNullOrWhiteSpace(connection.Username))
-        {
-            return connection.Domain;
-        }
-
-        return $@"{connection.Domain}\{connection.Username}";
     }
 
     private void InitializeComponent()
@@ -183,7 +168,7 @@ internal sealed class SshTransferControl : UserControl
         HostKeyConnector connector;
         try
         {
-            connector = CreateHostKeyConnector();
+            connector = SshConnectionSetup.CreateHostKeyConnector(_pluginContext, this);
         }
         catch (Exception ex)
         {
@@ -192,20 +177,6 @@ internal sealed class SshTransferControl : UserControl
         }
 
         Start(new SecureTransferService(endpoint, _txtUser.Text, _txtPassword.Text, protocol, _txtLocalFile.Text, _txtRemoteFile.Text, connector));
-    }
-
-    private HostKeyConnector CreateHostKeyConnector()
-    {
-        if (_pluginContext is not IPluginStorageContext storage ||
-            storage.SettingsDirectory is not { Length: > 0 } directory ||
-            !Path.IsPathFullyQualified(directory))
-        {
-            throw new InvalidOperationException(_resources.GetString("SshHostKeyStoreLocationUnknown", "The location of the SSH known-hosts file is not available. The transfer was not started."));
-        }
-
-        KnownHostsFileStore store = new(Path.Combine(directory, KnownHostsFileStore.DefaultFileName));
-        WinFormsHostKeyPrompt prompt = new(this, _resources.GetString);
-        return new HostKeyConnector(store, prompt, message => _pluginContext.Messages.Info(message));
     }
 
     private void ReportConnectFailure(string reason)

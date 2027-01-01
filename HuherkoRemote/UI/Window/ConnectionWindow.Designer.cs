@@ -27,6 +27,7 @@ namespace HuherkoRemote.UI.Window
             this.cmenTabViewOnly = new System.Windows.Forms.ToolStripMenuItem();
             this.cmenTabRefreshScreen = new System.Windows.Forms.ToolStripMenuItem();
             this.cmenTabTransferFile = new System.Windows.Forms.ToolStripMenuItem();
+            this.cmenTabBrowseFiles = new System.Windows.Forms.ToolStripMenuItem();
             this.cmenTabSendSpecialKeys = new System.Windows.Forms.ToolStripMenuItem();
             this.cmenTabSendSpecialKeysCtrlAltDel = new System.Windows.Forms.ToolStripMenuItem();
             this.cmenTabSendSpecialKeysCtrlEsc = new System.Windows.Forms.ToolStripMenuItem();
@@ -64,6 +65,7 @@ namespace HuherkoRemote.UI.Window
             this.cmenTabViewOnly,
             this.cmenTabRefreshScreen,
             this.cmenTabTransferFile,
+            this.cmenTabBrowseFiles,
             this.cmenTabSendSpecialKeys,
             this.cmenTabSep2,
             this.cmenTabPuttySettings,
@@ -167,6 +169,13 @@ namespace HuherkoRemote.UI.Window
             this.cmenTabTransferFile.Size = new System.Drawing.Size(230, 22);
             this.cmenTabTransferFile.Text = "Transfer File (SSH)";
             // 
+            // cmenTabBrowseFiles
+            // 
+            this.cmenTabBrowseFiles.Image = global::HuherkoRemote.Properties.Resources.FolderClosed_16x;
+            this.cmenTabBrowseFiles.Name = "cmenTabBrowseFiles";
+            this.cmenTabBrowseFiles.Size = new System.Drawing.Size(230, 22);
+            this.cmenTabBrowseFiles.Text = "Browse Files (SFTP)";
+            // 
             // cmenTabSendSpecialKeys
             // 
             this.cmenTabSendSpecialKeys.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
@@ -227,6 +236,7 @@ namespace HuherkoRemote.UI.Window
         internal ContextMenuStrip cmenTab;
         private ToolStripMenuItem cmenTabFullscreen;
         private ToolStripMenuItem cmenTabTransferFile;
+        private ToolStripMenuItem cmenTabBrowseFiles;
         private ToolStripMenuItem cmenTabSendSpecialKeys;
         private ToolStripSeparator cmenTabSep1;
         private ToolStripSeparator cmenTabSep2;

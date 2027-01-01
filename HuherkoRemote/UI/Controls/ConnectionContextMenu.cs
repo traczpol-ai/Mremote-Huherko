@@ -19,8 +19,10 @@ using HuherkoRemote.Resources.Language;
 using System.Runtime.Versioning;
 using System.Collections.Generic;
 using HuherkoRemote.PluginContracts;
+using HuherkoRemote.Plugins;
 using HuherkoRemote.Security;
 using HuherkoRemote.UI.Dialogs;
+using HuherkoRemote.UI.Window;
 
 // ReSharper disable UnusedParameter.Local
 
@@ -56,6 +58,7 @@ namespace HuherkoRemote.UI.Controls
         private ToolStripMenuItem _cMenTreeMoveUp;
         private ToolStripMenuItem _cMenTreeMoveDown;
         private ToolStripMenuItem _cMenTreeToolsExternalApps;
+        private ToolStripMenuItem _cMenTreeBrowseFiles;
         private ToolStripMenuItem _cMenTreeDuplicate;
         private ToolStripMenuItem _cMenInheritanceSubMenu;
         private ToolStripMenuItem _cMenTreeConnectWithOptionsChoosePanelBeforeConnecting;
@@ -109,6 +112,7 @@ namespace HuherkoRemote.UI.Controls
             _cMenTreeDisconnect = new ToolStripMenuItem();
             _cMenTreeSep1 = new ToolStripSeparator();
             _cMenTreeToolsExternalApps = new ToolStripMenuItem();
+            _cMenTreeBrowseFiles = new ToolStripMenuItem();
             _cMenTreeSep2 = new ToolStripSeparator();
             _cMenTreeDuplicate = new ToolStripMenuItem();
             _cMenTreeRename = new ToolStripMenuItem();
@@ -153,6 +157,7 @@ namespace HuherkoRemote.UI.Controls
                 _personalLoginMenu.Mode,
                 _cMenTreeSep1,
                 _cMenTreeToolsExternalApps,
+                _cMenTreeBrowseFiles,
                 _cMenTreeSep2,
                 _cMenTreeDuplicate,
                 _cMenTreeRename,
@@ -277,6 +282,14 @@ namespace HuherkoRemote.UI.Controls
             _cMenTreeToolsExternalApps.Name = "_cMenTreeToolsExternalApps";
             _cMenTreeToolsExternalApps.Size = new System.Drawing.Size(199, 22);
             _cMenTreeToolsExternalApps.Text = "External Applications";
+            //
+            // cMenTreeBrowseFiles
+            //
+            _cMenTreeBrowseFiles.Image = Properties.Resources.FolderClosed_16x;
+            _cMenTreeBrowseFiles.Name = "_cMenTreeBrowseFiles";
+            _cMenTreeBrowseFiles.Size = new System.Drawing.Size(199, 22);
+            _cMenTreeBrowseFiles.Text = "Browse Files (SFTP)";
+            _cMenTreeBrowseFiles.Click += OnBrowseFilesClicked;
             //
             // cMenTreeSep2
             //
@@ -504,6 +517,7 @@ namespace HuherkoRemote.UI.Controls
             _personalLoginMenu.ApplyLanguage();
 
             _cMenTreeToolsExternalApps.Text = Language._Tools;
+            _cMenTreeBrowseFiles.Text = Language.SftpBrowseFiles;
 
             _cMenTreeDuplicate.Text = Language.Duplicate;
             _cMenTreeRename.Text = Language.Rename;
@@ -590,6 +604,7 @@ namespace HuherkoRemote.UI.Controls
 
                 _cMenTreeConnectWithOtherLogin.Enabled = PersonalLogins.CanUseOtherLogin(_connectionTree.SelectedNode);
                 _personalLoginMenu.Update(_connectionTree.SelectedNode);
+                ShowHideBrowseFiles(_connectionTree.SelectedNode, Runtime.PluginService);
                 _cMenInheritanceSubMenu.Enabled = _cMenInheritanceSubMenu.DropDownItems
                     .OfType<ToolStripMenuItem>().Any(i => i.Enabled);
             }
@@ -704,6 +719,15 @@ namespace HuherkoRemote.UI.Controls
                 _cMenTreeConnectWithOptionsViewOnly.Enabled = false;
 
             _cMenTreeApplyInheritanceToChildren.Enabled = false;
+        }
+
+        internal void ShowHideBrowseFiles(ConnectionInfo connectionInfo, PluginService pluginService)
+        {
+            _cMenTreeBrowseFiles.Available = connectionInfo is not (null or ContainerInfo) && ConnectionWindow.CanBrowseFiles(connectionInfo.Protocol, pluginService);
+            // The tunnel is made by opening the connection. Without it the files of another server could be shown.
+            bool needsTunnel = !string.IsNullOrEmpty(connectionInfo?.SSHTunnelConnectionName);
+            _cMenTreeBrowseFiles.Enabled = !needsTunnel;
+            _cMenTreeBrowseFiles.ToolTipText = needsTunnel ? Language.SftpTunnelHint : null;
         }
 
         internal void DisableShortcutKeys()
@@ -1090,6 +1114,12 @@ namespace HuherkoRemote.UI.Controls
         private void OnExternalToolClicked(object sender, EventArgs e)
         {
             StartExternalApp((ExternalTool)((ToolStripMenuItem)sender).Tag);
+        }
+
+        private void OnBrowseFilesClicked(object sender, EventArgs e)
+        {
+            if (_connectionTree.SelectedNode is { } connectionInfo and not ContainerInfo)
+                Runtime.PluginService.ShowToolWindow(ConnectionWindow.SftpBrowserPluginId, connectionInfo);
         }
 
         private void OnPluginTreeActionClicked(object sender, EventArgs e)

@@ -32,6 +32,7 @@ namespace HuherkoRemote.UI.Window
     public partial class ConnectionWindow : BaseWindow
     {
         internal const string SshTransferPluginId = "mRp.SshTransfer";
+        internal const string SftpBrowserPluginId = "mRp.SftpBrowser";
 
         // A protocol reports its end from another thread, also while this window is closing
         private readonly UiThread _uiThread = new();
@@ -142,6 +143,7 @@ namespace HuherkoRemote.UI.Window
             cmenTabSmartSize.Click += (sender, args) => ToggleSmartSize();
             cmenTabViewOnly.Click += (sender, args) => ToggleViewOnly();
             cmenTabTransferFile.Click += (sender, args) => TransferFile();
+            cmenTabBrowseFiles.Click += (sender, args) => BrowseFiles();
             cmenTabRefreshScreen.Click += (sender, args) => RefreshScreen();
             cmenTabSendSpecialKeysCtrlAltDel.Click += (sender, args) => SendSpecialKeys(ProtocolVNC.SpecialKeys.CtrlAltDel);
             cmenTabSendSpecialKeysCtrlEsc.Click += (sender, args) => SendSpecialKeys(ProtocolVNC.SpecialKeys.CtrlEsc);
@@ -392,6 +394,7 @@ namespace HuherkoRemote.UI.Window
             cmenTabSmartSize.Text = Language.SmartSize;
             cmenTabViewOnly.Text = Language.ViewOnly;
             cmenTabTransferFile.Text = Language.TransferFile;
+            cmenTabBrowseFiles.Text = Language.SftpBrowseFiles;
             cmenTabRefreshScreen.Text = Language.RefreshScreen;
             cmenTabSendSpecialKeys.Text = Language.SendSpecialKeys;
             cmenTabSendSpecialKeysCtrlAltDel.Text = Language.CtrlAltDel;
@@ -641,6 +644,7 @@ namespace HuherkoRemote.UI.Window
                 }
 
                 cmenTabTransferFile.Visible = CanTransferFile(interfaceControl.Info.Protocol, Runtime.PluginService);
+                cmenTabBrowseFiles.Visible = CanBrowseFiles(interfaceControl.Info.Protocol, Runtime.PluginService);
 
                 cmenTabPuttySettings.Visible = interfaceControl.Protocol is PuttyBase;
 
@@ -689,6 +693,27 @@ namespace HuherkoRemote.UI.Window
         {
             return protocol is ProtocolType.SSH1 or ProtocolType.SSH2 &&
                    pluginService.IsToolWindowAvailable(SshTransferPluginId);
+        }
+
+        /// <summary>The files are shown by a plugin too, see <see cref="CanTransferFile"/>.</summary>
+        internal static bool CanBrowseFiles(ProtocolType protocol, PluginService pluginService)
+        {
+            return protocol is ProtocolType.SSH1 or ProtocolType.SSH2 &&
+                   pluginService.IsToolWindowAvailable(SftpBrowserPluginId);
+        }
+
+        private void BrowseFiles()
+        {
+            try
+            {
+                // The connection of the tab, which leads through the SSH tunnel if the session has one.
+                if (GetInterfaceControl() is { } interfaceControl)
+                    Runtime.PluginService.ShowToolWindow(SftpBrowserPluginId, interfaceControl.Info);
+            }
+            catch (Exception ex)
+            {
+                Runtime.MessageCollector.AddExceptionMessage("BrowseFiles (UI.Window.ConnectionWindow) failed", ex);
+            }
         }
 
         private void TransferFile()
