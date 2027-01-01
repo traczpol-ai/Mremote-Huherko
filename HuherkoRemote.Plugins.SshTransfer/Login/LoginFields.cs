@@ -38,7 +38,7 @@ internal sealed class LoginFields : IDisposable
     private string KeyPath => KeyFile.Text.Trim().Trim('"');
 
     /// <summary>A key file that the user enters is preferred to the key of the vault.</summary>
-    public SshLogin Login => new(_user.Text, _password.Text, KeyPath.Length > 0 ? LoginKey.FromFile(KeyPath) : _vaultKey?.Copy(), _useAgent);
+    public SshLogin GetLogin() => new(_user.Text, _password.Text, KeyPath.Length > 0 ? LoginKey.FromFile(KeyPath) : _vaultKey?.Copy(), _useAgent);
 
     /// <summary>Fills in all fields except for the host and the port, which have to be filled in before.</summary>
     public void Fill(PluginSshLogin login, string user)

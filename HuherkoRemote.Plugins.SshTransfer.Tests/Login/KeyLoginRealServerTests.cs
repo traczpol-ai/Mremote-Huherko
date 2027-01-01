@@ -117,7 +117,7 @@ public class KeyLoginRealServerTests
                 Setting("DIR") + "/key-" + Guid.NewGuid().ToString("N"),
                 new HostKeyConnector(new MemoryHostKeyStore(), new RecordingPrompt(HostKeyDecision.Trust), _ => { })),
             messages,
-            new RecordingView(new EventLog()),
+            new RecordingView(new Support.EventLog()),
             "connect failed",
             "upload failed");
 

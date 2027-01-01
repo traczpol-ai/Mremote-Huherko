@@ -224,7 +224,7 @@ internal sealed class SshTransferControl : UserControl
             return;
         }
 
-        Start(new SecureTransferService(endpoint, _login.Login, SshConnectionSetup.CreateLoginPreparer(_pluginContext, this), protocol, _txtLocalFile.Text, _txtRemoteFile.Text, connector));
+        Start(new SecureTransferService(endpoint, _login.GetLogin(), SshConnectionSetup.CreateLoginPreparer(_pluginContext, this), protocol, _txtLocalFile.Text, _txtRemoteFile.Text, connector));
     }
 
     private void ReportConnectFailure(string reason)

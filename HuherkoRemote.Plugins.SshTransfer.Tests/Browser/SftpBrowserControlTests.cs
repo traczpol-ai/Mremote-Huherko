@@ -148,7 +148,7 @@ public class SftpBrowserControlTests
         host.Text = "other.example.com";
 
         Assert.That(_control.Login.HasKey, Is.False);
-        Assert.That(_control.Login.Login.Password, Is.Empty);
+        Assert.That(_control.Login.GetLogin().Password, Is.Empty);
         Assert.That(_logins, Is.Empty, "without a user name nothing is connected");
     }
 

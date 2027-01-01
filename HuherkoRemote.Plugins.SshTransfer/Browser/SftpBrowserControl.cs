@@ -466,7 +466,7 @@ internal sealed class SftpBrowserControl : UserControl
             return;
         }
 
-        BrowserLogin login = new(endpoint, _login.Login);
+        BrowserLogin login = new(endpoint, _login.GetLogin());
         _server = endpoint.ToString();
         _ = RunAsync(_texts.Connecting, operation =>
         {
