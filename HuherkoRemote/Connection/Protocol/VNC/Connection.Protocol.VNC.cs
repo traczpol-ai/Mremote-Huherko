@@ -316,6 +316,7 @@ namespace HuherkoRemote.Connection.Protocol.VNC
         private void FollowClipboard()
         {
             StopFollowingClipboard();
+            if (!_info.VNCRedirectClipboard) return;
             FrmMain.ClipboardChanged += VNCEvent_ClipboardChanged;
         }
 

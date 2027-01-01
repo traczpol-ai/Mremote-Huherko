@@ -549,4 +549,13 @@ public class AbstractConnectionInfoDataTests
         _testAbstractConnectionInfoData.VNCViewOnly = true;
         Assert.That(wasCalled, Is.True);
     }
+
+    [Test]
+    public void VncRedirectClipboardNotifiesOnValueChange()
+    {
+        var wasCalled = false;
+        _testAbstractConnectionInfoData.PropertyChanged += (sender, args) => wasCalled = true;
+        _testAbstractConnectionInfoData.VNCRedirectClipboard = !_testAbstractConnectionInfoData.VNCRedirectClipboard;
+        Assert.That(wasCalled, Is.True);
+    }
 }

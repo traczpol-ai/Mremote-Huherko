@@ -728,6 +728,10 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml
                 connectionInfo.NetworkConnectionType = ReadNetworkConnectionType(xmlnode);
                 connectionInfo.Inheritance.NetworkConnectionType = xmlnode.GetAttributeAsBool("InheritNetworkConnectionType");
 
+                // Files saved before the option existed always shared the clipboard, and go on doing so
+                connectionInfo.VNCRedirectClipboard = xmlnode.GetAttributeAsBool("VNCRedirectClipboard", true);
+                connectionInfo.Inheritance.VNCRedirectClipboard = xmlnode.GetAttributeAsBool("InheritVNCRedirectClipboard");
+
                 switch (_confVersion)
                 {
                     case >= 2.8:

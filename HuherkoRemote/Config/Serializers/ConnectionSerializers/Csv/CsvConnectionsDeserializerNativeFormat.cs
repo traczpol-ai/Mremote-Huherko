@@ -541,6 +541,15 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv
                     connectionRecord.VNCViewOnly = value;
             }
 
+            // Files saved before the option existed always shared the clipboard, and go on doing so
+            connectionRecord.VNCRedirectClipboard = true;
+            connectionRecord.Inheritance.VNCRedirectClipboard = false;
+            if (headers.Contains("VNCRedirectClipboard"))
+            {
+                if (bool.TryParse(connectionCsv[headers.IndexOf("VNCRedirectClipboard")], out bool value))
+                    connectionRecord.VNCRedirectClipboard = value;
+            }
+
             if (headers.Contains("RDGatewayUsageMethod"))
             {
                 if (Enum.TryParse(connectionCsv[headers.IndexOf("RDGatewayUsageMethod")], out RDGatewayUsageMethod value))
@@ -1024,6 +1033,12 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv
             {
                 if (bool.TryParse(connectionCsv[headers.IndexOf("InheritVNCViewOnly")], out bool value))
                     connectionRecord.Inheritance.VNCViewOnly = value;
+            }
+
+            if (headers.Contains("InheritVNCRedirectClipboard"))
+            {
+                if (bool.TryParse(connectionCsv[headers.IndexOf("InheritVNCRedirectClipboard")], out bool value))
+                    connectionRecord.Inheritance.VNCRedirectClipboard = value;
             }
 
             if (headers.Contains("InheritRDGatewayUsageMethod"))

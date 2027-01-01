@@ -199,6 +199,20 @@ public partial class SqlServerIntegrationTests(string driver)
         Assert.That(ConnectionsOf(Load()).Single().PluginProperties["key"] == new string('ą', length + 1), Is.True);
     }
 
+    // NULL: saved by a version without the option, which always shared the clipboard.
+    [Test]
+    public void TheClipboardOfVncIsStillSharedByConnectionsSavedBeforeTheOption()
+    {
+        ConnectionInfo off = Connection("off");
+        ConnectionInfo on = Connection("on");
+        on.VNCRedirectClipboard = true;
+        Save(Tree(off, on, Connection("earlier")));
+        Execute(_database, "UPDATE tblCons SET VNCRedirectClipboard = NULL, InheritVNCRedirectClipboard = NULL WHERE Name = 'earlier'");
+
+        Assert.That(ConnectionsOf(Load()).Select(connection => (connection.Name, connection.VNCRedirectClipboard, connection.Inheritance.VNCRedirectClipboard)),
+                    Is.EquivalentTo(new[] { ("off", false, false), ("on", true, false), ("earlier", true, false) }));
+    }
+
     [Test]
     public void NullsInTheTableAreKeptUntilTheConnectionIsSaved()
     {

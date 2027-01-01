@@ -4073,4 +4073,7 @@ If you do not set one, the file stays as it is and is not opened.</value>
   <data name="WindowsHelloWaiting" xml:space="preserve">
     <value>Confirm with Windows Hello that it is you.</value>
   </data>
+  <data name="PropertyDescriptionVNCRedirectClipboard" xml:space="preserve">
+    <value>Select yes to send text that is copied on this computer to the server. VNC does not encrypt it. This option only covers that direction: text copied on the server replaces your clipboard in any case.</value>
+  </data>
 </root>

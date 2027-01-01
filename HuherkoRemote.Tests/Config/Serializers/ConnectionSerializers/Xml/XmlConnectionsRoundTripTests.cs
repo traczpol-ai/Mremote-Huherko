@@ -156,6 +156,42 @@ public class XmlConnectionsRoundTripTests
 
     [Test]
     [Apartment(ApartmentState.STA)]
+    public void SavedVncRedirectClipboardAndItsInheritanceAreLoadedBack()
+    {
+        ConnectionInfo folder = _model.GetRecursiveChildList().Single(c => c.Name == "folder");
+        ConnectionInfo inheriting = _model.GetRecursiveChildList().Single(c => c.Name == "con2");
+        folder.VNCRedirectClipboard = false;
+        _connection.VNCRedirectClipboard = false;
+        inheriting.VNCRedirectClipboard = true;
+        inheriting.Inheritance.VNCRedirectClipboard = true;
+
+        var deserializer = new XmlConnectionsDeserializer(() => _root.PasswordString.ConvertToSecureString());
+        ConnectionTreeModel loaded = deserializer.Deserialize(SaveLikeTheApp());
+
+        ConnectionInfo loadedInheriting = loaded.GetRecursiveChildList().Single(c => c.Name == "con2");
+        Assert.That(loaded.GetRecursiveChildList().Single(c => c.Name == "con1").VNCRedirectClipboard, Is.False);
+        Assert.That(loadedInheriting.Inheritance.VNCRedirectClipboard, Is.True);
+        Assert.That(loadedInheriting.VNCRedirectClipboard, Is.False, "inherited from the folder");
+    }
+
+    [Test]
+    [Apartment(ApartmentState.STA)]
+    public void FileWithoutVncRedirectClipboardGoesOnSharingTheClipboard()
+    {
+        _connection.VNCRedirectClipboard = false;
+        var xml = SecureXmlHelper.LoadXmlFromString(SaveLikeTheApp());
+        foreach (System.Xml.XmlElement node in xml.SelectNodes("//Node"))
+            node.RemoveAttribute("VNCRedirectClipboard");
+
+        var deserializer = new XmlConnectionsDeserializer(() => _root.PasswordString.ConvertToSecureString());
+        ConnectionTreeModel loaded = deserializer.Deserialize(xml.OuterXml);
+
+        Assert.That(loaded.GetRecursiveChildList().Select(c => c.VNCRedirectClipboard), Is.All.True);
+        Assert.That(new ConnectionInfo().VNCRedirectClipboard, Is.False, "new connections do not share it");
+    }
+
+    [Test]
+    [Apartment(ApartmentState.STA)]
     public void FileWithoutNetworkConnectionTypeLoadsAsModem()
     {
         // Files saved before the option existed always connected with the Modem type

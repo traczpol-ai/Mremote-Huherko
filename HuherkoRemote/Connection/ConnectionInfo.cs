@@ -495,6 +495,7 @@ namespace HuherkoRemote.Connection
             VNCColors = (ProtocolVNC.Colors)Enum.Parse(typeof(ProtocolVNC.Colors), Settings.Default.ConDefaultVNCColors);
             VNCSmartSizeMode = (ProtocolVNC.SmartSizeMode)Enum.Parse(typeof(ProtocolVNC.SmartSizeMode), Settings.Default.ConDefaultVNCSmartSizeMode);
             VNCViewOnly = Settings.Default.ConDefaultVNCViewOnly;
+            VNCRedirectClipboard = Settings.Default.ConDefaultVNCRedirectClipboard;
         }
 
         private void SetNonBrowsablePropertiesDefaults()

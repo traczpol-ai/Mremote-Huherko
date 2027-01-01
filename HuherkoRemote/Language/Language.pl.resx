@@ -3803,4 +3803,7 @@ Jeśli go nie ustawisz, plik pozostanie bez zmian i nie zostanie otwarty.</value
   <data name="WindowsHelloWaiting" xml:space="preserve">
     <value>Potwierdź swoją tożsamość w Windows Hello.</value>
   </data>
+  <data name="PropertyDescriptionVNCRedirectClipboard" xml:space="preserve">
+    <value>Wybierz Tak, aby wysyłać na serwer tekst skopiowany na tym komputerze. VNC go nie szyfruje. Opcja dotyczy tylko tego kierunku: tekst skopiowany na serwerze i tak zastępuje Twój schowek.</value>
+  </data>
 </root>

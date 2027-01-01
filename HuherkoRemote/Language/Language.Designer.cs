@@ -1591,6 +1591,15 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Select yes to send text that is copied on this computer to the server. VNC does not encrypt it. This option only covers that direction: text copied on the server replaces your clipboard in any case..
+        /// </summary>
+        internal static string PropertyDescriptionVNCRedirectClipboard {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionVNCRedirectClipboard", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to PuTTY sessions that were not imported, because their connection type is not supported: {0}
         /// </summary>
         internal static string PuttyImportSessionsSkipped {
