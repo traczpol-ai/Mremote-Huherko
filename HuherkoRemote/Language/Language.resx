@@ -3480,9 +3480,6 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
   <data name="HostNameInCertificate" xml:space="preserve">
     <value>Host name in certificate:</value>
   </data>
-  <data name="ProtocolLabel" xml:space="preserve">
-    <value>Protocol:</value>
-  </data>
   <data name="EncryptionLabel" xml:space="preserve">
     <value>Encryption:</value>
   </data>
@@ -3509,9 +3506,6 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
   </data>
   <data name="VerifyTableStructure" xml:space="preserve">
     <value>Verify table structure</value>
-  </data>
-  <data name="ChooseSchema" xml:space="preserve">
-    <value>Choose schema:</value>
   </data>
   <data name="DbAdminUser" xml:space="preserve">
     <value>db admin User:</value>
@@ -4066,5 +4060,64 @@ If you do not set one, the file stays as it is and is not opened.</value>
   </data>
   <data name="WindowsHelloWaiting" xml:space="preserve">
     <value>Confirm with Windows Hello that it is you.</value>
+  </data>
+  <data name="DatabaseSetupRun" xml:space="preserve">
+    <value>Run</value>
+  </data>
+  <data name="DatabaseSetupFieldsMissing" xml:space="preserve">
+    <value>Enter the server on the first tab and the name of the database here. A new user also needs a password.</value>
+  </data>
+  <data name="DatabaseSetupFailed" xml:space="preserve">
+    <value>The database could not be set up or checked.</value>
+  </data>
+  <data name="DatabaseSetupNoTables" xml:space="preserve">
+    <value>The database has no tables of Huherko Remote yet.</value>
+  </data>
+  <data name="DatabaseSetupComplete" xml:space="preserve">
+    <value>The tables are complete. Version: {0}</value>
+  </data>
+  <data name="DatabaseSetupIncomplete" xml:space="preserve">
+    <value>The tables are not complete. Version: {0}. Missing: {1}</value>
+  </data>
+  <data name="DatabaseSetupDatabaseCreated" xml:space="preserve">
+    <value>The database {0} was created.</value>
+  </data>
+  <data name="DatabaseSetupDatabaseExists" xml:space="preserve">
+    <value>The database {0} was there already.</value>
+  </data>
+  <data name="DatabaseSetupTablesReady" xml:space="preserve">
+    <value>The tables are ready.</value>
+  </data>
+  <data name="DatabaseSetupUserCreated" xml:space="preserve">
+    <value>The user {0} was created with the permissions that the program needs. It is filled in on the first tab. Save the options to use it.</value>
+  </data>
+  <data name="DatabaseSetupUserExists" xml:space="preserve">
+    <value>The user {0} was there already. It has the permissions that the program needs, and its password was not changed.</value>
+  </data>
+  <data name="SqlTimeoutHint" xml:space="preserve">
+    <value>0 = the usual time</value>
+  </data>
+  <data name="SqlPacketSizeHint" xml:space="preserve">
+    <value>0 = the usual size. Otherwise 512 to 32767. Needs Microsoft ODBC Driver 18.7 or later, an earlier one ignores it.</value>
+  </data>
+  <data name="SqlAlwaysEncryptedHint" xml:space="preserve">
+    <value>For columns that were encrypted with Always Encrypted. The key has to be in the certificate store of this computer.</value>
+  </data>
+  <data name="SqlEncryptionOptionalQuestion" xml:space="preserve">
+    <value>With "Optional" the server decides whether the connection is encrypted, and its certificate is not checked. Somebody on the network could then read the list or pretend to be the server.
+
+Use it anyway?</value>
+  </data>
+  <data name="SqlEncryptionOptionalWarning" xml:space="preserve">
+    <value>The encryption of the database connection is set to "Optional": it may not be encrypted, and the certificate of the server is not checked.</value>
+  </data>
+  <data name="SqlStrictNeedsDriver18" xml:space="preserve">
+    <value>The encryption "Strict" needs Microsoft ODBC Driver 18 for SQL Server.</value>
+  </data>
+  <data name="SqlAttestationUrlInvalid" xml:space="preserve">
+    <value>The attestation of the secure enclave needs an address that begins with https:// or http://.</value>
+  </data>
+  <data name="SqlSharedMemoryOnlyLocal" xml:space="preserve">
+    <value>MySQL can use shared memory only on this computer. Enter localhost as the server, or choose another network protocol.</value>
   </data>
 </root>

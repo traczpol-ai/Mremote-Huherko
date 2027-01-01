@@ -250,6 +250,50 @@ namespace HuherkoRemote.Tests.UI.Forms.OptionsPages
             Assert.That(OptionsDBsPage.Default.SQLTrustServerCertificate, Is.EqualTo(!stored));
         }
 
+        [TestCase(true)]
+        [TestCase(false)]
+        public void EncryptionThatIsNotCertainIsOnlySavedIfTheUserAcceptsIt(bool accepts)
+        {
+            StoreSettings(true, "sql01.example.local", "HuherkoRemote", "huherko_login", "secret");
+            SqlServerPage page = LoadPage();
+            int asked = 0;
+            page.AcceptOptionalEncryption = () => { asked++; return accepts; };
+            // Nothing is asked and nothing is loaded while the database is not in use.
+            CheckBox use = (CheckBox)page.Controls.Find("chkUseSQLServer", true).Single();
+            ComboBox encryption = (ComboBox)page.Controls.Find("cboSQLEncryption", true).Single();
+            encryption.SelectedIndex = (int)DatabaseEncryption.Optional;
+            use.Checked = false;
+            typeof(SqlServerPage).GetMethod("ConfirmEncryption", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(page, null);
+            Assert.That(asked, Is.Zero);
+
+            use.Checked = true;
+            typeof(SqlServerPage).GetMethod("ConfirmEncryption", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(page, null);
+
+            Assert.That(asked, Is.EqualTo(1));
+            Assert.That((DatabaseEncryption)encryption.SelectedIndex, Is.EqualTo(accepts ? DatabaseEncryption.Optional : DatabaseEncryption.Default));
+        }
+
+        [Test]
+        public void OptionsThatMySqlDoesNotHaveCannotBeUsedWithIt()
+        {
+            StoreSettings(true, "sql01.example.local", "HuherkoRemote", "huherko_login", "secret");
+            SqlServerPage page = LoadPage();
+            string[] microsoftOnly = ["numSQLPacketSize", "txtSQLHostNameInCertificate", "chkSQLMars", "chkSQLAlwaysEncrypted"];
+            string[] both = ["numSQLConnectTimeout", "numSQLCommandTimeout", "cboSQLNetworkProtocol", "cboSQLEncryption"];
+
+            foreach (bool mySql in new[] { false, true })
+            {
+                ((ComboBox)page.Controls.Find("txtSQLType", true).Single()).SelectedIndex = mySql ? 1 : 0;
+                Assert.Multiple(() =>
+                {
+                    foreach (string name in microsoftOnly)
+                        Assert.That(page.Controls.Find(name, true).Single().Enabled, Is.EqualTo(!mySql), name);
+                    foreach (string name in both)
+                        Assert.That(page.Controls.Find(name, true).Single().Enabled, Is.True, name);
+                });
+            }
+        }
+
         // an empty user name is Windows authentication
         [TestCase("huherko_login", true)]
         [TestCase("huherko_login", false)]

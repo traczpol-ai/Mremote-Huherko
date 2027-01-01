@@ -20,6 +20,7 @@ namespace HuherkoRemote.Config.DatabaseConnectors
         private readonly string _dbUsername;
         private readonly string _dbPassword;
         private readonly bool _trustServerCertificate;
+        private readonly DatabaseConnectionOptions _options;
 
         public DbConnection DbConnection()
         {
@@ -37,8 +38,12 @@ namespace HuherkoRemote.Config.DatabaseConnectors
         /// Accept the server without verifying its certificate, as earlier versions always did. The connection is then only
         /// encrypted if the server offers that. Off unless the user chose it.
         /// </param>
-        public MySqlDatabaseConnector(string host, string database, string username, string password, bool trustServerCertificate = false)
+        /// <param name="options">The advanced options, if the user set any.</param>
+        public MySqlDatabaseConnector(string host, string database, string username, string password, bool trustServerCertificate = false, DatabaseConnectionOptions options = null)
         {
+            _options = options ?? new DatabaseConnectionOptions();
+            if (_options.Problem(true, host) is { } problem)
+                throw new DatabaseOptionException(problem);
             // TODO: add custom port handling?
             string[] hostParts = host.Split(new char[]{':'}, 2);
             _dbHost = hostParts[0];
@@ -59,15 +64,40 @@ namespace HuherkoRemote.Config.DatabaseConnectors
         private void BuildSqlConnectionString()
         {
             // The builder quotes the values, so that a character such as ";" in one of them cannot set other options.
-            _dbConnectionString = new MySqlConnectionStringBuilder
+            MySqlConnectionStringBuilder builder = new()
             {
                 Server = _dbHost ?? "",
                 Port = uint.Parse(_dbPort, CultureInfo.InvariantCulture),
                 Database = _dbName ?? "",
                 UserID = _dbUsername ?? "",
                 Password = _dbPassword ?? "",
-                SslMode = _trustServerCertificate ? MySqlSslMode.Preferred : MySqlSslMode.VerifyFull
-            }.ConnectionString;
+                SslMode = SslMode()
+            };
+            if (_options.ConnectTimeout > 0)
+                builder.ConnectionTimeout = (uint)_options.ConnectTimeout;
+            if (_options.CommandTimeout > 0)
+                builder.DefaultCommandTimeout = (uint)_options.CommandTimeout;
+            if (_options.NetworkProtocol != DatabaseNetworkProtocol.Default)
+                builder.ConnectionProtocol = _options.NetworkProtocol switch
+                {
+                    DatabaseNetworkProtocol.NamedPipes => MySqlConnectionProtocol.NamedPipe,
+                    DatabaseNetworkProtocol.SharedMemory => MySqlConnectionProtocol.SharedMemory,
+                    _ => MySqlConnectionProtocol.Tcp
+                };
+            _dbConnectionString = builder.ConnectionString;
+        }
+
+        private MySqlSslMode SslMode()
+        {
+            // Never leaves this computer, and MySQL has no encryption for it.
+            if (_options.NetworkProtocol == DatabaseNetworkProtocol.SharedMemory) return MySqlSslMode.Disabled;
+            return _options.Encryption switch
+            {
+                DatabaseEncryption.Optional => MySqlSslMode.Preferred,
+                DatabaseEncryption.Strict => MySqlSslMode.VerifyFull,
+                DatabaseEncryption.Mandatory => _trustServerCertificate ? MySqlSslMode.Required : MySqlSslMode.VerifyFull,
+                _ => _trustServerCertificate ? MySqlSslMode.Preferred : MySqlSslMode.VerifyFull
+            };
         }
         
         public void Connect()

@@ -107,6 +107,109 @@ verifies the certificate unless this value is set to ``true``.
   - Disable: ``false``
 
 
+SQL Connection Time-out
+-----------------------
+Seconds to wait for a connection. ``0`` is the usual time.
+
+- **Value Name:** ``SQLConnectTimeout``
+- **Value Type:** ``REG_DWORD``
+
+
+SQL Execution Time-out
+----------------------
+Seconds to wait for the answer to a command. ``0`` is the usual time.
+
+- **Value Name:** ``SQLCommandTimeout``
+- **Value Type:** ``REG_DWORD``
+
+
+SQL Packet Size
+---------------
+Size of the network packets in bytes, 512 to 32767. ``0`` is the usual size. Microsoft SQL Server with ODBC driver 18.7 or later.
+
+- **Value Name:** ``SQLPacketSize``
+- **Value Type:** ``REG_DWORD``
+
+
+SQL Network Protocol
+--------------------
+
+
+- **Value Name:** ``SQLNetworkProtocol``
+- **Value Type:** ``REG_SZ``
+- **Values:** ``Default``, ``NamedPipes``, ``SharedMemory``, ``Tcp``
+
+
+SQL Encryption
+--------------
+How the connection is encrypted, see :ref:`sql_advanced_options`. With ``Optional`` the certificate of the server is not verified.
+
+- **Value Name:** ``SQLEncryption``
+- **Value Type:** ``REG_SZ``
+- **Values:** ``Default``, ``Optional``, ``Mandatory``, ``Strict``
+
+
+SQL Host Name In Certificate
+----------------------------
+The name that the certificate has to contain, if it is not the name of the server. Microsoft SQL Server only.
+
+- **Value Name:** ``SQLHostNameInCertificate``
+- **Value Type:** ``REG_SZ``
+
+
+SQL Multiple Active Result Sets
+-------------------------------
+Microsoft SQL Server only.
+
+- **Value Name:** ``SQLMultipleActiveResultSets``
+- **Value Type:** ``REG_SZ``
+- **Values:** ``true``, ``false``
+
+
+SQL Always Encrypted
+--------------------
+Microsoft SQL Server only.
+
+- **Value Name:** ``SQLAlwaysEncrypted``
+- **Value Type:** ``REG_SZ``
+- **Values:** ``true``, ``false``
+
+
+SQL Secure Enclaves
+-------------------
+Needs ``SQLAlwaysEncrypted``.
+
+- **Value Name:** ``SQLSecureEnclaves``
+- **Value Type:** ``REG_SZ``
+- **Values:** ``true``, ``false``
+
+
+SQL Attestation Protocol
+------------------------
+
+
+- **Value Name:** ``SQLAttestationProtocol``
+- **Value Type:** ``REG_SZ``
+- **Values:** ``None``, ``HostGuardianService``, ``AzureAttestation``
+
+
+SQL Attestation URL
+-------------------
+The address of the attestation service, beginning with ``https://`` or ``http://``.
+
+- **Value Name:** ``SQLAttestationUrl``
+- **Value Type:** ``REG_SZ``
+
+
+SQL Authentication
+------------------
+``Default`` is a login of the server, or Windows authentication without ``SQLUser``.
+
+- **Value Name:** ``SQLAuthentication``
+- **Value Type:** ``REG_SZ``
+- **Values:** ``Default``, ``EntraInteractive``, ``EntraPassword``, ``EntraIntegrated``, ``EntraServicePrincipal``, ``EntraManagedIdentity``
+
+
 Registry Template
 =================
 

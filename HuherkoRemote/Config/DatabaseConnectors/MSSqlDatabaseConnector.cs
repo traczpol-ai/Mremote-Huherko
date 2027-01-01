@@ -2,10 +2,12 @@ using System;
 using System.Data;
 using System.Data.Common;
 using System.Data.Odbc;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using HuherkoRemote.Resources.Language;
 
 // ReSharper disable ArrangeAccessorOwnerBody
 
@@ -25,6 +27,7 @@ namespace HuherkoRemote.Config.DatabaseConnectors
         private readonly string _dbPassword;
         private readonly bool _trustServerCertificate;
         private readonly bool _readOnly;
+        private readonly DatabaseConnectionOptions _options;
         private string? _driver;
 
         public DbConnection DbConnection()
@@ -34,7 +37,10 @@ namespace HuherkoRemote.Config.DatabaseConnectors
 
         public DbCommand DbCommand(string dbCommand)
         {
-            return new OdbcCommand(dbCommand, _dbConnection);
+            OdbcCommand command = new(dbCommand, _dbConnection);
+            if (_options.CommandTimeout > 0)
+                command.CommandTimeout = _options.CommandTimeout;
+            return command;
         }
 
         public bool IsConnected => (_dbConnection.State == ConnectionState.Open);
@@ -50,7 +56,8 @@ namespace HuherkoRemote.Config.DatabaseConnectors
         /// <param name="readOnly">
         /// Tell the server that the connection only reads, which an availability group may answer from a secondary replica.
         /// </param>
-        public MSSqlDatabaseConnector(string sqlServer, string catalog, string username, string password, bool trustServerCertificate, bool readOnly = false)
+        /// <param name="options">The advanced options, if the user set any.</param>
+        public MSSqlDatabaseConnector(string sqlServer, string catalog, string username, string password, bool trustServerCertificate, bool readOnly = false, DatabaseConnectionOptions? options = null)
         {
             _dbHost = sqlServer;
             _dbCatalog = catalog;
@@ -58,17 +65,23 @@ namespace HuherkoRemote.Config.DatabaseConnectors
             _dbPassword = password;
             _trustServerCertificate = trustServerCertificate;
             _readOnly = readOnly;
+            _options = options ?? new DatabaseConnectionOptions();
+            if (_options.Problem(false, sqlServer) is { } problem)
+                throw new DatabaseOptionException(problem);
 
             // A missing driver is reported when the connection is opened, not when the connector is created.
             _driver = SqlServerOdbcDriver.Find();
             _dbConnection = new OdbcConnection(BuildConnectionString(_driver ?? SqlServerOdbcDriver.Names[0]))
             {
-                ConnectionTimeout = UsesWindowsAuthentication ? 15 : 30
+                ConnectionTimeout = _options.ConnectTimeout > 0 ? _options.ConnectTimeout : UsualConnectTimeout
             };
         }
 
         // An empty user name is Windows authentication
-        private bool UsesWindowsAuthentication => string.IsNullOrEmpty(_dbUsername);
+        private bool UsesWindowsAuthentication => _options.Authentication == DatabaseAuthentication.Default && string.IsNullOrEmpty(_dbUsername);
+
+        // Somebody has to confirm the sign-in on a phone, for example.
+        private int UsualConnectTimeout => _options.Authentication == DatabaseAuthentication.EntraInteractive ? 120 : UsesWindowsAuthentication ? 15 : 30;
 
         // LocalDB runs on this computer for this user only and offers no encryption; the driver fails if it is asked for.
         private bool IsLocalDb => NormalizeDataSource(_dbHost).StartsWith(@"(localdb)\", StringComparison.OrdinalIgnoreCase);
@@ -78,16 +91,34 @@ namespace HuherkoRemote.Config.DatabaseConnectors
             // The driver takes the first of two equal keywords, so the ones that protect the connection come first.
             StringBuilder connectionString = new();
             Append(connectionString, "Driver", Quote(driver));
-            Append(connectionString, "Encrypt", IsLocalDb ? "no" : "yes");
-            Append(connectionString, "TrustServerCertificate", _trustServerCertificate ? "yes" : "no");
+            Append(connectionString, "Encrypt", Encrypt(driver));
+            Append(connectionString, "TrustServerCertificate", _trustServerCertificate && _options.Encryption != DatabaseEncryption.Strict ? "yes" : "no");
             Append(connectionString, "ApplicationIntent", _readOnly ? "ReadOnly" : "ReadWrite");
-            Append(connectionString, "MARS_Connection", "yes");
+            Append(connectionString, "MARS_Connection", _options.MultipleActiveResultSets ? "yes" : "no");
+            Append(connectionString, "HostnameInCertificate", Quote(_options.HostNameInCertificate.Trim()));
+            Append(connectionString, "ColumnEncryption", ColumnEncryption());
+            if (_options.PacketSize > 0)
+                Append(connectionString, "PacketSize", _options.PacketSize.ToString(CultureInfo.InvariantCulture));
             Append(connectionString, "APP", "Huherko Remote");
-            Append(connectionString, "Server", Quote(UsesWindowsAuthentication ? NormalizeDataSource(_dbHost) : DataSourceWithDefaultPort(_dbHost)));
+            Append(connectionString, "Server", Quote(DataSource()));
             Append(connectionString, "Database", Quote(_dbCatalog));
             if (UsesWindowsAuthentication)
             {
                 Append(connectionString, "Trusted_Connection", "yes");
+            }
+            else if (_options.Authentication != DatabaseAuthentication.Default)
+            {
+                (string method, bool hasUser, bool hasPassword) = _options.Authentication switch
+                {
+                    DatabaseAuthentication.EntraInteractive => ("ActiveDirectoryInteractive", true, false),
+                    DatabaseAuthentication.EntraPassword => ("ActiveDirectoryPassword", true, true),
+                    DatabaseAuthentication.EntraIntegrated => ("ActiveDirectoryIntegrated", false, false),
+                    DatabaseAuthentication.EntraServicePrincipal => ("ActiveDirectoryServicePrincipal", true, true),
+                    _ => ("ActiveDirectoryMsi", true, false)
+                };
+                Append(connectionString, "Authentication", method);
+                if (hasUser) Append(connectionString, "UID", Quote(_dbUsername));
+                if (hasPassword) Append(connectionString, "PWD", Quote(_dbPassword));
             }
             else
             {
@@ -96,6 +127,52 @@ namespace HuherkoRemote.Config.DatabaseConnectors
             }
 
             return connectionString.ToString();
+        }
+
+        private string Encrypt(string driver)
+        {
+            if (IsLocalDb) return "no";
+            switch (_options.Encryption)
+            {
+                case DatabaseEncryption.Optional:
+                    return "no";
+                case DatabaseEncryption.Strict:
+                    // An earlier driver does not know it and would connect in another way.
+                    if (driver != SqlServerOdbcDriver.Names[0]) throw new DatabaseOptionException(Language.SqlStrictNeedsDriver18);
+                    return "strict";
+                default:
+                    return "yes";
+            }
+        }
+
+        private string ColumnEncryption()
+        {
+            if (!_options.AlwaysEncrypted) return "";
+            if (!_options.SecureEnclaves) return "Enabled";
+            return _options.Attestation switch
+            {
+                EnclaveAttestation.HostGuardianService => Quote("VBS-HGS," + _options.ValidAttestationUrl()),
+                EnclaveAttestation.AzureAttestation => Quote("SGX-AAS," + _options.ValidAttestationUrl()),
+                _ => "VBS-NONE"
+            };
+        }
+
+        // The protocol stands in front of the name of the server, unless the user has typed one there. Only TCP has ports.
+        private string DataSource()
+        {
+            string address = NormalizeDataSource(_dbHost);
+            string prefix = _options.NetworkProtocol switch
+            {
+                DatabaseNetworkProtocol.NamedPipes => "np:",
+                DatabaseNetworkProtocol.SharedMemory => "lpc:",
+                DatabaseNetworkProtocol.Tcp => "tcp:",
+                _ => ""
+            };
+            if (address.Length == 0 || IsLocalDb || Regex.IsMatch(address, "^(tcp|np|lpc|admin):", RegexOptions.IgnoreCase))
+                prefix = "";
+            if (prefix is "np:" or "lpc:")
+                return prefix + address.Split(',')[0];
+            return prefix + (UsesWindowsAuthentication ? address : DataSourceWithDefaultPort(_dbHost));
         }
 
         private static void Append(StringBuilder connectionString, string keyword, string value)

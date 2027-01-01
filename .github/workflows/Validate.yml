@@ -168,7 +168,7 @@ jobs:
           & $env:MSBUILD_EXE HuherkoRemote.Tests\HuherkoRemote.Tests.csproj /p:Configuration=Release /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:minimal
           if ($LASTEXITCODE -ne 0) { throw "Test project build failed with exit code $LASTEXITCODE" }
 
-      # A server with an empty folder for its data, reachable from this computer only.
+      # A server with an empty folder for its data, reachable from this computer only, also without the network.
       - name: Start MySQL
         run: |
           $command = Get-Command mysqld -ErrorAction Ignore
@@ -180,7 +180,7 @@ jobs:
           $data = Join-Path $env:RUNNER_TEMP 'mysql-data'
           & $mysqld --no-defaults --initialize-insecure "--datadir=$data" --console
           if ($LASTEXITCODE -ne 0) { throw "Creating the MySQL data failed with exit code $LASTEXITCODE" }
-          Start-Process $mysqld -ArgumentList '--no-defaults', "--datadir=$data", '--port=33306', '--bind-address=127.0.0.1', '--mysqlx=OFF' -WindowStyle Hidden
+          Start-Process $mysqld -ArgumentList '--no-defaults', "--datadir=$data", '--port=33306', '--bind-address=127.0.0.1', '--mysqlx=OFF', '--named-pipe=ON', '--shared-memory=ON' -WindowStyle Hidden
           for ($i = 0; $i -lt 60; $i++) {
             if (Test-NetConnection 127.0.0.1 -Port 33306 -InformationLevel Quiet -WarningAction Ignore) { exit 0 }
             Start-Sleep 1

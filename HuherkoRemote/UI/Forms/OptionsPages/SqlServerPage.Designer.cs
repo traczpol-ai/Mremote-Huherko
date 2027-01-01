@@ -42,40 +42,37 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
             txtSQLDatabaseName = new HuherkoTextBox();
             lblSQLDatabaseName = new HuherkoLabel();
-            numericUpDown3 = new System.Windows.Forms.NumericUpDown();
-            numericUpDown2 = new System.Windows.Forms.NumericUpDown();
+            numSQLCommandTimeout = new System.Windows.Forms.NumericUpDown();
+            numSQLConnectTimeout = new System.Windows.Forms.NumericUpDown();
             huherkoLabel19 = new HuherkoLabel();
-            huherkoComboBox4 = new ComboBox();
+            cboSQLNetworkProtocol = new ComboBox();
             huherkoLabel18 = new HuherkoLabel();
             huherkoLabel1 = new HuherkoLabel();
             huherkoLabel9 = new HuherkoLabel();
-            numericUpDown1 = new System.Windows.Forms.NumericUpDown();
+            numSQLPacketSize = new System.Windows.Forms.NumericUpDown();
             tabPage3 = new System.Windows.Forms.TabPage();
             tableLayoutPanel3 = new System.Windows.Forms.TableLayoutPanel();
             chkSQLTrustServerCertificate = new HuherkoCheckBox();
             huherkoLabel7 = new HuherkoLabel();
-            huherkoTextBox5 = new HuherkoTextBox();
+            txtSQLHostNameInCertificate = new HuherkoTextBox();
             huherkoLabel3 = new HuherkoLabel();
-            huherkoComboBox2 = new ComboBox();
-            huherkoCheckBox2 = new HuherkoCheckBox();
-            huherkoCheckBox4 = new HuherkoCheckBox();
-            huherkoCheckBox3 = new HuherkoCheckBox();
-            huherkoComboBox3 = new ComboBox();
+            cboSQLEncryption = new ComboBox();
+            chkSQLMars = new HuherkoCheckBox();
+            chkSQLSecureEnclaves = new HuherkoCheckBox();
+            chkSQLAlwaysEncrypted = new HuherkoCheckBox();
+            cboSQLAttestationProtocol = new ComboBox();
             huherkoLabel11 = new HuherkoLabel();
             huherkoLabel12 = new HuherkoLabel();
             huherkoLabel13 = new HuherkoLabel();
             huherkoLabel14 = new HuherkoLabel();
-            huherkoLabel15 = new HuherkoLabel();
-            huherkoTextBox8 = new HuherkoTextBox();
             huherkoLabel16 = new HuherkoLabel();
             huherkoLabel17 = new HuherkoLabel();
-            huherkoTextBox11 = new HuherkoTextBox();
+            txtSQLAttestationUrl = new HuherkoTextBox();
             tabPage4 = new System.Windows.Forms.TabPage();
             tableLayoutPanel4 = new System.Windows.Forms.TableLayoutPanel();
             DCMSetuptxtmandatory4 = new System.Windows.Forms.Label();
             DCMSetuptxtmandatory3 = new System.Windows.Forms.Label();
             DCMSetuptxtmandatory2 = new System.Windows.Forms.Label();
-            DCMSetuptxtmandatory1 = new System.Windows.Forms.Label();
             DCMSetuptxtuserpwd = new HuherkoTextBox();
             DCMSetuptxtuser = new HuherkoTextBox();
             DCMSetuplbluserpwd = new System.Windows.Forms.Label();
@@ -87,9 +84,8 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             DCMSetuptxtadmuser = new HuherkoTextBox();
             DCMSetupRdBtnC = new System.Windows.Forms.RadioButton();
             DCMSetupRdBtnV = new System.Windows.Forms.RadioButton();
-            DCMSetuplblschema = new System.Windows.Forms.Label();
-            DCMSetupddschema = new System.Windows.Forms.ComboBox();
             DCMSetuplbladminuser = new System.Windows.Forms.Label();
+            btnRunSetup = new HuherkoButton();
             imgConnectionStatus = new System.Windows.Forms.PictureBox();
             lblTestConnectionResults = new HuherkoLabel();
             btnTestConnection = new HuherkoButton();
@@ -112,9 +108,9 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             pnlSQLCon.SuspendLayout();
             tabPage2.SuspendLayout();
             tableLayoutPanel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown3).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown2).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)numSQLCommandTimeout).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)numSQLConnectTimeout).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)numSQLPacketSize).BeginInit();
             tabPage3.SuspendLayout();
             tableLayoutPanel3.SuspendLayout();
             tabPage4.SuspendLayout();
@@ -249,7 +245,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             txtSQLAuthType.DropDownStyle = ComboBoxStyle.DropDownList;
             txtSQLAuthType.FormattingEnabled = true;
             txtSQLAuthType.IntegralHeight = false;
-            txtSQLAuthType.Items.AddRange(new object[] { "Windows Authentication", "SQL Server Authentication", "Microsoft Entra MFA", "Microsoft Entra Password", "Microsoft Entra Integrated", "Microsoft Entra Service Principal", "Microsoft Entra Managed Identity", "Microsoft Entra Default" });
+            txtSQLAuthType.Items.AddRange(new object[] { "Windows Authentication", "SQL Server Authentication", "Microsoft Entra MFA", "Microsoft Entra Password", "Microsoft Entra Integrated", "Microsoft Entra Service Principal", "Microsoft Entra Managed Identity" });
             txtSQLAuthType.Location = new System.Drawing.Point(163, 81);
             txtSQLAuthType.Name = "txtSQLAuthType";
             txtSQLAuthType.Size = new System.Drawing.Size(292, 23);
@@ -379,14 +375,14 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             tableLayoutPanel2.Controls.Add(txtSQLDatabaseName, 1, 0);
             tableLayoutPanel2.Controls.Add(lblSQLDatabaseName, 0, 0);
-            tableLayoutPanel2.Controls.Add(numericUpDown3, 1, 4);
-            tableLayoutPanel2.Controls.Add(numericUpDown2, 1, 3);
+            tableLayoutPanel2.Controls.Add(numSQLCommandTimeout, 1, 4);
+            tableLayoutPanel2.Controls.Add(numSQLConnectTimeout, 1, 3);
             tableLayoutPanel2.Controls.Add(huherkoLabel19, 0, 2);
-            tableLayoutPanel2.Controls.Add(huherkoComboBox4, 1, 1);
+            tableLayoutPanel2.Controls.Add(cboSQLNetworkProtocol, 1, 1);
             tableLayoutPanel2.Controls.Add(huherkoLabel18, 0, 1);
             tableLayoutPanel2.Controls.Add(huherkoLabel1, 0, 3);
             tableLayoutPanel2.Controls.Add(huherkoLabel9, 0, 4);
-            tableLayoutPanel2.Controls.Add(numericUpDown1, 1, 2);
+            tableLayoutPanel2.Controls.Add(numSQLPacketSize, 1, 2);
             tableLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Fill;
             tableLayoutPanel2.Location = new System.Drawing.Point(12, 12);
             tableLayoutPanel2.Name = "tableLayoutPanel2";
@@ -419,24 +415,23 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             lblSQLDatabaseName.Text = "Database name:";
             lblSQLDatabaseName.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // numericUpDown3
+            // numSQLCommandTimeout
             // 
-            numericUpDown3.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            numericUpDown3.Location = new System.Drawing.Point(193, 133);
-            numericUpDown3.Maximum = new decimal(new int[] { 10000000, 0, 0, 0 });
-            numericUpDown3.Name = "numericUpDown3";
-            numericUpDown3.Size = new System.Drawing.Size(140, 22);
-            numericUpDown3.TabIndex = 30;
+            numSQLCommandTimeout.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            numSQLCommandTimeout.Location = new System.Drawing.Point(193, 133);
+            numSQLCommandTimeout.Maximum = new decimal(new int[] { 65534, 0, 0, 0 });
+            numSQLCommandTimeout.Name = "numSQLCommandTimeout";
+            numSQLCommandTimeout.Size = new System.Drawing.Size(140, 22);
+            numSQLCommandTimeout.TabIndex = 30;
             // 
-            // numericUpDown2
+            // numSQLConnectTimeout
             // 
-            numericUpDown2.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            numericUpDown2.Location = new System.Drawing.Point(193, 101);
-            numericUpDown2.Maximum = new decimal(new int[] { 10000000, 0, 0, 0 });
-            numericUpDown2.Name = "numericUpDown2";
-            numericUpDown2.Size = new System.Drawing.Size(140, 22);
-            numericUpDown2.TabIndex = 29;
-            numericUpDown2.Value = new decimal(new int[] { 30, 0, 0, 0 });
+            numSQLConnectTimeout.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            numSQLConnectTimeout.Location = new System.Drawing.Point(193, 101);
+            numSQLConnectTimeout.Maximum = new decimal(new int[] { 65534, 0, 0, 0 });
+            numSQLConnectTimeout.Name = "numSQLConnectTimeout";
+            numSQLConnectTimeout.Size = new System.Drawing.Size(140, 22);
+            numSQLConnectTimeout.TabIndex = 29;
             // 
             // huherkoLabel19
             // 
@@ -448,17 +443,17 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             huherkoLabel19.Text = "Network packet size (bytes):";
             huherkoLabel19.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // huherkoComboBox4
+            // cboSQLNetworkProtocol
             // 
-            huherkoComboBox4.Dock = System.Windows.Forms.DockStyle.Fill;
-            huherkoComboBox4.DropDownStyle = ComboBoxStyle.DropDownList;
-            huherkoComboBox4.FormattingEnabled = true;
-            huherkoComboBox4.IntegralHeight = false;
-            huherkoComboBox4.Items.AddRange(new object[] { "<default>", "Named Pipes", "Shared Memory", "TCP/IP" });
-            huherkoComboBox4.Location = new System.Drawing.Point(193, 35);
-            huherkoComboBox4.Name = "huherkoComboBox4";
-            huherkoComboBox4.Size = new System.Drawing.Size(404, 23);
-            huherkoComboBox4.TabIndex = 26;
+            cboSQLNetworkProtocol.Dock = System.Windows.Forms.DockStyle.Fill;
+            cboSQLNetworkProtocol.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboSQLNetworkProtocol.FormattingEnabled = true;
+            cboSQLNetworkProtocol.IntegralHeight = false;
+            cboSQLNetworkProtocol.Items.AddRange(new object[] { "<default>", "Named Pipes", "Shared Memory", "TCP/IP" });
+            cboSQLNetworkProtocol.Location = new System.Drawing.Point(193, 35);
+            cboSQLNetworkProtocol.Name = "cboSQLNetworkProtocol";
+            cboSQLNetworkProtocol.Size = new System.Drawing.Size(404, 23);
+            cboSQLNetworkProtocol.TabIndex = 26;
             // 
             // huherkoLabel18
             // 
@@ -490,15 +485,14 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             huherkoLabel9.Text = "Execution time-out (s):";
             huherkoLabel9.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // numericUpDown1
+            // numSQLPacketSize
             // 
-            numericUpDown1.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            numericUpDown1.Location = new System.Drawing.Point(193, 69);
-            numericUpDown1.Maximum = new decimal(new int[] { 10000000, 0, 0, 0 });
-            numericUpDown1.Name = "numericUpDown1";
-            numericUpDown1.Size = new System.Drawing.Size(140, 22);
-            numericUpDown1.TabIndex = 28;
-            numericUpDown1.Value = new decimal(new int[] { 4096, 0, 0, 0 });
+            numSQLPacketSize.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            numSQLPacketSize.Location = new System.Drawing.Point(193, 69);
+            numSQLPacketSize.Maximum = new decimal(new int[] { 32767, 0, 0, 0 });
+            numSQLPacketSize.Name = "numSQLPacketSize";
+            numSQLPacketSize.Size = new System.Drawing.Size(140, 22);
+            numSQLPacketSize.TabIndex = 28;
             // 
             // tabPage3
             // 
@@ -518,29 +512,26 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             tableLayoutPanel3.ColumnCount = 2;
             tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 190F));
             tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            tableLayoutPanel3.Controls.Add(chkSQLTrustServerCertificate, 1, 8);
-            tableLayoutPanel3.Controls.Add(huherkoLabel7, 0, 8);
-            tableLayoutPanel3.Controls.Add(huherkoTextBox5, 1, 7);
-            tableLayoutPanel3.Controls.Add(huherkoLabel3, 0, 7);
-            tableLayoutPanel3.Controls.Add(huherkoComboBox2, 1, 6);
-            tableLayoutPanel3.Controls.Add(huherkoCheckBox2, 1, 5);
-            tableLayoutPanel3.Controls.Add(huherkoCheckBox4, 1, 1);
-            tableLayoutPanel3.Controls.Add(huherkoCheckBox3, 1, 0);
-            tableLayoutPanel3.Controls.Add(huherkoComboBox3, 1, 3);
-            tableLayoutPanel3.Controls.Add(huherkoLabel11, 0, 3);
-            tableLayoutPanel3.Controls.Add(huherkoLabel12, 0, 6);
+            tableLayoutPanel3.Controls.Add(chkSQLTrustServerCertificate, 1, 7);
+            tableLayoutPanel3.Controls.Add(huherkoLabel7, 0, 7);
+            tableLayoutPanel3.Controls.Add(txtSQLHostNameInCertificate, 1, 6);
+            tableLayoutPanel3.Controls.Add(huherkoLabel3, 0, 6);
+            tableLayoutPanel3.Controls.Add(cboSQLEncryption, 1, 5);
+            tableLayoutPanel3.Controls.Add(chkSQLMars, 1, 4);
+            tableLayoutPanel3.Controls.Add(chkSQLSecureEnclaves, 1, 1);
+            tableLayoutPanel3.Controls.Add(chkSQLAlwaysEncrypted, 1, 0);
+            tableLayoutPanel3.Controls.Add(cboSQLAttestationProtocol, 1, 2);
+            tableLayoutPanel3.Controls.Add(huherkoLabel11, 0, 2);
+            tableLayoutPanel3.Controls.Add(huherkoLabel12, 0, 5);
             tableLayoutPanel3.Controls.Add(huherkoLabel13, 0, 0);
             tableLayoutPanel3.Controls.Add(huherkoLabel14, 0, 1);
-            tableLayoutPanel3.Controls.Add(huherkoLabel15, 0, 2);
-            tableLayoutPanel3.Controls.Add(huherkoTextBox8, 1, 2);
-            tableLayoutPanel3.Controls.Add(huherkoLabel16, 0, 4);
-            tableLayoutPanel3.Controls.Add(huherkoLabel17, 0, 5);
-            tableLayoutPanel3.Controls.Add(huherkoTextBox11, 1, 4);
+            tableLayoutPanel3.Controls.Add(huherkoLabel16, 0, 3);
+            tableLayoutPanel3.Controls.Add(huherkoLabel17, 0, 4);
+            tableLayoutPanel3.Controls.Add(txtSQLAttestationUrl, 1, 3);
             tableLayoutPanel3.Dock = System.Windows.Forms.DockStyle.Fill;
             tableLayoutPanel3.Location = new System.Drawing.Point(12, 12);
             tableLayoutPanel3.Name = "tableLayoutPanel3";
-            tableLayoutPanel3.RowCount = 9;
-            tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
+            tableLayoutPanel3.RowCount = 8;
             tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
             tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
             tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
@@ -574,15 +565,15 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             huherkoLabel7.Text = "Trust server certificate:";
             huherkoLabel7.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // huherkoTextBox5
+            // txtSQLHostNameInCertificate
             // 
-            huherkoTextBox5.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            huherkoTextBox5.Dock = System.Windows.Forms.DockStyle.Fill;
-            huherkoTextBox5.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            huherkoTextBox5.Location = new System.Drawing.Point(193, 227);
-            huherkoTextBox5.Name = "huherkoTextBox5";
-            huherkoTextBox5.Size = new System.Drawing.Size(404, 22);
-            huherkoTextBox5.TabIndex = 31;
+            txtSQLHostNameInCertificate.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            txtSQLHostNameInCertificate.Dock = System.Windows.Forms.DockStyle.Fill;
+            txtSQLHostNameInCertificate.Font = new System.Drawing.Font("Segoe UI", 8.25F);
+            txtSQLHostNameInCertificate.Location = new System.Drawing.Point(193, 227);
+            txtSQLHostNameInCertificate.Name = "txtSQLHostNameInCertificate";
+            txtSQLHostNameInCertificate.Size = new System.Drawing.Size(404, 22);
+            txtSQLHostNameInCertificate.TabIndex = 31;
             // 
             // huherkoLabel3
             // 
@@ -594,65 +585,65 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             huherkoLabel3.Text = "Host name in certificate:";
             huherkoLabel3.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // huherkoComboBox2
+            // cboSQLEncryption
             // 
-            huherkoComboBox2.Dock = System.Windows.Forms.DockStyle.Fill;
-            huherkoComboBox2.DropDownStyle = ComboBoxStyle.DropDownList;
-            huherkoComboBox2.FormattingEnabled = true;
-            huherkoComboBox2.IntegralHeight = false;
-            huherkoComboBox2.Items.AddRange(new object[] { "Optional", "Mandatory", "Strict (SQL Server 2022 and Azure SQL)" });
-            huherkoComboBox2.Location = new System.Drawing.Point(193, 195);
-            huherkoComboBox2.Name = "huherkoComboBox2";
-            huherkoComboBox2.Size = new System.Drawing.Size(404, 23);
-            huherkoComboBox2.TabIndex = 29;
+            cboSQLEncryption.Dock = System.Windows.Forms.DockStyle.Fill;
+            cboSQLEncryption.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboSQLEncryption.FormattingEnabled = true;
+            cboSQLEncryption.IntegralHeight = false;
+            cboSQLEncryption.Items.AddRange(new object[] { "<default>", "Optional", "Mandatory", "Strict (SQL Server 2022 and Azure SQL)" });
+            cboSQLEncryption.Location = new System.Drawing.Point(193, 195);
+            cboSQLEncryption.Name = "cboSQLEncryption";
+            cboSQLEncryption.Size = new System.Drawing.Size(404, 23);
+            cboSQLEncryption.TabIndex = 29;
             // 
-            // huherkoCheckBox2
+            // chkSQLMars
             // 
-            huherkoCheckBox2._mice = HuherkoCheckBox.MouseState.OUT;
-            huherkoCheckBox2.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
-            huherkoCheckBox2.AutoSize = true;
-            huherkoCheckBox2.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            huherkoCheckBox2.Location = new System.Drawing.Point(163, 133);
-            huherkoCheckBox2.Name = "huherkoCheckBox2";
-            huherkoCheckBox2.Size = new System.Drawing.Size(15, 20);
-            huherkoCheckBox2.TabIndex = 27;
-            huherkoCheckBox2.UseVisualStyleBackColor = true;
+            chkSQLMars._mice = HuherkoCheckBox.MouseState.OUT;
+            chkSQLMars.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            chkSQLMars.AutoSize = true;
+            chkSQLMars.Font = new System.Drawing.Font("Segoe UI", 8.25F);
+            chkSQLMars.Location = new System.Drawing.Point(163, 133);
+            chkSQLMars.Name = "chkSQLMars";
+            chkSQLMars.Size = new System.Drawing.Size(15, 20);
+            chkSQLMars.TabIndex = 27;
+            chkSQLMars.UseVisualStyleBackColor = true;
             // 
-            // huherkoCheckBox4
+            // chkSQLSecureEnclaves
             // 
-            huherkoCheckBox4._mice = HuherkoCheckBox.MouseState.OUT;
-            huherkoCheckBox4.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
-            huherkoCheckBox4.AutoSize = true;
-            huherkoCheckBox4.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            huherkoCheckBox4.Location = new System.Drawing.Point(163, 29);
-            huherkoCheckBox4.Name = "huherkoCheckBox4";
-            huherkoCheckBox4.Size = new System.Drawing.Size(15, 20);
-            huherkoCheckBox4.TabIndex = 26;
-            huherkoCheckBox4.UseVisualStyleBackColor = true;
+            chkSQLSecureEnclaves._mice = HuherkoCheckBox.MouseState.OUT;
+            chkSQLSecureEnclaves.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            chkSQLSecureEnclaves.AutoSize = true;
+            chkSQLSecureEnclaves.Font = new System.Drawing.Font("Segoe UI", 8.25F);
+            chkSQLSecureEnclaves.Location = new System.Drawing.Point(163, 29);
+            chkSQLSecureEnclaves.Name = "chkSQLSecureEnclaves";
+            chkSQLSecureEnclaves.Size = new System.Drawing.Size(15, 20);
+            chkSQLSecureEnclaves.TabIndex = 26;
+            chkSQLSecureEnclaves.UseVisualStyleBackColor = true;
             // 
-            // huherkoCheckBox3
+            // chkSQLAlwaysEncrypted
             // 
-            huherkoCheckBox3._mice = HuherkoCheckBox.MouseState.OUT;
-            huherkoCheckBox3.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
-            huherkoCheckBox3.AutoSize = true;
-            huherkoCheckBox3.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            huherkoCheckBox3.Location = new System.Drawing.Point(163, 3);
-            huherkoCheckBox3.Name = "huherkoCheckBox3";
-            huherkoCheckBox3.Size = new System.Drawing.Size(15, 20);
-            huherkoCheckBox3.TabIndex = 25;
-            huherkoCheckBox3.UseVisualStyleBackColor = true;
+            chkSQLAlwaysEncrypted._mice = HuherkoCheckBox.MouseState.OUT;
+            chkSQLAlwaysEncrypted.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            chkSQLAlwaysEncrypted.AutoSize = true;
+            chkSQLAlwaysEncrypted.Font = new System.Drawing.Font("Segoe UI", 8.25F);
+            chkSQLAlwaysEncrypted.Location = new System.Drawing.Point(163, 3);
+            chkSQLAlwaysEncrypted.Name = "chkSQLAlwaysEncrypted";
+            chkSQLAlwaysEncrypted.Size = new System.Drawing.Size(15, 20);
+            chkSQLAlwaysEncrypted.TabIndex = 25;
+            chkSQLAlwaysEncrypted.UseVisualStyleBackColor = true;
             // 
-            // huherkoComboBox3
+            // cboSQLAttestationProtocol
             // 
-            huherkoComboBox3.Dock = System.Windows.Forms.DockStyle.Fill;
-            huherkoComboBox3.DropDownStyle = ComboBoxStyle.DropDownList;
-            huherkoComboBox3.FormattingEnabled = true;
-            huherkoComboBox3.IntegralHeight = false;
-            huherkoComboBox3.Items.AddRange(new object[] { "None", "Host Guardian Service", "Microsoft Azure Attestation" });
-            huherkoComboBox3.Location = new System.Drawing.Point(193, 99);
-            huherkoComboBox3.Name = "huherkoComboBox3";
-            huherkoComboBox3.Size = new System.Drawing.Size(404, 23);
-            huherkoComboBox3.TabIndex = 24;
+            cboSQLAttestationProtocol.Dock = System.Windows.Forms.DockStyle.Fill;
+            cboSQLAttestationProtocol.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboSQLAttestationProtocol.FormattingEnabled = true;
+            cboSQLAttestationProtocol.IntegralHeight = false;
+            cboSQLAttestationProtocol.Items.AddRange(new object[] { "None", "Host Guardian Service", "Microsoft Azure Attestation" });
+            cboSQLAttestationProtocol.Location = new System.Drawing.Point(193, 99);
+            cboSQLAttestationProtocol.Name = "cboSQLAttestationProtocol";
+            cboSQLAttestationProtocol.Size = new System.Drawing.Size(404, 23);
+            cboSQLAttestationProtocol.TabIndex = 24;
             // 
             // huherkoLabel11
             // 
@@ -694,26 +685,6 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             huherkoLabel14.Text = "Enable secure enclaves:";
             huherkoLabel14.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // huherkoLabel15
-            // 
-            huherkoLabel15.Dock = System.Windows.Forms.DockStyle.Fill;
-            huherkoLabel15.Location = new System.Drawing.Point(3, 52);
-            huherkoLabel15.Name = "huherkoLabel15";
-            huherkoLabel15.Size = new System.Drawing.Size(154, 26);
-            huherkoLabel15.TabIndex = 5;
-            huherkoLabel15.Text = "Enclave attestation:";
-            huherkoLabel15.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
-            // huherkoTextBox8
-            // 
-            huherkoTextBox8.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            huherkoTextBox8.Dock = System.Windows.Forms.DockStyle.Fill;
-            huherkoTextBox8.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            huherkoTextBox8.Location = new System.Drawing.Point(193, 67);
-            huherkoTextBox8.Name = "huherkoTextBox8";
-            huherkoTextBox8.Size = new System.Drawing.Size(404, 22);
-            huherkoTextBox8.TabIndex = 6;
-            // 
             // huherkoLabel16
             // 
             huherkoLabel16.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -734,15 +705,15 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             huherkoLabel17.Text = "Enable MARS:";
             huherkoLabel17.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // huherkoTextBox11
+            // txtSQLAttestationUrl
             // 
-            huherkoTextBox11.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            huherkoTextBox11.Dock = System.Windows.Forms.DockStyle.Fill;
-            huherkoTextBox11.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            huherkoTextBox11.Location = new System.Drawing.Point(193, 131);
-            huherkoTextBox11.Name = "huherkoTextBox11";
-            huherkoTextBox11.Size = new System.Drawing.Size(404, 22);
-            huherkoTextBox11.TabIndex = 8;
+            txtSQLAttestationUrl.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            txtSQLAttestationUrl.Dock = System.Windows.Forms.DockStyle.Fill;
+            txtSQLAttestationUrl.Font = new System.Drawing.Font("Segoe UI", 8.25F);
+            txtSQLAttestationUrl.Location = new System.Drawing.Point(193, 131);
+            txtSQLAttestationUrl.Name = "txtSQLAttestationUrl";
+            txtSQLAttestationUrl.Size = new System.Drawing.Size(404, 22);
+            txtSQLAttestationUrl.TabIndex = 8;
             // 
             // tabPage4
             // 
@@ -762,24 +733,22 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 190F));
             tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-            tableLayoutPanel4.Controls.Add(DCMSetuptxtmandatory4, 2, 4);
-            tableLayoutPanel4.Controls.Add(DCMSetuptxtmandatory3, 2, 3);
-            tableLayoutPanel4.Controls.Add(DCMSetuptxtmandatory2, 2, 2);
-            tableLayoutPanel4.Controls.Add(DCMSetuptxtmandatory1, 2, 1);
-            tableLayoutPanel4.Controls.Add(DCMSetuptxtuserpwd, 1, 6);
-            tableLayoutPanel4.Controls.Add(DCMSetuptxtuser, 1, 5);
-            tableLayoutPanel4.Controls.Add(DCMSetuplbluserpwd, 0, 6);
-            tableLayoutPanel4.Controls.Add(DCMSetuplbluser, 0, 5);
-            tableLayoutPanel4.Controls.Add(DCMSetuptxtdbname, 1, 4);
-            tableLayoutPanel4.Controls.Add(DCMSetuplbldbname, 0, 4);
-            tableLayoutPanel4.Controls.Add(DCMSetuptxtadmpwd, 1, 3);
-            tableLayoutPanel4.Controls.Add(DCMSetuplbladminpwd, 0, 3);
-            tableLayoutPanel4.Controls.Add(DCMSetuptxtadmuser, 1, 2);
+            tableLayoutPanel4.Controls.Add(DCMSetuptxtmandatory4, 2, 3);
+            tableLayoutPanel4.Controls.Add(DCMSetuptxtmandatory3, 2, 2);
+            tableLayoutPanel4.Controls.Add(DCMSetuptxtmandatory2, 2, 1);
+            tableLayoutPanel4.Controls.Add(DCMSetuptxtuserpwd, 1, 5);
+            tableLayoutPanel4.Controls.Add(DCMSetuptxtuser, 1, 4);
+            tableLayoutPanel4.Controls.Add(DCMSetuplbluserpwd, 0, 5);
+            tableLayoutPanel4.Controls.Add(DCMSetuplbluser, 0, 4);
+            tableLayoutPanel4.Controls.Add(DCMSetuptxtdbname, 1, 3);
+            tableLayoutPanel4.Controls.Add(DCMSetuplbldbname, 0, 3);
+            tableLayoutPanel4.Controls.Add(DCMSetuptxtadmpwd, 1, 2);
+            tableLayoutPanel4.Controls.Add(DCMSetuplbladminpwd, 0, 2);
+            tableLayoutPanel4.Controls.Add(DCMSetuptxtadmuser, 1, 1);
             tableLayoutPanel4.Controls.Add(DCMSetupRdBtnC, 1, 0);
             tableLayoutPanel4.Controls.Add(DCMSetupRdBtnV, 0, 0);
-            tableLayoutPanel4.Controls.Add(DCMSetuplblschema, 0, 1);
-            tableLayoutPanel4.Controls.Add(DCMSetupddschema, 1, 1);
-            tableLayoutPanel4.Controls.Add(DCMSetuplbladminuser, 0, 2);
+            tableLayoutPanel4.Controls.Add(DCMSetuplbladminuser, 0, 1);
+            tableLayoutPanel4.Controls.Add(btnRunSetup, 1, 6);
             tableLayoutPanel4.Dock = System.Windows.Forms.DockStyle.Fill;
             tableLayoutPanel4.Location = new System.Drawing.Point(12, 12);
             tableLayoutPanel4.Name = "tableLayoutPanel4";
@@ -827,17 +796,6 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             DCMSetuptxtmandatory2.TabIndex = 42;
             DCMSetuptxtmandatory2.Text = "*";
             // 
-            // DCMSetuptxtmandatory1
-            // 
-            DCMSetuptxtmandatory1.Anchor = System.Windows.Forms.AnchorStyles.None;
-            DCMSetuptxtmandatory1.AutoSize = true;
-            DCMSetuptxtmandatory1.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 204);
-            DCMSetuptxtmandatory1.Location = new System.Drawing.Point(435, 36);
-            DCMSetuptxtmandatory1.Name = "DCMSetuptxtmandatory1";
-            DCMSetuptxtmandatory1.Size = new System.Drawing.Size(14, 17);
-            DCMSetuptxtmandatory1.TabIndex = 41;
-            DCMSetuptxtmandatory1.Text = "*";
-            // 
             // DCMSetuptxtuserpwd
             // 
             DCMSetuptxtuserpwd.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
@@ -861,7 +819,6 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             DCMSetuptxtuser.Size = new System.Drawing.Size(384, 22);
             DCMSetuptxtuser.TabIndex = 37;
             frmtoolTip.SetToolTip(DCMSetuptxtuser, "If provided will be saved and grant write permissions to db");
-            DCMSetuptxtuser.UseSystemPasswordChar = true;
             DCMSetuptxtuser.Visible = false;
             // 
             // DCMSetuplbluserpwd
@@ -939,7 +896,6 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             DCMSetuptxtadmuser.Size = new System.Drawing.Size(384, 22);
             DCMSetuptxtadmuser.TabIndex = 11;
             frmtoolTip.SetToolTip(DCMSetuptxtadmuser, "Will be used but not saved");
-            DCMSetuptxtadmuser.UseSystemPasswordChar = true;
             // 
             // DCMSetupRdBtnC
             // 
@@ -968,27 +924,6 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             DCMSetupRdBtnV.UseVisualStyleBackColor = true;
             DCMSetupRdBtnV.CheckedChanged += DCMSetupRdBtnV_CheckedChanged;
             // 
-            // DCMSetuplblschema
-            // 
-            DCMSetuplblschema.Anchor = System.Windows.Forms.AnchorStyles.Right;
-            DCMSetuplblschema.AutoSize = true;
-            DCMSetuplblschema.Location = new System.Drawing.Point(122, 38);
-            DCMSetuplblschema.Name = "DCMSetuplblschema";
-            DCMSetuplblschema.Size = new System.Drawing.Size(91, 13);
-            DCMSetuplblschema.TabIndex = 2;
-            DCMSetuplblschema.Text = "Choose schema:";
-            // 
-            // DCMSetupddschema
-            // 
-            DCMSetupddschema.Dock = System.Windows.Forms.DockStyle.Fill;
-            DCMSetupddschema.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            DCMSetupddschema.FormattingEnabled = true;
-            DCMSetupddschema.IntegralHeight = false;
-            DCMSetupddschema.Location = new System.Drawing.Point(193, 35);
-            DCMSetupddschema.Name = "DCMSetupddschema";
-            DCMSetupddschema.Size = new System.Drawing.Size(384, 23);
-            DCMSetupddschema.TabIndex = 3;
-            // 
             // DCMSetuplbladminuser
             // 
             DCMSetuplbladminuser.Anchor = System.Windows.Forms.AnchorStyles.Right;
@@ -999,6 +934,18 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             DCMSetuplbladminuser.TabIndex = 4;
             DCMSetuplbladminuser.Text = "db admin User:";
             frmtoolTip.SetToolTip(DCMSetuplbladminuser, "With write permissions");
+            // 
+            // btnRunSetup
+            // 
+            btnRunSetup._mice = HuherkoButton.MouseState.OUT;
+            btnRunSetup.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            btnRunSetup.Location = new System.Drawing.Point(193, 195);
+            btnRunSetup.Name = "btnRunSetup";
+            btnRunSetup.Size = new System.Drawing.Size(140, 25);
+            btnRunSetup.TabIndex = 42;
+            btnRunSetup.Text = "Run";
+            btnRunSetup.UseVisualStyleBackColor = true;
+            btnRunSetup.Click += btnRunSetup_Click;
             // 
             // imgConnectionStatus
             // 
@@ -1192,7 +1139,6 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             Margin = new System.Windows.Forms.Padding(4);
             Name = "SqlServerPage";
             Size = new System.Drawing.Size(656, 490);
-            Load += SqlServerPage_Load;
             pnlServerBlock.ResumeLayout(false);
             pnlServerBlock.PerformLayout();
             tabCtrlSQL.ResumeLayout(false);
@@ -1202,9 +1148,9 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             tabPage2.ResumeLayout(false);
             tableLayoutPanel2.ResumeLayout(false);
             tableLayoutPanel2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown3).EndInit();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown2).EndInit();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)numSQLCommandTimeout).EndInit();
+            ((System.ComponentModel.ISupportInitialize)numSQLConnectTimeout).EndInit();
+            ((System.ComponentModel.ISupportInitialize)numSQLPacketSize).EndInit();
             tabPage3.ResumeLayout(false);
             tableLayoutPanel3.ResumeLayout(false);
             tableLayoutPanel3.PerformLayout();
@@ -1252,35 +1198,33 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
         internal HuherkoLabel huherkoLabel9;
         private System.Windows.Forms.TabPage tabPage3;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel3;
-        private ComboBox huherkoComboBox3;
+        private ComboBox cboSQLAttestationProtocol;
         internal HuherkoLabel huherkoLabel11;
-        internal HuherkoLabel huherkoLabel15;
-        internal HuherkoTextBox huherkoTextBox8;
         internal HuherkoLabel huherkoLabel16;
         internal HuherkoLabel huherkoLabel17;
-        internal HuherkoTextBox huherkoTextBox11;
+        internal HuherkoTextBox txtSQLAttestationUrl;
         private System.Windows.Forms.TabPage tabPage4;
         private System.Windows.Forms.PictureBox imgConnectionStatus;
         private HuherkoLabel lblTestConnectionResults;
         internal HuherkoLabel huherkoLabel13;
         internal HuherkoLabel huherkoLabel14;
-        private HuherkoCheckBox huherkoCheckBox4;
-        private HuherkoCheckBox huherkoCheckBox3;
-        private ComboBox huherkoComboBox2;
-        private HuherkoCheckBox huherkoCheckBox2;
+        private HuherkoCheckBox chkSQLSecureEnclaves;
+        private HuherkoCheckBox chkSQLAlwaysEncrypted;
+        private ComboBox cboSQLEncryption;
+        private HuherkoCheckBox chkSQLMars;
         internal HuherkoLabel huherkoLabel12;
         private HuherkoCheckBox chkSQLTrustServerCertificate;
         internal HuherkoLabel huherkoLabel7;
-        internal HuherkoTextBox huherkoTextBox5;
+        internal HuherkoTextBox txtSQLHostNameInCertificate;
         internal HuherkoLabel huherkoLabel3;
         private System.Windows.Forms.CheckBox chkSQLReadOnly;
         private System.Windows.Forms.CheckBox chkUseSQLServer;
         internal HuherkoLabel huherkoLabel19;
-        private ComboBox huherkoComboBox4;
+        private ComboBox cboSQLNetworkProtocol;
         internal HuherkoLabel huherkoLabel18;
-        private System.Windows.Forms.NumericUpDown numericUpDown3;
-        private System.Windows.Forms.NumericUpDown numericUpDown2;
-        private System.Windows.Forms.NumericUpDown numericUpDown1;
+        private System.Windows.Forms.NumericUpDown numSQLCommandTimeout;
+        private System.Windows.Forms.NumericUpDown numSQLConnectTimeout;
+        private System.Windows.Forms.NumericUpDown numSQLPacketSize;
         internal HuherkoTextBox txtSQLDatabaseName;
         internal HuherkoLabel lblSQLDatabaseName;
         internal HuherkoLabel lblSQLReadOnly;
@@ -1288,9 +1232,8 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
         private System.Windows.Forms.RadioButton DCMSetupRdBtnC;
         private System.Windows.Forms.RadioButton DCMSetupRdBtnV;
         internal HuherkoTextBox DCMSetuptxtadmuser;
-        private System.Windows.Forms.Label DCMSetuplblschema;
-        private System.Windows.Forms.ComboBox DCMSetupddschema;
         private System.Windows.Forms.Label DCMSetuplbladminuser;
+        internal HuherkoButton btnRunSetup;
         private System.Windows.Forms.ToolTip frmtoolTip;
         private System.ComponentModel.IContainer components;
         private System.Windows.Forms.Label DCMSetuplbladminpwd;
@@ -1304,6 +1247,5 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
         private System.Windows.Forms.Label DCMSetuptxtmandatory4;
         private System.Windows.Forms.Label DCMSetuptxtmandatory3;
         private System.Windows.Forms.Label DCMSetuptxtmandatory2;
-        private System.Windows.Forms.Label DCMSetuptxtmandatory1;
     }
 }

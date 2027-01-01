@@ -250,6 +250,105 @@ namespace HuherkoRemote.Resources.Language {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to The tables are complete. Version: {0}.
+        /// </summary>
+        internal static string DatabaseSetupComplete {
+            get {
+                return ResourceManager.GetString("DatabaseSetupComplete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The database {0} was created..
+        /// </summary>
+        internal static string DatabaseSetupDatabaseCreated {
+            get {
+                return ResourceManager.GetString("DatabaseSetupDatabaseCreated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The database {0} was there already..
+        /// </summary>
+        internal static string DatabaseSetupDatabaseExists {
+            get {
+                return ResourceManager.GetString("DatabaseSetupDatabaseExists", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The database could not be set up or checked..
+        /// </summary>
+        internal static string DatabaseSetupFailed {
+            get {
+                return ResourceManager.GetString("DatabaseSetupFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter the server on the first tab and the name of the database here. A new user also needs a password..
+        /// </summary>
+        internal static string DatabaseSetupFieldsMissing {
+            get {
+                return ResourceManager.GetString("DatabaseSetupFieldsMissing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The tables are not complete. Version: {0}. Missing: {1}.
+        /// </summary>
+        internal static string DatabaseSetupIncomplete {
+            get {
+                return ResourceManager.GetString("DatabaseSetupIncomplete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The database has no tables of Huherko Remote yet..
+        /// </summary>
+        internal static string DatabaseSetupNoTables {
+            get {
+                return ResourceManager.GetString("DatabaseSetupNoTables", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Run.
+        /// </summary>
+        internal static string DatabaseSetupRun {
+            get {
+                return ResourceManager.GetString("DatabaseSetupRun", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The tables are ready..
+        /// </summary>
+        internal static string DatabaseSetupTablesReady {
+            get {
+                return ResourceManager.GetString("DatabaseSetupTablesReady", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The user {0} was created with the permissions that the program needs. It is filled in on the first tab. Save the options to use it..
+        /// </summary>
+        internal static string DatabaseSetupUserCreated {
+            get {
+                return ResourceManager.GetString("DatabaseSetupUserCreated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The user {0} was there already. It has the permissions that the program needs, and its password was not changed..
+        /// </summary>
+        internal static string DatabaseSetupUserExists {
+            get {
+                return ResourceManager.GetString("DatabaseSetupUserExists", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The list could not be read back correctly after it was saved with the master password..
         /// </summary>
         internal static string ErrorMasterPasswordNotVerified {
@@ -1564,15 +1663,6 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Choose schema:.
-        /// </summary>
-        internal static string ChooseSchema {
-            get {
-                return ResourceManager.GetString("ChooseSchema", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Clear Cached RDP Credentials.
         /// </summary>
         internal static string ClearCachedRdpCredentials {
@@ -1681,6 +1771,24 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to For columns that were encrypted with Always Encrypted. The key has to be in the certificate store of this computer..
+        /// </summary>
+        internal static string SqlAlwaysEncryptedHint {
+            get {
+                return ResourceManager.GetString("SqlAlwaysEncryptedHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The attestation of the secure enclave needs an address that begins with https:// or http://..
+        /// </summary>
+        internal static string SqlAttestationUrlInvalid {
+            get {
+                return ResourceManager.GetString("SqlAttestationUrlInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Password encryption....
         /// </summary>
         internal static string SqlEncryptionButton {
@@ -1782,6 +1890,26 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to With &quot;Optional&quot; the server decides whether the connection is encrypted, and its certificate is not checked. Somebody on the network could then read the list or pretend to be the server.
+        ///
+        ///Use it anyway?.
+        /// </summary>
+        internal static string SqlEncryptionOptionalQuestion {
+            get {
+                return ResourceManager.GetString("SqlEncryptionOptionalQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The encryption of the database connection is set to &quot;Optional&quot;: it may not be encrypted, and the certificate of the server is not checked..
+        /// </summary>
+        internal static string SqlEncryptionOptionalWarning {
+            get {
+                return ResourceManager.GetString("SqlEncryptionOptionalWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Encrypt the passwords in the database more strongly?.
         /// </summary>
         internal static string SqlEncryptionQuestion {
@@ -1809,6 +1937,42 @@ namespace HuherkoRemote.Resources.Language {
         internal static string SqlEncryptionWarning {
             get {
                 return ResourceManager.GetString("SqlEncryptionWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 0 = the usual size. Otherwise 512 to 32767. Needs Microsoft ODBC Driver 18.7 or later, an earlier one ignores it..
+        /// </summary>
+        internal static string SqlPacketSizeHint {
+            get {
+                return ResourceManager.GetString("SqlPacketSizeHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to MySQL can use shared memory only on this computer. Enter localhost as the server, or choose another network protocol..
+        /// </summary>
+        internal static string SqlSharedMemoryOnlyLocal {
+            get {
+                return ResourceManager.GetString("SqlSharedMemoryOnlyLocal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The encryption &quot;Strict&quot; needs Microsoft ODBC Driver 18 for SQL Server..
+        /// </summary>
+        internal static string SqlStrictNeedsDriver18 {
+            get {
+                return ResourceManager.GetString("SqlStrictNeedsDriver18", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 0 = the usual time.
+        /// </summary>
+        internal static string SqlTimeoutHint {
+            get {
+                return ResourceManager.GetString("SqlTimeoutHint", resourceCulture);
             }
         }
         
@@ -6729,15 +6893,6 @@ namespace HuherkoRemote.Resources.Language {
         internal static string ProtocolEventDisconnectFailed {
             get {
                 return ResourceManager.GetString("ProtocolEventDisconnectFailed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Protocol:.
-        /// </summary>
-        internal static string ProtocolLabel {
-            get {
-                return ResourceManager.GetString("ProtocolLabel", resourceCulture);
             }
         }
         
