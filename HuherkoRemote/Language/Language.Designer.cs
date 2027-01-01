@@ -1852,6 +1852,60 @@ namespace HuherkoRemote.Resources.Language {
                 return ResourceManager.GetString("RdmImportMissingColumn", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The file has no entries that can be read. An export that is protected with a password cannot be imported: export it from Remote Desktop Manager without one..
+        /// </summary>
+        internal static string RdmImportNoEntries {
+            get {
+                return ResourceManager.GetString("RdmImportNoEntries", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to the folder has no name.
+        /// </summary>
+        internal static string RdmImportNoName {
+            get {
+                return ResourceManager.GetString("RdmImportNoName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This is not an export of Remote Desktop Manager that can be read..
+        /// </summary>
+        internal static string RdmImportNotAnExport {
+            get {
+                return ResourceManager.GetString("RdmImportNotAnExport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Passwords of Remote Desktop Manager that were not imported, because it encrypts them: {0}. Enter them in the connections, or use a CSV export..
+        /// </summary>
+        internal static string RdmImportPasswordsSkipped {
+            get {
+                return ResourceManager.GetString("RdmImportPasswordsSkipped", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to its folder is nested more than {0} levels deep.
+        /// </summary>
+        internal static string RdmImportTooDeep {
+            get {
+                return ResourceManager.GetString("RdmImportTooDeep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is larger than {1} MB and was not imported..
+        /// </summary>
+        internal static string RdmImportTooLarge {
+            get {
+                return ResourceManager.GetString("RdmImportTooLarge", resourceCulture);
+            }
+        }
 
         /// <summary>
         ///   Looks up a localized string similar to The CSV file has a quotation mark that is never closed.
@@ -4362,11 +4416,11 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Remote Desktop Manager Files (*.csv).
+        ///   Looks up a localized string similar to Remote Desktop Manager Files (*.rdm;*.xml;*.csv).
         /// </summary>
-        internal static string FilterRemoteDesktopManagerCsv {
+        internal static string FilterRemoteDesktopManager {
             get {
-                return ResourceManager.GetString("FilterRemoteDesktopManagerCsv", resourceCulture);
+                return ResourceManager.GetString("FilterRemoteDesktopManager", resourceCulture);
             }
         }
         

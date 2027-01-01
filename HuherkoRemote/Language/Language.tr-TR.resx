@@ -2338,8 +2338,8 @@ Nightly kanalı Alfa, Beta ve Sürüm Adaylarını içerir.</value>
   <data name="ShowForUser" xml:space="preserve">
     <value>Kullanıcı için göster</value>
   </data>
-  <data name="FilterRemoteDesktopManagerCsv" xml:space="preserve">
-    <value>Remote Desktop Manager Dosyaları (*.csv)</value>
+  <data name="FilterRemoteDesktopManager" xml:space="preserve">
+    <value>Remote Desktop Manager Dosyaları (*.rdm;*.xml;*.csv)</value>
   </data>
   <data name="FileMenu" xml:space="preserve">
     <value>Dosya menüsü</value>
