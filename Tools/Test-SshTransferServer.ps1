@@ -74,6 +74,9 @@ try {
     New-Item $shellKey -Force | Out-Null
     New-ItemProperty $shellKey -Name DefaultShell -Value $bash -PropertyType String -Force | Out-Null
     Start-Service sshd
+    # The tests put their keys into the agent and take all of them out again. It is turned off in a new Windows.
+    Set-Service ssh-agent -StartupType Manual
+    Start-Service ssh-agent
     $listening = @(Get-NetTCPConnection -LocalPort $port -State Listen)
     if (!$listening -or ($listening | Where-Object LocalAddress -ne '127.0.0.1')) { throw "The server does not listen on 127.0.0.1 only: $($listening.LocalAddress)" }
     Write-Host "OpenSSH $((Get-Item "$env:SystemRoot\System32\OpenSSH\sshd.exe").VersionInfo.ProductVersion) listens on 127.0.0.1:$port"
@@ -108,7 +111,8 @@ try {
 }
 finally {
     foreach ($variable in $variables) { Remove-Item "Env:$variable" -ErrorAction Ignore }
-    Stop-Service sshd -Force -ErrorAction Continue
+    Stop-Service ssh-agent, sshd -Force -ErrorAction Continue
+    Set-Service ssh-agent -StartupType Disabled -ErrorAction Continue
     Remove-ItemProperty $shellKey -Name DefaultShell -ErrorAction Ignore
     foreach ($file in 'ssh_host_*', 'sshd_config', 'huherko_authorized_keys') { Remove-Item (Join-Path $serverFolder $file) -Force -ErrorAction Continue }
     if ($sid) {

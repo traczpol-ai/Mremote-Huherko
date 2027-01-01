@@ -167,24 +167,8 @@ namespace HuherkoRemote.Connection.Protocol
         private void ServePrivateKey(ExternalConnectors.VaultPrivateKey? key)
         {
             StopServingPrivateKey();
-            if (key == null) return;
-            try
-            {
-                _keyPipe = new PuttyKeyPipe(key.ToPuttyFile());
-            }
-            catch (ExternalConnectors.VaultPrivateKeyException ex)
-            {
-                Runtime.MessageCollector.AddMessage(MessageClass.WarningMsg, Language.VaultKeyUnusable + Environment.NewLine + Describe(ex.Problem));
-            }
+            if (VaultKeyFile.ToPuttyFile(key) is { } file) _keyPipe = new PuttyKeyPipe(file);
         }
-
-        private static string Describe(ExternalConnectors.PrivateKeyProblem problem) => problem switch
-        {
-            ExternalConnectors.PrivateKeyProblem.Passphrase => Language.VaultKeyPassphrase,
-            ExternalConnectors.PrivateKeyProblem.Unsupported => Language.VaultKeyUnsupported,
-            ExternalConnectors.PrivateKeyProblem.TooShort => Language.VaultKeyTooShort,
-            _ => Language.VaultKeyUnreadable
-        };
 
         private bool TryGetPuTTYBorderSizes(out int leftBorder, out int topBorder, out int rightBorder, out int bottomBorder)
         {

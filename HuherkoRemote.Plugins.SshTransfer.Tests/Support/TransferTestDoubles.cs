@@ -7,6 +7,7 @@ using System.Security.Cryptography;
 using System.Threading;
 using HuherkoRemote.PluginContracts;
 using HuherkoRemote.Plugins.SshTransfer.HostKeys;
+using HuherkoRemote.Plugins.SshTransfer.Login;
 using NUnit.Framework;
 
 namespace HuherkoRemote.Plugins.SshTransfer.Tests.Support;
@@ -25,8 +26,8 @@ internal static class Services
         // For test servers only: whatever key the server presents is trusted for this one service.
         new(
             TestData.Endpoint(host, port),
-            user,
-            password,
+            new SshLogin(user, password),
+            Logins.Preparer(),
             protocol,
             sourceFile,
             destinationFile,

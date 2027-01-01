@@ -2,9 +2,11 @@
 using System.Drawing;
 using System.IO;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using HuherkoRemote.PluginContracts;
 using HuherkoRemote.Plugins.SshTransfer.HostKeys;
+using HuherkoRemote.Plugins.SshTransfer.Login;
 
 namespace HuherkoRemote.Plugins.SshTransfer;
 
@@ -34,11 +36,16 @@ internal sealed class SshTransferControl : UserControl
     private ProgressBar _pbStatus = null!;
     private OpenFileDialog _openFileDialog = null!;
     private TransferSession? _session;
+    private readonly LoginTexts _loginTexts;
+    private LoginFields _login = null!;
+    private Label _lblKey = null!;
+    private int _reading;
 
     public SshTransferControl(IPluginContext pluginContext)
     {
         _pluginContext = pluginContext ?? throw new ArgumentNullException(nameof(pluginContext));
         _resources = new Resources(_pluginContext);
+        _loginTexts = new LoginTexts(_pluginContext.Resources.GetString);
         InitializeComponent();
         ApplyLanguage();
     }
@@ -51,9 +58,10 @@ internal sealed class SshTransferControl : UserControl
         }
 
         _txtHost.Text = connection.Hostname;
-        _txtUser.Text = SshConnectionSetup.UserName(connection);
-        _txtPassword.Text = connection.Password;
         _txtPort.Text = connection.Port > 0 ? connection.Port.ToString() : "22";
+        string user = SshConnectionSetup.UserName(connection);
+        _login.Fill(new PluginSshLogin(), user);
+        _ = FillLoginAsync(connection, user);
 
         string protocolId = connection.ProtocolId;
         if (string.Equals(protocolId, "ssh1", StringComparison.OrdinalIgnoreCase) ||
@@ -64,25 +72,62 @@ internal sealed class SshTransferControl : UserControl
         }
     }
 
+    /// <summary>It does not throw: nobody waits for it.</summary>
+    private async Task FillLoginAsync(IPluginConnection connection, string user)
+    {
+        int reading = ++_reading;
+        string server = Server;
+        try
+        {
+            PluginSshLogin? login = await SshConnectionSetup.ReadLoginAsync(connection);
+
+            // While a vault was being read, the window may have been closed or got another server.
+            if (login is not null && !IsDisposed && reading == _reading && server == Server)
+            {
+                _login.Fill(login, login.IsFromVault ? login.Username : user);
+            }
+            else
+            {
+                Array.Clear(login?.PrivateKey ?? []);
+            }
+        }
+        catch (Exception ex)
+        {
+            if (!IsDisposed)
+            {
+                ReportConnectFailure(ex.Message);
+            }
+        }
+    }
+
+    private string Server => _txtHost.Text + "\n" + _txtPort.Text;
+
     private void InitializeComponent()
     {
         Dock = DockStyle.Fill;
         _openFileDialog = new OpenFileDialog { Filter = @"All Files (*.*)|*.*", CheckFileExists = true, RestoreDirectory = true };
-        _grpConnection = new GroupBox { Location = new Point(12, 12), Size = new Size(668, 154), FlatStyle = FlatStyle.Flat };
-        _grpFiles = new GroupBox { Location = new Point(12, 172), Size = new Size(668, 175), FlatStyle = FlatStyle.Flat };
+        _grpConnection = new GroupBox { Location = new Point(12, 12), Size = new Size(668, 185), FlatStyle = FlatStyle.Flat };
+        _grpFiles = new GroupBox { Location = new Point(12, 203), Size = new Size(668, 175), FlatStyle = FlatStyle.Flat };
         _lblHost = new Label { AutoSize = true, Location = new Point(6, 27) };
-        _lblPort = new Label { AutoSize = true, Location = new Point(228, 115) };
+        _lblPort = new Label { AutoSize = true, Location = new Point(228, 146) };
         _lblUser = new Label { AutoSize = true, Location = new Point(6, 58) };
         _lblPassword = new Label { AutoSize = true, Location = new Point(6, 88) };
-        _lblProtocol = new Label { AutoSize = true, Location = new Point(6, 117) };
+        _lblProtocol = new Label { AutoSize = true, Location = new Point(6, 148) };
+        _lblKey = new Label { AutoSize = true, Location = new Point(6, 119) };
         _lblLocalFile = new Label { AutoSize = true, Location = new Point(6, 30) };
         _lblRemoteFile = new Label { AutoSize = true, Location = new Point(6, 67) };
         _txtHost = new TextBox { BorderStyle = BorderStyle.FixedSingle, Font = new Font("Segoe UI", 8.25F), Location = new Point(105, 19), Size = new Size(471, 22) };
-        _txtPort = new TextBox { BorderStyle = BorderStyle.FixedSingle, Font = new Font("Segoe UI", 8.25F), Location = new Point(271, 110), Size = new Size(40, 22), Text = "22", TextAlign = HorizontalAlignment.Center };
+        _txtPort = new TextBox { BorderStyle = BorderStyle.FixedSingle, Font = new Font("Segoe UI", 8.25F), Location = new Point(271, 141), Size = new Size(40, 22), Text = "22", TextAlign = HorizontalAlignment.Center };
         _txtUser = new TextBox { BorderStyle = BorderStyle.FixedSingle, Font = new Font("Segoe UI", 8.25F), Location = new Point(105, 51), Size = new Size(471, 22) };
         _txtPassword = new TextBox { BorderStyle = BorderStyle.FixedSingle, Font = new Font("Segoe UI", 8.25F), Location = new Point(105, 82), Size = new Size(471, 22), UseSystemPasswordChar = true };
-        _radProtScp = new RadioButton { AutoSize = true, FlatStyle = FlatStyle.Flat, Checked = true, Location = new Point(105, 113) };
-        _radProtSftp = new RadioButton { AutoSize = true, FlatStyle = FlatStyle.Flat, Location = new Point(164, 113) };
+        _radProtScp = new RadioButton { AutoSize = true, FlatStyle = FlatStyle.Flat, Checked = true, Location = new Point(105, 144) };
+        _radProtSftp = new RadioButton { AutoSize = true, FlatStyle = FlatStyle.Flat, Location = new Point(164, 144) };
+        _login = new LoginFields(_txtHost, _txtPort, _txtUser, _txtPassword, _loginTexts);
+        TextBox key = _login.KeyFile;
+        key.BorderStyle = BorderStyle.FixedSingle;
+        key.Font = new Font("Segoe UI", 8.25F);
+        key.SetBounds(105, 113, 430, 22);
+        _login.Browse.SetBounds(541, 113, 35, 22);
         _txtLocalFile = new TextBox { BorderStyle = BorderStyle.FixedSingle, Font = new Font("Segoe UI", 8.25F), Location = new Point(105, 28), Size = new Size(455, 22) };
         _btnBrowse = new Button { FlatStyle = FlatStyle.Flat, Location = new Point(566, 28), Size = new Size(81, 22) };
         _btnBrowse.Click += BtnBrowse_Click;
@@ -94,12 +139,12 @@ internal sealed class SshTransferControl : UserControl
             _btnTransfer.ImageAlign = ContentAlignment.MiddleLeft;
         }
         _btnTransfer.Click += BtnTransfer_Click;
-        _pbStatus = new ProgressBar { Location = new Point(12, 357), Size = new Size(668, 23) };
+        _pbStatus = new ProgressBar { Location = new Point(12, 388), Size = new Size(668, 23) };
 
-        _grpConnection.Controls.AddRange([_lblHost, _lblPort, _lblUser, _lblPassword, _lblProtocol, _txtHost, _txtPort, _txtUser, _txtPassword, _radProtScp, _radProtSftp]);
+        _grpConnection.Controls.AddRange([_lblHost, _lblPort, _lblUser, _lblPassword, _lblProtocol, _txtHost, _txtPort, _txtUser, _txtPassword, _lblKey, key, _login.Browse, _radProtScp, _radProtSftp]);
         _grpFiles.Controls.AddRange([_lblLocalFile, _txtLocalFile, _btnBrowse, _lblRemoteFile, _txtRemoteFile, _btnTransfer]);
         Controls.AddRange([_grpConnection, _grpFiles, _pbStatus]);
-        Size = new Size(692, 392);
+        Size = new Size(692, 423);
     }
 
     private void ApplyLanguage()
@@ -111,6 +156,9 @@ internal sealed class SshTransferControl : UserControl
         _grpConnection.Text = _resources.GetString("Connection", "Connection");
         _lblProtocol.Text = _resources.GetString("Protocol", "Protocol") + ":";
         _lblPassword.Text = _resources.GetString("Password", "Password") + ":";
+        _lblKey.Text = _loginTexts.PrivateKey + ":";
+        _login.KeyFile.AccessibleName = _loginTexts.PrivateKey;
+        _login.Browse.AccessibleName = _loginTexts.PrivateKey + "...";
         _lblUser.Text = _resources.GetString("User", "User") + ":";
         _lblPort.Text = _resources.GetString("Port", "Port") + ":";
         _lblHost.Text = _resources.GetString("Host", "Host") + ":";
@@ -176,7 +224,7 @@ internal sealed class SshTransferControl : UserControl
             return;
         }
 
-        Start(new SecureTransferService(endpoint, _txtUser.Text, _txtPassword.Text, protocol, _txtLocalFile.Text, _txtRemoteFile.Text, connector));
+        Start(new SecureTransferService(endpoint, _login.Login, SshConnectionSetup.CreateLoginPreparer(_pluginContext, this), protocol, _txtLocalFile.Text, _txtRemoteFile.Text, connector));
     }
 
     private void ReportConnectFailure(string reason)
@@ -231,6 +279,7 @@ internal sealed class SshTransferControl : UserControl
             // Closing the tab abandons a connection which is being set up and stops a running upload.
             // This does not wait for either.
             _session?.Cancel();
+            _login.Dispose();
         }
 
         base.Dispose(disposing);
@@ -243,7 +292,7 @@ internal sealed class SshTransferControl : UserControl
             return false;
         }
 
-        if (string.IsNullOrEmpty(_txtPassword.Text))
+        if (string.IsNullOrEmpty(_txtPassword.Text) && !_login.HasKey)
         {
             if (MessageBox.Show(this, _resources.GetString("EmptyPasswordContinue", "Password is empty. Continue?"), "Question?", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
             {

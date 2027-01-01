@@ -9,7 +9,7 @@ Three password vaults are currently supported:
 - Clickstudios Passwordstate
 - 1Password
 
-The feature is implemented for RDP, RDP Gateway and SSH connections.
+The feature is implemented for RDP, RDP Gateway and SSH connections, and for the files of an SSH connection (:ref:`sftp_browser` and :ref:`ssh_file_transfer`).
 
 Before initiating a connection Huherko Remote will access your Password Vault API and fetch the secret. For this to work the API endpoint URL and access credentials need to be specified. A popup will show up if this information has not yet been set.
 

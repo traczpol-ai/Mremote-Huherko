@@ -10535,6 +10535,96 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The login could not be read from the password vault..
+        /// </summary>
+        internal static string VaultLoginReadFailed {
+            get {
+                return ResourceManager.GetString("VaultLoginReadFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Private key.
+        /// </summary>
+        internal static string SshPrivateKey {
+            get {
+                return ResourceManager.GetString("SshPrivateKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to from the password vault.
+        /// </summary>
+        internal static string SshKeyFromVault {
+            get {
+                return ResourceManager.GetString("SshKeyFromVault", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Private keys (*.ppk;*.pem;id_*)|*.ppk;*.pem;id_*|All files (*.*)|*.*.
+        /// </summary>
+        internal static string SshKeyFiles {
+            get {
+                return ResourceManager.GetString("SshKeyFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Passphrase of the private key.
+        /// </summary>
+        internal static string SshPassphraseTitle {
+            get {
+                return ResourceManager.GetString("SshPassphraseTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Passphrase for {0}. It is not saved..
+        /// </summary>
+        internal static string SshPassphraseQuestion {
+            get {
+                return ResourceManager.GetString("SshPassphraseQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The passphrase is wrong, or the file is damaged..
+        /// </summary>
+        internal static string SshPassphraseWrong {
+            get {
+                return ResourceManager.GetString("SshPassphraseWrong", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The private key {0} cannot be used: {1}.
+        /// </summary>
+        internal static string SshKeyUnreadable {
+            get {
+                return ResourceManager.GetString("SshKeyUnreadable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The file is not a private key that is supported..
+        /// </summary>
+        internal static string SshNotAKey {
+            get {
+                return ResourceManager.GetString("SshNotAKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reading the login from the password vault....
+        /// </summary>
+        internal static string SshReadingLogin {
+            get {
+                return ResourceManager.GetString("SshReadingLogin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Verify:.
         /// </summary>
         internal static string Verify {

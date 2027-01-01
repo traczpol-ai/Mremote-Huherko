@@ -6,6 +6,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using HuherkoRemote.Plugins.SshTransfer.HostKeys;
+using HuherkoRemote.Plugins.SshTransfer.Login;
 using HuherkoRemote.Plugins.SshTransfer.Tests.Support;
 using NUnit.Framework;
 using Renci.SshNet;
@@ -454,8 +455,8 @@ public class SshTransferHostKeyTests
 
     private SecureTransferService Service(bool useSftp, IHostKeyStore store, IHostKeyPrompt prompt) => new(
         _endpoint,
-        Synthetic.User,
-        Synthetic.Password,
+        new SshLogin(Synthetic.User, Synthetic.Password),
+        Logins.Preparer(),
         useSftp ? SshTransferProtocol.Sftp : SshTransferProtocol.Scp,
         _sourceFile,
         "/synthetic/remote.bin",

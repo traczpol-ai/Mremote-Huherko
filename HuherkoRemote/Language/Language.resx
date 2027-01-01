@@ -1746,6 +1746,36 @@ If you run into such an error, please create a new connection file!</value>
   <data name="VaultKeyPipeRefused" xml:space="preserve">
     <value>Another program than the PuTTY of this connection asked for the private key. It did not get it.</value>
   </data>
+  <data name="VaultLoginReadFailed" xml:space="preserve">
+    <value>The login could not be read from the password vault.</value>
+  </data>
+  <data name="SshPrivateKey" xml:space="preserve">
+    <value>Private key</value>
+  </data>
+  <data name="SshKeyFromVault" xml:space="preserve">
+    <value>from the password vault</value>
+  </data>
+  <data name="SshKeyFiles" xml:space="preserve">
+    <value>Private keys (*.ppk;*.pem;id_*)|*.ppk;*.pem;id_*|All files (*.*)|*.*</value>
+  </data>
+  <data name="SshPassphraseTitle" xml:space="preserve">
+    <value>Passphrase of the private key</value>
+  </data>
+  <data name="SshPassphraseQuestion" xml:space="preserve">
+    <value>Passphrase for {0}. It is not saved.</value>
+  </data>
+  <data name="SshPassphraseWrong" xml:space="preserve">
+    <value>The passphrase is wrong, or the file is damaged.</value>
+  </data>
+  <data name="SshKeyUnreadable" xml:space="preserve">
+    <value>The private key {0} cannot be used: {1}</value>
+  </data>
+  <data name="SshNotAKey" xml:space="preserve">
+    <value>The file is not a private key that is supported.</value>
+  </data>
+  <data name="SshReadingLogin" xml:space="preserve">
+    <value>Reading the login from the password vault...</value>
+  </data>
   <data name="PuttyPasswordPipeTimedOut" xml:space="preserve">
     <value>PuTTY did not read the password pipe in time; the password was not sent.</value>
   </data>

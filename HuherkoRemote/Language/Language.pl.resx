@@ -3745,6 +3745,36 @@ Kanał nocny obejmuje wersje alfa, beta i RC (gotowe do wydania).</value>
   <data name="VaultKeyPipeRefused" xml:space="preserve">
     <value>O klucz prywatny poprosił inny program niż PuTTY tego połączenia. Nie otrzymał go.</value>
   </data>
+  <data name="VaultLoginReadFailed" xml:space="preserve">
+    <value>Nie udało się odczytać loginu z sejfu haseł.</value>
+  </data>
+  <data name="SshPrivateKey" xml:space="preserve">
+    <value>Klucz prywatny</value>
+  </data>
+  <data name="SshKeyFromVault" xml:space="preserve">
+    <value>z sejfu haseł</value>
+  </data>
+  <data name="SshKeyFiles" xml:space="preserve">
+    <value>Klucze prywatne (*.ppk;*.pem;id_*)|*.ppk;*.pem;id_*|Wszystkie pliki (*.*)|*.*</value>
+  </data>
+  <data name="SshPassphraseTitle" xml:space="preserve">
+    <value>Hasło do klucza prywatnego</value>
+  </data>
+  <data name="SshPassphraseQuestion" xml:space="preserve">
+    <value>Hasło do klucza {0}. Nie jest zapisywane.</value>
+  </data>
+  <data name="SshPassphraseWrong" xml:space="preserve">
+    <value>Hasło jest błędne albo plik jest uszkodzony.</value>
+  </data>
+  <data name="SshKeyUnreadable" xml:space="preserve">
+    <value>Nie można użyć klucza prywatnego {0}: {1}</value>
+  </data>
+  <data name="SshNotAKey" xml:space="preserve">
+    <value>Ten plik nie jest obsługiwanym kluczem prywatnym.</value>
+  </data>
+  <data name="SshReadingLogin" xml:space="preserve">
+    <value>Odczytywanie loginu z sejfu haseł...</value>
+  </data>
   <data name="PuttyPasswordPipeTimedOut" xml:space="preserve">
     <value>PuTTY nie odczytał hasła z potoku na czas; hasło nie zostało wysłane.</value>
   </data>

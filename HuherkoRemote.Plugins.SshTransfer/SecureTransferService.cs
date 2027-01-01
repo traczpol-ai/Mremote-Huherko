@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Threading;
 using HuherkoRemote.Plugins.SshTransfer.HostKeys;
+using HuherkoRemote.Plugins.SshTransfer.Login;
 using Renci.SshNet;
 
 namespace HuherkoRemote.Plugins.SshTransfer;
@@ -15,17 +16,17 @@ internal sealed class SecureTransferService : ITransferService
     internal static readonly TimeSpan SftpAnswerTimeout = TimeSpan.FromSeconds(60);
 
     private readonly HostEndpoint _endpoint;
-    private readonly string _user;
-    private readonly string _password;
+    private readonly SshLogin _login;
+    private readonly LoginPreparer _preparer;
     private readonly HostKeyConnector _connector;
     private volatile bool _sftpAborted;
     private volatile bool _scpClosed;
 
-    public SecureTransferService(HostEndpoint endpoint, string user, string password, SshTransferProtocol protocol, string sourceFile, string destinationFile, HostKeyConnector connector)
+    public SecureTransferService(HostEndpoint endpoint, SshLogin login, LoginPreparer preparer, SshTransferProtocol protocol, string sourceFile, string destinationFile, HostKeyConnector connector)
     {
         _endpoint = endpoint ?? throw new ArgumentNullException(nameof(endpoint));
-        _user = user;
-        _password = password;
+        _login = login ?? throw new ArgumentNullException(nameof(login));
+        _preparer = preparer ?? throw new ArgumentNullException(nameof(preparer));
         _connector = connector ?? throw new ArgumentNullException(nameof(connector));
         Protocol = protocol;
         SourceFile = sourceFile;
@@ -45,23 +46,24 @@ internal sealed class SecureTransferService : ITransferService
     /// <summary>Connects only to a server whose host key is trusted. Do not call on the UI thread.</summary>
     public void Connect(CancellationToken cancellationToken = default)
     {
+        using PreparedLogin login = _preparer.Prepare(_login, cancellationToken);
         if (Protocol == SshTransferProtocol.Scp)
         {
             ScpClient = _connector.Connect(
                 _endpoint,
-                () => CreateScpClient(_endpoint.ConnectHost, _endpoint.Port, _user, _password),
+                () => CreateScpClient(login.CreateConnectionInfo(_endpoint)),
                 cancellationToken);
             return;
         }
 
         SftpClient = _connector.Connect(
             _endpoint,
-            () => CreateSftpClient(_endpoint, _user, _password),
+            () => CreateSftpClient(login.CreateConnectionInfo(_endpoint)),
             cancellationToken);
     }
 
-    internal static SftpClient CreateSftpClient(HostEndpoint endpoint, string user, string password) =>
-        new(endpoint.ConnectHost, endpoint.Port, user, password)
+    internal static SftpClient CreateSftpClient(ConnectionInfo connection) =>
+        new(connection)
         {
             OperationTimeout = SftpAnswerTimeout,
             KeepAliveInterval = TransferLimits.KeepAliveInterval,
@@ -69,8 +71,8 @@ internal sealed class SecureTransferService : ITransferService
 
     // SCP hands the remote path to a shell on the server. The default of SSH.NET puts it in double
     // quotes, in which $(command) and `command` still run.
-    internal static ScpClient CreateScpClient(string host, int port, string user, string password) =>
-        new(host, port, user, password, RemotePathTransformation.ShellQuote) { KeepAliveInterval = TransferLimits.KeepAliveInterval };
+    internal static ScpClient CreateScpClient(ConnectionInfo connection) =>
+        new(connection, RemotePathTransformation.ShellQuote) { KeepAliveInterval = TransferLimits.KeepAliveInterval };
 
     public void Disconnect()
     {

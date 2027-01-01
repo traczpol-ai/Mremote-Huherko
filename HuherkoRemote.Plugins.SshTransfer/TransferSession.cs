@@ -81,9 +81,9 @@ internal sealed class TransferSession
         catch (Exception ex)
         {
             Close();
-            if (ex is OperationCanceledException && _cancellation.IsCancellationRequested)
+            if (ex is OperationCanceledException)
             {
-                // Nothing was transferred and the transfer was abandoned: there is nothing to report.
+                // Nothing was transferred and the user gave it up, also by not entering a passphrase: there is nothing to report.
                 _state = TransferState.Cancelled;
             }
             else
