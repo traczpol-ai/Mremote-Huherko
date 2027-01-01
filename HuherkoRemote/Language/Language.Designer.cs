@@ -1654,6 +1654,24 @@ namespace HuherkoRemote.Resources.Language {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to The Royal TS document &quot;{0}&quot; was not imported. It is compressed more than {1}:1, which no real document is, so the file is damaged or was not made by Royal TS..
+        /// </summary>
+        internal static string RoyalTsDocumentTooCompressed {
+            get {
+                return ResourceManager.GetString("RoyalTsDocumentTooCompressed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Royal TS document &quot;{0}&quot; was not imported, because its content is larger than {1} MB..
+        /// </summary>
+        internal static string RoyalTsDocumentTooLarge {
+            get {
+                return ResourceManager.GetString("RoyalTsDocumentTooLarge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Your open connections go on in the background. Closing the program ends them..
         /// </summary>
         internal static string SessionLockedContent {

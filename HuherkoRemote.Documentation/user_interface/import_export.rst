@@ -21,7 +21,8 @@ The same dialog also reads files from other tools:
 - **SecureCRT** session exports (``*.crt``)
 - **Royal TS / Royal TSX** documents (``*.rtsz``): folders and RDP, SSH, Telnet, VNC and web
   connections, with their hosts, ports, usernames and descriptions. Passwords are not imported,
-  because Royal TS stores them encrypted with the document's key.
+  because Royal TS stores them encrypted with the document's key. A document larger than 100 MB, or one that is
+  compressed far more than text can be, is refused.
 
 A CSV export of **Remote Desktop Manager** has its own item in the import menu. RDP and SSH entries are imported
 with their groups as folders. Entries that cannot be imported, for example of another type, are listed in a message.

@@ -4067,4 +4067,10 @@ If you do not set one, the file stays as it is and is not opened.</value>
   <data name="WindowsHelloWaiting" xml:space="preserve">
     <value>Confirm with Windows Hello that it is you.</value>
   </data>
+  <data name="RoyalTsDocumentTooLarge" xml:space="preserve">
+    <value>The Royal TS document "{0}" was not imported, because its content is larger than {1} MB.</value>
+  </data>
+  <data name="RoyalTsDocumentTooCompressed" xml:space="preserve">
+    <value>The Royal TS document "{0}" was not imported. It is compressed more than {1}:1, which no real document is, so the file is damaged or was not made by Royal TS.</value>
+  </data>
 </root>
