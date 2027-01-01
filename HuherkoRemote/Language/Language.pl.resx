@@ -3830,4 +3830,10 @@ Jeśli go nie ustawisz, plik pozostanie bez zmian i nie zostanie otwarty.</value
   <data name="WindowsHelloWaiting" xml:space="preserve">
     <value>Potwierdź swoją tożsamość w Windows Hello.</value>
   </data>
+  <data name="RoyalTsDocumentTooLarge" xml:space="preserve">
+    <value>Dokument Royal TS „{0}” nie został zaimportowany, bo jego zawartość ma ponad {1} MB.</value>
+  </data>
+  <data name="RoyalTsDocumentTooCompressed" xml:space="preserve">
+    <value>Dokument Royal TS „{0}” nie został zaimportowany. Jest skompresowany ponad {1}:1, co nie zdarza się w prawdziwym dokumencie, więc plik jest uszkodzony albo nie pochodzi z Royal TS.</value>
+  </data>
 </root>
