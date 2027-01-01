@@ -30,16 +30,31 @@ using HuherkoRemote.Security.Factories;
 namespace HuherkoRemote.Connection
 {
     [SupportedOSPlatform("windows")]
-    public class ConnectionsService(PuttySessionsManager puttySessionsManager)
+    public class ConnectionsService
     {
         private static readonly object SaveLock = new();
-        private readonly PuttySessionsManager _puttySessionsManager = puttySessionsManager ?? throw new ArgumentNullException(nameof(puttySessionsManager));
+        private readonly PuttySessionsManager _puttySessionsManager;
         private readonly IDataProvider<string> _localConnectionPropertiesDataProvider = new FileDataProvider(Path.Combine(SettingsFileInfo.SettingsPath, SettingsFileInfo.LocalConnectionProperties));
         private readonly LocalConnectionPropertiesXmlSerializer _localConnectionPropertiesSerializer = new LocalConnectionPropertiesXmlSerializer();
         private bool _batchingSaves = false;
         private bool _saveRequested = false;
         private bool _saveAsyncRequested = false;
         private ConnectionsSaveReason _requestedReasons = ConnectionsSaveReason.None;
+
+        // What another program has saved in the open file, as long as the user's version is not saved.
+        private ConnectionsFileVersion _otherVersion;
+        private bool _isReloading;
+
+        public ConnectionsService(PuttySessionsManager puttySessionsManager)
+        {
+            _puttySessionsManager = puttySessionsManager ?? throw new ArgumentNullException(nameof(puttySessionsManager));
+            UnsavedChanges = new UnsavedConnectionChanges(this);
+        }
+
+        internal UnsavedConnectionChanges UnsavedChanges { get; }
+
+        /// <summary>Whether the open list could not be saved, because another program has changed its file.</summary>
+        internal bool HasFileConflict => _otherVersion != null;
 
         public bool IsConnectionsFileLoaded { get; set; }
         public bool UsingDatabase { get; private set; }
@@ -199,6 +214,7 @@ namespace HuherkoRemote.Connection
             }
 
             ConnectionTreeModel = newConnectionTreeModel;
+            _otherVersion = null;
             UpdateCustomConsPathSetting(connectionFileName);
             RaiseConnectionsLoadedEvent(oldConnectionTreeModel, newConnectionTreeModel, oldIsUsingDatabaseValue, useDatabase, connectionFileName);
             Runtime.MessageCollector.AddMessage(MessageClass.DebugMsg, $"Connections loaded using {connectionLoader.GetType().Name}");
@@ -223,7 +239,7 @@ namespace HuherkoRemote.Connection
         private SecureString KnownMasterPassword(bool useDatabase)
         {
             if (_newMasterPassword != null) return _newMasterPassword;
-            if (!useDatabase || !UsingDatabase || ConnectionTreeModel == null) return null;
+            if (ConnectionTreeModel == null || (!_isReloading && (!useDatabase || !UsingDatabase))) return null;
             RootNodeInfo root = MasterPasswordGate.RootOf(ConnectionTreeModel);
             return MasterPasswordGate.HasPassword(root) ? root.PasswordString.ConvertToSecureString() : null;
         }
@@ -286,9 +302,10 @@ namespace HuherkoRemote.Connection
         /// Saves the currently loaded <see cref="ConnectionTreeModel"/> with
         /// no <see cref="SaveFilter"/>.
         /// </summary>
-        public void SaveConnections()
+        /// <returns>True when the connections were written.</returns>
+        public bool SaveConnections()
         {
-            SaveConnections(ConnectionsSaveReason.Save);
+            return SaveConnections(ConnectionsSaveReason.Save);
         }
 
         /// <summary>
@@ -296,9 +313,10 @@ namespace HuherkoRemote.Connection
         /// no <see cref="SaveFilter"/>.
         /// </summary>
         /// <param name="reason">Decides, with the options, whether a backup of the file is made first.</param>
-        public void SaveConnections(ConnectionsSaveReason reason)
+        /// <returns>True when the connections were written.</returns>
+        public bool SaveConnections(ConnectionsSaveReason reason)
         {
-            SaveConnections(ConnectionTreeModel, UsingDatabase, new SaveFilter(), ConnectionFileName, reason: reason);
+            return SaveConnections(ConnectionTreeModel, UsingDatabase, new SaveFilter(), ConnectionFileName, reason: reason);
         }
 
         /// <summary>
@@ -351,7 +369,7 @@ namespace HuherkoRemote.Connection
                 else if (useDatabase)
                     saver = new SqlConnectionsSaver(saveFilter, _localConnectionPropertiesSerializer, _localConnectionPropertiesDataProvider);
                 else
-                    saver = new XmlConnectionsSaver(connectionFileName, saveFilter, reason);
+                    saver = new XmlConnectionsSaver(connectionFileName, saveFilter, reason) { IsOpenFile = true };
 
                 saver.Save(connectionTreeModel, propertyNameTrigger);
 
@@ -365,9 +383,15 @@ namespace HuherkoRemote.Connection
 
                 UsingDatabase = useDatabase;
                 ConnectionFileName = connectionFileName;
+                _otherVersion = null;
                 RaiseConnectionsSavedEvent(connectionTreeModel, previouslyUsingDatabase, UsingDatabase, connectionFileName);
                 Runtime.MessageCollector.AddMessage(MessageClass.InformationMsg, "Successfully saved connections");
                 return true;
+            }
+            catch (ConnectionsFileChangedException ex)
+            {
+                OnFileChangedByAnother(ex.Current, connectionFileName, reason);
+                return false;
             }
             catch (Exception ex)
             {
@@ -377,6 +401,80 @@ namespace HuherkoRemote.Connection
             finally
             {
                 RemoteConnectionsSyncronizer?.Enable();
+            }
+        }
+
+        // Every edit and every tick of the timer gets here until the user has decided, so they are not asked each time.
+        private void OnFileChangedByAnother(ConnectionsFileVersion current, string fileName, ConnectionsSaveReason reason)
+        {
+            bool isNew = _otherVersion?.HasSameBytes(current) != true;
+            _otherVersion = current;
+            if (isNew) Runtime.MessageCollector.AddMessage(MessageClass.WarningMsg, string.Format(Language.ConnectionsFileConflict, fileName));
+
+            // At exit nobody is asked; KeepOwnVersionAtExit comes next.
+            if (reason.HasFlag(ConnectionsSaveReason.Exit)) return;
+            // Without changes of the user there is nothing to decide yet.
+            if (reason == ConnectionsSaveReason.Save || (isNew && UnsavedChanges.ExistInConnections))
+                FileConflict?.Invoke(this, EventArgs.Empty);
+        }
+
+        /// <summary>
+        /// Does what the user decided about the file that another program has changed. Whatever they choose, a version is only
+        /// dropped if they said so.
+        /// </summary>
+        internal void ResolveFileConflict(ConnectionsFileConflictAnswer answer)
+        {
+            if (answer == ConnectionsFileConflictAnswer.Later || !HasFileConflict || ConnectionTreeModel == null || UsingDatabase || ProfileDataProvider is not null)
+                return;
+
+            if (answer == ConnectionsFileConflictAnswer.Overwrite)
+            {
+                // Read again: it can have changed once more while the question was open.
+                if (ConnectionsFileVersion.Read(ConnectionFileName) is { } other)
+                {
+                    ConnectionsFileConflict.Report(ConnectionsFileConflict.KeepOther(other, ConnectionFileName), false);
+                    ConnectionTreeModel.FileVersion = other;
+                }
+
+                SaveConnections();
+                return;
+            }
+
+            if (answer == ConnectionsFileConflictAnswer.KeepCopyAndReload)
+                ConnectionsFileConflict.Report(ConnectionsFileConflict.KeepOwn(ConnectionTreeModel, ConnectionFileName), true);
+
+            _isReloading = true;
+            try
+            {
+                LoadConnections(false, false, ConnectionFileName);
+            }
+            catch
+            {
+                // The open list stays usable. It cannot overwrite the file, which is still another version.
+                IsConnectionsFileLoaded = true;
+                throw;
+            }
+            finally
+            {
+                _isReloading = false;
+            }
+        }
+
+        /// <summary>
+        /// Saves the user's version as a copy if the program closes before they decided about the file that another program has
+        /// changed. They are told at the next start.
+        /// </summary>
+        internal void KeepOwnVersionAtExit()
+        {
+            if (!HasFileConflict || ConnectionTreeModel == null || !UnsavedChanges.ExistInConnections) return;
+            try
+            {
+                OwnVersionNotice.Add(ConnectionsFileConflict.KeepOwn(ConnectionTreeModel, ConnectionFileName));
+            }
+            catch (Exception ex)
+            {
+                // The rest of the exit does not depend on it.
+                Runtime.MessageCollector.AddExceptionMessage(Language.ConnectionsFileConflictFailed, ex, logOnly: false);
             }
         }
 
@@ -501,6 +599,9 @@ namespace HuherkoRemote.Connection
 
         public event EventHandler<ConnectionsLoadedEventArgs> ConnectionsLoaded;
         public event EventHandler<ConnectionsSavedEventArgs> ConnectionsSaved;
+
+        /// <summary>The user should decide what happens with the two versions of the open file. Can be raised on any thread.</summary>
+        internal event EventHandler FileConflict;
 
         private void RaiseConnectionsLoadedEvent(Optional<ConnectionTreeModel> previousTreeModel, ConnectionTreeModel newTreeModel, bool previousSourceWasDatabase, bool newSourceIsDatabase, string newSourcePath)
         {

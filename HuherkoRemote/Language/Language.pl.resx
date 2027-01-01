@@ -492,6 +492,37 @@ Kopia zachowuje poprzednie, słabsze szyfrowanie i hasło, które plik połącze
 
 Gdy połączenia otwierają się poprawnie w tej wersji, a starsza nie jest już potrzebna, usuń kopię samodzielnie.</value>
   </data>
+  <data name="ConnectionsFileConflict" xml:space="preserve">
+    <value>Inny program lub komputer zmienił plik {0}, odkąd go otwarto. Twoja wersja nie została w nim zapisana.</value>
+  </data>
+  <data name="ConnectionsFileConflictContent" xml:space="preserve">
+    <value>Żadna wersja nie przepadła. Twoje niezapisane zmiany są tylko w tym oknie. Co zrobić z obiema wersjami?</value>
+  </data>
+  <data name="ConnectionsFileConflictFailed" xml:space="preserve">
+    <value>Nie udało się uporządkować dwóch wersji pliku połączeń. Otwarte połączenia zostały bez zmian.</value>
+  </data>
+  <data name="ConnectionsFileConflictKeepCopy" xml:space="preserve">
+    <value>Zapisz moją wersję jako kopię i otwórz zmieniony plik</value>
+  </data>
+  <data name="ConnectionsFileConflictLater" xml:space="preserve">
+    <value>Zdecyduję później</value>
+  </data>
+  <data name="ConnectionsFileConflictOtherKept" xml:space="preserve">
+    <value>Druga wersja pliku połączeń została zachowana jako:
+{0}</value>
+  </data>
+  <data name="ConnectionsFileConflictOverwrite" xml:space="preserve">
+    <value>Zapisz moją wersję w pliku, a drugą zachowaj jako kopię</value>
+  </data>
+  <data name="ConnectionsFileConflictOwnKept" xml:space="preserve">
+    <value>Inny program zmienił plik połączeń, więc twoja wersja została zapisana jako kopia:
+{0}
+
+Kopia ma to samo hasło główne.</value>
+  </data>
+  <data name="ConnectionsFileConflictReload" xml:space="preserve">
+    <value>Otwórz zmieniony plik i odrzuć moje niezapisane zmiany</value>
+  </data>
   <data name="ConnectionsFileCouldNotBeLoaded" xml:space="preserve">
     <value>Nie można załadować pliku połączeń "{0}"!</value>
   </data>
