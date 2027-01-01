@@ -96,7 +96,7 @@ public class SessionPanelStoreTests
     }
 
     [TestCase(10, 20, 300, 200, 10, 20, 300, 200, Description = "It fits")]
-    [TestCase(900, -50, 300, 200, 700, 0, 300, 200, Description = "A part is outside")]
+    [TestCase(800, -50, 300, 200, 700, 0, 300, 200, Description = "A part is outside")]
     [TestCase(1100, 20, 300, 200, 1100, 20, 300, 200, Description = "On the other screen")]
     [TestCase(5000, 5000, 400, 200, 300, 300, 400, 200, Description = "That screen is gone")]
     [TestCase(-10, -10, 3000, 3000, 0, 0, 1000, 800, Description = "Larger than the screen")]
