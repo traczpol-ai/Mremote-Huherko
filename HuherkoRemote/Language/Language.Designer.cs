@@ -4155,6 +4155,33 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Save the passwords so that everybody can read them?.
+        /// </summary>
+        internal static string ExportReadablePasswords {
+            get {
+                return ResourceManager.GetString("ExportReadablePasswords", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save the passwords as readable text.
+        /// </summary>
+        internal static string ExportReadablePasswordsConfirm {
+            get {
+                return ResourceManager.GetString("ExportReadablePasswordsConfirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A CSV file is not encrypted. Whoever gets the file has the passwords of all exported connections. In an XML file they are encrypted with your master password..
+        /// </summary>
+        internal static string ExportReadablePasswordsContent {
+            get {
+                return ResourceManager.GetString("ExportReadablePasswordsContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Export the currently selected connection.
         /// </summary>
         internal static string ExportSelectedConnection {

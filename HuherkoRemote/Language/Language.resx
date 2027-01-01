@@ -635,6 +635,15 @@ See the Microsoft Support article at http://support.microsoft.com/kb/811833 for 
   <data name="ExportProperties" xml:space="preserve">
     <value>Export Properties</value>
   </data>
+  <data name="ExportReadablePasswords" xml:space="preserve">
+    <value>Save the passwords so that everybody can read them?</value>
+  </data>
+  <data name="ExportReadablePasswordsConfirm" xml:space="preserve">
+    <value>Save the passwords as readable text</value>
+  </data>
+  <data name="ExportReadablePasswordsContent" xml:space="preserve">
+    <value>A CSV file is not encrypted. Whoever gets the file has the passwords of all exported connections. In an XML file they are encrypted with your master password.</value>
+  </data>
   <data name="ExportSelectedConnection" xml:space="preserve">
     <value>Export the currently selected connection</value>
   </data>
