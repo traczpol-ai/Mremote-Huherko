@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the weekly run measures: our own code without the files that tools generate. There is no threshold. -->
+<RunSettings>
+  <DataCollectionRunSettings>
+    <DataCollectors>
+      <DataCollector friendlyName="XPlat Code Coverage">
+        <Configuration>
+          <Format>cobertura</Format>
+          <Include>[HuherkoRemote]*,[HuherkoRemote.Plugin*]*,[ExternalConnectors]*</Include>
+          <Exclude>[*.Tests]*,[*]HuherkoRemote.Resources.Language.*</Exclude>
+          <ExcludeByFile>**/*.Designer.cs,**/obj/**</ExcludeByFile>
+          <ExcludeByAttribute>GeneratedCodeAttribute,CompilerGeneratedAttribute</ExcludeByAttribute>
+          <SkipAutoProps>true</SkipAutoProps>
+        </Configuration>
+      </DataCollector>
+    </DataCollectors>
+  </DataCollectionRunSettings>
+</RunSettings>

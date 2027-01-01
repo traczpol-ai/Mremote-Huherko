@@ -28,7 +28,7 @@ namespace HuherkoRemote.Tests.Load;
 [TestFixture]
 [Apartment(ApartmentState.STA)]
 [SupportedOSPlatform("windows")]
-public class SessionLoadTests : LoadTest
+public partial class SessionLoadTests : LoadTest
 {
     private Form _host;
     private Control _dockParent;
@@ -78,6 +78,7 @@ public class SessionLoadTests : LoadTest
     [TestCase(50)]
     [TestCase(100)]
     [TestCase(250)]
+    [TestCase(500)]
     public void ManyVncSessionsAtOnce(int count)
     {
         using LoopbackServer server = LoopbackServer.Vnc();
@@ -102,7 +103,8 @@ public class SessionLoadTests : LoadTest
         {
             foreach (ConnectionInfo connection in connections)
                 Runtime.ConnectionInitiator.OpenConnection(connection);
-            PumpUntil(() => server.Sessions == count && connections.All(connection => connection.OpenConnections.Count == 1), "every session is open");
+            PumpUntil(() => server.Sessions == count && connections.All(connection => connection.OpenConnections.Count == 1), "every session is open",
+                      10 + count * secondsPerSession);
         });
         Assert.That(OpenTabs(), Has.Length.EqualTo(count));
         ProcessUsage open = ProcessUsage.Now();
@@ -115,7 +117,8 @@ public class SessionLoadTests : LoadTest
         {
             foreach (ConnectionTab tab in OpenTabs())
                 Close(tab);
-            PumpUntil(() => server.Sessions == 0 && connections.All(connection => connection.OpenConnections.Count == 0), "every session is closed");
+            PumpUntil(() => server.Sessions == 0 && connections.All(connection => connection.OpenConnections.Count == 0), "every session is closed",
+                      10 + count * secondsPerSession);
         });
         Assert.That(OpenTabs(), Is.Empty);
         Assert.That(Runtime.ConnectionInitiator.ActiveConnections, Is.Empty);
