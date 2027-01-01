@@ -225,6 +225,7 @@ namespace HuherkoRemote.Tests.UI.Window.ConfigWindowTests
                 nameof(ConnectionInfo.PostExtApp),
                 nameof(ConnectionInfo.MacAddress),
                 nameof(ConnectionInfo.UserField),
+                nameof(ConnectionInfo.UserFields),
                 nameof(ConnectionInfo.Favorite),
                 nameof(ConnectionInfo.SSHTunnelConnectionName)
             };
@@ -292,7 +293,8 @@ namespace HuherkoRemote.Tests.UI.Window.ConfigWindowTests
                         nameof(ConnectionInfo.Password),
                         nameof(ConnectionInfo.Port),
                         nameof(ConnectionInfo.VNCSmartSizeMode),
-                        nameof(ConnectionInfo.VNCViewOnly)
+                        nameof(ConnectionInfo.VNCViewOnly),
+                        nameof(ConnectionInfo.VNCRedirectClipboard)
                     });
                     break;
                 case ProtocolType.SSH1:

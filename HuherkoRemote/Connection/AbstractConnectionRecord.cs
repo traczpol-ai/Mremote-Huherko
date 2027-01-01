@@ -106,6 +106,7 @@ namespace HuherkoRemote.Connection
         private string _macAddress;
         private string _openingCommand;
         private string _userField;
+        private string _userFields = "";
         private string _environmentTags = "";
         private string _rdpStartProgram;
         private string _rdpStartProgramWorkDir;
@@ -122,6 +123,7 @@ namespace HuherkoRemote.Connection
         private ProtocolVNC.Colors _vncColors;
         private ProtocolVNC.SmartSizeMode _vncSmartSizeMode;
         private bool _vncViewOnly;
+        private bool _vncRedirectClipboard;
 
         #endregion
 
@@ -990,6 +992,16 @@ namespace HuherkoRemote.Connection
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Miscellaneous), 7),
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.UserFields)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionUserFields)),
+         Editor(typeof(System.ComponentModel.Design.MultilineStringEditor), typeof(System.Drawing.Design.UITypeEditor))]
+        public virtual string UserFields
+        {
+            get => GetPropertyValue("UserFields", _userFields);
+            set => SetField(ref _userFields, value, "UserFields");
+        }
+
+        [LocalizedAttributes.LocalizedCategory(nameof(Language.Miscellaneous), 7),
          LocalizedAttributes.LocalizedDisplayName(nameof(Language.EnvironmentTags)),
          LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionEnvironmentTags))]
         public virtual string EnvironmentTags
@@ -1158,6 +1170,17 @@ namespace HuherkoRemote.Connection
         {
             get => GetPropertyValue("VNCViewOnly", _vncViewOnly);
             set => SetField(ref _vncViewOnly, value, "VNCViewOnly");
+        }
+
+        [LocalizedAttributes.LocalizedCategory(nameof(Language.Redirect), 6),
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.Clipboard)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionVNCRedirectClipboard)),
+         TypeConverter(typeof(MiscTools.YesNoTypeConverter)),
+         AttributeUsedInProtocol(ProtocolType.VNC, ProtocolType.ARD)]
+        public bool VNCRedirectClipboard
+        {
+            get => GetPropertyValue("VNCRedirectClipboard", _vncRedirectClipboard);
+            set => SetField(ref _vncRedirectClipboard, value, "VNCRedirectClipboard");
         }
 
         #endregion

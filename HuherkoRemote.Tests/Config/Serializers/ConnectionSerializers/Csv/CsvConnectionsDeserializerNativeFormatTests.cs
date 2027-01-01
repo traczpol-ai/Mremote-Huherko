@@ -246,6 +246,7 @@ namespace HuherkoRemote.Tests.Config.Serializers.ConnectionSerializers.Csv
                 VNCColors = ProtocolVNC.Colors.Col8Bit,
                 VNCSmartSizeMode = ProtocolVNC.SmartSizeMode.SmartSAspect,
                 VNCViewOnly = true,
+                VNCRedirectClipboard = false,
                 RDGatewayUsageMethod = RDGatewayUsageMethod.Detect,
                 RDGatewayUseConnectionCredentials = RDGatewayUseConnectionCredentials.SmartCard,
                 UserViaAPI = "",

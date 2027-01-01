@@ -62,6 +62,7 @@
 		public TType PostExtApp { get; set; }
 		public TType MacAddress { get; set; }
         public TType UserField { get; set; }
+        public TType UserFields { get; set; }
         public TType EnvironmentTags { get; set; }
         public TType Favorite { get; set; }
         public TType VmId { get; set; }
@@ -77,6 +78,7 @@
 		public TType VNCColors { get; set; }
 		public TType VNCSmartSizeMode { get; set; }
 		public TType VNCViewOnly { get; set; }
+		public TType VNCRedirectClipboard { get; set; }
         public TType RdpVersion { get; set; }
         public TType UseEnhancedMode { get; set; }
         public TType SSHOptions { get; set; }

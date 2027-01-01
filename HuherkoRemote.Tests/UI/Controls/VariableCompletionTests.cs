@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Threading;
 using System.Windows.Forms;
 using HuherkoRemote.Connection;
@@ -63,6 +64,23 @@ public class VariableCompletionTests
 
         Assert.That(_completion.IsOpen, Is.True);
         Assert.That(_completion.Offered, Is.EqualTo(VariableCompletion.VariableNames));
+    }
+
+    [Test]
+    public void TheFieldsOfTheUserAreOfferedAfterTheOthers()
+    {
+        string[] names = ["Site_2", "assetTag", "HOSTNAME", "AssetTag"];
+        using var completion = new VariableCompletion(_textBox, () => names);
+        _textBox.Text = "%";
+        _textBox.Select(1, 0);
+        completion.Offer();
+        Assert.That(completion.Offered, Is.EqualTo(VariableCompletion.VariableNames.Concat(new[] { "assetTag", "Site_2" })));
+
+        _textBox.Text = "%site_";
+        _textBox.Select(6, 0);
+        completion.Offer();
+        completion.InsertSelected();
+        Assert.That(_textBox.Text, Is.EqualTo("%Site_2%"));
     }
 
     [Test]

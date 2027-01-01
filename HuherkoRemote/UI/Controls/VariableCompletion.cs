@@ -4,6 +4,7 @@ using System.Drawing;
 using System.Linq;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
+using HuherkoRemote.Tools;
 using HuherkoRemote.Resources.Language;
 
 namespace HuherkoRemote.UI.Controls
@@ -19,8 +20,13 @@ namespace HuherkoRemote.UI.Controls
         private readonly ToolStripControlHost _host;
         private readonly ToolStripDropDown _dropDown;
 
-        public VariableCompletion(TextBox textBox)
+        private readonly Func<IEnumerable<string>> _userFieldNames;
+        private string[] _userFields = [];
+
+        /// <param name="userFieldNames">The names of the fields that users have defined. Null without them.</param>
+        public VariableCompletion(TextBox textBox, Func<IEnumerable<string>> userFieldNames = null)
         {
+            _userFieldNames = userFieldNames ?? (() => []);
             _textBox = textBox ?? throw new ArgumentNullException(nameof(textBox));
             _host = new ToolStripControlHost(_list) { AutoSize = false, Margin = Padding.Empty, Padding = Padding.Empty };
             // With AutoClose the menu would take the keys that belong to the text box
@@ -56,13 +62,13 @@ namespace HuherkoRemote.UI.Controls
 
         /// <summary>
         /// Finds the variable that is being typed in front of the caret: a percent sign that begins one, an
-        /// optional - or !, and letters.
+        /// optional - or !, and the letters, digits and underscores of a name.
         /// </summary>
         internal static bool TryFindTyped(string text, int caret, out int start, out string prefix)
         {
             prefix = "";
             start = caret - 1;
-            while (start >= 0 && char.IsAsciiLetter(text[start])) start--;
+            while (start >= 0 && UserFields.IsNameCharacter(text[start])) start--;
             int nameStart = start + 1;
             if (start > 0 && text[start] is '-' or '!') start--;
             if (start < 0 || text[start] != '%') return false;
@@ -88,7 +94,12 @@ namespace HuherkoRemote.UI.Controls
                 return;
             }
 
-            Variable[] matching = Variables().Where(variable => variable.Name.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)).ToArray();
+            // The whole list is read for them, so only when the offer begins
+            if (!IsOpen)
+                _userFields = _userFieldNames().Except(VariableNames, StringComparer.OrdinalIgnoreCase).Distinct(StringComparer.OrdinalIgnoreCase)
+                                               .Order(StringComparer.OrdinalIgnoreCase).ToArray();
+
+            Variable[] matching = Variables().Concat(_userFields.Select(name => new Variable(name, Language.UserFields))).Where(variable => variable.Name.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)).ToArray();
             if (matching.Length == 0)
             {
                 Close();

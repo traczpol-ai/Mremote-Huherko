@@ -94,6 +94,7 @@
     <xs:attribute name="PostExtApp" type="xs:string" use="required" />
     <xs:attribute name="MacAddress" type="xs:string" use="required" />
     <xs:attribute name="UserField" type="xs:string" use="required" />
+    <xs:attribute name="UserFields" type="xs:string" use="optional" />
     <xs:attribute name="EnvironmentTags" type="xs:string" use="required" />
     <xs:attribute name="ExtApp" type="xs:string" use="required" />
     <xs:attribute name="Favorite" type="xs:string" use="required" />
@@ -108,6 +109,7 @@
     <xs:attribute name="VNCColors" type="xs:string" use="required" />
     <xs:attribute name="VNCSmartSizeMode" type="xs:string" use="required" />
     <xs:attribute name="VNCViewOnly" type="xs:boolean" use="required" />
+    <xs:attribute name="VNCRedirectClipboard" type="xs:boolean" use="optional" />
     <xs:attribute name="RDGatewayUsageMethod" type="xs:string" use="required" />
     <xs:attribute name="RDGatewayHostname" type="xs:string" use="required" />
     <xs:attribute name="RDGatewayUseConnectionCredentials" type="xs:string" use="required" />
@@ -174,6 +176,7 @@
     <xs:attribute name="InheritUseVmId" type="xs:boolean" use="optional" />
     <xs:attribute name="InheritUseEnhancedMode" type="xs:boolean" use="optional" />
     <xs:attribute name="InheritUserField" type="xs:boolean" use="optional" />
+    <xs:attribute name="InheritUserFields" type="xs:boolean" use="optional" />
     <xs:attribute name="InheritEnvironmentTags" type="xs:boolean" use="optional" />
     <xs:attribute name="InheritExtApp" type="xs:boolean" use="optional" />
     <xs:attribute name="InheritFavorite" type="xs:boolean" use="optional" />
@@ -188,6 +191,7 @@
     <xs:attribute name="InheritVNCColors" type="xs:boolean" use="optional" />
     <xs:attribute name="InheritVNCSmartSizeMode" type="xs:boolean" use="optional" />
     <xs:attribute name="InheritVNCViewOnly" type="xs:boolean" use="optional" />
+    <xs:attribute name="InheritVNCRedirectClipboard" type="xs:boolean" use="optional" />
     <xs:attribute name="InheritRDGatewayUsageMethod" type="xs:boolean" use="optional" />
     <xs:attribute name="InheritRDGatewayHostname" type="xs:boolean" use="optional" />
     <xs:attribute name="InheritRDGatewayUseConnectionCredentials" type="xs:boolean" use="optional" />

@@ -22,9 +22,6 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
         /// <summary>Encrypted with the same key as the passwords.</summary>
         private const string Secret = nameof(ConnectionInfo.RDGatewayAccessToken);
 
-        /// <summary>For the option of the clipboard in VNC connections. It stays NULL until there is a property for it.</summary>
-        private const string Reserved = "VNCRedirectClipboard";
-
         private static readonly PropertyInfo[] Values = Properties(typeof(ConnectionInfo),
             nameof(ConnectionInfo.Color),
             nameof(ConnectionInfo.TabColor),
@@ -42,7 +39,9 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             nameof(ConnectionInfo.RDGatewayExternalCredentialProvider),
             nameof(ConnectionInfo.RDGatewayUserViaAPI),
             nameof(ConnectionInfo.NetworkConnectionType),
-            nameof(ConnectionInfo.EnvironmentTags));
+            nameof(ConnectionInfo.EnvironmentTags),
+            nameof(ConnectionInfo.UserFields),
+            nameof(ConnectionInfo.VNCRedirectClipboard));
 
         private static readonly PropertyInfo[] InheritanceFlags = Properties(typeof(ConnectionInfoInheritance),
             nameof(ConnectionInfoInheritance.Color),
@@ -56,11 +55,13 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             nameof(ConnectionInfoInheritance.RDGatewayUserViaAPI),
             nameof(ConnectionInfoInheritance.NetworkConnectionType),
             nameof(ConnectionInfoInheritance.EnvironmentTags),
+            nameof(ConnectionInfoInheritance.UserFields),
+            nameof(ConnectionInfoInheritance.VNCRedirectClipboard),
             nameof(ConnectionInfoInheritance.Favorite));
 
         /// <summary>Whether NULL can be read from the column.</summary>
         public static bool MayBeNull(string column) =>
-            column is Reserved or InheritPrefix + Reserved or "PluginData"
+            column is InheritPrefix + nameof(ConnectionInfo.VNCRedirectClipboard) or "PluginData"
             || (Array.Exists(Values, property => property.Name == column) && column is not (nameof(ConnectionInfo.UserViaAPI) or nameof(ConnectionInfo.EnvironmentTags)));
 
         /// <summary>Adds the columns that the table lacks, for a list that is not in a database yet.</summary>
@@ -70,9 +71,6 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
                 Add(property.Name, property.PropertyType == typeof(bool) ? typeof(bool) : typeof(string));
             foreach (PropertyInfo property in InheritanceFlags)
                 Add(InheritPrefix + property.Name, typeof(bool));
-            // Not used yet. The data adapter needs every column of the database here.
-            Add(Reserved, typeof(bool));
-            Add(InheritPrefix + Reserved, typeof(bool));
 
             void Add(string name, Type type)
             {

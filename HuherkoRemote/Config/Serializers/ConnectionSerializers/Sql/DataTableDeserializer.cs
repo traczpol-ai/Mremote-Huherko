@@ -248,6 +248,9 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             connectionInfo.Inheritance.VNCProxyUsername = MiscTools.GetBooleanValue(dataRow["InheritVNCProxyUsername"]);
             connectionInfo.Inheritance.VNCSmartSizeMode = MiscTools.GetBooleanValue(dataRow["InheritVNCSmartSizeMode"]);
             connectionInfo.Inheritance.VNCViewOnly = MiscTools.GetBooleanValue(dataRow["InheritVNCViewOnly"]);
+            // Saved before the option existed: such a connection always shared the clipboard, and goes on doing so.
+            connectionInfo.VNCRedirectClipboard = true;
+            connectionInfo.Inheritance.VNCRedirectClipboard = false;
             ConnectionColumns.Read(dataRow, connectionInfo, column => DecryptValue(dataRow, column));
             LegacyPluginDataMigrator.Migrate(connectionInfo);
             if (personalLoginsDatabaseId != null)

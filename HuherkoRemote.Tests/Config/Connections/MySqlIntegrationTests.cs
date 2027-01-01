@@ -324,7 +324,8 @@ public partial class MySqlIntegrationTests
             "Color", "TabColor", "ConnectionFrameColor", "VaultOpenbaoMount", "VaultOpenbaoRole", "VaultOpenbaoSecretEngine", "UseRedirectionServerName",
             "RDGatewayAccessToken", "RDGatewayExternalCredentialProvider", "RDGatewayUserViaAPI", "NetworkConnectionType", "EnvironmentTags", "VNCRedirectClipboard",
             "InheritColor", "InheritTabColor", "InheritConnectionFrameColor", "InheritUseRedirectionServerName", "InheritRDGatewayAccessToken",
-            "InheritNetworkConnectionType", "InheritEnvironmentTags", "InheritVNCRedirectClipboard"
+            "InheritNetworkConnectionType", "InheritEnvironmentTags", "InheritVNCRedirectClipboard",
+            "UserFields", "InheritUserFields"
         ];
         Execute(_database, "ALTER TABLE tblCons " + string.Join(", ", columns.Select(column => $"DROP COLUMN {column}")));
     }

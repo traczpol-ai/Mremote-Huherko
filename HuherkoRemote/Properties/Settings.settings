@@ -188,6 +188,9 @@
     <Setting Name="ConDefaultVNCViewOnly" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">False</Value>
     </Setting>
+    <Setting Name="ConDefaultVNCRedirectClipboard" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
     <Setting Name="ConDefaultVNCCompression" Type="System.String" Scope="User">
       <Value Profile="(Default)">CompNone</Value>
     </Setting>
@@ -219,6 +222,9 @@
       <Value Profile="(Default)">False</Value>
     </Setting>
     <Setting Name="InhDefaultVNCViewOnly" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
+    <Setting Name="InhDefaultVNCRedirectClipboard" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">False</Value>
     </Setting>
     <Setting Name="InhDefaultVNCCompression" Type="System.Boolean" Scope="User">
@@ -270,6 +276,12 @@
       <Value Profile="(Default)" />
     </Setting>
     <Setting Name="InhDefaultUserField" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
+    <Setting Name="ConDefaultUserFields" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="InhDefaultUserFields" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">False</Value>
     </Setting>
     <Setting Name="ConDefaultEnvironmentTags" Type="System.String" Scope="User">

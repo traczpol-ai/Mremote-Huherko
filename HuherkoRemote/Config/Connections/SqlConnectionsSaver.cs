@@ -67,7 +67,7 @@ namespace HuherkoRemote.Config.Connections
                 {
                     if (!metaDataRetriever.HasCurrentTables(dbConnector))
                         throw new InvalidOperationException(Language.ErrorDatabaseIncomplete);
-                    SqlVersion331To332Upgrader.AddMissingColumns(dbConnector);
+                    SqlDatabaseMetaDataRetriever.AddMissingColumns(dbConnector);
                 }
                 else if (!databaseVersionVerifier.VerifyDatabaseVersion(metaData.ConfVersion))
                 {

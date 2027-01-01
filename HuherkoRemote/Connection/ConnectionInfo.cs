@@ -474,6 +474,7 @@ namespace HuherkoRemote.Connection
             PostExtApp = Settings.Default.ConDefaultPostExtApp;
             MacAddress = Settings.Default.ConDefaultMacAddress;
             UserField = Settings.Default.ConDefaultUserField;
+            UserFields = Settings.Default.ConDefaultUserFields;
             EnvironmentTags = Settings.Default.ConDefaultEnvironmentTags;
             Favorite = Settings.Default.ConDefaultFavorite;
             RDPStartProgram = Settings.Default.ConDefaultRDPStartProgram;
@@ -494,6 +495,7 @@ namespace HuherkoRemote.Connection
             VNCColors = (ProtocolVNC.Colors)Enum.Parse(typeof(ProtocolVNC.Colors), Settings.Default.ConDefaultVNCColors);
             VNCSmartSizeMode = (ProtocolVNC.SmartSizeMode)Enum.Parse(typeof(ProtocolVNC.SmartSizeMode), Settings.Default.ConDefaultVNCSmartSizeMode);
             VNCViewOnly = Settings.Default.ConDefaultVNCViewOnly;
+            VNCRedirectClipboard = Settings.Default.ConDefaultVNCRedirectClipboard;
         }
 
         private void SetNonBrowsablePropertiesDefaults()

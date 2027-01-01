@@ -32,7 +32,7 @@ public class VncClipboardHandlerTests
         _form = new Form();
         var tab = new Panel();
         _form.Controls.Add(tab);
-        var info = new ConnectionInfo { Protocol = ProtocolType.VNC, Hostname = "127.0.0.1", Port = _server.Port };
+        var info = new ConnectionInfo { Protocol = ProtocolType.VNC, Hostname = "127.0.0.1", Port = _server.Port, VNCRedirectClipboard = true };
         _protocol = new ProtocolVNC();
         _protocol.InterfaceControl = new InterfaceControl(tab, _protocol, info);
         Assert.That(_protocol.Initialize(), Is.True);
@@ -66,6 +66,16 @@ public class VncClipboardHandlerTests
 
         Assert.That(ClipboardHandlers(), Is.Zero);
         WaitForTheEndOfClose();
+    }
+
+    [Test]
+    public void AConnectionThatDoesNotShareTheClipboardDoesNotFollowIt()
+    {
+        _protocol.InterfaceControl.Info.VNCRedirectClipboard = false;
+
+        ReportConnected();
+
+        Assert.That(ClipboardHandlers(), Is.Zero);
     }
 
     // The handler of RemoteDesktop.ConnectComplete. VncSharpCore 1.2.1 cannot complete a connection (#3385),

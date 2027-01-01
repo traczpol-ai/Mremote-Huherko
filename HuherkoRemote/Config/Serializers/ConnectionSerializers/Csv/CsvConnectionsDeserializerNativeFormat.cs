@@ -226,6 +226,11 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv
                 ? connectionCsv[headers.IndexOf("UserField")]
                 : "";
 
+            connectionRecord.UserFields =
+                headers.Contains("UserFields")
+                ? connectionCsv[headers.IndexOf("UserFields")]
+                : "";
+
             connectionRecord.EnvironmentTags =
                 headers.Contains("EnvironmentTags")
                 ? connectionCsv[headers.IndexOf("EnvironmentTags")]
@@ -534,6 +539,15 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv
             {
                 if (bool.TryParse(connectionCsv[headers.IndexOf("VNCViewOnly")], out bool value))
                     connectionRecord.VNCViewOnly = value;
+            }
+
+            // Files saved before the option existed always shared the clipboard, and go on doing so
+            connectionRecord.VNCRedirectClipboard = true;
+            connectionRecord.Inheritance.VNCRedirectClipboard = false;
+            if (headers.Contains("VNCRedirectClipboard"))
+            {
+                if (bool.TryParse(connectionCsv[headers.IndexOf("VNCRedirectClipboard")], out bool value))
+                    connectionRecord.VNCRedirectClipboard = value;
             }
 
             if (headers.Contains("RDGatewayUsageMethod"))
@@ -931,6 +945,12 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv
                     connectionRecord.Inheritance.UserField = value;
             }
 
+            if (headers.Contains("InheritUserFields"))
+            {
+                if (bool.TryParse(connectionCsv[headers.IndexOf("InheritUserFields")], out bool value))
+                    connectionRecord.Inheritance.UserFields = value;
+            }
+
             if (headers.Contains("InheritEnvironmentTags"))
             {
                 if (bool.TryParse(connectionCsv[headers.IndexOf("InheritEnvironmentTags")], out bool value))
@@ -1013,6 +1033,12 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Csv
             {
                 if (bool.TryParse(connectionCsv[headers.IndexOf("InheritVNCViewOnly")], out bool value))
                     connectionRecord.Inheritance.VNCViewOnly = value;
+            }
+
+            if (headers.Contains("InheritVNCRedirectClipboard"))
+            {
+                if (bool.TryParse(connectionCsv[headers.IndexOf("InheritVNCRedirectClipboard")], out bool value))
+                    connectionRecord.Inheritance.VNCRedirectClipboard = value;
             }
 
             if (headers.Contains("InheritRDGatewayUsageMethod"))

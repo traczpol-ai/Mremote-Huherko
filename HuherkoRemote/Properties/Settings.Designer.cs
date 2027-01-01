@@ -769,6 +769,18 @@ namespace HuherkoRemote.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool ConDefaultVNCRedirectClipboard {
+            get {
+                return ((bool)(this["ConDefaultVNCRedirectClipboard"]));
+            }
+            set {
+                this["ConDefaultVNCRedirectClipboard"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("CompNone")]
         public string ConDefaultVNCCompression {
             get {
@@ -896,6 +908,18 @@ namespace HuherkoRemote.Properties {
             }
             set {
                 this["InhDefaultVNCViewOnly"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool InhDefaultVNCRedirectClipboard {
+            get {
+                return ((bool)(this["InhDefaultVNCRedirectClipboard"]));
+            }
+            set {
+                this["InhDefaultVNCRedirectClipboard"] = value;
             }
         }
         
@@ -1100,6 +1124,30 @@ namespace HuherkoRemote.Properties {
             }
             set {
                 this["InhDefaultUserField"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string ConDefaultUserFields {
+            get {
+                return ((string)(this["ConDefaultUserFields"]));
+            }
+            set {
+                this["ConDefaultUserFields"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool InhDefaultUserFields {
+            get {
+                return ((bool)(this["InhDefaultUserFields"]));
+            }
+            set {
+                this["InhDefaultUserFields"] = value;
             }
         }
         

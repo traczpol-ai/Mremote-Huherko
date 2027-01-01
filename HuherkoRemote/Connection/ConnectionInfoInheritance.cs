@@ -488,6 +488,12 @@ namespace HuherkoRemote.Connection
         public bool UserField { get; set; }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Miscellaneous), 8),
+         LocalizedAttributes.LocalizedDisplayNameInherit(nameof(Language.UserFields)),
+         LocalizedAttributes.LocalizedDescriptionInherit(nameof(Language.PropertyDescriptionUserFields)),
+         TypeConverter(typeof(MiscTools.YesNoTypeConverter))]
+        public bool UserFields { get; set; }
+
+        [LocalizedAttributes.LocalizedCategory(nameof(Language.Miscellaneous), 8),
          LocalizedAttributes.LocalizedDisplayNameInherit(nameof(Language.EnvironmentTags)),
          LocalizedAttributes.LocalizedDescriptionInherit(nameof(Language.PropertyDescriptionEnvironmentTags)),
          TypeConverter(typeof(MiscTools.YesNoTypeConverter))]
@@ -555,6 +561,11 @@ namespace HuherkoRemote.Connection
 		LocalizedAttributes.LocalizedDisplayNameInherit(nameof(Language.ViewOnly)), 
 		LocalizedAttributes.LocalizedDescriptionInherit(nameof(Language.PropertyDescriptionViewOnly)), 
 		TypeConverter(typeof(MiscTools.YesNoTypeConverter))]public bool VNCViewOnly {get; set;}
+
+		[LocalizedAttributes.LocalizedCategory(nameof(Language.Redirect), 7),
+		LocalizedAttributes.LocalizedDisplayNameInherit(nameof(Language.Clipboard)),
+		LocalizedAttributes.LocalizedDescriptionInherit(nameof(Language.PropertyDescriptionVNCRedirectClipboard)),
+		TypeConverter(typeof(MiscTools.YesNoTypeConverter))]public bool VNCRedirectClipboard {get; set;}
         #endregion
 
         [Browsable(false)]

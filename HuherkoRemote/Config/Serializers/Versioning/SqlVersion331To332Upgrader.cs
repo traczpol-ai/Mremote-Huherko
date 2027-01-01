@@ -1,7 +1,4 @@
 using System;
-using System.Collections.Generic;
-using System.Data.Common;
-using System.Linq;
 using System.Runtime.Versioning;
 using HuherkoRemote.Config.DatabaseConnectors;
 
@@ -16,8 +13,8 @@ namespace HuherkoRemote.Config.Serializers.Versioning
     [SupportedOSPlatform("windows")]
     public class SqlVersion331To332Upgrader(IDatabaseConnector databaseConnector) : IVersionUpgrader
     {
-        private static readonly (string Name, string Type)[] Added =
-            [("KdfAlgorithm", "varchar(32)"), ("KdfIterations", "int"), ("KdfSalt", "varchar(64)"), ("CipherMode", "varchar(16)")];
+        private static readonly (string Name, string Definition)[] Added =
+            [("KdfAlgorithm", "varchar(32) NULL"), ("KdfIterations", "int NULL"), ("KdfSalt", "varchar(64) NULL"), ("CipherMode", "varchar(16) NULL")];
 
         private readonly Version _version = new(3, 3, 2);
         private readonly IDatabaseConnector _databaseConnector = databaseConnector ?? throw new ArgumentNullException(nameof(databaseConnector));
@@ -29,28 +26,11 @@ namespace HuherkoRemote.Config.Serializers.Versioning
 
         public Version Upgrade()
         {
-            string alter = MissingColumns(_databaseConnector);
+            string alter = SqlMissingColumns.Sql(_databaseConnector, "tblRoot", Added);
             return SqlVersionUpgradeExecutor.Upgrade(_databaseConnector, _version, alter, alter);
         }
 
         /// <summary>For a tblRoot without a row, which does not say its version.</summary>
-        internal static void AddMissingColumns(IDatabaseConnector connector)
-        {
-            if (MissingColumns(connector).Length == 0) return;
-
-            using DatabaseSetupLock setupLock = new(connector);
-            string alter = MissingColumns(connector);
-            if (alter.Length == 0) return;
-            using DbCommand command = connector.DbCommand(alter);
-            command.ExecuteNonQuery();
-        }
-
-        /// <summary>One statement, so that MySQL adds all columns or none. In MySQL an upgrade can end before the version is written.</summary>
-        private static string MissingColumns(IDatabaseConnector connector)
-        {
-            HashSet<string> existing = SqlOldTables.Columns(connector, table: "tblRoot");
-            string[] missing = Added.Where(column => !existing.Contains(column.Name)).Select(column => $"{column.Name} {column.Type} NULL").ToArray();
-            return missing.Length == 0 ? "" : $"ALTER TABLE tblRoot ADD {(connector is MySqlDatabaseConnector ? $"({string.Join(", ", missing)})" : string.Join(", ", missing))}";
-        }
+        internal static void AddMissingColumns(IDatabaseConnector connector) => SqlMissingColumns.Add(connector, "tblRoot", Added);
     }
 }

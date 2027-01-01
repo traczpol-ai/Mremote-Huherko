@@ -201,6 +201,20 @@ public partial class SqlServerIntegrationTests(string driver)
         Assert.That(ConnectionsOf(Load()).Single().PluginProperties["key"] == new string('ą', length + 1), Is.True);
     }
 
+    // NULL: saved by a version without the option, which always shared the clipboard.
+    [Test]
+    public void TheClipboardOfVncIsStillSharedByConnectionsSavedBeforeTheOption()
+    {
+        ConnectionInfo off = Connection("off");
+        ConnectionInfo on = Connection("on");
+        on.VNCRedirectClipboard = true;
+        Save(Tree(off, on, Connection("earlier")));
+        Execute(_database, "UPDATE tblCons SET VNCRedirectClipboard = NULL, InheritVNCRedirectClipboard = NULL WHERE Name = 'earlier'");
+
+        Assert.That(ConnectionsOf(Load()).Select(connection => (connection.Name, connection.VNCRedirectClipboard, connection.Inheritance.VNCRedirectClipboard)),
+                    Is.EquivalentTo(new[] { ("off", false, false), ("on", true, false), ("earlier", true, false) }));
+    }
+
     [Test]
     public void NullsInTheTableAreKeptUntilTheConnectionIsSaved()
     {
@@ -298,6 +312,7 @@ public partial class SqlServerIntegrationTests(string driver)
     }
 
     // Each step only knows the columns of its own version, so a row has to survive all of them.
+    [TestCase("3.3.2")]
     [TestCase("3.3")]
     [TestCase("3.2")]
     [TestCase("3.1")]
@@ -897,6 +912,7 @@ public partial class SqlServerIntegrationTests(string driver)
     {
         (string Version, string[] Added)[] steps =
         [
+            ("3.3.2", ["UserFields", "InheritUserFields"]),
             ("3.3", ["Color", "TabColor", "ConnectionFrameColor", "VaultOpenbaoMount", "VaultOpenbaoRole", "VaultOpenbaoSecretEngine",
                 "UseRedirectionServerName", "RDGatewayAccessToken", "RDGatewayExternalCredentialProvider", "RDGatewayUserViaAPI",
                 "NetworkConnectionType", "EnvironmentTags", "VNCRedirectClipboard", "InheritColor", "InheritTabColor", "InheritConnectionFrameColor",

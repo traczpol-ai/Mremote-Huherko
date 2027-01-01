@@ -1340,6 +1340,9 @@ If you run into such an error, please create a new connection file!</value>
   <data name="PropertyDescriptionUser1" xml:space="preserve">
     <value>Feel free to enter any information you need here.</value>
   </data>
+  <data name="PropertyDescriptionUserFields" xml:space="preserve">
+    <value>Fields of your own for external tools: Name=Value, each in a line of its own or after a semicolon. The name becomes a variable, for example %Name%. It may have English letters, digits and underscores. Saved without encryption, so do not enter passwords.</value>
+  </data>
   <data name="PropertyDescriptionUserViaAPI" xml:space="preserve">
     <value>Enter the ID of user data in external API (e.g. secret server). when used, leave username/password/domain fields empty</value>
   </data>
@@ -1540,6 +1543,9 @@ If you run into such an error, please create a new connection file!</value>
   </data>
   <data name="UserField" xml:space="preserve">
     <value>User Field</value>
+  </data>
+  <data name="UserFields" xml:space="preserve">
+    <value>User Fields</value>
   </data>
   <data name="EnvironmentTags" xml:space="preserve">
     <value>Environment Tags</value>
@@ -4060,6 +4066,9 @@ If you do not set one, the file stays as it is and is not opened.</value>
   </data>
   <data name="WindowsHelloWaiting" xml:space="preserve">
     <value>Confirm with Windows Hello that it is you.</value>
+  </data>
+  <data name="PropertyDescriptionVNCRedirectClipboard" xml:space="preserve">
+    <value>Select yes to send text that is copied on this computer to the server. VNC does not encrypt it. This option only covers that direction: text copied on the server replaces your clipboard in any case.</value>
   </data>
   <data name="DatabaseSetupRun" xml:space="preserve">
     <value>Run</value>

@@ -227,9 +227,37 @@ public abstract class SqlPasswordEncryptionTests
 
         AssertSameSecrets(connection, Load().Single());
 
-        Assert.That(Scalar("SELECT ConfVersion FROM tblRoot"), Is.EqualTo("3.3.2"));
+        Assert.That(Scalar("SELECT ConfVersion FROM tblRoot"), Is.EqualTo(SqlDatabaseVersionVerifier.CurrentVersion.ToString()));
         Assert.That(StoredSecrets(), Has.None.StartsWith("v2:"));
         AssertUpgrade(null, connection);
+    }
+
+    // Version 3.3.2 without the row in tblRoot: an empty database that was prepared but never saved to
+    [Test]
+    public void TheUserFieldsAreKeptAfterTablesOf332([Values] bool hasRow)
+    {
+        ConnectionInfo first = Connection("first");
+        if (hasRow)
+            Save(Tree(null, first));
+        else
+            using (IDatabaseConnector connector = DatabaseConnectorFactory.DatabaseConnectorFromSettings())
+                new SqlDatabaseMetaDataRetriever().GetDatabaseMetaData(connector);
+        if (ServerType == "mssql")
+            Execute("DECLARE @sql nvarchar(max) = (SELECT 'ALTER TABLE tblCons DROP CONSTRAINT ' + d.name FROM sys.default_constraints d JOIN sys.columns c "
+                    + "ON c.default_object_id = d.object_id WHERE c.object_id = OBJECT_ID('tblCons') AND c.name = 'InheritUserFields'); EXEC(@sql)");
+        Execute("ALTER TABLE tblCons DROP COLUMN UserFields");
+        Execute("ALTER TABLE tblCons DROP COLUMN InheritUserFields");
+        if (hasRow) Execute("UPDATE tblRoot SET ConfVersion = '3.3.2'");
+
+        Assert.That(Load().Select(connection => connection.UserFields), Is.EqualTo(hasRow ? new[] { "" } : []));
+        ConnectionInfo second = Connection("second");
+        second.UserFields = "Site=Oslo\r\nMount=\"a;b\"";
+        second.Inheritance.UserFields = true;
+        Save(Tree(null, second));
+
+        ConnectionInfo loaded = Load().Single();
+        Assert.That((loaded.UserFields, loaded.Inheritance.UserFields), Is.EqualTo((second.UserFields, true)));
+        Assert.That(Scalar("SELECT ConfVersion FROM tblRoot"), Is.EqualTo(SqlDatabaseVersionVerifier.CurrentVersion.ToString()));
     }
 
     [TestCase(null)]

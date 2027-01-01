@@ -161,7 +161,7 @@ MySQL::
     COMMIT;
 
 The list then has the encryption of earlier versions again. Earlier versions of Huherko Remote can read it, but not save it, because the
-tables have the version 3.3.2.
+tables have a version that they do not know.
 
 Steps to configure your SQL Server
 ==================================
