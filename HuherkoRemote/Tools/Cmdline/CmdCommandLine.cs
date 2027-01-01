@@ -41,6 +41,10 @@ namespace HuherkoRemote.Tools.Cmdline
 
         private const string HarmlessCharacters = @"_.:\/@+-#$~[]{}'*?";
 
+        private const string Separators = " \t,;=";
+        private const string Operators = "&|<>";
+
+        private static readonly Regex NameOfBatchFile = new(@"\.(cmd|bat)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
         private static readonly Regex Marker = new("\uE000([0-9]+)\uE001");
         private static readonly Regex MarkerHere = new("\\G\uE000([0-9]+)\uE001");
         private static readonly Regex CommandSwitch = new("^(?<options>[^\"]*?)/(?<switch>[ckr])(?<command>.*)$",
@@ -115,7 +119,12 @@ namespace HuherkoRemote.Tools.Cmdline
 
             bool isOneCommand = !command.Concat(values.Where(value => value.Kind == ValueKind.CommandLine).SelectMany(value => value.Text))
                                         .Any(character => character is '&' or '|');
-            return isOneCommand && Path.GetExtension(path).ToLowerInvariant() is ".exe" or ".com" ? Reader.Program : Reader.Unknown;
+            if (isOneCommand && Path.GetExtension(path).ToLowerInvariant() is ".exe" or ".com") return Reader.Program;
+
+            // Behind "call", or as the second of two commands
+            return program.Equals("call", StringComparison.OrdinalIgnoreCase) || NameOfBatchFile.IsMatch(Plain(command, values))
+                ? Reader.BatchFile
+                : Reader.Unknown;
         }
 
         private static string PutInCommandLines(string template, IReadOnlyList<Value> values)
@@ -154,13 +163,128 @@ namespace HuherkoRemote.Tools.Cmdline
         private static Value? GetValue(Match marker, IReadOnlyList<Value> values) =>
             int.TryParse(marker.Groups[1].Value, out int index) && index < values.Count ? values[index] : null;
 
+        private static string PutIn(string template, IReadOnlyList<Value> values, Reader reader) =>
+            reader == Reader.BatchFile ? PutInForBatchFile(template, values) : PutInForProgram(template, values, reader);
+
+        /// <summary>
+        /// A batch file uses its arguments in its own commands, mostly as "%~1", which takes away only the quotation marks at both
+        /// ends. Any others would leave a part of the argument unquoted there. So an argument with a value that needs quotation
+        /// marks gets them around the whole of it, and the rest of the template stays as it is.
+        /// </summary>
+        private static string PutInForBatchFile(string template, IReadOnlyList<Value> values)
+        {
+            StringBuilder result = new();
+            StringBuilder asWritten = new();
+            StringBuilder content = new();
+            bool isQuoted = false;
+            bool isCaretQuote = false;
+            bool isEscaped = false;
+            bool needsQuotes = false;
+
+            void EndArgument()
+            {
+                result.Append(needsQuotes ? $"\"{content}\"" : asWritten.ToString());
+                asWritten.Clear();
+                content.Clear();
+                needsQuotes = false;
+            }
+
+            void AddLiteral(string text)
+            {
+                for (int i = 0; i < text.Length; i++)
+                {
+                    char character = text[i];
+                    bool wasEscaped = isEscaped;
+                    isEscaped = !wasEscaped && character == '^' && (!isQuoted || isCaretQuote);
+                    if (!isEscaped)
+                    {
+                        if (character == '"' && !wasEscaped && isQuoted && !isCaretQuote && i + 1 < text.Length && text[i + 1] == '"')
+                        {
+                            // Stands for one quotation mark in the argument
+                            asWritten.Append(character);
+                            content.Append("\"\"");
+                            i++;
+                        }
+                        else if (character == '"')
+                        {
+                            // The batch file gets a quotation mark with a caret without it, and then it quotes as any other.
+                            needsQuotes |= wasEscaped;
+                            isQuoted = !isQuoted;
+                            isCaretQuote = isQuoted && wasEscaped;
+                        }
+                        else if (!isQuoted && (Separators.Contains(character) || (!wasEscaped && Operators.Contains(character))))
+                        {
+                            if (wasEscaped)
+                                asWritten.Length--;
+                            EndArgument();
+                            result.Append(wasEscaped ? "^" : "").Append(character);
+                            continue;
+                        }
+                        else
+                        {
+                            content.Append(character);
+                        }
+                    }
+
+                    asWritten.Append(character);
+                }
+            }
+
+            void AddValue(string text)
+            {
+                asWritten.Append(text);
+                content.Append(Quoted(text, Reader.BatchFile, false));
+                needsQuotes |= !IsHarmless(text);
+            }
+
+            int position = 0;
+            foreach (Match match in Marker.Matches(template))
+            {
+                if (GetValue(match, values) is not { } value) continue;
+
+                AddLiteral(template[position..match.Index]);
+                position = match.Index + match.Length;
+                if (value.Kind == ValueKind.CommandLine && !isQuoted)
+                {
+                    AddLiteral(value.Text);
+                    continue;
+                }
+
+                // A caret in front belongs to the first character of the value, which needs none.
+                if (isEscaped)
+                    asWritten.Length--;
+                isEscaped = false;
+                if (value.Kind == ValueKind.Arguments && !isQuoted)
+                {
+                    string[] arguments = SplitArguments(value.Text);
+                    for (int i = 0; i < arguments.Length; i++)
+                    {
+                        if (i > 0)
+                        {
+                            EndArgument();
+                            result.Append(' ');
+                        }
+
+                        AddValue(arguments[i]);
+                    }
+                }
+                else
+                {
+                    AddValue(value.Text);
+                }
+            }
+
+            AddLiteral(template[position..]);
+            EndArgument();
+            return result.ToString();
+        }
+
         // Follows the template as cmd.exe does, to know for each value whether it is inside quotation marks.
-        private static string PutIn(string template, IReadOnlyList<Value> values, Reader reader)
+        private static string PutInForProgram(string template, IReadOnlyList<Value> values, Reader reader)
         {
             StringBuilder result = new();
             bool isQuoted = false;
             bool isEscaped = false;
-            bool isCaretQuote = false;
 
             void Append(string text)
             {
@@ -177,44 +301,12 @@ namespace HuherkoRemote.Tools.Cmdline
                 result.Append(text);
             }
 
-            void RemoveCaret()
-            {
-                result.Length--;
-                isEscaped = false;
-            }
-
-            // A caret that stands for itself is written twice. A batch file gets it once, and there it would take the quotation mark
-            // away, so it goes inside the quotation marks.
-            void OpenQuote()
-            {
-                int carets = 0;
-                while (carets < result.Length && result[^(carets + 1)] == '^')
-                    carets++;
-                result.Length -= carets;
-                Append("\"" + new string('^', carets / 2));
-            }
-
             for (int i = 0; i < template.Length; i++)
             {
                 Match match = MarkerHere.Match(template, i);
                 if (!match.Success || GetValue(match, values) is not { } value)
                 {
-                    // The batch file gets this quotation mark without its caret, so it has to count here too.
-                    if (isEscaped && template[i] == '"' && reader == Reader.BatchFile)
-                    {
-                        RemoveCaret();
-                        isCaretQuote = true;
-                    }
-                    else if (isQuoted && isCaretQuote && template[i] == '^' && i + 1 < template.Length && template[i + 1] == '"')
-                    {
-                        isCaretQuote = false;
-                        continue;
-                    }
-
-                    if (template[i] == '"' && !isQuoted && !isEscaped && reader == Reader.BatchFile)
-                        OpenQuote();
-                    else
-                        Append(template[i].ToString());
+                    Append(template[i].ToString());
                     continue;
                 }
 
@@ -229,16 +321,14 @@ namespace HuherkoRemote.Tools.Cmdline
                 string text = value.Kind switch
                 {
                     ValueKind.Argument => value.Text == "" ? "" : AsArgument(value.Text, reader),
-                    ValueKind.Arguments => AsArguments(value.Text, reader),
+                    ValueKind.Arguments => string.Join(' ', SplitArguments(value.Text).Select(argument => argument == "" ? "" : AsArgument(argument, reader))),
                     _ => value.Text
                 };
-                if (text.StartsWith('"'))
+                if (isEscaped && text.StartsWith('"'))
                 {
                     // A caret in front would take the quotation mark of the value away.
-                    if (isEscaped)
-                        RemoveCaret();
-                    OpenQuote();
-                    text = text[1..];
+                    result.Length--;
+                    isEscaped = false;
                 }
 
                 Append(text);
@@ -247,44 +337,36 @@ namespace HuherkoRemote.Tools.Cmdline
             return result.ToString();
         }
 
-        private static string AsArgument(string value, Reader reader) =>
-            value != "" && value.All(character => char.IsLetterOrDigit(character) || HarmlessCharacters.Contains(character))
-                ? value
-                : $"\"{Quoted(value, reader, true)}\"";
+        private static bool IsHarmless(string value) =>
+            value.All(character => char.IsLetterOrDigit(character) || HarmlessCharacters.Contains(character));
 
-        private static string AsArguments(string value, Reader reader)
+        private static string AsArgument(string value, Reader reader) => IsHarmless(value) ? value : $"\"{Quoted(value, reader, true)}\"";
+
+        // At the spaces outside quotation marks, which are taken away. An empty argument is two spaces in a row.
+        private static string[] SplitArguments(string value)
         {
-            StringBuilder result = new();
+            List<string> arguments = [];
             StringBuilder argument = new();
             bool isQuoted = false;
-            bool hasArgument = false;
-
-            void EndArgument()
-            {
-                if (hasArgument)
-                    result.Append(AsArgument(argument.ToString(), reader));
-                argument.Clear();
-                hasArgument = false;
-            }
-
             foreach (char character in value)
             {
-                if (character is ' ' or '\t' && !isQuoted)
-                {
-                    EndArgument();
-                    result.Append(' ');
-                    continue;
-                }
-
-                hasArgument = true;
                 if (character == '"')
+                {
                     isQuoted = !isQuoted;
+                }
+                else if (character is ' ' or '\t' && !isQuoted)
+                {
+                    arguments.Add(argument.ToString());
+                    argument.Clear();
+                }
                 else
+                {
                     argument.Append(character);
+                }
             }
 
-            EndArgument();
-            return result.ToString();
+            arguments.Add(argument.ToString());
+            return arguments.ToArray();
         }
 
         /// <summary>

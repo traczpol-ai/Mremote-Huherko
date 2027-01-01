@@ -104,6 +104,7 @@ a semicolon (;) and an equals sign (=), so other rules apply to these tools:
   quotation marks. In a batch file, %~1 is the first argument without them, and %1 is with them.
 - A variable inside quotation marks, for example ``"%PASSWORD%"``, also stays one argument. Use this when the variable is only a part
   of an argument.
+- For a batch file the quotation marks go around the whole argument, also when it has other text, as in ``user:%PASSWORD%``.
 - A quotation mark in the value is doubled. A percent sign and the other metacharacters reach the tool unchanged.
 - %-USERFIELD% and environment variables can hold several arguments, with spaces between them.
 - %!USERFIELD% outside quotation marks is a part of the command line. Use it for a user field that holds a whole command,
