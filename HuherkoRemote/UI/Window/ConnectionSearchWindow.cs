@@ -33,7 +33,7 @@ namespace HuherkoRemote.UI.Window
         internal readonly HuherkoLabel Count = new() { Dock = DockStyle.Bottom, AutoSize = false, Height = 18, Name = "lblCount" };
         private readonly HuherkoListView _results = new()
         {
-            Dock = DockStyle.Fill, FullRowSelect = true, MultiSelect = false, HideSelection = false, Name = "lvResults"
+            Dock = DockStyle.Fill, FullRowSelect = true, MultiSelect = false, ShowGroups = false, HideSelection = false, Name = "lvResults"
         };
         private readonly ModelListColumn _name = new() { AspectName = nameof(ConnectionSearch.Result.Name), Width = 160, IsEditable = false };
         private readonly ModelListColumn _folder = new() { AspectName = nameof(ConnectionSearch.Result.Folder), Width = 160, IsEditable = false };

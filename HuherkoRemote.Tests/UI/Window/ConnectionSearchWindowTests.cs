@@ -134,7 +134,8 @@ public class ConnectionSearchWindowTests
         using ConnectionSearchWindow window = NewWindow(out _, out _);
         using Form form = Show(window);
         window.Show(window.DockPanel, DockState.DockRight);
-        window.Close();
+        // The button in the title
+        window.Pane.CloseActiveContent();
         Assert.That(window.IsHidden, Is.True);
 
         window.ShowIn(window.DockPanel);
