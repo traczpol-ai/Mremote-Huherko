@@ -77,7 +77,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             }
 
             Properties.OptionsCredentialsPage.Default.DefaultUsername = txtCredentialsUsername.Text;
-            Properties.OptionsCredentialsPage.Default.DefaultPassword = OptionPasswords.Protect(txtCredentialsPassword.Text);
+            Properties.OptionsCredentialsPage.Default.DefaultPassword = OptionPasswords.Protect(txtCredentialsPassword.Text, Properties.OptionsCredentialsPage.Default.DefaultPassword);
             Properties.OptionsCredentialsPage.Default.DefaultDomain = txtCredentialsDomain.Text;
             Properties.OptionsCredentialsPage.Default.UserViaAPIDefault = txtCredentialsUserViaAPI.Text;
         }

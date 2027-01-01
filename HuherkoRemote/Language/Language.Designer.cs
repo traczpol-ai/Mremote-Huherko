@@ -248,6 +248,24 @@ namespace HuherkoRemote.Resources.Language {
                 return ResourceManager.GetString("CsvEntryIncomplete", resourceCulture);
             }
         }
+        /// <summary>
+        ///   Looks up a localized string similar to The database needs the password of its login..
+        /// </summary>
+        internal static string DatabaseLoginNeeded {
+            get {
+                return ResourceManager.GetString("DatabaseLoginNeeded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to login {0} of {1}.
+        /// </summary>
+        internal static string DatabaseLoginOf {
+            get {
+                return ResourceManager.GetString("DatabaseLoginOf", resourceCulture);
+            }
+        }
+        
 
         /// <summary>
         ///   Looks up a localized string similar to The tables are complete. Version: {0}.
@@ -1677,6 +1695,24 @@ namespace HuherkoRemote.Resources.Language {
         internal static string MultiSshCommandNotSent {
             get {
                 return ResourceManager.GetString("MultiSshCommandNotSent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The password in the options is only kept until the program ends. In the portable edition the master password of the connection list protects it, so open a list with a master password first and save the options again..
+        /// </summary>
+        internal static string OptionPasswordOnlyInMemory {
+            get {
+                return ResourceManager.GetString("OptionPasswordOnlyInMemory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Passwords in the options are protected by the master password of another connection list. Open that list once to use them with this one too, or enter them again in the options..
+        /// </summary>
+        internal static string OptionPasswordsOfAnotherList {
+            get {
+                return ResourceManager.GetString("OptionPasswordsOfAnotherList", resourceCulture);
             }
         }
         

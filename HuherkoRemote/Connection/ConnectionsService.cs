@@ -141,7 +141,8 @@ namespace HuherkoRemote.Connection
             // Whoever opened a profile has typed its password already.
             MasterPasswordGate masterPassword = ProfileDataProvider is null ? MasterPassword : null;
             ConnectionListIdentity list = masterPassword == null ? null : useDatabase ? ConnectionListIdentity.ForDatabase() : ConnectionListIdentity.ForFile(connectionFileName);
-            MasterPasswordRequest request = masterPassword?.Request(list, KnownMasterPassword(useDatabase));
+            SecureString typed = useDatabase ? masterPassword?.UnlockDatabaseLogin(list) : null;
+            MasterPasswordRequest request = masterPassword?.Request(list, KnownMasterPassword(useDatabase) ?? typed);
 
             IConnectionsLoader connectionLoader;
             if (ProfileDataProvider is not null)
@@ -203,6 +204,13 @@ namespace HuherkoRemote.Connection
             Runtime.MessageCollector.AddMessage(MessageClass.DebugMsg, $"Connections loaded using {connectionLoader.GetType().Name}");
 
             if (masterPassword == null) return;
+            RootNodeInfo root = MasterPasswordGate.RootOf(newConnectionTreeModel);
+            if (MasterPasswordGate.HasPassword(root))
+            {
+                using SecureString password = root.PasswordString.ConvertToSecureString();
+                OptionPasswords.UseMasterPassword(password, Runtime.MessageCollector);
+            }
+
             if (copyWithoutMasterPassword != null) masterPassword.ShowProtected(list, copyWithoutMasterPassword);
             if (request.WasTyped || copyWithoutMasterPassword != null || _newMasterPassword != null)
             {

@@ -3803,6 +3803,18 @@ Jeśli go nie ustawisz, plik pozostanie bez zmian i nie zostanie otwarty.</value
   <data name="WindowsHelloWaiting" xml:space="preserve">
     <value>Potwierdź swoją tożsamość w Windows Hello.</value>
   </data>
+  <data name="OptionPasswordOnlyInMemory" xml:space="preserve">
+    <value>Hasło z opcji jest pamiętane tylko do zamknięcia programu. W wersji przenośnej chroni je hasło główne listy połączeń, więc najpierw otwórz listę z hasłem głównym i zapisz opcje ponownie.</value>
+  </data>
+  <data name="OptionPasswordsOfAnotherList" xml:space="preserve">
+    <value>Hasła w opcjach chroni hasło główne innej listy połączeń. Otwórz raz tamtą listę, aby używać ich także z tą, albo wpisz je w opcjach ponownie.</value>
+  </data>
+  <data name="DatabaseLoginNeeded" xml:space="preserve">
+    <value>Baza danych wymaga hasła swojego loginu.</value>
+  </data>
+  <data name="DatabaseLoginOf" xml:space="preserve">
+    <value>login {0}, {1}</value>
+  </data>
   <data name="PropertyDescriptionVNCRedirectClipboard" xml:space="preserve">
     <value>Wybierz Tak, aby wysyłać na serwer tekst skopiowany na tym komputerze. VNC go nie szyfruje. Opcja dotyczy tylko tego kierunku: tekst skopiowany na serwerze i tak zastępuje Twój schowek.</value>
   </data>
