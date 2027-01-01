@@ -106,7 +106,7 @@ public class DatabaseConnectionOptionsTests
     [TestCase("attestation.example")]
     [TestCase("file:///c:/x")]
     [TestCase("https://a.example/};Encrypt=no")]
-    [TestCase("https://user:secret@a.example/")]
+    [TestCase("https://someone@a.example/")]
     [TestCase("https://a.example/,x")]
     public void AnAddressThatIsNoneIsRefused(string url) =>
         Assert.That(() => SqlServer(new DatabaseConnectionOptions

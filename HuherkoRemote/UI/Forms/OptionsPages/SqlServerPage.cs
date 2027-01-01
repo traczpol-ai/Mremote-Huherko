@@ -154,7 +154,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
                 return;
 
             ConfirmEncryption();
-            DatabaseConnectionOptions options = ShownOptions;
+            DatabaseConnectionOptions options = ReadShownOptions();
             if (chkUseSQLServer.Checked && options.Problem(IsMySql, txtSQLServer.Text) is { } problem)
                 ShowMessage(problem);
 
@@ -188,7 +188,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
         };
 
         // The lists have the order of the enumerations.
-        private DatabaseConnectionOptions ShownOptions => new()
+        private DatabaseConnectionOptions ReadShownOptions() => new()
         {
             ConnectTimeout = (int)numSQLConnectTimeout.Value,
             CommandTimeout = (int)numSQLCommandTimeout.Value,
@@ -299,7 +299,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
             return settings.UseSQLServer != chkUseSQLServer.Checked
                 || settings.SQLReadOnly != chkSQLReadOnly.Checked
                 || settings.SQLTrustServerCertificate != chkSQLTrustServerCertificate.Checked
-                || DatabaseConnectionOptions.FromSettings() != ShownOptions
+                || DatabaseConnectionOptions.FromSettings() != ReadShownOptions()
                 || (settings.SQLServerType ?? string.Empty) != SelectedServerType
                 || (settings.SQLHost ?? string.Empty) != txtSQLServer.Text
                 || (settings.SQLDatabaseName ?? string.Empty) != txtSQLDatabaseName.Text
@@ -439,7 +439,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
         private async void btnTestConnection_Click(object sender, EventArgs e)
         {
             ConfirmEncryption();
-            DatabaseConnectionOptions options = ShownOptions;
+            DatabaseConnectionOptions options = ReadShownOptions();
             if (options.Problem(IsMySql, txtSQLServer.Text) is { } problem)
             {
                 ShowMessage(problem);
@@ -597,7 +597,7 @@ namespace HuherkoRemote.UI.Forms.OptionsPages
 
             ConfirmEncryption();
             // The administrator signs in with a login of the server, or with Windows authentication without a user name.
-            DatabaseConnectionOptions options = ShownOptions with { Authentication = DatabaseAuthentication.Default };
+            DatabaseConnectionOptions options = ReadShownOptions() with { Authentication = DatabaseAuthentication.Default };
             btnRunSetup.Enabled = false;
             try
             {
