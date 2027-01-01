@@ -68,6 +68,31 @@ public class SqlServerWireTests(string driver)
             Is.EqualTo(new FakeSqlServer.Login("użytkownik=x", "", "Huherko Remote", "baza ąę;}", readOnly)));
     }
 
+    // Only if the user chose it, and never together with a check of the certificate that nobody made.
+    [Test]
+    public void OptionalEncryptionIsNotAskedFor()
+    {
+        using FakeSqlServer server = new(IPAddress.Loopback);
+        using MSSqlDatabaseConnector connector = new($"127.0.0.1:{server.Port}", "db", "user", Password, false,
+            options: new DatabaseConnectionOptions { Encryption = DatabaseEncryption.Optional });
+
+        Assert.Catch(connector.Connect);
+
+        Assert.That(server.RequestedEncryption, Is.Not.EqualTo(1), server.Failure);
+    }
+
+    [Test]
+    public void TheNetworkProtocolIsPutInFrontOfTheServer()
+    {
+        using FakeSqlServer server = new(IPAddress.Loopback);
+        using MSSqlDatabaseConnector connector = new($"127.0.0.1:{server.Port}", "db", "user", Password, true,
+            options: new DatabaseConnectionOptions { NetworkProtocol = DatabaseNetworkProtocol.Tcp, Encryption = DatabaseEncryption.Mandatory });
+
+        Assert.Catch(connector.Connect);
+
+        Assert.That(server.ReceivedLogin?.User, Is.EqualTo("user"), server.Failure);
+    }
+
     [TestCase("127.0.0.1:{0}")]
     [TestCase("127.0.0.1,{0}")]
     [TestCase("tcp:127.0.0.1,{0}")]

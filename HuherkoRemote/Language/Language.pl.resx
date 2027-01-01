@@ -3830,6 +3830,38 @@ Jeśli go nie ustawisz, plik pozostanie bez zmian i nie zostanie otwarty.</value
   <data name="WindowsHelloWaiting" xml:space="preserve">
     <value>Potwierdź swoją tożsamość w Windows Hello.</value>
   </data>
+  <data name="ConnectionsFileChanged" xml:space="preserve">
+    <value>Plik {0} zmieniono poza Huherko Remote.</value>
+  </data>
+  <data name="ConnectionsFileChangedContent" xml:space="preserve">
+    <value>Nie zgadza się już z tym, co zapisano z Twoim hasłem głównym. Ktoś mógł wpisać inny serwer, który dostałby wtedy Twoje zapisane hasło.
+
+Jeśli plik zmieniono za Twoją wiedzą, przywrócono starszą kopię albo zapisała go wcześniejsza wersja, możesz mu zaufać. W przeciwnym razie otwórz go bez zaufania: wszystkie połączenia są na miejscu, ale przed użyciem każdego pojawi się pytanie. Nic nie zostanie usunięte.</value>
+  </data>
+  <data name="ConnectionsFileChangedImport" xml:space="preserve">
+    <value>Nie zgadza się już z tym, co zapisano z jego hasłem głównym. Ktoś mógł wpisać inny serwer, który dostałby wtedy zapisane hasło. Po imporcie nie da się już tego rozpoznać.</value>
+  </data>
+  <data name="ConnectionsFileImport" xml:space="preserve">
+    <value>Importuj mimo to</value>
+  </data>
+  <data name="ConnectionsFileAskEachTime" xml:space="preserve">
+    <value>Otwórz i pytaj przed każdym połączeniem</value>
+  </data>
+  <data name="ConnectionsFileTrust" xml:space="preserve">
+    <value>Zaufaj plikowi w obecnej postaci</value>
+  </data>
+  <data name="ConnectionFromChangedFileQuestion" xml:space="preserve">
+    <value>Użyć tego połączenia?</value>
+  </data>
+  <data name="ConnectionFromChangedFile" xml:space="preserve">
+    <value>Plik z połączeniem „{0}” zmieniono poza Huherko Remote. Sprawdź, dokąd trafi Twój login i co zostanie uruchomione:</value>
+  </data>
+  <data name="ConnectionFromChangedFileConnect" xml:space="preserve">
+    <value>Dane są poprawne, połącz</value>
+  </data>
+  <data name="ConnectionFromChangedFileRefused" xml:space="preserve">
+    <value>Połączenie anulowane: {0} pochodzi z pliku zmienionego poza Huherko Remote.</value>
+  </data>
   <data name="SshTunnelPortTaken" xml:space="preserve">
     <value>Połączenie z {0} przez tunel SSH {1} nie zostało otwarte, bo port lokalny {2} nie należy do tunelu. Tunel się zakończył albo portu używa inny program na tym komputerze. Nic nie wysłano. Spróbuj ponownie: za każdym razem wybierany jest inny port.</value>
   </data>
@@ -3838,5 +3870,165 @@ Jeśli go nie ustawisz, plik pozostanie bez zmian i nie zostanie otwarty.</value
   </data>
   <data name="RoyalTsDocumentTooCompressed" xml:space="preserve">
     <value>Dokument Royal TS „{0}” nie został zaimportowany. Jest skompresowany ponad {1}:1, co nie zdarza się w prawdziwym dokumencie, więc plik jest uszkodzony albo nie pochodzi z Royal TS.</value>
+  </data>
+  <data name="OptionPasswordOnlyInMemory" xml:space="preserve">
+    <value>Hasło z opcji jest pamiętane tylko do zamknięcia programu. W wersji przenośnej chroni je hasło główne listy połączeń, więc najpierw otwórz listę z hasłem głównym i zapisz opcje ponownie.</value>
+  </data>
+  <data name="OptionPasswordsOfAnotherList" xml:space="preserve">
+    <value>Hasła w opcjach chroni hasło główne innej listy połączeń. Otwórz raz tamtą listę, aby używać ich także z tą, albo wpisz je w opcjach ponownie.</value>
+  </data>
+  <data name="DatabaseLoginNeeded" xml:space="preserve">
+    <value>Baza danych wymaga hasła swojego loginu.</value>
+  </data>
+  <data name="DatabaseLoginOf" xml:space="preserve">
+    <value>login {0}, {1}</value>
+  </data>
+  <data name="PropertyDescriptionVNCRedirectClipboard" xml:space="preserve">
+    <value>Wybierz Tak, aby wysyłać na serwer tekst skopiowany na tym komputerze. VNC go nie szyfruje. Opcja dotyczy tylko tego kierunku: tekst skopiowany na serwerze i tak zastępuje Twój schowek.</value>
+  </data>
+  <data name="DatabaseSetupRun" xml:space="preserve">
+    <value>Wykonaj</value>
+  </data>
+  <data name="DatabaseSetupFieldsMissing" xml:space="preserve">
+    <value>Podaj serwer na pierwszej karcie, a tutaj nazwę bazy. Nowy użytkownik musi mieć też hasło.</value>
+  </data>
+  <data name="DatabaseSetupFailed" xml:space="preserve">
+    <value>Nie udało się przygotować lub sprawdzić bazy.</value>
+  </data>
+  <data name="DatabaseSetupNoTables" xml:space="preserve">
+    <value>W bazie nie ma jeszcze tabel Huherko Remote.</value>
+  </data>
+  <data name="DatabaseSetupComplete" xml:space="preserve">
+    <value>Tabele są kompletne. Wersja: {0}</value>
+  </data>
+  <data name="DatabaseSetupIncomplete" xml:space="preserve">
+    <value>Tabele nie są kompletne. Wersja: {0}. Brakuje: {1}</value>
+  </data>
+  <data name="DatabaseSetupDatabaseCreated" xml:space="preserve">
+    <value>Utworzono bazę {0}.</value>
+  </data>
+  <data name="DatabaseSetupDatabaseExists" xml:space="preserve">
+    <value>Baza {0} już istniała.</value>
+  </data>
+  <data name="DatabaseSetupTablesReady" xml:space="preserve">
+    <value>Tabele są gotowe.</value>
+  </data>
+  <data name="DatabaseSetupUserCreated" xml:space="preserve">
+    <value>Utworzono użytkownika {0} z uprawnieniami potrzebnymi programowi. Jest wpisany na pierwszej karcie. Zapisz opcje, aby go używać.</value>
+  </data>
+  <data name="DatabaseSetupUserExists" xml:space="preserve">
+    <value>Użytkownik {0} już istniał. Ma uprawnienia potrzebne programowi, a jego hasło nie zostało zmienione.</value>
+  </data>
+  <data name="SqlTimeoutHint" xml:space="preserve">
+    <value>0 = zwykły czas</value>
+  </data>
+  <data name="SqlPacketSizeHint" xml:space="preserve">
+    <value>0 = zwykły rozmiar. Inaczej od 512 do 32767. Wymaga sterownika Microsoft ODBC Driver 18.7 lub nowszego, starszy to pominie.</value>
+  </data>
+  <data name="SqlAlwaysEncryptedHint" xml:space="preserve">
+    <value>Dla kolumn zaszyfrowanych funkcją Always Encrypted. Klucz musi być w magazynie certyfikatów tego komputera.</value>
+  </data>
+  <data name="SqlEncryptionOptionalQuestion" xml:space="preserve">
+    <value>Przy ustawieniu „Optional” o szyfrowaniu połączenia decyduje serwer, a jego certyfikat nie jest sprawdzany. Ktoś w sieci mógłby wtedy odczytać listę albo podszyć się pod serwer.
+
+Użyć mimo to?</value>
+  </data>
+  <data name="SqlEncryptionOptionalWarning" xml:space="preserve">
+    <value>Szyfrowanie połączenia z bazą jest ustawione na „Optional”: połączenie może nie być szyfrowane, a certyfikat serwera nie jest sprawdzany.</value>
+  </data>
+  <data name="SqlStrictNeedsDriver18" xml:space="preserve">
+    <value>Szyfrowanie „Strict” wymaga sterownika Microsoft ODBC Driver 18 for SQL Server.</value>
+  </data>
+  <data name="SqlAttestationUrlInvalid" xml:space="preserve">
+    <value>Poświadczanie bezpiecznej enklawy wymaga adresu zaczynającego się od https:// lub http://.</value>
+  </data>
+  <data name="SqlSharedMemoryOnlyLocal" xml:space="preserve">
+    <value>MySQL używa pamięci współdzielonej tylko na tym komputerze. Wpisz localhost jako serwer albo wybierz inny protokół sieciowy.</value>
+  </data>
+  <data name="ConnectionProperties" xml:space="preserve">
+    <value>Właściwości połączenia</value>
+  </data>
+  <data name="ConnectionTimeoutSeconds" xml:space="preserve">
+    <value>Limit czasu połączenia (s):</value>
+  </data>
+  <data name="CreateTableStructure" xml:space="preserve">
+    <value>Utwórz bazę i tabele</value>
+  </data>
+  <data name="DatabaseName" xml:space="preserve">
+    <value>Nazwa bazy:</value>
+  </data>
+  <data name="DatabasePlatform" xml:space="preserve">
+    <value>Rodzaj bazy:</value>
+  </data>
+  <data name="DbAdminPassword" xml:space="preserve">
+    <value>Hasło administratora bazy:</value>
+  </data>
+  <data name="DbAdminUser" xml:space="preserve">
+    <value>Administrator bazy:</value>
+  </data>
+  <data name="DbUser" xml:space="preserve">
+    <value>Użytkownik bazy:</value>
+  </data>
+  <data name="DbUserPassword" xml:space="preserve">
+    <value>Hasło użytkownika bazy:</value>
+  </data>
+  <data name="EnableAlwaysEncrypted" xml:space="preserve">
+    <value>Włącz Always Encrypted:</value>
+  </data>
+  <data name="EnableMARS" xml:space="preserve">
+    <value>Włącz MARS:</value>
+  </data>
+  <data name="EnableSecureEnclaves" xml:space="preserve">
+    <value>Włącz bezpieczne enklawy:</value>
+  </data>
+  <data name="EnclaveAttestation" xml:space="preserve">
+    <value>Poświadczanie enklawy:</value>
+  </data>
+  <data name="EncryptionLabel" xml:space="preserve">
+    <value>Szyfrowanie:</value>
+  </data>
+  <data name="ExecutionTimeoutSeconds" xml:space="preserve">
+    <value>Limit czasu polecenia (s):</value>
+  </data>
+  <data name="HostNameInCertificate" xml:space="preserve">
+    <value>Nazwa serwera w certyfikacie:</value>
+  </data>
+  <data name="NetworkPacketSize" xml:space="preserve">
+    <value>Rozmiar pakietu (bajty):</value>
+  </data>
+  <data name="NetworkProtocol" xml:space="preserve">
+    <value>Protokół sieciowy:</value>
+  </data>
+  <data name="ServerAndCredentials" xml:space="preserve">
+    <value>Serwer i logowanie</value>
+  </data>
+  <data name="ServerNameOrIp" xml:space="preserve">
+    <value>Nazwa lub IP serwera:</value>
+  </data>
+  <data name="SqlAuthentication" xml:space="preserve">
+    <value>Uwierzytelnianie:</value>
+  </data>
+  <data name="TabSetup" xml:space="preserve">
+    <value>Przygotowanie</value>
+  </data>
+  <data name="UrlLabel" xml:space="preserve">
+    <value>Adres URL:</value>
+  </data>
+  <data name="VerifyTableStructure" xml:space="preserve">
+    <value>Sprawdź tabele</value>
+  </data>
+  <data name="TrustServerCertificate" xml:space="preserve">
+    <value>Ufaj certyfikatowi serwera:</value>
+  </data>
+  <data name="SqlTrustServerCertificateOption" xml:space="preserve">
+    <value>Przyjmij bez sprawdzania wystawcy i nazwy serwera</value>
+  </data>
+  <data name="ServerCertificateNotTrusted" xml:space="preserve">
+    <value>Certyfikat serwera nie jest zaufany. Użyj zaufanego certyfikatu albo zaznacz „Ufaj certyfikatowi serwera” na karcie Bezpieczeństwo (Zaawansowane).</value>
+  </data>
+  <data name="SqlOptionsNeedDriver" xml:space="preserve">
+    <value>Zainstalowany sterownik Microsoft ODBC {0} nie zna tych opcji: pominie je albo odrzuci połączenie. Wymagają co najmniej wersji:
+
+{1}</value>
   </data>
 </root>

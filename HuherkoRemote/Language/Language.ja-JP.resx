@@ -2962,9 +2962,6 @@ Huherko Remoteを終了してインストールを開始します</value>
   <data name="HostNameInCertificate" xml:space="preserve">
     <value>証明書のホスト名:</value>
   </data>
-  <data name="ProtocolLabel" xml:space="preserve">
-    <value>プロトコル:</value>
-  </data>
   <data name="EncryptionLabel" xml:space="preserve">
     <value>暗号化:</value>
   </data>
@@ -2991,9 +2988,6 @@ Huherko Remoteを終了してインストールを開始します</value>
   </data>
   <data name="VerifyTableStructure" xml:space="preserve">
     <value>テーブル構造を検証</value>
-  </data>
-  <data name="ChooseSchema" xml:space="preserve">
-    <value>スキーマを選択:</value>
   </data>
   <data name="DbAdminUser" xml:space="preserve">
     <value>DB 管理者ユーザー:</value>

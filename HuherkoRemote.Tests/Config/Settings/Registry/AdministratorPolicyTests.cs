@@ -144,6 +144,8 @@ public class AdministratorPolicyTests
         (string, object)[] none = [];
         (string, object)[] custom = [("UseCredentials", "custom")];
         (string, object)[] useDatabase = [("UseSQLServer", "true")];
+        (string, object)[] useEncryption = [.. useDatabase, ("SQLAlwaysEncrypted", "true")];
+        (string, object)[] useEnclaves = [.. useEncryption, ("SQLSecureEnclaves", "true")];
         (string, object)[] useProxy = [("UseProxyForUpdates", "true")];
         (string, object)[] useProxyLogin = [("UseProxyForUpdates", "true"), ("UseProxyAuthentication", "true")];
         string protectedPassword = OptionPasswords.ProtectForThisComputer(Password);
@@ -179,6 +181,18 @@ public class AdministratorPolicyTests
             database.Value("SQLPassword", protectedPassword, "SQLPass", "", Password, useDatabase, ("txtSQLPassword", Password)),
             .. database.YesNo("SQLReadOnly", "SQLReadOnly", "chkSQLReadOnly", useDatabase),
             .. database.YesNo("SQLTrustServerCertificate", "SQLTrustServerCertificate", "chkSQLTrustServerCertificate", useDatabase),
+            database.Value("SQLConnectTimeout", 5, "SQLConnectTimeout", 0, 5, useDatabase, ("numSQLConnectTimeout", 5)),
+            database.Value("SQLCommandTimeout", 60, "SQLCommandTimeout", 0, 60, useDatabase, ("numSQLCommandTimeout", 60)),
+            database.Value("SQLPacketSize", 8192, "SQLPacketSize", 0, 8192, useDatabase, ("numSQLPacketSize", 8192)),
+            database.Value("SQLNetworkProtocol", "Tcp", "SQLNetworkProtocol", "", "Tcp", useDatabase, ("cboSQLNetworkProtocol", "TCP/IP")),
+            database.Value("SQLEncryption", "Mandatory", "SQLEncryption", "", "Mandatory", useDatabase, ("cboSQLEncryption", "Mandatory")),
+            database.Value("SQLHostNameInCertificate", "db.example", "SQLHostNameInCertificate", "before", "db.example", useDatabase, ("txtSQLHostNameInCertificate", "db.example")),
+            .. database.YesNo("SQLMultipleActiveResultSets", "SQLMultipleActiveResultSets", "chkSQLMars", useDatabase),
+            .. database.YesNo("SQLAlwaysEncrypted", "SQLAlwaysEncrypted", "chkSQLAlwaysEncrypted", useDatabase),
+            .. database.YesNo("SQLSecureEnclaves", "SQLSecureEnclaves", "chkSQLSecureEnclaves", useEncryption),
+            database.Value("SQLAttestationProtocol", "AzureAttestation", "SQLAttestationProtocol", "", "AzureAttestation", useEnclaves, ("cboSQLAttestationProtocol", "Microsoft Azure Attestation")),
+            database.Value("SQLAttestationUrl", "https://attestation.example/", "SQLAttestationUrl", "", "https://attestation.example/", [.. useEnclaves, ("SQLAttestationProtocol", "AzureAttestation")], ("txtSQLAttestationUrl", "https://attestation.example/")),
+            database.Value("SQLAuthentication", "EntraInteractive", "SQLAuthentication", "", "EntraInteractive", useDatabase, ("txtSQLAuthType", "Microsoft Entra MFA")),
 
             .. appearance.YesNo("ShowDescriptionTooltipsInConTree", "ShowDescriptionTooltipsInTree", "chkShowDescriptionTooltipsInTree"),
             .. appearance.YesNo("ShowCompleteConFilePathInTitle", "ShowCompleteConsPathInTitle", "chkShowFullConnectionsFilePathInTitle"),

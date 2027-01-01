@@ -34,21 +34,8 @@ public class OptionsRoundTripTests
         ["radioButton1"] = "the only choice: a backup to a file",
         ["radioButton2"] = "disabled, never implemented: a backup to the database",
         ["chkUseSQLServer"] = "saving it opens the database; see SqlServerPageSaveTests",
-        ["huherkoComboBox4"] = "never implemented: network protocol",
-        ["numericUpDown1"] = "never implemented: network packet size",
-        ["numericUpDown2"] = "never implemented: connection timeout",
-        ["numericUpDown3"] = "never implemented: execution timeout",
-        ["huherkoTextBox5"] = "never implemented: host name in the certificate",
-        ["huherkoCheckBox2"] = "never implemented: MARS",
-        ["huherkoCheckBox3"] = "never implemented: Always Encrypted",
-        ["huherkoCheckBox4"] = "never implemented: secure enclaves",
-        ["huherkoComboBox2"] = "never implemented: encryption",
-        ["huherkoComboBox3"] = "never implemented: protocol of the attestation",
-        ["huherkoTextBox8"] = "never implemented: attestation of the enclave",
-        ["huherkoTextBox11"] = "never implemented: address of the attestation",
         ["DCMSetupRdBtnC"] = "a tool: sets up the database",
         ["DCMSetupRdBtnV"] = "a tool: sets up the database",
-        ["DCMSetupddschema"] = "a tool: sets up the database",
         ["DCMSetuptxtadmuser"] = "a tool: sets up the database",
         ["DCMSetuptxtadmpwd"] = "a tool: sets up the database",
         ["DCMSetuptxtdbname"] = "a tool: sets up the database",
@@ -64,8 +51,10 @@ public class OptionsRoundTripTests
         ["txtBackupNameFormat"] = "changed.{0}.{1:yyyyMMdd-HHmmssffff}.backup",
         ["txtCustomPuttyPath"] = @"C:\changed\putty.exe",
         ["txtCredentialsUserViaAPI"] = "42",
-        // The other types besides the one with a user name are not stored.
-        ["txtSQLAuthType"] = "Windows Authentication"
+        // Below the smallest size, another one is stored.
+        ["numSQLPacketSize"] = "8192",
+        // The first one after the default asks the user.
+        ["cboSQLEncryption"] = "Mandatory"
     };
 
     private OptionsPageHost _host;

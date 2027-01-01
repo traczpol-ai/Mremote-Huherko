@@ -2,6 +2,7 @@
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using HuherkoRemote.Connection;
 using HuherkoRemote.Tests.TestHelpers;
 using NUnit.Framework;
 
@@ -16,6 +17,15 @@ public class TestRunSetup
     public void EnableVisualStyles()
     {
         Application.EnableVisualStyles();
+    }
+
+    // A window would wait for an answer until the run is stopped.
+    [OneTimeSetUp]
+    public void AnswerNoQuestionsAboutChangedFiles()
+    {
+        ConnectionListTrust.AskForList = name => throw new InvalidOperationException($"The test did not expect that {name} was changed.");
+        ConnectionListTrust.AskForImport = ConnectionListTrust.AskForList;
+        ConnectionListTrust.AskForConnection = text => throw new InvalidOperationException($"The test did not expect a question: {text}");
     }
 
     // Records only: neither handler marks an exception as handled or observed.

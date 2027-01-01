@@ -85,6 +85,30 @@ namespace HuherkoRemote.Properties {
 
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string OptionPasswordKeys {
+            get {
+                return ((string)(this["OptionPasswordKeys"]));
+            }
+            set {
+                this["OptionPasswordKeys"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string MarkedConnectionFiles {
+            get {
+                return ((string)(this["MarkedConnectionFiles"]));
+            }
+            set {
+                this["MarkedConnectionFiles"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("True")]
         public bool UseWindowsHello {
             get {

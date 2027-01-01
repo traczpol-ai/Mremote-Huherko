@@ -37,6 +37,27 @@ Changing the master password
 Select the root node of the connection tree and set **Password protect** to *No*. The master password cannot be turned off, so Huherko
 Remote asks for another one instead. The list is saved with it. Earlier copies keep the old one.
 
+If the file was changed outside Huherko Remote
+==============================================
+The master password protects the passwords in a connections file, but the names of the servers in it can be read and changed, unless the whole
+file is encrypted (**Options â†’ Security**). Somebody who can write to the file could enter another server, which would then get your
+saved password. Huherko Remote therefore marks every file that it saves, and only the master password can make a valid mark.
+
+If the file no longer matches its mark, for example a server, an inherited setting, a credential source or an external tool, the program says so
+when it opens the file:
+
+- **Open it and ask before each connection:** All connections are there, and nothing is deleted. Before one is used, you see where your login
+  would go and what would be started. This stays so at the next start, also after the list was saved.
+- **Trust the file as it is now:** Right if you edited the file yourself, restored an older copy, or saved it with an earlier version. The file gets a
+  new mark.
+
+A file from the original program or an earlier version has no mark. It opens as before and gets one when it is saved. After that, an earlier copy in
+its place is asked about on this computer. On another computer, such a copy cannot be told from a file that never had a mark, so delete old copies
+on shared folders. Files that an administrator protects with DPAPI are marked too; earlier versions cannot open those any more.
+
+Lists in a database have no such mark. Each password there only works for its own connection, but whoever can change the table can enter another
+server. Give write access only to people you trust.
+
 Unlocking with Windows Hello
 ============================
 After you have typed the master password, Huherko Remote offers to use Windows Hello on this computer: your face, fingerprint or PIN
@@ -59,6 +80,19 @@ connections are not closed or disconnected. You can turn this off in **Options â
 This keeps others from using the program on your unlocked computer. It does not remove the passwords from the memory of the running program;
 exit it if you need that. A window of a full-screen remote desktop connection may stay visible, but cannot be used until you have
 unlocked the program.
+
+Passwords in the options
+========================
+The options hold passwords too: the login of the database, of the update proxy and of the default credentials. The installed edition protects
+them with DPAPI for your Windows account. The portable edition has no account to rely on, so there the master password protects them:
+
+- They are encrypted with a random key, and the key with the master password of the list that is open. Passwords from earlier versions, which
+  everybody could decrypt, are converted when you open a list.
+- With a database, Huherko Remote asks for the master password before it connects, because the login is protected by it. If the master password
+  was changed by somebody else in the meantime, cancel the question and type the password of the login.
+- If you work with several lists, open the other one in the same session once. From then on both master passwords open the passwords.
+- Without a master password, that is before a list is open, a password in the options is only kept until the program ends. A message says so.
+- Earlier versions cannot read these passwords. After going back to one, enter them again.
 
 User profiles and DPAPI
 =======================

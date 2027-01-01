@@ -123,6 +123,7 @@ namespace HuherkoRemote.Connection
         private ProtocolVNC.Colors _vncColors;
         private ProtocolVNC.SmartSizeMode _vncSmartSizeMode;
         private bool _vncViewOnly;
+        private bool _vncRedirectClipboard;
 
         #endregion
 
@@ -1169,6 +1170,17 @@ namespace HuherkoRemote.Connection
         {
             get => GetPropertyValue("VNCViewOnly", _vncViewOnly);
             set => SetField(ref _vncViewOnly, value, "VNCViewOnly");
+        }
+
+        [LocalizedAttributes.LocalizedCategory(nameof(Language.Redirect), 6),
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.Clipboard)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionVNCRedirectClipboard)),
+         TypeConverter(typeof(MiscTools.YesNoTypeConverter)),
+         AttributeUsedInProtocol(ProtocolType.VNC, ProtocolType.ARD)]
+        public bool VNCRedirectClipboard
+        {
+            get => GetPropertyValue("VNCRedirectClipboard", _vncRedirectClipboard);
+            set => SetField(ref _vncRedirectClipboard, value, "VNCRedirectClipboard");
         }
 
         #endregion

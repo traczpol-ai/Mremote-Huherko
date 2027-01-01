@@ -14,11 +14,11 @@ namespace HuherkoRemote.Config.DatabaseConnectors
     [SupportedOSPlatform("windows")]
     public class DatabaseConnectionTester
     {
-        public virtual async Task<ConnectionTestResult> TestConnectivity(string type, string server, string database, string username, string password, bool trustServerCertificate)
+        public virtual async Task<ConnectionTestResult> TestConnectivity(string type, string server, string database, string username, string password, bool trustServerCertificate, DatabaseConnectionOptions? options = null)
         {
             try
             {
-                using IDatabaseConnector dbConnector = DatabaseConnectorFactory.DatabaseConnector(type, server, database, username, password, trustServerCertificate);
+                using IDatabaseConnector dbConnector = DatabaseConnectorFactory.DatabaseConnector(type, server, database, username, password, trustServerCertificate, options: options);
                 await dbConnector.ConnectAsync();
                 return ConnectionTestResult.ConnectionSucceded;
             }

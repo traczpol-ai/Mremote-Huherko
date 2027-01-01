@@ -58,6 +58,48 @@ Server name or IP              Meaning
 ``[fe80::1]:1500``             the same with brackets
 ============================== ==============================================
 
+.. _sql_advanced_options:
+
+Advanced options
+================
+Behind "Advanced >>" on the page SQL Server of the options. Without a change there, the connection is the same as before. Every option also has a
+:doc:`policy for administrators <registry/sqlServer_settings>`.
+
+================================ ====================== ======= ========================================================
+Option                           Microsoft SQL Server   MySQL   Meaning
+================================ ====================== ======= ========================================================
+Authentication: Microsoft Entra  yes                    no      MFA, password, integrated, service principal (user name = client
+                                                                ID, password = secret) and managed identity (user name = its
+                                                                ID, empty for the one of the computer)
+Network protocol                 yes                    yes     TCP/IP, named pipes or shared memory. A prefix that is typed in front of
+                                                                the server, such as ``tcp:``, counts first. Only TCP/IP has a port.
+                                                                MySQL uses shared memory only on the same computer.
+Network packet size              driver 18.7 or later   no      512 to 32767 bytes, 0 = the usual size
+Connection, execution time-out   yes                    yes     seconds, 0 = the usual time
+Always Encrypted                 yes                    no      decrypts such columns with a key in the certificate store
+Secure enclaves, attestation     yes                    no      "None" needs driver 18.1. The other two need the address of the service.
+MARS                             yes                    no      several results on one connection, usually on
+Encryption                       yes                    yes     see below
+Host name in certificate         driver 18              no      the name in the certificate, if it is not the name of the server
+================================ ====================== ======= ========================================================
+
+Encryption
+----------
+- **<default>**: as described above, "Trust server certificate" decides about the certificate.
+- **Mandatory**: always encrypted. For MySQL, this is also so with "Trust server certificate".
+- **Strict**: encrypted from the first byte (TDS 8.0), for SQL Server 2022 and Azure SQL with driver 18. The certificate is always verified,
+  also with "Trust server certificate". For MySQL, it only means the latter.
+- **Optional**: the server decides, and the certificate is **not verified**. Huherko Remote asks before it uses this, and warns at every start.
+
+LocalDB is always opened without encryption.
+
+Setup
+-----
+"Verify table structure" compares the tables with those of this version and changes nothing. "Create table structure" creates the database and
+the tables if they are missing, and never deletes anything. The administrator signs in with a login of the server, or with Windows
+authentication if the user name is empty; this login is not saved. With a name and a password for a user, that user is created with
+the permissions to read, write and change the tables, and is filled in on the first tab. The password of a user who exists already is not changed.
+
 .. _sql_password_encryption:
 
 Encryption of the passwords

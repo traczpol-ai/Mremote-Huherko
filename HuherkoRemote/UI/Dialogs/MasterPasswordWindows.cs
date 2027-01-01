@@ -18,6 +18,9 @@ namespace HuherkoRemote.UI.Dialogs
     {
         public SecureString AskExisting(ConnectionListIdentity list) => MiscTools.PasswordDialog(list.Name, false).FirstOrDefault();
 
+        public SecureString AskDatabaseLogin(ConnectionListIdentity list, string user) =>
+            MiscTools.PasswordDialog(string.Format(Language.DatabaseLoginOf, user, list.Name), false).FirstOrDefault();
+
         public SecureString AskNew(ConnectionListIdentity list, bool isNewList)
         {
             TaskPrompt prompt = new(Language.MasterPasswordNeeded)

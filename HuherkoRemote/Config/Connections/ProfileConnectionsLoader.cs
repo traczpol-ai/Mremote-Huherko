@@ -1,8 +1,10 @@
 using System;
+using System.Linq;
 using System.Runtime.Versioning;
 using System.Security;
 using HuherkoRemote.Config.Serializers.ConnectionSerializers.Xml;
 using HuherkoRemote.Config.UserProfiles;
+using HuherkoRemote.Connection;
 using HuherkoRemote.Resources.Language;
 using HuherkoRemote.Security;
 using HuherkoRemote.Tools;
@@ -31,8 +33,10 @@ namespace HuherkoRemote.Config.Connections
                 return model;
             }
             // Not null: the caller would offer to create new connections, over the ones in the profile.
-            return new XmlConnectionsDeserializer(authenticationRequestor ?? PromptForPassword).Deserialize(serializedConnections)
+            ConnectionTreeModel connections = new XmlConnectionsDeserializer(authenticationRequestor ?? PromptForPassword).Deserialize(serializedConnections)
                 ?? throw new EncryptionException("The connections in the profile are protected with a password.");
+            ConnectionListTrust.Confirm(connections.RootNodes.OfType<RootNodeInfo>().First(), Language.Connections, null);
+            return connections;
         }
 
         // Named after the connections, so it is not mistaken for the prompt for the profile password.

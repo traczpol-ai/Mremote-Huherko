@@ -3513,9 +3513,6 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
   <data name="HostNameInCertificate" xml:space="preserve">
     <value>Host name in certificate:</value>
   </data>
-  <data name="ProtocolLabel" xml:space="preserve">
-    <value>Protocol:</value>
-  </data>
   <data name="EncryptionLabel" xml:space="preserve">
     <value>Encryption:</value>
   </data>
@@ -3542,9 +3539,6 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
   </data>
   <data name="VerifyTableStructure" xml:space="preserve">
     <value>Verify table structure</value>
-  </data>
-  <data name="ChooseSchema" xml:space="preserve">
-    <value>Choose schema:</value>
   </data>
   <data name="DbAdminUser" xml:space="preserve">
     <value>db admin User:</value>
@@ -4100,6 +4094,38 @@ If you do not set one, the file stays as it is and is not opened.</value>
   <data name="WindowsHelloWaiting" xml:space="preserve">
     <value>Confirm with Windows Hello that it is you.</value>
   </data>
+  <data name="ConnectionsFileChanged" xml:space="preserve">
+    <value>{0} was changed outside Huherko Remote.</value>
+  </data>
+  <data name="ConnectionsFileChangedContent" xml:space="preserve">
+    <value>It no longer matches what was saved with your master password. Somebody could have entered another server, which would then get your saved password.
+
+If you edited the file yourself, restored an older copy or saved it with an earlier version, you can trust it. Otherwise open it without trusting it: your connections are all there, but you are asked before each one is used. Nothing is deleted.</value>
+  </data>
+  <data name="ConnectionsFileChangedImport" xml:space="preserve">
+    <value>It no longer matches what was saved with its master password. Somebody could have entered another server, which would then get a saved password. After the import this cannot be told any more.</value>
+  </data>
+  <data name="ConnectionsFileImport" xml:space="preserve">
+    <value>Import it anyway</value>
+  </data>
+  <data name="ConnectionsFileAskEachTime" xml:space="preserve">
+    <value>Open it and ask before each connection</value>
+  </data>
+  <data name="ConnectionsFileTrust" xml:space="preserve">
+    <value>Trust the file as it is now</value>
+  </data>
+  <data name="ConnectionFromChangedFileQuestion" xml:space="preserve">
+    <value>Use this connection?</value>
+  </data>
+  <data name="ConnectionFromChangedFile" xml:space="preserve">
+    <value>The file with the connection "{0}" was changed outside Huherko Remote. Check where your login would be sent and what would be started:</value>
+  </data>
+  <data name="ConnectionFromChangedFileConnect" xml:space="preserve">
+    <value>The details are right, connect</value>
+  </data>
+  <data name="ConnectionFromChangedFileRefused" xml:space="preserve">
+    <value>Connection cancelled: {0} comes from a file that was changed outside Huherko Remote.</value>
+  </data>
   <data name="SshTunnelPortTaken" xml:space="preserve">
     <value>The connection to {0} through the SSH tunnel {1} was not opened, because the local port {2} does not belong to the tunnel. The tunnel has ended, or another program on this computer uses the port. Nothing was sent. Try again: another port is chosen each time.</value>
   </data>
@@ -4108,5 +4134,84 @@ If you do not set one, the file stays as it is and is not opened.</value>
   </data>
   <data name="RoyalTsDocumentTooCompressed" xml:space="preserve">
     <value>The Royal TS document "{0}" was not imported. It is compressed more than {1}:1, which no real document is, so the file is damaged or was not made by Royal TS.</value>
+  </data>
+  <data name="OptionPasswordOnlyInMemory" xml:space="preserve">
+    <value>The password in the options is only kept until the program ends. In the portable edition the master password of the connection list protects it, so open a list with a master password first and save the options again.</value>
+  </data>
+  <data name="OptionPasswordsOfAnotherList" xml:space="preserve">
+    <value>Passwords in the options are protected by the master password of another connection list. Open that list once to use them with this one too, or enter them again in the options.</value>
+  </data>
+  <data name="DatabaseLoginNeeded" xml:space="preserve">
+    <value>The database needs the password of its login.</value>
+  </data>
+  <data name="DatabaseLoginOf" xml:space="preserve">
+    <value>login {0} of {1}</value>
+  </data>
+  <data name="PropertyDescriptionVNCRedirectClipboard" xml:space="preserve">
+    <value>Select yes to send text that is copied on this computer to the server. VNC does not encrypt it. This option only covers that direction: text copied on the server replaces your clipboard in any case.</value>
+  </data>
+  <data name="DatabaseSetupRun" xml:space="preserve">
+    <value>Run</value>
+  </data>
+  <data name="DatabaseSetupFieldsMissing" xml:space="preserve">
+    <value>Enter the server on the first tab and the name of the database here. A new user also needs a password.</value>
+  </data>
+  <data name="DatabaseSetupFailed" xml:space="preserve">
+    <value>The database could not be set up or checked.</value>
+  </data>
+  <data name="DatabaseSetupNoTables" xml:space="preserve">
+    <value>The database has no tables of Huherko Remote yet.</value>
+  </data>
+  <data name="DatabaseSetupComplete" xml:space="preserve">
+    <value>The tables are complete. Version: {0}</value>
+  </data>
+  <data name="DatabaseSetupIncomplete" xml:space="preserve">
+    <value>The tables are not complete. Version: {0}. Missing: {1}</value>
+  </data>
+  <data name="DatabaseSetupDatabaseCreated" xml:space="preserve">
+    <value>The database {0} was created.</value>
+  </data>
+  <data name="DatabaseSetupDatabaseExists" xml:space="preserve">
+    <value>The database {0} was there already.</value>
+  </data>
+  <data name="DatabaseSetupTablesReady" xml:space="preserve">
+    <value>The tables are ready.</value>
+  </data>
+  <data name="DatabaseSetupUserCreated" xml:space="preserve">
+    <value>The user {0} was created with the permissions that the program needs. It is filled in on the first tab. Save the options to use it.</value>
+  </data>
+  <data name="DatabaseSetupUserExists" xml:space="preserve">
+    <value>The user {0} was there already. It has the permissions that the program needs, and its password was not changed.</value>
+  </data>
+  <data name="SqlTimeoutHint" xml:space="preserve">
+    <value>0 = the usual time</value>
+  </data>
+  <data name="SqlPacketSizeHint" xml:space="preserve">
+    <value>0 = the usual size. Otherwise 512 to 32767. Needs Microsoft ODBC Driver 18.7 or later, an earlier one ignores it.</value>
+  </data>
+  <data name="SqlAlwaysEncryptedHint" xml:space="preserve">
+    <value>For columns that were encrypted with Always Encrypted. The key has to be in the certificate store of this computer.</value>
+  </data>
+  <data name="SqlEncryptionOptionalQuestion" xml:space="preserve">
+    <value>With "Optional" the server decides whether the connection is encrypted, and its certificate is not checked. Somebody on the network could then read the list or pretend to be the server.
+
+Use it anyway?</value>
+  </data>
+  <data name="SqlEncryptionOptionalWarning" xml:space="preserve">
+    <value>The encryption of the database connection is set to "Optional": it may not be encrypted, and the certificate of the server is not checked.</value>
+  </data>
+  <data name="SqlStrictNeedsDriver18" xml:space="preserve">
+    <value>The encryption "Strict" needs Microsoft ODBC Driver 18 for SQL Server.</value>
+  </data>
+  <data name="SqlAttestationUrlInvalid" xml:space="preserve">
+    <value>The attestation of the secure enclave needs an address that begins with https:// or http://.</value>
+  </data>
+  <data name="SqlSharedMemoryOnlyLocal" xml:space="preserve">
+    <value>MySQL can use shared memory only on this computer. Enter localhost as the server, or choose another network protocol.</value>
+  </data>
+  <data name="SqlOptionsNeedDriver" xml:space="preserve">
+    <value>The installed Microsoft ODBC driver {0} does not know these options and ignores them or refuses the connection. They need at least this version:
+
+{1}</value>
   </data>
 </root>

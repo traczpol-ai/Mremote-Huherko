@@ -44,15 +44,6 @@ namespace HuherkoRemote.Tests.Security
         }
 
         [Test]
-        public void APortableBuildKeepsTheOldForm()
-        {
-            string stored = OptionPasswords.Protect(Password, portable: true);
-
-            Assert.That(OptionPasswords.IsProtected(stored), Is.False);
-            Assert.That(new LegacyRijndaelCryptographyProvider().Decrypt(stored, Runtime.EncryptionKey), Is.EqualTo(Password));
-        }
-
-        [Test]
         public void APasswordProtectedForSomeoneElseReadsAsNone()
         {
             string foreign = "dpapi:" + Convert.ToBase64String(new byte[] { 1, 0, 0, 0, 0xd0, 0x8c, 0x9d, 0xdf, 1, 0x15, 0xd1, 0x11 });

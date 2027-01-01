@@ -364,6 +364,9 @@ public sealed class PluginService
 
     public void ShowToolWindow(string pluginId, Connection.ConnectionInfo? connectionInfo = null)
     {
+        // The window gets the login of the connection.
+        if (!Connection.ConnectionListTrust.Allow(connectionInfo)) return;
+
         IToolWindowPlugin? plugin = FindToolWindowPlugin(pluginId);
 
         if (plugin == null)

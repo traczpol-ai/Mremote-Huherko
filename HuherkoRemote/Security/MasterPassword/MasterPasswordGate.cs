@@ -42,6 +42,32 @@ namespace HuherkoRemote.Security.MasterPassword
             new(windows, OptionsSecurityPage.Default.UseWindowsHello ? Hello : null, list, known);
 
         /// <summary>
+        /// In the portable edition, the master password of the list also protects the password of the database login, which is needed
+        /// before the list can say whether the master password is right.
+        /// </summary>
+        /// <returns>The master password that was typed, or null if it was not needed or is another one now.</returns>
+        /// <exception cref="MasterPasswordRequiredException">The user cancelled.</exception>
+        public SecureString UnlockDatabaseLogin(ConnectionListIdentity list)
+        {
+            const int attempts = 3;
+            string stored = OptionsDBsPage.Default.SQLPass;
+            string user = OptionsDBsPage.Default.SQLUser;
+            if (string.IsNullOrEmpty(user) || !OptionPasswords.IsLocked(stored)) return null;
+
+            for (int i = 0; i < attempts; i++)
+            {
+                if (windows.AskExisting(list) is not { Length: > 0 } typed) break;
+                if (OptionPasswords.Unlock(stored, typed)) return typed;
+            }
+
+            // Somebody else has changed the master password, or the program last had another list open.
+            if (windows.AskDatabaseLogin(list, user) is not { Length: > 0 } password)
+                throw new MasterPasswordRequiredException(Language.DatabaseLoginNeeded);
+            OptionPasswords.UseInThisSession(stored, password.ConvertToUnsecureString());
+            return null;
+        }
+
+        /// <summary>
         /// Whether the list may be saved. A file for which an administrator chose DPAPI has no master password, and does not use the
         /// default key either.
         /// </summary>
@@ -117,6 +143,8 @@ namespace HuherkoRemote.Security.MasterPassword
 
             // It would unlock the former one.
             Hello.Forget(list);
+            using (SecureString former = root.PasswordString.ConvertToSecureString())
+                OptionPasswords.ChangeMasterPassword(former, password);
             root.PasswordString = password.ConvertToUnsecureString();
         }
 

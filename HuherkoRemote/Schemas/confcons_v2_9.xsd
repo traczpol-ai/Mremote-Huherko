@@ -109,6 +109,7 @@
     <xs:attribute name="VNCColors" type="xs:string" use="required" />
     <xs:attribute name="VNCSmartSizeMode" type="xs:string" use="required" />
     <xs:attribute name="VNCViewOnly" type="xs:boolean" use="required" />
+    <xs:attribute name="VNCRedirectClipboard" type="xs:boolean" use="optional" />
     <xs:attribute name="RDGatewayUsageMethod" type="xs:string" use="required" />
     <xs:attribute name="RDGatewayHostname" type="xs:string" use="required" />
     <xs:attribute name="RDGatewayUseConnectionCredentials" type="xs:string" use="required" />
@@ -190,6 +191,7 @@
     <xs:attribute name="InheritVNCColors" type="xs:boolean" use="optional" />
     <xs:attribute name="InheritVNCSmartSizeMode" type="xs:boolean" use="optional" />
     <xs:attribute name="InheritVNCViewOnly" type="xs:boolean" use="optional" />
+    <xs:attribute name="InheritVNCRedirectClipboard" type="xs:boolean" use="optional" />
     <xs:attribute name="InheritRDGatewayUsageMethod" type="xs:boolean" use="optional" />
     <xs:attribute name="InheritRDGatewayHostname" type="xs:boolean" use="optional" />
     <xs:attribute name="InheritRDGatewayUseConnectionCredentials" type="xs:boolean" use="optional" />

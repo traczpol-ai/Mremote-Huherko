@@ -9,6 +9,12 @@ namespace HuherkoRemote.Security.MasterPassword
         /// <returns>Null if the user cancelled.</returns>
         SecureString AskExisting(ConnectionListIdentity list);
 
+        /// <summary>
+        /// The password of the login of the database is protected by another master password. Asks for the password of the login itself.
+        /// </summary>
+        /// <returns>Null if the user cancelled.</returns>
+        SecureString AskDatabaseLogin(ConnectionListIdentity list, string user);
+
         /// <summary>Says why the list needs a master password and asks for one.</summary>
         /// <param name="isNewList">There are no connections yet.</param>
         /// <returns>Null if the user does not want to set one.</returns>
