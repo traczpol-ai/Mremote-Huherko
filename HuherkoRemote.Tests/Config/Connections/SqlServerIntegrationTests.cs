@@ -725,13 +725,14 @@ public partial class SqlServerIntegrationTests(string driver)
 
     private static int DeadlockMessages() => Runtime.MessageCollector.Messages.Count(message => message.Text.Contains("after a deadlock"));
 
+    // CONVERT: a client that has a weaker lock of the table already waits for a stronger one.
     private void WaitUntilBlocked(Task task)
     {
         Stopwatch watch = Stopwatch.StartNew();
-        while ((int)Query($"SELECT COUNT(*) FROM sys.dm_tran_locks WHERE resource_database_id = DB_ID('{_database}') AND request_status = 'WAIT'") == 0)
+        while ((int)Query($"SELECT COUNT(*) FROM sys.dm_tran_locks WHERE resource_database_id = DB_ID('{_database}') AND request_status IN ('WAIT', 'CONVERT')") == 0)
         {
             Assert.That(task.IsFaulted, Is.False, () => task.Exception!.ToString());
-            Assert.That(watch.Elapsed, Is.LessThan(TimeSpan.FromSeconds(20)), "The action does not wait for the other client.");
+            Assert.That(watch.Elapsed, Is.LessThan(TimeSpan.FromSeconds(20)), () => $"The action does not wait for the other client, it is {task.Status}.");
             System.Threading.Thread.Sleep(50);
         }
     }

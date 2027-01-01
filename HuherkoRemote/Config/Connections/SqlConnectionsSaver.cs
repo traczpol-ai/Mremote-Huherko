@@ -80,6 +80,8 @@ namespace HuherkoRemote.Config.Connections
                     throw new InvalidOperationException(Language.ErrorLoginModeChanged);
                 bool isMarked = SqlPersonalLogins.IsMarked(dbConnector, null);
 
+                ConnectionListIdentity list = ConnectionListIdentity.ForDatabase();
+                SqlListMark.Mark mark = null;
                 ConnectionListLock.Run(dbConnector, transaction =>
                 {
                     if (SqlPersonalLogins.IsMarked(dbConnector, transaction) != isMarked)
@@ -116,9 +118,23 @@ namespace HuherkoRemote.Config.Connections
                     }
 
                     // Last, because other clients cannot even look for a table that is being truncated until the commit.
-                    metaDataRetriever.WriteDatabaseMetaData(rootTreeNode, dbConnector, cryptoProvider, transaction);
+                    mark = null;
+                    if (SqlListMark.IsPossible(cryptoProvider, key))
+                    {
+                        SqlListMark.Mark before = isSameKey ? SqlListMark.Read(storedProvider.Decrypt(current.Protected, key)) : null;
+                        mark = SqlListMark.Next(dbConnector, transaction, rootTreeNode.PersonalLoginsDatabaseId, before, rootTreeNode.DatabaseMark, list,
+                                                rootTreeNode.Content == ConnectionListContent.Changed);
+                    }
+
+                    metaDataRetriever.WriteDatabaseMetaData(rootTreeNode, dbConnector, cryptoProvider, transaction, mark == null ? "" : SqlListMark.Write(mark));
                     UpdateUpdatesTable(dbConnector, transaction);
                 });
+
+                if (mark != null)
+                {
+                    rootTreeNode.DatabaseMark = mark;
+                    SqlListMemory.Remember(list, mark.ListId, mark.Save);
+                }
             }
 
             Runtime.MessageCollector.AddMessage(MessageClass.DebugMsg, "Saved connections to database");

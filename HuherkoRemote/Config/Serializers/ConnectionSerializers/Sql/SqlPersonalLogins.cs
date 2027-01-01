@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Data.Common;
 using System.Globalization;
 using System.Runtime.Versioning;
+using System.Security;
 using HuherkoRemote.App;
 using HuherkoRemote.Config.Connections;
 using HuherkoRemote.Config.DatabaseConnectors;
@@ -58,8 +59,9 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
 
         /// <summary>From now on every user has logins of their own.</summary>
         /// <param name="deletePasswords">Whether to delete the passwords for everyone. They are copied within the database first.</param>
+        /// <param name="key">The master password, which the mark of the list needs</param>
         /// <returns>The name of the table with the copy, or null</returns>
-        public static string TurnOn(IDatabaseConnector connector, bool deletePasswords)
+        public static string TurnOn(IDatabaseConnector connector, bool deletePasswords, SecureString key = null)
         {
             bool isMySql = connector is MySqlDatabaseConnector;
             ThrowIfOtherVersion(connector);
@@ -70,13 +72,13 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
             if (backup != null && isMySql) Execute(connector, null, $"CREATE TABLE {backup} LIKE tblCons");
             try
             {
-                ConnectionListLock.Run(connector, transaction =>
+                ConnectionListLock.Run(connector, transaction => SqlListMark.KeepMark(connector, transaction, key, () => LoginMode(connector, transaction), () =>
                 {
                     if (backup != null) DeletePasswords(connector, transaction, backup, isMySql);
                     if (!ReadSettings(connector, transaction).ContainsKey(DatabaseId))
                         WriteSetting(connector, transaction, DatabaseId, Guid.NewGuid().ToString());
                     Write(connector, transaction, true);
-                });
+                }));
             }
             catch when (backup != null && isMySql)
             {
@@ -88,11 +90,20 @@ namespace HuherkoRemote.Config.Serializers.ConnectionSerializers.Sql
         }
 
         /// <summary>From now on the logins in the database are used by everyone again.</summary>
-        public static void TurnOff(IDatabaseConnector connector)
+        /// <param name="key">The master password, which the mark of the list needs</param>
+        public static void TurnOff(IDatabaseConnector connector, SecureString key = null)
         {
             ThrowIfOtherVersion(connector);
             CreateSettingsTable(connector, connector is MySqlDatabaseConnector);
-            ConnectionListLock.Run(connector, transaction => Write(connector, transaction, false));
+            ConnectionListLock.Run(connector, transaction => SqlListMark.KeepMark(connector, transaction, key,
+                () => LoginMode(connector, transaction), () => Write(connector, transaction, false)));
+        }
+
+        /// <summary>As <see cref="ReadDatabaseId"/>, under the lock. The table of the settings is there.</summary>
+        private static string LoginMode(IDatabaseConnector connector, DbTransaction transaction)
+        {
+            Dictionary<string, string> settings = ReadSettings(connector, transaction);
+            return IsMarked(connector, transaction) || settings.GetValueOrDefault(Logins) == Personal ? settings.GetValueOrDefault(DatabaseId) ?? "" : null;
         }
 
         /// <summary>The version is written, so a database of a later version would look like one of this version.</summary>

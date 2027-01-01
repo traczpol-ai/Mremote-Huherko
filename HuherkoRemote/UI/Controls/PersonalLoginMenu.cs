@@ -3,6 +3,7 @@
 
 using System;
 using System.Runtime.Versioning;
+using System.Security;
 using System.Windows.Forms;
 using HuherkoRemote.App;
 using HuherkoRemote.Config.DatabaseConnectors;
@@ -12,6 +13,7 @@ using HuherkoRemote.Credential.Personal;
 using HuherkoRemote.Properties;
 using HuherkoRemote.Resources.Language;
 using HuherkoRemote.Security;
+using HuherkoRemote.Security.MasterPassword;
 using HuherkoRemote.Tree.Root;
 using HuherkoRemote.UI.Dialogs;
 
@@ -96,8 +98,9 @@ namespace HuherkoRemote.UI.Controls
                 using (IDatabaseConnector connector = DatabaseConnectorFactory.DatabaseConnectorFromSettings())
                 {
                     connector.Connect();
-                    if (turnOn) backup = SqlPersonalLogins.TurnOn(connector, deletePasswords);
-                    else SqlPersonalLogins.TurnOff(connector);
+                    using SecureString key = MasterPasswordGate.RootOf(service.ConnectionTreeModel).PasswordString.ConvertToSecureString();
+                    if (turnOn) backup = SqlPersonalLogins.TurnOn(connector, deletePasswords, key);
+                    else SqlPersonalLogins.TurnOff(connector, key);
                 }
 
                 service.LoadConnections(true, false, "");

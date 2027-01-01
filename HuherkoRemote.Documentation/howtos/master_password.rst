@@ -55,8 +55,7 @@ A file from the original program or an earlier version has no mark. It opens as 
 its place is asked about on this computer. On another computer, such a copy cannot be told from a file that never had a mark, so delete old copies
 on shared folders. Files that an administrator protects with DPAPI are marked too; earlier versions cannot open those any more.
 
-Lists in a database have no such mark. Each password there only works for its own connection, but whoever can change the table can enter another
-server. Give write access only to people you trust.
+Lists in a database have such a mark as well, see :ref:`sql_list_mark`.
 
 Unlocking with Windows Hello
 ============================

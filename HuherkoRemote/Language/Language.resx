@@ -4461,4 +4461,32 @@ Use it anyway?</value>
 
 {1}</value>
   </data>
+  <data name="ConnectionsDatabaseChanged" xml:space="preserve">
+    <value>The connection list in the database was changed outside Huherko Remote: {0}</value>
+  </data>
+  <data name="ConnectionsDatabaseChangedContent" xml:space="preserve">
+    <value>It no longer matches what was saved with the master password. Somebody could have entered another server, which would then get your saved password.
+
+If you or your administrator changed the tables on purpose, you can trust the list. Otherwise open it without trusting it: the connections are all there, but you are asked before each one is used. Nothing is deleted.</value>
+  </data>
+  <data name="ConnectionsDatabaseOlder" xml:space="preserve">
+    <value>The connection list in the database is older than the one this computer has seen last: {0}</value>
+  </data>
+  <data name="ConnectionsDatabaseOlderContent" xml:space="preserve">
+    <value>It was saved with the master password, but at an earlier time. That is normal if your administrator restored a backup. Otherwise somebody could have brought back old servers, which would then get your saved password.
+
+Ask your administrator if you are not sure. You can open the list without trusting it: you are asked before each connection is used. Nothing is deleted.</value>
+  </data>
+  <data name="ConnectionsDatabaseTrust" xml:space="preserve">
+    <value>Trust the list as it is now</value>
+  </data>
+  <data name="ConnectionsListTrust" xml:space="preserve">
+    <value>Trust the whole list as it is now</value>
+  </data>
+  <data name="ConnectionFromChangedDatabase" xml:space="preserve">
+    <value>The connection "{0}" is in a database that was changed outside Huherko Remote or is an older copy. Check where your login would be sent and what would be started:</value>
+  </data>
+  <data name="ConnectionFromChangedDatabaseRefused" xml:space="preserve">
+    <value>Connection cancelled: {0} is in a database that was changed outside Huherko Remote or is an older copy.</value>
+  </data>
 </root>
