@@ -92,7 +92,7 @@ public class UserFieldsTests
         }
         else
         {
-            AeadCryptographyProvider provider = new();
+            using DerivedKeyCryptographyProvider provider = new(DerivedKeyCryptographyProvider.NewSalt());
             using SecureString key = root.PasswordString.ConvertToSecureString();
             string xml = new XmlConnectionsSerializer(provider, new XmlConnectionNodeSerializer30(provider, key, new SaveFilter())).Serialize(model);
             read = new XmlConnectionsDeserializer().Deserialize(xml);
