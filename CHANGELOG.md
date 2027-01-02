@@ -26,6 +26,7 @@ official mRemoteNG release. Development builds of it were called 1.78.3; this ve
 - the EC2 region of a connection had no effect before: the lookup always used eu-central-1. A connection with another region now uses that region. If its instance is in Frankfurt, choose eu-central-1
 - the connections of the last session open one after another, each in the panel it was in, so that only one window at a time asks for a login
 - PuTTY gets private keys from password vaults through a pipe that only its process can read, not through a temporary file
+- if a new version has no signature, the installed program shows it and opens the download page instead of installing it
 ### Fixed
 - fixed the CSV export and import losing settings of a connection: the ID of a secret in an external credential provider, the Vault settings, the EC2 instance and region, the own list of drives, the access token of the RD Gateway (only if passwords are exported), sound quality and idle timeout, and mixing up three inheritance settings. Files of earlier exports are read with the right columns
 - fixed RSA keys in PKCS#8 format (`BEGIN PRIVATE KEY`, `BEGIN ENCRYPTED PRIVATE KEY`) from Passwordstate and Secret Server not being converted for PuTTY, so that the sign-in with the key failed
@@ -113,11 +114,12 @@ official mRemoteNG release. Development builds of it were called 1.78.3; this ve
 - #2419: passwords are no longer selected for export at first, and the export asks before it writes them to a CSV file, where everybody can read them
 - a connection list in a database that was changed without its master password, or replaced by an older copy, is recognized. The list still opens, but no saved login is used and no tool is started before you have confirmed where it goes. The tables get version 3.3.5; earlier builds say that the master password of such a list is wrong, so update all users of a shared database together
 - two weeks after the encryption of a database was changed, or every user got logins of their own, the program reminds the users who may delete the remaining copy with the old passwords. All copies are behind Options > SQL Server > "Old copies with passwords...". Nothing is deleted without a confirmation
+- VNC: data from the server is checked more strictly. The library VncSharpCore is now built from its source code in this repository
 ### Removed
 - three fields of the advanced options of the SQL Server page that had no effect and no counterpart in the ODBC driver: "Microsoft Entra Default", the text box beside "Enclave attestation" and "Choose schema"
 ### Added
 - the advanced options of the SQL Server page work: time-outs, network protocol, packet size, encryption, host name in the certificate, MARS, Always Encrypted with secure enclaves, sign-in with Microsoft Entra, and a setup that checks or creates the database, its tables and a user. Every option has a policy for administrators
-- VNC connections have an option for sending the clipboard to the server. It is off for new connections; earlier connections go on sending it. Text copied on the server still replaces the clipboard
+- VNC connections have an option for sharing the clipboard, in both directions. It is off for new connections; earlier connections go on sharing it
 - View > Connection Search: a dockable window that lists the connections that match a text. It shows no logins, passwords or descriptions
 - #926: User Fields: fields of your own (Name=Value) that external tools use as variables. Databases get version 3.3.3 of the tables; earlier versions show such a list, but do not save to it
 - Options > Connections: show in the connection tree whether servers are available, by trying the port of each visible connection. Turned off by default; administrators can set it with ShowServerStatus

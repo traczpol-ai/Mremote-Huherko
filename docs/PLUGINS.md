@@ -59,7 +59,7 @@ Contains two plugins, which use the same code to connect:
 
 - Keep `HuherkoRemote.PluginContracts.dll` in the app's `Assemblies` directory so it resolves like the other runtime dependencies.
 - Apple Remote Desktop connections require the `HuherkoRemote.Plugins.ARD.dll` plugin. VNC remains built into the app.
-- The repository's `NuGet.Config` uses the checked-in `VncSharpCore.2.0.0.nupkg` local feed because this release is not published on NuGet.org.
+- `VncSharpCore`, the VNC client, is built from the folder of the same name. Its `README.md` says where the code comes from.
 - Plugins of your own belong in a separate folder set in Options > Plugins, or in `Plugins` under another file name. The installer leaves files that it did not install.
 - Do not keep plugin projects inside the main `HuherkoRemote.sln` unless you intentionally want the app solution to build them too.
 - The app project does not reference the plugin projects directly anymore; it loads them from the plugin folder at runtime.

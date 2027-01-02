@@ -286,5 +286,4 @@ InstallerProjects/Installer/Resources/License.rtf
 # Huherko Remote
 /.cr/personal/FavoritesList
 
-!packages/VncSharpCore.2.0.0.nupkg
 !/HuherkoRemote.Installer/WiX/packages/.gitkeep

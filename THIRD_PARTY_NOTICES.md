@@ -8,7 +8,7 @@ components (`components`). `README.txt` there names the license of the program a
 
 ## Packages
 
-The build takes these packages from nuget.org, and VncSharpCore from the folder `packages`. The license is the one that the
+The build takes these packages from nuget.org. The license is the one that the
 package declares, the copyright is the one in its description. The exact notices are in `Licenses\Packages`. The self-contained version
 also contains the .NET runtime (MIT, .NET Foundation and contributors), whose notices are in the same place. `Tools/Test-LicenseCompliance.ps1` checks this list in every build.
 
@@ -38,7 +38,6 @@ also contains the .NET runtime (MIT, .NET Foundation and contributors), whose no
 | System.Data.Odbc | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | System.IdentityModel.Tokens.Jwt | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet |
 | System.Management | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| VncSharpCore | GPL-2.0-only | The mRemoteNG Team, David Humphrey | https://github.com/mRemoteNG/VncSharpCore |
 | ZstdSharp.Port | MIT | Copyright Oleg Stepanischev 2026 | https://github.com/oleg-st/ZstdSharp |
 | zxcvbn-core | MIT | Copyright (c) 2012 Dropbox, Inc. Copyright (c) 2020-2021 Tony Richards | https://github.com/trichards57/zxcvbn-cs |
 
@@ -56,7 +55,8 @@ also contains the .NET runtime (MIT, .NET Foundation and contributors), whose no
 | Start program (apphost) of .NET, in `HuherkoRemote.exe` | MIT | .NET Foundation and contributors |
 | Windows SDK projection for .NET (Microsoft.Windows.SDK.NET.dll, WinRT.Runtime.dll), added by the .NET SDK | Windows SDK License Terms, https://aka.ms/WinSDKLicenseURL. Not free software, see R7 in `LICENSE_COMPLIANCE.md` | Microsoft Corporation |
 | ListViewTester of NUnitForms, only in the tests | BSD-3-Clause | 2003-2005 Luke T. Maxon |
-| zlib.NET in VncSharpCore | BSD-3-Clause | 2006-2007 ComponentAce |
+| VncSharpCore, changed, in the folder `VncSharpCore`. The original: https://github.com/mRemoteNG/VncSharpCore/tree/af4591bf06cc074ada499ffc5d6275128ab9694f | GPL, version 2 or later, see `components/VncSharpCore.txt` | 2008 David Humphrey; The mRemoteNG Team; contributors |
+| zlib.NET in VncSharpCore | BSD-3-Clause, see `components/zlib.NET.txt` | 2006-2007 ComponentAce |
 | Parts of the WiX Toolset 7.0.1 in the MSI installer: dialogs, texts, pictures and the custom action library of the extension Util. Unchanged source code: https://github.com/wixtoolset/wix/tree/642f1a0f7c857ffa4fc9fa3f9d1433aab895dd29 | Microsoft Reciprocal License, see `MS-RL.txt` | .NET Foundation and contributors |
 
 ## MIT License

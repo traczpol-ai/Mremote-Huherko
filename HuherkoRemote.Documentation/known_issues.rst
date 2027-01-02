@@ -124,11 +124,9 @@ or `UltraVNC <http://www.uvnc.com/>`_
 
 Text copied in a VNC session replaces the clipboard
 ===================================================
-Whether text that is copied on this computer is sent to the server is an option of every VNC connection: "Clipboard" in the group "Redirect".
-It is off for new connections. Connections from before the option existed go on as they were, with the clipboard sent to the server.
-
-The other direction cannot be turned off: when something is copied on the server, the server sends it and it replaces your clipboard. The VNC
-component writes it there itself. Do not rely on your clipboard while a session to a server is open that you do not trust.
+Whether the clipboard is shared with the server, in both directions, is an option of every VNC connection: "Clipboard" in the group
+"Redirect". It is off for new connections. Connections from before the option existed go on as they were, with a shared clipboard: text
+copied on the server replaces yours. Turn the option off for servers that you do not trust.
 
 The picture of a VNC session no longer changes
 ==============================================

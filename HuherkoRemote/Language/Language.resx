@@ -4522,7 +4522,7 @@ If you edited the file yourself, restored an older copy or saved it with an earl
     <value>login {0} of {1}</value>
   </data>
   <data name="PropertyDescriptionVNCRedirectClipboard" xml:space="preserve">
-    <value>Select yes to send text that is copied on this computer to the server. VNC does not encrypt it. This option only covers that direction: text copied on the server replaces your clipboard in any case.</value>
+    <value>Select yes to share the clipboard: text that is copied on this computer is sent to the server, and text copied on the server replaces your clipboard. VNC does not encrypt it.</value>
   </data>
   <data name="DatabaseSetupRun" xml:space="preserve">
     <value>Run</value>

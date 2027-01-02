@@ -21,7 +21,7 @@ Source code of this copy
 Huherko Remote:
   https://github.com/traczpol-ai/Mremote-Huherko/tree/{commit}
 
-VncSharpCore 2.0.0 (GPL):
+VncSharpCore (GPL 2 or later) with changes is part of it, in the folder VncSharpCore. The original:
   https://github.com/mRemoteNG/VncSharpCore/tree/af4591bf06cc074ada499ffc5d6275128ab9694f
 
 MySql.Data 26.10.0 (GPL 2 with the Universal FOSS Exception):

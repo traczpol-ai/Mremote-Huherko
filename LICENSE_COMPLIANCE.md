@@ -55,7 +55,7 @@ New files that were written for this project from the ground up are marked `GPL-
 | Whole work under the GPL | GPL 2 section 2 b | The binaries as a whole are under the GPL 2. Open for the self-contained version: R2 |
 | Show copyright and the missing warranty | GPL 2 section 2 c | Done in the About window |
 | License with every copy | GPL 2 section 1 | Done: folder `Licenses` in the MSI and ZIP files, checked by the build |
-| Source code for every binary | GPL 2 section 3 | `Licenses\README.txt` and the About window link the exact commit of this repository. The first also links the versions of VncSharpCore, MySql.Data, PuTTYNG and WiX. The build checks the commit and the versions of the GPL packages |
+| Source code for every binary | GPL 2 section 3 | `Licenses\README.txt` and the About window link the exact commit of this repository. The first also links the versions of MySql.Data, PuTTYNG and WiX, and the original of VncSharpCore, whose changed source code is in this repository. The build checks the commit and the versions of the GPL packages |
 | Notices of the components | MIT, BSD | Done: `THIRD_PARTY_NOTICES.md` and the folder `Licenses\Packages` with the license and notice files of every package, checked by the build |
 | No impression of an official version | Trademark law | The program, its files, folders, installer and plugins have names of their own. The old name is left only where it says where the program or its data comes from, or where a file format needs it. `Tools/Test-OriginalName.ps1` checks that in every build |
 | No use of names of others | Trademark law, BSD | The name and logo of mRemoteNG are used only to say where the program comes from. The trademark entry of Profi-KOM Ltd. was removed from the file properties, because that company did not make this version |
@@ -70,7 +70,7 @@ version and claims nothing about the code of others.
 | License | Components |
 |-|-|
 | MIT, BSD-3-Clause, public domain | Most packages, PuTTY, .NET runtime (with parts of others, see R2) |
-| GPL-2.0-only as declared | VncSharpCore |
+| GPL 2 or later | VncSharpCore, built from the folder `VncSharpCore` |
 | GPL-2.0-only with the Universal FOSS Exception | MySql.Data |
 | Microsoft Reciprocal License | WiX Toolset, only in the installer |
 
@@ -85,8 +85,8 @@ The Free Software Foundation [treats GPL 2 alone as incompatible with GPL 3](htt
 the only component under GPL 3 (or later), was replaced by controls of this project based on Windows Forms. The components under the GPL
 fit version 2:
 
-- VncSharpCore declares `GPL-2.0-only`. Its source files at the same commit (af4591b of mRemoteNG/VncSharpCore) say version 2 or any
-  later version, as do those of the original VncSharp. Both fit.
+- VncSharpCore was a package that declared `GPL-2.0-only`. It is built from its source code now (af4591b of mRemoteNG/VncSharpCore, with
+  changes that `VncSharpCore/README.md` lists). The source files say version 2 or any later version, as do those of the original VncSharp.
 - MySql.Data is under version 2 only, with the Universal FOSS Exception. Used on the terms of version 2, it needs no exception.
 
 ### R2. Apache License 2.0 (settled for the packages, open for the self-contained version)
@@ -135,7 +135,7 @@ Nobody built the file again to compare it.
 
 ### R6. Notices of change in every file
 GPL 2 asks for them in the changed files. mRemoteNG never had them. Git shows the author and date of every change, and `README.md`,
-`CHANGELOG.md` and `Licenses\README.txt` say that the program was changed. Whether that is enough was not checked by a lawyer.
+`CHANGELOG.md` and `Licenses\README.txt` say that the program was changed. The changed files of VncSharpCore have a notice at their top. Whether that is enough was not checked by a lawyer.
 
 ### R7. Windows SDK projection for .NET (open)
 Because of the target framework `net11.0-windows10.0.26100.0`, the .NET SDK adds `Microsoft.Windows.SDK.NET.dll` and `WinRT.Runtime.dll`

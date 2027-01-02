@@ -82,6 +82,15 @@
       "in": "tests"
     },
     {
+      "notice": "VncSharpCore",
+      "in": "application",
+      "name": "VncSharpCore",
+      "license": { "id": "GPL-2.0-or-later" },
+      "description": "Source code, changed, in the folder VncSharpCore",
+      "source": "https://github.com/mRemoteNG/VncSharpCore/tree/af4591bf06cc074ada499ffc5d6275128ab9694f",
+      "files": ["VncSharpCore.dll"]
+    },
+    {
       "notice": "zlib.NET",
       "in": "application",
       "name": "zlib.NET",

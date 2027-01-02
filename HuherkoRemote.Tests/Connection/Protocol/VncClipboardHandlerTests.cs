@@ -68,6 +68,18 @@ public class VncClipboardHandlerTests
         WaitForTheEndOfClose();
     }
 
+    [TestCase(true)]
+    [TestCase(false)]
+    public void TheOptionAlsoCoversTheClipboardOfTheServer(bool isShared)
+    {
+        _protocol.InterfaceControl.Info.VNCRedirectClipboard = isShared;
+
+        Assert.That(_protocol.Initialize(), Is.True);
+
+        var desktop = (VncSharpCore.RemoteDesktop)typeof(ProtocolVNC).GetProperty("Control", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(_protocol);
+        Assert.That(desktop.AcceptServerClipboard, Is.EqualTo(isShared));
+    }
+
     [Test]
     public void AConnectionThatDoesNotShareTheClipboardDoesNotFollowIt()
     {

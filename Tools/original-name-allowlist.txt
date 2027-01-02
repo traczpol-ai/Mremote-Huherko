@@ -26,6 +26,7 @@ Tools/Test-LicenseCompliance.ps1 | 'mRemoteNG'|mRemoteNG Dev Team|/Mremote-Huher
 # Guides for people who come from mRemoteNG
 README.md | mRemote(NG)?|mremoteng | Origin and takeover of the data
 MIGRATION.md | .* | Old and new names
+VncSharpCore/VncSharpCore.csproj | The mRemoteNG Team | Copyright
 CONTRIBUTING.md | mRemoteNG | Difference between the projects
 docs/release-notes/* | mRemoteNG | Origin and takeover of the data
 docs/CODE_SIGNING.md | zmieniony mRemoteNG | Origin, for the service that signs
