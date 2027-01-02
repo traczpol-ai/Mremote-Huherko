@@ -26,6 +26,7 @@ official mRemoteNG release. Development builds of it were called 1.78.3; this ve
 - the EC2 region of a connection had no effect before: the lookup always used eu-central-1. A connection with another region now uses that region. If its instance is in Frankfurt, choose eu-central-1
 - the connections of the last session open one after another, each in the panel it was in, so that only one window at a time asks for a login
 - PuTTY gets private keys from password vaults through a pipe that only its process can read, not through a temporary file
+- if a new version has no signature, the installed program shows it and opens the download page instead of installing it
 ### Fixed
 - fixed the CSV export and import losing settings of a connection: the ID of a secret in an external credential provider, the Vault settings, the EC2 instance and region, the own list of drives, the access token of the RD Gateway (only if passwords are exported), sound quality and idle timeout, and mixing up three inheritance settings. Files of earlier exports are read with the right columns
 - fixed RSA keys in PKCS#8 format (`BEGIN PRIVATE KEY`, `BEGIN ENCRYPTED PRIVATE KEY`) from Passwordstate and Secret Server not being converted for PuTTY, so that the sign-in with the key failed
