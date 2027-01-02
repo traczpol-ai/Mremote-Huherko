@@ -21,6 +21,9 @@
     </PackageReference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="..\HuherkoRemote.Tests\TestHelpers\SshKeyFiles.cs" Link="Support\SshKeyFiles.cs" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\HuherkoRemote.PluginContracts\HuherkoRemote.PluginContracts.csproj" />
     <ProjectReference Include="..\HuherkoRemote.Plugins.SshTransfer\HuherkoRemote.Plugins.SshTransfer.csproj" />
   </ItemGroup>

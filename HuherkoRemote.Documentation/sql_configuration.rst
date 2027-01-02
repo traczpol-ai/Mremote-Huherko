@@ -160,6 +160,8 @@ Before the change, the tables are copied within the database to ``tblCons_backup
 the copies still have the old encryption.** Delete them as soon as everybody can work with the list: with "Password encryption..." in the
 options, or with ``DROP TABLE``. Backups of the whole database that were made earlier contain the old encryption as well.
 
+See also :ref:`sql_old_copies`.
+
 To go back, close Huherko Remote on all computers and run this with the names of your copies. Passwords that were changed since then get their
 old values, and connections that were added since then lose theirs.
 
@@ -187,6 +189,25 @@ MySQL::
 
 The list then has the encryption of earlier versions again. Earlier versions of Huherko Remote can read it, but not save it, because the
 tables have a version that they do not know.
+
+.. _sql_old_copies:
+
+Old copies with passwords
+=========================
+Two changes leave a copy in the database: the stronger encryption of the passwords (``tblCons_backup_<time>`` and ``tblRoot_backup_<time>``)
+and logins for every user with the shared passwords deleted (``tblCons_shared_<time>``). The time is in UTC.
+
+Two weeks after a copy was made, Huherko Remote reminds the users who may delete it, if the list does without it. It waits until nobody is typing
+and no other question is open. You can delete the copy, be reminded again after a week, or never be reminded of this copy. Nothing is ever deleted
+without your confirmation.
+
+All copies are also behind Tools - Options - SQL Server - "Old copies with passwords...". Only tables with exactly these names are shown.
+
+- Deleting a copy **cannot be undone**. The change it was made for cannot be reverted any more.
+- Backups of the database still contain the copy.
+- Change the passwords on the servers as well. Everyone who could read the database may have the old ones.
+- To delete a copy, the user of the database needs the permission to delete tables (``ALTER`` on the schema ``dbo``, or ``DROP`` in MySQL). In MySQL,
+  a user who has it only from a role is not reminded, but can use the button.
 
 Steps to configure your SQL Server
 ==================================
@@ -246,7 +267,7 @@ When you turn this on, you choose what happens to the passwords that are in the 
 - **Keep them.** They are not used any more, but stay in the database, and everyone with access to it can still read them. They are used
   again if the setting is changed back.
 - **Delete them.** Before that, the list is copied within the database to the table ``tblCons_shared_<time>``. Delete this table when you no
-  longer need it. The user names stay in the list and are suggested to the users.
+  longer need it, see :ref:`sql_old_copies`. The user names stay in the list and are suggested to the users.
 
 In both cases, change the passwords on the servers as well: everyone who could open the list may know them.
 

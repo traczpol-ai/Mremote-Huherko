@@ -11,9 +11,9 @@ using HuherkoRemote.Messages;
 namespace HuherkoRemote.Connection.Protocol
 {
     /// <summary>
-    /// The files that hand a private key from a password vault to PuTTY. Each is deleted once PuTTY has started; what a
-    /// crash leaves behind is deleted at the next start. The name of a file begins with the process that wrote it, so that
-    /// another running instance keeps its files.
+    /// Deletes the files with which earlier versions handed a private key from a password vault to PuTTY, and which a crash
+    /// has left behind. Now <see cref="PuttyKeyPipe"/> does that without a file. The name of a file begins with the process
+    /// that wrote it, so that a running instance of an earlier version keeps its files.
     /// </summary>
     [SupportedOSPlatform("windows")]
     internal static class TemporaryKeyFile
@@ -21,26 +21,6 @@ namespace HuherkoRemote.Connection.Protocol
         private static readonly TimeSpan EarlierFileAge = TimeSpan.FromDays(1);
 
         internal static string Folder => Path.Combine(Path.GetTempPath(), "HuherkoRemote_Keys");
-
-        internal static string Write(string privateKey) => Write(Folder, privateKey);
-
-        internal static string Write(string folder, string privateKey)
-        {
-            Directory.CreateDirectory(folder);
-            string path = Path.Combine(folder, $"{Environment.ProcessId}-{Guid.NewGuid():N}.ppk");
-            try
-            {
-                using (StreamWriter writer = new(new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.None)))
-                    writer.Write(privateKey);
-                File.SetAttributes(path, FileAttributes.Temporary);
-                return path;
-            }
-            catch
-            {
-                File.Delete(path);
-                throw;
-            }
-        }
 
         internal static void DeleteLeftovers()
         {

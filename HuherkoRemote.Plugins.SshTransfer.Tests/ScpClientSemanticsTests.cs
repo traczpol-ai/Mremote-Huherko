@@ -56,7 +56,7 @@ public class ScpClientSemanticsTests
     [TestCase("/tmp/a\nid", "'/tmp/a\nid'")]
     public void TheRemotePathIsQuotedForTheShellOfTheServer(string path, string quoted)
     {
-        using ScpClient client = SecureTransferService.CreateScpClient("127.0.0.1", 22, "synthetic", "synthetic");
+        using ScpClient client = SecureTransferService.CreateScpClient(new PasswordConnectionInfo("127.0.0.1", 22, "synthetic", "synthetic"));
 
         Assert.That(client.RemotePathTransformation.Transform(path), Is.EqualTo(quoted));
     }
@@ -64,7 +64,7 @@ public class ScpClientSemanticsTests
     [Test]
     public void ASingleQuoteDoesNotEndTheQuotedRemotePath()
     {
-        using ScpClient client = SecureTransferService.CreateScpClient("127.0.0.1", 22, "synthetic", "synthetic");
+        using ScpClient client = SecureTransferService.CreateScpClient(new PasswordConnectionInfo("127.0.0.1", 22, "synthetic", "synthetic"));
 
         Assert.That(client.RemotePathTransformation.Transform("/tmp/a';id;'"), Is.EqualTo("'/tmp/a'\"'\"';id;'\"'\""));
     }

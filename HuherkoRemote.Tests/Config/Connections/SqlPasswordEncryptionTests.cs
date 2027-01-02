@@ -68,11 +68,11 @@ public class MySqlEncryptionTests : SqlPasswordEncryptionTests
 /// <see cref="SqlServerIntegrationTests"/> and <see cref="MySqlIntegrationTests"/> for how to run them.
 /// </summary>
 [NonParallelizable]
-public abstract class SqlPasswordEncryptionTests
+public abstract partial class SqlPasswordEncryptionTests
 {
     private const string MasterPassword = "Główne hasło";
     private static readonly string[] SettingNames =
-        ["SQLServerType", "SQLHost", "SQLDatabaseName", "SQLUser", "SQLPass", "SQLReadOnly", "SQLTrustServerCertificate", "SQLEarlierEncryptionKeptFor"];
+        ["SQLServerType", "SQLHost", "SQLDatabaseName", "SQLUser", "SQLPass", "SQLReadOnly", "SQLTrustServerCertificate", "SQLEarlierEncryptionKeptFor", "SQLOldCopyReminders"];
 
     private readonly Dictionary<string, object> _settings = [];
     private string _database;
@@ -104,6 +104,7 @@ public abstract class SqlPasswordEncryptionTests
         settings.SQLReadOnly = false;
         settings.SQLTrustServerCertificate = true;
         settings.SQLEarlierEncryptionKeptFor = "";
+        settings.SQLOldCopyReminders = "";
         Execute($"CREATE DATABASE {_database}");
         settings.SQLDatabaseName = _database;
     }

@@ -8,8 +8,8 @@ SFTP Files shows the files of an SSH server and lets you download, upload, renam
 ``HuherkoRemote.Plugins.SshTransfer.dll``, comes with Huherko Remote and can be turned off under
 :menuselection:`File --> Options --> Plugins`.
 
-It needs an SSH server with the SFTP subsystem that accepts a password. Private keys, SSH agents and
-keyboard-interactive authentication are not supported. The server is checked as described in
+It needs an SSH server with the SFTP subsystem that accepts a password or a private key, see :ref:`ssh_transfer_keys`.
+Keyboard-interactive authentication is not supported. The server is checked as described in
 :ref:`ssh_file_transfer`, and the saved host keys are the same.
 
 Opening
@@ -21,8 +21,8 @@ Opening
   connection with an SSH tunnel: open the connection first.
 - :menuselection:`Tools --> SFTP Files` opens the window without filling in anything.
 
-Host, port, user and password are taken from the connection. In a list where every user has a login of their own, the
-remembered login is used. If nothing is missing, the connection is made at once; otherwise fill in the fields and
+Host, port, user, password and private key are taken from the connection, also if they are in a password vault. In a list
+where every user has a login of their own, the remembered login is used. If nothing is missing, the connection is made at once; otherwise fill in the fields and
 select **Connect**. There is one window, which shows one server at a time.
 
 Working with files

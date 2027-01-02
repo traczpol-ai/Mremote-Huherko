@@ -3,9 +3,11 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using HuherkoRemote.PluginContracts;
 using HuherkoRemote.Plugins.SshTransfer.Browser;
+using HuherkoRemote.Plugins.SshTransfer.Login;
 using HuherkoRemote.Plugins.SshTransfer.Tests.Support;
 using NUnit.Framework;
 
@@ -94,7 +96,7 @@ public class SftpBrowserControlTests
 
         BrowserLogin login = _logins.Single();
         Assert.That(login.Endpoint.ToString(), Is.EqualTo("server.example.com:2222"));
-        Assert.That((login.User, login.Password), Is.EqualTo((Synthetic.User, Synthetic.Password)));
+        Assert.That((login.Login.User, login.Login.Password, login.Login.Key), Is.EqualTo((Synthetic.User, Synthetic.Password, (LoginKey)null)));
         Assert.That(login.ToString(), Does.Not.Contain(Synthetic.Password));
         Assert.That(Shown(), Is.EqualTo(new[] { "data/", "a.txt", "b.txt" }));
         Assert.That(_messages.All, Is.Empty);
@@ -109,6 +111,69 @@ public class SftpBrowserControlTests
 
         Assert.That(_logins, Is.Empty);
     }
+
+    private static LoginConnection VaultConnection(Task<PluginSshLogin> login) => new() { Hostname = "server.example.com", Port = 2222, Username = "of the connection", Login = login };
+
+    [Test]
+    public void TheLoginOfAVaultIsReadAndUsed()
+    {
+        TaskCompletionSource<PluginSshLogin> vault = new();
+        byte[] key = [1, 2, 3];
+        LoginConnection connection = VaultConnection(vault.Task);
+
+        _control.Open(connection);
+        Assert.That(_control.IsBusy, Is.True);
+        Assert.That(_logins, Is.Empty);
+        vault.SetResult(new PluginSshLogin { IsFromVault = true, Username = "anna", PrivateKey = key, KeyFile = "settings.ppk" });
+        Wait(() => _logins.Count > 0);
+        Wait();
+
+        SshLogin login = _logins.Single().Login;
+        Assert.That((login.User, login.Password, login.UseAgent), Is.EqualTo(("anna", "", true)));
+        Assert.That(login.Key.Content, Is.EqualTo(new byte[] { 1, 2, 3 }));
+        Assert.That(key, Is.All.Zero);
+        Assert.That(Shown(), Is.Not.Empty);
+
+        _control.Open(connection);
+        Assert.That(_control.IsBusy, Is.False, "it is open already");
+    }
+
+    [Test]
+    public void TheLoginOfAVaultIsNotSentToAnotherServer()
+    {
+        _control.Open(VaultConnection(Task.FromResult(new PluginSshLogin { IsFromVault = true, Password = "made-up", PrivateKey = [1] })));
+        TextBox host = Descendants(_control).OfType<TextBox>().Single(box => box.AccessibleName == "Host");
+        Assert.That(_control.Login.HasKey, Is.True);
+
+        host.Text = "other.example.com";
+
+        Assert.That(_control.Login.HasKey, Is.False);
+        Assert.That(_control.Login.GetLogin().Password, Is.Empty);
+        Assert.That(_logins, Is.Empty, "without a user name nothing is connected");
+    }
+
+    [Test]
+    public void ARefusedOrFailedVaultConnectsNothing([Values] bool failed)
+    {
+        _control.Open(VaultConnection(failed ? Task.FromException<PluginSshLogin>(new InvalidOperationException("made-up failure")) : Task.FromResult<PluginSshLogin>(null)));
+        Wait();
+
+        Assert.That(_logins, Is.Empty);
+        Assert.That(_messages.Errors.Select(message => message.Text), failed ? Has.One.Contains("made-up failure") : Is.Empty);
+    }
+
+    [Test]
+    public void TheKeyFileOfTheSettingsIsUsed()
+    {
+        _control.Open(VaultConnection(Task.FromResult(new PluginSshLogin { KeyFile = @"C:\keys\made up.ppk", UseAgent = false })));
+        Wait();
+
+        SshLogin login = _logins.Single().Login;
+        Assert.That((login.User, login.Key.Path, login.Key.Name, login.UseAgent), Is.EqualTo(("of the connection", @"C:\keys\made up.ppk", "made up.ppk", false)));
+    }
+
+    private static IEnumerable<Control> Descendants(Control parent) =>
+        parent.Controls.Cast<Control>().SelectMany(child => Descendants(child).Prepend(child));
 
     [Test]
     public void AnotherConnectionClosesTheFirst()
@@ -303,7 +368,14 @@ public class SftpBrowserControlTests
         Assert.That(second, Is.Not.SameAs(first));
     }
 
-    private sealed class FakeConnection : IPluginConnection
+    private sealed class LoginConnection : FakeConnection, ISshLoginProvider
+    {
+        public Task<PluginSshLogin> Login { get; init; }
+
+        public Task<PluginSshLogin> ReadSshLoginAsync() => Login;
+    }
+
+    private class FakeConnection : IPluginConnection
     {
         public string Hostname { get; set; } = string.Empty;
 

@@ -43,7 +43,7 @@ public class SftpBrowserRealServerTests
 
         HostEndpoint endpoint = TestData.Endpoint(host, port);
         HostKeyConnector connector = new(new MemoryHostKeyStore(), new RecordingPrompt(HostKeyDecision.Trust), _ => { });
-        _client = connector.Connect(endpoint, () => SecureTransferService.CreateSftpClient(endpoint, user, password));
+        _client = connector.Connect(endpoint, () => SecureTransferService.CreateSftpClient(new PasswordConnectionInfo(host, port, user, password)));
         _files = new SshNetRemoteFiles(_client, message => TestContext.Progress.WriteLine(message));
         _temp = new TemporaryDirectory();
         RemoteListing start = _files.List(directory, CancellationToken.None);

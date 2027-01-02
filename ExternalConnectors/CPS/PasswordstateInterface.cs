@@ -1,9 +1,4 @@
 ﻿using Microsoft.Win32;
-using Org.BouncyCastle.Crypto;
-using Org.BouncyCastle.Crypto.Parameters;
-using Org.BouncyCastle.OpenSsl;
-using Org.BouncyCastle.Security;
-using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
@@ -198,14 +193,13 @@ public class PasswordstateInterface
         return ReadFirstSecret(json);
     }
 
-    private static void FetchSecret(int secretID, out string secretUsername, out string secretPassword, out string secretDomain, out string privatekey)
+    private static void FetchSecret(int secretID, out string secretUsername, out string secretPassword, out string secretDomain, out VaultPrivateKey? privatekey)
     {
         // clear return variables
         secretDomain = "";
         secretUsername = "";
         secretPassword = "";
-        privatekey = "";
-        string privatekeypassphrase = "";
+        privatekey = null;
         JsonNode? element = null;
 
         if (CPSConnectionData.ssSSO)
@@ -225,87 +219,12 @@ public class PasswordstateInterface
         var pw = element["Password"];
         if (pw != null) secretPassword = pw.ToString();
 
-        var privkey = element["GenericField1"];
-        if (privkey != null) privatekey = privkey.ToString();
-
-        var phrase = element["GenericField3"];
-        if (phrase != null) privatekeypassphrase = phrase.ToString();
-
-        // need to decode the private key?
-        if (!string.IsNullOrEmpty(privatekeypassphrase))
-        {
-            try
-            {
-                var key = DecodePrivateKey(privatekey, privatekeypassphrase);
-                privatekey = key;
-            }
-            catch(Exception)
-            {
-
-            }
-        }
-
-        // conversion to putty format necessary?
-        if (!string.IsNullOrEmpty(privatekey) && !privatekey.StartsWith("PuTTY-User-Key-File-2"))
-        {
-            try
-            {
-                RSACryptoServiceProvider key = ImportPrivateKey(privatekey);
-                privatekey = PuttyKeyFileGenerator.ToPuttyPrivateKey(key);
-            }
-            catch (Exception)
-            {
-
-            }
-        }
+        privatekey = VaultPrivateKey.From(element["GenericField1"]?.ToString(), element["GenericField3"]?.ToString());
     }
-
-    #region PUTTY KEY HANDLING
-    // decode rsa private key with encryption password
-    private static string DecodePrivateKey(string encryptedPrivateKey, string password)
-    {
-        TextReader textReader = new StringReader(encryptedPrivateKey);
-        PemReader pemReader = new PemReader(textReader, new PasswordFinder(password));
-
-        AsymmetricKeyParameter privateKey = PemPrivateKey.Read(pemReader);
-
-        TextWriter textWriter = new StringWriter();
-        var pemWriter = new PemWriter(textWriter);
-        pemWriter.WriteObject(privateKey);
-        pemWriter.Writer.Flush();
-
-        return ""+textWriter.ToString();
-    }
-    private class PasswordFinder(string password) : IPasswordFinder
-    {
-        private string password = password;
-
-        public char[] GetPassword()
-        {
-            return password.ToCharArray();
-        }
-    }
-
-    // read private key pem string to rsacryptoserviceprovider
-    public static RSACryptoServiceProvider ImportPrivateKey(string pem)
-    {
-        PemReader pr = new PemReader(new StringReader(pem));
-        RSAParameters rsaParams = DotNetUtilities.ToRSAParameters((RsaPrivateCrtKeyParameters)PemPrivateKey.Read(pr));
-        RSACryptoServiceProvider rsa = new RSACryptoServiceProvider();
-        rsa.ImportParameters(rsaParams);
-
-        if (rsa.KeySize < 2048)
-        {
-            rsa.Dispose();
-            throw new CryptographicException("The imported RSA private key must be at least 2048 bits.");
-        }
-        return rsa;
-    }
-    #endregion
 
 
     // input: must be the secret id to fetch
-    public static void FetchSecretFromServer(string secretID, out string username, out string password, out string domain, out string privatekey)
+    public static void FetchSecretFromServer(string secretID, out string username, out string password, out string domain, out VaultPrivateKey? privatekey)
     {
         // get secret id
         int sid = Int32.Parse(secretID);
