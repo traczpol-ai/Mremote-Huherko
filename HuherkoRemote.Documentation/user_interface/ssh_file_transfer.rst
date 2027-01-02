@@ -15,8 +15,8 @@ Prerequisites
 - The plugin must be enabled, which is the default.
 - The remote host must run an SSH server that can be reached on its port (default 22).
   SFTP needs the SFTP subsystem of the server, SCP needs the ``scp`` program on the server.
-- The server must accept password authentication. Private keys, SSH agents (such as Pageant)
-  and keyboard-interactive authentication are not supported.
+- The server must accept a password or a private key, see `Private keys and passwords`_. Keyboard-interactive
+  authentication is not supported.
 - The account must be able to write to the remote folder.
 
 Turning the plugin off
@@ -29,9 +29,9 @@ Using SSH File Transfer
 Open the panel in one of two ways:
 
 - :menuselection:`Tools --> SSH File Transfer` opens it without filling in anything.
-- Right-click the tab of an SSH connection and choose **Transfer File (SSH)**. Host, port, user and password
-  are filled in from the connection, and SCP is selected. If the connection has a domain, the user is filled
-  in as ``domain\user``. The plugin does not ask an external credential provider for them.
+- Right-click the tab of an SSH connection and choose **Transfer File (SSH)**. Host, port, user, password and
+  private key are filled in from the connection, and SCP is selected. If the connection has a domain, the user is
+  filled in as ``domain\user``.
 
 .. figure:: /images/ssh_file_transfer_01.png
 
@@ -40,7 +40,9 @@ Open the panel in one of two ways:
 Fill in the fields and select **Transfer**:
 
 - **Host** - DNS name, IPv4 or IPv6 address of the remote host. Enter the port in its own field.
-- **User** and **Password** - The account on the remote host. You are asked to confirm an empty password.
+- **User** and **Password** - The account on the remote host. You are asked to confirm an empty password
+  if there is no private key either.
+- **Private key** - The file of a private key. **...** lets you pick it.
 - **Protocol** - SCP or SFTP. SCP is selected by default.
 - **Port** - Port of the SSH server, from 1 to 65535.
 - **Local file** - The file to upload. **Browse** lets you pick it.
@@ -55,6 +57,28 @@ closed. The start and the result of a transfer are written to the notifications.
 was cancelled the remote file may be missing or incomplete; it cannot be resumed.
 
 Closing the panel cancels a running transfer.
+
+.. _ssh_transfer_keys:
+
+Private keys and passwords
+==========================
+This applies to SSH File Transfer and to :ref:`sftp_browser`. Both log in with what the SSH session of the connection
+uses:
+
+- **Private key file** - From the PuTTY session of the connection (:menuselection:`Connection --> SSH --> Auth` in
+  PuTTY), or from ``-i`` in the SSH options of the connection. You can also enter or pick a file. Supported are the formats
+  of PuTTY (``.ppk``, versions 2 and 3), OpenSSH, PKCS#8 and PEM with Ed25519, ECDSA (nistp256, nistp384, nistp521) and RSA.
+- **Password vault** - User, password and private key are read from 1Password, Passwordstate or Delinea Secret Server, see
+  :doc:`/howtos/credvault`. You are asked first if this server has not got the secret before. The login is only used
+  for the server of the connection: it is forgotten when you enter another host or port.
+- **SSH agent** - The keys in Pageant and in the OpenSSH agent of Windows, whose pipe 1Password uses too. An agent is not
+  used if it is turned off in the PuTTY session or with ``-noagent`` in the SSH options.
+
+If a key file is encrypted, its passphrase is asked for each time you connect and is not saved. No passphrase is needed
+for a PuTTY file whose key is in the agent.
+
+The private key is tried first, then the password, then the keys of an agent. If there is a private key, the other keys of
+an agent are not tried. If the key cannot be used, a message says why and the password is used.
 
 Verifying the server
 ====================
@@ -122,7 +146,7 @@ Please fill all fields
 
 SSH transfer failed.
  No connection could be made; the reason follows in the message. Common reasons are a host or port that cannot
- be reached, a rejected user name or password, or a server that does not accept password authentication.
+ be reached, a rejected user name, password or private key, or a server that does not accept the kind of login.
 
 SSH host key verification failed
  The host key was not trusted, so no credentials were sent. The message names the reason, the host and the

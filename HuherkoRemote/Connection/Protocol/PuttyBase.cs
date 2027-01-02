@@ -36,7 +36,8 @@ namespace HuherkoRemote.Connection.Protocol
         private TerminalTitleOnTab _terminalTitle;
         private readonly DisplayProperties _display = new();
         private Panel? _puttyContainerPanel; // Panel to hold PuTTY with margins
-        private string? _temporaryPrivateKeyPath;
+        // Hands the private key from a password vault to PuTTY, as long as the session lasts
+        private PuttyKeyPipe? _keyPipe;
         // Read from 1Password by ReadExternalCredentialsAsync, and used once by Connect
         private ExternalConnectors.OP.OnePasswordRead _onePasswordRead;
         // Cancelled when the connection ends, so that the one-time password is not offered any longer
@@ -90,7 +91,7 @@ namespace HuherkoRemote.Connection.Protocol
         private void ProcessExited(object sender, EventArgs e)
         {
             StopServingSshOtp();
-            CleanupTemporaryPrivateKey();
+            StopServingPrivateKey();
             CleanupEmbeddedPutty();
             Event_Closed(this);
         }
@@ -157,27 +158,16 @@ namespace HuherkoRemote.Connection.Protocol
             }
         }
 
-        private void CleanupTemporaryPrivateKey()
-        {
-            if (string.IsNullOrEmpty(_temporaryPrivateKeyPath))
-                return;
+        private void StopServingPrivateKey() => Interlocked.Exchange(ref _keyPipe, null)?.Dispose();
 
-            try
-            {
-                if (File.Exists(_temporaryPrivateKeyPath))
-                {
-                    File.Delete(_temporaryPrivateKeyPath);
-                }
-            }
-            catch (Exception ex)
-            {
-                Runtime.MessageCollector.AddMessage(MessageClass.WarningMsg,
-                    $"Error deleting temporary PuTTY private key '{_temporaryPrivateKeyPath}': {ex.Message}", true);
-            }
-            finally
-            {
-                _temporaryPrivateKeyPath = null;
-            }
+        /// <summary>
+        /// Makes a private key from a password vault ready for PuTTY. A key that PuTTY could not use is left out with a
+        /// warning, and the connection goes on with the password.
+        /// </summary>
+        private void ServePrivateKey(ExternalConnectors.VaultPrivateKey? key)
+        {
+            StopServingPrivateKey();
+            if (VaultKeyFile.ToPuttyFile(key) is { } file) _keyPipe = new PuttyKeyPipe(file);
         }
 
         private bool TryGetPuTTYBorderSizes(out int leftBorder, out int topBorder, out int rightBorder, out int bottomBorder)
@@ -388,7 +378,7 @@ namespace HuherkoRemote.Connection.Protocol
 
         public override bool Connect()
         {
-            string optionalTemporaryPrivateKeyPath = ""; // path to ppk file instead of password. only temporary (extracted from credential vault).
+            bool started = false;
 
             try
             {
@@ -425,7 +415,7 @@ namespace HuherkoRemote.Connection.Protocol
                         //string password = InterfaceControl.Info?.Password?.ConvertToUnsecureString() ?? "";
                         string password = InterfaceControl.Info?.Password ?? "";
                         string UserViaAPI = InterfaceControl.Info?.UserViaAPI ?? "";
-                        string privatekey = "";
+                        ExternalConnectors.VaultPrivateKey? privatekey = null;
 
                         // access secret server api if necessary
                         if (InterfaceControl.Info?.ExternalCredentialProvider == ExternalCredentialProvider.DelineaSecretServer)
@@ -433,12 +423,6 @@ namespace HuherkoRemote.Connection.Protocol
                             try
                             {
                                 ExternalConnectors.DSS.SecretServerInterface.FetchSecretFromServer($"{UserViaAPI}", out username, out password, out _, out privatekey);
-
-                                if (!string.IsNullOrEmpty(privatekey))
-                                {
-                                    optionalTemporaryPrivateKeyPath = TemporaryKeyFile.Write(privatekey);
-                                    _temporaryPrivateKeyPath = optionalTemporaryPrivateKeyPath;
-                                }
                             }
                             catch (Exception ex)
                             {
@@ -450,12 +434,6 @@ namespace HuherkoRemote.Connection.Protocol
                             try
                             {
                                 ExternalConnectors.CPS.PasswordstateInterface.FetchSecretFromServer($"{UserViaAPI}", out username, out password, out _, out privatekey);
-
-                                if (!string.IsNullOrEmpty(privatekey))
-                                {
-                                    optionalTemporaryPrivateKeyPath = TemporaryKeyFile.Write(privatekey);
-                                    _temporaryPrivateKeyPath = optionalTemporaryPrivateKeyPath;
-                                }
                             }
                             catch (Exception ex)
                             {
@@ -469,6 +447,8 @@ namespace HuherkoRemote.Connection.Protocol
                                 ExternalConnectors.OP.OnePasswordRead readAhead = _onePasswordRead;
                                 _onePasswordRead = null;
                                 ExternalConnectors.OP.OnePasswordCli.ReadPassword(readAhead, $"{UserViaAPI}", ref username, ref password, ref domain, ref privatekey);
+                                // An SSH key item has no user name of its own, so the one of the connection counts.
+                                if (privatekey != null && string.IsNullOrEmpty(username)) username = InterfaceControl.Info?.Username ?? "";
                             }
                             catch (ExternalConnectors.OP.OnePasswordCliException ex)
                             {
@@ -487,6 +467,8 @@ namespace HuherkoRemote.Connection.Protocol
                             }
                         }
 
+                        ServePrivateKey(privatekey);
+
                         if (string.IsNullOrEmpty(username))
                         {
                             switch (Properties.OptionsCredentialsPage.Default.EmptyCredentials)
@@ -504,7 +486,7 @@ namespace HuherkoRemote.Connection.Protocol
                                         try
                                         {
                                             ExternalConnectors.DSS.SecretServerInterface.FetchSecretFromServer(
-                                                $"{Properties.OptionsCredentialsPage.Default.UserViaAPIDefault}", out username, out password, out _, out privatekey);
+                                                $"{Properties.OptionsCredentialsPage.Default.UserViaAPIDefault}", out username, out password, out _, out _);
                                         }
                                         catch (Exception ex)
                                         {
@@ -517,7 +499,7 @@ namespace HuherkoRemote.Connection.Protocol
                         }
 
 
-                        if (string.IsNullOrEmpty(password) && !string.IsNullOrEmpty(optionalTemporaryPrivateKeyPath))
+                        if (string.IsNullOrEmpty(password) && _keyPipe != null)
                         {
                             if (Properties.OptionsCredentialsPage.Default.EmptyCredentials == "custom")
                             {
@@ -564,10 +546,10 @@ namespace HuherkoRemote.Connection.Protocol
                                                  InterfaceControl.Info.Port, SshOtpPipeTimeout, _sshOtpCancellation.Token);
                         }
 
-                        // use private key if specified
-                        if (!string.IsNullOrEmpty(optionalTemporaryPrivateKeyPath))
+                        // PuTTY tries the key first and then the password, if there are both.
+                        if (_keyPipe != null)
                         {
-                            arguments.Add("-i", optionalTemporaryPrivateKeyPath);
+                            arguments.Add("-i", _keyPipe.Path);
                         }
 
                     }
@@ -601,6 +583,8 @@ namespace HuherkoRemote.Connection.Protocol
                 }
 
                 PuttyProcess.Start();
+                started = true;
+                _keyPipe?.AllowReader(PuttyProcess.Id);
                 ChildProcessTracker.AddProcess(PuttyProcess);
                 PuttyProcess.WaitForInputIdle(Properties.OptionsAdvancedPage.Default.MaxPuttyWaitTime * 1000);
 
@@ -725,7 +709,8 @@ namespace HuherkoRemote.Connection.Protocol
             }
             finally
             {
-                CleanupTemporaryPrivateKey();
+                // Otherwise PuTTY may still need the key: it reads it only when the server is known and answers.
+                if (!started) StopServingPrivateKey();
             }
         }
 
@@ -779,7 +764,7 @@ namespace HuherkoRemote.Connection.Protocol
             _terminalTitle?.Dispose();
             _terminalTitle = null;
             StopServingSshOtp();
-            CleanupTemporaryPrivateKey();
+            StopServingPrivateKey();
             CleanupEmbeddedPutty();
 
             try
@@ -937,7 +922,7 @@ namespace HuherkoRemote.Connection.Protocol
 
         #region VaultOpenbaoUtils
         private static readonly Encoding Utf8NoBom = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false);
-        private static NamedPipeServerStream CreatePipeServer(string pipeName) {
+        internal static NamedPipeServerStream CreatePipeServer(string pipeName, int instances = 1) {
             var pipeSecurity = new PipeSecurity();
             using var identity = WindowsIdentity.GetCurrent();
             var sid = identity.Owner ?? identity.User ?? throw new InvalidOperationException("Unable to determine current user SID.");
@@ -947,7 +932,7 @@ namespace HuherkoRemote.Connection.Protocol
             return NamedPipeServerStreamAcl.Create(
                 pipeName: pipeName,
                 direction: PipeDirection.InOut,
-                maxNumberOfServerInstances: 1,
+                maxNumberOfServerInstances: instances,
                 transmissionMode: PipeTransmissionMode.Byte,
                 options: PipeOptions.Asynchronous,
                 inBufferSize: 0,

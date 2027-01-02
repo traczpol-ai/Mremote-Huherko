@@ -2226,6 +2226,208 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Old copies with passwords....
+        /// </summary>
+        internal static string SqlOldCopiesButton {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Old copies with passwords.
+        /// </summary>
+        internal static string SqlOldCopiesTitle {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A copy with old passwords is still in the database.
+        /// </summary>
+        internal static string SqlOldCopiesReminder {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesReminder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Huherko Remote made this copy on {0}, before the passwords got the stronger encryption: {1}
+        ///
+        ///The passwords in it still have the old, weak encryption..
+        /// </summary>
+        internal static string SqlOldCopiesEncryption {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesEncryption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Huherko Remote made this copy on {0}, before every user got logins of their own: {1}
+        ///
+        ///It still contains the passwords that everyone shared..
+        /// </summary>
+        internal static string SqlOldCopiesShared {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesShared", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The list you use now is in another table and was opened normally. The copy is only needed to undo the change..
+        /// </summary>
+        internal static string SqlOldCopiesReplaced {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesReplaced", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Careful: the change was undone, or the list is empty now. Make sure that you do not need this copy..
+        /// </summary>
+        internal static string SqlOldCopiesNotReplaced {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesNotReplaced", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Deleting a copy is no substitute for new passwords on the servers, and backups of the database still contain it..
+        /// </summary>
+        internal static string SqlOldCopiesLimits {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesLimits", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remind me later.
+        /// </summary>
+        internal static string SqlOldCopiesLater {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesLater", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete this copy….
+        /// </summary>
+        internal static string SqlOldCopiesDelete {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesDelete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Do not remind me of this copy again.
+        /// </summary>
+        internal static string SqlOldCopiesNever {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesNever", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There are no old copies with passwords in this database..
+        /// </summary>
+        internal static string SqlOldCopiesNone {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesNone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Which copy do you want to delete?.
+        /// </summary>
+        internal static string SqlOldCopiesChoose {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesChoose", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to None, keep everything.
+        /// </summary>
+        internal static string SqlOldCopiesKeep {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesKeep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Old encryption, from {0}….
+        /// </summary>
+        internal static string SqlOldCopiesDeleteEncryption {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesDeleteEncryption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shared passwords, from {0}….
+        /// </summary>
+        internal static string SqlOldCopiesDeleteShared {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesDeleteShared", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete this copy for good?.
+        /// </summary>
+        internal static string SqlOldCopiesConfirm {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesConfirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This cannot be undone. The list you use stays as it is..
+        /// </summary>
+        internal static string SqlOldCopiesConfirmDetails {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesConfirmDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The copy was deleted..
+        /// </summary>
+        internal static string SqlOldCopiesDeleted {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesDeleted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Backups of the database that were made before still contain it. If you have not done so yet, change the passwords on the servers: everyone who could read the database may have them..
+        /// </summary>
+        internal static string SqlOldCopiesDeletedDetails {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesDeletedDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The copy was not deleted..
+        /// </summary>
+        internal static string SqlOldCopiesNotDeleted {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesNotDeleted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The old copies in the database could not be read..
+        /// </summary>
+        internal static string SqlOldCopiesFailed {
+            get {
+                return ResourceManager.GetString("SqlOldCopiesFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The connection to {0} through the SSH tunnel {1} was not opened, because the local port {2} does not belong to the tunnel. The tunnel has ended, or another program on this computer uses the port. Nothing was sent. Try again: another port is chosen each time..
         /// </summary>
         internal static string SshTunnelPortTaken {
@@ -10544,6 +10746,159 @@ namespace HuherkoRemote.Resources.Language {
         internal static string VaultSecretRefused {
             get {
                 return ResourceManager.GetString("VaultSecretRefused", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The private key from the password vault cannot be used. The connection goes on without it..
+        /// </summary>
+        internal static string VaultKeyUnusable {
+            get {
+                return ResourceManager.GetString("VaultKeyUnusable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The text is not a private key, or it is damaged..
+        /// </summary>
+        internal static string VaultKeyUnreadable {
+            get {
+                return ResourceManager.GetString("VaultKeyUnreadable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The key is encrypted, and its passphrase in the vault is missing or wrong..
+        /// </summary>
+        internal static string VaultKeyPassphrase {
+            get {
+                return ResourceManager.GetString("VaultKeyPassphrase", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This kind of key is not supported. Use Ed25519, ECDSA (nistp256, nistp384 or nistp521) or RSA..
+        /// </summary>
+        internal static string VaultKeyUnsupported {
+            get {
+                return ResourceManager.GetString("VaultKeyUnsupported", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The RSA key is too short. It needs at least 2048 bits..
+        /// </summary>
+        internal static string VaultKeyTooShort {
+            get {
+                return ResourceManager.GetString("VaultKeyTooShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handing the private key from the password vault to PuTTY failed..
+        /// </summary>
+        internal static string VaultKeyPipeFailed {
+            get {
+                return ResourceManager.GetString("VaultKeyPipeFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Another program than the PuTTY of this connection asked for the private key. It did not get it..
+        /// </summary>
+        internal static string VaultKeyPipeRefused {
+            get {
+                return ResourceManager.GetString("VaultKeyPipeRefused", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The login could not be read from the password vault..
+        /// </summary>
+        internal static string VaultLoginReadFailed {
+            get {
+                return ResourceManager.GetString("VaultLoginReadFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Private key.
+        /// </summary>
+        internal static string SshPrivateKey {
+            get {
+                return ResourceManager.GetString("SshPrivateKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to from the password vault.
+        /// </summary>
+        internal static string SshKeyFromVault {
+            get {
+                return ResourceManager.GetString("SshKeyFromVault", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Private keys (*.ppk;*.pem;id_*)|*.ppk;*.pem;id_*|All files (*.*)|*.*.
+        /// </summary>
+        internal static string SshKeyFiles {
+            get {
+                return ResourceManager.GetString("SshKeyFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Passphrase of the private key.
+        /// </summary>
+        internal static string SshPassphraseTitle {
+            get {
+                return ResourceManager.GetString("SshPassphraseTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Passphrase for {0}. It is not saved..
+        /// </summary>
+        internal static string SshPassphraseQuestion {
+            get {
+                return ResourceManager.GetString("SshPassphraseQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The passphrase is wrong, or the file is damaged..
+        /// </summary>
+        internal static string SshPassphraseWrong {
+            get {
+                return ResourceManager.GetString("SshPassphraseWrong", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The private key {0} cannot be used: {1}.
+        /// </summary>
+        internal static string SshKeyUnreadable {
+            get {
+                return ResourceManager.GetString("SshKeyUnreadable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The file is not a private key that is supported..
+        /// </summary>
+        internal static string SshNotAKey {
+            get {
+                return ResourceManager.GetString("SshNotAKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reading the login from the password vault....
+        /// </summary>
+        internal static string SshReadingLogin {
+            get {
+                return ResourceManager.GetString("SshReadingLogin", resourceCulture);
             }
         }
         

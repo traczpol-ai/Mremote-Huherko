@@ -90,6 +90,24 @@ namespace HuherkoRemote.Tests.UI.Forms.OptionsPages
         }
 
         [Test]
+        public void TheButtonsFitOnThePageInBothViews()
+        {
+            StoreSettings(true, "sql01.example.local", "HuherkoRemote", "", "");
+            SqlServerPage page = LoadPage();
+            System.Windows.Forms.Control[] buttons = new[] { "btnTestConnection", "btnPasswordEncryption", "btnOldCopies" }
+                .Select(name => page.Controls.Find(name, true).Single()).ToArray();
+
+            MethodInfo click = typeof(SqlServerPage).GetMethod("btnExpandOptions_Click", BindingFlags.NonPublic | BindingFlags.Instance);
+            for (int view = 0; view < 2; view++)
+            {
+                click!.Invoke(page, [null, EventArgs.Empty]);
+                Assert.That(buttons[0].Bottom, Is.LessThanOrEqualTo(buttons[1].Top));
+                Assert.That(buttons[1].Bottom, Is.LessThanOrEqualTo(buttons[2].Top));
+                Assert.That(buttons[2].Bottom, Is.LessThanOrEqualTo(buttons[2].Parent!.ClientSize.Height));
+            }
+        }
+
+        [Test]
         public void ServerAndDatabaseTypedInTheSimpleViewAreSaved()
         {
             StoreSettings(false, "", "", "", "");

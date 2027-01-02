@@ -616,7 +616,7 @@ namespace HuherkoRemote.Connection.Protocol.RDP
                             string gwu = connectionInfo.RDGatewayUsername;
                             string gwp = connectionInfo.RDGatewayPassword;
                             string gwd = connectionInfo.RDGatewayDomain;
-                            string pkey = "";
+                            ExternalConnectors.VaultPrivateKey pkey = null;
 
                         ExternalCredentialProvider gatewayProvider = GatewayCredentialProvider(InterfaceControl.Info);
 
@@ -749,7 +749,7 @@ namespace HuherkoRemote.Connection.Protocol.RDP
                 string userName = connectionInfo?.Username ?? "";
                 string domain = connectionInfo?.Domain ?? "";
                 string userViaApi = connectionInfo?.UserViaAPI ?? "";
-                string pkey = "";
+                ExternalConnectors.VaultPrivateKey pkey = null;
                 //string password = (connectionInfo?.Password?.ConvertToUnsecureString() ?? "");
                 string password = (connectionInfo?.Password ?? "");
 

@@ -3724,6 +3724,57 @@ Kanał nocny obejmuje wersje alfa, beta i RC (gotowe do wydania).</value>
   <data name="VaultSecretRefused" xml:space="preserve">
     <value>Połączenie anulowane: nie zezwolono na sekret dla {0}.</value>
   </data>
+  <data name="VaultKeyUnusable" xml:space="preserve">
+    <value>Nie można użyć klucza prywatnego z sejfu haseł. Połączenie jest kontynuowane bez niego.</value>
+  </data>
+  <data name="VaultKeyUnreadable" xml:space="preserve">
+    <value>Ten tekst nie jest kluczem prywatnym albo jest uszkodzony.</value>
+  </data>
+  <data name="VaultKeyPassphrase" xml:space="preserve">
+    <value>Klucz jest zaszyfrowany, a jego hasła nie ma w sejfie albo jest błędne.</value>
+  </data>
+  <data name="VaultKeyUnsupported" xml:space="preserve">
+    <value>Ten rodzaj klucza nie jest obsługiwany. Użyj Ed25519, ECDSA (nistp256, nistp384 lub nistp521) albo RSA.</value>
+  </data>
+  <data name="VaultKeyTooShort" xml:space="preserve">
+    <value>Klucz RSA jest za krótki. Musi mieć co najmniej 2048 bitów.</value>
+  </data>
+  <data name="VaultKeyPipeFailed" xml:space="preserve">
+    <value>Nie udało się przekazać do PuTTY klucza prywatnego z sejfu haseł.</value>
+  </data>
+  <data name="VaultKeyPipeRefused" xml:space="preserve">
+    <value>O klucz prywatny poprosił inny program niż PuTTY tego połączenia. Nie otrzymał go.</value>
+  </data>
+  <data name="VaultLoginReadFailed" xml:space="preserve">
+    <value>Nie udało się odczytać loginu z sejfu haseł.</value>
+  </data>
+  <data name="SshPrivateKey" xml:space="preserve">
+    <value>Klucz prywatny</value>
+  </data>
+  <data name="SshKeyFromVault" xml:space="preserve">
+    <value>z sejfu haseł</value>
+  </data>
+  <data name="SshKeyFiles" xml:space="preserve">
+    <value>Klucze prywatne (*.ppk;*.pem;id_*)|*.ppk;*.pem;id_*|Wszystkie pliki (*.*)|*.*</value>
+  </data>
+  <data name="SshPassphraseTitle" xml:space="preserve">
+    <value>Hasło do klucza prywatnego</value>
+  </data>
+  <data name="SshPassphraseQuestion" xml:space="preserve">
+    <value>Hasło do klucza {0}. Nie jest zapisywane.</value>
+  </data>
+  <data name="SshPassphraseWrong" xml:space="preserve">
+    <value>Hasło jest błędne albo plik jest uszkodzony.</value>
+  </data>
+  <data name="SshKeyUnreadable" xml:space="preserve">
+    <value>Nie można użyć klucza prywatnego {0}: {1}</value>
+  </data>
+  <data name="SshNotAKey" xml:space="preserve">
+    <value>Ten plik nie jest obsługiwanym kluczem prywatnym.</value>
+  </data>
+  <data name="SshReadingLogin" xml:space="preserve">
+    <value>Odczytywanie loginu z sejfu haseł...</value>
+  </data>
   <data name="PuttyPasswordPipeTimedOut" xml:space="preserve">
     <value>PuTTY nie odczytał hasła z potoku na czas; hasło nie zostało wysłane.</value>
   </data>
@@ -3955,6 +4006,76 @@ Hasła w kopiach mają stare, słabe szyfrowanie. Usuń kopie, gdy tylko wszyscy
 UWAGA: po zmianie żaden starszy program nie odczyta tej listy, ani starsze wersje Huherko Remote, ani mRemoteNG. Zmień szyfrowanie dopiero wtedy, gdy wszyscy korzystający z listy mają tę wersję.
 
 W bazie danych zostaną kopie tabel, aby zmianę można było cofnąć. Jeśli zostawisz stare szyfrowanie, wszystko będzie działać jak dotąd. Możesz je zmienić później w Opcje &gt; SQL Server.</value>
+  </data>
+  <data name="SqlOldCopiesButton" xml:space="preserve">
+    <value>Stare kopie z hasłami...</value>
+  </data>
+  <data name="SqlOldCopiesTitle" xml:space="preserve">
+    <value>Stare kopie z hasłami</value>
+  </data>
+  <data name="SqlOldCopiesReminder" xml:space="preserve">
+    <value>W bazie jest nadal kopia ze starymi hasłami</value>
+  </data>
+  <data name="SqlOldCopiesEncryption" xml:space="preserve">
+    <value>Huherko Remote utworzył tę kopię {0}, przed zmianą szyfrowania haseł na silniejsze: {1}
+
+Hasła w kopii mają nadal stare, słabe szyfrowanie.</value>
+  </data>
+  <data name="SqlOldCopiesShared" xml:space="preserve">
+    <value>Huherko Remote utworzył tę kopię {0}, przed włączeniem własnych loginów każdego użytkownika: {1}
+
+Nadal są w niej hasła wspólne dla wszystkich.</value>
+  </data>
+  <data name="SqlOldCopiesReplaced" xml:space="preserve">
+    <value>Lista, której teraz używasz, jest w innej tabeli i otworzyła się prawidłowo. Kopia jest potrzebna tylko do cofnięcia tamtej zmiany.</value>
+  </data>
+  <data name="SqlOldCopiesNotReplaced" xml:space="preserve">
+    <value>Uwaga: tamta zmiana została cofnięta albo lista jest teraz pusta. Upewnij się, że ta kopia nie jest potrzebna.</value>
+  </data>
+  <data name="SqlOldCopiesLimits" xml:space="preserve">
+    <value>Usunięcie kopii nie zastępuje zmiany haseł na serwerach, a kopie zapasowe bazy nadal ją zawierają.</value>
+  </data>
+  <data name="SqlOldCopiesLater" xml:space="preserve">
+    <value>Przypomnij później</value>
+  </data>
+  <data name="SqlOldCopiesDelete" xml:space="preserve">
+    <value>Usuń tę kopię…</value>
+  </data>
+  <data name="SqlOldCopiesNever" xml:space="preserve">
+    <value>Nie przypominaj więcej o tej kopii</value>
+  </data>
+  <data name="SqlOldCopiesNone" xml:space="preserve">
+    <value>W tej bazie nie ma starych kopii z hasłami.</value>
+  </data>
+  <data name="SqlOldCopiesChoose" xml:space="preserve">
+    <value>Którą kopię chcesz usunąć?</value>
+  </data>
+  <data name="SqlOldCopiesKeep" xml:space="preserve">
+    <value>Żadnej, zostaw wszystko</value>
+  </data>
+  <data name="SqlOldCopiesDeleteEncryption" xml:space="preserve">
+    <value>Stare szyfrowanie, z {0}…</value>
+  </data>
+  <data name="SqlOldCopiesDeleteShared" xml:space="preserve">
+    <value>Wspólne hasła, z {0}…</value>
+  </data>
+  <data name="SqlOldCopiesConfirm" xml:space="preserve">
+    <value>Usunąć tę kopię na zawsze?</value>
+  </data>
+  <data name="SqlOldCopiesConfirmDetails" xml:space="preserve">
+    <value>Tego nie da się cofnąć. Lista, której używasz, pozostanie bez zmian.</value>
+  </data>
+  <data name="SqlOldCopiesDeleted" xml:space="preserve">
+    <value>Kopia została usunięta.</value>
+  </data>
+  <data name="SqlOldCopiesDeletedDetails" xml:space="preserve">
+    <value>Wcześniejsze kopie zapasowe bazy nadal ją zawierają. Jeśli jeszcze tego nie zrobiono, zmień hasła na serwerach: może je mieć każdy, kto mógł czytać bazę.</value>
+  </data>
+  <data name="SqlOldCopiesNotDeleted" xml:space="preserve">
+    <value>Kopia nie została usunięta.</value>
+  </data>
+  <data name="SqlOldCopiesFailed" xml:space="preserve">
+    <value>Nie udało się odczytać starych kopii w bazie.</value>
   </data>
   <data name="ErrorMasterPasswordNotVerified" xml:space="preserve">
     <value>Listy nie udało się poprawnie odczytać po zapisaniu z hasłem głównym.</value>

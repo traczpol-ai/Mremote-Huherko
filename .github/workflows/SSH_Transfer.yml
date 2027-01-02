@@ -10,6 +10,7 @@ on:
     paths: &paths
       - 'HuherkoRemote.Plugins.SshTransfer/**'
       - 'HuherkoRemote.Plugins.SshTransfer.Tests/**'
+      - 'HuherkoRemote.Tests/TestHelpers/SshKeyFiles.cs'
       - 'Directory.Packages.props'
       - 'Tools/Test-SshTransferServer.ps1'
       - '.github/workflows/SSH_Transfer.yml'

@@ -2,6 +2,7 @@
 using System.Diagnostics;
 using System.IO;
 using System.Threading.Tasks;
+using ExternalConnectors;
 using ExternalConnectors.OP;
 using NUnit.Framework;
 
@@ -124,7 +125,8 @@ public class OnePasswordCliTests
     public async Task ReadAheadThrowsWhatTheReadThrows()
     {
         OnePasswordRead readAhead = await OnePasswordCli.ReadPasswordAsync(NotAReference);
-        string username = "from the connection", password = "from the connection", domain = "from the connection", privateKey = "";
+        string username = "from the connection", password = "from the connection", domain = "from the connection";
+        VaultPrivateKey privateKey = null;
 
         Assert.Throws<UriFormatException>(() => OnePasswordCli.ReadPassword(NotAReference, out _, out _, out _, out _));
         Assert.Throws<UriFormatException>(() =>
@@ -134,7 +136,7 @@ public class OnePasswordCliTests
             Assert.That(username, Is.EqualTo("from the connection"));
             Assert.That(password, Is.EqualTo("from the connection"));
             Assert.That(domain, Is.EqualTo("from the connection"));
-            Assert.That(privateKey, Is.Empty);
+            Assert.That(privateKey, Is.Null);
         });
     }
 
@@ -142,7 +144,8 @@ public class OnePasswordCliTests
     public async Task ReadAheadIsUsedEvenIfTheReferenceChanged()
     {
         OnePasswordRead readAhead = await OnePasswordCli.ReadPasswordAsync(NotAReference);
-        string username = "", password = "", domain = "", privateKey = "";
+        string username = "", password = "", domain = "";
+        VaultPrivateKey privateKey = null;
 
         // The read ahead throws UriFormatException; reading null would throw ArgumentNullException.
         Assert.Throws<UriFormatException>(() =>
@@ -152,7 +155,8 @@ public class OnePasswordCliTests
     [Test]
     public void WithoutAReadAheadTheReferenceIsRead()
     {
-        string username = "", password = "", domain = "", privateKey = "";
+        string username = "", password = "", domain = "";
+        VaultPrivateKey privateKey = null;
 
         Assert.Throws<ArgumentNullException>(() =>
             OnePasswordCli.ReadPassword(null, null, ref username, ref password, ref domain, ref privateKey));

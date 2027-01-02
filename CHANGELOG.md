@@ -25,6 +25,7 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - connections stored in Microsoft SQL Server now need the Microsoft ODBC Driver 18 for SQL Server (17 works too), which has to be installed from [Microsoft](https://learn.microsoft.com/sql/connect/odbc/download-odbc-driver-for-sql-server). It is not part of the installer, because its license does not fit the GPL. Without it a message says so, and settings and connections stay as they are. The SQL Server options, the database and MySQL do not change
 - the EC2 region of a connection had no effect before: the lookup always used eu-central-1. A connection with another region now uses that region. If its instance is in Frankfurt, choose eu-central-1
 - the connections of the last session open one after another, each in the panel it was in, so that only one window at a time asks for a login
+- PuTTY gets private keys from password vaults through a pipe that only its process can read, not through a temporary file
 ### Fixed
 - fixed the CSV export and import losing settings of a connection: the ID of a secret in an external credential provider, the Vault settings, the EC2 instance and region, the own list of drives, the access token of the RD Gateway (only if passwords are exported), sound quality and idle timeout, and mixing up three inheritance settings. Files of earlier exports are read with the right columns
 - fixed RSA keys in PKCS#8 format (`BEGIN PRIVATE KEY`, `BEGIN ENCRYPTED PRIVATE KEY`) from Passwordstate and Secret Server not being converted for PuTTY, so that the sign-in with the key failed
@@ -78,6 +79,7 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - #3696: the connection frame color is visible again. The window of the session covered it
 - fixed the self-contained version for ARM64 having the notices of Windows Forms and WPF in a folder named after x64
 - #2843: a connections file that another program or computer has changed is no longer overwritten. You choose which version to open, and the other one can be kept as a copy
+- fixed a private key from a password vault being deleted before PuTTY had read it
 ### Security
 - a connections file that was changed without its master password is recognized. The list still opens, but no saved login is used and no tool is started before you have confirmed where it goes
 - in the portable edition, the passwords in the options are protected by the master password of the connection list. Earlier ones are converted when a list is opened. With a database, the program asks for the master password before it connects
@@ -109,6 +111,8 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - a mistake in one registry policy no longer switches off the other policies of the same options page, and the program warns about the value it cannot use
 - the database settings of an administrator are shown and locked in both views of the SQL Server options page
 - #2419: passwords are no longer selected for export at first, and the export asks before it writes them to a CSV file, where everybody can read them
+- a connection list in a database that was changed without its master password, or replaced by an older copy, is recognized. The list still opens, but no saved login is used and no tool is started before you have confirmed where it goes. The tables get version 3.3.5; earlier builds say that the master password of such a list is wrong, so update all users of a shared database together
+- two weeks after the encryption of a database was changed, or every user got logins of their own, the program reminds the users who may delete the remaining copy with the old passwords. All copies are behind Options > SQL Server > "Old copies with passwords...". Nothing is deleted without a confirmation
 ### Removed
 - three fields of the advanced options of the SQL Server page that had no effect and no counterpart in the ODBC driver: "Microsoft Entra Default", the text box beside "Enclave attestation" and "Choose schema"
 ### Added
@@ -129,6 +133,9 @@ release. The entries below 1.78.3 are about mRemoteNG and about the changes made
 - #895: WinBox (MikroTik) as a protocol. You choose your own WinBox program in the options
 - connections can be imported from .rdm and .xml exports of Remote Desktop Manager
 - #3723: RDP connections can log in with a Microsoft Entra account. Databases get version 3.3.4 of the tables; earlier versions show such a list, but do not save to it
+- #3258: a window with the files of an SSH server: browse, download and upload files and folders, create folders, rename and delete over SFTP
+- SFTP Files and SSH File Transfer log in with a private key (PuTTY, OpenSSH, PKCS#8 or PEM file), with the login of a password vault, or with the keys of Pageant and the OpenSSH agent of Windows. The passphrase of a key is asked for and not saved
+- #3692: SSH connections log in with the private key of a 1Password "SSH Key" item. Keys from 1Password, Passwordstate and Secret Server may be Ed25519, ECDSA or RSA, in PKCS#8, PEM, OpenSSH or PuTTY format
 - each release archive comes with a list of its components (SBOM, CycloneDX) and a file with checksums
 ### Removed
 - the programs of Visual Studio and Sysinternals in `Tools/exes`, and packages that nothing used, such as OpenTelemetry
