@@ -14,6 +14,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program; if not, write to the Free Software
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+//
+// Changed for Huherko Remote on 2026-12-25: invalid data of the server ends the connection, and the clipboard of the server can be ignored.
 
 using System;
 using System.Diagnostics;
@@ -63,6 +65,11 @@ namespace VncSharpCore
 		/// Gets/Sets if full screen refresh is required (forced) from the connected server.
 		/// </summary>
 		public bool FullScreenRefresh { get; set; }
+
+		/// <summary>
+		/// Gets/Sets if text from the clipboard of the server replaces the one in the local clipboard.
+		/// </summary>
+		public bool AcceptServerClipboard { get; set; } = true;
 
 		/// <summary>
 		/// Gets the hostname of the remote desktop
@@ -415,8 +422,9 @@ namespace VncSharpCore
                         case RfbProtocol.SERVER_CUT_TEXT:
                             if (CheckIfThreadDone())
                                 break;
-                            // TODO: This is invasive, should there be a bool property allowing this message to be ignored?
-                            Clipboard.SetDataObject(rfb.ReadServerCutText().Replace("\n", Environment.NewLine), true);
+                            var text = rfb.ReadServerCutText(AcceptServerClipboard);
+                            if (text == null) break;
+                            Clipboard.SetDataObject(text.Replace("\n", Environment.NewLine), true);
                             OnServerCutText();
                             break;
                         case RfbProtocol.SET_COLOUR_MAP_ENTRIES:
@@ -428,6 +436,10 @@ namespace VncSharpCore
                     RequestScreenUpdate(FullScreenRefresh);
                     connLostCount = 0;
                     
+                } catch (VncInvalidDataException)
+                {
+                    OnConnectionLost();
+                    break;
                 } catch
                 {   // On the first time of no data being received we force a complete update
                     // This is for times when the server has no update, and caused the timeout.

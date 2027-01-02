@@ -14,6 +14,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program; if not, write to the Free Software
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+//
+// Changed for Huherko Remote on 2026-12-25: the length of the decompressed data is limited.
 
 using System;
 using System.Drawing;
@@ -38,7 +40,7 @@ namespace VncSharpCore.Encodings
 
 		public override void Decode()
 		{
-			rfb.ZrleReader.DecodeStream();
+			rfb.ZrleReader.DecodeStream(MaxLength(rectangle));
 
 			for (var ty = 0; ty < rectangle.Height; ty += TILE_HEIGHT) {
 				var th = Math.Min(rectangle.Height - ty, TILE_HEIGHT);
@@ -88,6 +90,13 @@ namespace VncSharpCore.Encodings
 			}
 		}
 		
+		// Each tile has one byte for its kind, up to 127 colours in a palette, and at most a colour and a length for every pixel.
+		private static long MaxLength(Rectangle rectangle)
+		{
+			long tiles = ((rectangle.Width + TILE_WIDTH - 1L) / TILE_WIDTH) * ((rectangle.Height + TILE_HEIGHT - 1L) / TILE_HEIGHT);
+			return tiles * (1 + 127 * 4) + (long) rectangle.Width * rectangle.Height * 5;
+		}
+
 		private void ReadZrlePackedPixels(int tw, int th, int[] palette, int palSize, int[] tile)
 		{
 			var bppp = palSize > 16 ? 8 :

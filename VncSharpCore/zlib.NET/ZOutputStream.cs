@@ -145,6 +145,9 @@ namespace VncSharpCore.zlib.NET
 				if (err != zlibConst.Z_OK && err != zlibConst.Z_STREAM_END) 
 					throw new ZStreamException((compress?"de":"in") + "flating: " + z.msg);
 				out_Renamed.Write(buf, 0, bufsize - z.avail_out);
+				// Changed for Huherko Remote on 2026-12-25: after the end of the stream nothing takes this data, and the loop would never end.
+				if (err == zlibConst.Z_STREAM_END && z.avail_in > 0)
+					throw new ZStreamException("inflating: data after the end of the stream");
 			}
 			while (z.avail_in > 0 || z.avail_out == 0);
 		}

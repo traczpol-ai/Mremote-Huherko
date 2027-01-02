@@ -14,6 +14,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program; if not, write to the Free Software
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+//
+// Changed for Huherko Remote on 2026-12-25: the clipboard of the server can be ignored.
 
 #if DEBUG
 using System.Diagnostics;
@@ -97,6 +99,7 @@ namespace VncSharpCore
         private VncDesktopTransformPolicy desktopPolicy;
         private RuntimeState state = RuntimeState.Disconnected;
         private bool viewOnlyMode = false;
+        private bool acceptServerClipboard = true;
         private int bitsPerPixel = 0;
         private int depth = 0;
 
@@ -385,6 +388,7 @@ namespace VncSharpCore
             vnc = new VncClient();
             vnc.ConnectionLost += VncClientConnectionLost;
             vnc.ServerCutText += VncServerCutText;
+            vnc.AcceptServerClipboard = acceptServerClipboard;
             vnc.ViewOnly = viewOnly;
 
             passwordPending = vnc.Connect(host, display, VncPort, viewOnly);
@@ -438,6 +442,17 @@ namespace VncSharpCore
         {
             get { return viewOnlyMode; }
             set { viewOnlyMode = value; }
+        }
+
+        /// <summary>
+        /// False to ignore the clipboard of the server. Set it before Connect.
+        /// </summary>
+        [DefaultValue(true)]
+        [Description("Determines whether text from the clipboard of the server replaces the one in the local clipboard")]
+        public bool AcceptServerClipboard
+        {
+            get { return acceptServerClipboard; }
+            set { acceptServerClipboard = value; }
         }
 
         /// <summary>

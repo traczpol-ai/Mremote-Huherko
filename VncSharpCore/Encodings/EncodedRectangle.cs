@@ -14,6 +14,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program; if not, write to the Free Software
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+//
+// Changed for Huherko Remote on 2026-12-25: a rectangle has to be inside of the screen.
 
 using System;
 using System.Drawing;
@@ -36,6 +38,7 @@ namespace VncSharpCore.Encodings
 			this.rfb = rfb;
 			this.framebuffer = framebuffer;
 			this.rectangle = rectangle;
+			ThrowIfOutside(rectangle, framebuffer.Rectangle.Size);
 
 			//Select appropriate reader
 			var reader = encoding == RfbProtocol.ZRLE_ENCODING ? rfb.ZrleReader : rfb.Reader;
@@ -65,6 +68,18 @@ namespace VncSharpCore.Encodings
 		}
 
 		/// <summary>
+		/// Draw uses pointers, and the server chooses the rectangles.
+		/// </summary>
+		/// <exception cref="VncInvalidDataException">A part of the rectangle is outside of the screen.</exception>
+		protected static void ThrowIfOutside(Rectangle rectangle, Size screen)
+		{
+			// Nothing is read or written for an empty rectangle, wherever it is.
+			if (rectangle.Width == 0 || rectangle.Height == 0) return;
+			if (!new Rectangle(Point.Empty, screen).Contains(rectangle))
+				throw new VncInvalidDataException($"The server sent the rectangle {rectangle}, which is not inside of the screen {screen}.");
+		}
+
+		/// <summary>
 		/// Gets the rectangle that needs to be decoded and drawn.
 		/// </summary>
 		public Rectangle UpdateRectangle {
@@ -84,6 +99,8 @@ namespace VncSharpCore.Encodings
 		/// <param name="desktop">The image the represents the remote desktop. NOTE: this image will be altered.</param>
 		public unsafe virtual void Draw(Bitmap desktop)
 		{
+			ThrowIfOutside(rectangle, desktop.Size);
+
 			// Lock the bitmap's scan-lines in RAM so we can iterate over them using pointers and update the area
 			// defined in rectangle.
 			var bmpd = desktop.LockBits(new Rectangle(new Point(0,0), desktop.Size), ImageLockMode.ReadWrite, desktop.PixelFormat);

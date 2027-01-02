@@ -17,6 +17,14 @@ The same texts are delivered with the application, from `licenses/components`.
 - The project file is new. The library is no longer signed with a strong name, and the solution, the package and the key file were left out.
 - `VncClient.cs` and `CHANGELOG.txt` were converted to UTF-8.
 
+## Changes to the code (2026-12-25)
+
+- A rectangle, and the source of a copied one, has to be inside of the screen. Data of the server that breaks this or the limits below
+  ends the connection (`VncInvalidDataException`).
+- Limits: 64 Mi pixels for the screen, 64 KiB for its name and for the reason of a refusal, and the largest size that a ZRLE rectangle can
+  need. A text for the clipboard over 16 MiB is skipped. ZRLE data after the end of the compressed stream is an error instead of an endless loop.
+- `RemoteDesktop.AcceptServerClipboard` is new. Set to false, text from the server is skipped.
+
 ## Update
 
 Compare the folder with the one in `source.json` at the old and at the new commit, take over the difference, and change `source.json`,

@@ -14,6 +14,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program; if not, write to the Free Software
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+//
+// Changed for Huherko Remote on 2026-12-25: the source has to be inside of the screen.
 
 using System.Drawing;
 using System.Drawing.Imaging;
@@ -42,10 +44,14 @@ namespace VncSharpCore.Encodings
 			source = new Point();
 			source.X = rfb.ReadUInt16();
 			source.Y = rfb.ReadUInt16();
+			ThrowIfOutside(new Rectangle(source, rectangle.Size), framebuffer.Rectangle.Size);
 		}
 
 		public unsafe override void Draw(Bitmap desktop)
 		{
+			ThrowIfOutside(rectangle, desktop.Size);
+			ThrowIfOutside(new Rectangle(source, rectangle.Size), desktop.Size);
+
 			// Given a source area, copy this region to the point specified by destination
 			var bmpd = desktop.LockBits(new Rectangle(new Point(0,0), desktop.Size),
 											   ImageLockMode.ReadWrite, 

@@ -14,6 +14,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program; if not, write to the Free Software
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+//
+// Changed for Huherko Remote on 2026-12-25: sizes and lengths that the server sends are limited.
 
 using System;
 using System.Diagnostics;
@@ -117,6 +119,11 @@ namespace VncSharpCore
 		public const int XK_Delete 		= 0xFFFF;
 
 		// ReSharper restore InconsistentNaming
+
+		// The server names these sizes before anything it sends can be checked.
+		internal const int MaxPixels = 64 * 1024 * 1024;		// two screens with 7680 x 4320 pixels fit
+		internal const int MaxMessageLength = 64 * 1024;		// name of the desktop, reason of a failure
+		internal const int MaxCutTextLength = 16 * 1024 * 1024;
 		#endregion
 
 		private int verMajor;	// Major version of Protocol--probably 3
@@ -332,8 +339,18 @@ namespace VncSharpCore
 		/// <returns>Returns a string containing the reason for the server rejecting the connection.</returns>
 		public string ReadSecurityFailureReason()
 		{
-			var length = (int) Reader.ReadUInt32();
-			return GetString(Reader.ReadBytes(length));
+			return ReadMessage();
+		}
+
+		/// <summary>
+		/// Reads a short text for people, which has its length in front.
+		/// </summary>
+		private string ReadMessage()
+		{
+			var length = Reader.ReadUInt32();
+			if (length > MaxMessageLength)
+				throw new VncInvalidDataException($"The server announced a text of {length} bytes, but at most {MaxMessageLength} are allowed.");
+			return GetString(Reader.ReadBytes((int) length));
 		}
 
 		/// <summary>
@@ -399,10 +416,10 @@ namespace VncSharpCore
 		{
 			int w = Reader.ReadUInt16();
 			int h = Reader.ReadUInt16();
+			if (w == 0 || h == 0 || (long) w * h > MaxPixels)
+				throw new VncInvalidDataException($"The server announced a screen of {w} x {h} pixels, which is not supported.");
 			var buffer = Framebuffer.FromPixelFormat(Reader.ReadBytes(16), w, h, bitsPerPixel, depth);
-			var length = (int) Reader.ReadUInt32();
-
-			buffer.DesktopName = GetString(Reader.ReadBytes(length));
+			buffer.DesktopName = ReadMessage();
 			
 			return buffer;
 		}
@@ -576,12 +593,21 @@ namespace VncSharpCore
 		/// <summary>
 		/// Reads the text from the Cut Buffer on the server. See RFB Doc v. 3.8 section 6.4.4.
 		/// </summary>
-		/// <returns>Returns the text in the server's Cut Buffer.</returns>
-		public string ReadServerCutText()
+		/// <param name="wanted">False to skip the text.</param>
+		/// <returns>Returns the text in the server's Cut Buffer, or null if it was skipped because it is not wanted or too long.</returns>
+		public string ReadServerCutText(bool wanted = true)
 		{
 			ReadPadding(3);
-			var length = (int) Reader.ReadUInt32();
-			return GetString(Reader.ReadBytes(length));
+			var length = Reader.ReadUInt32();
+			if (wanted && length <= MaxCutTextLength)
+				return GetString(Reader.ReadBytes((int) length));
+
+			while (length > 0) {
+				var skipped = Reader.ReadBytes((int) Math.Min(length, 64 * 1024)).Length;
+				if (skipped == 0) throw new EndOfStreamException();
+				length -= (uint) skipped;
+			}
+			return null;
 		}
 
 		// ---------------------------------------------------------------------------------------
@@ -805,13 +831,13 @@ namespace VncSharpCore
 		/// </summary>
 		public sealed class ZRLECompressedReader : BinaryReader
 		{
-		    private MemoryStream zlibMemoryStream;
+		    private LimitedMemoryStream zlibMemoryStream;
 		    private ZOutputStream zlibDecompressedStream;
 		    private BinaryReader uncompressedReader;
 
 			public ZRLECompressedReader(Stream uncompressedStream) : base(uncompressedStream)
 			{
-				zlibMemoryStream = new MemoryStream();
+				zlibMemoryStream = new LimitedMemoryStream();
 				zlibDecompressedStream = new ZOutputStream(zlibMemoryStream);
 				uncompressedReader = new BinaryReader(zlibMemoryStream);
 			}
@@ -826,10 +852,12 @@ namespace VncSharpCore
 				return uncompressedReader.ReadBytes(count);
 			}
 
-			public void DecodeStream()
+			/// <param name="maxLength">The most bytes that the rectangle can need after decompression.</param>
+			public void DecodeStream(long maxLength)
 			{
 				// Reset position to use same buffer
 				zlibMemoryStream.Position = 0;
+				zlibMemoryStream.Limit = maxLength;
 
 				// Get compressed stream length to read
 				var buff = new byte[4];
@@ -838,8 +866,8 @@ namespace VncSharpCore
 
 				// BigEndian to LittleEndian conversion
 				var compressedBufferSize = buff[3] | buff[2] << 8 | buff[1] << 16 | buff[0] << 24;
-				if (compressedBufferSize > 64 * 1024 * 1024)
-					throw new Exception("ZRLE decoder: Invalid compressed data size");
+				if (compressedBufferSize < 0 || compressedBufferSize > 64 * 1024 * 1024)
+					throw new VncInvalidDataException("ZRLE decoder: Invalid compressed data size");
 
 				#region Decode stream
 				// Decode stream
@@ -888,6 +916,36 @@ namespace VncSharpCore
 				#endregion
 				
 				zlibMemoryStream.Position = 0;
+			}
+
+			// A few compressed bytes can stand for gigabytes.
+			private sealed class LimitedMemoryStream : MemoryStream
+			{
+				public long Limit { get; set; } = long.MaxValue;
+
+				public override void Write(byte[] buffer, int offset, int count)
+				{
+					Check(count);
+					base.Write(buffer, offset, count);
+				}
+
+				public override void Write(ReadOnlySpan<byte> buffer)
+				{
+					Check(buffer.Length);
+					base.Write(buffer);
+				}
+
+				public override void WriteByte(byte value)
+				{
+					Check(1);
+					base.WriteByte(value);
+				}
+
+				private void Check(int count)
+				{
+					if (Position + count > Limit)
+						throw new VncInvalidDataException($"The server sent more than {Limit} bytes of pixels for one rectangle.");
+				}
 			}
 		}
 	}

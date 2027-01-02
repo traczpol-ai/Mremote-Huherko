@@ -14,6 +14,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program; if not, write to the Free Software
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+//
+// Changed for Huherko Remote on 2026-12-25: VncInvalidDataException is new.
 
 using System;
 
@@ -30,6 +32,17 @@ namespace VncSharpCore
 		}
 		
 		public VncProtocolException(string message, Exception inner) : base(message, inner)
+		{
+		}
+	}
+
+	/// <summary>
+	/// The server sent data that cannot be right, such as a rectangle outside of its own screen. What follows in the stream
+	/// cannot be trusted either, so the connection has to end.
+	/// </summary>
+	public sealed class VncInvalidDataException : VncProtocolException
+	{
+		public VncInvalidDataException(string message) : base(message)
 		{
 		}
 	}
