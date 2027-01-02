@@ -46,6 +46,7 @@ namespace HuherkoRemote.Connection.Protocol.VNC
                 _vnc = Control as VncSharpCore.RemoteDesktop;
                 _info = InterfaceControl.Info;
                 _vnc.VncPort = _info.Port;
+                _vnc.AcceptServerClipboard = _info.VNCRedirectClipboard;
 
                 return true;
             }

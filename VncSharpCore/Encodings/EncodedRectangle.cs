@@ -68,7 +68,7 @@ namespace VncSharpCore.Encodings
 		}
 
 		/// <summary>
-		/// Draw uses pointers, and the server chooses the rectangles.
+		/// Checks that the rectangle fits the screen.
 		/// </summary>
 		/// <exception cref="VncInvalidDataException">A part of the rectangle is outside of the screen.</exception>
 		protected static void ThrowIfOutside(Rectangle rectangle, Size screen)

@@ -1885,7 +1885,7 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Select yes to send text that is copied on this computer to the server. VNC does not encrypt it. This option only covers that direction: text copied on the server replaces your clipboard in any case..
+        ///   Looks up a localized string similar to Select yes to share the clipboard: text that is copied on this computer is sent to the server, and text copied on the server replaces your clipboard. VNC does not encrypt it..
         /// </summary>
         internal static string PropertyDescriptionVNCRedirectClipboard {
             get {

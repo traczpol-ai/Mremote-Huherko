@@ -12,8 +12,6 @@ using VncSharpCore;
 
 namespace HuherkoRemote.Tests.Connection.Protocol;
 
-// The client draws with pointers at the position that the server names, and reserves the memory for lengths that the
-// server names. A server can be hostile, and VNC lets anybody on the way change what it sends.
 [TestFixture]
 [Apartment(ApartmentState.STA)]
 [SupportedOSPlatform("windows")]
