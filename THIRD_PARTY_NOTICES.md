@@ -53,7 +53,6 @@ also contains the .NET runtime (MIT, .NET Foundation and contributors), whose no
 | DockPaneStripNG and HuherkoAutoHideStrip, changed from DockPanel Suite | MIT | 2007 Weifen Luo and contributors |
 | Fluent UI System Icons, in the icons of the application | MIT | 2020 Microsoft Corporation |
 | Start program (apphost) of .NET, in `HuherkoRemote.exe` | MIT | .NET Foundation and contributors |
-| Windows SDK projection for .NET (Microsoft.Windows.SDK.NET.dll, WinRT.Runtime.dll), added by the .NET SDK | Windows SDK License Terms, https://aka.ms/WinSDKLicenseURL. Not free software, see R7 in `LICENSE_COMPLIANCE.md` | Microsoft Corporation |
 | ListViewTester of NUnitForms, only in the tests | BSD-3-Clause | 2003-2005 Luke T. Maxon |
 | VncSharpCore, changed, in the folder `VncSharpCore`. The original: https://github.com/mRemoteNG/VncSharpCore/tree/af4591bf06cc074ada499ffc5d6275128ab9694f | GPL, version 2 or later, see `components/VncSharpCore.txt` | 2008 David Humphrey; The mRemoteNG Team; contributors |
 | zlib.NET in VncSharpCore | BSD-3-Clause, see `components/zlib.NET.txt` | 2006-2007 ComponentAce |
