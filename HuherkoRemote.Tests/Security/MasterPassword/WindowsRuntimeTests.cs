@@ -176,11 +176,11 @@ public class WindowsRuntimeTests
 
     [TestCase(unchecked((int)0x80090016))]
     [TestCase(unchecked((int)0x80070005))]
-    public void AnErrorKeepsItsNumber(int error)
+    public async Task AnErrorKeepsItsNumber(int error)
     {
         FakeOperation operation = new() { Before = AsyncStatus.Error, Error = error };
 
-        Exception thrown = Assert.CatchAsync(async () => await Wait(operation, default).WaitAsync(Limit));
+        Exception thrown = await Assert.CatchAsync(async () => await Wait(operation, default).WaitAsync(Limit));
 
         Assert.That(thrown, Is.Not.InstanceOf<OperationCanceledException>());
         Assert.That(thrown.HResult, Is.EqualTo(error));

@@ -376,8 +376,8 @@ jobs:
       - name: Check that a build with the Windows SDK projection fails
         if: ${{ !cancelled() && steps.licenses.outcome == 'success' }}
         run: |
-          $output = & $env:MSBUILD_EXE HuherkoRemote\HuherkoRemote.csproj /t:ResolveReferences /p:IncludeWindowsSDKRefFrameworkReferences=true /p:BuildProjectReferences=false `
-            /p:Configuration=Release /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:quiet /nologo
+          $output = @(& $env:MSBUILD_EXE HuherkoRemote\HuherkoRemote.csproj /t:ResolveReferences /p:IncludeWindowsSDKRefFrameworkReferences=true /p:BuildProjectReferences=false `
+            /p:Configuration=Release /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:quiet /nologo)
           $code = $LASTEXITCODE
           $refused = $output -match 'HUHERKO001' -match 'Microsoft\.Windows\.SDK\.NET\.dll' -match 'WinRT\.Runtime\.dll'
           if ($code -eq 0 -or !$refused) { $output | Write-Host; throw "The build was not refused, exit code $code" }
