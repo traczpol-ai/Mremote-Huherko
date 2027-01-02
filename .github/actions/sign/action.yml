@@ -67,9 +67,10 @@ runs:
         SIGN_AZURE_PROFILE: ${{ inputs.azure-profile }}
       run: |
         if (!$env:PROVIDER) {
-          $text = "NOT SIGNED / NIEPODPISANE: no signing service is set up, so $env:NAME has no signature. See docs/CODE_SIGNING.md."
-          Write-Host "::notice title=Not signed::$text"
-          Add-Content $env:GITHUB_STEP_SUMMARY "**$text**`n"
+          # This is the usual case, and no warning.
+          $text = "Not signed / niepodpisane: $env:NAME. No signing service is set up, see docs/CODE_SIGNING.md."
+          Write-Host $text
+          Add-Content $env:GITHUB_STEP_SUMMARY "$text`n"
           'signed=false' | Out-File $env:GITHUB_OUTPUT -Append
           return
         }

@@ -20,6 +20,7 @@ namespace HuherkoRemote.App.Info
         private const string UrlRepository = "https://github.com/traczpol-ai/Mremote-Huherko";
         public const string UrlHome = UrlRepository;
         public const string UrlBugs = UrlRepository + "/issues/new";
+        public const string UrlReleases = UrlRepository + "/releases";
         public const string UrlDocumentation = UrlRepository + "/blob/master/HuherkoRemote.Documentation/index.rst";
         public const string UrlLicense = UrlRepository + "/blob/master/COPYING.txt";
         public const string UrlChangelog = UrlRepository + "/blob/master/CHANGELOG.md";

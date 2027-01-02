@@ -23,7 +23,7 @@ Development builds from before January 2027 were called 1.78.3. Windows takes 1.
 
 1. Answer the open questions in [LICENSE_COMPLIANCE.md](../LICENSE_COMPLIANCE.md).
 2. Finish the text in `docs/release-notes/<version>.md` and remove the remark that it is a draft.
-3. Decide about the signature: [CODE_SIGNING.md](CODE_SIGNING.md). Without one, the workflow goes on and says that the files are not signed.
+3. Decide about the signature: [CODE_SIGNING.md](CODE_SIGNING.md). Without one, which is how 1.0.0 is released, nothing has to be set up; the files are not signed and users compare the checksums.
 4. Actions > Release > Run workflow on `master`, with the box "Release build". Without the box it makes a development build.
 5. Check the draft: the files, `SHA256SUMS.txt`, the text, an installation on a test computer. Then publish it. Until then nobody sees it, and there is no tag.
 

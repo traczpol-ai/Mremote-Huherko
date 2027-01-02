@@ -4045,6 +4045,12 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
   <data name="UpdateSourceNotConfigured" xml:space="preserve">
     <value>Huherko Remote has no update server of its own yet, so it does not check for updates. See the project page on GitHub for new versions.</value>
   </data>
+  <data name="UpdateNotSigned" xml:space="preserve">
+    <value>This version is not signed, so Huherko Remote cannot make sure where the file comes from and does not install it by itself. Download it from the project page and compare its SHA-256 checksum with SHA256SUMS.txt there.</value>
+  </data>
+  <data name="UpdateOpenPage" xml:space="preserve">
+    <value>Open the download page</value>
+  </data>
   <data name="AboutOrigin" xml:space="preserve">
     <value>Based on mRemoteNG 1.78.2. This is not an official mRemoteNG release. It comes without any warranty.</value>
   </data>

@@ -1,6 +1,8 @@
 # Podpisywanie programu
 
-Bez podpisu Windows (SmartScreen) może ostrzegać przed instalatorem, a program nie zainstaluje aktualizacji MSI. Workflow wydania jest przygotowany na trzy usługi. Wybierasz jedną; dopóki żadna nie jest ustawiona, pliki są **niepodpisane** i wydanie wyraźnie to mówi.
+**Wydanie 1.0.0 wychodzi bez podpisu.** To normalny przebieg: niczego nie trzeba ustawiać, a wydanie podaje sumy SHA-256. Windows (SmartScreen) może wtedy ostrzegać przed instalatorem, a zainstalowany program pokazuje nową wersję i otwiera stronę pobierania, zamiast instalować ją sam.
+
+Gdy zdecydujesz się na podpis, workflow wydania jest przygotowany na trzy usługi. Wybierasz jedną.
 
 Stan z 1 stycznia 2027. „Sprawdź” oznacza, że nie znalazłem tego w dokumentacji dostawcy.
 
@@ -98,7 +100,7 @@ Dawniej Trusted Signing. Publiczny certyfikat dostają organizacje m.in. z Unii 
 
 1. Uruchom Actions > Release na `master` **bez** zaznaczania „Release build”. Powstanie szkic wydania roboczego.
 2. Sprawdź w podsumowaniu „Signed” z właściwym wydawcą, a w pobranym MSI: Właściwości > Podpisy cyfrowe.
-3. Usuń szkic.
+3. Usuń szkic. Z opisu wydania i README usuń informację o braku podpisu.
 
 Workflow sam sprawdza, że wrócił dokładnie ten program, który wysłano, że każdy podpis jest ważny i ma znacznik czasu. Cudzych plików (biblioteki, PuTTYNG, .NET) nie podpisuje. Listę ma `Tools/Signing.ps1`.
 

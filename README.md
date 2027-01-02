@@ -44,7 +44,7 @@ does not maintain, support or endorse it, so please do not report problems with 
 
 ### There is no release yet
 
-Until there is one, build the program from source as described [below](#building). Read [LICENSE_COMPLIANCE.md](LICENSE_COMPLIANCE.md) before you
+Until there is one on the [releases page](https://github.com/traczpol-ai/Mremote-Huherko/releases), build the program from source as described [below](#building). Read [LICENSE_COMPLIANCE.md](LICENSE_COMPLIANCE.md) before you
 distribute what you built.
 
 ### Requirements
@@ -53,6 +53,17 @@ distribute what you built.
 - [.NET Desktop Runtime 11.0](https://dotnet.microsoft.com/download/dotnet/11.0). The self-contained version has it included
 - [Microsoft Visual C++ Redistributable 2015-2026](https://aka.ms/vs/18/release/vc_redist.x64.exe), x64
 - For connections stored in Microsoft SQL Server only: [Microsoft ODBC Driver 18 for SQL Server](https://learn.microsoft.com/sql/connect/odbc/download-odbc-driver-for-sql-server), x64
+
+### Check a download
+
+The files of a release are not signed yet, so Windows may show a warning with an unknown publisher when you start them for the first time. Download them only from the releases page
+and compare the SHA-256 checksum with the line in `SHA256SUMS.txt` of the same release:
+
+```powershell
+Get-FileHash .\HuherkoRemote-Installer-1.0.0-x64.msi -Algorithm SHA256
+```
+
+If it is another one, do not start the file. The same checksum means that the download is complete and is the file from the releases page; only a signature could also prove who made it.
 
 ### Installer
 

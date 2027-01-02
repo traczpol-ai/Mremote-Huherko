@@ -685,6 +685,13 @@ jobs:
           if ($msi.Count -eq 0) { throw "The installer build produced no MSI file" }
           $msi | ForEach-Object { Write-Host "Built $($_.Name) ($($_.Length) bytes)" }
 
+      - name: Write the update file without a signature
+        run: |
+          $msi = @(Get-ChildItem HuherkoRemote.Installer\Installer\bin\x64\Release -Filter *.msi -File -Recurse)[0].FullName
+          .\Tools\New-UpdateFile.ps1 -Package $msi -Program HuherkoRemote\bin\x64\Release\HuherkoRemote.exe -Tag v0.0.0 -OutputPath "$env:RUNNER_TEMP\update-unsigned.txt"
+          $lines = Get-Content "$env:RUNNER_TEMP\update-unsigned.txt"
+          if ($lines.Count -ne 4 -or $lines -match 'Thumbprint' -or $lines -notcontains "Checksum: $((Get-FileHash $msi -Algorithm SHA512).Hash)") { throw 'The update file has other values' }
+
       - name: Sign the installer
         uses: ./.github/actions/sign
         with:

@@ -11783,6 +11783,24 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to This version is not signed, so Huherko Remote cannot make sure where the file comes from and does not install it by itself. Download it from the project page and compare its SHA-256 checksum with SHA256SUMS.txt there..
+        /// </summary>
+        internal static string UpdateNotSigned {
+            get {
+                return ResourceManager.GetString("UpdateNotSigned", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open the download page.
+        /// </summary>
+        internal static string UpdateOpenPage {
+            get {
+                return ResourceManager.GetString("UpdateOpenPage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The data of mRemoteNG could not be copied: {0}.
         /// </summary>
         internal static string EarlierDataNotCopied {

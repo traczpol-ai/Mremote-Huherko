@@ -3,7 +3,7 @@ name: Release
 # Before publishing, see the open questions in LICENSE_COMPLIANCE.md and the list in docs/RELEASING.md.
 #
 # Without "release" it makes a development build, such as 1.0.0-dev.123. Directory.Build.props has the version.
-# The files are signed if the environment "release-signing" has the settings of a service, see docs/CODE_SIGNING.md. Pull requests,
+# The files are not signed, unless the environment "release-signing" has the settings of a service, see docs/CODE_SIGNING.md. Pull requests,
 # also those from forks, cannot start this workflow, so they never get near these settings.
 on:
   workflow_dispatch:
@@ -448,7 +448,6 @@ jobs:
           Move-Item "$env:RUNNER_TEMP\installer\*.msi" "$env:RUNNER_TEMP\msi"
 
       - name: Sign
-        id: sign
         uses: ./.github/actions/sign
         with:
           path: ${{ runner.temp }}/msi
@@ -466,9 +465,7 @@ jobs:
           azure-account: ${{ vars.AZURE_SIGNING_ACCOUNT }}
           azure-profile: ${{ vars.AZURE_SIGNING_PROFILE }}
 
-      # The installed edition only accepts an update with a signature.
       - name: Write the update file
-        if: steps.sign.outputs.signed == 'true'
         shell: pwsh
         run: |
           .\Tools\New-UpdateFile.ps1 -Package "$env:RUNNER_TEMP\msi\HuherkoRemote-Installer-${{ needs.version.outputs.version }}-x64.msi" -Program "$env:RUNNER_TEMP\installer\HuherkoRemote.exe" `
@@ -520,7 +517,8 @@ jobs:
           $notes = "docs\release-notes\$version.md"
           $text = if (Test-Path $notes) { Get-Content $notes -Raw } else { "Development build $version, for tests. CHANGELOG.md lists the changes." }
           $signature = (Get-AuthenticodeSignature (Get-ChildItem files -Filter *.msi).FullName).SignerCertificate
-          $signed = if ($signature) { "The program files and the installer are signed by: $($signature.Subject)" } else { '**The program files and the installer are not signed.** Windows may warn about them. / **Pliki programu i instalator nie są podpisane.** Windows może ostrzegać.' }
+          if ($signature -and $text -match 'not signed') { throw "$notes says that the files are not signed, but they are" }
+          $signed = if ($signature) { "The program files and the installer are signed by: $($signature.Subject)" } else { 'The program files and the installer are not signed. Compare the checksum with `SHA256SUMS.txt` before you start them.' }
           $text += @"
 
 
