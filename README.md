@@ -32,7 +32,7 @@ The [documentation](HuherkoRemote.Documentation/index.rst) describes all of them
 
 ## Origin
 
-**Huherko Remote is based on [mRemoteNG](https://github.com/mRemoteNG/mRemoteNG)**, which continues mRemote by Felix Deimel. Most
+**Huherko Remote is based on [mRemoteNG](https://github.com/mRemoteNG/mRemoteNG)** 1.78.2, which continues mRemote by Felix Deimel. Most
 of the code was written by the authors of these projects. They are named in [CREDITS.md](CREDITS.md) and in the Git history,
 and their copyright notices and licenses are preserved.
 
@@ -44,7 +44,7 @@ does not maintain, support or endorse it, so please do not report problems with 
 
 ### There is no release yet
 
-Until there is one, build the program from source as described [below](#building). Read [LICENSE_COMPLIANCE.md](LICENSE_COMPLIANCE.md) before you
+Until there is one on the [releases page](https://github.com/traczpol-ai/Mremote-Huherko/releases), build the program from source as described [below](#building). Read [LICENSE_COMPLIANCE.md](LICENSE_COMPLIANCE.md) before you
 distribute what you built.
 
 ### Requirements
@@ -53,6 +53,17 @@ distribute what you built.
 - [.NET Desktop Runtime 11.0](https://dotnet.microsoft.com/download/dotnet/11.0). The self-contained version has it included
 - [Microsoft Visual C++ Redistributable 2015-2026](https://aka.ms/vs/18/release/vc_redist.x64.exe), x64
 - For connections stored in Microsoft SQL Server only: [Microsoft ODBC Driver 18 for SQL Server](https://learn.microsoft.com/sql/connect/odbc/download-odbc-driver-for-sql-server), x64
+
+### Check a download
+
+The files of a release are not signed yet, so Windows may show a warning with an unknown publisher when you start them for the first time. Download them only from the releases page
+and compare the SHA-256 checksum with the line in `SHA256SUMS.txt` of the same release:
+
+```powershell
+Get-FileHash .\HuherkoRemote-Installer-1.0.0-x64.msi -Algorithm SHA256
+```
+
+If it is another one, do not start the file. The same checksum means that the download is complete and is the file from the releases page; only a signature could also prove who made it.
 
 ### Installer
 
@@ -119,7 +130,7 @@ msbuild HuherkoRemote.Installer\Installer\Installer.wixproj /restore /p:Configur
 | `HuherkoRemote.Tests`, `HuherkoRemote.Specs`, `HuherkoRemote.Plugins.*.Tests` | Tests |
 | `HuherkoRemote.Installer` | MSI package and the build of WiX |
 | `HuherkoRemote.Documentation` | Documentation for users |
-| `docs` | Notes for developers: [plugins](docs/PLUGINS.md), [ZIP files](docs/DEPLOYMENT_OPTIONS.md), options, frame colors, panels |
+| `docs` | Notes for developers: [plugins](docs/PLUGINS.md), [ZIP files](docs/DEPLOYMENT_OPTIONS.md), [releases](docs/RELEASING.md), [signing](docs/CODE_SIGNING.md), options, frame colors, panels |
 | `branding`, `licenses`, `Tools` | Graphics, license texts of the components, scripts |
 
 GitHub Actions builds and tests every pull request: the application, the plugins, the self-contained version and the installer, with an

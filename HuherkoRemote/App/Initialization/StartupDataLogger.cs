@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Management;
+using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Threading;
 using System.Windows.Forms;
+using HuherkoRemote.App.Info;
 using HuherkoRemote.Messages;
 using HuherkoRemote.Resources.Language;
 
@@ -88,7 +90,7 @@ namespace HuherkoRemote.App.Initialization
 
         private void LogApplicationData()
         {
-            string data = $"{Application.ProductName} {Application.ProductVersion}";
+            string data = $"{Application.ProductName} {GeneralAppInfo.ApplicationVersion} ({GeneralAppInfo.GetApplicationVersion()}, {RuntimeInformation.ProcessArchitecture})";
             if (Runtime.IsPortableEdition)
                 data += $" {Language.PortableEdition}";
             data += " starting.";

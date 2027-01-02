@@ -14,7 +14,7 @@ public sealed class ArdProtocolPlugin : IProtocolProviderPlugin
 
     public Version Version { get; } = new(1, 0, 0);
 
-    public Version MinimumHostVersion { get; } = new(1, 78, 2);
+    public Version MinimumHostVersion { get; } = new(1, 0, 0);
 
     public ProtocolType SupportedProtocol => ProtocolType.ARD;
 

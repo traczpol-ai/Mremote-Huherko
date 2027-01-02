@@ -1,6 +1,6 @@
 # License compliance
 
-State of 24 December 2026, version 1.78.3, before any release. This is a technical review of the repository, not legal
+State of 24 December 2026, before the first release, 1.0.0. This is a technical review of the repository, not legal
 advice. **It does not confirm that the application complies with all licenses.** The open questions R2, R4 and R7 should be
 answered by a lawyer or the owners of the rights before binaries are distributed.
 
@@ -9,7 +9,7 @@ answered by a lawyer or the owners of the rights before binaries are distributed
 | | |
 |-|-|
 | Original projects | mRemote by Felix Deimel (up to 2009), continued as mRemoteNG since 2010 |
-| New name | Huherko Remote, since version 1.78.3. On 24 December 2026 the program files, folders and registry keys got it too |
+| New name | Huherko Remote, since its first version, 1.0.0. On 24 December 2026 the program files, folders and registry keys got it too |
 | Source of the code | https://github.com/mRemoteNG/mRemoteNG, branch `clean` in this repository at e1fcb6a1 |
 | Changes since then | From 29 November 2026, listed in `CHANGELOG.md` and in the Git history |
 
@@ -80,7 +80,7 @@ CREDITS.md also names CefSharp and ObjectListView, which the application no long
 
 They were in mRemoteNG before the name change. What could be settled since then is marked.
 
-### R1. GPL 3 and GPL 2 in one program (settled in 1.78.3)
+### R1. GPL 3 and GPL 2 in one program (settled in 1.0.0)
 The Free Software Foundation [treats GPL 2 alone as incompatible with GPL 3](https://www.gnu.org/l/license-list.html). ObjectListView,
 the only component under GPL 3 (or later), was replaced by controls of this project based on Windows Forms. The components under the GPL
 fit version 2:
@@ -110,7 +110,7 @@ The notices of some components mention Apache 2.0 for parts of others:
 
 `licenses/packages.json` lists these cases. The build fails if the texts of another package mention Apache 2.0 or GPL 3.
 
-### R3. Closed Microsoft library (settled in 1.78.3)
+### R3. Closed Microsoft library (settled in 1.0.0)
 Microsoft.Data.SqlClient.SNI.runtime, which came under the Microsoft Software License Terms without source code, is no longer part of
 the application. SQL Server connections use System.Data.Odbc (MIT) and the ODBC driver of Microsoft. That driver is closed too, so it is
 neither in this repository nor in the installer, and the application does not download it: the user installs it from Microsoft and
@@ -144,7 +144,7 @@ SDK License Terms, not a free license. The license check did not see it, because
 the SBOM found it. A search of the source code found no use of a Windows Runtime API. Whether both files can be left out, or the
 target framework can go without the version of Windows, was not tested.
 
-### SQLite (settled in 1.78.3)
+### SQLite (settled in 1.0.0)
 Microsoft.Data.Sqlite (MIT) needs SQLitePCLRaw (Apache 2.0). Both were replaced by code of this project in
 `HuherkoRemote/Config/Sqlite`, which calls the C interface of SQLite directly. The native library `e_sqlite3.dll` comes from the package
 `SQLite` on nuget.org, which was part of the application before, has no dependencies and declares SQLite as public domain. SourceGear

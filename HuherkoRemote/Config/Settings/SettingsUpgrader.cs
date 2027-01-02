@@ -53,7 +53,7 @@ namespace HuherkoRemote.Config.Settings
             if (!Runtime.IsPortableEdition && !SettingsFolderMigrator.CopyIfNeeded(messageCollector))
             {
                 messageCollector.AddMessage(MessageClass.WarningMsg,
-                    "The options of mRemoteNG could not be read, so this start uses the default options. "
+                    "The earlier options could not be read, so this start uses the default options. "
                     + "Your connections and the old options are unchanged. The next start tries again and then "
                     + "replaces options changed until then. The log has the details.");
                 return;

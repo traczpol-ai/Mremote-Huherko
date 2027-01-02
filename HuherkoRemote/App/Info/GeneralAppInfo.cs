@@ -14,12 +14,13 @@ namespace HuherkoRemote.App.Info
     [SupportedOSPlatform("windows")]
     public static class GeneralAppInfo
     {
-        /// <summary>The name shown to the user. AssemblyInfo.tt sets the same name as the product.</summary>
+        /// <summary>The name shown to the user. Directory.Build.props sets the same name as the product.</summary>
         public const string DisplayName = "Huherko Remote";
 
         private const string UrlRepository = "https://github.com/traczpol-ai/Mremote-Huherko";
         public const string UrlHome = UrlRepository;
         public const string UrlBugs = UrlRepository + "/issues/new";
+        public const string UrlReleases = UrlRepository + "/releases";
         public const string UrlDocumentation = UrlRepository + "/blob/master/HuherkoRemote.Documentation/index.rst";
         public const string UrlLicense = UrlRepository + "/blob/master/COPYING.txt";
         public const string UrlChangelog = UrlRepository + "/blob/master/CHANGELOG.md";
@@ -35,7 +36,9 @@ namespace HuherkoRemote.App.Info
         public const string UrlForum = "https://github.com/orgs/mRemoteNG/discussions";
         public const string UrlChat = "https://app.element.io/#/room/#mremoteng:matrix.org";
         public const string UrlCommunity = "https://www.reddit.com/r/mRemoteNG";
-        public static readonly string ApplicationVersion = Application.ProductVersion;
+        /// <summary>"1.0.0" in a release, "1.0.0-dev.123" in a development build</summary>
+        public static readonly string ApplicationVersion = Assembly.GetExecutingAssembly()
+            .GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion;
         public static readonly string? ProductName = Application.ProductName;
         public static readonly string? Copyright = (Attribute.GetCustomAttribute(Assembly.GetExecutingAssembly(), typeof(AssemblyCopyrightAttribute), false) as AssemblyCopyrightAttribute)?.Copyright;
         public static readonly string? HomePath = Path.GetDirectoryName(Assembly.GetEntryAssembly()?.Location);
@@ -69,13 +72,7 @@ namespace HuherkoRemote.App.Info
 
         public static string PuttyPath => puttyPath;
 
-        public static Version? GetApplicationVersion()
-        {
-            string cleanedVersion = ApplicationVersion.Split(' ')[0].Replace("(", "").Replace(")", "").Replace("Build", "");
-            cleanedVersion = cleanedVersion + "." + ApplicationVersion.Split(' ')[^1].Replace(")", "");
-
-            _ = System.Version.TryParse(cleanedVersion, out Version? parsedVersion);
-            return parsedVersion;
-        }
+        /// <summary>The version with the number of the build, as the update files name it</summary>
+        public static Version? GetApplicationVersion() => typeof(GeneralAppInfo).Assembly.GetName().Version;
     }
 }

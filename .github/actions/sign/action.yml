@@ -1,0 +1,158 @@
+# Signs our own files in a folder, with the service that is set up, or says plainly that they are not signed.
+# What each service needs: docs/CODE_SIGNING.md.
+name: Sign our files
+description: Signs the program files, plugins or installer of Huherko Remote in a folder
+
+inputs:
+  path:
+    description: The folder with the files. Files of others in it are left as they are.
+    required: true
+  name:
+    description: A name for these files, different for every call in a run
+    required: true
+  provider:
+    description: signpath, azure, certificate-store, or nothing for unsigned files
+  timestamp-url:
+    description: The server for time stamps, for certificate-store
+    default: http://time.certum.pl
+  certificate-thumbprint:
+    description: For certificate-store
+  signpath-api-token:
+    description: For signpath
+  signpath-organization-id:
+    description: For signpath
+  signpath-project-slug:
+    description: For signpath
+  signpath-policy-slug:
+    description: For signpath
+  azure-client-id:
+    description: For azure
+  azure-tenant-id:
+    description: For azure
+  azure-subscription-id:
+    description: For azure
+  azure-endpoint:
+    description: For azure
+  azure-account:
+    description: For azure
+  azure-profile:
+    description: For azure
+
+outputs:
+  signed:
+    description: Whether the files are signed now
+    value: ${{ steps.prepare.outputs.signed }}
+
+runs:
+  using: composite
+  steps:
+    # Every value comes through the environment, so that none can become a command.
+    - name: Prepare
+      id: prepare
+      shell: pwsh
+      env:
+        PROVIDER: ${{ inputs.provider }}
+        FOLDER: ${{ inputs.path }}
+        NAME: ${{ inputs.name }}
+        SIGN_STORE_THUMBPRINT: ${{ inputs.certificate-thumbprint }}
+        SIGN_SIGNPATH_API_TOKEN: ${{ inputs.signpath-api-token }}
+        SIGN_SIGNPATH_ORGANIZATION_ID: ${{ inputs.signpath-organization-id }}
+        SIGN_SIGNPATH_PROJECT_SLUG: ${{ inputs.signpath-project-slug }}
+        SIGN_SIGNPATH_POLICY_SLUG: ${{ inputs.signpath-policy-slug }}
+        SIGN_AZURE_CLIENT_ID: ${{ inputs.azure-client-id }}
+        SIGN_AZURE_TENANT_ID: ${{ inputs.azure-tenant-id }}
+        SIGN_AZURE_SUBSCRIPTION_ID: ${{ inputs.azure-subscription-id }}
+        SIGN_AZURE_ENDPOINT: ${{ inputs.azure-endpoint }}
+        SIGN_AZURE_ACCOUNT: ${{ inputs.azure-account }}
+        SIGN_AZURE_PROFILE: ${{ inputs.azure-profile }}
+      run: |
+        if (!$env:PROVIDER) {
+          # This is the usual case, and no warning.
+          $text = "Not signed / niepodpisane: $env:NAME. No signing service is set up, see docs/CODE_SIGNING.md."
+          Write-Host $text
+          Add-Content $env:GITHUB_STEP_SUMMARY "$text`n"
+          'signed=false' | Out-File $env:GITHUB_OUTPUT -Append
+          return
+        }
+        $setup = @{ signpath = 'SIGN_SIGNPATH_*', 4; azure = 'SIGN_AZURE_*', 6; 'certificate-store' = 'SIGN_STORE_*', 1 }[$env:PROVIDER]
+        if (!$setup) { throw "SIGNING_PROVIDER has the unknown value '$env:PROVIDER'" }
+        # Half a setup must not end in files without a signature that nobody notices.
+        $present = @(Get-ChildItem env: | Where-Object { $_.Name -like $setup[0] -and $_.Value }).Count
+        if ($present -ne $setup[1]) { throw "The signing with $env:PROVIDER is not set up completely: $present of $($setup[1]) settings" }
+
+        $work = Join-Path $env:RUNNER_TEMP "signing-$env:NAME"
+        & "$env:GITHUB_WORKSPACE/Tools/Signing.ps1" Collect -Path $env:FOLDER -Staging "$work/unsigned"
+        "work=$work" | Out-File $env:GITHUB_OUTPUT -Append
+        'signed=true' | Out-File $env:GITHUB_OUTPUT -Append
+
+    - name: Sign with the certificate store
+      if: inputs.provider == 'certificate-store'
+      shell: pwsh
+      env:
+        WORK: ${{ steps.prepare.outputs.work }}
+        THUMBPRINT: ${{ inputs.certificate-thumbprint }}
+        TIMESTAMP_URL: ${{ inputs.timestamp-url }}
+      run: |
+        Copy-Item "$env:WORK/unsigned" "$env:WORK/signed" -Recurse
+        & "$env:GITHUB_WORKSPACE/Tools/Signing.ps1" Sign -Staging "$env:WORK/signed" -Thumbprint $env:THUMBPRINT -TimestampUrl $env:TIMESTAMP_URL
+
+    - name: Upload to SignPath
+      id: upload
+      if: inputs.provider == 'signpath'
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: unsigned-${{ inputs.name }}
+        path: ${{ steps.prepare.outputs.work }}/unsigned
+        if-no-files-found: error
+        retention-days: 1
+
+    - name: Sign with SignPath
+      if: inputs.provider == 'signpath'
+      uses: signpath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3.3
+      with:
+        api-token: ${{ inputs.signpath-api-token }}
+        organization-id: ${{ inputs.signpath-organization-id }}
+        project-slug: ${{ inputs.signpath-project-slug }}
+        signing-policy-slug: ${{ inputs.signpath-policy-slug }}
+        github-artifact-id: ${{ steps.upload.outputs.artifact-id }}
+        # Somebody has to approve every request.
+        wait-for-completion-timeout-in-seconds: 7200
+        output-artifact-directory: ${{ steps.prepare.outputs.work }}/signed
+
+    - name: Copy for Azure
+      if: inputs.provider == 'azure'
+      shell: pwsh
+      env:
+        WORK: ${{ steps.prepare.outputs.work }}
+      run: Copy-Item "$env:WORK/unsigned" "$env:WORK/signed" -Recurse
+
+    - name: Sign in to Azure
+      if: inputs.provider == 'azure'
+      uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
+      with:
+        client-id: ${{ inputs.azure-client-id }}
+        tenant-id: ${{ inputs.azure-tenant-id }}
+        subscription-id: ${{ inputs.azure-subscription-id }}
+
+    - name: Sign with Azure Artifact Signing
+      if: inputs.provider == 'azure'
+      uses: azure/artifact-signing-action@c7ab2a863ab5f9a846ddb8265964877ef296ee82 # v2.0.0
+      with:
+        endpoint: ${{ inputs.azure-endpoint }}
+        signing-account-name: ${{ inputs.azure-account }}
+        certificate-profile-name: ${{ inputs.azure-profile }}
+        files-folder: ${{ steps.prepare.outputs.work }}/signed
+        files-folder-filter: exe,dll,msi
+        files-folder-recurse: true
+        file-digest: SHA256
+        timestamp-rfc3161: http://timestamp.acs.microsoft.com
+        timestamp-digest: SHA256
+
+    - name: Check the signatures
+      if: steps.prepare.outputs.signed == 'true'
+      shell: pwsh
+      env:
+        FOLDER: ${{ inputs.path }}
+        WORK: ${{ steps.prepare.outputs.work }}
+        TIMESTAMP_URL: ${{ inputs.timestamp-url }}
+      run: '& "$env:GITHUB_WORKSPACE/Tools/Signing.ps1" Apply -Path $env:FOLDER -Signed "$env:WORK/signed" -TimestampUrl $env:TIMESTAMP_URL'

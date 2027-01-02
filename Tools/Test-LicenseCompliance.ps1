@@ -46,7 +46,7 @@ $required = @{
     'CREDITS.md'                          = 'Felix Deimel', 'Riley McArdle', 'David Sparer', 'Sean Kaim', 'Faryan Rezagholi', 'Dimitrij Gorodeckij', 'Phillip Piper', 'Simon Tatham'
     'README.md'                           = 'based on', 'mRemoteNG', 'COPYING.txt'
     'LICENSE_COMPLIANCE.md'               = 'mRemoteNG', 'GPL'
-    'HuherkoRemote\Properties\AssemblyInfo.tt' = 'Riley McArdle', 'Felix Deimel', 'mRemoteNG Dev Team'
+    'HuherkoRemote\HuherkoRemote.csproj'  = 'Riley McArdle', 'Felix Deimel', 'mRemoteNG Dev Team'
 }
 foreach ($file in $required.Keys) {
     $path = Join-Path $root $file

@@ -284,8 +284,6 @@ InstallerProjects/Installer/Fragments/FilesFragment.wxs
 InstallerProjects/Installer/Resources/License.rtf
 
 # Huherko Remote
-**/HuherkoRemote/Properties/AssemblyInfo.tt
-**/HuherkoRemote/Properties/AssemblyInfo.cs
 /.cr/personal/FavoritesList
 
 !packages/VncSharpCore.2.0.0.nupkg

@@ -1,5 +1,7 @@
 # Contributors
 
+Huherko Remote is based on mRemoteNG 1.78.2. These people wrote mRemoteNG and mRemote.
+
 ## Current mRemoteNG dev team
 [Dimitrij Gorodeckij](https://github.com/Kvarkas)
 

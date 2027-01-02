@@ -87,6 +87,23 @@ public class UpdateVerificationTests
     }
 
     [Test]
+    public void WithoutASignatureTheVersionIsShownButNothingIsDownloaded()
+    {
+        UpdateInfo update = UpdateInfo.FromString($"""
+            Version: 99.0.0.0
+            dURL: {_address}update.msi
+            clURL: {_address}changes.txt
+            Checksum: {Convert.ToHexString(SHA512.HashData(Signed))}
+            """);
+        update.UpdateFilePath = _file;
+
+        Assert.That((update.IsValid, update.CanBeVerified, update.Version), Is.EqualTo((true, false, new Version(99, 0, 0, 0))));
+        // No client, so an attempt to download would fail in another way.
+        Assert.ThrowsAsync<InvalidOperationException>(() => AppUpdater.DownloadAndVerifyAsync(null, update, new Progress<int>(), CancellationToken.None));
+        Assert.That(Directory.GetFiles(_folder), Is.Empty);
+    }
+
+    [Test]
     public Task AFileThatEndsTooEarlyIsRejected() =>
         AssertRejected(Update(Signed), Signed[..(Signed.Length / 2)], announcedLength: Signed.Length);
 

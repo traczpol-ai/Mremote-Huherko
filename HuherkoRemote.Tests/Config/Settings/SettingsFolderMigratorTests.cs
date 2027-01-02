@@ -22,7 +22,7 @@ public class SettingsFolderMigratorTests
     public void Setup()
     {
         _root = Path.Combine(Path.GetTempPath(), $"huherkofolder_{Guid.NewGuid():N}");
-        _current = Path.Combine(_root, "Huherko", AppFolder, "1.78.3.3800", "user.config");
+        _current = Path.Combine(_root, "Huherko", AppFolder, "1.0.0.20", "user.config");
         _paths = new EarlierPaths(Path.Combine(_root, "roaming", "mRemoteNG Connection Manager"),
                                   Path.Combine(_root, "local", "mRemoteNG Connection Manager"),
                                   Path.Combine(_root, "roaming", "Huherko Remote"));
@@ -40,7 +40,7 @@ public class SettingsFolderMigratorTests
 
         SettingsFolderMigrator.Copy(_current);
 
-        string copy = Path.Combine(_root, "Huherko", AppFolder, "1.78.2.3784", "user.config");
+        string copy = Path.Combine(_root, "Huherko", AppFolder, "1.0.0.0", "user.config");
         Assert.Multiple(() =>
         {
             Assert.That(XDocument.Load(copy).Root!.Value, Is.EqualTo(XDocument.Load(newest).Root!.Value));
@@ -89,9 +89,54 @@ public class SettingsFolderMigratorTests
     public void NothingIsCopiedOverOptionsOfAnEarlierHuherkoRemote()
     {
         WriteOld(SamePath, "1.78.2.3784");
-        Write(Path.Combine(_root, "Huherko", AppFolder, "1.78.3.3790", "user.config"));
+        Write(Path.Combine(_root, "Huherko", AppFolder, "1.0.0.19", "user.config"));
+        // Somebody tried a development build again, after the options had been taken over.
+        WriteOwn("1.78.3.3790");
 
         Assert.That(SettingsFolderMigrator.Copy(_current), Is.Null);
+
+        // Otherwise a version above 1.78 would take the options of the development build later.
+        Assert.That(Directory.GetDirectories(Path.Combine(_root, "Huherko", AppFolder)).Select(Path.GetFileName),
+            Is.EquivalentTo(new[] { "1.0.0.19", "development-1.78.3.3790" }));
+    }
+
+    [Test]
+    public void TheOptionsOfTheLastDevelopmentBuildComeBeforeThoseOfTheOriginalProject()
+    {
+        WriteOld(SamePath, "1.79.0.4000");
+        // What the development builds themselves had copied from mRemoteNG
+        WriteOwn("1.0.0.0");
+        WriteOwn("1.78.2.3784");
+        WriteOwn("1.78.3.3790");
+        string latest = WriteOwn("1.78.3.3800");
+        string expected = File.ReadAllText(latest);
+
+        Assert.That(SettingsFolderMigrator.Copy(_current), Is.EqualTo(latest));
+
+        string app = Path.Combine(_root, "Huherko", AppFolder);
+        Assert.Multiple(() =>
+        {
+            Assert.That(File.ReadAllText(Path.Combine(app, "1.0.0.0", "user.config")), Is.EqualTo(expected));
+            Assert.That(SettingsUpgrader.HasEarlierVersion(_current), Is.True);
+            Assert.That(Directory.GetDirectories(app).Select(Path.GetFileName),
+                Is.EquivalentTo(new[] { "1.0.0.0", "development-1.78.2.3784", "development-1.78.3.3790", "development-1.78.3.3800" }));
+            Assert.That(File.ReadAllText(Path.Combine(app, "development-1.78.3.3800", "user.config")), Is.EqualTo(expected), "Nothing is lost.");
+        });
+
+        // A start that stopped before the upgrade was saved
+        Assert.That(SettingsFolderMigrator.Copy(_current), Is.Null);
+        Assert.That(File.ReadAllText(Path.Combine(app, "1.0.0.0", "user.config")), Is.EqualTo(expected));
+    }
+
+    [Test]
+    public void ALockedFolderOfADevelopmentBuildIsTriedAgain()
+    {
+        string latest = WriteOwn("1.78.3.3800");
+
+        using (new FileStream(latest, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+            Assert.That(() => SettingsFolderMigrator.Copy(_current), Throws.InstanceOf<IOException>());
+
+        Assert.That(SettingsFolderMigrator.Copy(_current), Is.EqualTo(latest));
     }
 
     // The start after a failed copy: the one before has saved its default options.
@@ -120,7 +165,7 @@ public class SettingsFolderMigratorTests
     public void TheRestOfAnInterruptedCopyIsReplaced()
     {
         string old = WriteOld(SamePath, "1.78.2.3784");
-        string copy = Path.Combine(_root, "Huherko", AppFolder, "1.78.2.3784", "user.config");
+        string copy = Path.Combine(_root, "Huherko", AppFolder, "1.0.0.0", "user.config");
         Write(copy + ".tmp");
 
         SettingsFolderMigrator.Copy(_current);
@@ -219,7 +264,7 @@ public class SettingsFolderMigratorTests
     private XDocument Copy()
     {
         SettingsFolderMigrator.Copy(_current, _paths);
-        return XDocument.Load(Path.Combine(_root, "Huherko", AppFolder, "1.78.2.3784", "user.config"));
+        return XDocument.Load(Path.Combine(_root, "Huherko", AppFolder, "1.0.0.0", "user.config"));
     }
 
     private static string Options(params (string Name, string Value)[] values) =>
@@ -228,6 +273,8 @@ public class SettingsFolderMigratorTests
 
     private static string Value(XDocument options, string name) =>
         options.Descendants("setting").SingleOrDefault(setting => (string)setting.Attribute("name") == name)?.Element("value")!.Value;
+
+    private string WriteOwn(string version) => Write(Path.Combine(_root, "Huherko", AppFolder, version, "user.config"));
 
     private string WriteOld(string application, string version, string company = "Profi-KOM_Ltd.") =>
         Write(Path.Combine(_root, company, application, version, "user.config"));

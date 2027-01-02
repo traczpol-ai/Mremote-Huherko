@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
+using HuherkoRemote.App.Info;
 using HuherkoRemote.Connection;
 using HuherkoRemote.Connection.Protocol;
 using HuherkoRemote.Connection.Protocol.VNC;
@@ -24,7 +25,7 @@ public sealed class ArdProtocolPluginTests
         IEnumerable<IPlugin> plugins = service.DiscoverPlugins(
             typeof(ArdProtocolPlugin).Assembly,
             Substitute.For<IPluginContext>(),
-            new Version(1, 78, 2));
+            GeneralAppInfo.GetApplicationVersion());
 
         IProtocolProviderPlugin plugin = plugins.OfType<IProtocolProviderPlugin>().Single();
         ProtocolBase protocol = plugin.CreateProtocol();

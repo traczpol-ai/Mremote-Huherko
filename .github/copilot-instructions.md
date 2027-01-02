@@ -217,8 +217,7 @@ Mirror the main project structure in `HuherkoRemote.Tests/`:
 
 ## Version and Release
 
-- Current development version: 1.78.3-dev
-- Version is set in `HuherkoRemote.csproj`
+- The version is set in `Directory.Build.props` only. Builds are development builds such as 1.0.0-dev.123, see `docs/RELEASING.md`
 - Builds are automated via GitHub Actions (`.github/workflows/`)
 - Changelog maintained in `CHANGELOG.md`
 

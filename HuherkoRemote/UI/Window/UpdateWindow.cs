@@ -1,4 +1,5 @@
 ﻿using HuherkoRemote.App;
+using HuherkoRemote.App.Info;
 using HuherkoRemote.App.Update;
 using HuherkoRemote.Messages;
 using HuherkoRemote.Resources.Language;
@@ -71,15 +72,18 @@ namespace HuherkoRemote.UI.Window
             Text = Language.MenuItem_CheckForUpdates;
             TabText = Language.MenuItem_CheckForUpdates;
             btnCheckForUpdate.Text = Language.CheckAgain;
-            btnDownload.Text = Runtime.IsPortableEdition
-                ? Language.Download
-                : Language.DownloadAndInstall;
+            ShowDownloadText();
             lblChangeLogLabel.Text = Language.Changelog;
             lblInstalledVersion.Text = Language.Version;
             lblInstalledVersionLabel.Text = $"{Language.Version}:";
             lblLatestVersion.Text = Language.Version;
             lblLatestVersionLabel.Text = $"{Language.AvailableVersion}:";
         }
+
+        private bool OnlyOpensPage => _appUpdate?.CurrentUpdateInfo is { IsValid: true, CanBeVerified: false };
+
+        private void ShowDownloadText() => btnDownload.Text =
+            OnlyOpensPage ? Language.UpdateOpenPage : Runtime.IsPortableEdition ? Language.Download : Language.DownloadAndInstall;
 
         internal void RefreshUiLanguage() => ApplyLanguage();
 
@@ -90,7 +94,23 @@ namespace HuherkoRemote.UI.Window
 
         private async void btnDownload_Click(object sender, EventArgs e)
         {
-            await DownloadUpdateAsync();
+            if (OnlyOpensPage)
+                OpenDownloadPage();
+            else
+                await DownloadUpdateAsync();
+        }
+
+        // Always the page of this project, and not an address from the update file.
+        private static void OpenDownloadPage()
+        {
+            try
+            {
+                Process.Start(new ProcessStartInfo { FileName = GeneralAppInfo.UrlReleases, UseShellExecute = true });
+            }
+            catch (Exception ex)
+            {
+                Runtime.MessageCollector?.AddExceptionMessage(GeneralAppInfo.UrlReleases, ex, MessageClass.WarningMsg, false);
+            }
         }
 
         private void pbUpdateImage_Click(object sender, EventArgs e)
@@ -146,7 +166,7 @@ namespace HuherkoRemote.UI.Window
             {
                 await _appUpdate.GetUpdateInfoAsync();
 
-                lblInstalledVersion.Text = Application.ProductVersion;
+                lblInstalledVersion.Text = GeneralAppInfo.ApplicationVersion;
                 lblInstalledVersion.Visible = true;
                 lblInstalledVersionLabel.Visible = true;
                 btnCheckForUpdate.Visible = true;
@@ -156,6 +176,10 @@ namespace HuherkoRemote.UI.Window
                     lblStatus.Text = Language.UpdateAvailable;
                     lblStatus.ForeColor = Color.OrangeRed;
                     SetVisibilityOfUpdateControls(true);
+                    ShowDownloadText();
+                    string notice = OnlyOpensPage ? Language.UpdateNotSigned + Environment.NewLine + Environment.NewLine : "";
+                    txtChangeLog.Text = notice;
+                    if (OnlyOpensPage) prgbDownload.Visible = false;
 
                     UpdateInfo updateInfo = _appUpdate.CurrentUpdateInfo;
                     lblLatestVersion.Text = updateInfo.Version.ToString();
@@ -176,7 +200,7 @@ namespace HuherkoRemote.UI.Window
                     try
                     {
                         string changeLog = await _appUpdate.GetChangeLogAsync();
-                        txtChangeLog.Text = changeLog.Replace("\n", Environment.NewLine);
+                        txtChangeLog.Text = notice + changeLog.Replace("\n", Environment.NewLine);
                     }
                     catch (Exception ex)
                     {

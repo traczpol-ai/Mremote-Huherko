@@ -115,6 +115,7 @@ namespace HuherkoRemote.App.Update
             {
                 throw new InvalidOperationException("CurrentUpdateInfo is not valid. GetUpdateInfoAsync() must be called before calling DownloadUpdateAsync().");
             }
+            if (!CurrentUpdateInfo.CanBeVerified) throw new InvalidOperationException(Language.UpdateNotSigned);
 #if !PORTABLE
             CurrentUpdateInfo.UpdateFilePath = Path.Combine(Path.GetTempPath(), Path.ChangeExtension(Path.GetRandomFileName(), "msi"));
 #else
@@ -146,6 +147,7 @@ namespace HuherkoRemote.App.Update
         /// <summary>Downloads the update. A file that is not complete or not the expected one does not stay on the disk.</summary>
         internal static async Task DownloadAndVerifyAsync(HttpClient httpClient, UpdateInfo update, IProgress<int> progress, CancellationToken cancellationToken)
         {
+            if (!update.CanBeVerified) throw new InvalidOperationException(Language.UpdateNotSigned);
             string path = update.UpdateFilePath ?? throw new InvalidOperationException("The update has no file to download to.");
             using HttpResponseMessage response = await httpClient.GetAsync(update.DownloadAddress, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
             response.EnsureSuccessStatusCode();
