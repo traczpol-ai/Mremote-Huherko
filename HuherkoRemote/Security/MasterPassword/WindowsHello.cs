@@ -5,9 +5,8 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using HuherkoRemote.App;
 using HuherkoRemote.Messages;
+using HuherkoRemote.Security.MasterPassword.WindowsRuntime;
 using HuherkoRemote.UI.Dialogs;
-using Windows.Security.Credentials;
-using Windows.Security.Cryptography;
 
 namespace HuherkoRemote.Security.MasterPassword
 {
@@ -28,7 +27,7 @@ namespace HuherkoRemote.Security.MasterPassword
                 if (Runtime.IsPortableEdition || SystemInformation.TerminalServerSession) return false;
                 try
                 {
-                    return Task.Run(async () => await KeyCredentialManager.IsSupportedAsync()).GetAwaiter().GetResult();
+                    return Task.Run(KeyCredentials.IsSupportedAsync).GetAwaiter().GetResult();
                 }
                 catch (Exception ex)
                 {
@@ -53,20 +52,20 @@ namespace HuherkoRemote.Security.MasterPassword
 
         private static async Task<HelloSignature> SignAsync(byte[] challenge, bool createKey, CancellationToken cancellation)
         {
-            KeyCredentialRetrievalResult key = await KeyCredentialManager.OpenAsync(KeyName).AsTask(cancellation);
-            if (key.Status == KeyCredentialStatus.NotFound)
+            (KeyCredentialStatus status, KeyCredential key) = await KeyCredentials.OpenAsync(KeyName, cancellation);
+            if (status == KeyCredentialStatus.NotFound)
             {
                 if (!createKey) return new HelloSignature(HelloStatus.KeyMissing);
-                key = await KeyCredentialManager.RequestCreateAsync(KeyName, KeyCredentialCreationOption.FailIfExists).AsTask(cancellation);
+                (status, key) = await KeyCredentials.RequestCreateAsync(KeyName, KeyCredentialCreationOption.FailIfExists, cancellation);
             }
 
-            if (key.Status != KeyCredentialStatus.Success) return Refused(key.Status);
+            if (status != KeyCredentialStatus.Success) return Refused(status);
 
-            KeyCredentialOperationResult result = await key.Credential.RequestSignAsync(CryptographicBuffer.CreateFromByteArray(challenge)).AsTask(cancellation);
-            if (result.Status != KeyCredentialStatus.Success) return Refused(result.Status);
-
-            CryptographicBuffer.CopyToByteArray(result.Result, out byte[] signature);
-            return new HelloSignature(HelloStatus.Signed, signature);
+            using (key)
+            {
+                (status, byte[] signature) = await key.RequestSignAsync(challenge, cancellation);
+                return status == KeyCredentialStatus.Success ? new HelloSignature(HelloStatus.Signed, signature) : Refused(status);
+            }
         }
 
         private static HelloSignature Refused(KeyCredentialStatus status)

@@ -372,6 +372,18 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
+      # Without the property in Directory.Build.props, the .NET SDK would add the files again.
+      - name: Check that a build with the Windows SDK projection fails
+        if: ${{ !cancelled() && steps.licenses.outcome == 'success' }}
+        run: |
+          $output = & $env:MSBUILD_EXE HuherkoRemote\HuherkoRemote.csproj /t:ResolveReferences /p:IncludeWindowsSDKRefFrameworkReferences=true /p:BuildProjectReferences=false `
+            /p:Configuration=Release /p:Platform=x64 /p:MSBuildEnableWorkloadResolver=false /verbosity:quiet /nologo
+          $code = $LASTEXITCODE
+          $refused = $output -match 'HUHERKO001' -match 'Microsoft\.Windows\.SDK\.NET\.dll' -match 'WinRT\.Runtime\.dll'
+          if ($code -eq 0 -or !$refused) { $output | Write-Host; throw "The build was not refused, exit code $code" }
+          Write-Host 'The build was refused.'
+          exit 0
+
       - name: Check packages for known vulnerabilities
         if: ${{ !cancelled() && steps.build_plugins.outcome == 'success' }}
         run: |
@@ -762,6 +774,9 @@ jobs:
           $closed = @($packaged | Where-Object { (Split-Path $_ -Leaf) -match '^(Microsoft\.Data\.SqlClient|msodbcsql|sni\.dll)' })
           if ($closed.Count -gt 0) { throw "The MSI contains a closed library for SQL Server: $($closed -join ', ')" }
           Write-Host 'The MSI contains no Microsoft.Data.SqlClient, SNI or ODBC driver.'
+          $windowsSdk = @($packaged | Where-Object { (Split-Path $_ -Leaf) -match '^(Microsoft\.Windows\.SDK\.|WinRT\.)' })
+          if ($windowsSdk.Count -gt 0) { throw "The MSI contains files under the Windows SDK License Terms: $($windowsSdk -join ', ')" }
+          Write-Host 'The MSI contains no Windows SDK projection.'
 
           $extra = @($packaged | Where-Object { $built -notcontains $_ })
           Write-Host "Only in the MSI: $($extra.Count)"

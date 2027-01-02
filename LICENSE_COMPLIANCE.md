@@ -1,7 +1,7 @@
 # License compliance
 
 State of 24 December 2026, before the first release, 1.0.0. This is a technical review of the repository, not legal
-advice. **It does not confirm that the application complies with all licenses.** The open questions R2, R4 and R7 should be
+advice. **It does not confirm that the application complies with all licenses.** The open questions R2 and R4 should be
 answered by a lawyer or the owners of the rights before binaries are distributed.
 
 ## The project
@@ -137,12 +137,14 @@ Nobody built the file again to compare it.
 GPL 2 asks for them in the changed files. mRemoteNG never had them. Git shows the author and date of every change, and `README.md`,
 `CHANGELOG.md` and `Licenses\README.txt` say that the program was changed. Whether that is enough was not checked by a lawyer.
 
-### R7. Windows SDK projection for .NET (open)
-Because of the target framework `net11.0-windows10.0.26100.0`, the .NET SDK adds `Microsoft.Windows.SDK.NET.dll` and `WinRT.Runtime.dll`
-from its package Microsoft.Windows.SDK.NET.Ref (10.0.26100.87 at the time of writing) to every build. The package declares the Windows
-SDK License Terms, not a free license. The license check did not see it, because the SDK downloads it outside of the package references;
-the SBOM found it. A search of the source code found no use of a Windows Runtime API. Whether both files can be left out, or the
-target framework can go without the version of Windows, was not tested.
+### R7. Windows SDK projection for .NET (settled)
+Because of the target framework `net11.0-windows10.0.26100.0`, the .NET SDK added `Microsoft.Windows.SDK.NET.dll` and `WinRT.Runtime.dll`
+from its package Microsoft.Windows.SDK.NET.Ref to every build. The package declares the Windows SDK License Terms, not a free license.
+Only Windows Hello used them. `HuherkoRemote/Security/MasterPassword/WindowsRuntime` now calls these parts of Windows itself. It was
+written from the metadata that comes with Windows, without taking over code. The property `IncludeWindowsSDKRefFrameworkReferences` in
+`Directory.Build.props` keeps the projection out, with the same target framework. A build that gets the files again fails, and the
+license check looks for them in every version of the program. Only the tests, which are not distributed, still use the projection, to
+compare both ways.
 
 ### SQLite (settled in 1.0.0)
 Microsoft.Data.Sqlite (MIT) needs SQLitePCLRaw (Apache 2.0). Both were replaced by code of this project in

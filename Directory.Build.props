@@ -22,4 +22,14 @@
     <Company>Huherko</Company>
     <Product>Huherko Remote</Product>
   </PropertyGroup>
+
+  <!--
+    Without this, the .NET SDK adds the Windows SDK projection for .NET (Microsoft.Windows.SDK.NET.dll and WinRT.Runtime.dll) to every
+    project, because the target framework names a version of Windows. Its license does not fit the GPL 2, see R7 in LICENSE_COMPLIANCE.md.
+    The code in HuherkoRemote/Security/MasterPassword/WindowsRuntime calls the Windows Runtime itself. Only HuherkoRemote.Tests has the
+    projection, to compare both. It is not distributed.
+  -->
+  <PropertyGroup>
+    <IncludeWindowsSDKRefFrameworkReferences>false</IncludeWindowsSDKRefFrameworkReferences>
+  </PropertyGroup>
 </Project>

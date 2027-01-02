@@ -7,7 +7,7 @@ Run it after the application and the plugins were built. It fails if a required 
 author is missing, if a package has a license that licenses\packages.json does not know, if the output
 lacks the text of the license of a package or a notice that the package contains, or if the list in
 THIRD_PARTY_NOTICES.md differs from the distributed packages. It also fails if a package has a license
-that does not fit the GPL 2, such as Apache 2.0 or GPL 3, or if its texts mention one of these licenses
+that does not fit the GPL 2, such as Apache 2.0 or GPL 3, if the output contains the Windows SDK projection for .NET, or if its texts mention one of these licenses
 and licenses\packages.json does not explain why. LICENSE_COMPLIANCE.md has the open questions.
 #>
 param(
@@ -127,6 +127,11 @@ foreach ($row in $rows) {
     elseif ($listed[$row.Id] -ne $row.License) { $problems.Add("THIRD_PARTY_NOTICES.md has the license '$($listed[$row.Id])' for $($row.Id) instead of '$($row.License)'") }
 }
 foreach ($id in $listed.Keys | Where-Object { $_ -ne 'Package' -and $_ -notin $rows.Id }) { $problems.Add("THIRD_PARTY_NOTICES.md names $id, which is not distributed") }
+
+# The Windows SDK projection for .NET (Windows SDK License Terms) came from the .NET SDK, which the packages above do not show.
+$windowsSdk = @(Get-ChildItem $BuildDir -File -Recurse | Where-Object Name -Match '^(Microsoft\.Windows\.SDK\.|WinRT\.)')
+Write-Host "Files of the Windows SDK projection: $($windowsSdk.Count)"
+if ($windowsSdk) { $problems.Add("The build output contains files under the Windows SDK License Terms, which do not fit the GPL 2: $($windowsSdk.Name -join ', ')") }
 
 # The .NET runtime is only part of a self-contained build.
 $hasRuntime = Test-Path (Join-Path $BuildDir 'coreclr.dll')

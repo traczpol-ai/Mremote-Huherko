@@ -41,6 +41,15 @@
     </ItemGroup>
   </Target>
 
+  <!-- The Windows SDK projection for .NET has a license that does not fit the GPL 2. The .NET SDK or a package could bring it back. -->
+  <Target Name="RefuseWindowsSdkFiles" AfterTargets="ResolveReferences">
+    <ItemGroup>
+      <_WindowsSdkFile Include="@(ReferencePath);@(ReferenceCopyLocalPaths)"
+                       Condition="$([System.String]::Copy('%(Filename)').StartsWith('Microsoft.Windows.SDK.')) or $([System.String]::Copy('%(Filename)').StartsWith('WinRT.'))" />
+    </ItemGroup>
+    <Error Condition="'@(_WindowsSdkFile)' != ''" Code="HUHERKO001" Text="The program must not contain the Windows SDK projection for .NET, see R7 in LICENSE_COMPLIANCE.md: @(_WindowsSdkFile->'%(Filename)%(Extension)'->Distinct(), ', ')" />
+  </Target>
+
   <!-- Names the commit in the licenses and in the program, so that every copy leads to its source code. -->
   <Target Name="NameSourceCommit" BeforeTargets="AssignTargetPaths;BeforeCompile;CoreCompile" DependsOnTargets="InitializeSourceControlInformation">
     <PropertyGroup>
