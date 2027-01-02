@@ -20,7 +20,6 @@ licenses/README.template.txt | mRemoteNG | Origin of the code and of components
 licenses/sbom.json | mRemoteNG( and mRemote)? | Origin of the code
 HuherkoRemote.Installer/Installer/Resources/License.rtf | mRemoteNG | Origin of the license text
 HuherkoRemote/HuherkoRemote.csproj | mRemoteNG Dev Team | Copyright
-HuherkoRemote/Properties/AssemblyInfo.* | mRemoteNG Dev Team | Copyright
 HuherkoRemote.Documentation/conf.py | The mRemoteNG Team | Copyright of the documentation
 Tools/Test-LicenseCompliance.ps1 | 'mRemoteNG'|mRemoteNG Dev Team|/Mremote-Huherko/ | Checks that the origin is named
 
@@ -29,6 +28,8 @@ README.md | mRemote(NG)?|mremoteng | Origin and takeover of the data
 MIGRATION.md | .* | Old and new names
 VncSharpCore/VncSharpCore.csproj | The mRemoteNG Team | Copyright
 CONTRIBUTING.md | mRemoteNG | Difference between the projects
+docs/release-notes/* | mRemoteNG | Origin and takeover of the data
+docs/CODE_SIGNING.md | zmieniony mRemoteNG | Origin, for the service that signs
 SECURITY.md | mRemoteNG | Difference between the projects
 .github/ISSUE_TEMPLATE/bug_report.yml | mRemoteNG | Difference between the projects
 .github/copilot-instructions.md | a fork of mRemote|Names of mRemoteNG | Origin

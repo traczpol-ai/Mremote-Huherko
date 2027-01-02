@@ -11666,7 +11666,7 @@ namespace HuherkoRemote.Resources.Language {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Based on mRemoteNG. This is not an official mRemoteNG release. It comes without any warranty..
+        ///   Looks up a localized string similar to Based on mRemoteNG 1.78.2. This is not an official mRemoteNG release. It comes without any warranty..
         /// </summary>
         internal static string AboutOrigin {
             get {
@@ -11779,6 +11779,24 @@ namespace HuherkoRemote.Resources.Language {
         internal static string UpdateSourceNotConfigured {
             get {
                 return ResourceManager.GetString("UpdateSourceNotConfigured", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This version is not signed, so Huherko Remote cannot make sure where the file comes from and does not install it by itself. Download it from the project page and compare its SHA-256 checksum with SHA256SUMS.txt there..
+        /// </summary>
+        internal static string UpdateNotSigned {
+            get {
+                return ResourceManager.GetString("UpdateNotSigned", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open the download page.
+        /// </summary>
+        internal static string UpdateOpenPage {
+            get {
+                return ResourceManager.GetString("UpdateOpenPage", resourceCulture);
             }
         }
         

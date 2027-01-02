@@ -16,7 +16,6 @@
     <!-- The build output to install. The installer test sets another folder and version for an earlier package. -->
     <HarvestPath Condition="'$(HarvestPath)' == ''">$(MSBuildProjectDirectory)\..\..\HuherkoRemote\bin\x64\$(Configuration)</HarvestPath>
     <DefineConstants>InstallerSolutionDir=$(MSBuildProjectDirectory)\..\..\;HarvestPath=$(HarvestPath)</DefineConstants>
-    <DefineConstants Condition="'$(TestProductVersion)' != ''">$(DefineConstants);ProductVersion=$(TestProductVersion)</DefineConstants>
     <OutputPath>bin\$(Platform)\$(Configuration)\</OutputPath>
     <IntermediateOutputPath>obj\$(Platform)\$(Configuration)\</IntermediateOutputPath>
   </PropertyGroup>
@@ -42,7 +41,17 @@
     <Error Condition="!Exists('$(HarvestPath)\Plugins\%(BundledPlugin.Identity).dll')" Text="The plugin %(BundledPlugin.Identity) is not in the application output. Build HuherkoRemote.Plugins.proj after HuherkoRemote.csproj." />
   </Target>
 
-  <Target Name="RunInstallerPostBuild" AfterTargets="Build" Condition="'$(APPVEYOR_BUILD_FOLDER)' != ''">
-    <Exec Command='powershell.exe -ExecutionPolicy Bypass -File "$(InstallerSolutionDir)Tools\postbuild_installer.ps1" -SolutionDir "$(InstallerSolutionDir)\\" -TargetDir "$(TargetDir)" -TargetFileName "HuherkoRemote.exe" -ConfigurationName "$(Configuration)" -CertificatePath "$(CertPath)" -CertificatePassword "$(CertPassword)" -ExcludeFromSigning "PuTTYNG.exe"' />
+  <!-- The version of the program that is packed. The installer test sets another one for a later package. -->
+  <Target Name="ReadProductVersion" BeforeTargets="BeforeBuild">
+    <GetAssemblyIdentity AssemblyFiles="$(HarvestPath)\HuherkoRemote.dll" Condition="'$(TestProductVersion)' == ''">
+      <Output TaskParameter="Assemblies" ItemName="_PackedProgram" />
+    </GetAssemblyIdentity>
+    <PropertyGroup>
+      <_PackedVersion>$(TestProductVersion)</_PackedVersion>
+      <_PackedVersion Condition="'$(TestProductVersion)' == ''">@(_PackedProgram->'%(Version)')</_PackedVersion>
+      <DefineConstants>$(DefineConstants);ProductVersion=$(_PackedVersion)</DefineConstants>
+      <DefineConstants Condition="'$(HUHERKO_RELEASE)' != 'true'">$(DefineConstants);DevelopmentVersion=$([System.Version]::Parse('$(_PackedVersion)').ToString(3))-dev.$([System.Version]::Parse('$(_PackedVersion)').Revision)</DefineConstants>
+    </PropertyGroup>
+    <Message Importance="high" Text="Version of the package: $(_PackedVersion)" />
   </Target>
 </Project>

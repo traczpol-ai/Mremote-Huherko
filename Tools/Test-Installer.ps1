@@ -6,13 +6,15 @@ Installs Huherko Remote beside mRemoteNG on this computer, upgrades it, starts b
 For a disposable test machine only, such as a CI runner: it changes the installed programs and the data of the user.
 OriginalMsi is a build of mRemoteNG. NewMsi is the build to test, EarlierMsi an earlier one of the same version, in which the
 ChangedFiles have other content and ObsoleteFile is a file that NewMsi does not have. ConnectionsFile is a connections
-file with encrypted passwords and without a master password. The windows of the program are answered through UI Automation, as a screen reader would. LaterMsi is NewMsi with a higher version. TestProject has the test that decrypts the copy.
+file with encrypted passwords and without a master password. The windows of the program are answered through UI Automation, as a screen reader would. LaterMsi is NewMsi with the version 1.0.1. DevelopmentMsi
+is a build with the version 1.78.3, from before the versions started again at 1.0.0. TestProject has the test that decrypts the copy.
 #>
 param(
     [Parameter(Mandatory)] [string] $OriginalMsi,
     [Parameter(Mandatory)] [string] $EarlierMsi,
     [Parameter(Mandatory)] [string] $NewMsi,
     [Parameter(Mandatory)] [string] $LaterMsi,
+    [Parameter(Mandatory)] [string] $DevelopmentMsi,
     [Parameter(Mandatory)] [string] $BuildDir,
     [Parameter(Mandatory)] [string[]] $ChangedFiles,
     [Parameter(Mandatory)] [string] $ObsoleteFile,
@@ -23,6 +25,9 @@ param(
 $ErrorActionPreference = 'Stop'
 $plugins = 'ARD', 'AWS', 'MultiAddress', 'PortScan', 'SshTransfer'
 $problems = [System.Collections.Generic.List[string]]::new()
+$newVersion = (Get-Item (Join-Path $BuildDir 'HuherkoRemote.exe')).VersionInfo.FileVersion
+if ($newVersion -notmatch '^1\.0\.0\.[1-9]\d*$') { throw "The build has the version '$newVersion'" }
+$laterVersion = $newVersion -replace '^1\.0\.0', '1.0.1'
 $masterPassword = "made-up $([guid]::NewGuid())"
 . (Join-Path $PSScriptRoot 'MasterPasswordDialog.ps1')
 
@@ -164,6 +169,14 @@ function Test-Files([string] $Step) {
     if ("$((Get-ItemProperty $huherko.Key -ErrorAction Ignore).InstallDir)".TrimEnd('\') -ne $huherko.Dir) { $problems.Add("$($Step): the installation folder is not in the registry") }
 }
 
+function Clear-Data {
+    # mRemoteNG itself creates %APPDATA%\mRemoteNG, because its log configuration names it.
+    foreach ($folder in $original.Data, $huherko.Data, (Join-Path $env:APPDATA 'mRemoteNG'), (Split-Path $original.Log), (Split-Path $huherko.Log), (Join-Path $env:LOCALAPPDATA 'Profi-KOM_Ltd'),
+        (Join-Path $env:LOCALAPPDATA 'Huherko'), (Join-Path $env:APPDATA 'Profi-KOM_Ltd'), (Join-Path $env:APPDATA 'Huherko'), $huherko.Dir) {
+        if (Test-Path $folder) { Remove-Item $folder -Recurse -Force }
+    }
+}
+
 function Get-HuherkoOption([string] $Name) {
     $version = (Get-Item (Join-Path $huherko.Dir $huherko.Exe)).VersionInfo.FileVersion
     $file = @(Get-ChildItem (Join-Path $env:LOCALAPPDATA "Huherko\HuherkoRemote_*\$version\user.config") -ErrorAction Ignore)
@@ -216,8 +229,10 @@ $state = Get-OriginalState
 
 Write-Host '2. Install an earlier version of Huherko Remote beside it'
 Invoke-Msi '/i' $EarlierMsi
-Test-Registered 'Installation beside mRemoteNG' $true '1.78.3.0'
+Test-Registered 'Installation beside mRemoteNG' $true $newVersion
 Compare-Files 'mRemoteNG after the installation of Huherko Remote' $state (Get-OriginalState)
+$name = (Get-InstalledProduct $huherko).DisplayName
+if ($name -notmatch '^Huherko Remote 1\.0\.0-dev\.\d+ \(64 bit\)$') { $problems.Add("The development build is registered as '$name'") }
 if (!(Test-Path (Join-Path $huherko.Dir $ObsoleteFile))) { throw "The earlier build did not install $ObsoleteFile" }
 
 # The list has no master password. Nobody answers the question for one, so it must not be opened, and the file stays a copy.
@@ -229,7 +244,7 @@ foreach ($plugin in $plugins) {
     if (!($logLines -match "Loaded plugin 'mRp\.$plugin'")) { $problems.Add("The application did not load the plugin $plugin") }
 }
 if (!($logLines -match 'Copied \d+ files of mRemoteNG')) { $problems.Add('The data of mRemoteNG was not copied') }
-if (!($logLines -match 'Copied the options of mRemoteNG')) { $problems.Add('The options of mRemoteNG were not copied') }
+if (!($logLines -match 'Copied the options from .*mRemoteNG')) { $problems.Add('The options of mRemoteNG were not copied') }
 foreach ($file in $connections, $knownHosts) {
     $copy = Join-Path $huherko.Data (Split-Path $file -Leaf)
     if (!(Test-Path $copy) -or (Get-Hash $copy) -ne (Get-Hash $file)) { $problems.Add("$copy is not a copy of the file of mRemoteNG") }
@@ -266,13 +281,16 @@ $data = Get-Files $huherko.Data
 Copy-Item $connections "$connections.changed-later"
 $state = Get-OriginalState
 Invoke-Msi '/i' $NewMsi
-Test-Registered 'Upgrade' $true '1.78.3.0'
+Test-Registered 'Upgrade' $true $newVersion
 Compare-Files 'mRemoteNG after the upgrade of Huherko Remote' $state (Get-OriginalState)
 if (Test-Path (Join-Path $huherko.Dir $ObsoleteFile)) { $problems.Add("$ObsoleteFile of the earlier build is still installed") }
 if (!(Test-Path $userFile)) { $problems.Add('The upgrade deleted a file from the Plugins folder of the user') }
 Test-Files 'Upgrade'
 $version = (Get-Item (Join-Path $huherko.Dir $huherko.Exe)).VersionInfo
 Write-Host "$($huherko.Exe): $($version.FileDescription), $($version.ProductName), $($version.CompanyName), $($version.LegalCopyright), $($version.FileVersion)"
+# NewMsi is a release, EarlierMsi a development build of it.
+if ($version.ProductVersion -ne '1.0.0') { $problems.Add("The executable has the product version '$($version.ProductVersion)'") }
+if ((Get-InstalledProduct $huherko).DisplayName -ne 'Huherko Remote (64 bit)') { $problems.Add("The release is registered as '$((Get-InstalledProduct $huherko).DisplayName)'") }
 if ($version.FileDescription -ne 'Huherko Remote' -or $version.ProductName -ne 'Huherko Remote') { $problems.Add('The executable does not name Huherko Remote') }
 if ($version.LegalCopyright -notlike '*Riley McArdle*Felix Deimel*') { $problems.Add('The executable does not name the original authors') }
 $logLines = @(Test-Start $huherko $unlock)
@@ -286,7 +304,7 @@ Write-Host '6. Upgrade it to a higher version'
 $state = Get-OriginalState
 $data = Get-Files $huherko.Data
 Invoke-Msi '/i' $LaterMsi
-Test-Registered 'Higher version' $true '1.78.4.0'
+Test-Registered 'Higher version' $true $laterVersion
 Compare-Files 'mRemoteNG after the upgrade to a higher version' $state (Get-OriginalState)
 Compare-Files 'Data after the upgrade to a higher version' $data (Get-Files $huherko.Data)
 if (!(Test-Path $userFile)) { $problems.Add('The upgrade to a higher version deleted a file from the Plugins folder of the user') }
@@ -297,14 +315,14 @@ Write-Host '7. Start mRemoteNG, uninstall it and start Huherko Remote'
 Test-Start $original | Out-Null
 $files = Get-Files $huherko.Dir
 foreach ($product in Get-InstalledProduct $original) { Invoke-Msi '/x' $product.PSChildName }
-Test-Registered 'Removal of mRemoteNG' $false '1.78.4.0'
+Test-Registered 'Removal of mRemoteNG' $false $laterVersion
 Compare-Files 'Huherko Remote after the removal of mRemoteNG' $files (Get-Files $huherko.Dir)
 Test-Files 'Removal of mRemoteNG'
 Test-Start $huherko $unlock | Out-Null
 
 Write-Host '8. Install mRemoteNG again and uninstall Huherko Remote'
 Invoke-Msi '/i' $OriginalMsi
-Test-Registered 'Installation of mRemoteNG beside Huherko Remote' $true '1.78.4.0'
+Test-Registered 'Installation of mRemoteNG beside Huherko Remote' $true $laterVersion
 Compare-Files 'Huherko Remote after the installation of mRemoteNG' $files (Get-Files $huherko.Dir)
 $state = Get-OriginalState
 $data = Get-Files $huherko.Data
@@ -326,13 +344,9 @@ Test-Start $original | Out-Null
 foreach ($product in Get-InstalledProduct $original) { Invoke-Msi '/x' $product.PSChildName }
 
 Write-Host '9. Install Huherko Remote on a computer without mRemoteNG'
-# mRemoteNG itself creates %APPDATA%\mRemoteNG, because its log configuration names it.
-foreach ($folder in $original.Data, $huherko.Data, (Join-Path $env:APPDATA 'mRemoteNG'), (Split-Path $original.Log), (Split-Path $huherko.Log), (Join-Path $env:LOCALAPPDATA 'Profi-KOM_Ltd'),
-    (Join-Path $env:LOCALAPPDATA 'Huherko'), (Join-Path $env:APPDATA 'Profi-KOM_Ltd'), (Join-Path $env:APPDATA 'Huherko'), $huherko.Dir) {
-    if (Test-Path $folder) { Remove-Item $folder -Recurse -Force }
-}
+Clear-Data
 Invoke-Msi '/i' $NewMsi
-Test-Registered 'Clean installation' $false '1.78.3.0'
+Test-Registered 'Clean installation' $false $newVersion
 Test-Files 'Clean installation'
 $logLines = @(Test-Start $huherko { param($id) Set-MasterPassword $id $masterPassword })
 if ($logLines -match 'Copied') { $problems.Add('Something was copied on a computer without mRemoteNG') }
@@ -340,6 +354,50 @@ foreach ($folder in $original.Data, (Split-Path $original.Log), (Join-Path $env:
     if (Test-Path $folder) { $problems.Add("Huherko Remote created $folder") }
 }
 Test-Uninstall 'Removal after a clean installation' $false
+
+# For Windows, 1.0.0 is older than 1.78.3.
+Write-Host '10. Replace a development build 1.78.3, beside mRemoteNG'
+Clear-Data
+Invoke-Msi '/i' $OriginalMsi
+New-Item $original.Data -ItemType Directory -Force | Out-Null
+Copy-Item $ConnectionsFile $connections
+Test-Start $original | Out-Null
+Invoke-Msi '/i' $DevelopmentMsi
+Test-Registered 'Installation of 1.78.3' $true '1.78.3.0'
+Test-Start $huherko { param($id) Set-MasterPassword $id $masterPassword -HasList } | Out-Null
+$config = @(Get-ChildItem (Join-Path $env:LOCALAPPDATA 'Huherko\HuherkoRemote_*\1.78.3.*\user.config') -ErrorAction Ignore)
+if ($config.Count -ne 1) { throw "Huherko Remote 1.78.3 left $($config.Count) user.config files instead of 1" }
+Write-Host "Options of 1.78.3: $($config[0].FullName)"
+$xml = [xml](Get-Content $config[0].FullName -Raw)
+Add-Option 'HuherkoRemote.Properties.App' 'StartOnScreen' '4'
+$xml.Save($config[0].FullName)
+$configHash = Get-Hash $config[0].FullName
+$ownPlugin = Join-Path $huherko.Dir 'Plugins\installed-by-the-user.txt'
+Set-Content $ownPlugin 'keep'
+$state = Get-OriginalState
+$data = Get-Files $huherko.Data
+
+Invoke-Msi '/i' $NewMsi
+Test-Registered 'Replacement of 1.78.3' $true $newVersion
+Compare-Files 'mRemoteNG after the replacement of 1.78.3' $state (Get-OriginalState)
+Compare-Files 'Data after the replacement of 1.78.3' $data (Get-Files $huherko.Data)
+if (!(Test-Path $ownPlugin)) { $problems.Add('The replacement of 1.78.3 deleted a file from the Plugins folder of the user') }
+Test-Files 'Replacement of 1.78.3'
+$logLines = @(Test-Start $huherko $unlock)
+$logLines | Where-Object { $_ -match "Loaded plugin '|Copied|Connections loaded| ERROR " } | Write-Host
+foreach ($plugin in $plugins) {
+    if (!($logLines -match "Loaded plugin 'mRp\.$plugin'")) { $problems.Add("After 1.78.3, the application did not load the plugin $plugin") }
+}
+if (!($logLines -match 'Copied the options from .*1\.78\.3')) { $problems.Add('The options of 1.78.3 were not taken over') }
+if ((Get-HuherkoOption 'StartOnScreen') -ne '4') { $problems.Add('An option of 1.78.3 has another value in 1.0.0') }
+if ((Get-Hash "$($config[0].Directory.Parent.FullName)\development-$($config[0].Directory.Name)\user.config") -ne $configHash) { $problems.Add('The options of 1.78.3 were changed') }
+foreach ($file in $data.Keys | Where-Object { $_ -match '(confCons\.xml|known-hosts)$' }) {
+    if (!(Test-Path $file) -or (Get-Hash $file) -ne $data[$file]) { $problems.Add("$file was changed by the first start after 1.78.3") }
+}
+Compare-Files 'mRemoteNG after the first start after 1.78.3' $state (Get-OriginalState)
+if (@(Test-Start $huherko $unlock) -match 'Copied') { $problems.Add('Something was copied again at the second start after 1.78.3') }
+Test-Uninstall 'Removal after the replacement of 1.78.3' $true
+foreach ($product in Get-InstalledProduct $original) { Invoke-Msi '/x' $product.PSChildName }
 
 if ($problems.Count -gt 0) {
     Write-Host "Installer problems: $($problems.Count)"

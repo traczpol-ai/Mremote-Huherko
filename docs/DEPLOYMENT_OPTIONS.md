@@ -60,22 +60,7 @@ dotnet publish HuherkoRemote\HuherkoRemote.csproj `
 
 ## GitHub Actions Workflow
 
-The new workflow file `Build_and_Release_NB-MultiDeploy.yml` automatically builds all four variants:
-
-1. **x64 Framework-Dependent** - `HuherkoRemote-YYYYMMDD-vX.X.X-NB-XXXX-x64-FD.zip`
-2. **x64 Self-Contained** - `HuherkoRemote-YYYYMMDD-vX.X.X-NB-XXXX-x64-SC.zip`
-3. **ARM64 Framework-Dependent** - `HuherkoRemote-YYYYMMDD-vX.X.X-NB-XXXX-arm64-FD.zip`
-4. **ARM64 Self-Contained** - `HuherkoRemote-YYYYMMDD-vX.X.X-NB-XXXX-arm64-SC.zip`
-
-### Workflow Triggers
-
-The workflow runs only when you start it by hand (workflow_dispatch).
-
-### Release Output
-
-All four zip files are uploaded to a single draft of a GitHub Release, which nobody sees until you publish it, with clear descriptions:
-- Framework-Dependent versions are marked as requiring .NET 11 Runtime
-- Self-Contained versions are marked as portable/no installation needed
+`Build_NB.yml` builds all four variants and the installer, and puts them into the draft of a GitHub release. [RELEASING.md](RELEASING.md) describes it.
 
 ## Code Changes
 
@@ -157,13 +142,3 @@ Use an isolated test machine without the .NET 11 Desktop Runtime installed.
 2. Run HuherkoRemote.exe
 3. Should launch immediately without runtime check
 4. Verify full functionality
-
-## Migration from Old Workflow
-
-The original workflow `Build_and_Release_NB.yml` is preserved. To migrate:
-
-1. Rename or remove old workflow: `Build_and_Release_NB.yml`
-2. Rename new workflow: `Build_and_Release_NB-MultiDeploy.yml` → `Build_and_Release_NB.yml`
-3. Commit and push with "NB release" in message
-
-

@@ -1,0 +1,25 @@
+<Project>
+  <!--
+    The version of the program, for every project, the installer and the release. It stands nowhere else.
+
+    A build is a development build, "1.0.0-dev.<number>", unless HUHERKO_RELEASE is true. Only the release workflow
+    (Build_NB.yml) and the test of the installer set it. The number is the fourth part of the file version of both. It counts the
+    hours since 2027, so that it grows from build to build: Windows keeps the options of a user in a folder with this version,
+    and only a higher one takes them over. HUHERKO_BUILD sets it, for builds that belong together.
+
+    Windows Installer compares the first three parts only. HuherkoRemote.wxs lets builds with the same three replace each other.
+    The connections file, the database and the plugins have versions of their own.
+  -->
+  <PropertyGroup>
+    <VersionPrefix>1.0.0</VersionPrefix>
+    <_BuildHours Condition="'$(HUHERKO_BUILD)' == ''">$([MSBuild]::Add($([MSBuild]::Multiply($([System.DateTime]::UtcNow.Subtract($([System.DateTime]::Parse('2027-01-01T00:00:00'))).Days), 24)), $([System.DateTime]::UtcNow.Hour)))</_BuildHours>
+    <!-- Never 0: SettingsFolderMigrator keeps options of earlier programs as those of 1.0.0.0. -->
+    <HUHERKO_BUILD Condition="'$(HUHERKO_BUILD)' == ''">$([System.Math]::Max(1, $(_BuildHours)))</HUHERKO_BUILD>
+    <FileVersion>$(VersionPrefix).$(HUHERKO_BUILD)</FileVersion>
+    <InformationalVersion>$(VersionPrefix)</InformationalVersion>
+    <InformationalVersion Condition="'$(HUHERKO_RELEASE)' != 'true'">$(VersionPrefix)-dev.$(HUHERKO_BUILD)</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Company>Huherko</Company>
+    <Product>Huherko Remote</Product>
+  </PropertyGroup>
+</Project>

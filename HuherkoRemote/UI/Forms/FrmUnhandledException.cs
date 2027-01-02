@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Diagnostics;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Text;
 using System.Windows.Forms;
@@ -38,7 +39,7 @@ namespace HuherkoRemote.UI.Forms
         {
             textBoxEnvironment.Text = new StringBuilder()
                 .AppendLine($"OS: {Environment.OSVersion}")
-                .AppendLine($"{GeneralAppInfo.ProductName} Version: {GeneralAppInfo.ApplicationVersion}")
+                .AppendLine($"{GeneralAppInfo.ProductName} Version: {GeneralAppInfo.ApplicationVersion} ({GeneralAppInfo.GetApplicationVersion()}, {RuntimeInformation.ProcessArchitecture})")
                 .AppendLine("Edition: " + (Runtime.IsPortableEdition ? "Portable" : "MSI"))
                 .AppendLine("Cmd line args: " + string.Join(" ", Environment.GetCommandLineArgs().Skip(1)))
                 .ToString();
