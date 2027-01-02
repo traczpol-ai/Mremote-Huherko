@@ -90,7 +90,7 @@ namespace HuherkoRemote.App.Initialization
 
         private void LogApplicationData()
         {
-            string data = $"{Application.ProductName} {Application.ProductVersion} ({GeneralAppInfo.GetApplicationVersion()}, {RuntimeInformation.ProcessArchitecture})";
+            string data = $"{Application.ProductName} {GeneralAppInfo.ApplicationVersion} ({GeneralAppInfo.GetApplicationVersion()}, {RuntimeInformation.ProcessArchitecture})";
             if (Runtime.IsPortableEdition)
                 data += $" {Language.PortableEdition}";
             data += " starting.";

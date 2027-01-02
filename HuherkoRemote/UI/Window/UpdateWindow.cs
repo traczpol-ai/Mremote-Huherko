@@ -1,4 +1,5 @@
 ﻿using HuherkoRemote.App;
+using HuherkoRemote.App.Info;
 using HuherkoRemote.App.Update;
 using HuherkoRemote.Messages;
 using HuherkoRemote.Resources.Language;
@@ -146,7 +147,7 @@ namespace HuherkoRemote.UI.Window
             {
                 await _appUpdate.GetUpdateInfoAsync();
 
-                lblInstalledVersion.Text = Application.ProductVersion;
+                lblInstalledVersion.Text = GeneralAppInfo.ApplicationVersion;
                 lblInstalledVersion.Visible = true;
                 lblInstalledVersionLabel.Visible = true;
                 btnCheckForUpdate.Visible = true;

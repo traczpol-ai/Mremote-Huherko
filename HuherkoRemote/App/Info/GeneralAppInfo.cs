@@ -36,7 +36,8 @@ namespace HuherkoRemote.App.Info
         public const string UrlChat = "https://app.element.io/#/room/#mremoteng:matrix.org";
         public const string UrlCommunity = "https://www.reddit.com/r/mRemoteNG";
         /// <summary>"1.0.0" in a release, "1.0.0-dev.123" in a development build</summary>
-        public static readonly string ApplicationVersion = Application.ProductVersion;
+        public static readonly string ApplicationVersion = Assembly.GetExecutingAssembly()
+            .GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion;
         public static readonly string? ProductName = Application.ProductName;
         public static readonly string? Copyright = (Attribute.GetCustomAttribute(Assembly.GetExecutingAssembly(), typeof(AssemblyCopyrightAttribute), false) as AssemblyCopyrightAttribute)?.Copyright;
         public static readonly string? HomePath = Path.GetDirectoryName(Assembly.GetEntryAssembly()?.Location);

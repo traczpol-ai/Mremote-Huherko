@@ -11,7 +11,7 @@
     <TargetFramework>net11.0-windows10.0.26100.0</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
     <ApplicationIcon>Resources\HuherkoRemote_Icon.ico</ApplicationIcon>
-    <!-- Application.ProductVersion, the folder of the options and the plugins read these. Directory.Build.props has the number. -->
+    <!-- GeneralAppInfo, the folder of the options and the plugins read these. Directory.Build.props has the number. -->
     <AssemblyVersion>$(FileVersion)</AssemblyVersion>
     <!-- GeneralAppInfo.DisplayName repeats the product name. Changing the company moves user.config to another folder: see
          SettingsFolderMigrator before doing that. -->
